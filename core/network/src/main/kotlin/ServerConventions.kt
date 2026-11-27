@@ -12,6 +12,9 @@ object HttpStatus {
     const val PAYLOAD_TOO_LARGE = 413
     const val UNPROCESSABLE_ENTITY = 422
     const val TOO_MANY_REQUESTS = 429
+
+    /** The server can't answer now: busy ([isServerBusy]), or a feature not configured on it. */
+    const val SERVICE_UNAVAILABLE = 503
 }
 
 /** Securo's `detail` when a workspace member with a read-only role tries to change something. */
