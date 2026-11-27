@@ -24,7 +24,7 @@ finance server; server-side changes belong in that repository.
   ./gradlew :app:installDebug
   ```
 
-See [`README.md`](README.md) for the full build instructions and
+See [`BUILDING.md`](BUILDING.md) for the full build instructions and
 [`AGENTS.md`](AGENTS.md) for the architecture, stack, and the enforced
 code/design/stability rules.
 
