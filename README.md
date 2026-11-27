@@ -10,6 +10,20 @@ Built with Kotlin and Jetpack Compose, following Material 3.
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/dashboard.png" width="140" alt="Dashboard: total balance, savings rate and spending by category"><br><sub><b>Dashboard</b></sub></td>
+    <td align="center"><img src="docs/screenshots/accounts.png" width="140" alt="Accounts: balance after debts and the list of accounts"><br><sub><b>Accounts</b></sub></td>
+    <td align="center"><img src="docs/screenshots/budgets.png" width="140" alt="Budgets: spending against each category's budget"><br><sub><b>Budgets</b></sub></td>
+    <td align="center"><img src="docs/screenshots/reports.png" width="140" alt="Reports: income vs expenses over six months"><br><sub><b>Reports</b></sub></td>
+    <td align="center"><img src="docs/screenshots/transactions.png" width="140" alt="Transactions: a month of transactions grouped by day"><br><sub><b>Transactions</b></sub></td>
+  </tr>
+</table>
+
+<sub>Phone, dark theme, with sample data. Tablet layouts coming soon.</sub>
+
 ## What it does
 
 - **Dashboard** — a collapsible summary (total balance, savings rate, income/expenses, cash vs. investments, assets, spending projection), spending-by-category, a budgets card, and a month calendar. Swipe between months.
