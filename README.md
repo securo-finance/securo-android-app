@@ -42,55 +42,18 @@ Built with Kotlin and Jetpack Compose, following Material 3.
 
 ## How to build
 
-### Prerequisites
-
-- **JDK 21** (the Gradle daemon is pinned to Java 21).
-- **Android SDK** with platform **37** and **NDK 29** installed.
-- No Android Studio required to build from the command line, though it works (use a recent version with AGP 9.3 support).
-
-### Steps
+The full guide, with Android Studio or the terminal and `adb`, signing, and troubleshooting, is in
+**[`BUILDING.md`](BUILDING.md)**. In short, with JDK 17+ and the Android SDK (platform 37) installed:
 
 ```bash
-git clone <this-repo-url>
-cd securo-android-post
-
-# Point Gradle at your SDK (create local.properties):
+git clone https://github.com/securo-finance/securo-android-app.git
+cd securo-android-app
 echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties   # macOS; adjust for your OS
 
-# Build the debug APK:
-./gradlew :app:assembleDebug
-# → app/build/outputs/apk/debug/app-debug.apk
-
-# Run the full check (tests, lint, and the code/design/stability rules):
-./gradlew test :app:assembleDebug lintDebug
-./gradlew preCommit
+./gradlew :app:assembleDebug      # → app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:installDebug       # build and install on a connected device
+./gradlew :app:assembleRelease    # signed APK (signing settings in local.properties, see BUILDING.md)
 ```
-
-Install on a connected device:
-
-```bash
-./gradlew :app:installDebug
-```
-
-### Release builds (signing)
-
-Release builds are signed from `local.properties` (git-ignored). Add:
-
-```properties
-securo.signing.storeFile=/absolute/path/to/your-release.jks
-securo.signing.storePassword=…
-securo.signing.keyAlias=…
-securo.signing.keyPassword=…
-```
-
-Then:
-
-```bash
-./gradlew :app:assembleRelease     # signed APK
-./gradlew :app:bundleRelease       # signed AAB for Google Play
-```
-
-Without all four properties the release APK builds **unsigned**, so other checkouts still build.
 
 ---
 
