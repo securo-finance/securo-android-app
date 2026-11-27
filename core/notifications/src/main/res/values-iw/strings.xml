@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">התראות תקציב</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">כשתקציב מגיע ל-80 אחוז או חורג החודש</string>
+    <string name="core_notifications_budget_warning_title">תקציב %1$s הגיע ל-%2$d%%</string>
+    <string name="core_notifications_budget_over_title">חריגה מתקציב %1$s</string>
+    <string name="core_notifications_budget_amounts">הוצאו %1$s מתוך %2$s החודש</string>
+    <string name="core_notifications_budget_warning_hidden">נוצלו %1$d%% מהתקציב של החודש.</string>
+    <string name="core_notifications_budget_over_hidden">ההוצאות חרגו מהתקציב של החודש.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">Сповіщення про бюджет</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">Коли бюджет цього місяця досягає 80% або його перевищено</string>
+    <string name="core_notifications_budget_warning_title">Бюджет «%1$s» використано на %2$d%%</string>
+    <string name="core_notifications_budget_over_title">Бюджет «%1$s» перевищено</string>
+    <string name="core_notifications_budget_amounts">Витрачено %1$s з %2$s цього місяця</string>
+    <string name="core_notifications_budget_warning_hidden">Ви використали %1$d%% бюджету цього місяця.</string>
+    <string name="core_notifications_budget_over_hidden">Ви витратили більше, ніж бюджет цього місяця.</string>
+</resources>

@@ -1,0 +1,390 @@
+package com.usesecuro.securoapp.ui
+
+import com.usesecuro.securoapp.navigation.NavigationEntryPoint
+import dagger.hilt.android.EntryPointAccessors
+import androidx.compose.ui.platform.LocalContext
+import com.usesecuro.core.ui.profile.ProfileAvatarButton
+import com.usesecuro.core.designsystem.theme.withoutFloatingNavBar
+import com.usesecuro.core.designsystem.theme.LocalDims
+import com.usesecuro.core.designsystem.component.SecuroNavigationRail
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.designsystem.component.rememberGlassBackdrop
+import com.usesecuro.core.designsystem.component.glassBackdropSource
+import androidx.compose.animation.ContentTransform
+import com.usesecuro.core.designsystem.theme.dims
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.runtime.NavEntryDecorator
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import com.usesecuro.core.navigation.AppNavigator
+import com.usesecuro.core.navigation.EntryProviderInstaller
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
+import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
+import com.usesecuro.core.connectivity.NetworkMonitor
+import com.usesecuro.core.designsystem.component.FloatingNavItem
+import com.usesecuro.core.designsystem.component.SecuroFloatingNavBar
+import com.usesecuro.core.ui.profile.LocalProfileAvatar
+import com.usesecuro.core.ui.profile.ProfileAvatarState
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.ui.color.parseHexColor
+import com.usesecuro.feature.settings.navigation.SettingsKey
+import com.usesecuro.securoapp.R
+import com.usesecuro.securoapp.navigation.TopLevelDestination
+
+/** The app for one flow: the main sections, or a full-screen flow such as onboarding or sign-in. */
+@Composable
+fun SecuroApp(
+    networkMonitor: NetworkMonitor,
+    startKey: NavKey,
+    entryInstallers: Set<EntryProviderInstaller>,
+    modifier: Modifier = Modifier,
+    /** Sections the app's own notifications ask to open (main flow only). */
+    sectionRequests: SectionRequests = SectionRequests(),
+) {
+    val isOnline by networkMonitor.isOnline.collectAsStateWithLifecycle(initialValue = true)
+    if (TopLevelDestination.isMainStart(startKey)) {
+        MainSections(
+            isOffline = !isOnline,
+            entryInstallers = entryInstallers,
+            requests = sectionRequests,
+            modifier = modifier,
+        )
+    } else {
+        SingleFlow(
+            startKey = startKey,
+            isOffline = !isOnline,
+            entryInstallers = entryInstallers,
+            modifier = modifier
+        )
+    }
+}
+
+/**
+ * The sections, each showing its own back stack; only the selected one is composed.
+ *
+ * - Sections change only from the bar; horizontal swipes belong to the screens.
+ * - Tapping the open section in the bar returns to its first screen.
+ * - Back from a section's first screen goes to the Dashboard before leaving the app.
+ */
+@Composable
+private fun MainSections(
+    isOffline: Boolean,
+    entryInstallers: Set<EntryProviderInstaller>,
+    requests: SectionRequests,
+    modifier: Modifier = Modifier,
+    profile: ProfileViewModel = hiltViewModel(),
+) {
+    val dims = MaterialTheme.dims
+    val sections = TopLevelDestination.entries
+    val stacks = sections.map { rememberNavBackStack(it.key) }
+    // Created here, not inside the pages, so each section keeps its screens' state while it is off screen.
+    val stateDecorators = sections.map { rememberSaveableStateHolderNavEntryDecorator<NavKey>() }
+    val viewModelDecorators = sections.map { rememberViewModelStoreNavEntryDecorator<NavKey>() }
+    val entered = rememberScreenEnteredDecorator()
+    val retention = rememberSectionRetention(RetainedKeys)
+    var sectionIndex by rememberSaveable { mutableIntStateOf(TopLevelDestination.DASHBOARD.ordinal) }
+    val stack = stacks[sectionIndex]
+    // Hidden as well while a section root is selecting (its selection bar holds the actions).
+    val context = LocalContext.current
+    val sectionBar = remember(context) {
+        EntryPointAccessors.fromApplication(
+            context.applicationContext,
+            NavigationEntryPoint::class.java
+        )
+            .sectionBar()
+    }
+    val showBar =
+        sections[sectionIndex].showsBarOver(stack.lastOrNull()) && !sectionBar.hiddenBySelection
+    // Sections whose modules the workspace doesn't show leave the bar.
+    val access by profile.workspaceAccess.collectAsStateWithLifecycle()
+    val shownSections = sections.filter { it.isShown(access::shows) }
+    val navItems = shownSections.map { FloatingNavItem(it.icon, stringResource(it.label)) }
+
+    // The avatar in the section top bars opens Preferences over the current section (once, even
+    // if tapped twice before the screen changes).
+    val initials by profile.initials.collectAsStateWithLifecycle()
+    val openPreferences by rememberUpdatedState {
+        if (stack.lastOrNull() != SettingsKey) stack.add(
+            SettingsKey
+        )
+    }
+    val workspaceRing by profile.workspaceRing.collectAsStateWithLifecycle()
+    val workspaceName by profile.workspaceName.collectAsStateWithLifecycle()
+    val avatar = remember(initials, workspaceRing, workspaceName) {
+        ProfileAvatarState(
+            initials,
+            ring = workspaceRing?.let(::parseHexColor),
+            workspaceName = workspaceName
+        ) { openPreferences() }
+    }
+
+    BackHandler(enabled = stack.size == 1 && sectionIndex != TopLevelDestination.DASHBOARD.ordinal) {
+        sectionIndex = TopLevelDestination.DASHBOARD.ordinal
+    }
+
+    // A notification asked for a section (a budget alert opens Budgets): its first screen.
+    val requested = requests.pending
+    LaunchedEffect(requested) {
+        val target = sections.firstOrNull { it.name == requested } ?: return@LaunchedEffect
+        requests.done()
+        if (target !in shownSections) return@LaunchedEffect
+        val targetStack = stacks[target.ordinal]
+        while (targetStack.size > 1) targetStack.removeAt(targetStack.lastIndex)
+        sectionIndex = target.ordinal
+    }
+
+    // A workspace switch can hide the section on screen: go to the Dashboard.
+    val sectionShown = sections[sectionIndex] in shownSections
+    LaunchedEffect(sectionShown) {
+        if (!sectionShown) sectionIndex = TopLevelDestination.DASHBOARD.ordinal
+    }
+
+    val selectSection: (Int) -> Unit = { shownIndex ->
+        val index = shownSections[shownIndex].ordinal
+        if (index == sectionIndex) {
+            // Already here: back to the section's first screen.
+            while (stack.size > 1) stack.removeLastOrNull()
+        } else {
+            sectionIndex = index
+        }
+    }
+    val screens: @Composable (Modifier) -> Unit = { screensModifier ->
+        Column(screensModifier) {
+            if (isOffline) OfflineBanner()
+            // Each section keeps its own stack; switching shows the other stack at once.
+            key(sectionIndex) {
+                AppNavDisplay(
+                    stack,
+                    entryInstallers,
+                    decorators = listOf(
+                        stateDecorators[sectionIndex],
+                        viewModelDecorators[sectionIndex],
+                        retention,
+                        entered
+                    ),
+                    // The banner already sits below the status bar; without this the screens' own
+                    // top bars would inset for it again, leaving a gap under the banner.
+                    modifier = Modifier.weight(1f)
+                        .then(if (isOffline) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
+                )
+            }
+        }
+    }
+
+    // The screens behind the floating bar, which shows them blurred (frosted glass).
+    val barBackdrop = rememberGlassBackdrop()
+    CompositionLocalProvider(
+        LocalProfileAvatar provides avatar,
+        LocalWorkspaceAccess provides access
+    ) {
+        BoxWithConstraints(
+            modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            if (maxWidth >= dims.layout.navigationRailMinWindowWidth) {
+                // Tablets, unfolded foldables and desktop windows: a rail on the start side, shown on
+                // every screen (a detail opened from a section keeps the sections in reach).
+                Row(Modifier.fillMaxSize()) {
+                    // The profile avatar heads the rail instead of every section's top bar.
+                    val railAvatar = remember(avatar) { avatar.copy(shownInRail = true) }
+                    CompositionLocalProvider(LocalProfileAvatar provides railAvatar) {
+                        SecuroNavigationRail(
+                            items = navItems,
+                            selectedIndex = shownSections.indexOf(sections[sectionIndex]),
+                            onSelect = selectSection,
+                            header = { ProfileAvatarButton(inRail = true) },
+                        )
+                    }
+                    // No floating bar to clear: lists and buttons keep their usual bottom room.
+                    CompositionLocalProvider(
+                        LocalDims provides dims.withoutFloatingNavBar(),
+                        LocalProfileAvatar provides railAvatar,
+                    ) {
+                        screens(Modifier.weight(1f).fillMaxHeight())
+                    }
+                }
+            } else {
+                screens(Modifier.fillMaxSize().glassBackdropSource(barBackdrop))
+
+                // Only the five main screens show the bar; it fades out for everything opened from them.
+                AnimatedVisibility(
+                    visible = showBar,
+                    enter = fadeIn(tween(BAR_FADE_MILLIS)),
+                    exit = fadeOut(tween(BAR_FADE_MILLIS)),
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                ) {
+                    SecuroFloatingNavBar(
+                        items = navItems,
+                        selectedIndex = shownSections.indexOf(sections[sectionIndex]),
+                        onSelect = selectSection,
+                        modifier = Modifier
+                            .navigationBarsPadding()
+                            .padding(
+                                horizontal = dims.spacing.l,
+                                vertical = dims.layout.floatingNavBarMargin
+                            ),
+                        backdrop = barBackdrop,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Onboarding and sign-in: one stack, no bar. */
+@Composable
+private fun SingleFlow(
+    startKey: NavKey,
+    isOffline: Boolean,
+    entryInstallers: Set<EntryProviderInstaller>,
+    modifier: Modifier = Modifier
+) {
+    val stack = rememberNavBackStack(startKey)
+    Column(
+        modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        if (isOffline) OfflineBanner()
+        AppNavDisplay(
+            stack,
+            entryInstallers,
+            decorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+                rememberScreenEnteredDecorator()
+            ),
+            // The banner already clears the status bar; don't let the screens inset for it again.
+            modifier = if (isOffline) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier,
+        )
+    }
+}
+
+/**
+ * One back stack. Navigation's default transition lasts 700 ms; screens inside a section slide in
+ * 250 ms instead, and the predictive back gesture plays the same pop animation as the back button.
+ * [NavigationGuard] drops a navigation or Back while the top screen is still sliding (a double tap).
+ *
+ * Its screens come from [entryInstallers] (every feature's and the app's, collected by Hilt), built
+ * once per stack with a navigator that goes through the stack's guard.
+ */
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
+@Composable
+private fun AppNavDisplay(
+    stack: NavBackStack<NavKey>,
+    entryInstallers: Set<EntryProviderInstaller>,
+    decorators: List<NavEntryDecorator<NavKey>>,
+    modifier: Modifier = Modifier,
+) {
+    val guard = rememberNavigationGuard()
+    val navigator = remember(stack, guard) {
+        object : AppNavigator {
+            override fun navigate(key: NavKey) =
+                guard.navigate(stack, key, replaceTop = replacesOpenDetail(stack.lastOrNull(), key))
+
+            override fun back() = guard.back(stack)
+        }
+    }
+    val entries = remember(entryInstallers, navigator) {
+        val provide = entryProvider { entryInstallers.forEach { install -> install(navigator) } }
+        val withPanes: (NavKey) -> NavEntry<NavKey> = { key -> provide(key).withPane(key) }
+        withPanes
+    }
+    // A list and the item opened from it side by side on expanded windows (AdaptivePanes.kt).
+    // Back closes the item, back to the list (the default pops until the panes change, past the list).
+    val listDetail =
+        rememberListDetailSceneStrategy<NavKey>(backNavigationBehavior = BackNavigationBehavior.PopLatest)
+    val sceneStrategies = remember(listDetail) { listOf(ListBesideDetail(listDetail)) }
+    NavDisplay(
+        backStack = stack,
+        modifier = modifier,
+        sceneStrategies = sceneStrategies,
+        onBack = { stack.removeLastOrNull() },
+        entryDecorators = decorators + guard.decorator,
+        transitionSpec = {
+            (slideInHorizontally(tween(SCREEN_SLIDE_MILLIS)) { it / SLIDE_OFFSET_DIVISOR } + fadeIn(
+                tween(SCREEN_SLIDE_MILLIS)
+            )) togetherWith fadeOut(tween(SCREEN_FADE_OUT_MILLIS))
+        },
+        popTransitionSpec = { popTransition() },
+        predictivePopTransitionSpec = { _ -> popTransition() },
+        entryProvider = entries,
+    )
+}
+
+/** Back, by button or by gesture: the screen underneath fades in as the top one slides away. */
+private fun popTransition(): ContentTransform =
+    fadeIn(tween(SCREEN_SLIDE_MILLIS)) togetherWith
+            (slideOutHorizontally(tween(SCREEN_SLIDE_MILLIS)) { it / SLIDE_OFFSET_DIVISOR } + fadeOut(
+                tween(SCREEN_FADE_OUT_MILLIS)
+            ))
+
+/** Section roots and the modules opened from hubs: kept alive while their section is off screen. */
+private val RetainedKeys: Set<NavKey> =
+    TopLevelDestination.entries.flatMap { listOf(it.key) + it.sectionKeys }.toSet()
+
+private const val BAR_FADE_MILLIS = 200
+private const val SCREEN_SLIDE_MILLIS = 250
+private const val SCREEN_FADE_OUT_MILLIS = 150
+
+@Composable
+private fun OfflineBanner(modifier: Modifier = Modifier) {
+    val dims = MaterialTheme.dims
+    Text(
+        text = stringResource(R.string.app_offline_banner),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onErrorContainer,
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .statusBarsPadding()
+            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+    )
+}
+
+/** Screens slide in from a fifth of the width (with a fade), not the full width. */
+private const val SLIDE_OFFSET_DIVISOR = 5

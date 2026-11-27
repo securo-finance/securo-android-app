@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">Ειδοποιήσεις προϋπολογισμού</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">Όταν ένας προϋπολογισμός φτάνει το 80% ή τον ξεπερνά αυτόν τον μήνα</string>
+    <string name="core_notifications_budget_warning_title">Προϋπολογισμός %1$s στο %2$d%%</string>
+    <string name="core_notifications_budget_over_title">Ο προϋπολογισμός %1$s ξεπεράστηκε</string>
+    <string name="core_notifications_budget_amounts">Δαπανήθηκαν %1$s από %2$s αυτόν τον μήνα</string>
+    <string name="core_notifications_budget_warning_hidden">Έχετε χρησιμοποιήσει το %1$d%% του προϋπολογισμού του μήνα.</string>
+    <string name="core_notifications_budget_over_hidden">Έχετε ξοδέψει περισσότερα από τον προϋπολογισμό του μήνα.</string>
+</resources>

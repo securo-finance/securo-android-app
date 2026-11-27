@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Δικαιούχοι</string>
+    <string name="feature_payees_ui_add">Προσθήκη δικαιούχου</string>
+    <string name="feature_payees_ui_search">Αναζήτηση δικαιούχων</string>
+    <string name="feature_payees_ui_clear_search">Απαλοιφή αναζήτησης</string>
+    <string name="feature_payees_ui_filter_all">Όλοι</string>
+    <string name="feature_payees_ui_favorites">Αγαπημένοι</string>
+    <string name="feature_payees_ui_people">Πρόσωπα</string>
+    <string name="feature_payees_ui_companies">Εταιρείες</string>
+    <string name="feature_payees_ui_sort">Ταξινόμηση κατά</string>
+    <string name="feature_payees_ui_sort_name">Όνομα</string>
+    <string name="feature_payees_ui_sort_transactions">Περισσότερες συναλλαγές</string>
+    <string name="feature_payees_ui_empty">Δεν υπάρχουν ακόμη δικαιούχοι. Εμφανίζονται καθώς κατηγοριοποιείτε συναλλαγές, ή προσθέστε έναν.</string>
+    <string name="feature_payees_ui_no_match">Κανένας δικαιούχος δεν ταιριάζει.</string>
+    <string name="feature_payees_ui_search_no_match">Κανένας δικαιούχος δεν ταιριάζει με «%1$s».</string>
+    <string name="feature_payees_ui_favorite">Προσθήκη στα αγαπημένα</string>
+    <string name="feature_payees_ui_unfavorite">Αφαίρεση από τα αγαπημένα</string>
+    <string name="feature_payees_ui_select">Επιλογή</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d επιλεγμένος</item>
+        <item quantity="other">%1$d επιλεγμένοι</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d συναλλαγή</item>
+        <item quantity="other">%1$d συναλλαγές</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d δικαιούχος</item>
+        <item quantity="other">%1$d δικαιούχοι</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Συγχώνευση</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Συγχώνευση %1$d δικαιούχου</item>
+        <item quantity="other">Συγχώνευση %1$d δικαιούχων</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Όλες οι συναλλαγές των υπολοίπων μεταφέρονται στον δικαιούχο που κρατάτε, και οι υπόλοιποι διαγράφονται.</string>
+    <string name="feature_payees_ui_merge_keep">Διατήρηση</string>
+    <string name="feature_payees_ui_merge_into">Συγχώνευση στον %1$s</string>
+    <string name="feature_payees_ui_merged">Συγχωνεύτηκε: %1$s · %2$s μεταφέρθηκαν</string>
+    <string name="feature_payees_ui_delete">Διαγραφή</string>
+    <string name="feature_payees_ui_cancel">Ακύρωση</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Διαγραφή δικαιούχου;</item>
+        <item quantity="other">Διαγραφή %1$d δικαιούχων;</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Οι συναλλαγές τους παραμένουν, χωρίς δικαιούχο. Δικαιούχοι με τιμολόγια δεν διαγράφονται: συγχωνεύστε τους.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Ο δικαιούχος διαγράφηκε</item>
+        <item quantity="other">Διαγράφηκαν %1$d δικαιούχοι</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Πρόσωπο</string>
+    <string name="feature_payees_ui_type_company">Εταιρεία</string>
+    <string name="feature_payees_ui_type_unknown">Δεν ορίστηκε</string>
+    <string name="feature_payees_ui_edit">Επεξεργασία</string>
+    <string name="feature_payees_ui_from_sync">Από συγχρονισμό τράπεζας</string>
+    <string name="feature_payees_ui_from_import">Από εισαγωγή</string>
+    <string name="feature_payees_ui_spent">Δαπάνες</string>
+    <string name="feature_payees_ui_received">Εισπράξεις</string>
+    <string name="feature_payees_ui_transactions">Συναλλαγές</string>
+    <string name="feature_payees_ui_last">Τελευταία συναλλαγή</string>
+    <string name="feature_payees_ui_top_category">Πιο συχνή κατηγορία</string>
+    <string name="feature_payees_ui_recent">Πρόσφατες συναλλαγές</string>
+    <string name="feature_payees_ui_needs_connection">Τα σύνολα και οι πρόσφατες συναλλαγές χρειάζονται σύνδεση με τον διακομιστή σας.</string>
+    <string name="feature_payees_ui_loading">Φόρτωση…</string>
+    <string name="feature_payees_ui_no_transactions">Δεν υπάρχουν ακόμη συναλλαγές με αυτόν τον δικαιούχο.</string>
+    <string name="feature_payees_ui_notes">Σημειώσεις</string>
+    <string name="feature_payees_ui_new_title">Νέος δικαιούχος</string>
+    <string name="feature_payees_ui_edit_title">Επεξεργασία δικαιούχου</string>
+    <string name="feature_payees_ui_name">Όνομα</string>
+    <string name="feature_payees_ui_error_name">Εισαγάγετε όνομα</string>
+    <string name="feature_payees_ui_type">Τύπος</string>
+    <string name="feature_payees_ui_save">Αποθήκευση</string>
+    <string name="feature_payees_ui_error_offline">Δεν είναι δυνατή η σύνδεση με τον διακομιστή σας. Οι αλλαγές σε δικαιούχους χρειάζονται σύνδεση.</string>
+    <string name="feature_payees_ui_error_certificate">Το πιστοποιητικό του διακομιστή σας δεν είναι αξιόπιστο.</string>
+    <string name="feature_payees_ui_error_read_only">Ο ρόλος σας δεν επιτρέπει αλλαγές σε δικαιούχους.</string>
+    <string name="feature_payees_ui_error_invoices">Έχει τιμολόγια, οπότε το Securo τον κράτησε. Συγχωνεύστε τον σε άλλον δικαιούχο.</string>
+    <string name="feature_payees_ui_error_duplicate">Υπάρχει ήδη δικαιούχος με αυτό το όνομα</string>
+    <string name="feature_payees_ui_error_server">Ο διακομιστής σας δεν μπόρεσε να αποθηκεύσει την αλλαγή. Δοκιμάστε ξανά αργότερα.</string>
+</resources>

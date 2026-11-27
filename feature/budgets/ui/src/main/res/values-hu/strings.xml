@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">Költségkeretek</string>
+    <string name="feature_budgets_ui_add">Költségkeret hozzáadása</string>
+    <string name="feature_budgets_ui_more">További lehetőségek</string>
+    <string name="feature_budgets_ui_options">Költségkeret-beállítások</string>
+    <string name="feature_budgets_ui_suggest">Keretek javaslata</string>
+    <string name="feature_budgets_ui_copy_next">Másolás a következő hónapba</string>
+    <string name="feature_budgets_ui_outlook">Kilátások</string>
+    <string name="feature_budgets_ui_copy_title">Másolás ide: %1$s</string>
+    <string name="feature_budgets_ui_copy_adjust">Összegek módosítása ennyivel (%)</string>
+    <string name="feature_budgets_ui_copy_overwrite">A hónap meglévő kereteinek cseréje</string>
+    <string name="feature_budgets_ui_copy_confirm">Másolás</string>
+    <string name="feature_budgets_ui_suggest_hint">Kategóriánkénti átlagos költés az elmúlt hónapokban.</string>
+    <string name="feature_budgets_ui_suggest_has_budget">Már van kerete</string>
+    <string name="feature_budgets_ui_suggest_empty">Nincs költés, amiből keretet lehetne javasolni.</string>
+    <string name="feature_budgets_ui_outlook_budgeted">Keret</string>
+    <string name="feature_budgets_ui_outlook_spent">Eddig elköltve</string>
+    <string name="feature_budgets_ui_outlook_projected">Várható a hónap végéig</string>
+    <string name="feature_budgets_ui_outlook_surplus">Marad a hónap végén</string>
+    <string name="feature_budgets_ui_outlook_by_category">Maradék kategóriánként</string>
+    <string name="feature_budgets_ui_outlook_forecast">Következő hónapok (keret mínusz várható költés)</string>
+    <string name="feature_budgets_ui_view_transactions">Tranzakciók megtekintése</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="one">%1$d keret másolva</item>
+        <item quantity="other">%1$d keret másolva</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="one">%1$d keret hozzáadása</item>
+        <item quantity="other">%1$d keret hozzáadása</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="one">%1$d hónap</item>
+        <item quantity="other">%1$d hónap</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">Ugrás erre a hónapra</string>
+    <string name="feature_budgets_ui_spent_this_month">Elköltve a keretes kategóriákban</string>
+    <string name="feature_budgets_ui_of_amount">/ %1$s</string>
+    <string name="feature_budgets_ui_left">%1$s maradt</string>
+    <string name="feature_budgets_ui_over">%1$s túllépés</string>
+    <string name="feature_budgets_ui_used">%1$s felhasználva</string>
+    <string name="feature_budgets_ui_expected_total">Várható a hónap végére: %1$s</string>
+    <string name="feature_budgets_ui_expected">Várható a hónap végére: %1$s</string>
+    <string name="feature_budgets_ui_expected_over">Várható túllépés a hónap végére: %1$s</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="one">%d keret túllépve</item>
+        <item quantity="other">%d keret túllépve</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="one">%d közel a kerethez</item>
+        <item quantity="other">%d közel a kerethez</item>
+    </plurals>
+    <string name="feature_budgets_ui_section_budgets">Költségkeretek</string>
+    <string name="feature_budgets_ui_section_unbudgeted">Kiadások keret nélkül</string>
+    <string name="feature_budgets_ui_set_budget">Keret beállítása</string>
+    <string name="feature_budgets_ui_recurring">Minden hónapban ismétlődik</string>
+    <string name="feature_budgets_ui_pending">Szinkronizálásra vár</string>
+    <string name="feature_budgets_ui_conflict">A szerver elutasította ezt a módosítást.</string>
+    <string name="feature_budgets_ui_conflict_duplicate">Ennek a kategóriának már van költségkerete erre a hónapra a szerveren.</string>
+    <string name="feature_budgets_ui_conflict_read_only">A szereped ebben a munkaterületen nem engedi a költségkeretek módosítását.</string>
+    <string name="feature_budgets_ui_discard">Elvetés</string>
+    <string name="feature_budgets_ui_empty_title">Erre a hónapra nincs költségkeret</string>
+    <string name="feature_budgets_ui_empty_body">Állíts be havi keretet egy kategóriára, és lásd, hogyan alakulnak hozzá a kiadásaid.</string>
+    <string name="feature_budgets_ui_updated_now">Kiadások frissítve az imént</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="one">Kiadások frissítve %d perce</item>
+        <item quantity="other">Kiadások frissítve %d perce</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">Kiadások frissítve: %1$s</string>
+    <string name="feature_budgets_ui_error_offline">Nincs kapcsolat. A legutóbb mentett adatokat látod.</string>
+    <string name="feature_budgets_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>
+    <string name="feature_budgets_ui_error_read_only">A szereped ebben a munkaterületen nem engedi a költségkeretek módosítását.</string>
+    <string name="feature_budgets_ui_error_server">A szerver nem tudta betölteni a költségkereteket.</string>
+    <string name="feature_budgets_ui_new_title">Új költségkeret</string>
+    <string name="feature_budgets_ui_edit_title">Költségkeret szerkesztése</string>
+    <string name="feature_budgets_ui_cancel">Mégse</string>
+    <string name="feature_budgets_ui_save">Mentés</string>
+    <string name="feature_budgets_ui_for_month">Időszak: %1$s</string>
+    <string name="feature_budgets_ui_category">Kategória</string>
+    <string name="feature_budgets_ui_category_search">Kategóriák keresése</string>
+    <string name="feature_budgets_ui_category_none">Ebben a hónapban nincs költségkeret nélküli kategória</string>
+    <string name="feature_budgets_ui_error_category">Válassz kategóriát</string>
+    <string name="feature_budgets_ui_limit">Havi keret</string>
+    <string name="feature_budgets_ui_limit_hint">80 százaléknál figyelmeztetést, 100 százaléknál riasztást kapsz.</string>
+    <string name="feature_budgets_ui_error_amount">Adj meg nullánál nagyobb összeget</string>
+    <string name="feature_budgets_ui_context">Eddig elköltve ebben a hónapban: %1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">Eddig elköltve ebben a hónapban: %1$s · Múlt hónapban: %2$s</string>
+    <string name="feature_budgets_ui_repeat">Ismétlés minden hónapban</string>
+    <string name="feature_budgets_ui_repeat_on">Erre és minden további hónapra érvényes, amíg meg nem változtatod.</string>
+    <string name="feature_budgets_ui_repeat_off">Csak erre a hónapra érvényes.</string>
+    <string name="feature_budgets_ui_scope_title">Az új keret érvényessége</string>
+    <string name="feature_budgets_ui_scope_from">%1$s és utána</string>
+    <string name="feature_budgets_ui_scope_from_body">A korábbi hónapok megtartják az előző keretet.</string>
+    <string name="feature_budgets_ui_scope_only">Csak %1$s</string>
+    <string name="feature_budgets_ui_scope_only_body">A következő hónapok visszatérnek az ismétlődő kerethez.</string>
+    <string name="feature_budgets_ui_scope_all">Minden hónap</string>
+    <string name="feature_budgets_ui_scope_all_body">Magát az ismétlődő költségkeretet módosítja, a korábbi hónapokkal együtt.</string>
+    <string name="feature_budgets_ui_delete">Költségkeret törlése</string>
+    <string name="feature_budgets_ui_delete_title">Törlöd a költségkeretet?</string>
+    <string name="feature_budgets_ui_delete_body">A(z) „%1$s” költségkerete törlődik. A meglévő tranzakciókat ez nem érinti.</string>
+    <string name="feature_budgets_ui_delete_recurring_body">A(z) „%1$s” ismétlődő költségkerete törlődik, és egyik hónapra sem lesz érvényes. A meglévő tranzakciókat ez nem érinti.</string>
+    <string name="feature_budgets_ui_category_fixed">A költségkeret kategóriája nem módosítható. Másik kategóriához töröld ezt a keretet, és hozz létre újat.</string>
+    <string name="feature_budgets_ui_category_taken">Az ebben a hónapban már költségvetéssel rendelkező kategóriák nem szerepelnek a listában. Módosításhoz szerkessze a költségvetését.</string>
+    <string name="feature_budgets_ui_copy_from">Másolás egy korábbi hónapból</string>
+    <string name="feature_budgets_ui_copy_from_title">Másolás innen: %1$s</string>
+    <string name="feature_budgets_ui_copy_none">Annak a hónapnak nincs másolható költségvetése</string>
+</resources>

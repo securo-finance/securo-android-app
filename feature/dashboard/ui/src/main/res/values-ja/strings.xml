@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">ダッシュボード</string>
+    <string name="feature_dashboard_ui_updated_now">たった今更新</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="other">%d 分前に更新</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">%1$s に更新</string>
+    <string name="feature_dashboard_ui_income">収入</string>
+    <string name="feature_dashboard_ui_expenses">支出</string>
+    <string name="feature_dashboard_ui_vs_last_month">先月比 %1$s</string>
+    <string name="feature_dashboard_ui_no_last_month">先月の比較データはありません</string>
+    <string name="feature_dashboard_ui_spending_by_category">カテゴリ別の支出</string>
+    <string name="feature_dashboard_ui_no_spending">今月の支出はありません。</string>
+    <string name="feature_dashboard_ui_other">その他</string>
+    <string name="feature_dashboard_ui_total">合計</string>
+    <string name="feature_dashboard_ui_trend">収入と支出 (過去 6 か月)</string>
+    <string name="feature_dashboard_ui_trend_note">今月は保留中と将来日付の取引も含みます。</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">過去 6 か月の月ごとの収入と支出</string>
+    <string name="feature_dashboard_ui_upcoming">今月の予定</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="other">カテゴリのない取引が %d 件あります</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">オフラインです。最後に保存したデータを表示しています。</string>
+    <string name="feature_dashboard_ui_error_certificate">サーバー証明書が信頼されていません。</string>
+    <string name="feature_dashboard_ui_error_server">サーバーがダッシュボードを読み込めませんでした。</string>
+    <string name="feature_dashboard_ui_budgets_title">予算のあるカテゴリでの支出</string>
+    <string name="feature_dashboard_ui_budgets_of">/ %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">残り %1$s</string>
+    <string name="feature_dashboard_ui_budgets_over">%1$s 超過</string>
+    <string name="feature_dashboard_ui_budgets_used">%1$s 使用</string>
+    <string name="feature_dashboard_ui_budgets_expected">月末までの見込み: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="other">%d 件が予算超過</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="other">%d 件が上限間近</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">取引を追加</string>
+    <string name="feature_dashboard_ui_view_calendar">カレンダー</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">すべてのカテゴリ</string>
+    <string name="feature_dashboard_ui_calendar_filters">フィルター</string>
+    <string name="feature_dashboard_ui_calendar_type">種類</string>
+    <string name="feature_dashboard_ui_calendar_all_types">すべての種類</string>
+    <string name="feature_dashboard_ui_calendar_category">カテゴリ</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">支出</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">収入</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">自分の口座間の振替はここには表示されません。</string>
+    <string name="feature_dashboard_ui_calendar_transactions">今月</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">月全体を表示</string>
+    <string name="feature_dashboard_ui_calendar_empty">今月は何もありません。</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="other">%1$d 件の取引</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">全画面で開く</string>
+    <string name="feature_dashboard_ui_chart_empty">今月は表示するものがありません。</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">区分をタップすると取引が表示されます。</string>
+    <string name="feature_dashboard_ui_chart_slice_none">この区分の取引はまだこの端末にありません。</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="other">%1$d 件の取引</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">概要</string>
+    <string name="feature_dashboard_ui_total_balance">合計残高</string>
+    <string name="feature_dashboard_ui_savings_rate">貯蓄率</string>
+    <string name="feature_dashboard_ui_by_currency">通貨別: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">純額 %1$s(受け取る予定の %2$s を含む)</string>
+    <string name="feature_dashboard_ui_net_you_owe">純額 %1$s(支払う予定の %2$s を差し引き)</string>
+    <string name="feature_dashboard_ui_assets">資産</string>
+    <string name="feature_dashboard_ui_spend_projection">このペースだと、月末までに %1$s を使う見込みです</string>
+    <string name="feature_dashboard_ui_this_month">今月へ移動</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">すべて選択</string>
+    <string name="feature_dashboard_ui_delete">削除</string>
+    <string name="feature_dashboard_ui_delete_body">振替は反対側も、取引はその手数料も一緒に削除されます。分割払いの他の回は残ります。</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="other">%1$d 件選択中</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="other">%1$d 件の取引を削除しますか？</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="other">%1$d 件の取引を削除しました</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">現金</string>
+    <string name="feature_dashboard_ui_investments">投資</string>
+    <string name="feature_dashboard_ui_set_category">カテゴリを設定</string>
+    <string name="feature_dashboard_ui_category_search">カテゴリを検索</string>
+    <string name="feature_dashboard_ui_category_none">カテゴリはまだありません</string>
+    <string name="feature_dashboard_ui_categorize_skipped">この取引はここでは分類できません。</string>
+</resources>

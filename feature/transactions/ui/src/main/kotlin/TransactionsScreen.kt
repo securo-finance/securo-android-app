@@ -1,0 +1,394 @@
+package com.usesecuro.feature.transactions.ui
+
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.DisposableEffect
+import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.Crossfade
+import com.usesecuro.core.ui.transition.selectionExit
+import com.usesecuro.core.ui.transition.selectionEnter
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
+import com.usesecuro.core.designsystem.component.listSidePadding
+import com.usesecuro.core.designsystem.component.listColumns
+import com.usesecuro.core.designsystem.component.listColumnGap
+import com.usesecuro.core.designsystem.component.fullLineItem
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.runtime.setValue
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import androidx.compose.material3.MaterialTheme
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.usesecuro.core.designsystem.component.SecuroExtendedFab
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usesecuro.core.designsystem.component.floatingNavBarPadding
+import com.usesecuro.core.designsystem.component.ShimmerList
+import com.usesecuro.core.ui.month.MonthPager
+import com.usesecuro.feature.rules.navigation.RuleFromTransaction
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
+import com.usesecuro.feature.transactions.ui.editor.toRuleSource
+import kotlinx.datetime.LocalDate
+
+@Composable
+internal fun TransactionsRoute(
+    onOpenEditor: (TransactionEditorKey) -> Unit,
+    modifier: Modifier = Modifier,
+    initialMonth: LocalDate? = null,
+    initialFilters: TransactionFilters? = null,
+    onBack: (() -> Unit)? = null,
+    showTopBar: Boolean = true,
+    parentPagerMoving: Boolean = false,
+    onCreateRule: ((RuleFromTransaction) -> Unit)? = null,
+    onSelectingChange: (Boolean) -> Unit = {},
+    onSelectionBar: ((@Composable () -> Unit)?) -> Unit = {},
+    hostShowsSelectionBar: Boolean = false,
+    viewModel: TransactionsViewModel = hiltViewModel(),
+) {
+    LaunchedEffect(viewModel) {
+        if (initialMonth != null) viewModel.applyInitial(
+            initialMonth,
+            initialFilters ?: TransactionFilters()
+        )
+    }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val exportLauncher = rememberExportLauncher(viewModel::exportSelected)
+    // A plain CSV is saved wherever the user chooses: warn before writing it (SECURITY_PENDING #G).
+    var confirmExport by rememberSaveable { mutableStateOf(false) }
+    // A host showing this list under its own bar swaps that bar (and its tabs) for the selection bar.
+    val selecting = uiState.selection.isSelecting && LocalWorkspaceAccess.current.canWrite
+    LaunchedEffect(selecting) { onSelectingChange(selecting) }
+    val selection = remember(onCreateRule, exportLauncher) {
+        SelectionActions(
+            onToggle = viewModel::toggleSelection,
+            onSelectAll = {
+                viewModel.uiState.value.presentation?.let { shown ->
+                    viewModel.selectAll(shown.days.flatMap { it.transactions })
+                }
+            },
+            onClear = viewModel::clearSelection,
+            onSetCategory = viewModel::setCategory,
+            onAddTags = viewModel::addTags,
+            onRemoveTags = viewModel::removeTags,
+            onMarkPosted = viewModel::markPosted,
+            onDelete = viewModel::deleteSelected,
+            onAddToGroup = viewModel::addToGroup,
+            onLinkTransfer = viewModel::linkAsTransfer,
+            onLinkWith = viewModel::linkWith,
+            onCreateCounterpart = viewModel::createCounterpart,
+            onExport = { confirmExport = true },
+            // A rule from the one selected row; the selection ends as the editor opens.
+            onCreateRule = onCreateRule?.let { open ->
+                { transaction ->
+                    viewModel.clearSelection()
+                    open(transaction.toRuleSource())
+                }
+            },
+            onDismissOutcome = viewModel::dismissBulkOutcome,
+        )
+    }
+    // A host with its own title bar shows the selection bar in that bar's place (cross-faded, so
+    // nothing below moves); the bar reads the latest state each time it's drawn.
+    val latest = rememberUpdatedState(uiState)
+    val selectionBar: @Composable () -> Unit = remember(selection) {
+        {
+            TransactionsSelectionBar(
+                selection = latest.value.selection,
+                categories = latest.value.categoryOptions,
+                actions = selection,
+                groups = latest.value.groupOptions,
+            )
+        }
+    }
+    val reportBar by rememberUpdatedState(onSelectionBar)
+    DisposableEffect(selectionBar, hostShowsSelectionBar) {
+        if (hostShowsSelectionBar) reportBar(selectionBar)
+        onDispose { reportBar(null) }
+    }
+    TransactionsScreen(
+        uiState = uiState,
+        onSelectMonth = viewModel::selectMonth,
+        onFiltersChange = viewModel::onFiltersChange,
+        onClearFilters = viewModel::clearFilters,
+        onMarkAllReviewed = viewModel::markAllReviewed,
+        onRefresh = { viewModel.refresh(showProgress = true) },
+        onRetry = { viewModel.refresh() },
+        onDismissError = viewModel::dismissError,
+        onDiscard = viewModel::discardLocalChanges,
+        onOpenEditor = onOpenEditor,
+        onBack = onBack,
+        showTopBar = showTopBar,
+        parentPagerMoving = parentPagerMoving,
+        selection = selection,
+        modifier = modifier,
+        hostShowsSelectionBar = hostShowsSelectionBar,
+    )
+    if (confirmExport) {
+        CsvExportWarningDialog(
+            onConfirm = {
+                confirmExport = false
+                exportLauncher()
+            },
+            onDismiss = { confirmExport = false },
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun TransactionsScreen(
+    uiState: TransactionsUiState,
+    onSelectMonth: (LocalDate) -> Unit,
+    onFiltersChange: (TransactionFilters) -> Unit,
+    onClearFilters: () -> Unit,
+    onRefresh: () -> Unit,
+    onDismissError: () -> Unit,
+    onDiscard: (String) -> Unit,
+    onOpenEditor: (TransactionEditorKey) -> Unit,
+    modifier: Modifier = Modifier,
+    onMarkAllReviewed: () -> Unit = {},
+    onRetry: () -> Unit = onRefresh,
+    onBack: (() -> Unit)? = null,
+    showTopBar: Boolean = true,
+    parentPagerMoving: Boolean = false,
+    selection: SelectionActions = SelectionActions(),
+    hostShowsSelectionBar: Boolean = false,
+) {
+    val dims = MaterialTheme.dims
+    val snackbarHostState = remember { SnackbarHostState() }
+    val errorText = uiState.error?.takeIf { uiState.fetchedAtEpochMillis != null }
+        ?.let { stringResource(it.messageRes) }
+    LaunchedEffect(errorText) {
+        if (errorText != null) {
+            snackbarHostState.showSnackbar(errorText)
+            onDismissError()
+        }
+    }
+    val outcomeText = uiState.selection.outcome?.let { bulkOutcomeMessage(it) }
+    LaunchedEffect(outcomeText) {
+        if (outcomeText != null) {
+            snackbarHostState.showSnackbar(outcomeText)
+            selection.onDismissOutcome()
+        }
+    }
+    // Viewers can't change transactions, so there's no multi-select.
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val selecting = uiState.selection.isSelecting && canWrite
+    BackHandler(enabled = selecting, onBack = selection.onClear)
+    // "Select all": on when every row of the month that can be selected is (shared rows can't).
+    val allState = remember(uiState.presentation, uiState.selection.selected) {
+        val ids = uiState.presentation?.days.orEmpty()
+            .flatMap { day -> day.transactions.filterNot { it.isShared }.map { it.id } }
+        val chosen = ids.count { it in uiState.selection.selected }
+        when {
+            ids.isNotEmpty() && chosen == ids.size -> ToggleableState.On
+            chosen > 0 -> ToggleableState.Indeterminate
+            else -> ToggleableState.Off
+        }
+    }
+
+    Scaffold(
+        modifier = modifier,
+        // Embedded under a host's own bar, which already handles the system bars.
+        contentWindowInsets = if (showTopBar) ScaffoldDefaults.contentWindowInsets else WindowInsets(
+            0
+        ),
+        topBar = {
+            when {
+                // The host shows the selection bar in its own bar's place.
+                hostShowsSelectionBar -> Unit
+                // The title bar and the selection bar have the same height: they cross-fade in
+                // place, so nothing below moves.
+                showTopBar -> Crossfade(
+                    targetState = selecting,
+                    animationSpec = tween(SELECTION_TRANSITION_MILLIS),
+                    label = "transactionsTopBar",
+                ) { showSelection ->
+                    if (showSelection) {
+                        TransactionsSelectionBar(
+                            selection = uiState.selection,
+                            categories = uiState.categoryOptions,
+                            actions = selection,
+                            groups = uiState.groupOptions,
+                        )
+                    } else {
+                        SecuroTopAppBar(
+                            title = stringResource(R.string.feature_transactions_ui_title),
+                            onBack = onBack
+                        )
+                    }
+                }
+                // Embedded with no bar above it: the selection bar slides in over the list.
+                else -> AnimatedVisibility(
+                    visible = selecting,
+                    enter = selectionEnter(),
+                    exit = selectionExit()
+                ) {
+                    TransactionsSelectionBar(
+                        selection = uiState.selection,
+                        categories = uiState.categoryOptions,
+                        actions = selection,
+                        groups = uiState.groupOptions,
+                        // Under a host's bar, which already sits below the status bar.
+                        windowInsets = WindowInsets(0),
+                    )
+                }
+            }
+        },
+        floatingActionButton = {
+            if (canWrite && !selecting) {
+                SecuroExtendedFab(
+                    modifier = Modifier.floatingNavBarPadding(),
+                    onClick = { onOpenEditor(TransactionEditorKey(accountId = uiState.filters.accountId)) },
+                    text = stringResource(R.string.feature_transactions_ui_add),
+                )
+            }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+    ) { padding ->
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            // Months are pages, as on the Dashboard: a swipe changes the month; the strip follows it.
+            MonthPager(
+                month = uiState.month,
+                lastMonth = if (SHOW_FUTURE_MONTHS) uiState.lastMonth else uiState.currentMonth,
+                onMonthChange = onSelectMonth,
+                modifier = Modifier.weight(1f),
+                // While selecting, the months stay put: the strip is hidden and swipes are off.
+                parentPagerMoving = parentPagerMoving || selecting,
+                // The month strip over the filters; while selecting, "Select all" in the same space.
+                header = { months, shown, show ->
+                    TransactionsHeader(
+                        selecting = selecting,
+                        allState = allState,
+                        onToggleAll = {
+                            if (allState == ToggleableState.On) selection.onClear() else selection.onSelectAll()
+                        },
+                    ) {
+                        MonthHeader(months, shown, uiState.month, uiState.currentMonth, show)
+                        FilterBar(uiState, onFiltersChange, onClearFilters, onMarkAllReviewed)
+                    }
+                },
+            ) {
+                PullToRefreshBox(
+                    isRefreshing = uiState.isRefreshing,
+                    onRefresh = onRefresh,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    val presentation = uiState.presentation
+                    // Each day's heading across the width, its transactions under it in one column,
+                    // or two on wide windows.
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        val columns = dims.listColumns(maxWidth)
+                        val side = dims.listSidePadding(maxWidth, columns)
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(columns),
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(
+                                start = side,
+                                end = side,
+                                bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
+                            ),
+                            horizontalArrangement = Arrangement.spacedBy(dims.listColumnGap(columns)),
+                        ) {
+                            when {
+                                presentation == null -> fullLineItem(key = TransactionsScreenKeys.LOADING.key) {
+                                    ShimmerList()
+                                }
+                                // Nothing saved for this month and it could not be downloaded.
+                                uiState.fetchedAtEpochMillis == null && presentation.monthCount == 0 && uiState.error != null -> fullLineItem(
+                                    key = TransactionsScreenKeys.OFFLINE.key
+                                ) {
+                                    MessageState(
+                                        title = R.string.feature_transactions_ui_not_cached_title,
+                                        body = uiState.error.messageRes,
+                                        action = R.string.feature_transactions_ui_retry,
+                                        onAction = onRetry,
+                                    )
+                                }
+
+                                presentation.monthCount == 0 && !uiState.isLoading -> fullLineItem(
+                                    key = TransactionsScreenKeys.EMPTY.key
+                                ) {
+                                    MessageState(
+                                        R.string.feature_transactions_ui_empty_title,
+                                        R.string.feature_transactions_ui_empty_body
+                                    )
+                                }
+
+                                presentation.count == 0 && presentation.monthCount > 0 -> fullLineItem(
+                                    key = TransactionsScreenKeys.NO_MATCH.key
+                                ) {
+                                    MessageState(
+                                        title = R.string.feature_transactions_ui_no_match_title,
+                                        body = R.string.feature_transactions_ui_no_match_body,
+                                        action = R.string.feature_transactions_ui_clear_filters,
+                                        onAction = onClearFilters,
+                                    )
+                                }
+
+                                else -> {
+                                    presentation.days.forEach { day ->
+                                        stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
+                                        items(day.transactions, key = { it.id }) { transaction ->
+                                            val selected =
+                                                selecting && transaction.id in uiState.selection.selected
+                                            TransactionRow(
+                                                transaction = transaction,
+                                                onClick = {
+                                                    when {
+                                                        !selecting -> onOpenEditor(
+                                                            TransactionEditorKey(
+                                                                transactionId = transaction.id
+                                                            )
+                                                        )
+
+                                                        !transaction.isShared -> selection.onToggle(
+                                                            transaction
+                                                        )
+                                                    }
+                                                },
+                                                onDiscard = { onDiscard(transaction.id) },
+                                                selecting = selecting,
+                                                selected = selected,
+                                                onLongClick = { selection.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared },
+                                                asCard = columns > 1,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

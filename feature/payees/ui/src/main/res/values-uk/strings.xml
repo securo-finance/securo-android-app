@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Отримувачі</string>
+    <string name="feature_payees_ui_add">Додати отримувача</string>
+    <string name="feature_payees_ui_search">Пошук отримувачів</string>
+    <string name="feature_payees_ui_clear_search">Очистити пошук</string>
+    <string name="feature_payees_ui_filter_all">Усі</string>
+    <string name="feature_payees_ui_favorites">Обрані</string>
+    <string name="feature_payees_ui_people">Люди</string>
+    <string name="feature_payees_ui_companies">Компанії</string>
+    <string name="feature_payees_ui_sort">Сортувати за</string>
+    <string name="feature_payees_ui_sort_name">Назвою</string>
+    <string name="feature_payees_ui_sort_transactions">Кількістю операцій</string>
+    <string name="feature_payees_ui_empty">Отримувачів ще немає. Вони з’являються, коли ви категоризуєте операції, або додайте самі.</string>
+    <string name="feature_payees_ui_no_match">Немає відповідних отримувачів.</string>
+    <string name="feature_payees_ui_search_no_match">Немає отримувачів, що відповідають «%1$s».</string>
+    <string name="feature_payees_ui_favorite">Додати до обраних</string>
+    <string name="feature_payees_ui_unfavorite">Вилучити з обраних</string>
+    <string name="feature_payees_ui_select">Вибрати</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">Вибрано: %1$d</item>
+        <item quantity="few">Вибрано: %1$d</item>
+        <item quantity="many">Вибрано: %1$d</item>
+        <item quantity="other">Вибрано: %1$d</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d операція</item>
+        <item quantity="few">%1$d операції</item>
+        <item quantity="many">%1$d операцій</item>
+        <item quantity="other">%1$d операції</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d отримувач</item>
+        <item quantity="few">%1$d отримувачі</item>
+        <item quantity="many">%1$d отримувачів</item>
+        <item quantity="other">%1$d отримувача</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Об’єднати</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Об’єднати отримувачів: %1$d</item>
+        <item quantity="few">Об’єднати отримувачів: %1$d</item>
+        <item quantity="many">Об’єднати отримувачів: %1$d</item>
+        <item quantity="other">Об’єднати отримувачів: %1$d</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Усі операції інших отримувачів перейдуть до того, якого ви залишите, а інших буде видалено.</string>
+    <string name="feature_payees_ui_merge_keep">Залишити</string>
+    <string name="feature_payees_ui_merge_into">Об’єднати в %1$s</string>
+    <string name="feature_payees_ui_merged">Об’єднано: %1$s · переміщено: %2$s</string>
+    <string name="feature_payees_ui_delete">Видалити</string>
+    <string name="feature_payees_ui_cancel">Скасувати</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Видалити %1$d отримувача?</item>
+        <item quantity="few">Видалити отримувачів (%1$d)?</item>
+        <item quantity="many">Видалити отримувачів (%1$d)?</item>
+        <item quantity="other">Видалити отримувачів (%1$d)?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Їхні операції залишаться, але без отримувача. Отримувачів із рахунками-фактурами видалити не можна: натомість об’єднайте їх.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Видалено отримувачів: %1$d</item>
+        <item quantity="few">Видалено отримувачів: %1$d</item>
+        <item quantity="many">Видалено отримувачів: %1$d</item>
+        <item quantity="other">Видалено отримувачів: %1$d</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Особа</string>
+    <string name="feature_payees_ui_type_company">Компанія</string>
+    <string name="feature_payees_ui_type_unknown">Не вказано</string>
+    <string name="feature_payees_ui_edit">Редагувати</string>
+    <string name="feature_payees_ui_from_sync">Із синхронізації з банком</string>
+    <string name="feature_payees_ui_from_import">З імпорту</string>
+    <string name="feature_payees_ui_spent">Витрачено</string>
+    <string name="feature_payees_ui_received">Отримано</string>
+    <string name="feature_payees_ui_transactions">Операції</string>
+    <string name="feature_payees_ui_last">Остання операція</string>
+    <string name="feature_payees_ui_top_category">Найчастіша категорія</string>
+    <string name="feature_payees_ui_recent">Останні операції</string>
+    <string name="feature_payees_ui_needs_connection">Для підсумків і останніх операцій потрібне з’єднання з сервером.</string>
+    <string name="feature_payees_ui_loading">Завантаження…</string>
+    <string name="feature_payees_ui_no_transactions">Операцій із цим отримувачем ще немає.</string>
+    <string name="feature_payees_ui_notes">Нотатки</string>
+    <string name="feature_payees_ui_new_title">Новий отримувач</string>
+    <string name="feature_payees_ui_edit_title">Редагувати отримувача</string>
+    <string name="feature_payees_ui_name">Назва</string>
+    <string name="feature_payees_ui_error_name">Введіть назву</string>
+    <string name="feature_payees_ui_type">Тип</string>
+    <string name="feature_payees_ui_save">Зберегти</string>
+    <string name="feature_payees_ui_error_offline">Не вдається зв’язатися з сервером. Для змін в отримувачах потрібне з’єднання.</string>
+    <string name="feature_payees_ui_error_certificate">Сертифікат вашого сервера не є довіреним.</string>
+    <string name="feature_payees_ui_error_read_only">Ваша роль не дозволяє змінювати отримувачів.</string>
+    <string name="feature_payees_ui_error_invoices">Він має рахунки-фактури, тому Securo його залишив. Натомість об’єднайте його з іншим отримувачем.</string>
+    <string name="feature_payees_ui_error_duplicate">Одержувач із такою назвою вже існує</string>
+    <string name="feature_payees_ui_error_server">Серверу не вдалося зберегти зміну. Спробуйте пізніше.</string>
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Payees</string>
+    <string name="feature_payees_ui_add">Add payee</string>
+    <string name="feature_payees_ui_search">Search payees</string>
+    <string name="feature_payees_ui_clear_search">Clear search</string>
+    <string name="feature_payees_ui_filter_all">All</string>
+    <string name="feature_payees_ui_favorites">Favorites</string>
+    <string name="feature_payees_ui_people">People</string>
+    <string name="feature_payees_ui_companies">Companies</string>
+    <string name="feature_payees_ui_sort">Sort by</string>
+    <string name="feature_payees_ui_sort_name">Name</string>
+    <string name="feature_payees_ui_sort_transactions">Most transactions</string>
+    <string name="feature_payees_ui_empty">No payees yet. They appear as you categorize transactions, or add one.</string>
+    <string name="feature_payees_ui_no_match">No payees match.</string>
+    <string name="feature_payees_ui_search_no_match">No payees match “%1$s”.</string>
+    <string name="feature_payees_ui_favorite">Add to favorites</string>
+    <string name="feature_payees_ui_unfavorite">Remove from favorites</string>
+    <string name="feature_payees_ui_select">Select</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transaction</item>
+        <item quantity="other">%1$d transactions</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d payee</item>
+        <item quantity="other">%1$d payees</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Merge</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Merge %1$d payee</item>
+        <item quantity="other">Merge %1$d payees</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Every transaction of the others moves to the payee you keep, and the others are deleted.</string>
+    <string name="feature_payees_ui_merge_keep">Keep</string>
+    <string name="feature_payees_ui_merge_into">Merge into %1$s</string>
+    <string name="feature_payees_ui_merged">Merged %1$s · %2$s moved</string>
+    <string name="feature_payees_ui_delete">Delete</string>
+    <string name="feature_payees_ui_cancel">Cancel</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Delete payee?</item>
+        <item quantity="other">Delete %1$d payees?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Their transactions stay, without a payee. Payees with invoices can’t be deleted: merge them instead.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Payee deleted</item>
+        <item quantity="other">%1$d payees deleted</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Person</string>
+    <string name="feature_payees_ui_type_company">Company</string>
+    <string name="feature_payees_ui_type_unknown">Not specified</string>
+    <string name="feature_payees_ui_edit">Edit</string>
+    <string name="feature_payees_ui_from_sync">From bank sync</string>
+    <string name="feature_payees_ui_from_import">From an import</string>
+    <string name="feature_payees_ui_spent">Spent</string>
+    <string name="feature_payees_ui_received">Received</string>
+    <string name="feature_payees_ui_transactions">Transactions</string>
+    <string name="feature_payees_ui_last">Last transaction</string>
+    <string name="feature_payees_ui_top_category">Most used category</string>
+    <string name="feature_payees_ui_recent">Recent transactions</string>
+    <string name="feature_payees_ui_needs_connection">Totals and recent transactions need a connection to your server.</string>
+    <string name="feature_payees_ui_loading">Loading…</string>
+    <string name="feature_payees_ui_no_transactions">No transactions with this payee yet.</string>
+    <string name="feature_payees_ui_notes">Notes</string>
+    <string name="feature_payees_ui_new_title">New payee</string>
+    <string name="feature_payees_ui_edit_title">Edit payee</string>
+    <string name="feature_payees_ui_name">Name</string>
+    <string name="feature_payees_ui_error_name">Enter a name</string>
+    <string name="feature_payees_ui_type">Type</string>
+    <string name="feature_payees_ui_save">Save</string>
+    <string name="feature_payees_ui_error_offline">Can’t reach your server. Changes to payees need a connection.</string>
+    <string name="feature_payees_ui_error_certificate">Your server’s certificate isn’t trusted.</string>
+    <string name="feature_payees_ui_error_read_only">Your role can’t change payees.</string>
+    <string name="feature_payees_ui_error_invoices">It has invoices, so Securo kept it. Merge it into another payee instead.</string>
+    <string name="feature_payees_ui_error_duplicate">A payee with this name already exists</string>
+    <string name="feature_payees_ui_error_server">Your server couldn’t save the change. Try again later.</string>
+</resources>

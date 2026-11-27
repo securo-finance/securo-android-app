@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">डैशबोर्ड</string>
+    <string name="feature_dashboard_ui_updated_now">अभी-अभी अपडेट हुआ</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">%d मिनट पहले अपडेट हुआ</item>
+        <item quantity="other">%d मिनट पहले अपडेट हुआ</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">%1$s को अपडेट हुआ</string>
+    <string name="feature_dashboard_ui_income">आय</string>
+    <string name="feature_dashboard_ui_expenses">खर्च</string>
+    <string name="feature_dashboard_ui_vs_last_month">पिछले महीने की तुलना में %1$s</string>
+    <string name="feature_dashboard_ui_no_last_month">तुलना के लिए पिछले महीने का कुछ नहीं है</string>
+    <string name="feature_dashboard_ui_spending_by_category">श्रेणी के अनुसार खर्च</string>
+    <string name="feature_dashboard_ui_no_spending">इस महीने कोई खर्च नहीं।</string>
+    <string name="feature_dashboard_ui_other">अन्य</string>
+    <string name="feature_dashboard_ui_total">कुल</string>
+    <string name="feature_dashboard_ui_trend">आय और खर्च, पिछले 6 महीने</string>
+    <string name="feature_dashboard_ui_trend_note">इस महीने में लंबित और आगे की तारीख वाले लेन-देन भी गिने जाते हैं।</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">पिछले 6 महीनों की हर महीने की आय और खर्च</string>
+    <string name="feature_dashboard_ui_upcoming">इस महीने आने वाले</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d लेन-देन की कोई श्रेणी नहीं है</item>
+        <item quantity="other">%d लेन-देन की कोई श्रेणी नहीं है</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">आप ऑफ़लाइन हैं। आख़िरी सेव किया गया डेटा दिखाया जा रहा है।</string>
+    <string name="feature_dashboard_ui_error_certificate">सर्वर सर्टिफ़िकेट भरोसेमंद नहीं है।</string>
+    <string name="feature_dashboard_ui_error_server">सर्वर डैशबोर्ड लोड नहीं कर सका।</string>
+    <string name="feature_dashboard_ui_budgets_title">बजट वाली श्रेणियों में खर्च</string>
+    <string name="feature_dashboard_ui_budgets_of">%1$s में से</string>
+    <string name="feature_dashboard_ui_budgets_left">%1$s बाकी</string>
+    <string name="feature_dashboard_ui_budgets_over">%1$s ज़्यादा</string>
+    <string name="feature_dashboard_ui_budgets_used">%1$s इस्तेमाल हुआ</string>
+    <string name="feature_dashboard_ui_budgets_expected">महीने के अंत तक अनुमानित: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d बजट से ज़्यादा</item>
+        <item quantity="other">%d बजट से ज़्यादा</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d सीमा के करीब</item>
+        <item quantity="other">%d सीमा के करीब</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">लेन-देन जोड़ें</string>
+    <string name="feature_dashboard_ui_view_calendar">कैलेंडर</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">सभी श्रेणियाँ</string>
+    <string name="feature_dashboard_ui_calendar_filters">फ़िल्टर</string>
+    <string name="feature_dashboard_ui_calendar_type">प्रकार</string>
+    <string name="feature_dashboard_ui_calendar_all_types">सभी प्रकार</string>
+    <string name="feature_dashboard_ui_calendar_category">श्रेणी</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">खर्च</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">आय</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">आपके खातों के बीच के ट्रांसफ़र यहाँ नहीं दिखते।</string>
+    <string name="feature_dashboard_ui_calendar_transactions">इस महीने</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">पूरा महीना दिखाएँ</string>
+    <string name="feature_dashboard_ui_calendar_empty">इस महीने यहाँ कुछ नहीं है।</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d लेन-देन</item>
+        <item quantity="other">%1$d लेन-देन</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">फ़ुल स्क्रीन में खोलें</string>
+    <string name="feature_dashboard_ui_chart_empty">इस महीने दिखाने के लिए कुछ नहीं है।</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">किसी हिस्से पर टैप करके उसके लेन-देन देखें।</string>
+    <string name="feature_dashboard_ui_chart_slice_none">इसका कोई भी लेन-देन अभी इस डिवाइस पर नहीं है।</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d लेन-देन</item>
+        <item quantity="other">%1$d लेन-देन</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">सारांश</string>
+    <string name="feature_dashboard_ui_total_balance">कुल शेष</string>
+    <string name="feature_dashboard_ui_savings_rate">बचत दर</string>
+    <string name="feature_dashboard_ui_by_currency">मुद्रा के अनुसार: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">शुद्ध %1$s, जिसमें आपको मिलने वाले %2$s शामिल हैं</string>
+    <string name="feature_dashboard_ui_net_you_owe">शुद्ध %1$s, आपको %2$s चुकाने हैं</string>
+    <string name="feature_dashboard_ui_assets">संपत्तियाँ</string>
+    <string name="feature_dashboard_ui_spend_projection">इसी रफ़्तार से, आप महीने के अंत तक %1$s खर्च करेंगे</string>
+    <string name="feature_dashboard_ui_this_month">इस महीने पर जाएँ</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">सभी चुनें</string>
+    <string name="feature_dashboard_ui_delete">हटाएँ</string>
+    <string name="feature_dashboard_ui_delete_body">स्थानांतरण अपने दूसरे हिस्से के साथ हटता है, और लेन-देन अपने शुल्क के साथ। शृंखला की बाकी किस्तें रहती हैं।</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">%1$d चुना गया</item>
+        <item quantity="other">%1$d चुने गए</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">%1$d लेन-देन हटाएँ?</item>
+        <item quantity="other">%1$d लेन-देन हटाएँ?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">%1$d लेन-देन हटाया गया</item>
+        <item quantity="other">%1$d लेन-देन हटाए गए</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">नकद</string>
+    <string name="feature_dashboard_ui_investments">निवेश</string>
+    <string name="feature_dashboard_ui_set_category">श्रेणी सेट करें</string>
+    <string name="feature_dashboard_ui_category_search">श्रेणियाँ खोजें</string>
+    <string name="feature_dashboard_ui_category_none">अभी तक कोई श्रेणी नहीं</string>
+    <string name="feature_dashboard_ui_categorize_skipped">इस लेन-देन को यहाँ श्रेणीबद्ध नहीं किया जा सकता।</string>
+</resources>

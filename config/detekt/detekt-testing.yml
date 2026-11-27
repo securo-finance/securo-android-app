@@ -1,0 +1,4 @@
+# Testing modules: fakes are test data, so raw values are allowed (unused imports are still checked).
+style:
+  MagicNumber:
+    active: false

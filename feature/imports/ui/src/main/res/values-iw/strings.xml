@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_imports_ui_title">ייבוא דף חשבון</string>
+    <string name="feature_imports_ui_intro">ייבוא תנועות מדף חשבון שהבנק נותן לכם: CSV, OFX, QFX, QIF או CAMT (XML). Securo קורא את הקובץ, אתם בודקים את השורות, והן נוספות לחשבון.</string>
+    <string name="feature_imports_ui_pick">בחירת קובץ</string>
+    <string name="feature_imports_ui_pick_another">בחירת קובץ אחר</string>
+    <string name="feature_imports_ui_template">הורדת תבנית CSV</string>
+    <string name="feature_imports_ui_template_saved">התבנית נשמרה</string>
+    <string name="feature_imports_ui_history">היסטוריית ייבוא</string>
+    <string name="feature_imports_ui_not_allowed">בחרו קובץ CSV, OFX, QFX, QIF או CAMT (XML)</string>
+    <string name="feature_imports_ui_wrong_content">הקובץ לא נראה כמו דף חשבון מהסוג ששמו מציין</string>
+    <string name="feature_imports_ui_reading">Securo קורא את הקובץ…</string>
+    <plurals name="feature_imports_ui_summary">
+        <item quantity="one">%1$d תנועה · %2$s</item>
+        <item quantity="two">%1$d תנועות · %2$s</item>
+        <item quantity="other">%1$d תנועות · %2$s</item>
+    </plurals>
+    <string name="feature_imports_ui_directions">נכנס: %1$d · יצא: %2$d</string>
+    <string name="feature_imports_ui_account">ייבוא לחשבון</string>
+    <string name="feature_imports_ui_account_hint">בחרו את החשבון שאליו שייכות התנועות</string>
+
+    <string name="feature_imports_ui_options">איך לקרוא את הקובץ</string>
+    <string name="feature_imports_ui_date_format">פורמט תאריך</string>
+    <string name="feature_imports_ui_auto_detect">זיהוי אוטומטי</string>
+    <string name="feature_imports_ui_flip">היפוך סימן הסכומים</string>
+    <string name="feature_imports_ui_flip_body">לדפי חשבון שבהם הוצאות מופיעות כמספרים חיוביים</string>
+    <string name="feature_imports_ui_split">עמודות נפרדות לזיכוי ולחיוב</string>
+    <string name="feature_imports_ui_split_body">כשבקובץ יש עמודה אחת להפקדות ועמודה אחרת למשיכות</string>
+    <string name="feature_imports_ui_inflow">עמודת זיכוי</string>
+    <string name="feature_imports_ui_outflow">עמודת חיוב</string>
+    <string name="feature_imports_ui_choose_column">בחירת עמודה</string>
+    <string name="feature_imports_ui_duplicates">דילוג על כפילויות</string>
+    <string name="feature_imports_ui_duplicates_body">משמיט תנועות שכבר קיימות בחשבון</string>
+    <string name="feature_imports_ui_mapping">עמודות</string>
+    <string name="feature_imports_ui_mapping_body">בחרו את העמודה של כל שדה. הזיהוי האוטומטי מסתמך על כותרות ש-Securo מכיר.</string>
+    <string name="feature_imports_ui_mapping_show">מיפוי עמודות</string>
+    <string name="feature_imports_ui_mapping_hide">הסתרת העמודות</string>
+    <string name="feature_imports_ui_mapping_needed">Securo לא הצליח לזהות את העמודות בקובץ. בחרו למטה לפחות את עמודות התאריך, התיאור והסכום.</string>
+    <string name="feature_imports_ui_field_date">תאריך</string>
+    <string name="feature_imports_ui_field_description">תיאור</string>
+    <string name="feature_imports_ui_field_amount">סכום</string>
+    <string name="feature_imports_ui_field_type">סוג (זיכוי או חיוב)</string>
+    <string name="feature_imports_ui_field_category">קטגוריה</string>
+    <string name="feature_imports_ui_field_currency">מטבע</string>
+    <string name="feature_imports_ui_field_fx_rate">שער חליפין</string>
+    <string name="feature_imports_ui_field_payee">מוטב</string>
+    <string name="feature_imports_ui_field_external_id">אסמכתה</string>
+    <string name="feature_imports_ui_field_notes">הערות</string>
+
+    <plurals name="feature_imports_ui_failed_rows">
+        <item quantity="one">%1$d שורה לא נקראה ולא תיכלל.</item>
+        <item quantity="two">%1$d שורות לא נקראו ולא ייכללו.</item>
+        <item quantity="other">%1$d שורות לא נקראו ולא ייכללו.</item>
+    </plurals>
+    <string name="feature_imports_ui_failed_details">הצגת השורות</string>
+    <string name="feature_imports_ui_failed_title">שורות שלא נכללו</string>
+    <string name="feature_imports_ui_failed_line">שורה %1$d</string>
+    <string name="feature_imports_ui_failed_value">ערך: %1$s</string>
+    <string name="feature_imports_ui_reason_invalid_date">התאריך לא בפורמט ש-Securo מזהה</string>
+    <string name="feature_imports_ui_reason_invalid_amount">הסכום אינו מספר</string>
+    <string name="feature_imports_ui_reason_ambiguous_amount">יש סכום גם בזיכוי וגם בחיוב</string>
+    <string name="feature_imports_ui_reason_no_amount">אין סכום לא בזיכוי ולא בחיוב</string>
+    <string name="feature_imports_ui_reason_invalid_fx_rate">שער החליפין אינו מספר</string>
+    <string name="feature_imports_ui_reason_conflicting_amount">הסכומים ברשומה לא תואמים</string>
+    <string name="feature_imports_ui_reason_invalid_direction">לא מצוין אם הכסף נכנס או יצא</string>
+    <string name="feature_imports_ui_reason_other">Securo לא הצליח לקרוא אותה</string>
+    <string name="feature_imports_ui_no_rows">Securo לא מצא תנועות בקובץ הזה.</string>
+
+    <string name="feature_imports_ui_review">תנועות</string>
+    <string name="feature_imports_ui_included_count">לייבוא: %1$d מתוך %2$d</string>
+    <string name="feature_imports_ui_search">חיפוש תנועות</string>
+    <string name="feature_imports_ui_filter_included">נכללות</string>
+    <string name="feature_imports_ui_filter_excluded">לא נכללות</string>
+    <string name="feature_imports_ui_filter_uncategorized">ללא קטגוריה</string>
+    <string name="feature_imports_ui_filter_category">קטגוריה</string>
+    <string name="feature_imports_ui_all_categories">כל הקטגוריות</string>
+    <string name="feature_imports_ui_include_shown">הכללת המוצגות</string>
+    <string name="feature_imports_ui_exclude_shown">השמטת המוצגות</string>
+    <string name="feature_imports_ui_no_match">אין תנועות מתאימות</string>
+    <string name="feature_imports_ui_no_category">ללא קטגוריה</string>
+    <string name="feature_imports_ui_category_title">קטגוריה</string>
+    <string name="feature_imports_ui_category_search">חיפוש קטגוריות</string>
+    <string name="feature_imports_ui_category_no_match">אין קטגוריות מתאימות</string>
+    <string name="feature_imports_ui_include_row">ייבוא %1$s</string>
+    <plurals name="feature_imports_ui_import">
+        <item quantity="one">ייבוא %1$d תנועה</item>
+        <item quantity="two">ייבוא %1$d תנועות</item>
+        <item quantity="other">ייבוא %1$d תנועות</item>
+    </plurals>
+    <string name="feature_imports_ui_importing">מייבאים…</string>
+
+    <string name="feature_imports_ui_done_title">הייבוא הסתיים</string>
+    <plurals name="feature_imports_ui_imported">
+        <item quantity="one">%1$d תנועה יובאה</item>
+        <item quantity="two">%1$d תנועות יובאו</item>
+        <item quantity="other">%1$d תנועות יובאו</item>
+    </plurals>
+    <plurals name="feature_imports_ui_skipped">
+        <item quantity="one">%1$d כפילות דולגה</item>
+        <item quantity="two">%1$d כפילויות דולגו</item>
+        <item quantity="other">%1$d כפילויות דולגו</item>
+    </plurals>
+    <plurals name="feature_imports_ui_excluded">
+        <item quantity="one">%1$d לא נכללה</item>
+        <item quantity="two">%1$d לא נכללו</item>
+        <item quantity="other">%1$d לא נכללו</item>
+    </plurals>
+    <string name="feature_imports_ui_done_sync">הן יופיעו בתנועות שלכם אחרי הסנכרון הבא.</string>
+    <string name="feature_imports_ui_done">סיום</string>
+    <string name="feature_imports_ui_view_history">הצגת ההיסטוריה</string>
+
+    <string name="feature_imports_ui_error_offline">אין חיבור לשרת. ייבוא דף חשבון דורש חיבור.</string>
+    <string name="feature_imports_ui_error_certificate">האישור של השרת לא מהימן</string>
+    <string name="feature_imports_ui_error_server">השרת לא הצליח לבצע את הפעולה. נסו שוב.</string>
+    <string name="feature_imports_ui_error_read_only">אפשר לצפות בסביבת העבודה הזו, אבל לא לשנות אותה</string>
+    <string name="feature_imports_ui_error_not_found">הייבוא כבוי בסביבת העבודה הזו, או שהחשבון או הייבוא כבר לא קיימים</string>
+    <string name="feature_imports_ui_error_rejected">Securo לא הצליח לקרוא את הקובץ הזה</string>
+    <string name="feature_imports_ui_error_too_large">הקובץ גדול יותר ממה שהשרת מקבל</string>
+
+    <string name="feature_imports_ui_history_empty_title">עדיין אין ייבואים</string>
+    <string name="feature_imports_ui_history_empty">דפי חשבון שתייבאו יופיעו כאן, ואפשר יהיה לבטל אותם.</string>
+    <plurals name="feature_imports_ui_history_count">
+        <item quantity="one">%1$d תנועה</item>
+        <item quantity="two">%1$d תנועות</item>
+        <item quantity="other">%1$d תנועות</item>
+    </plurals>
+    <string name="feature_imports_ui_history_no_account">החשבון הוסר</string>
+    <string name="feature_imports_ui_undo">ביטול</string>
+    <string name="feature_imports_ui_undo_title">לבטל את הייבוא הזה?</string>
+    <string name="feature_imports_ui_undo_body">כל התנועות שיובאו מ-„%1$s” יימחקו מ-Securo, יחד עם הקבצים המצורפים שלהן. אי אפשר לשחזר אותן.</string>
+    <string name="feature_imports_ui_undone">הייבוא של „%1$s” בוטל</string>
+    <string name="feature_imports_ui_cancel">ביטול</string>
+    <string name="feature_imports_ui_read_ai">קריאה עם AI</string>
+</resources>

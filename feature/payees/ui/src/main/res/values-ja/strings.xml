@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">支払先</string>
+    <string name="feature_payees_ui_add">支払先を追加</string>
+    <string name="feature_payees_ui_search">支払先を検索</string>
+    <string name="feature_payees_ui_clear_search">検索をクリア</string>
+    <string name="feature_payees_ui_filter_all">すべて</string>
+    <string name="feature_payees_ui_favorites">お気に入り</string>
+    <string name="feature_payees_ui_people">個人</string>
+    <string name="feature_payees_ui_companies">企業</string>
+    <string name="feature_payees_ui_sort">並べ替え</string>
+    <string name="feature_payees_ui_sort_name">名前</string>
+    <string name="feature_payees_ui_sort_transactions">取引が多い順</string>
+    <string name="feature_payees_ui_empty">まだ支払先がありません。取引を分類すると表示されます。追加することもできます。</string>
+    <string name="feature_payees_ui_no_match">一致する支払先はありません。</string>
+    <string name="feature_payees_ui_search_no_match">「%1$s」に一致する支払先はありません。</string>
+    <string name="feature_payees_ui_favorite">お気に入りに追加</string>
+    <string name="feature_payees_ui_unfavorite">お気に入りから削除</string>
+    <string name="feature_payees_ui_select">選択</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="other">%1$d 件選択</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="other">%1$d 件の取引</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="other">%1$d 件の支払先</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">統合</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="other">%1$d 件の支払先を統合</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">他の支払先の取引はすべて残す支払先に移り、他の支払先は削除されます。</string>
+    <string name="feature_payees_ui_merge_keep">残す</string>
+    <string name="feature_payees_ui_merge_into">%1$s に統合</string>
+    <string name="feature_payees_ui_merged">%1$s を統合 · %2$s を移動しました</string>
+    <string name="feature_payees_ui_delete">削除</string>
+    <string name="feature_payees_ui_cancel">キャンセル</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="other">%1$d 件の支払先を削除しますか？</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">取引は支払先なしで残ります。請求書のある支払先は削除できないため、統合してください。</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="other">%1$d 件の支払先を削除しました</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">個人</string>
+    <string name="feature_payees_ui_type_company">企業</string>
+    <string name="feature_payees_ui_type_unknown">指定なし</string>
+    <string name="feature_payees_ui_edit">編集</string>
+    <string name="feature_payees_ui_from_sync">銀行同期から</string>
+    <string name="feature_payees_ui_from_import">インポートから</string>
+    <string name="feature_payees_ui_spent">支出</string>
+    <string name="feature_payees_ui_received">受取</string>
+    <string name="feature_payees_ui_transactions">取引</string>
+    <string name="feature_payees_ui_last">最後の取引</string>
+    <string name="feature_payees_ui_top_category">よく使うカテゴリ</string>
+    <string name="feature_payees_ui_recent">最近の取引</string>
+    <string name="feature_payees_ui_needs_connection">合計と最近の取引にはサーバーへの接続が必要です。</string>
+    <string name="feature_payees_ui_loading">読み込んでいます…</string>
+    <string name="feature_payees_ui_no_transactions">この支払先との取引はまだありません。</string>
+    <string name="feature_payees_ui_notes">メモ</string>
+    <string name="feature_payees_ui_new_title">新しい支払先</string>
+    <string name="feature_payees_ui_edit_title">支払先を編集</string>
+    <string name="feature_payees_ui_name">名前</string>
+    <string name="feature_payees_ui_error_name">名前を入力してください</string>
+    <string name="feature_payees_ui_type">種類</string>
+    <string name="feature_payees_ui_save">保存</string>
+    <string name="feature_payees_ui_error_offline">サーバーに接続できません。支払先の変更には接続が必要です。</string>
+    <string name="feature_payees_ui_error_certificate">サーバーの証明書が信頼されていません。</string>
+    <string name="feature_payees_ui_error_read_only">あなたのロールでは支払先を変更できません。</string>
+    <string name="feature_payees_ui_error_invoices">請求書があるため、Securo は削除しませんでした。代わりに別の支払先に統合してください。</string>
+    <string name="feature_payees_ui_error_duplicate">この名前の支払先はすでにあります</string>
+    <string name="feature_payees_ui_error_server">サーバーで変更を保存できませんでした。後でもう一度お試しください。</string>
+</resources>

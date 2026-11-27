@@ -1,0 +1,42 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+# Build output of every module, not only the root project.
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Local working documents (not part of the repository)
+CLAUDE.md
+CLAUDE2.md
+Securo Android — Product & Technical Specification.md
+PERFORMANCE_IMPROVEMENT.md
+ANDROID_CLEAN_CODE_RULES.md
+SECURITY_PENDING.md
+
+# Kotlin compiler caches.
+.kotlin/
+
+# IDE state (machine-specific).
+.idea/
+
+# Build artifacts and signing material.
+*.apk
+*.aab
+*.jks
+*.keystore
+Kotlin_Development_references.md
+CODE_QUALITY.md
+NAV3_ENTRY_INSTALLERS.md
+
+# Local working rules (not shared)
+DEVELOPMENT_RULES.md

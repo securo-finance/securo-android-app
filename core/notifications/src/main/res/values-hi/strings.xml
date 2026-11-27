@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">बजट अलर्ट</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">जब इस महीने कोई बजट 80% तक पहुँचे या उससे ज़्यादा हो जाए</string>
+    <string name="core_notifications_budget_warning_title">%1$s बजट %2$d%% पर</string>
+    <string name="core_notifications_budget_over_title">%1$s बजट पार हो गया</string>
+    <string name="core_notifications_budget_amounts">इस महीने %2$s में से %1$s खर्च हुए</string>
+    <string name="core_notifications_budget_warning_hidden">आपने इस महीने के बजट का %1$d%% इस्तेमाल कर लिया है।</string>
+    <string name="core_notifications_budget_over_hidden">आपने इस महीने के बजट से ज़्यादा खर्च कर दिया है।</string>
+</resources>

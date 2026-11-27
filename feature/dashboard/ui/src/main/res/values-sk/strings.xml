@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">Nástenka</string>
+    <string name="feature_dashboard_ui_updated_now">Aktualizované práve teraz</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">Aktualizované pred %d minútou</item>
+        <item quantity="few">Aktualizované pred %d minútami</item>
+        <item quantity="many">Aktualizované pred %d minútami</item>
+        <item quantity="other">Aktualizované pred %d minútami</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">Aktualizované %1$s</string>
+    <string name="feature_dashboard_ui_income">Príjmy</string>
+    <string name="feature_dashboard_ui_expenses">Výdavky</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s oproti minulému mesiacu</string>
+    <string name="feature_dashboard_ui_no_last_month">Minulý mesiac nie je s čím porovnať</string>
+    <string name="feature_dashboard_ui_spending_by_category">Výdavky podľa kategórií</string>
+    <string name="feature_dashboard_ui_no_spending">Tento mesiac žiadne výdavky.</string>
+    <string name="feature_dashboard_ui_other">Ostatné</string>
+    <string name="feature_dashboard_ui_total">Spolu</string>
+    <string name="feature_dashboard_ui_trend">Príjmy a výdavky za posledných 6 mesiacov</string>
+    <string name="feature_dashboard_ui_trend_note">Aktuálny mesiac zahŕňa aj čakajúce a budúce transakcie.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">Príjmy a výdavky po mesiacoch za posledných 6 mesiacov</string>
+    <string name="feature_dashboard_ui_upcoming">Tento mesiac ešte príde</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d transakcia nemá kategóriu</item>
+        <item quantity="few">%d transakcie nemajú kategóriu</item>
+        <item quantity="many">%d transakcií nemá kategóriu</item>
+        <item quantity="other">%d transakcií nemá kategóriu</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">Ste offline. Zobrazujú sa naposledy uložené údaje.</string>
+    <string name="feature_dashboard_ui_error_certificate">Certifikát servera nie je dôveryhodný.</string>
+    <string name="feature_dashboard_ui_error_server">Server nedokázal načítať nástenku.</string>
+    <string name="feature_dashboard_ui_budgets_title">Minuté v kategóriách s rozpočtom</string>
+    <string name="feature_dashboard_ui_budgets_of">z %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">Zostáva %1$s</string>
+    <string name="feature_dashboard_ui_budgets_over">Prekročené o %1$s</string>
+    <string name="feature_dashboard_ui_budgets_used">Použité %1$s</string>
+    <string name="feature_dashboard_ui_budgets_expected">Očakávané do konca mesiaca: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d nad rozpočtom</item>
+        <item quantity="few">%d nad rozpočtom</item>
+        <item quantity="many">%d nad rozpočtom</item>
+        <item quantity="other">%d nad rozpočtom</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d blízko limitu</item>
+        <item quantity="few">%d blízko limitu</item>
+        <item quantity="many">%d blízko limitu</item>
+        <item quantity="other">%d blízko limitu</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">Pridať transakciu</string>
+    <string name="feature_dashboard_ui_view_calendar">Kalendár</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">Všetky kategórie</string>
+    <string name="feature_dashboard_ui_calendar_filters">Filtre</string>
+    <string name="feature_dashboard_ui_calendar_type">Typ</string>
+    <string name="feature_dashboard_ui_calendar_all_types">Všetky typy</string>
+    <string name="feature_dashboard_ui_calendar_category">Kategória</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">Minuté</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">Príjmy</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">Prevody medzi vašimi účtami sa tu nezobrazujú.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">Tento mesiac</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">Zobraziť celý mesiac</string>
+    <string name="feature_dashboard_ui_calendar_empty">Za tento mesiac tu nič nie je.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d transakcia</item>
+        <item quantity="few">%1$d transakcie</item>
+        <item quantity="many">%1$d transakcií</item>
+        <item quantity="other">%1$d transakcií</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">Otvoriť na celú obrazovku</string>
+    <string name="feature_dashboard_ui_chart_empty">Za tento mesiac nie je čo zobraziť.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">Ťuknite na výsek a zobrazia sa jeho transakcie.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">Žiadna z jeho transakcií ešte nie je v tomto zariadení.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d transakcia</item>
+        <item quantity="few">%1$d transakcie</item>
+        <item quantity="many">%1$d transakcií</item>
+        <item quantity="other">%1$d transakcií</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">Prehľad</string>
+    <string name="feature_dashboard_ui_total_balance">Celkový zostatok</string>
+    <string name="feature_dashboard_ui_savings_rate">Miera úspor</string>
+    <string name="feature_dashboard_ui_by_currency">Podľa meny: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">Čisto %1$s vrátane %2$s, ktoré vám dlžia</string>
+    <string name="feature_dashboard_ui_net_you_owe">Čisto %1$s, dlhujete %2$s</string>
+    <string name="feature_dashboard_ui_assets">Majetok</string>
+    <string name="feature_dashboard_ui_spend_projection">Týmto tempom do konca mesiaca miniete %1$s</string>
+    <string name="feature_dashboard_ui_this_month">Prejsť na tento mesiac</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">Vybrať všetko</string>
+    <string name="feature_dashboard_ui_delete">Odstrániť</string>
+    <string name="feature_dashboard_ui_delete_body">Prevod sa odstráni aj s druhou stranou a transakcia s poplatkom. Ostatné splátky série zostanú.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">Vybrané: %1$d</item>
+        <item quantity="few">Vybrané: %1$d</item>
+        <item quantity="many">Vybrané: %1$d</item>
+        <item quantity="other">Vybrané: %1$d</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">Odstrániť %1$d transakciu?</item>
+        <item quantity="few">Odstrániť %1$d transakcie?</item>
+        <item quantity="many">Odstrániť %1$d transakcií?</item>
+        <item quantity="other">Odstrániť %1$d transakcií?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">%1$d transakcia odstránená</item>
+        <item quantity="few">%1$d transakcie odstránené</item>
+        <item quantity="many">%1$d transakcií odstránených</item>
+        <item quantity="other">%1$d transakcií odstránených</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">Hotovosť</string>
+    <string name="feature_dashboard_ui_investments">Investície</string>
+    <string name="feature_dashboard_ui_set_category">Nastaviť kategóriu</string>
+    <string name="feature_dashboard_ui_category_search">Hľadať kategórie</string>
+    <string name="feature_dashboard_ui_category_none">Zatiaľ žiadne kategórie</string>
+    <string name="feature_dashboard_ui_categorize_skipped">Túto transakciu tu nemožno zaradiť do kategórie.</string>
+</resources>

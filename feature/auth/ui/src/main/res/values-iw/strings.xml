@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_auth_ui_signin_title">כניסה</string>
+    <string name="feature_auth_ui_signin_body">כניסה לחשבון Securo שלכם בשרת %1$s.</string>
+    <string name="feature_auth_ui_signin_body_no_host">כניסה לחשבון Securo שלכם.</string>
+    <string name="feature_auth_ui_email">אימייל</string>
+    <string name="feature_auth_ui_password">סיסמה</string>
+    <string name="feature_auth_ui_signin">כניסה</string>
+    <string name="feature_auth_ui_change_server">שימוש בשרת אחר</string>
+    <string name="feature_auth_ui_cancel">ביטול</string>
+
+    <string name="feature_auth_ui_register_open">יצירת חשבון</string>
+    <string name="feature_auth_ui_register_title">יצירת החשבון שלכם</string>
+    <string name="feature_auth_ui_register_body">יצירת חשבון Securo בשרת %1$s.</string>
+    <string name="feature_auth_ui_register_body_no_host">יצירת חשבון Securo.</string>
+    <string name="feature_auth_ui_register_password_hint">לפחות 8 תווים.</string>
+    <string name="feature_auth_ui_register_confirm_password">אימות סיסמה</string>
+    <string name="feature_auth_ui_register_currency">מטבע ראשי</string>
+    <string name="feature_auth_ui_register_currency_hint">משמש לסיכומים ולדוחות. הקלידו כדי לחפש.</string>
+    <string name="feature_auth_ui_register_submit">יצירת חשבון</string>
+    <string name="feature_auth_ui_register_have_account">כבר יש לכם חשבון? כניסה</string>
+    <string name="feature_auth_ui_register_error_email">הזינו כתובת אימייל תקינה.</string>
+    <string name="feature_auth_ui_register_error_password_mismatch">הסיסמאות לא תואמות.</string>
+    <string name="feature_auth_ui_register_error_currency">בחרו מטבע מהרשימה.</string>
+    <string name="feature_auth_ui_register_error_email_taken">כבר קיים חשבון עם האימייל הזה. היכנסו אליו במקום זאת.</string>
+    <string name="feature_auth_ui_register_error_password_rejected">השרת לא קיבל את הסיסמה הזו. בחרו סיסמה חזקה יותר.</string>
+    <string name="feature_auth_ui_register_error_disabled">השרת הזה לא מאפשר יצירת חשבונות חדשים. בקשו ממנהל השרת ליצור לכם חשבון.</string>
+    <string name="feature_auth_ui_register_error_rate_limited">נוצרו יותר מדי חשבונות חדשים מהרשת הזו. נסו שוב בעוד שעה.</string>
+
+    <string name="feature_auth_ui_2fa_title">הזנת קוד</string>
+    <string name="feature_auth_ui_2fa_body">פתחו את אפליקציית האימות והזינו את הקוד בן 6 הספרות של Securo.</string>
+    <string name="feature_auth_ui_2fa_code">קוד בן 6 ספרות</string>
+    <string name="feature_auth_ui_2fa_verify">אימות</string>
+    <string name="feature_auth_ui_2fa_back">חזרה לכניסה</string>
+
+    <string name="feature_auth_ui_fingerprint_title">להישאר מחוברים בעזרת טביעת אצבע?</string>
+    <string name="feature_auth_ui_fingerprint_body">החיבור מסתיים אחרי זמן מה. במקום להקליד שוב את הסיסמה, אפשר לאשר בטביעת אצבע, בזיהוי פנים או בנעילת המסך. הסיסמה נשמרת מוצפנת במכשיר הזה ונפתחת רק באישור הזה.</string>
+    <string name="feature_auth_ui_fingerprint_enable">שימוש בטביעת אצבע</string>
+    <string name="feature_auth_ui_fingerprint_skip">לא עכשיו</string>
+    <string name="feature_auth_ui_fingerprint_prompt_title">שימוש בטביעת אצבע</string>
+    <string name="feature_auth_ui_fingerprint_prompt_subtitle">אשרו שזה אתם כדי לשמור את הסיסמה לכניסה חוזרת</string>
+
+    <string name="feature_auth_ui_expired_title">תוקף החיבור פג</string>
+    <string name="feature_auth_ui_expired_body">אשרו שזה אתם בטביעת אצבע, בזיהוי פנים או בנעילת המסך כדי להמשיך מאיפה שהפסקתם.</string>
+    <string name="feature_auth_ui_expired_continue">המשך</string>
+    <string name="feature_auth_ui_expired_password">כניסה עם סיסמה</string>
+    <string name="feature_auth_ui_expired_prompt_title">המשך ב-Securo</string>
+
+    <string name="feature_auth_ui_notice_expired">לביטחונך, נותקת מהחשבון אחרי זמן מה. היכנסו שוב כדי להמשיך.</string>
+    <string name="feature_auth_ui_notice_key_invalidated">נוספו למכשיר טביעת אצבע או פנים, ולכן נותקתם מטעמי אבטחה. היכנסו שוב.</string>
+
+    <string name="feature_auth_ui_error_credentials">אימייל או סיסמה שגויים.</string>
+    <string name="feature_auth_ui_error_code">הקוד לא תקין. בדקו את אפליקציית האימות ונסו שוב.</string>
+    <string name="feature_auth_ui_error_code_expired">שלב הקוד הסתיים אחרי 5 דקות. היכנסו שוב.</string>
+    <string name="feature_auth_ui_error_unsupported_2fa">החשבון שלכם משתמש בגורם אימות נוסף שהאפליקציה עדיין לא תומכת בו. היכנסו דרך האתר.</string>
+    <string name="feature_auth_ui_error_sso_only">השרת הזה מאפשר רק כניסה יחידה (SSO), שהאפליקציה עדיין לא תומכת בה.</string>
+    <string name="feature_auth_ui_error_rate_limited">יותר מדי ניסיונות. המתינו דקה ונסו שוב.</string>
+    <string name="feature_auth_ui_error_no_server">לא הוגדר שרת. התחברו קודם לשרת שלכם.</string>
+    <string name="feature_auth_ui_error_unreachable">אין חיבור לשרת. בדקו את החיבור ושהשרת פועל.</string>
+    <string name="feature_auth_ui_error_timeout">השרת לקח יותר מדי זמן לענות. נסו שוב.</string>
+    <string name="feature_auth_ui_error_untrusted_certificate">Android כבר לא סומך על האישור של השרת. ייתכן שתוקפו פג, או שאישור ה-CA שלו הוסר מהמכשיר.</string>
+    <string name="feature_auth_ui_error_server">השרת החזיר שגיאה. נסו שוב מאוחר יותר.</string>
+    <string name="feature_auth_ui_error_secure_storage">לא ניתן היה לשמור את החיבור בצורה מאובטחת במכשיר. נסו שוב.</string>
+    <string name="feature_auth_ui_error_fingerprint">לא ניתן היה לאשר שזה אתם. נסו שוב.</string>
+</resources>

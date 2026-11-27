@@ -1,0 +1,13 @@
+root = true
+
+[*]
+end_of_line = lf
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.{kt,kts}]
+# ktlint (Spotless, AndroidCodeQualityPlugin): only unused imports, so spotlessApply cleans
+# rather than restyles. Android Studio without the ktlint plugin marks these keys as unsupported.
+ktlint_standard = disabled
+ktlint_experimental = disabled
+ktlint_standard_no-unused-imports = enabled

@@ -1,0 +1,92 @@
+package com.usesecuro.core.designsystem.component
+
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.contentWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.usesecuro.core.designsystem.theme.Dims
+
+/*
+ * Lists as grids: one column on phones and narrow windows (as a centered list), two once the
+ * content is wide (a tablet in landscape), headings and cards across both. A screen's list is a
+ * `LazyVerticalGrid(GridCells.Fixed(dims.listColumns(maxWidth)))` inside a `BoxWithConstraints`,
+ * padded by [listSidePadding], with [fullLineItem] (or `stickyHeader`, which spans the line) for
+ * what isn't a row.
+ */
+
+/** Columns for a screen's list: two from `twoColumnMinWidth` of content, else one. */
+fun Dims.listColumns(width: Dp): Int = if (width >= layout.twoColumnMinWidth) 2 else 1
+
+/**
+ * Side padding that centers a list of [columns] in [width]: at most `contentMaxWidth` wide for one
+ * column (0 on phones), `twoColumnMaxWidth` for two, whose cards keep a margin from the edges.
+ */
+fun Dims.listSidePadding(width: Dp, columns: Int): Dp {
+    val max = if (columns > 1) layout.twoColumnMaxWidth else layout.contentMaxWidth
+    val least = if (columns > 1) spacing.l else 0.dp
+    return ((width - max) / 2).coerceAtLeast(least)
+}
+
+/** Room between two columns of rows. */
+fun Dims.listColumnGap(columns: Int): Dp = if (columns > 1) spacing.l else 0.dp
+
+/** A grid item across every column. */
+val FullLineSpan: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+
+/** A heading, card or message across every column, centered in the line like a list's. */
+fun LazyGridScope.fullLineItem(
+    key: Any,
+    contentType: Any? = null,
+    content: @Composable () -> Unit,
+) {
+    item(key = key, span = FullLineSpan, contentType = contentType) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { content() }
+    }
+}
+
+/**
+ * A list item: a row with its divider in a list, or a card (no divider) in a two-column grid,
+ * where rows side by side would read as one wide row. [content] leaves its divider out when
+ * [asCard].
+ */
+@Composable
+fun ListItemContainer(
+    asCard: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    if (asCard) {
+        // Outlined on a raised surface: surfaceContainerLow is the page's own color in dark themes.
+        OutlinedCard(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(vertical = MaterialTheme.dims.spacing.xs),
+            colors = CardDefaults.outlinedCardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+            border = BorderStroke(
+                MaterialTheme.dims.border.thin,
+                MaterialTheme.colorScheme.outlineVariant
+            ),
+            content = content,
+        )
+    } else {
+        Column(modifier.contentWidth(), content = content)
+    }
+}

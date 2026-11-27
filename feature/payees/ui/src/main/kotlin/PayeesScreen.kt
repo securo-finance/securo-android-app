@@ -1,0 +1,352 @@
+package com.usesecuro.feature.payees.ui
+
+import com.usesecuro.core.ui.pager.settleOnWholePage
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.HorizontalPager
+import com.usesecuro.core.designsystem.component.listSidePadding
+import com.usesecuro.core.designsystem.component.listColumns
+import com.usesecuro.core.designsystem.component.listColumnGap
+import com.usesecuro.core.designsystem.component.fullLineItem
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.dialog.SecuroAlertDialog
+import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import com.usesecuro.core.ui.topbar.SecuroSelectionTopAppBar
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.automirrored.rounded.MergeType
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.usesecuro.core.designsystem.component.SecuroExtendedFab
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.designsystem.component.ShimmerList
+import com.usesecuro.feature.payees.navigation.PayeeDetailKey
+import com.usesecuro.feature.payees.navigation.PayeeEditorKey
+import com.usesecuro.feature.payees.navigation.PayeeSearchKey
+
+@Composable
+internal fun PayeesRoute(
+    onNavigate: (NavKey) -> Unit,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    viewModel: PayeesViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    PayeesScreen(
+        uiState = uiState,
+        actions = PayeesActions(
+            onSelectTab = viewModel::selectTab,
+            onSort = viewModel::selectSort,
+            onRefresh = { viewModel.refresh(showProgress = true) },
+            onToggleFavorite = viewModel::toggleFavorite,
+            onToggleSelection = viewModel::toggleSelection,
+            onClearSelection = viewModel::clearSelection,
+            onDelete = viewModel::delete,
+            onMerge = viewModel::merge,
+            onDismissMessage = viewModel::dismissMessage,
+        ),
+        onNavigate = onNavigate,
+        onBack = onBack,
+        modifier = modifier,
+    )
+}
+
+internal class PayeesActions(
+    val onSelectTab: (PayeeTab) -> Unit = {},
+    val onSort: (PayeeSort) -> Unit = {},
+    val onRefresh: () -> Unit = {},
+    val onToggleFavorite: (String, Boolean) -> Unit = { _, _ -> },
+    val onToggleSelection: (String) -> Unit = {},
+    val onClearSelection: () -> Unit = {},
+    val onDelete: (List<String>) -> Unit = {},
+    val onMerge: (String, List<String>) -> Unit = { _, _ -> },
+    val onDismissMessage: () -> Unit = {},
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PayeesScreen(
+    uiState: PayeesUiState,
+    actions: PayeesActions,
+    onNavigate: (NavKey) -> Unit,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+) {
+    val dims = MaterialTheme.dims
+    val snackbarHostState = remember { SnackbarHostState() }
+    val message = when {
+        uiState.merged != null -> stringResource(
+            R.string.feature_payees_ui_merged,
+            pluralStringResource(
+                R.plurals.feature_payees_ui_payees_count,
+                uiState.merged.merged + 1,
+                uiState.merged.merged + 1
+            ),
+            pluralStringResource(
+                R.plurals.feature_payees_ui_transactions_count,
+                uiState.merged.transactionsReassigned,
+                uiState.merged.transactionsReassigned
+            ),
+        )
+
+        uiState.deleted != null -> pluralStringResource(
+            R.plurals.feature_payees_ui_deleted,
+            uiState.deleted,
+            uiState.deleted
+        )
+
+        uiState.errorDetail != null -> uiState.errorDetail
+        uiState.error != null -> stringResource(uiState.error.messageRes)
+        else -> null
+    }
+    LaunchedEffect(message) {
+        if (message != null) {
+            snackbarHostState.showSnackbar(message)
+            actions.onDismissMessage()
+        }
+    }
+    var merging by rememberSaveable { mutableStateOf(false) }
+    var deleting by rememberSaveable { mutableStateOf(false) }
+    var sorting by rememberSaveable { mutableStateOf(false) }
+    val selectedPayees = uiState.all.filter { it.id in uiState.selected }
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            if (uiState.isSelecting) {
+                SecuroSelectionTopAppBar(
+                    title = pluralStringResource(
+                        R.plurals.feature_payees_ui_selected,
+                        uiState.selected.size,
+                        uiState.selected.size
+                    ),
+                    onClearSelection = actions.onClearSelection,
+                    actions = {
+                        IconButton(
+                            onClick = { merging = true },
+                            enabled = uiState.selected.size >= 2 && !uiState.isWorking
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Rounded.MergeType,
+                                stringResource(R.string.feature_payees_ui_merge)
+                            )
+                        }
+                        IconButton(onClick = { deleting = true }, enabled = !uiState.isWorking) {
+                            Icon(
+                                Icons.Rounded.Delete,
+                                stringResource(R.string.feature_payees_ui_delete)
+                            )
+                        }
+                    },
+                )
+            } else {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_payees_ui_title),
+                    onBack = onBack,
+                    actions = {
+                        IconButton(onClick = { onNavigate(PayeeSearchKey) }) {
+                            Icon(
+                                Icons.Rounded.Search,
+                                stringResource(R.string.feature_payees_ui_search)
+                            )
+                        }
+                    },
+                )
+            }
+        },
+        floatingActionButton = {
+            if (LocalWorkspaceAccess.current.canWrite) {
+                if (!uiState.isSelecting) {
+                    SecuroExtendedFab(
+                        onClick = { onNavigate(PayeeEditorKey()) },
+                        text = stringResource(R.string.feature_payees_ui_add),
+                    )
+                }
+            }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            // The tabs are pages: swiping the list moves between them, like tapping a tab.
+            val tab = uiState.filters.tab
+            val pagerState = rememberPagerState(initialPage = tab.ordinal) { PayeeTab.entries.size }
+            val scope = rememberCoroutineScope()
+            val latestOnSelectTab by rememberUpdatedState(actions.onSelectTab)
+            // A settled page selects its tab (which filters the list).
+            LaunchedEffect(pagerState) {
+                snapshotFlow { pagerState.settledPage }.collect { latestOnSelectTab(PayeeTab.entries[it]) }
+            }
+            // The tab changed elsewhere (restored state): the pager follows.
+            LaunchedEffect(tab) {
+                if (!pagerState.isScrollInProgress && pagerState.settledPage != tab.ordinal) {
+                    pagerState.animateScrollToPage(tab.ordinal)
+                }
+            }
+            PayeeTabs(
+                selected = pagerState.currentPage,
+                onSelect = { scope.launch { pagerState.animateScrollToPage(it.ordinal) } },
+                enabled = !uiState.isSelecting,
+            )
+            HorizontalPager(
+                state = pagerState,
+                // The selection belongs to this page: no swiping to another while selecting.
+                userScrollEnabled = !uiState.isSelecting,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .settleOnWholePage(pagerState),
+                key = { it },
+            ) { page ->
+                Column(Modifier.fillMaxSize()) {
+                    // Every page has the sort chip; only the selected tab's page has its payees,
+                    // the others shimmer until the swipe settles.
+                    SortRow(uiState.filters.sort, onSort = { sorting = true })
+                    if (page != tab.ordinal) {
+                        ShimmerList()
+                    } else {
+                        PullToRefreshBox(
+                            isRefreshing = uiState.isRefreshing,
+                            onRefresh = actions.onRefresh,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            val payees = uiState.payees
+                            // One column, or two on wide windows (a tablet in landscape).
+                            BoxWithConstraints(Modifier.fillMaxSize()) {
+                                val columns = dims.listColumns(maxWidth)
+                                val side = dims.listSidePadding(maxWidth, columns)
+                                LazyVerticalGrid(
+                                    columns = GridCells.Fixed(columns),
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = PaddingValues(
+                                        start = side,
+                                        end = side,
+                                        bottom = dims.layout.fabClearance
+                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(
+                                        dims.listColumnGap(
+                                            columns
+                                        )
+                                    ),
+                                ) {
+                                    when {
+                                        payees == null -> fullLineItem(key = PayeesScreenItem.LOADING.key) { ShimmerList() }
+                                        payees.isEmpty() -> fullLineItem(key = PayeesScreenItem.EMPTY.key) {
+                                            Text(
+                                                stringResource(if (uiState.all.isEmpty()) R.string.feature_payees_ui_empty else R.string.feature_payees_ui_no_match),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.contentWidth()
+                                                    .padding(dims.spacing.xxl),
+                                            )
+                                        }
+
+                                        else -> items(payees, key = { it.id }) { payee ->
+                                            PayeeRow(
+                                                payee = payee,
+                                                selecting = uiState.isSelecting,
+                                                selected = payee.id in uiState.selected,
+                                                onClick = {
+                                                    if (uiState.isSelecting) actions.onToggleSelection(
+                                                        payee.id
+                                                    ) else onNavigate(
+                                                        PayeeDetailKey(payee.id)
+                                                    )
+                                                },
+                                                onLongClick = { actions.onToggleSelection(payee.id) },
+                                                onToggleFavorite = {
+                                                    actions.onToggleFavorite(
+                                                        payee.id,
+                                                        !payee.isFavorite
+                                                    )
+                                                },
+                                                asCard = columns > 1,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (merging && selectedPayees.size >= MIN_MERGE_PAYEES) {
+        MergeSheet(
+            payees = selectedPayees,
+            onMerge = { target ->
+                merging = false
+                actions.onMerge(target.id, selectedPayees.map { it.id }.filter { it != target.id })
+            },
+            onDismiss = { merging = false },
+        )
+    }
+    if (deleting && selectedPayees.isNotEmpty()) {
+        SecuroAlertDialog(
+            title = pluralStringResource(
+                R.plurals.feature_payees_ui_delete_title,
+                selectedPayees.size,
+                selectedPayees.size
+            ),
+            confirmText = stringResource(R.string.feature_payees_ui_delete),
+            onConfirm = {
+                deleting = false
+                actions.onDelete(selectedPayees.map { it.id })
+            },
+            onDismiss = { deleting = false },
+            text = stringResource(R.string.feature_payees_ui_delete_body),
+            dismissText = stringResource(R.string.feature_payees_ui_cancel),
+            destructive = true,
+        )
+    }
+    if (sorting) {
+        SortSheet(
+            selected = uiState.filters.sort,
+            onSelect = {
+                sorting = false
+                actions.onSort(it)
+            },
+            onDismiss = { sorting = false },
+        )
+    }
+}
+
+/** This file's fixed list rows, by key. */
+private enum class PayeesScreenItem(val key: String) {
+    LOADING("loading"),
+    EMPTY("empty"),
+}

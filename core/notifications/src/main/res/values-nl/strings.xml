@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">Budgetmeldingen</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">Als een budget deze maand 80% of meer bereikt</string>
+    <string name="core_notifications_budget_warning_title">Budget %1$s op %2$d%%</string>
+    <string name="core_notifications_budget_over_title">Budget %1$s overschreden</string>
+    <string name="core_notifications_budget_amounts">%1$s van %2$s uitgegeven deze maand</string>
+    <string name="core_notifications_budget_warning_hidden">Je hebt %1$d%% van het budget van deze maand gebruikt.</string>
+    <string name="core_notifications_budget_over_hidden">Je hebt meer uitgegeven dan het budget van deze maand.</string>
+</resources>

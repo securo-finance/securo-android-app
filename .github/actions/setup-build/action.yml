@@ -1,0 +1,36 @@
+# A "composite action": a list of steps that every job needs, written once and reused with
+#   - uses: ./.github/actions/setup-build
+# It turns an empty runner into a machine that can build the app.
+name: Set up the Android build
+description: JDK 21, Android SDK platform and NDK, and Gradle with its cache.
+
+runs:
+  using: composite
+  steps:
+    # The Gradle daemon is pinned to Java 21 (gradle/gradle-daemon-jvm.properties).
+    - name: Install JDK 21
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: "21"
+
+    # The runner has an Android SDK, but not necessarily our compileSdk and NDK versions
+    # (gradle/libs.versions.toml: compileSdk, ndk). Keep these in sync with that file.
+    # Platforms from API 36 on carry a minor version in their package name: compileSdk 37 is
+    # "platforms;android-37.0" ("android-37" doesn't exist).
+    - name: Install Android SDK platform 37 and NDK
+      shell: bash
+      run: |
+        # `yes` answers every license prompt. When sdkmanager stops reading, `yes` is killed by
+        # SIGPIPE ("Broken pipe", exit 141), and GitHub's bash runs with pipefail, which would
+        # fail the step for it: `|| true` keeps that expected exit from counting. A real failure
+        # still fails the install below.
+        (yes 2> /dev/null || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+          "platforms;android-37.0" \
+          "ndk;29.0.14206865" > /dev/null
+
+    # Sets up Gradle and caches its downloads and build outputs between runs. Only runs on
+    # main write to the cache; pull requests read it, so a PR can't poison it.
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1

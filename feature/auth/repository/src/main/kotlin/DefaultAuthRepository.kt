@@ -1,0 +1,257 @@
+package com.usesecuro.feature.auth.repository
+
+import kotlinx.coroutines.flow.first
+import com.usesecuro.feature.auth.repositoryapi.MAX_FINGERPRINT_OFFER_SKIPS
+import com.usesecuro.core.datastore.UserPreferencesDataSource
+import com.usesecuro.core.datastore.ServerConfigDataSource
+import com.usesecuro.core.model.SessionState
+import com.usesecuro.core.model.SignOutReason
+import com.usesecuro.core.model.SupportedCurrency
+import com.usesecuro.core.security.biometric.BiometricAvailability
+import com.usesecuro.core.security.biometric.BiometricAvailabilityChecker
+import com.usesecuro.core.session.FingerprintSignIn
+import com.usesecuro.core.session.SessionManager
+import com.usesecuro.feature.auth.data.remote.AuthRemoteDataSource
+import com.usesecuro.feature.auth.data.remote.RemoteSignIn
+import com.usesecuro.feature.auth.repositoryapi.AuthError
+import com.usesecuro.feature.auth.repositoryapi.AuthRepository
+import com.usesecuro.feature.auth.repositoryapi.FingerprintAvailability
+import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
+import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
+import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
+import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
+import com.usesecuro.feature.auth.repositoryapi.SessionRenewal
+import com.usesecuro.feature.auth.repositoryapi.SignInResult
+import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+import java.net.URI
+import java.security.GeneralSecurityException
+import javax.crypto.Cipher
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.withContext
+
+/**
+ * Sign-in needs the network by nature, so this is not offline-first. The token from a successful
+ * sign-in, and the email and password for "Use fingerprint", are held in memory only until
+ * [completeSignIn] stores them (the password encrypted behind BiometricPrompt) or drops them.
+ */
+@Singleton
+internal class DefaultAuthRepository @Inject constructor(
+    private val remoteDataSource: AuthRemoteDataSource,
+    private val sessionManager: SessionManager,
+    private val serverConfigDataSource: ServerConfigDataSource,
+    private val biometricAvailabilityChecker: BiometricAvailabilityChecker,
+    private val preferencesDataSource: UserPreferencesDataSource,
+) : AuthRepository {
+
+    @Volatile
+    private var pendingToken: String? = null
+
+    @Volatile
+    private var pendingEmail: String? = null
+
+    @Volatile
+    private var pendingPassword: CharArray? = null
+
+    /** The last sign-in needed a second step: a stored password alone couldn't renew it. */
+    @Volatile
+    private var neededSecondStep = false
+
+    override val sessionState: Flow<SessionState> = sessionManager.state
+
+    override val serverHost: Flow<String?> = serverConfigDataSource.serverConfig.map { config ->
+        config?.let { runCatching { URI(it.baseUrl).host }.getOrNull() }
+    }
+
+    override suspend fun signIn(email: String, password: String): SignInResult {
+        dropPending()
+        pendingEmail = email.trim()
+        pendingPassword = password.toCharArray()
+        neededSecondStep = false
+        return remoteDataSource.signIn(email, password).toResult()
+    }
+
+    override suspend fun verifyTwoFactor(
+        challenge: TwoFactorChallenge,
+        code: String
+    ): SignInResult {
+        neededSecondStep = true
+        return remoteDataSource.verifyTwoFactor(challenge, code).toResult()
+    }
+
+    override suspend fun registrationAvailability(): RegistrationAvailability =
+        remoteDataSource.registrationAvailability()
+
+    override suspend fun register(request: RegistrationRequest): RegistrationResult =
+        remoteDataSource.register(request)
+
+    override suspend fun supportedCurrencies(): List<SupportedCurrency> =
+        remoteDataSource.supportedCurrencies() ?: SupportedCurrency.Defaults
+
+    override fun fingerprintAvailability(): FingerprintAvailability =
+        when (biometricAvailabilityChecker.availability()) {
+            BiometricAvailability.AVAILABLE -> FingerprintAvailability.AVAILABLE
+            BiometricAvailability.NOT_ENROLLED -> FingerprintAvailability.NOT_ENROLLED
+            BiometricAvailability.UNAVAILABLE -> FingerprintAvailability.UNAVAILABLE
+        }
+
+    override fun deviceHasSecureLock(): Boolean = biometricAvailabilityChecker.isDeviceSecure()
+
+    override suspend fun canOfferFingerprint(): Boolean =
+        !neededSecondStep &&
+                pendingPassword != null &&
+                fingerprintAvailability() == FingerprintAvailability.AVAILABLE &&
+                preferencesDataSource.preferences.first().fingerprintOfferSkips < MAX_FINGERPRINT_OFFER_SKIPS
+
+    override val fingerprintEnabled: Flow<Boolean> = sessionManager.biometricSignInEnabled
+
+    override fun fingerprintCipher(): Cipher = sessionManager.biometricSealCipher()
+
+    override suspend fun completeSignIn(
+        fingerprintCipher: Cipher?,
+        declinedOffer: Boolean
+    ): Boolean {
+        val token = pendingToken ?: return false
+        val email = pendingEmail
+        val password = pendingPassword
+        val fingerprint = if (fingerprintCipher != null && email != null && password != null) {
+            FingerprintSignIn(email, password, fingerprintCipher)
+        } else {
+            null
+        }
+        return try {
+            // One step, finished even if the caller goes away: starting the session replaces the
+            // sign-in screen, whose scope runs this.
+            withContext(NonCancellable) {
+                if (declinedOffer) countDeclinedOffer()
+                if (sessionManager.signIn(token, fingerprint)) resetDeclinedOffers()
+            }
+            true
+        } catch (_: GeneralSecurityException) {
+            false
+        } catch (_: IOException) {
+            false
+        } finally {
+            dropPending()
+        }
+    }
+
+    private suspend fun countDeclinedOffer() =
+        preferencesDataSource.update { it.copy(fingerprintOfferSkips = it.fingerprintOfferSkips + 1) }
+
+    /** "Use fingerprint" is on: the offer counts again from zero for the next time it's off. */
+    private suspend fun resetDeclinedOffers() =
+        preferencesDataSource.update { it.copy(fingerprintOfferSkips = 0) }
+
+    override suspend fun enableFingerprint(
+        email: String,
+        password: CharArray,
+        authenticatedCipher: Cipher
+    ): FingerprintSetupResult {
+        try {
+            val result = when (val signIn = remoteDataSource.signIn(email, String(password))) {
+                is RemoteSignIn.Token -> {
+                    // Also a fresh session, since the password was checked anyway.
+                    if (sessionManager.signIn(
+                            signIn.value,
+                            FingerprintSignIn(email, password, authenticatedCipher)
+                        )
+                    ) {
+                        resetDeclinedOffers()
+                        FingerprintSetupResult.ENABLED
+                    } else {
+                        FingerprintSetupResult.FAILED
+                    }
+                }
+
+                is RemoteSignIn.Challenge -> FingerprintSetupResult.TWO_FACTOR_ACCOUNT
+                is RemoteSignIn.Rejected -> when (signIn.result) {
+                    SignInResult.InvalidCredentials -> FingerprintSetupResult.WRONG_PASSWORD
+                    is SignInResult.Failure, is SignInResult.TooManyAttempts -> FingerprintSetupResult.OFFLINE
+                    else -> FingerprintSetupResult.FAILED
+                }
+            }
+            return result
+        } catch (_: GeneralSecurityException) {
+            return FingerprintSetupResult.FAILED
+        } catch (_: IOException) {
+            return FingerprintSetupResult.FAILED
+        } finally {
+            password.fill('\u0000')
+        }
+    }
+
+    override suspend fun disableFingerprint() = sessionManager.disableBiometricSignIn()
+
+    override suspend fun renewalCipher(): Cipher? = sessionManager.biometricUnsealCipher()
+
+    override suspend fun renewSession(authenticatedCipher: Cipher): SessionRenewal {
+        val credentials =
+            sessionManager.storedCredentials(authenticatedCipher) ?: return signInAgain()
+        try {
+            return when (val signIn =
+                remoteDataSource.signIn(credentials.email, String(credentials.password))) {
+                is RemoteSignIn.Token -> {
+                    sessionManager.signIn(signIn.value)
+                    SessionRenewal.Renewed
+                }
+                // A second step, or a password changed elsewhere: the stored details can't renew it.
+                is RemoteSignIn.Challenge -> signInAgain()
+                is RemoteSignIn.Rejected -> when (val result = signIn.result) {
+                    is SignInResult.Failure -> SessionRenewal.Failed(result.error)
+                    is SignInResult.TooManyAttempts -> SessionRenewal.Failed(AuthError.SERVER_ERROR)
+                    else -> signInAgain()
+                }
+            }
+        } catch (_: GeneralSecurityException) {
+            return SessionRenewal.Failed(AuthError.SECURE_STORAGE)
+        } catch (_: IOException) {
+            return SessionRenewal.Failed(AuthError.SECURE_STORAGE)
+        } finally {
+            credentials.wipe()
+        }
+    }
+
+    /** Securo's JWTs are stateless and `/api/auth/logout` is a no-op, so this is local only. */
+    override suspend fun signOut() {
+        dropPending()
+        sessionManager.signOut()
+    }
+
+    override suspend fun signInWithPassword() {
+        dropPending()
+        sessionManager.signOut(SignOutReason.EXPIRED)
+    }
+
+    override suspend fun forgetServer() {
+        signOut()
+        serverConfigDataSource.clear()
+    }
+
+    /** Ends the expired session (keeping cached data) so the sign-in screen opens. */
+    private suspend fun signInAgain(): SessionRenewal {
+        sessionManager.signOut(SignOutReason.EXPIRED)
+        return SessionRenewal.SignInRequired
+    }
+
+    private fun dropPending() {
+        pendingToken = null
+        pendingEmail = null
+        pendingPassword?.fill('\u0000')
+        pendingPassword = null
+    }
+
+    private fun RemoteSignIn.toResult(): SignInResult = when (this) {
+        is RemoteSignIn.Token -> {
+            pendingToken = value
+            SignInResult.Authenticated
+        }
+
+        is RemoteSignIn.Challenge -> SignInResult.TwoFactorRequired(challenge)
+        is RemoteSignIn.Rejected -> result
+    }
+}

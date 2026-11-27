@@ -1,0 +1,35 @@
+package com.usesecuro.feature.dashboard.ui.navigation
+
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.dashboard.navigation.DashboardChartKey
+import com.usesecuro.feature.dashboard.navigation.DashboardKey
+import com.usesecuro.feature.dashboard.ui.DashboardRoute
+import com.usesecuro.feature.dashboard.ui.chart.DashboardChartRoute
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
+import kotlinx.datetime.LocalDate
+
+/**
+ * Registers the dashboard and its full-screen charts; it asks the app to [navigate] to the
+ * transaction form or a chart, and to go [back] from a chart.
+ */
+internal fun EntryProviderScope<NavKey>.dashboardEntry(
+    navigate: (NavKey) -> Unit,
+    back: () -> Unit
+) {
+    entry<DashboardKey> {
+        DashboardRoute(
+            onAddTransaction = { navigate(TransactionEditorKey()) },
+            onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
+            onOpenChart = { month, slice -> navigate(DashboardChartKey(month.toString(), slice)) },
+        )
+    }
+    entry<DashboardChartKey> { key ->
+        DashboardChartRoute(
+            month = LocalDate.parse(key.month),
+            slice = key.slice,
+            onBack = back,
+            onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
+        )
+    }
+}

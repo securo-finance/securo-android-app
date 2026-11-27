@@ -1,0 +1,422 @@
+package com.usesecuro.feature.assets.ui
+
+import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.ui.layout.SectionHeading
+import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.state.EmptyState
+import com.usesecuro.core.ui.badge.StatusBadge
+import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.money.MASKED_AMOUNT
+import com.usesecuro.core.ui.money.MASKED_QUANTITY
+import com.usesecuro.core.designsystem.theme.BadgeSky
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.model.SyncState
+import com.usesecuro.core.ui.category.parseCategoryColor
+import com.usesecuro.core.ui.format.formatChange
+import com.usesecuro.core.ui.format.formatPercent
+import com.usesecuro.core.ui.money.LocalHideAmounts
+import com.usesecuro.core.ui.money.MoneyText
+import com.usesecuro.core.ui.money.formatUnitPrice
+import com.usesecuro.feature.assets.navigation.AssetDetailKey
+import com.usesecuro.feature.assets.repositoryapi.Asset
+import kotlinx.datetime.LocalDate
+import com.usesecuro.feature.assets.repositoryapi.AssetGroup
+import com.usesecuro.feature.assets.repositoryapi.AssetsError
+import com.usesecuro.feature.assets.repositoryapi.ValuationMethod
+import com.usesecuro.core.ui.sheet.SheetTitle
+import com.usesecuro.core.ui.sheet.SheetAction
+
+internal fun LazyListScope.assetRows(
+    assets: List<Asset>,
+    shares: Map<String, Double>,
+    onNavigate: (NavKey) -> Unit,
+    onDiscard: (String) -> Unit,
+    today: LocalDate? = null,
+) {
+    items(assets, key = { it.id }) { asset ->
+        AssetRow(
+            asset,
+            shares[asset.id],
+            onClick = { onNavigate(AssetDetailKey(asset.id)) },
+            onDiscard = { onDiscard(asset.id) },
+            today = today,
+        )
+    }
+}
+
+@Composable
+internal fun SummaryCard(holdings: Holdings) {
+    val dims = MaterialTheme.dims
+    SecuroCard(
+        Modifier.contentWidth()
+            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+    ) {
+        Column(
+            Modifier.padding(dims.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
+        ) {
+            Text(
+                stringResource(R.string.feature_assets_ui_total),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            MoneyText(holdings.total, style = MaterialTheme.typography.headlineMedium)
+            Text(
+                pluralStringResource(
+                    R.plurals.feature_assets_ui_holdings_count,
+                    holdings.activeCount,
+                    holdings.activeCount
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun WalletHeader(
+    section: WalletSection,
+    collapsed: Boolean,
+    onToggle: () -> Unit,
+    onMore: () -> Unit
+) {
+    val dims = MaterialTheme.dims
+    val color = parseCategoryColor(section.group.color) ?: MaterialTheme.colorScheme.primary
+    val expandLabel =
+        stringResource(if (collapsed) R.string.feature_assets_ui_expand else R.string.feature_assets_ui_collapse)
+    Row(
+        modifier = Modifier.contentWidth()
+            .padding(top = dims.spacing.m)
+            .clickable(onClickLabel = expandLabel, onClick = onToggle)
+            .padding(start = dims.spacing.l, top = dims.spacing.xs, bottom = dims.spacing.xs)
+            .semantics { heading() },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    ) {
+        // List-sized, so the wallet's name starts where its holdings' names do.
+        Box(
+            Modifier.size(dims.avatar.medium)
+                .background(color.copy(alpha = 0.18f), RoundedCornerShape(dims.corner.medium)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                Icons.Rounded.AccountBalanceWallet,
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(dims.icon.medium)
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                section.group.name,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            val subtitle = listOfNotNull(
+                pluralStringResource(
+                    R.plurals.feature_assets_ui_holdings_count,
+                    section.assets.size,
+                    section.assets.size
+                ),
+                section.group.institutionName?.takeIf { it != section.group.name },
+            ).joinToString(" · ")
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        MoneyText(section.total, style = MaterialTheme.typography.titleSmall)
+        Icon(
+            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (LocalWorkspaceAccess.current.canWrite) {
+            IconButton(onClick = onMore) {
+                Icon(
+                    Icons.Rounded.MoreVert,
+                    contentDescription = stringResource(
+                        R.string.feature_assets_ui_wallet_actions,
+                        section.group.name
+                    )
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDiscard: () -> Unit, today: LocalDate? = null) {
+    val dims = MaterialTheme.dims
+    val locale = LocalLocale.current.platformLocale
+    val hide = LocalHideAmounts.current
+    Column(Modifier.contentWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        ) {
+            AssetLogo(asset.logoUrl, asset.type, size = dims.avatar.medium)
+            Column(
+                Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(dims.spacing.xxs)
+            ) {
+                Text(
+                    asset.ticker?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
+                        ?: asset.name,
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                val units =
+                    asset.units?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
+                val position = units?.let { quantity ->
+                    (if (hide) MASKED_QUANTITY else quantity.stripTrailingZeros()
+                        .toPlainString()) + (asset.lastPrice?.let {
+                        " × " + if (hide) MASKED_AMOUNT else formatUnitPrice(
+                            it.amount,
+                            it.currency,
+                            locale
+                        )
+                    } ?: "")
+                }
+                Text(
+                    listOfNotNull(
+                        stringResource(asset.type.labelRes),
+                        position
+                            ?: asset.name.takeIf { asset.ticker != null && asset.valuationMethod == ValuationMethod.MARKET_PRICE })
+                        .joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Badges(asset, stale = today?.let { asset.isPriceStale(it) } == true)
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                asset.currentValue?.let {
+                    MoneyText(
+                        it,
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                }
+                asset.gainFraction?.let { fraction ->
+                    Text(
+                        formatChange(fraction, locale),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (fraction >= 0) SecuroTheme.extendedColors.income else SecuroTheme.extendedColors.expense,
+                    )
+                }
+                share?.let {
+                    Text(
+                        stringResource(
+                            R.string.feature_assets_ui_portfolio_share,
+                            formatPercent(it, locale)
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        SyncNote(asset, onDiscard)
+        HorizontalDivider(
+            Modifier.padding(start = dims.layout.dividerInset),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        )
+    }
+}
+
+@Composable
+internal fun Badges(asset: Asset, stale: Boolean = false) {
+    val dims = MaterialTheme.dims
+    val badges = buildList {
+        if (asset.valuationMethod == ValuationMethod.MARKET_PRICE && asset.transactionCount == 0) {
+            add(stringResource(R.string.feature_assets_ui_badge_no_buys) to SecuroTheme.extendedColors.warning)
+        }
+        if (asset.isSold) add(stringResource(R.string.feature_assets_ui_badge_sold) to SecuroTheme.extendedColors.expense)
+        if (asset.isSynced && asset.valuationMethod != ValuationMethod.MARKET_PRICE) add(
+            stringResource(R.string.feature_assets_ui_badge_synced) to BadgeSky
+        )
+        // Securo 0.22: the sync provider stopped updating this holding's value.
+        if (stale) add(stringResource(R.string.feature_assets_ui_badge_stale) to SecuroTheme.extendedColors.warning)
+        if (asset.isArchived) add(stringResource(R.string.feature_assets_ui_badge_archived) to MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (badges.isEmpty()) return
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
+    ) {
+        badges.forEach { (text, color) ->
+            StatusBadge(text, color)
+        }
+    }
+}
+
+@Composable
+internal fun SyncNote(asset: Asset, onDiscard: () -> Unit) {
+    val dims = MaterialTheme.dims
+    when (asset.syncState) {
+        SyncState.PENDING_CREATE, SyncState.PENDING_UPDATE -> Text(
+            stringResource(R.string.feature_assets_ui_waiting_sync),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(
+                start = dims.layout.dividerInset,
+                bottom = dims.spacing.xsPlus
+            ),
+        )
+
+        SyncState.CONFLICT -> Row(
+            Modifier.padding(
+                start = dims.layout.dividerInset,
+                end = dims.spacing.s
+            ), verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                stringResource(R.string.feature_assets_ui_conflict, asset.syncError.orEmpty()),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = onDiscard) { Text(stringResource(R.string.feature_assets_ui_discard)) }
+        }
+
+        else -> Unit
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun WalletActionsSheet(
+    group: AssetGroup,
+    onAddAsset: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val dims = MaterialTheme.dims
+    SecuroBottomSheet(onDismiss = onDismiss) {
+        SheetTitle(group.name)
+        Column(Modifier.padding(bottom = dims.spacing.l)) {
+            SheetAction(
+                Icons.Rounded.Add,
+                stringResource(R.string.feature_assets_ui_add_to_wallet),
+                onClick = onAddAsset
+            )
+            SheetAction(
+                Icons.Rounded.Edit,
+                stringResource(R.string.feature_assets_ui_edit_wallet),
+                onClick = onEdit
+            )
+            // Wallets synced from an institution can't be deleted.
+            if (!group.isSynced) SheetAction(
+                Icons.Rounded.Delete,
+                stringResource(R.string.feature_assets_ui_delete_wallet),
+                destructive = true,
+                onClick = onDelete
+            )
+        }
+    }
+}
+
+
+@Composable
+internal fun SectionHeader(text: Int) {
+    val dims = MaterialTheme.dims
+    SectionHeading(
+        stringResource(text),
+        modifier = Modifier.contentWidth().padding(
+            start = dims.spacing.l,
+            top = dims.spacing.lPlus,
+            end = dims.spacing.l,
+            bottom = dims.spacing.xs
+        ),
+    )
+}
+
+@Composable
+internal fun Hint(text: Int) {
+    val dims = MaterialTheme.dims
+    Text(
+        stringResource(text),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.contentWidth().padding(
+            start = dims.layout.nestedInset,
+            top = dims.spacing.xs,
+            bottom = dims.spacing.s
+        ),
+    )
+}
+
+@Composable
+internal fun AssetsEmptyState(onAdd: () -> Unit) {
+    val dims = MaterialTheme.dims
+    EmptyState(
+        message = stringResource(R.string.feature_assets_ui_empty_body),
+        title = stringResource(R.string.feature_assets_ui_empty_title),
+        actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_assets_ui_add) else null,
+        onAction = onAdd,
+        modifier = Modifier.contentWidth()
+            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xxxl),
+    )
+}
+
+internal val AssetsError.messageRes: Int
+    get() = when (this) {
+        AssetsError.OFFLINE -> R.string.feature_assets_ui_error_offline
+        AssetsError.UNTRUSTED_CERTIFICATE -> R.string.feature_assets_ui_error_certificate
+        AssetsError.READ_ONLY -> R.string.feature_assets_ui_error_read_only
+        AssetsError.NOT_FOUND, AssetsError.REJECTED, AssetsError.SERVER_ERROR -> R.string.feature_assets_ui_error_server
+        AssetsError.TOO_LARGE -> R.string.feature_assets_ui_error_too_large
+        AssetsError.RATE_LIMITED -> R.string.feature_assets_ui_error_rate_limited
+    }

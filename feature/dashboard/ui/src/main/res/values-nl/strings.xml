@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">Overzicht</string>
+    <string name="feature_dashboard_ui_updated_now">Zojuist bijgewerkt</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">%d minuut geleden bijgewerkt</item>
+        <item quantity="other">%d minuten geleden bijgewerkt</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">Bijgewerkt %1$s</string>
+    <string name="feature_dashboard_ui_income">Inkomsten</string>
+    <string name="feature_dashboard_ui_expenses">Uitgaven</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s t.o.v. vorige maand</string>
+    <string name="feature_dashboard_ui_no_last_month">Niets van vorige maand om te vergelijken</string>
+    <string name="feature_dashboard_ui_spending_by_category">Uitgaven per categorie</string>
+    <string name="feature_dashboard_ui_no_spending">Geen uitgaven deze maand.</string>
+    <string name="feature_dashboard_ui_other">Overig</string>
+    <string name="feature_dashboard_ui_total">Totaal</string>
+    <string name="feature_dashboard_ui_trend">Inkomsten en uitgaven, laatste 6 maanden</string>
+    <string name="feature_dashboard_ui_trend_note">Deze maand telt ook openstaande en toekomstige transacties mee.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">Inkomsten en uitgaven per maand over de laatste 6 maanden</string>
+    <string name="feature_dashboard_ui_upcoming">Komt nog deze maand</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d transactie heeft geen categorie</item>
+        <item quantity="other">%d transacties hebben geen categorie</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">Je bent offline. De laatst opgeslagen gegevens worden getoond.</string>
+    <string name="feature_dashboard_ui_error_certificate">Het servercertificaat wordt niet vertrouwd.</string>
+    <string name="feature_dashboard_ui_error_server">De server kon het overzicht niet laden.</string>
+    <string name="feature_dashboard_ui_budgets_title">Uitgegeven in categorieën met budget</string>
+    <string name="feature_dashboard_ui_budgets_of">van %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">%1$s over</string>
+    <string name="feature_dashboard_ui_budgets_over">%1$s te veel</string>
+    <string name="feature_dashboard_ui_budgets_used">%1$s gebruikt</string>
+    <string name="feature_dashboard_ui_budgets_expected">Verwacht aan het eind van de maand: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d boven budget</item>
+        <item quantity="other">%d boven budget</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d bijna aan de limiet</item>
+        <item quantity="other">%d bijna aan de limiet</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">Transactie toevoegen</string>
+    <string name="feature_dashboard_ui_view_calendar">Kalender</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">Alle categorieën</string>
+    <string name="feature_dashboard_ui_calendar_filters">Filters</string>
+    <string name="feature_dashboard_ui_calendar_type">Type</string>
+    <string name="feature_dashboard_ui_calendar_all_types">Alle types</string>
+    <string name="feature_dashboard_ui_calendar_category">Categorie</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">Uitgegeven</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">Inkomsten</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">Overboekingen tussen je eigen rekeningen staan hier niet.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">Deze maand</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">De hele maand tonen</string>
+    <string name="feature_dashboard_ui_calendar_empty">Niets hier voor deze maand.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d transactie</item>
+        <item quantity="other">%1$d transacties</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">Volledig scherm openen</string>
+    <string name="feature_dashboard_ui_chart_empty">Niets te tonen voor deze maand.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">Tik op een segment om de transacties te zien.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">Geen van de transacties staat al op dit apparaat.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d transactie</item>
+        <item quantity="other">%1$d transacties</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">Overzicht</string>
+    <string name="feature_dashboard_ui_total_balance">Totaal saldo</string>
+    <string name="feature_dashboard_ui_savings_rate">Spaarquote</string>
+    <string name="feature_dashboard_ui_by_currency">Per valuta: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">Netto %1$s, inclusief %2$s die je nog krijgt</string>
+    <string name="feature_dashboard_ui_net_you_owe">Netto %1$s, je moet nog %2$s betalen</string>
+    <string name="feature_dashboard_ui_assets">Bezittingen</string>
+    <string name="feature_dashboard_ui_spend_projection">In dit tempo geef je tegen het einde van de maand %1$s uit</string>
+    <string name="feature_dashboard_ui_this_month">Naar deze maand</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">Alles selecteren</string>
+    <string name="feature_dashboard_ui_delete">Verwijderen</string>
+    <string name="feature_dashboard_ui_delete_body">Een overboeking gaat samen met de andere kant, en een transactie met de kosten. Andere termijnen van een reeks blijven.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">%1$d geselecteerd</item>
+        <item quantity="other">%1$d geselecteerd</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">%1$d transactie verwijderen?</item>
+        <item quantity="other">%1$d transacties verwijderen?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">%1$d transactie verwijderd</item>
+        <item quantity="other">%1$d transacties verwijderd</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">Liquide middelen</string>
+    <string name="feature_dashboard_ui_investments">Beleggingen</string>
+    <string name="feature_dashboard_ui_set_category">Categorie instellen</string>
+    <string name="feature_dashboard_ui_category_search">Categorieën zoeken</string>
+    <string name="feature_dashboard_ui_category_none">Nog geen categorieën</string>
+    <string name="feature_dashboard_ui_categorize_skipped">Deze transactie kan hier niet worden gecategoriseerd.</string>
+</resources>

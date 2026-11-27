@@ -1,0 +1,340 @@
+package com.usesecuro.feature.assets.ui.detail
+
+import androidx.compose.material3.TextButton
+import com.usesecuro.core.ui.layout.SectionHeading
+import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usesecuro.core.designsystem.component.ShimmerCards
+import com.usesecuro.feature.assets.repositoryapi.ValuationMethod
+import com.usesecuro.feature.assets.ui.R
+import com.usesecuro.feature.assets.ui.messageRes
+import com.usesecuro.feature.assets.ui.trades.TradeRow
+import java.math.BigDecimal
+import kotlinx.datetime.LocalDate
+
+@Composable
+internal fun AssetDetailRoute(
+    assetId: String,
+    onEdit: () -> Unit,
+    onOpenTrade: (tradeId: String?) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: AssetDetailViewModel = hiltViewModel<AssetDetailViewModel, AssetDetailViewModel.Factory>(
+        key = assetId,
+        creationCallback = { factory -> factory.create(assetId) },
+    ),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // Deleted from the form (or elsewhere): nothing left to show.
+    val currentOnBack by rememberUpdatedState(onBack)
+    LaunchedEffect(uiState.isLoading, uiState.asset) {
+        if (!uiState.isLoading && uiState.asset == null) currentOnBack()
+    }
+    AssetDetailScreen(
+        uiState = uiState,
+        onRefresh = { viewModel.refresh(showProgress = true) },
+        onAddValue = viewModel::addValue,
+        onDeleteValue = viewModel::deleteValue,
+        onRefreshPrice = viewModel::refreshPrice,
+        onDismissError = viewModel::dismissError,
+        onOpenTrade = onOpenTrade,
+        onMove = viewModel::moveToGroup,
+        onEdit = onEdit,
+        onBack = onBack,
+        modifier = modifier,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun AssetDetailScreen(
+    uiState: AssetDetailUiState,
+    onRefresh: () -> Unit,
+    onAddValue: (BigDecimal, LocalDate) -> Unit,
+    onDeleteValue: (String) -> Unit,
+    onRefreshPrice: () -> Unit,
+    onDismissError: () -> Unit,
+    onOpenTrade: (tradeId: String?) -> Unit,
+    onMove: (String?) -> Unit,
+    onEdit: () -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val dims = MaterialTheme.dims
+    val snackbarHostState = remember { SnackbarHostState() }
+    val errorText = uiState.errorDetail ?: uiState.error?.let { stringResource(it.messageRes) }
+    LaunchedEffect(errorText) {
+        if (errorText != null) {
+            snackbarHostState.showSnackbar(errorText)
+            onDismissError()
+        }
+    }
+    var addingValue by rememberSaveable { mutableStateOf(false) }
+    var moving by rememberSaveable { mutableStateOf(false) }
+    val asset = uiState.asset
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            SecuroTopAppBar(
+                title = asset?.name.orEmpty(),
+                onBack = onBack,
+                actions = {
+                    if (canWrite && asset?.valuationMethod == ValuationMethod.MARKET_PRICE) {
+                        if (uiState.isRefreshingPrice) {
+                            CircularProgressIndicator(
+                                Modifier
+                                    .size(dims.progress.medium)
+                                    .padding(end = dims.spacing.xs),
+                                strokeWidth = dims.progress.stroke
+                            )
+                        } else {
+                            IconButton(onClick = onRefreshPrice) {
+                                Icon(
+                                    Icons.Rounded.Refresh,
+                                    stringResource(R.string.feature_assets_ui_refresh_price)
+                                )
+                            }
+                        }
+                    }
+                    if (canWrite && asset != null) {
+                        IconButton(onClick = { moving = true }) {
+                            Icon(
+                                Icons.AutoMirrored.Rounded.DriveFileMove,
+                                stringResource(R.string.feature_assets_ui_move)
+                            )
+                        }
+                        IconButton(onClick = onEdit) {
+                            Icon(
+                                Icons.Rounded.Edit,
+                                stringResource(R.string.feature_assets_ui_edit)
+                            )
+                        }
+                    }
+                },
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+    ) { padding ->
+        PullToRefreshBox(
+            isRefreshing = uiState.isRefreshing,
+            onRefresh = onRefresh,
+            modifier = Modifier.fillMaxSize().padding(padding)
+        ) {
+            if (asset == null) {
+                ShimmerCards(
+                    Modifier.padding(dims.spacing.l),
+                    heights = listOf(dims.skeleton.summary, dims.skeleton.chart, dims.skeleton.row)
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = dims.spacing.xxl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+                ) {
+                    item(key = AssetDetailScreenItem.HERO.key) {
+                        HeroCard(
+                            asset,
+                            uiState.wallet?.name
+                        )
+                    }
+                    item(key = AssetDetailScreenItem.CHART.key) {
+                        ValueChartCard(
+                            asset,
+                            uiState.values,
+                            uiState.trend,
+                            uiState.trades
+                        )
+                    }
+                    if (asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
+                        item(key = AssetDetailScreenItem.TRADES_HEADER.key) {
+                            Row(
+                                Modifier.contentWidth()
+                                    .padding(
+                                        start = dims.spacing.l,
+                                        end = dims.spacing.l,
+                                        top = dims.spacing.s
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                // Like "Value history": a section heading with a text button.
+                                SectionHeading(
+                                    stringResource(R.string.feature_assets_ui_ledger),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                if (canWrite && !asset.isSynced && uiState.trades != null) {
+                                    TextButton(onClick = { onOpenTrade(null) }) {
+                                        Icon(
+                                            Icons.Rounded.Add,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(dims.icon.medium)
+                                        )
+                                        Text(
+                                            stringResource(R.string.feature_assets_ui_add_trade),
+                                            modifier = Modifier.padding(start = dims.spacing.xs)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        val trades = uiState.trades
+                        when {
+                            uiState.tradesFailed || trades == null -> item(key = AssetDetailScreenItem.TRADES_NOTE.key) {
+                                Text(
+                                    stringResource(if (uiState.tradesFailed) R.string.feature_assets_ui_ledger_offline else R.string.feature_assets_ui_ledger_loading),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.contentWidth()
+                                        .padding(horizontal = dims.spacing.l),
+                                )
+                            }
+
+                            trades.isEmpty() -> item(key = AssetDetailScreenItem.TRADES_EMPTY.key) {
+                                Text(
+                                    stringResource(R.string.feature_assets_ui_ledger_empty),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.contentWidth()
+                                        .padding(horizontal = dims.spacing.l),
+                                )
+                            }
+
+                            else -> items(trades, key = { "trade-" + it.id }) { trade ->
+                                TradeRow(
+                                    trade,
+                                    showAsset = false,
+                                    onClick = if (canWrite) {
+                                        { if (!asset.isSynced) onOpenTrade(trade.id) }
+                                    } else null
+                                )
+                            }
+                        }
+                    } else {
+                        item(key = AssetDetailScreenItem.VALUES_HEADER.key) {
+                            Row(
+                                Modifier.contentWidth().padding(
+                                    start = dims.spacing.l,
+                                    end = dims.spacing.l,
+                                    top = dims.spacing.s
+                                ), verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                SectionHeading(
+                                    stringResource(R.string.feature_assets_ui_history),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                // Market-priced holdings are valued from the price; the web edits their buys instead.
+                                // A text button in the heading row, like a group's "Add member".
+                                if (canWrite && !asset.isSynced) {
+                                    TextButton(onClick = { addingValue = true }) {
+                                        Icon(
+                                            Icons.Rounded.Add,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(dims.icon.medium)
+                                        )
+                                        Text(
+                                            stringResource(R.string.feature_assets_ui_add_value),
+                                            modifier = Modifier.padding(start = dims.spacing.xs)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (uiState.values.isEmpty()) {
+                            item(key = AssetDetailScreenItem.VALUES_EMPTY.key) {
+                                Text(
+                                    stringResource(R.string.feature_assets_ui_history_empty),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.contentWidth()
+                                        .padding(horizontal = dims.spacing.l),
+                                )
+                            }
+                        }
+                        val values = uiState.values
+                        items(values, key = { it.id }) { value ->
+                            val previous = values.getOrNull(values.indexOf(value) + 1)
+                            ValueRow(
+                                value,
+                                previous,
+                                canDelete = canWrite && !asset.isSynced,
+                                onDelete = { onDeleteValue(value.id) }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (moving && asset != null) {
+        MoveSheet(
+            selected = asset.groupId,
+            wallets = uiState.wallets.map { it.id to it.name },
+            onPick = {
+                moving = false
+                onMove(it)
+            },
+            onDismiss = { moving = false },
+        )
+    }
+    if (addingValue && asset != null) {
+        AddValueDialog(
+            currency = asset.currency.value,
+            onAdd = { amount, date ->
+                addingValue = false
+                onAddValue(amount, date)
+            },
+            onDismiss = { addingValue = false },
+        )
+    }
+}
+
+/** This file's fixed list rows, by key. */
+private enum class AssetDetailScreenItem(val key: String) {
+    HERO("hero"),
+    CHART("chart"),
+    TRADES_HEADER("trades-header"),
+    TRADES_NOTE("trades-note"),
+    TRADES_EMPTY("trades-empty"),
+    VALUES_HEADER("values-header"),
+    VALUES_EMPTY("values-empty"),
+}

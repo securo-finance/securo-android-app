@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_reports_ui_title">Reports</string>
+    <string name="feature_reports_ui_net_worth">Net worth</string>
+    <string name="feature_reports_ui_income_expenses">Income vs expenses</string>
+    <string name="feature_reports_ui_cash_flow">Cash flow</string>
+    <string name="feature_reports_ui_net_income">Net income</string>
+    <string name="feature_reports_ui_projected_balance">Projected balance</string>
+
+    <string name="feature_reports_ui_range_30d">30D</string>
+    <string name="feature_reports_ui_range_3m">3M</string>
+    <string name="feature_reports_ui_range_6m">6M</string>
+    <string name="feature_reports_ui_range_ytd">YTD</string>
+    <string name="feature_reports_ui_range_1y">1Y</string>
+    <string name="feature_reports_ui_range_2y">2Y</string>
+    <string name="feature_reports_ui_range_custom">Custom</string>
+    <string name="feature_reports_ui_options">Period and grouping</string>
+    <string name="feature_reports_ui_options_period">Period</string>
+    <string name="feature_reports_ui_options_group">Group by</string>
+    <string name="feature_reports_ui_statement">Income &amp; expense statement</string>
+    <string name="feature_reports_ui_pick_year">Year</string>
+    <string name="feature_reports_ui_range_this_month">This month</string>
+    <string name="feature_reports_ui_range_last_month">Last month</string>
+    <string name="feature_reports_ui_previous_period">Previous period</string>
+    <string name="feature_reports_ui_next_period">Next period</string>
+    <string name="feature_reports_ui_range_next_3m">Next 3M</string>
+    <string name="feature_reports_ui_range_next_6m">Next 6M</string>
+    <string name="feature_reports_ui_range_next_12m">Next 12M</string>
+    <string name="feature_reports_ui_custom_range">%1$s – %2$s</string>
+    <string name="feature_reports_ui_daily">Day</string>
+    <string name="feature_reports_ui_weekly">Week</string>
+    <string name="feature_reports_ui_monthly">Month</string>
+    <string name="feature_reports_ui_yearly">Year</string>
+    <string name="feature_reports_ui_include_estimate">Include estimate</string>
+    <string name="feature_reports_ui_include_estimate_body">Estimates future inflows and outflows from your history average instead of recurring items.</string>
+    <string name="feature_reports_ui_apply">Apply</string>
+    <string name="feature_reports_ui_cancel">Cancel</string>
+
+    <string name="feature_reports_ui_vs_start">vs start of period</string>
+
+    <string name="feature_reports_ui_vs_first">latest vs first in the period</string>
+
+    <string name="feature_reports_ui_money_map_caption">Where your income came from and where it went, by category. It also counts pending and expected items and other people\'s shares of split transactions, so its totals can differ from Income and Expenses above.</string>
+    <string name="feature_reports_ui_projected_change">projected change</string>
+    <string name="feature_reports_ui_lowest_point">Lowest point: %1$s on %2$s</string>
+    <string name="feature_reports_ui_runs_out">Balance runs out on %1$s</string>
+    <string name="feature_reports_ui_over_time">%1$s over time</string>
+    <string name="feature_reports_ui_chart_description">%1$s over time, now %2$s</string>
+    <string name="feature_reports_ui_evolution">Evolution</string>
+    <string name="feature_reports_ui_money_map">Money map</string>
+    <string name="feature_reports_ui_investments">Investments</string>
+    <string name="feature_reports_ui_surplus">Surplus</string>
+    <string name="feature_reports_ui_deficit">Deficit</string>
+    <string name="feature_reports_ui_other">Other</string>
+    <string name="feature_reports_ui_money_map_description">Money map. Coming in: %1$s. Going out: %2$s.</string>
+    <string name="feature_reports_ui_category_trends">Category trends</string>
+    <string name="feature_reports_ui_category_trend_description">%1$s, %2$s in the period</string>
+    <string name="feature_reports_ui_show_all">Show all (%1$d)</string>
+    <string name="feature_reports_ui_show_fewer">Show fewer</string>
+    <string name="feature_reports_ui_evolution_description">Accounts, assets and liabilities over time, with net worth now %1$s</string>
+    <string name="feature_reports_ui_accounts">Accounts</string>
+    <string name="feature_reports_ui_assets">Assets</string>
+    <string name="feature_reports_ui_liabilities">Debts (cards and loans)</string>
+    <string name="feature_reports_ui_income">Income</string>
+    <string name="feature_reports_ui_expenses">Expenses</string>
+    <string name="feature_reports_ui_net">Net</string>
+    <string name="feature_reports_ui_projected_income">Expected income</string>
+    <string name="feature_reports_ui_projected_expenses">Expected expenses</string>
+    <string name="feature_reports_ui_actual">Actual</string>
+    <string name="feature_reports_ui_forecast">Forecast</string>
+    <string name="feature_reports_ui_inflow_outflow">Inflow vs outflow</string>
+    <string name="feature_reports_ui_inflow">Inflow</string>
+    <string name="feature_reports_ui_outflow">Outflow</string>
+
+    <string name="feature_reports_ui_composition">Composition</string>
+    <string name="feature_reports_ui_what_you_own">What you own</string>
+    <string name="feature_reports_ui_what_you_owe">What you owe</string>
+    <string name="feature_reports_ui_by_expenses">Expenses</string>
+    <string name="feature_reports_ui_by_income">Income</string>
+    <string name="feature_reports_ui_total">Total</string>
+    <string name="feature_reports_ui_nothing_here">Nothing to show for this period.</string>
+    <string name="feature_reports_ui_uncategorized">Uncategorized</string>
+    <string name="feature_reports_ui_baseline">Estimate</string>
+    <string name="feature_reports_ui_baseline_income">Estimated income</string>
+    <string name="feature_reports_ui_baseline_expenses">Estimated expenses</string>
+
+    <string name="feature_reports_ui_empty">No data available for this period.</string>
+    <string name="feature_reports_ui_retry">Try again</string>
+    <string name="feature_reports_ui_updated_now">Updated just now</string>
+    <plurals name="feature_reports_ui_updated_minutes">
+        <item quantity="one">Updated %d minute ago</item>
+        <item quantity="other">Updated %d minutes ago</item>
+    </plurals>
+    <string name="feature_reports_ui_updated_at">Updated %1$s</string>
+    <string name="feature_reports_ui_error_offline">You are offline. Reports need the server; showing the last saved copy when there is one.</string>
+    <string name="feature_reports_ui_error_certificate">The server certificate is not trusted.</string>
+    <string name="feature_reports_ui_error_range">The server does not accept this period. Choose up to 10 years, ending today at the latest.</string>
+    <string name="feature_reports_ui_error_server">The server could not build this report.</string>
+    <string name="feature_reports_ui_error_not_available">Your Securo server doesn\'t have this report yet. It needs Securo 0.19 or later.</string>
+    <string name="feature_reports_ui_change_in_parentheses">(%1$s)</string>
+
+    <string name="feature_reports_ui_filter_all">All accounts</string>
+    <plurals name="feature_reports_ui_filter_accounts">
+        <item quantity="one">%d account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <plurals name="feature_reports_ui_filter_wallets">
+        <item quantity="one">%d wallet</item>
+        <item quantity="other">%d wallets</item>
+    </plurals>
+    <string name="feature_reports_ui_filter_title">Which accounts to report on</string>
+    <string name="feature_reports_ui_filter_hint">Applies to every tab. Pick one of your collections or check the accounts you want.</string>
+    <string name="feature_reports_ui_filter_collections">Collections</string>
+    <string name="feature_reports_ui_filter_collections_offline">Your collections need a connection to the server.</string>
+    <string name="feature_reports_ui_filter_closed">Closed accounts</string>
+    <string name="feature_reports_ui_filter_net_worth_note">Net worth only counts assets that sit in a wallet of the chosen collection. Picking accounts one by one leaves assets out of it.</string>
+    <string name="feature_reports_ui_filter_empty">This collection holds only wallets, so only Net worth has something to show for it.</string>
+</resources>

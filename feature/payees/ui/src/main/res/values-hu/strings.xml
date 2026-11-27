@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Partnerek</string>
+    <string name="feature_payees_ui_add">Partner hozzáadása</string>
+    <string name="feature_payees_ui_search">Partnerek keresése</string>
+    <string name="feature_payees_ui_clear_search">Keresés törlése</string>
+    <string name="feature_payees_ui_filter_all">Összes</string>
+    <string name="feature_payees_ui_favorites">Kedvencek</string>
+    <string name="feature_payees_ui_people">Személyek</string>
+    <string name="feature_payees_ui_companies">Cégek</string>
+    <string name="feature_payees_ui_sort">Rendezés</string>
+    <string name="feature_payees_ui_sort_name">Név</string>
+    <string name="feature_payees_ui_sort_transactions">Legtöbb tranzakció</string>
+    <string name="feature_payees_ui_empty">Még nincsenek partnerek. Megjelennek, ahogy kategorizálod a tranzakciókat, vagy adj hozzá egyet.</string>
+    <string name="feature_payees_ui_no_match">Nincs találat a partnerek között.</string>
+    <string name="feature_payees_ui_search_no_match">Egy partner sem felel meg ennek: „%1$s”.</string>
+    <string name="feature_payees_ui_favorite">Hozzáadás a kedvencekhez</string>
+    <string name="feature_payees_ui_unfavorite">Eltávolítás a kedvencek közül</string>
+    <string name="feature_payees_ui_select">Kijelölés</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d kijelölve</item>
+        <item quantity="other">%1$d kijelölve</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d tranzakció</item>
+        <item quantity="other">%1$d tranzakció</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d partner</item>
+        <item quantity="other">%1$d partner</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Összevonás</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">%1$d partner összevonása</item>
+        <item quantity="other">%1$d partner összevonása</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">A többi partner minden tranzakciója a megtartott partnerhez kerül, a többi partner pedig törlődik.</string>
+    <string name="feature_payees_ui_merge_keep">Megtartás</string>
+    <string name="feature_payees_ui_merge_into">Összevonás ebbe: %1$s</string>
+    <string name="feature_payees_ui_merged">Összevonva: %1$s · %2$s áthelyezve</string>
+    <string name="feature_payees_ui_delete">Törlés</string>
+    <string name="feature_payees_ui_cancel">Mégse</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Törlöd a partnert?</item>
+        <item quantity="other">Törlöd a(z) %1$d partnert?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">A tranzakcióik megmaradnak, partner nélkül. Számlával rendelkező partner nem törölhető: inkább vond össze.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Partner törölve</item>
+        <item quantity="other">%1$d partner törölve</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Személy</string>
+    <string name="feature_payees_ui_type_company">Cég</string>
+    <string name="feature_payees_ui_type_unknown">Nincs megadva</string>
+    <string name="feature_payees_ui_edit">Szerkesztés</string>
+    <string name="feature_payees_ui_from_sync">Banki szinkronizálásból</string>
+    <string name="feature_payees_ui_from_import">Importálásból</string>
+    <string name="feature_payees_ui_spent">Elköltve</string>
+    <string name="feature_payees_ui_received">Kapott</string>
+    <string name="feature_payees_ui_transactions">Tranzakciók</string>
+    <string name="feature_payees_ui_last">Utolsó tranzakció</string>
+    <string name="feature_payees_ui_top_category">Leggyakoribb kategória</string>
+    <string name="feature_payees_ui_recent">Legutóbbi tranzakciók</string>
+    <string name="feature_payees_ui_needs_connection">Az összesítésekhez és a legutóbbi tranzakciókhoz kapcsolat kell a szerverrel.</string>
+    <string name="feature_payees_ui_loading">Betöltés…</string>
+    <string name="feature_payees_ui_no_transactions">Még nincs tranzakció ezzel a partnerrel.</string>
+    <string name="feature_payees_ui_notes">Megjegyzések</string>
+    <string name="feature_payees_ui_new_title">Új partner</string>
+    <string name="feature_payees_ui_edit_title">Partner szerkesztése</string>
+    <string name="feature_payees_ui_name">Név</string>
+    <string name="feature_payees_ui_error_name">Adj meg egy nevet</string>
+    <string name="feature_payees_ui_type">Típus</string>
+    <string name="feature_payees_ui_save">Mentés</string>
+    <string name="feature_payees_ui_error_offline">A szerver nem érhető el. A partnerek módosításához kapcsolat kell.</string>
+    <string name="feature_payees_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>
+    <string name="feature_payees_ui_error_read_only">A szereped nem engedi a partnerek módosítását.</string>
+    <string name="feature_payees_ui_error_invoices">Számlák tartoznak hozzá, ezért a Securo megtartotta. Inkább vond össze egy másik partnerrel.</string>
+    <string name="feature_payees_ui_error_duplicate">Már van ilyen nevű kedvezményezett</string>
+    <string name="feature_payees_ui_error_server">A szerver nem tudta menteni a módosítást. Próbáld újra később.</string>
+</resources>

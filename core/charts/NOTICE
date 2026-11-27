@@ -1,0 +1,5 @@
+The :core:charts module is modeled on Vico (https://github.com/patrykandpatrick/vico),
+Copyright 2021 by Patryk Goworowski and Patrick Michalik, licensed under the Apache License,
+Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Its architecture and API names
+(model producers, cartesian layers, axes, markers, extras, hosts) follow Vico; the code is a
+re-implementation for this app.

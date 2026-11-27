@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_recurring_ui_title">תנועות חוזרות</string>
+    <string name="feature_recurring_ui_add">הוספת תנועה חוזרת</string>
+    <string name="feature_recurring_ui_generate">יצירה עכשיו</string>
+    <plurals name="feature_recurring_ui_generated">
+        <item quantity="one">נוצרה %d תנועה</item>
+        <item quantity="two">נוצרו %d תנועות</item>
+        <item quantity="other">נוצרו %d תנועות</item>
+    </plurals>
+
+    <string name="feature_recurring_ui_per_month">בערך לחודש</string>
+    <string name="feature_recurring_ui_bills">חיובים</string>
+    <string name="feature_recurring_ui_income">הכנסות</string>
+    <string name="feature_recurring_ui_per_month_hint">פריטים פעילים; פריטים שבועיים ושנתיים מחושבים כממוצע חודשי.</string>
+    <string name="feature_recurring_ui_section_active">פעילות</string>
+    <string name="feature_recurring_ui_section_inactive">מושהות או שהסתיימו</string>
+
+    <string name="feature_recurring_ui_weekly">שבועי</string>
+    <string name="feature_recurring_ui_biweekly">כל שבועיים</string>
+    <string name="feature_recurring_ui_monthly">חודשי</string>
+    <string name="feature_recurring_ui_quarterly">רבעוני</string>
+    <string name="feature_recurring_ui_semiannual">כל חצי שנה</string>
+    <string name="feature_recurring_ui_yearly">שנתי</string>
+
+    <string name="feature_recurring_ui_due_today">לתשלום היום</string>
+    <string name="feature_recurring_ui_due_tomorrow">לתשלום מחר</string>
+    <plurals name="feature_recurring_ui_due_in_days">
+        <item quantity="one">לתשלום בעוד %d יום</item>
+        <item quantity="two">לתשלום בעוד %d ימים</item>
+        <item quantity="other">לתשלום בעוד %d ימים</item>
+    </plurals>
+    <string name="feature_recurring_ui_due_past">היה לתשלום ב-%1$s</string>
+    <string name="feature_recurring_ui_waiting_charge">ממתין לחיוב</string>
+    <string name="feature_recurring_ui_badge_inactive">לא פעיל</string>
+    <string name="feature_recurring_ui_badge_waits">ממתין לחיוב מהבנק</string>
+    <string name="feature_recurring_ui_badge_ends">מסתיים ב-%1$s</string>
+    <string name="feature_recurring_ui_waiting_sync">ממתין לסנכרון</string>
+    <string name="feature_recurring_ui_conflict">השרת דחה את השינוי: %1$s</string>
+    <string name="feature_recurring_ui_discard">ביטול השינוי</string>
+
+    <string name="feature_recurring_ui_empty_title">אין תנועות חוזרות</string>
+    <string name="feature_recurring_ui_empty_body">הוסיפו חיובים והכנסות שחוזרים על עצמם, ו-Securo ירשום אותם במועדם.</string>
+
+    <string name="feature_recurring_ui_error_offline">אין חיבור לשרת. מוצגים הנתונים האחרונים שנשמרו.</string>
+    <string name="feature_recurring_ui_error_certificate">אישור השרת אינו מהימן.</string>
+    <string name="feature_recurring_ui_error_read_only">התפקיד שלכם בסביבת העבודה הזו לא מאפשר לשנות תנועות חוזרות.</string>
+    <string name="feature_recurring_ui_error_duplicate">כבר קיימת תנועה חוזרת עם אותם תיאור, תדירות ותאריך התחלה.</string>
+    <string name="feature_recurring_ui_error_server">השרת לא הצליח להשלים את הבקשה.</string>
+
+    <string name="feature_recurring_ui_new_title">תנועה חוזרת חדשה</string>
+    <string name="feature_recurring_ui_edit_title">עריכת תנועה חוזרת</string>
+    <string name="feature_recurring_ui_cancel">ביטול</string>
+    <string name="feature_recurring_ui_save">שמירה</string>
+    <string name="feature_recurring_ui_price_history">היסטוריית מחירים</string>
+    <string name="feature_recurring_ui_price_history_not_enough">אין עדיין מספיק חיובים כדי להשוות מחירים.</string>
+    <string name="feature_recurring_ui_price_history_none">המחיר לא השתנה.</string>
+    <string name="feature_recurring_ui_next">הבא: %1$s</string>
+    <string name="feature_recurring_ui_next_after_sync">התאריך הבא יתעדכן אחרי שהשינוי יסונכרן.</string>
+    <string name="feature_recurring_ui_edit_note">השינויים חלים על תנועות עתידיות; תנועות שכבר נוצרו נשארות כמו שהן.</string>
+    <string name="feature_recurring_ui_expense">הוצאה</string>
+    <string name="feature_recurring_ui_income_type">הכנסה</string>
+    <string name="feature_recurring_ui_amount">סכום</string>
+    <string name="feature_recurring_ui_error_amount">הזינו סכום גדול מאפס</string>
+    <string name="feature_recurring_ui_description">תיאור</string>
+    <string name="feature_recurring_ui_error_description">הזינו תיאור</string>
+    <string name="feature_recurring_ui_account">חשבון</string>
+    <string name="feature_recurring_ui_error_account">בחרו חשבון</string>
+    <string name="feature_recurring_ui_currency">מטבע</string>
+    <string name="feature_recurring_ui_currency_hint">המטבע של החשבון, אלא אם תבחרו אחר.</string>
+    <string name="feature_recurring_ui_category">קטגוריה (אופציונלי)</string>
+    <string name="feature_recurring_ui_category_search">חיפוש קטגוריות</string>
+    <string name="feature_recurring_ui_category_none">לא נמצאו קטגוריות</string>
+    <string name="feature_recurring_ui_frequency">חזרה</string>
+    <string name="feature_recurring_ui_day_of_month">יום בחודש (אופציונלי)</string>
+    <string name="feature_recurring_ui_day_hint">ריק: היום של תאריך ההתחלה. 31: היום האחרון בחודש.</string>
+    <string name="feature_recurring_ui_error_day">הזינו יום בין 1 ל-31</string>
+    <string name="feature_recurring_ui_weekend">בסופי שבוע</string>
+    <string name="feature_recurring_ui_weekend_none">ללא התאמה</string>
+    <string name="feature_recurring_ui_weekend_friday">יום שישי שלפני סוף השבוע</string>
+    <string name="feature_recurring_ui_weekend_monday">יום שני שאחרי סוף השבוע</string>
+    <string name="feature_recurring_ui_start_date">תאריך התחלה</string>
+    <string name="feature_recurring_ui_end_date">תאריך סיום (אופציונלי)</string>
+    <string name="feature_recurring_ui_end_hint">המופע האחרון יהיה ביום הזה או לפניו.</string>
+    <string name="feature_recurring_ui_error_end">תאריך הסיום חייב להיות אחרי תאריך ההתחלה</string>
+    <string name="feature_recurring_ui_auto_generate">יצירה אוטומטית של תנועות</string>
+    <string name="feature_recurring_ui_auto_generate_body">יוצר כל תנועה במועד שלה.</string>
+    <string name="feature_recurring_ui_active">פעיל</string>
+    <string name="feature_recurring_ui_active_body">פריטים מושהים לא יוצרים תנועות ולא מוצגים כצפויים.</string>
+    <string name="feature_recurring_ui_delete">מחיקה</string>
+    <string name="feature_recurring_ui_delete_title">למחוק את התנועה החוזרת?</string>
+    <string name="feature_recurring_ui_delete_body">ההגדרה החוזרת \"%1$s\" תימחק. התנועות הקיימות יישארו, אבל לא יהיו מקושרות אליה יותר.</string>
+    <string name="feature_recurring_ui_view_list">תנועות</string>
+    <string name="feature_recurring_ui_view_calendar">לוח שנה</string>
+    <string name="feature_recurring_ui_filter_income">הכנסות</string>
+    <string name="feature_recurring_ui_filter_expenses">הוצאות</string>
+    <string name="feature_recurring_ui_filters">מסננים</string>
+    <string name="feature_recurring_ui_filter_type">סוג</string>
+    <string name="feature_recurring_ui_filter_all_types">כל הסוגים</string>
+    <string name="feature_recurring_ui_filter_no_income">אין הכנסות חוזרות.</string>
+    <string name="feature_recurring_ui_filter_no_expenses">אין הוצאות חוזרות.</string>
+    <string name="feature_recurring_ui_calendar_month_total">לתשלום החודש</string>
+    <string name="feature_recurring_ui_calendar_this_month">החודש</string>
+    <string name="feature_recurring_ui_calendar_whole_month">הצגת החודש כולו</string>
+    <string name="feature_recurring_ui_calendar_empty_month">אין תנועות חוזרות בחודש הזה.</string>
+    <string name="feature_recurring_ui_calendar_empty_day">אין תנועות חוזרות ביום הזה.</string>
+    <plurals name="feature_recurring_ui_calendar_unconverted">
+        <item quantity="one">%d תנועה במטבע אחר עדיין ללא שער חליפין ולא נכללת בסיכום.</item>
+        <item quantity="two">%d תנועות במטבעות אחרים עדיין ללא שער חליפין ולא נכללות בסיכום.</item>
+        <item quantity="other">%d תנועות במטבעות אחרים עדיין ללא שער חליפין ולא נכללות בסיכום.</item>
+    </plurals>
+    <string name="feature_recurring_ui_net">נטו</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">Painel</string>
+    <string name="app_nav_accounts">Contas</string>
+    <string name="app_nav_budgets">Orçamentos</string>
+    <string name="app_nav_setup">Gerenciar</string>
+    <string name="app_nav_preferences">Preferências</string>
+    <string name="app_offline_banner">Você está offline. Mostrando dados salvos.</string>
+    <string name="app_accounts_hub_accounts">Contas</string>
+    <string name="app_accounts_hub_transactions">Transações</string>
+    <string name="app_hub_coming_soon">Em breve</string>
+    <string name="app_hub_group_analysis">Análise</string>
+    <string name="app_hub_group_planning">Planejamento</string>
+    <string name="app_hub_group_organize">Organizar</string>
+    <string name="app_hub_group_business">Empresa</string>
+    <string name="app_hub_reports">Relatórios</string>
+    <string name="app_hub_reports_body">Patrimônio líquido, receitas vs. despesas e fluxo de caixa</string>
+    <string name="app_hub_assets">Ativos</string>
+    <string name="app_hub_assets_body">Imóveis, veículos e investimentos ao longo do tempo</string>
+    <string name="app_hub_goals">Metas</string>
+    <string name="app_hub_goals_body">Objetivos de poupança e progresso</string>
+    <string name="app_hub_recurring">Recorrentes</string>
+    <string name="app_hub_recurring_body">Contas e receitas que se repetem</string>
+    <string name="app_hub_categories">Categorias</string>
+    <string name="app_hub_categories_body">Nomes, cores e grupos para seus gastos</string>
+    <string name="app_hub_payees">Favorecidos</string>
+    <string name="app_hub_payees_body">Pessoas e empresas que você paga</string>
+    <string name="app_hub_groups">Grupos</string>
+    <string name="app_hub_groups_body">Despesas compartilhadas e quem deve o quê</string>
+    <string name="app_hub_rules">Regras</string>
+    <string name="app_hub_rules_body">Categorias e descrições automáticas</string>
+    <string name="app_hub_import">Importar</string>
+    <string name="app_hub_import_body">Extratos bancários: CSV, OFX, QIF, CAMT</string>
+    <string name="app_hub_connections">Conexões bancárias</string>
+    <string name="app_hub_connections_body">Bancos que sincronizam contas e transações</string>
+    <string name="app_hub_invoices">Faturas</string>
+    <string name="app_hub_invoices_body">Cobre clientes, acompanhe o que devem a você e as contas a pagar</string>
+    <string name="app_accounts_hub_search">Buscar transações</string>
+</resources>

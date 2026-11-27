@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_imports_ui_title">Import statement</string>
+    <string name="feature_imports_ui_intro">Bring in transactions from a statement your bank gives you: CSV, OFX, QFX, QIF or CAMT (XML). Securo reads it, you check the rows, then they\'re added to an account.</string>
+    <string name="feature_imports_ui_pick">Choose a file</string>
+    <string name="feature_imports_ui_pick_another">Choose another file</string>
+    <string name="feature_imports_ui_template">Download CSV template</string>
+    <string name="feature_imports_ui_template_saved">Template saved</string>
+    <string name="feature_imports_ui_history">Import history</string>
+    <string name="feature_imports_ui_not_allowed">Choose a CSV, OFX, QFX, QIF or CAMT (XML) file</string>
+    <string name="feature_imports_ui_wrong_content">This file doesn\'t look like a statement of the kind its name says</string>
+    <string name="feature_imports_ui_reading">Securo is reading the file…</string>
+    <plurals name="feature_imports_ui_summary">
+        <item quantity="one">%1$d transaction · %2$s</item>
+        <item quantity="other">%1$d transactions · %2$s</item>
+    </plurals>
+    <string name="feature_imports_ui_directions">In: %1$d · Out: %2$d</string>
+    <string name="feature_imports_ui_account">Import into</string>
+    <string name="feature_imports_ui_account_hint">Pick the account these transactions belong to</string>
+
+    <string name="feature_imports_ui_options">How to read the file</string>
+    <string name="feature_imports_ui_date_format">Date format</string>
+    <string name="feature_imports_ui_auto_detect">Auto-detect</string>
+    <string name="feature_imports_ui_flip">Flip amounts</string>
+    <string name="feature_imports_ui_flip_body">For statements that list spending as positive numbers</string>
+    <string name="feature_imports_ui_split">Separate money in and out columns</string>
+    <string name="feature_imports_ui_split_body">When the file has one column for deposits and another for withdrawals</string>
+    <string name="feature_imports_ui_inflow">Money in column</string>
+    <string name="feature_imports_ui_outflow">Money out column</string>
+    <string name="feature_imports_ui_choose_column">Choose a column</string>
+    <string name="feature_imports_ui_duplicates">Skip duplicates</string>
+    <string name="feature_imports_ui_duplicates_body">Leaves out transactions the account already has</string>
+    <string name="feature_imports_ui_mapping">Columns</string>
+    <string name="feature_imports_ui_mapping_body">Pick the column that holds each field. Auto-detect relies on the headers Securo knows.</string>
+    <string name="feature_imports_ui_mapping_show">Map columns</string>
+    <string name="feature_imports_ui_mapping_hide">Hide columns</string>
+    <string name="feature_imports_ui_mapping_needed">Securo couldn\'t match this file\'s columns. Pick at least the date, description and amount columns below.</string>
+    <string name="feature_imports_ui_field_date">Date</string>
+    <string name="feature_imports_ui_field_description">Description</string>
+    <string name="feature_imports_ui_field_amount">Amount</string>
+    <string name="feature_imports_ui_field_type">Type (credit or debit)</string>
+    <string name="feature_imports_ui_field_category">Category</string>
+    <string name="feature_imports_ui_field_currency">Currency</string>
+    <string name="feature_imports_ui_field_fx_rate">Exchange rate</string>
+    <string name="feature_imports_ui_field_payee">Payee</string>
+    <string name="feature_imports_ui_field_external_id">Reference</string>
+    <string name="feature_imports_ui_field_notes">Notes</string>
+
+    <plurals name="feature_imports_ui_failed_rows">
+        <item quantity="one">%1$d row couldn\'t be read and will be left out.</item>
+        <item quantity="other">%1$d rows couldn\'t be read and will be left out.</item>
+    </plurals>
+    <string name="feature_imports_ui_failed_details">See rows</string>
+    <string name="feature_imports_ui_failed_title">Rows left out</string>
+    <string name="feature_imports_ui_failed_line">Line %1$d</string>
+    <string name="feature_imports_ui_failed_value">Value: %1$s</string>
+    <string name="feature_imports_ui_reason_invalid_date">The date isn\'t in a format Securo reads</string>
+    <string name="feature_imports_ui_reason_invalid_amount">The amount isn\'t a number</string>
+    <string name="feature_imports_ui_reason_ambiguous_amount">Both money in and money out have an amount</string>
+    <string name="feature_imports_ui_reason_no_amount">Neither money in nor money out has an amount</string>
+    <string name="feature_imports_ui_reason_invalid_fx_rate">The exchange rate isn\'t a number</string>
+    <string name="feature_imports_ui_reason_conflicting_amount">The entry\'s amounts don\'t agree</string>
+    <string name="feature_imports_ui_reason_invalid_direction">It doesn\'t say whether money came in or went out</string>
+    <string name="feature_imports_ui_reason_other">Securo couldn\'t read it</string>
+    <string name="feature_imports_ui_no_rows">Securo found no transactions in this file.</string>
+
+    <string name="feature_imports_ui_review">Transactions</string>
+    <string name="feature_imports_ui_included_count">To import: %1$d of %2$d</string>
+    <string name="feature_imports_ui_search">Search transactions</string>
+    <string name="feature_imports_ui_filter_included">Included</string>
+    <string name="feature_imports_ui_filter_excluded">Left out</string>
+    <string name="feature_imports_ui_filter_uncategorized">No category</string>
+    <string name="feature_imports_ui_filter_category">Category</string>
+    <string name="feature_imports_ui_all_categories">All categories</string>
+    <string name="feature_imports_ui_include_shown">Include shown</string>
+    <string name="feature_imports_ui_exclude_shown">Leave out shown</string>
+    <string name="feature_imports_ui_no_match">No transactions match</string>
+    <string name="feature_imports_ui_no_category">No category</string>
+    <string name="feature_imports_ui_category_title">Category</string>
+    <string name="feature_imports_ui_category_search">Search categories</string>
+    <string name="feature_imports_ui_category_no_match">No categories match</string>
+    <string name="feature_imports_ui_include_row">Import %1$s</string>
+    <plurals name="feature_imports_ui_import">
+        <item quantity="one">Import %1$d transaction</item>
+        <item quantity="other">Import %1$d transactions</item>
+    </plurals>
+    <string name="feature_imports_ui_importing">Importing…</string>
+
+    <string name="feature_imports_ui_done_title">Import finished</string>
+    <plurals name="feature_imports_ui_imported">
+        <item quantity="one">%1$d transaction imported</item>
+        <item quantity="other">%1$d transactions imported</item>
+    </plurals>
+    <plurals name="feature_imports_ui_skipped">
+        <item quantity="one">%1$d duplicate skipped</item>
+        <item quantity="other">%1$d duplicates skipped</item>
+    </plurals>
+    <plurals name="feature_imports_ui_excluded">
+        <item quantity="one">%1$d left out</item>
+        <item quantity="other">%1$d left out</item>
+    </plurals>
+    <string name="feature_imports_ui_done_sync">They\'ll appear in your transactions after the next sync.</string>
+    <string name="feature_imports_ui_done">Done</string>
+    <string name="feature_imports_ui_view_history">View history</string>
+
+    <string name="feature_imports_ui_error_offline">Couldn\'t reach the server. Statement import needs a connection.</string>
+    <string name="feature_imports_ui_error_certificate">The server\'s certificate isn\'t trusted</string>
+    <string name="feature_imports_ui_error_server">The server couldn\'t do it. Try again.</string>
+    <string name="feature_imports_ui_error_read_only">You can view this workspace but not change it</string>
+    <string name="feature_imports_ui_error_not_found">Import is off for this workspace, or the account or import is gone</string>
+    <string name="feature_imports_ui_error_rejected">Securo couldn\'t read this file</string>
+    <string name="feature_imports_ui_error_too_large">The file is larger than the server accepts</string>
+
+    <string name="feature_imports_ui_history_empty_title">No imports yet</string>
+    <string name="feature_imports_ui_history_empty">Statements you import show here, where you can undo them.</string>
+    <plurals name="feature_imports_ui_history_count">
+        <item quantity="one">%1$d transaction</item>
+        <item quantity="other">%1$d transactions</item>
+    </plurals>
+    <string name="feature_imports_ui_history_no_account">Account removed</string>
+    <string name="feature_imports_ui_undo">Undo</string>
+    <string name="feature_imports_ui_undo_title">Undo this import?</string>
+    <string name="feature_imports_ui_undo_body">Every transaction imported from “%1$s” is deleted from Securo, with its attachments. This can\'t be reversed.</string>
+    <string name="feature_imports_ui_undone">Import of “%1$s” undone</string>
+    <string name="feature_imports_ui_cancel">Cancel</string>
+    <string name="feature_imports_ui_read_ai">Read with AI</string>
+</resources>

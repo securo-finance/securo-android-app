@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Bénéficiaires</string>
+    <string name="feature_payees_ui_add">Ajouter un bénéficiaire</string>
+    <string name="feature_payees_ui_search">Rechercher des bénéficiaires</string>
+    <string name="feature_payees_ui_clear_search">Effacer la recherche</string>
+    <string name="feature_payees_ui_filter_all">Tous</string>
+    <string name="feature_payees_ui_favorites">Favoris</string>
+    <string name="feature_payees_ui_people">Personnes</string>
+    <string name="feature_payees_ui_companies">Entreprises</string>
+    <string name="feature_payees_ui_sort">Trier par</string>
+    <string name="feature_payees_ui_sort_name">Nom</string>
+    <string name="feature_payees_ui_sort_transactions">Plus d\'opérations</string>
+    <string name="feature_payees_ui_empty">Aucun bénéficiaire pour l\'instant. Ils apparaissent quand vous catégorisez des opérations, ou ajoutez-en un.</string>
+    <string name="feature_payees_ui_no_match">Aucun bénéficiaire ne correspond.</string>
+    <string name="feature_payees_ui_search_no_match">Aucun bénéficiaire ne correspond à « %1$s ».</string>
+    <string name="feature_payees_ui_favorite">Ajouter aux favoris</string>
+    <string name="feature_payees_ui_unfavorite">Retirer des favoris</string>
+    <string name="feature_payees_ui_select">Sélectionner</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d sélectionné</item>
+        <item quantity="many">%1$d sélectionnés</item>
+        <item quantity="other">%1$d sélectionnés</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d opération</item>
+        <item quantity="many">%1$d d\'opérations</item>
+        <item quantity="other">%1$d opérations</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d bénéficiaire</item>
+        <item quantity="many">%1$d de bénéficiaires</item>
+        <item quantity="other">%1$d bénéficiaires</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Fusionner</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Fusionner %1$d bénéficiaire</item>
+        <item quantity="many">Fusionner %1$d de bénéficiaires</item>
+        <item quantity="other">Fusionner %1$d bénéficiaires</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Toutes les opérations des autres passent au bénéficiaire conservé, et les autres sont supprimés.</string>
+    <string name="feature_payees_ui_merge_keep">Conserver</string>
+    <string name="feature_payees_ui_merge_into">Fusionner dans %1$s</string>
+    <string name="feature_payees_ui_merged">%1$s fusionné · %2$s déplacées</string>
+    <string name="feature_payees_ui_delete">Supprimer</string>
+    <string name="feature_payees_ui_cancel">Annuler</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Supprimer %1$d bénéficiaire ?</item>
+        <item quantity="many">Supprimer %1$d de bénéficiaires ?</item>
+        <item quantity="other">Supprimer %1$d bénéficiaires ?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Leurs opérations restent, sans bénéficiaire. Les bénéficiaires ayant des factures ne peuvent pas être supprimés : fusionnez-les plutôt.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">%1$d bénéficiaire supprimé</item>
+        <item quantity="many">%1$d de bénéficiaires supprimés</item>
+        <item quantity="other">%1$d bénéficiaires supprimés</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Personne</string>
+    <string name="feature_payees_ui_type_company">Entreprise</string>
+    <string name="feature_payees_ui_type_unknown">Non précisé</string>
+    <string name="feature_payees_ui_edit">Modifier</string>
+    <string name="feature_payees_ui_from_sync">Issu de la synchronisation bancaire</string>
+    <string name="feature_payees_ui_from_import">Issu d\'un import</string>
+    <string name="feature_payees_ui_spent">Dépensé</string>
+    <string name="feature_payees_ui_received">Reçu</string>
+    <string name="feature_payees_ui_transactions">Opérations</string>
+    <string name="feature_payees_ui_last">Dernière opération</string>
+    <string name="feature_payees_ui_top_category">Catégorie la plus utilisée</string>
+    <string name="feature_payees_ui_recent">Opérations récentes</string>
+    <string name="feature_payees_ui_needs_connection">Les totaux et les opérations récentes nécessitent une connexion à votre serveur.</string>
+    <string name="feature_payees_ui_loading">Chargement…</string>
+    <string name="feature_payees_ui_no_transactions">Aucune opération avec ce bénéficiaire pour l\'instant.</string>
+    <string name="feature_payees_ui_notes">Notes</string>
+    <string name="feature_payees_ui_new_title">Nouveau bénéficiaire</string>
+    <string name="feature_payees_ui_edit_title">Modifier le bénéficiaire</string>
+    <string name="feature_payees_ui_name">Nom</string>
+    <string name="feature_payees_ui_error_name">Saisissez un nom</string>
+    <string name="feature_payees_ui_type">Type</string>
+    <string name="feature_payees_ui_save">Enregistrer</string>
+    <string name="feature_payees_ui_error_offline">Impossible de joindre votre serveur. Modifier les bénéficiaires nécessite une connexion.</string>
+    <string name="feature_payees_ui_error_certificate">Le certificat de votre serveur n\'est pas approuvé.</string>
+    <string name="feature_payees_ui_error_read_only">Votre rôle ne permet pas de modifier les bénéficiaires.</string>
+    <string name="feature_payees_ui_error_invoices">Il a des factures, Securo l\'a donc conservé. Fusionnez-le plutôt avec un autre bénéficiaire.</string>
+    <string name="feature_payees_ui_error_duplicate">Un bénéficiaire porte déjà ce nom</string>
+    <string name="feature_payees_ui_error_server">Votre serveur n\'a pas pu enregistrer la modification. Réessayez plus tard.</string>
+</resources>

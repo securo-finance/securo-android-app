@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Empfänger</string>
+    <string name="feature_payees_ui_add">Empfänger hinzufügen</string>
+    <string name="feature_payees_ui_search">Empfänger suchen</string>
+    <string name="feature_payees_ui_clear_search">Suche löschen</string>
+    <string name="feature_payees_ui_filter_all">Alle</string>
+    <string name="feature_payees_ui_favorites">Favoriten</string>
+    <string name="feature_payees_ui_people">Personen</string>
+    <string name="feature_payees_ui_companies">Unternehmen</string>
+    <string name="feature_payees_ui_sort">Sortieren nach</string>
+    <string name="feature_payees_ui_sort_name">Name</string>
+    <string name="feature_payees_ui_sort_transactions">Meiste Buchungen</string>
+    <string name="feature_payees_ui_empty">Noch keine Empfänger. Sie erscheinen, wenn du Buchungen kategorisierst, oder du fügst einen hinzu.</string>
+    <string name="feature_payees_ui_no_match">Keine passenden Empfänger.</string>
+    <string name="feature_payees_ui_search_no_match">Kein Empfänger passt zu „%1$s“.</string>
+    <string name="feature_payees_ui_favorite">Zu Favoriten hinzufügen</string>
+    <string name="feature_payees_ui_unfavorite">Aus Favoriten entfernen</string>
+    <string name="feature_payees_ui_select">Auswählen</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d Buchung</item>
+        <item quantity="other">%1$d Buchungen</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d Empfänger</item>
+        <item quantity="other">%1$d Empfänger</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Zusammenführen</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">%1$d Empfänger zusammenführen</item>
+        <item quantity="other">%1$d Empfänger zusammenführen</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Alle Buchungen der anderen wandern zu dem Empfänger, den du behältst, und die anderen werden gelöscht.</string>
+    <string name="feature_payees_ui_merge_keep">Behalten</string>
+    <string name="feature_payees_ui_merge_into">Zusammenführen in %1$s</string>
+    <string name="feature_payees_ui_merged">%1$s zusammengeführt · %2$s verschoben</string>
+    <string name="feature_payees_ui_delete">Löschen</string>
+    <string name="feature_payees_ui_cancel">Abbrechen</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Empfänger löschen?</item>
+        <item quantity="other">%1$d Empfänger löschen?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Ihre Buchungen bleiben, ohne Empfänger. Empfänger mit Rechnungen können nicht gelöscht werden: Führe sie stattdessen zusammen.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Empfänger gelöscht</item>
+        <item quantity="other">%1$d Empfänger gelöscht</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Person</string>
+    <string name="feature_payees_ui_type_company">Unternehmen</string>
+    <string name="feature_payees_ui_type_unknown">Nicht angegeben</string>
+    <string name="feature_payees_ui_edit">Bearbeiten</string>
+    <string name="feature_payees_ui_from_sync">Aus der Banksynchronisierung</string>
+    <string name="feature_payees_ui_from_import">Aus einem Import</string>
+    <string name="feature_payees_ui_spent">Ausgegeben</string>
+    <string name="feature_payees_ui_received">Erhalten</string>
+    <string name="feature_payees_ui_transactions">Buchungen</string>
+    <string name="feature_payees_ui_last">Letzte Buchung</string>
+    <string name="feature_payees_ui_top_category">Meistgenutzte Kategorie</string>
+    <string name="feature_payees_ui_recent">Letzte Buchungen</string>
+    <string name="feature_payees_ui_needs_connection">Summen und letzte Buchungen brauchen eine Verbindung zu deinem Server.</string>
+    <string name="feature_payees_ui_loading">Wird geladen…</string>
+    <string name="feature_payees_ui_no_transactions">Noch keine Buchungen mit diesem Empfänger.</string>
+    <string name="feature_payees_ui_notes">Notizen</string>
+    <string name="feature_payees_ui_new_title">Neuer Empfänger</string>
+    <string name="feature_payees_ui_edit_title">Empfänger bearbeiten</string>
+    <string name="feature_payees_ui_name">Name</string>
+    <string name="feature_payees_ui_error_name">Gib einen Namen ein</string>
+    <string name="feature_payees_ui_type">Typ</string>
+    <string name="feature_payees_ui_save">Speichern</string>
+    <string name="feature_payees_ui_error_offline">Dein Server ist nicht erreichbar. Änderungen an Empfängern brauchen eine Verbindung.</string>
+    <string name="feature_payees_ui_error_certificate">Dem Zertifikat deines Servers wird nicht vertraut.</string>
+    <string name="feature_payees_ui_error_read_only">Mit deiner Rolle kannst du keine Empfänger ändern.</string>
+    <string name="feature_payees_ui_error_invoices">Er hat Rechnungen, daher hat Securo ihn behalten. Führe ihn stattdessen mit einem anderen Empfänger zusammen.</string>
+    <string name="feature_payees_ui_error_duplicate">Es gibt bereits einen Zahlungsempfänger mit diesem Namen</string>
+    <string name="feature_payees_ui_error_server">Dein Server konnte die Änderung nicht speichern. Versuche es später erneut.</string>
+</resources>

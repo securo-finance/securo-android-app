@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">Overzicht</string>
+    <string name="app_nav_accounts">Rekeningen</string>
+    <string name="app_nav_budgets">Budgetten</string>
+    <string name="app_nav_setup">Beheer</string>
+    <string name="app_nav_preferences">Voorkeuren</string>
+    <string name="app_offline_banner">Je bent offline. Opgeslagen gegevens worden getoond.</string>
+    <string name="app_accounts_hub_accounts">Rekeningen</string>
+    <string name="app_accounts_hub_transactions">Transacties</string>
+    <string name="app_hub_coming_soon">Binnenkort</string>
+    <string name="app_hub_group_analysis">Analyse</string>
+    <string name="app_hub_group_planning">Planning</string>
+    <string name="app_hub_group_organize">Ordenen</string>
+    <string name="app_hub_group_business">Zakelijk</string>
+    <string name="app_hub_reports">Rapporten</string>
+    <string name="app_hub_reports_body">Nettovermogen, inkomsten vs. uitgaven en kasstroom</string>
+    <string name="app_hub_assets">Bezittingen</string>
+    <string name="app_hub_assets_body">Vastgoed, voertuigen en beleggingen door de tijd</string>
+    <string name="app_hub_goals">Doelen</string>
+    <string name="app_hub_goals_body">Spaardoelen en voortgang</string>
+    <string name="app_hub_recurring">Terugkerend</string>
+    <string name="app_hub_recurring_body">Rekeningen en inkomsten die terugkomen</string>
+    <string name="app_hub_categories">Categorieën</string>
+    <string name="app_hub_categories_body">Namen, kleuren en groepen voor je uitgaven</string>
+    <string name="app_hub_payees">Begunstigden</string>
+    <string name="app_hub_payees_body">Personen en bedrijven die je betaalt</string>
+    <string name="app_hub_groups">Groepen</string>
+    <string name="app_hub_groups_body">Gedeelde uitgaven en wie wat schuldig is</string>
+    <string name="app_hub_rules">Regels</string>
+    <string name="app_hub_rules_body">Automatische categorieën en omschrijvingen</string>
+    <string name="app_hub_import">Importeren</string>
+    <string name="app_hub_import_body">Bankafschriften: CSV, OFX, QIF, CAMT</string>
+    <string name="app_hub_connections">Bankkoppelingen</string>
+    <string name="app_hub_connections_body">Banken die rekeningen en transacties synchroniseren</string>
+    <string name="app_hub_invoices">Facturen</string>
+    <string name="app_hub_invoices_body">Klanten factureren, openstaande bedragen en te betalen rekeningen volgen</string>
+    <string name="app_accounts_hub_search">Transacties zoeken</string>
+</resources>

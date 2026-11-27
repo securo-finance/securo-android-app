@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- List -->
+    <string name="feature_accounts_ui_title">Accounts</string>
+    <string name="feature_accounts_ui_add">Add account</string>
+    <string name="feature_accounts_ui_manual_accounts">Manual accounts</string>
+    <string name="feature_accounts_ui_connected_accounts">Connected accounts</string>
+    <string name="feature_accounts_ui_show_closed">Show closed accounts (%1$d)</string>
+    <string name="feature_accounts_ui_hide_closed">Hide closed accounts (%1$d)</string>
+    <string name="feature_accounts_ui_available_short">Available</string>
+    <string name="feature_accounts_ui_loan_section">Loan contract</string>
+    <string name="feature_accounts_ui_loan_kind">Kind</string>
+    <string name="feature_accounts_ui_loan_kind_mortgage">Mortgage</string>
+    <string name="feature_accounts_ui_loan_kind_auto">Car or vehicle</string>
+    <string name="feature_accounts_ui_loan_kind_personal">Personal</string>
+    <string name="feature_accounts_ui_loan_kind_student">Student</string>
+    <string name="feature_accounts_ui_loan_kind_other">Other</string>
+    <string name="feature_accounts_ui_loan_amount">Amount borrowed</string>
+    <string name="feature_accounts_ui_loan_rate">Interest rate (%)</string>
+    <string name="feature_accounts_ui_loan_rate_period">Rate is</string>
+    <string name="feature_accounts_ui_loan_rate_monthly">Per month</string>
+    <string name="feature_accounts_ui_loan_rate_yearly_effective">Per year (effective)</string>
+    <string name="feature_accounts_ui_loan_rate_yearly_nominal">Per year (nominal)</string>
+    <string name="feature_accounts_ui_loan_term">Term (months)</string>
+    <string name="feature_accounts_ui_loan_first_payment">First payment</string>
+    <string name="feature_accounts_ui_loan_amortization">Amortization</string>
+    <string name="feature_accounts_ui_loan_price">Fixed payments (Price)</string>
+    <string name="feature_accounts_ui_loan_sac">Falling payments (SAC)</string>
+    <string name="feature_accounts_ui_loan_schedule">Schedule</string>
+    <string name="feature_accounts_ui_loan_payment">Monthly payment</string>
+    <string name="feature_accounts_ui_loan_next">Next payment, %1$s</string>
+    <string name="feature_accounts_ui_loan_interest">Interest</string>
+    <string name="feature_accounts_ui_loan_principal">Principal</string>
+    <string name="feature_accounts_ui_loan_payoff">Paid off on %1$s by the contract</string>
+    <string name="feature_accounts_ui_loan_projected">At your pace: %1$s</string>
+    <string name="feature_accounts_ui_loan_ahead">ahead of the contract</string>
+    <string name="feature_accounts_ui_loan_behind">behind the contract</string>
+    <string name="feature_accounts_ui_loan_missing">Add the amount, rate, term and first payment to see the schedule.</string>
+    <string name="feature_accounts_ui_loan_paid_off">Paid off</string>
+    <plurals name="feature_accounts_ui_loan_remaining">
+        <item quantity="one">%1$d payment left</item>
+        <item quantity="other">%1$d payments left</item>
+    </plurals>
+    <string name="feature_accounts_ui_open_bill">Open bill</string>
+    <string name="feature_accounts_ui_reserved">Reserved, not in the balance</string>
+    <string name="feature_accounts_ui_reserved_unnamed">Reserve</string>
+    <string name="feature_accounts_ui_in_accounts">In accounts, after debts</string>
+    <string name="feature_accounts_ui_end_of_month">Expected at end of month</string>
+    <string name="feature_accounts_ui_empty_title">No accounts yet</string>
+    <string name="feature_accounts_ui_empty_body">Add the accounts you want to track, like a checking account, a card or a wallet.</string>
+    <string name="feature_accounts_ui_overdue">Overdue</string>
+    <string name="feature_accounts_ui_due_today">Due today</string>
+    <plurals name="feature_accounts_ui_due_in">
+        <item quantity="one">Due in %1$d day</item>
+        <item quantity="other">Due in %1$d days</item>
+    </plurals>
+    <string name="feature_accounts_ui_sync_pending">Waiting to sync</string>
+    <string name="feature_accounts_ui_sync_conflict">Not saved on the server</string>
+
+    <!-- Types (web ACCOUNT_TYPE_OPTIONS) -->
+    <string name="feature_accounts_ui_type_checking">Checking</string>
+    <string name="feature_accounts_ui_type_savings">Savings</string>
+    <string name="feature_accounts_ui_type_credit_card">Credit card</string>
+    <string name="feature_accounts_ui_type_loan">Loan</string>
+    <string name="feature_accounts_ui_type_investment">Investment</string>
+    <string name="feature_accounts_ui_type_wallet">Wallet</string>
+
+    <!-- Detail -->
+    <string name="feature_accounts_ui_edit">Edit</string>
+    <string name="feature_accounts_ui_balance">Current balance</string>
+    <string name="feature_accounts_ui_current_bill">Amount owed</string>
+    <string name="feature_accounts_ui_closed_label">Closed</string>
+    <string name="feature_accounts_ui_pending_note">Changes saved on this device. They reach your server on the next sync.</string>
+    <string name="feature_accounts_ui_credit_card">Credit card</string>
+    <string name="feature_accounts_ui_card_details">Card details</string>
+    <string name="feature_accounts_ui_credit_limit">Credit limit</string>
+    <string name="feature_accounts_ui_available_credit">Available credit</string>
+    <string name="feature_accounts_ui_minimum_payment">Minimum payment</string>
+    <string name="feature_accounts_ui_next_close">Next statement closes</string>
+    <string name="feature_accounts_ui_next_due">Next payment due</string>
+    <string name="feature_accounts_ui_card_brand">Card brand</string>
+    <string name="feature_accounts_ui_card_brand_pick">Choose a card brand</string>
+    <string name="feature_accounts_ui_this_month">This month</string>
+    <string name="feature_accounts_ui_income">Income</string>
+    <string name="feature_accounts_ui_expenses">Expenses</string>
+    <string name="feature_accounts_ui_projected_income">Expected income</string>
+    <string name="feature_accounts_ui_projected_expenses">Expected expenses</string>
+    <string name="feature_accounts_ui_bills">Bills</string>
+    <string name="feature_accounts_ui_no_bills">No bills yet.</string>
+    <string name="feature_accounts_ui_conflict_title">Your server didn\'t accept a change</string>
+    <string name="feature_accounts_ui_discard_changes">Discard my changes</string>
+    <string name="feature_accounts_ui_close">Close account</string>
+    <string name="feature_accounts_ui_reopen">Reopen account</string>
+    <string name="feature_accounts_ui_close_title">Close this account?</string>
+    <string name="feature_accounts_ui_close_body">It moves to your closed accounts and keeps its history. You can reopen it later.</string>
+    <string name="feature_accounts_ui_delete">Delete account</string>
+    <string name="feature_accounts_ui_delete_title">Delete this account?</string>
+    <string name="feature_accounts_ui_delete_body">The account and its transactions will be deleted from your server. This can\'t be undone. To keep the history, close the account instead.</string>
+    <string name="feature_accounts_ui_cancel">Cancel</string>
+
+    <!-- Editor -->
+    <string name="feature_accounts_ui_new_title">New account</string>
+    <string name="feature_accounts_ui_edit_title">Edit account</string>
+    <string name="feature_accounts_ui_name">Name</string>
+    <string name="feature_accounts_ui_display_name">Display name</string>
+    <string name="feature_accounts_ui_type">Type</string>
+    <string name="feature_accounts_ui_currency">Currency</string>
+    <string name="feature_accounts_ui_currency_hint">Can\'t be changed after the account is created.</string>
+    <string name="feature_accounts_ui_opening_balance">Opening balance</string>
+    <string name="feature_accounts_ui_amount_owed">Amount owed</string>
+    <string name="feature_accounts_ui_opening_balance_hint">What the account held when you start tracking it.</string>
+    <string name="feature_accounts_ui_opening_balance_card_hint">What you owed on the card when you start tracking it.</string>
+    <string name="feature_accounts_ui_close_day">Statement closes on</string>
+    <string name="feature_accounts_ui_due_day">Payment due on</string>
+    <string name="feature_accounts_ui_day_not_set">Not set</string>
+    <string name="feature_accounts_ui_bank_connected_note">This account is synced from your bank, so its name, balance and currency come from the bank.</string>
+    <string name="feature_accounts_ui_create">Create account</string>
+    <string name="feature_accounts_ui_save">Save</string>
+    <string name="feature_accounts_ui_error_name">Enter a name.</string>
+    <string name="feature_accounts_ui_error_amount">Enter an amount, like 1250.40.</string>
+
+    <!-- Errors -->
+    <string name="feature_accounts_ui_error_offline">Can\'t reach your server. Showing saved data.</string>
+    <string name="feature_accounts_ui_error_certificate">Android doesn\'t trust your server\'s certificate anymore.</string>
+    <string name="feature_accounts_ui_error_read_only">Your role in this workspace can\'t make changes.</string>
+    <string name="feature_accounts_ui_error_not_found">This account no longer exists on your server.</string>
+    <string name="feature_accounts_ui_error_rejected">Your server didn\'t accept this change.</string>
+    <string name="feature_accounts_ui_error_server">Your server returned an error. Try again later.</string>
+    <string name="feature_accounts_ui_import_statement">Import statement</string>
+    <string name="feature_accounts_ui_loan_balance_action">Update from lender\'s statement</string>
+    <string name="feature_accounts_ui_loan_balance_title">Lender\'s balance</string>
+    <string name="feature_accounts_ui_loan_balance_body">Enter what your lender says you owe. The difference from the app\'s balance is recorded as one transaction on this loan.</string>
+    <string name="feature_accounts_ui_loan_balance_amount">Balance owed</string>
+    <string name="feature_accounts_ui_loan_balance_owed_now">In the app: %1$s</string>
+    <string name="feature_accounts_ui_loan_balance_date">Statement date</string>
+    <string name="feature_accounts_ui_loan_balance_future">The statement date can\'t be in the future.</string>
+    <string name="feature_accounts_ui_loan_balance_description">Description</string>
+    <string name="feature_accounts_ui_loan_balance_default_description">Balance per lender\'s statement</string>
+    <string name="feature_accounts_ui_loan_balance_category">Category</string>
+    <string name="feature_accounts_ui_loan_balance_category_hint">Used when the lender\'s balance is higher than the app\'s (interest, fees, indexation).</string>
+    <string name="feature_accounts_ui_loan_balance_category_search">Search categories</string>
+    <string name="feature_accounts_ui_loan_balance_category_empty">No categories</string>
+    <string name="feature_accounts_ui_loan_balance_matches">The app\'s balance already matches. Nothing was recorded.</string>
+    <string name="feature_accounts_ui_latest_transactions">Latest transactions</string>
+    <string name="feature_accounts_ui_latest_transactions_empty">No transactions saved on this device for this account.</string>
+</resources>

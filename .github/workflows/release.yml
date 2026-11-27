@@ -1,0 +1,134 @@
+# Release: "build the thing we ship".
+#
+# Runs only when a version tag is pushed (git tag v1.0 && git push origin v1.0). Ordinary commits
+# and pushes never create a release. Stages, each waiting for the one before:
+#
+#   1. preflight  the tag matches securo.versionName; versionCode and the database version went up
+#   2. checks     every CI rule (ci.yml): quality, lint, tests, secret scan
+#   3. release    signed APK, signature verified, GitHub Release with the APK and its checksum
+#                 (GitHub adds the source code archives to every release by itself)
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Release checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # All history and tags, to compare with the previous release.
+          fetch-depth: 0
+      - run: .github/scripts/check-release.sh "$GITHUB_REF_NAME"
+
+  checks:
+    name: CI
+    needs: preflight
+    uses: ./.github/workflows/ci.yml
+    # No secrets are passed: the checks need none. The signing secrets live in the "release"
+    # environment, which only the release job below can open.
+
+  release:
+    name: Signed APK and GitHub Release
+    needs: [preflight, checks]
+    runs-on: ubuntu-latest
+    # The "release" environment holds the signing secrets and only accepts v* tags (set in the
+    # repository's Settings → Environments), so no other branch or workflow can read them.
+    environment: release
+    permissions:
+      # To create the GitHub Release and upload its files.
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-build
+
+      # A secret can only hold text, so the keystore is stored base64-encoded and decoded here,
+      # into the runner's temporary folder (outside the project, deleted at the end).
+      - name: Restore the signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::The release environment has no KEYSTORE_BASE64 secret."
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/release.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          # Makes KEYSTORE_PATH available to the next steps.
+          echo "KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
+
+      # app/build.gradle.kts reads these SECURO_SIGNING_* variables when local.properties is absent.
+      - name: Build the signed release APK
+        env:
+          SECURO_SIGNING_STOREFILE: ${{ env.KEYSTORE_PATH }}
+          SECURO_SIGNING_STOREPASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECURO_SIGNING_KEYALIAS: ${{ secrets.KEY_ALIAS }}
+          SECURO_SIGNING_KEYPASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease
+
+      # Without all four signing values Gradle silently writes app-release-unsigned.apk, so the
+      # signed file must exist, and apksigner must accept its signature.
+      - name: Verify the signature
+        env:
+          EXPECTED_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          if [ ! -f "$apk" ]; then
+            echo "::error::No signed APK was built (check the signing secrets)."
+            exit 1
+          fi
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$build_tools/apksigner" verify --verbose --print-certs "$apk" | tee apksigner.txt
+          # Optional: the repository variable RELEASE_CERT_SHA256 pins the expected certificate,
+          # so a release signed with any other key fails.
+          if [ -n "$EXPECTED_CERT_SHA256" ]; then
+            actual=$(sed -n 's/.*certificate SHA-256 digest: //p' apksigner.txt | head -1)
+            expected=$(echo "$EXPECTED_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')
+            if [ "$actual" != "$expected" ]; then
+              echo "::error::Signed with an unexpected certificate ($actual)."
+              exit 1
+            fi
+          fi
+
+      - name: Name the APK and write its checksum
+        run: |
+          mkdir dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/securo-$TAG.apk"
+          cd dist
+          sha256sum "securo-$TAG.apk" > "securo-$TAG.apk.sha256"
+          cat "securo-$TAG.apk.sha256"
+
+      # A tag with a hyphen (v1.1-beta1) is published as a pre-release. --generate-notes writes
+      # the notes from the commits and pull requests since the previous release.
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          if [[ "$TAG" == *-* ]]; then prerelease="--prerelease"; fi
+          gh release create "$TAG" dist/* \
+            --verify-tag \
+            --title "Securo $TAG" \
+            --generate-notes \
+            $prerelease
+
+      # R8's mapping turns obfuscated crash stack traces back into real names. It stays private
+      # (a workflow artifact, not a public release file); the same tag rebuilds the same mapping.
+      - name: Keep the R8 mapping
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mapping-${{ github.ref_name }}
+          path: app/build/outputs/mapping/release/mapping.txt
+          retention-days: 90
+
+      - name: Delete the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

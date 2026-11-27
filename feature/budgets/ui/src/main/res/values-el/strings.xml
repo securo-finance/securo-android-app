@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">Προϋπολογισμοί</string>
+    <string name="feature_budgets_ui_add">Προσθήκη προϋπολογισμού</string>
+    <string name="feature_budgets_ui_more">Περισσότερες επιλογές</string>
+    <string name="feature_budgets_ui_options">Επιλογές προϋπολογισμών</string>
+    <string name="feature_budgets_ui_suggest">Πρόταση προϋπολογισμών</string>
+    <string name="feature_budgets_ui_copy_next">Αντιγραφή στον επόμενο μήνα</string>
+    <string name="feature_budgets_ui_outlook">Προοπτική</string>
+    <string name="feature_budgets_ui_copy_title">Αντιγραφή σε %1$s</string>
+    <string name="feature_budgets_ui_copy_adjust">Αλλαγή ποσών κατά (%)</string>
+    <string name="feature_budgets_ui_copy_overwrite">Αντικατάσταση των προϋπολογισμών που έχει ήδη ο μήνας</string>
+    <string name="feature_budgets_ui_copy_confirm">Αντιγραφή</string>
+    <string name="feature_budgets_ui_suggest_hint">Μέσες δαπάνες ανά κατηγορία τους τελευταίους μήνες.</string>
+    <string name="feature_budgets_ui_suggest_has_budget">Έχει ήδη προϋπολογισμό</string>
+    <string name="feature_budgets_ui_suggest_empty">Δεν υπάρχουν δαπάνες για πρόταση ορίων.</string>
+    <string name="feature_budgets_ui_outlook_budgeted">Προϋπολογισμός</string>
+    <string name="feature_budgets_ui_outlook_spent">Δαπανήθηκαν ως τώρα</string>
+    <string name="feature_budgets_ui_outlook_projected">Αναμένονται ως το τέλος του μήνα</string>
+    <string name="feature_budgets_ui_outlook_surplus">Υπόλοιπο στο τέλος του μήνα</string>
+    <string name="feature_budgets_ui_outlook_by_category">Υπόλοιπο ανά κατηγορία</string>
+    <string name="feature_budgets_ui_outlook_forecast">Επόμενοι μήνες (προϋπολογισμός μείον αναμενόμενες δαπάνες)</string>
+    <string name="feature_budgets_ui_view_transactions">Προβολή συναλλαγών</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="one">Αντιγράφηκε %1$d προϋπολογισμός</item>
+        <item quantity="other">Αντιγράφηκαν %1$d προϋπολογισμοί</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="one">Προσθήκη %1$d προϋπολογισμού</item>
+        <item quantity="other">Προσθήκη %1$d προϋπολογισμών</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="one">%1$d μήνας</item>
+        <item quantity="other">%1$d μήνες</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">Μετάβαση σε αυτόν τον μήνα</string>
+    <string name="feature_budgets_ui_spent_this_month">Δαπάνες σε κατηγορίες με προϋπολογισμό</string>
+    <string name="feature_budgets_ui_of_amount">από %1$s</string>
+    <string name="feature_budgets_ui_left">Απομένουν %1$s</string>
+    <string name="feature_budgets_ui_over">%1$s πάνω από το όριο</string>
+    <string name="feature_budgets_ui_used">%1$s χρησιμοποιήθηκαν</string>
+    <string name="feature_budgets_ui_expected_total">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
+    <string name="feature_budgets_ui_expected">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
+    <string name="feature_budgets_ui_expected_over">Αναμένεται υπέρβαση: %1$s έως το τέλος του μήνα</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="one">%d πάνω από τον προϋπολογισμό</item>
+        <item quantity="other">%d πάνω από τον προϋπολογισμό</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="one">%d κοντά στο όριο</item>
+        <item quantity="other">%d κοντά στο όριο</item>
+    </plurals>
+    <string name="feature_budgets_ui_section_budgets">Προϋπολογισμοί</string>
+    <string name="feature_budgets_ui_section_unbudgeted">Δαπάνες χωρίς προϋπολογισμό</string>
+    <string name="feature_budgets_ui_set_budget">Ορισμός προϋπολογισμού</string>
+    <string name="feature_budgets_ui_recurring">Επαναλαμβάνεται κάθε μήνα</string>
+    <string name="feature_budgets_ui_pending">Αναμονή για συγχρονισμό</string>
+    <string name="feature_budgets_ui_conflict">Ο διακομιστής απέρριψε αυτή την αλλαγή.</string>
+    <string name="feature_budgets_ui_conflict_duplicate">Αυτή η κατηγορία έχει ήδη προϋπολογισμό για αυτόν τον μήνα στον διακομιστή.</string>
+    <string name="feature_budgets_ui_conflict_read_only">Ο ρόλος σας σε αυτόν τον χώρο εργασίας δεν επιτρέπει αλλαγές σε προϋπολογισμούς.</string>
+    <string name="feature_budgets_ui_discard">Απόρριψη</string>
+    <string name="feature_budgets_ui_empty_title">Δεν υπάρχουν προϋπολογισμοί για αυτόν τον μήνα</string>
+    <string name="feature_budgets_ui_empty_body">Ορίστε ένα μηνιαίο όριο για μια κατηγορία για να δείτε πώς συγκρίνονται οι δαπάνες σας.</string>
+    <string name="feature_budgets_ui_updated_now">Οι δαπάνες ενημερώθηκαν μόλις τώρα</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="one">Οι δαπάνες ενημερώθηκαν πριν από %d λεπτό</item>
+        <item quantity="other">Οι δαπάνες ενημερώθηκαν πριν από %d λεπτά</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">Οι δαπάνες ενημερώθηκαν %1$s</string>
+    <string name="feature_budgets_ui_error_offline">Είστε εκτός σύνδεσης. Εμφανίζονται τα τελευταία αποθηκευμένα δεδομένα.</string>
+    <string name="feature_budgets_ui_error_certificate">Το πιστοποιητικό του διακομιστή δεν είναι αξιόπιστο.</string>
+    <string name="feature_budgets_ui_error_read_only">Ο ρόλος σας σε αυτόν τον χώρο εργασίας δεν επιτρέπει αλλαγές σε προϋπολογισμούς.</string>
+    <string name="feature_budgets_ui_error_server">Ο διακομιστής δεν μπόρεσε να φορτώσει τους προϋπολογισμούς.</string>
+    <string name="feature_budgets_ui_new_title">Νέος προϋπολογισμός</string>
+    <string name="feature_budgets_ui_edit_title">Επεξεργασία προϋπολογισμού</string>
+    <string name="feature_budgets_ui_cancel">Ακύρωση</string>
+    <string name="feature_budgets_ui_save">Αποθήκευση</string>
+    <string name="feature_budgets_ui_for_month">Για %1$s</string>
+    <string name="feature_budgets_ui_category">Κατηγορία</string>
+    <string name="feature_budgets_ui_category_search">Αναζήτηση κατηγοριών</string>
+    <string name="feature_budgets_ui_category_none">Δεν υπάρχουν κατηγορίες χωρίς προϋπολογισμό αυτόν τον μήνα</string>
+    <string name="feature_budgets_ui_error_category">Επιλέξτε κατηγορία</string>
+    <string name="feature_budgets_ui_limit">Μηνιαίο όριο</string>
+    <string name="feature_budgets_ui_limit_hint">Θα λάβετε προειδοποίηση στο 80% και ειδοποίηση στο 100%.</string>
+    <string name="feature_budgets_ui_error_amount">Εισαγάγετε ποσό μεγαλύτερο από μηδέν</string>
+    <string name="feature_budgets_ui_context">Δαπάνες αυτού του μήνα μέχρι τώρα: %1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">Δαπάνες αυτού του μήνα μέχρι τώρα: %1$s · Προηγούμενος μήνας: %2$s</string>
+    <string name="feature_budgets_ui_repeat">Επανάληψη κάθε μήνα</string>
+    <string name="feature_budgets_ui_repeat_on">Ισχύει για αυτόν τον μήνα και κάθε επόμενο, μέχρι να το αλλάξετε.</string>
+    <string name="feature_budgets_ui_repeat_off">Ισχύει μόνο για αυτόν τον μήνα.</string>
+    <string name="feature_budgets_ui_scope_title">Εφαρμογή του νέου ορίου σε</string>
+    <string name="feature_budgets_ui_scope_from">%1$s και μετά</string>
+    <string name="feature_budgets_ui_scope_from_body">Οι προηγούμενοι μήνες κρατούν το προηγούμενο όριο.</string>
+    <string name="feature_budgets_ui_scope_only">Μόνο %1$s</string>
+    <string name="feature_budgets_ui_scope_only_body">Οι επόμενοι μήνες επιστρέφουν στο επαναλαμβανόμενο όριο.</string>
+    <string name="feature_budgets_ui_scope_all">Κάθε μήνα</string>
+    <string name="feature_budgets_ui_scope_all_body">Αλλάζει τον ίδιο τον επαναλαμβανόμενο προϋπολογισμό, μαζί με τους προηγούμενους μήνες.</string>
+    <string name="feature_budgets_ui_delete">Διαγραφή προϋπολογισμού</string>
+    <string name="feature_budgets_ui_delete_title">Διαγραφή προϋπολογισμού;</string>
+    <string name="feature_budgets_ui_delete_body">Ο προϋπολογισμός για «%1$s» θα διαγραφεί. Οι υπάρχουσες συναλλαγές δεν επηρεάζονται.</string>
+    <string name="feature_budgets_ui_delete_recurring_body">Ο επαναλαμβανόμενος προϋπολογισμός για «%1$s» θα διαγραφεί και δεν θα ισχύει πλέον για κανέναν μήνα. Οι υπάρχουσες συναλλαγές δεν επηρεάζονται.</string>
+    <string name="feature_budgets_ui_category_fixed">Η κατηγορία ενός προϋπολογισμού δεν αλλάζει. Για να χρησιμοποιήσετε άλλη, διαγράψτε αυτόν τον προϋπολογισμό και δημιουργήστε νέο.</string>
+    <string name="feature_budgets_ui_category_taken">Οι κατηγορίες που έχουν ήδη προϋπολογισμό αυτόν τον μήνα δεν εμφανίζονται. Για αλλαγή, επεξεργαστείτε τον προϋπολογισμό τους.</string>
+    <string name="feature_budgets_ui_copy_from">Αντιγραφή από προηγούμενο μήνα</string>
+    <string name="feature_budgets_ui_copy_from_title">Αντιγραφή από %1$s</string>
+    <string name="feature_budgets_ui_copy_none">Αυτός ο μήνας δεν έχει προϋπολογισμούς για αντιγραφή</string>
+</resources>

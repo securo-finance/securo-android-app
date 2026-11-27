@@ -1,0 +1,19 @@
+package com.usesecuro.feature.reports.ui.navigation
+
+import com.usesecuro.feature.reports.ui.statement.CategoryStatementRoute
+import com.usesecuro.feature.reports.navigation.CategoryStatementKey
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.reports.navigation.ReportsKey
+import com.usesecuro.feature.reports.ui.ReportsRoute
+
+/** Registers the reports screen (display only) and its statement; [back] closes them. */
+internal fun EntryProviderScope<NavKey>.reportsEntry(navigate: (NavKey) -> Unit, back: () -> Unit) {
+    entry<ReportsKey> {
+        ReportsRoute(
+            onBack = back,
+            onOpenStatement = { navigate(CategoryStatementKey) },
+        )
+    }
+    entry<CategoryStatementKey> { CategoryStatementRoute(onBack = back) }
+}

@@ -1,0 +1,6 @@
+# Text files are LF in the working copy too (Spotless checks LF; core.autocrlf would make them CRLF on Windows).
+* text=auto eol=lf
+
+# Windows scripts stay CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf

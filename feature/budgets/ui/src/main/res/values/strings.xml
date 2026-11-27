@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">Budgets</string>
+    <string name="feature_budgets_ui_add">Add budget</string>
+    <string name="feature_budgets_ui_more">More options</string>
+    <string name="feature_budgets_ui_options">Budget options</string>
+    <string name="feature_budgets_ui_suggest">Suggest budgets</string>
+    <string name="feature_budgets_ui_copy_next">Copy to next month</string>
+    <string name="feature_budgets_ui_outlook">Outlook</string>
+    <string name="feature_budgets_ui_copy_title">Copy to %1$s</string>
+    <string name="feature_budgets_ui_copy_adjust">Change the amounts by (%)</string>
+    <string name="feature_budgets_ui_copy_overwrite">Replace the budgets that month already has</string>
+    <string name="feature_budgets_ui_copy_confirm">Copy</string>
+    <string name="feature_budgets_ui_suggest_hint">Average spending per category over the last months.</string>
+    <string name="feature_budgets_ui_suggest_has_budget">Already has a budget</string>
+    <string name="feature_budgets_ui_suggest_empty">No spending to suggest limits from.</string>
+    <string name="feature_budgets_ui_outlook_budgeted">Budgeted</string>
+    <string name="feature_budgets_ui_outlook_spent">Spent so far</string>
+    <string name="feature_budgets_ui_outlook_projected">Expected by month end</string>
+    <string name="feature_budgets_ui_outlook_surplus">Left at month end</string>
+    <string name="feature_budgets_ui_outlook_by_category">Left by category</string>
+    <string name="feature_budgets_ui_outlook_forecast">Coming months (budget minus expected spending)</string>
+    <string name="feature_budgets_ui_view_transactions">View transactions</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="one">%1$d budget copied</item>
+        <item quantity="other">%1$d budgets copied</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="one">Add %1$d budget</item>
+        <item quantity="other">Add %1$d budgets</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">Go to this month</string>
+
+    <string name="feature_budgets_ui_spent_this_month">Spent in budgeted categories</string>
+    <string name="feature_budgets_ui_of_amount">of %1$s</string>
+    <string name="feature_budgets_ui_left">%1$s left</string>
+    <string name="feature_budgets_ui_over">%1$s over</string>
+    <string name="feature_budgets_ui_used">%1$s used</string>
+    <string name="feature_budgets_ui_expected_total">Expected by the end of the month: %1$s</string>
+    <string name="feature_budgets_ui_expected">Expected by the end of the month: %1$s</string>
+    <string name="feature_budgets_ui_expected_over">Expected to go over: %1$s by the end of the month</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="one">%d over budget</item>
+        <item quantity="other">%d over budget</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="one">%d near the limit</item>
+        <item quantity="other">%d near the limit</item>
+    </plurals>
+
+    <string name="feature_budgets_ui_section_budgets">Budgets</string>
+    <string name="feature_budgets_ui_section_unbudgeted">Spending without a budget</string>
+    <string name="feature_budgets_ui_set_budget">Set budget</string>
+    <string name="feature_budgets_ui_recurring">Repeats every month</string>
+    <string name="feature_budgets_ui_pending">Waiting to sync</string>
+    <string name="feature_budgets_ui_conflict">The server refused this change.</string>
+    <string name="feature_budgets_ui_conflict_duplicate">This category already has a budget for this month on the server.</string>
+    <string name="feature_budgets_ui_conflict_read_only">Your role in this workspace cannot change budgets.</string>
+    <string name="feature_budgets_ui_discard">Discard</string>
+
+    <string name="feature_budgets_ui_empty_title">No budgets for this month</string>
+    <string name="feature_budgets_ui_empty_body">Set a monthly limit for a category to see how your spending compares.</string>
+
+    <string name="feature_budgets_ui_updated_now">Spending updated just now</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="one">Spending updated %d minute ago</item>
+        <item quantity="other">Spending updated %d minutes ago</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">Spending updated %1$s</string>
+
+    <string name="feature_budgets_ui_error_offline">You are offline. Showing the last saved data.</string>
+    <string name="feature_budgets_ui_error_certificate">The server certificate is not trusted.</string>
+    <string name="feature_budgets_ui_error_read_only">Your role in this workspace cannot change budgets.</string>
+    <string name="feature_budgets_ui_error_server">The server could not load the budgets.</string>
+
+    <string name="feature_budgets_ui_new_title">New budget</string>
+    <string name="feature_budgets_ui_edit_title">Edit budget</string>
+    <string name="feature_budgets_ui_cancel">Cancel</string>
+    <string name="feature_budgets_ui_save">Save</string>
+    <string name="feature_budgets_ui_for_month">For %1$s</string>
+    <string name="feature_budgets_ui_category">Category</string>
+    <string name="feature_budgets_ui_category_search">Search categories</string>
+    <string name="feature_budgets_ui_category_none">No categories without a budget this month</string>
+    <string name="feature_budgets_ui_error_category">Choose a category</string>
+    <string name="feature_budgets_ui_limit">Monthly limit</string>
+    <string name="feature_budgets_ui_limit_hint">You will be warned at 80% and alerted at 100%.</string>
+    <string name="feature_budgets_ui_error_amount">Enter an amount greater than zero</string>
+    <string name="feature_budgets_ui_context">Spent this month so far: %1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">Spent this month so far: %1$s · Last month: %2$s</string>
+    <string name="feature_budgets_ui_repeat">Repeat every month</string>
+    <string name="feature_budgets_ui_repeat_on">Applies to this month and every month after, until you change it.</string>
+    <string name="feature_budgets_ui_repeat_off">Applies to this month only.</string>
+    <string name="feature_budgets_ui_scope_title">Apply the new limit to</string>
+    <string name="feature_budgets_ui_scope_from">%1$s and later</string>
+    <string name="feature_budgets_ui_scope_from_body">Earlier months keep the previous limit.</string>
+    <string name="feature_budgets_ui_scope_only">Only %1$s</string>
+    <string name="feature_budgets_ui_scope_only_body">The next months go back to the recurring limit.</string>
+    <string name="feature_budgets_ui_scope_all">Every month</string>
+    <string name="feature_budgets_ui_scope_all_body">Changes the recurring budget itself, earlier months included.</string>
+    <string name="feature_budgets_ui_delete">Delete budget</string>
+    <string name="feature_budgets_ui_delete_title">Delete budget?</string>
+    <string name="feature_budgets_ui_delete_body">The budget for \"%1$s\" will be deleted. Existing transactions are not affected.</string>
+    <string name="feature_budgets_ui_delete_recurring_body">The recurring budget for \"%1$s\" will be deleted and will no longer apply to any month. Existing transactions are not affected.</string>
+    <string name="feature_budgets_ui_category_fixed">A budget\'s category can\'t be changed. To use another one, delete this budget and create a new one.</string>
+    <string name="feature_budgets_ui_category_taken">Categories that already have a budget this month aren\'t listed. To change one, edit its budget.</string>
+    <string name="feature_budgets_ui_copy_from">Copy from a previous month</string>
+    <string name="feature_budgets_ui_copy_from_title">Copy from %1$s</string>
+    <string name="feature_budgets_ui_copy_none">No budgets to copy from that month</string>
+</resources>

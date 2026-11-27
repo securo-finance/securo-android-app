@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">Budgetten</string>
+    <string name="feature_budgets_ui_add">Budget toevoegen</string>
+    <string name="feature_budgets_ui_more">Meer opties</string>
+    <string name="feature_budgets_ui_options">Budgetopties</string>
+    <string name="feature_budgets_ui_suggest">Budgetten voorstellen</string>
+    <string name="feature_budgets_ui_copy_next">Naar volgende maand kopiëren</string>
+    <string name="feature_budgets_ui_outlook">Vooruitblik</string>
+    <string name="feature_budgets_ui_copy_title">Naar %1$s kopiëren</string>
+    <string name="feature_budgets_ui_copy_adjust">Bedragen wijzigen met (%)</string>
+    <string name="feature_budgets_ui_copy_overwrite">Budgetten vervangen die die maand al heeft</string>
+    <string name="feature_budgets_ui_copy_confirm">Kopiëren</string>
+    <string name="feature_budgets_ui_suggest_hint">Gemiddelde uitgaven per categorie over de afgelopen maanden.</string>
+    <string name="feature_budgets_ui_suggest_has_budget">Heeft al een budget</string>
+    <string name="feature_budgets_ui_suggest_empty">Geen uitgaven om limieten uit voor te stellen.</string>
+    <string name="feature_budgets_ui_outlook_budgeted">Gebudgetteerd</string>
+    <string name="feature_budgets_ui_outlook_spent">Tot nu toe uitgegeven</string>
+    <string name="feature_budgets_ui_outlook_projected">Verwacht tegen het einde van de maand</string>
+    <string name="feature_budgets_ui_outlook_surplus">Over aan het einde van de maand</string>
+    <string name="feature_budgets_ui_outlook_by_category">Over per categorie</string>
+    <string name="feature_budgets_ui_outlook_forecast">Komende maanden (budget min verwachte uitgaven)</string>
+    <string name="feature_budgets_ui_view_transactions">Transacties bekijken</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="one">%1$d budget gekopieerd</item>
+        <item quantity="other">%1$d budgetten gekopieerd</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="one">%1$d budget toevoegen</item>
+        <item quantity="other">%1$d budgetten toevoegen</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="one">%1$d maand</item>
+        <item quantity="other">%1$d maanden</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">Naar deze maand</string>
+    <string name="feature_budgets_ui_spent_this_month">Uitgegeven in categorieën met budget</string>
+    <string name="feature_budgets_ui_of_amount">van %1$s</string>
+    <string name="feature_budgets_ui_left">%1$s over</string>
+    <string name="feature_budgets_ui_over">%1$s te veel</string>
+    <string name="feature_budgets_ui_used">%1$s gebruikt</string>
+    <string name="feature_budgets_ui_expected_total">Verwacht aan het eind van de maand: %1$s</string>
+    <string name="feature_budgets_ui_expected">Verwacht aan het eind van de maand: %1$s</string>
+    <string name="feature_budgets_ui_expected_over">Verwachte overschrijding: %1$s aan het eind van de maand</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="one">%d over budget</item>
+        <item quantity="other">%d over budget</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="one">%d bijna aan de limiet</item>
+        <item quantity="other">%d bijna aan de limiet</item>
+    </plurals>
+    <string name="feature_budgets_ui_section_budgets">Budgetten</string>
+    <string name="feature_budgets_ui_section_unbudgeted">Uitgaven zonder budget</string>
+    <string name="feature_budgets_ui_set_budget">Budget instellen</string>
+    <string name="feature_budgets_ui_recurring">Herhaalt elke maand</string>
+    <string name="feature_budgets_ui_pending">Wacht op synchronisatie</string>
+    <string name="feature_budgets_ui_conflict">De server heeft deze wijziging geweigerd.</string>
+    <string name="feature_budgets_ui_conflict_duplicate">Deze categorie heeft op de server al een budget voor deze maand.</string>
+    <string name="feature_budgets_ui_conflict_read_only">Met je rol in deze werkruimte kun je budgetten niet wijzigen.</string>
+    <string name="feature_budgets_ui_discard">Verwerpen</string>
+    <string name="feature_budgets_ui_empty_title">Geen budgetten voor deze maand</string>
+    <string name="feature_budgets_ui_empty_body">Stel een maandlimiet in voor een categorie om te zien hoe je uitgaven zich verhouden.</string>
+    <string name="feature_budgets_ui_updated_now">Uitgaven zojuist bijgewerkt</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="one">Uitgaven %d minuut geleden bijgewerkt</item>
+        <item quantity="other">Uitgaven %d minuten geleden bijgewerkt</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">Uitgaven bijgewerkt %1$s</string>
+    <string name="feature_budgets_ui_error_offline">Je bent offline. De laatst opgeslagen gegevens worden getoond.</string>
+    <string name="feature_budgets_ui_error_certificate">Het certificaat van de server wordt niet vertrouwd.</string>
+    <string name="feature_budgets_ui_error_read_only">Met je rol in deze werkruimte kun je budgetten niet wijzigen.</string>
+    <string name="feature_budgets_ui_error_server">De server kon de budgetten niet laden.</string>
+    <string name="feature_budgets_ui_new_title">Nieuw budget</string>
+    <string name="feature_budgets_ui_edit_title">Budget bewerken</string>
+    <string name="feature_budgets_ui_cancel">Annuleren</string>
+    <string name="feature_budgets_ui_save">Opslaan</string>
+    <string name="feature_budgets_ui_for_month">Voor %1$s</string>
+    <string name="feature_budgets_ui_category">Categorie</string>
+    <string name="feature_budgets_ui_category_search">Categorieën zoeken</string>
+    <string name="feature_budgets_ui_category_none">Geen categorieën zonder budget deze maand</string>
+    <string name="feature_budgets_ui_error_category">Kies een categorie</string>
+    <string name="feature_budgets_ui_limit">Maandlimiet</string>
+    <string name="feature_budgets_ui_limit_hint">Je krijgt een waarschuwing bij 80% en een melding bij 100%.</string>
+    <string name="feature_budgets_ui_error_amount">Vul een bedrag groter dan nul in</string>
+    <string name="feature_budgets_ui_context">Tot nu toe uitgegeven deze maand: %1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">Tot nu toe uitgegeven deze maand: %1$s · Vorige maand: %2$s</string>
+    <string name="feature_budgets_ui_repeat">Elke maand herhalen</string>
+    <string name="feature_budgets_ui_repeat_on">Geldt voor deze maand en alle volgende maanden, tot je het wijzigt.</string>
+    <string name="feature_budgets_ui_repeat_off">Geldt alleen voor deze maand.</string>
+    <string name="feature_budgets_ui_scope_title">Nieuwe limiet toepassen op</string>
+    <string name="feature_budgets_ui_scope_from">%1$s en later</string>
+    <string name="feature_budgets_ui_scope_from_body">Eerdere maanden houden de vorige limiet.</string>
+    <string name="feature_budgets_ui_scope_only">Alleen %1$s</string>
+    <string name="feature_budgets_ui_scope_only_body">De volgende maanden gaan terug naar de terugkerende limiet.</string>
+    <string name="feature_budgets_ui_scope_all">Elke maand</string>
+    <string name="feature_budgets_ui_scope_all_body">Wijzigt het terugkerende budget zelf, ook eerdere maanden.</string>
+    <string name="feature_budgets_ui_delete">Budget verwijderen</string>
+    <string name="feature_budgets_ui_delete_title">Budget verwijderen?</string>
+    <string name="feature_budgets_ui_delete_body">Het budget voor \"%1$s\" wordt verwijderd. Bestaande transacties blijven ongewijzigd.</string>
+    <string name="feature_budgets_ui_delete_recurring_body">Het terugkerende budget voor \"%1$s\" wordt verwijderd en geldt voor geen enkele maand meer. Bestaande transacties blijven ongewijzigd.</string>
+    <string name="feature_budgets_ui_category_fixed">De categorie van een budget kan niet worden gewijzigd. Wil je een andere, verwijder dan dit budget en maak een nieuw aan.</string>
+    <string name="feature_budgets_ui_category_taken">Categorieën die deze maand al een budget hebben, staan niet in de lijst. Bewerk het budget om het te wijzigen.</string>
+    <string name="feature_budgets_ui_copy_from">Kopiëren van een vorige maand</string>
+    <string name="feature_budgets_ui_copy_from_title">Kopiëren van %1$s</string>
+    <string name="feature_budgets_ui_copy_none">Die maand heeft geen budgetten om te kopiëren</string>
+</resources>

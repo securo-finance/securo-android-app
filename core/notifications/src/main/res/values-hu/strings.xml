@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">Költségkeret-figyelmeztetések</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">Amikor egy költségkeret ebben a hónapban eléri a 80 százalékot vagy túllépi a keretet</string>
+    <string name="core_notifications_budget_warning_title">%1$s költségkeret: %2$d%%</string>
+    <string name="core_notifications_budget_over_title">%1$s költségkeret túllépve</string>
+    <string name="core_notifications_budget_amounts">%1$s elköltve ebben a hónapban, keret: %2$s</string>
+    <string name="core_notifications_budget_warning_hidden">Az e havi költségkeret %1$d%%-át már felhasználtad.</string>
+    <string name="core_notifications_budget_over_hidden">Többet költöttél, mint az e havi költségkeret.</string>
+</resources>

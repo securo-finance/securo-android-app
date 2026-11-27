@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_recurring_ui_title">Recurring</string>
+    <string name="feature_recurring_ui_add">Add recurring</string>
+    <string name="feature_recurring_ui_generate">Generate now</string>
+    <plurals name="feature_recurring_ui_generated">
+        <item quantity="one">%d transaction created</item>
+        <item quantity="other">%d transactions created</item>
+    </plurals>
+
+    <string name="feature_recurring_ui_per_month">About per month</string>
+    <string name="feature_recurring_ui_bills">Bills</string>
+    <string name="feature_recurring_ui_income">Income</string>
+    <string name="feature_recurring_ui_per_month_hint">Active items, weekly and yearly ones averaged to a month.</string>
+    <string name="feature_recurring_ui_section_active">Active</string>
+    <string name="feature_recurring_ui_section_inactive">Paused or ended</string>
+
+    <string name="feature_recurring_ui_weekly">Weekly</string>
+    <string name="feature_recurring_ui_biweekly">Every 2 weeks</string>
+    <string name="feature_recurring_ui_monthly">Monthly</string>
+    <string name="feature_recurring_ui_quarterly">Quarterly</string>
+    <string name="feature_recurring_ui_semiannual">Every 6 months</string>
+    <string name="feature_recurring_ui_yearly">Yearly</string>
+
+    <string name="feature_recurring_ui_due_today">Due today</string>
+    <string name="feature_recurring_ui_due_tomorrow">Due tomorrow</string>
+    <plurals name="feature_recurring_ui_due_in_days">
+        <item quantity="one">Due in %d day</item>
+        <item quantity="other">Due in %d days</item>
+    </plurals>
+    <string name="feature_recurring_ui_due_past">Was due %1$s</string>
+    <string name="feature_recurring_ui_waiting_charge">Waiting for the charge</string>
+    <string name="feature_recurring_ui_badge_inactive">Inactive</string>
+    <string name="feature_recurring_ui_badge_waits">Waits for bank charge</string>
+    <string name="feature_recurring_ui_badge_ends">Ends %1$s</string>
+    <string name="feature_recurring_ui_waiting_sync">Waiting to sync</string>
+    <string name="feature_recurring_ui_conflict">The server refused this change: %1$s</string>
+    <string name="feature_recurring_ui_discard">Discard</string>
+
+    <string name="feature_recurring_ui_empty_title">No recurring transactions</string>
+    <string name="feature_recurring_ui_empty_body">Add bills and income that repeat, and Securo will record them when they are due.</string>
+
+    <string name="feature_recurring_ui_error_offline">You are offline. Showing the last saved data.</string>
+    <string name="feature_recurring_ui_error_certificate">The server certificate is not trusted.</string>
+    <string name="feature_recurring_ui_error_read_only">Your role in this workspace cannot change recurring transactions.</string>
+    <string name="feature_recurring_ui_error_duplicate">Another recurring transaction already has this description, frequency and start date.</string>
+    <string name="feature_recurring_ui_error_server">The server could not complete the request.</string>
+
+    <string name="feature_recurring_ui_new_title">New recurring</string>
+    <string name="feature_recurring_ui_edit_title">Edit recurring</string>
+    <string name="feature_recurring_ui_cancel">Cancel</string>
+    <string name="feature_recurring_ui_save">Save</string>
+    <string name="feature_recurring_ui_price_history">Price history</string>
+    <string name="feature_recurring_ui_price_history_not_enough">Not enough charges yet to compare prices.</string>
+    <string name="feature_recurring_ui_price_history_none">The price hasn\'t changed.</string>
+    <string name="feature_recurring_ui_next">Next: %1$s</string>
+    <string name="feature_recurring_ui_next_after_sync">The next date updates after the change syncs.</string>
+    <string name="feature_recurring_ui_edit_note">Changes apply to future transactions; ones already created stay as they are.</string>
+    <string name="feature_recurring_ui_expense">Expense</string>
+    <string name="feature_recurring_ui_income_type">Income</string>
+    <string name="feature_recurring_ui_amount">Amount</string>
+    <string name="feature_recurring_ui_error_amount">Enter an amount greater than zero</string>
+    <string name="feature_recurring_ui_description">Description</string>
+    <string name="feature_recurring_ui_error_description">Enter a description</string>
+    <string name="feature_recurring_ui_account">Account</string>
+    <string name="feature_recurring_ui_error_account">Choose an account</string>
+    <string name="feature_recurring_ui_currency">Currency</string>
+    <string name="feature_recurring_ui_currency_hint">The account\'s currency unless you pick another.</string>
+    <string name="feature_recurring_ui_category">Category (optional)</string>
+    <string name="feature_recurring_ui_category_search">Search categories</string>
+    <string name="feature_recurring_ui_category_none">No categories found</string>
+    <string name="feature_recurring_ui_frequency">Repeats</string>
+    <string name="feature_recurring_ui_day_of_month">Day of the month (optional)</string>
+    <string name="feature_recurring_ui_day_hint">Blank: the start date\'s day. 31: the month\'s last day.</string>
+    <string name="feature_recurring_ui_error_day">Enter a day between 1 and 31</string>
+    <string name="feature_recurring_ui_weekend">On weekends</string>
+    <string name="feature_recurring_ui_weekend_none">No adjustment</string>
+    <string name="feature_recurring_ui_weekend_friday">Friday before the weekend</string>
+    <string name="feature_recurring_ui_weekend_monday">Monday after the weekend</string>
+    <string name="feature_recurring_ui_start_date">Start date</string>
+    <string name="feature_recurring_ui_end_date">End date (optional)</string>
+    <string name="feature_recurring_ui_end_hint">The last occurrence is on or before this day.</string>
+    <string name="feature_recurring_ui_error_end">The end date must be after the start date</string>
+    <string name="feature_recurring_ui_auto_generate">Generate transactions automatically</string>
+    <string name="feature_recurring_ui_auto_generate_body">Creates each transaction when it\'s due.</string>
+    <string name="feature_recurring_ui_active">Active</string>
+    <string name="feature_recurring_ui_active_body">Paused items create no transactions and are not shown as upcoming.</string>
+    <string name="feature_recurring_ui_delete">Delete</string>
+    <string name="feature_recurring_ui_delete_title">Delete recurring transaction?</string>
+    <string name="feature_recurring_ui_delete_body">The recurring definition \"%1$s\" will be deleted. Existing transactions will remain but lose their recurring link.</string>
+    <string name="feature_recurring_ui_view_list">Transactions</string>
+    <string name="feature_recurring_ui_view_calendar">Calendar</string>
+    <string name="feature_recurring_ui_filter_income">Income</string>
+    <string name="feature_recurring_ui_filter_expenses">Expenses</string>
+    <string name="feature_recurring_ui_filters">Filters</string>
+    <string name="feature_recurring_ui_filter_type">Type</string>
+    <string name="feature_recurring_ui_filter_all_types">All types</string>
+    <string name="feature_recurring_ui_filter_no_income">No recurring income.</string>
+    <string name="feature_recurring_ui_filter_no_expenses">No recurring expenses.</string>
+    <string name="feature_recurring_ui_calendar_month_total">Due this month</string>
+    <string name="feature_recurring_ui_calendar_this_month">This month</string>
+    <string name="feature_recurring_ui_calendar_whole_month">Show the whole month</string>
+    <string name="feature_recurring_ui_calendar_empty_month">Nothing recurring falls in this month.</string>
+    <string name="feature_recurring_ui_calendar_empty_day">Nothing recurring falls on this day.</string>
+    <plurals name="feature_recurring_ui_calendar_unconverted">
+        <item quantity="one">%d in another currency has no exchange rate yet and isn’t counted.</item>
+        <item quantity="other">%d in other currencies have no exchange rate yet and aren’t counted.</item>
+    </plurals>
+    <string name="feature_recurring_ui_net">Net</string>
+</resources>

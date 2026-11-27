@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">Επισκόπηση</string>
+    <string name="feature_dashboard_ui_updated_now">Ενημερώθηκε μόλις τώρα</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">Ενημερώθηκε πριν από %d λεπτό</item>
+        <item quantity="other">Ενημερώθηκε πριν από %d λεπτά</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">Ενημερώθηκε %1$s</string>
+    <string name="feature_dashboard_ui_income">Έσοδα</string>
+    <string name="feature_dashboard_ui_expenses">Έξοδα</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s σε σχέση με τον προηγούμενο μήνα</string>
+    <string name="feature_dashboard_ui_no_last_month">Τίποτα τον προηγούμενο μήνα για σύγκριση</string>
+    <string name="feature_dashboard_ui_spending_by_category">Δαπάνες ανά κατηγορία</string>
+    <string name="feature_dashboard_ui_no_spending">Καμία δαπάνη αυτόν τον μήνα.</string>
+    <string name="feature_dashboard_ui_other">Άλλα</string>
+    <string name="feature_dashboard_ui_total">Σύνολο</string>
+    <string name="feature_dashboard_ui_trend">Έσοδα και έξοδα, τελευταίοι 6 μήνες</string>
+    <string name="feature_dashboard_ui_trend_note">Ο τρέχων μήνας περιλαμβάνει και εκκρεμείς και μελλοντικές συναλλαγές.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">Έσοδα και έξοδα ανά μήνα για τους τελευταίους 6 μήνες</string>
+    <string name="feature_dashboard_ui_upcoming">Επερχόμενα αυτόν τον μήνα</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d συναλλαγή δεν έχει κατηγορία</item>
+        <item quantity="other">%d συναλλαγές δεν έχουν κατηγορία</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">Είστε εκτός σύνδεσης. Εμφανίζονται τα τελευταία αποθηκευμένα δεδομένα.</string>
+    <string name="feature_dashboard_ui_error_certificate">Το πιστοποιητικό του διακομιστή δεν είναι αξιόπιστο.</string>
+    <string name="feature_dashboard_ui_error_server">Ο διακομιστής δεν μπόρεσε να φορτώσει την επισκόπηση.</string>
+    <string name="feature_dashboard_ui_budgets_title">Δαπάνες σε κατηγορίες με προϋπολογισμό</string>
+    <string name="feature_dashboard_ui_budgets_of">από %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">Απομένουν %1$s</string>
+    <string name="feature_dashboard_ui_budgets_over">%1$s πάνω από το όριο</string>
+    <string name="feature_dashboard_ui_budgets_used">%1$s σε χρήση</string>
+    <string name="feature_dashboard_ui_budgets_expected">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d πάνω από τον προϋπολογισμό</item>
+        <item quantity="other">%d πάνω από τον προϋπολογισμό</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d κοντά στο όριο</item>
+        <item quantity="other">%d κοντά στο όριο</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">Προσθήκη συναλλαγής</string>
+    <string name="feature_dashboard_ui_view_calendar">Ημερολόγιο</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">Όλες οι κατηγορίες</string>
+    <string name="feature_dashboard_ui_calendar_filters">Φίλτρα</string>
+    <string name="feature_dashboard_ui_calendar_type">Τύπος</string>
+    <string name="feature_dashboard_ui_calendar_all_types">Όλοι οι τύποι</string>
+    <string name="feature_dashboard_ui_calendar_category">Κατηγορία</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">Δαπάνες</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">Έσοδα</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">Οι μεταφορές μεταξύ των λογαριασμών σας δεν εμφανίζονται εδώ.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">Αυτόν τον μήνα</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">Εμφάνιση όλου του μήνα</string>
+    <string name="feature_dashboard_ui_calendar_empty">Τίποτα εδώ για αυτόν τον μήνα.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d συναλλαγή</item>
+        <item quantity="other">%1$d συναλλαγές</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">Άνοιγμα σε πλήρη οθόνη</string>
+    <string name="feature_dashboard_ui_chart_empty">Τίποτα για εμφάνιση αυτόν τον μήνα.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">Πατήστε ένα τμήμα για να δείτε τις συναλλαγές του.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">Καμία από τις συναλλαγές του δεν βρίσκεται ακόμη σε αυτήν τη συσκευή.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d συναλλαγή</item>
+        <item quantity="other">%1$d συναλλαγές</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">Σύνοψη</string>
+    <string name="feature_dashboard_ui_total_balance">Συνολικό υπόλοιπο</string>
+    <string name="feature_dashboard_ui_savings_rate">Ποσοστό αποταμίευσης</string>
+    <string name="feature_dashboard_ui_by_currency">Ανά νόμισμα: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">Καθαρό %1$s, μαζί με %2$s που σας οφείλουν</string>
+    <string name="feature_dashboard_ui_net_you_owe">Καθαρό %1$s, οφείλετε %2$s</string>
+    <string name="feature_dashboard_ui_assets">Περιουσιακά στοιχεία</string>
+    <string name="feature_dashboard_ui_spend_projection">Με αυτόν τον ρυθμό, θα ξοδέψετε %1$s έως το τέλος του μήνα</string>
+    <string name="feature_dashboard_ui_this_month">Μετάβαση στον τρέχοντα μήνα</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">Επιλογή όλων</string>
+    <string name="feature_dashboard_ui_delete">Διαγραφή</string>
+    <string name="feature_dashboard_ui_delete_body">Μια μεταφορά διαγράφεται μαζί με την άλλη πλευρά της και μια συναλλαγή μαζί με τη χρέωσή της. Οι άλλες δόσεις μιας σειράς παραμένουν.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">%1$d επιλεγμένη</item>
+        <item quantity="other">%1$d επιλεγμένες</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">Διαγραφή %1$d συναλλαγής;</item>
+        <item quantity="other">Διαγραφή %1$d συναλλαγών;</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">Διαγράφηκε %1$d συναλλαγή</item>
+        <item quantity="other">Διαγράφηκαν %1$d συναλλαγές</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">Μετρητά</string>
+    <string name="feature_dashboard_ui_investments">Επενδύσεις</string>
+    <string name="feature_dashboard_ui_set_category">Ορισμός κατηγορίας</string>
+    <string name="feature_dashboard_ui_category_search">Αναζήτηση κατηγοριών</string>
+    <string name="feature_dashboard_ui_category_none">Δεν υπάρχουν ακόμη κατηγορίες</string>
+    <string name="feature_dashboard_ui_categorize_skipped">Αυτή η συναλλαγή δεν μπορεί να κατηγοριοποιηθεί εδώ.</string>
+</resources>

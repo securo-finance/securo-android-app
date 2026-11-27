@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Príjemcovia</string>
+    <string name="feature_payees_ui_add">Pridať príjemcu</string>
+    <string name="feature_payees_ui_search">Hľadať príjemcov</string>
+    <string name="feature_payees_ui_clear_search">Vymazať hľadanie</string>
+    <string name="feature_payees_ui_filter_all">Všetky</string>
+    <string name="feature_payees_ui_favorites">Obľúbení</string>
+    <string name="feature_payees_ui_people">Osoby</string>
+    <string name="feature_payees_ui_companies">Firmy</string>
+    <string name="feature_payees_ui_sort">Zoradiť podľa</string>
+    <string name="feature_payees_ui_sort_name">Meno</string>
+    <string name="feature_payees_ui_sort_transactions">Najviac transakcií</string>
+    <string name="feature_payees_ui_empty">Zatiaľ žiadni príjemcovia. Pribudnú, keď budete kategorizovať transakcie, alebo nejakého pridajte.</string>
+    <string name="feature_payees_ui_no_match">Žiadni príjemcovia nezodpovedajú.</string>
+    <string name="feature_payees_ui_search_no_match">Žiadny príjemca nezodpovedá „%1$s“.</string>
+    <string name="feature_payees_ui_favorite">Pridať medzi obľúbené</string>
+    <string name="feature_payees_ui_unfavorite">Odstrániť z obľúbených</string>
+    <string name="feature_payees_ui_select">Vybrať</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">Vybrané: %1$d</item>
+        <item quantity="few">Vybrané: %1$d</item>
+        <item quantity="many">Vybrané: %1$d</item>
+        <item quantity="other">Vybrané: %1$d</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transakcia</item>
+        <item quantity="few">%1$d transakcie</item>
+        <item quantity="many">%1$d transakcií</item>
+        <item quantity="other">%1$d transakcií</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d príjemca</item>
+        <item quantity="few">%1$d príjemcovia</item>
+        <item quantity="many">%1$d príjemcov</item>
+        <item quantity="other">%1$d príjemcov</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Zlúčiť</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Zlúčiť %1$d príjemcu</item>
+        <item quantity="few">Zlúčiť %1$d príjemcov</item>
+        <item quantity="many">Zlúčiť %1$d príjemcov</item>
+        <item quantity="other">Zlúčiť %1$d príjemcov</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Všetky transakcie ostatných sa presunú k príjemcovi, ktorého ponecháte, a ostatní sa odstránia.</string>
+    <string name="feature_payees_ui_merge_keep">Ponechať</string>
+    <string name="feature_payees_ui_merge_into">Zlúčiť do %1$s</string>
+    <string name="feature_payees_ui_merged">Zlúčené: %1$s · presunuté: %2$s</string>
+    <string name="feature_payees_ui_delete">Odstrániť</string>
+    <string name="feature_payees_ui_cancel">Zrušiť</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Odstrániť príjemcu?</item>
+        <item quantity="few">Odstrániť %1$d príjemcov?</item>
+        <item quantity="many">Odstrániť %1$d príjemcov?</item>
+        <item quantity="other">Odstrániť %1$d príjemcov?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Ich transakcie zostanú, bez príjemcu. Príjemcov s faktúrami nemožno odstrániť: radšej ich zlúčte.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Príjemca bol odstránený</item>
+        <item quantity="few">Odstránení %1$d príjemcovia</item>
+        <item quantity="many">Odstránených %1$d príjemcov</item>
+        <item quantity="other">Odstránených %1$d príjemcov</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Osoba</string>
+    <string name="feature_payees_ui_type_company">Firma</string>
+    <string name="feature_payees_ui_type_unknown">Neurčené</string>
+    <string name="feature_payees_ui_edit">Upraviť</string>
+    <string name="feature_payees_ui_from_sync">Zo synchronizácie s bankou</string>
+    <string name="feature_payees_ui_from_import">Z importu</string>
+    <string name="feature_payees_ui_spent">Minuté</string>
+    <string name="feature_payees_ui_received">Prijaté</string>
+    <string name="feature_payees_ui_transactions">Transakcie</string>
+    <string name="feature_payees_ui_last">Posledná transakcia</string>
+    <string name="feature_payees_ui_top_category">Najpoužívanejšia kategória</string>
+    <string name="feature_payees_ui_recent">Posledné transakcie</string>
+    <string name="feature_payees_ui_needs_connection">Súčty a posledné transakcie potrebujú pripojenie k serveru.</string>
+    <string name="feature_payees_ui_loading">Načítava sa…</string>
+    <string name="feature_payees_ui_no_transactions">S týmto príjemcom zatiaľ nie sú žiadne transakcie.</string>
+    <string name="feature_payees_ui_notes">Poznámky</string>
+    <string name="feature_payees_ui_new_title">Nový príjemca</string>
+    <string name="feature_payees_ui_edit_title">Upraviť príjemcu</string>
+    <string name="feature_payees_ui_name">Meno</string>
+    <string name="feature_payees_ui_error_name">Zadajte meno</string>
+    <string name="feature_payees_ui_type">Typ</string>
+    <string name="feature_payees_ui_save">Uložiť</string>
+    <string name="feature_payees_ui_error_offline">Server je nedostupný. Zmeny príjemcov vyžadujú pripojenie.</string>
+    <string name="feature_payees_ui_error_certificate">Certifikát vášho servera nie je dôveryhodný.</string>
+    <string name="feature_payees_ui_error_read_only">Vaša rola nemôže meniť príjemcov.</string>
+    <string name="feature_payees_ui_error_invoices">Má faktúry, preto ho Securo ponechalo. Radšej ho zlúčte s iným príjemcom.</string>
+    <string name="feature_payees_ui_error_duplicate">Príjemca s týmto názvom už existuje</string>
+    <string name="feature_payees_ui_error_server">Server nemohol uložiť zmenu. Skúste to neskôr.</string>
+</resources>

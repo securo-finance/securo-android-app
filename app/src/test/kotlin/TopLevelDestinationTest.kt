@@ -1,0 +1,81 @@
+package com.usesecuro.securoapp
+
+import com.usesecuro.feature.accounts.navigation.AccountEditorKey
+import com.usesecuro.feature.auth.navigation.AuthKey
+import com.usesecuro.feature.budgets.navigation.BudgetEditorKey
+import com.usesecuro.feature.budgets.navigation.BudgetsKey
+import com.usesecuro.feature.dashboard.navigation.DashboardKey
+import com.usesecuro.feature.onboarding.navigation.OnboardingKey
+import com.usesecuro.feature.recurring.navigation.RecurringKey
+import com.usesecuro.feature.reports.navigation.ReportsKey
+import com.usesecuro.securoapp.navigation.AccountsHubKey
+import com.usesecuro.securoapp.navigation.TopLevelDestination
+import com.usesecuro.securoapp.navigation.TopLevelDestination.ACCOUNTS
+import com.usesecuro.securoapp.navigation.TopLevelDestination.BUDGETS
+import com.usesecuro.securoapp.navigation.TopLevelDestination.SETUP
+import com.usesecuro.core.ui.workspace.WorkspaceAccess
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class TopLevelDestinationTest {
+
+    @Test
+    fun sectionsFollowTheSpec() {
+        assertEquals(listOf("DASHBOARD", "ACCOUNTS", "BUDGETS", "SETUP"), TopLevelDestination.entries.map { it.name })
+        assertEquals(DashboardKey, TopLevelDestination.DASHBOARD.key)
+        assertEquals(AccountsHubKey, ACCOUNTS.key)
+    }
+
+    @Test
+    fun barShowsOnlyOnTheMainScreens() {
+        assertTrue(ACCOUNTS.showsBarOver(AccountsHubKey))
+        assertTrue(BUDGETS.showsBarOver(BudgetsKey))
+        // Modules opened from a hub hide it, though they stay part of their section.
+        assertFalse(SETUP.showsBarOver(ReportsKey))
+        assertFalse(SETUP.showsBarOver(RecurringKey))
+        assertTrue(ReportsKey in SETUP.sectionKeys)
+    }
+
+    @Test
+    fun formsAreFullScreen() {
+        assertFalse(SETUP.showsBarOver(BudgetEditorKey(month = "2026-09-01")))
+        assertFalse(ACCOUNTS.showsBarOver(AccountEditorKey()))
+        assertFalse(ACCOUNTS.showsBarOver(null))
+    }
+
+    @Test
+    fun onlyTheDashboardStartsTheMainApp() {
+        assertTrue(TopLevelDestination.isMainStart(DashboardKey))
+        assertFalse(TopLevelDestination.isMainStart(AuthKey))
+        assertFalse(TopLevelDestination.isMainStart(OnboardingKey))
+    }
+
+    @Test
+    fun everySectionKeyCanBeSaved() {
+        // Navigation 3 saves back stacks by serializing keys; a missing serializer crashes at runtime.
+        TopLevelDestination.entries.forEach { destination ->
+            val key = destination.key
+            val serializer = serializer(key::class.java)
+            assertEquals(key, Json.decodeFromString(serializer, Json.encodeToString(serializer, key)))
+        }
+    }
+
+    @Test
+    fun sectionsFollowTheWorkspaceModules() {
+        val access = WorkspaceAccess(modules = setOf("transactions", "reports"))
+        assertTrue(TopLevelDestination.DASHBOARD.isShown(access::shows))
+        assertTrue(ACCOUNTS.isShown(access::shows))
+        assertFalse(BUDGETS.isShown(access::shows))
+        assertTrue(SETUP.isShown(access::shows))
+    }
+
+    @Test
+    fun unknownModulesShowEverySection() {
+        val access = WorkspaceAccess()
+        assertTrue(TopLevelDestination.entries.all { it.isShown(access::shows) })
+    }
+}

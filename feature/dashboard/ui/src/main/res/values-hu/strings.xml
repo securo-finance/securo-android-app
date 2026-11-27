@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">Áttekintés</string>
+    <string name="feature_dashboard_ui_updated_now">Épp most frissítve</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">%d perce frissítve</item>
+        <item quantity="other">%d perce frissítve</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">Frissítve: %1$s</string>
+    <string name="feature_dashboard_ui_income">Bevétel</string>
+    <string name="feature_dashboard_ui_expenses">Kiadások</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s az előző hónaphoz képest</string>
+    <string name="feature_dashboard_ui_no_last_month">Az előző hónapban nincs mivel összevetni</string>
+    <string name="feature_dashboard_ui_spending_by_category">Kiadások kategóriánként</string>
+    <string name="feature_dashboard_ui_no_spending">Ebben a hónapban nincs kiadás.</string>
+    <string name="feature_dashboard_ui_other">Egyéb</string>
+    <string name="feature_dashboard_ui_total">Összesen</string>
+    <string name="feature_dashboard_ui_trend">Bevételek és kiadások, utolsó 6 hónap</string>
+    <string name="feature_dashboard_ui_trend_note">Az aktuális hónap a függő és jövőbeli tranzakciókat is tartalmazza.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">Havi bevételek és kiadások az utolsó 6 hónapban</string>
+    <string name="feature_dashboard_ui_upcoming">Még ebben a hónapban</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d tranzakciónak nincs kategóriája</item>
+        <item quantity="other">%d tranzakciónak nincs kategóriája</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">Offline vagy. Az utoljára mentett adatok látszanak.</string>
+    <string name="feature_dashboard_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>
+    <string name="feature_dashboard_ui_error_server">A szerver nem tudta betölteni az áttekintést.</string>
+    <string name="feature_dashboard_ui_budgets_title">Elköltve a keretes kategóriákban</string>
+    <string name="feature_dashboard_ui_budgets_of">/ %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">%1$s maradt</string>
+    <string name="feature_dashboard_ui_budgets_over">%1$s túllépés</string>
+    <string name="feature_dashboard_ui_budgets_used">%1$s felhasználva</string>
+    <string name="feature_dashboard_ui_budgets_expected">Várható a hónap végéig: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d keret túllépve</item>
+        <item quantity="other">%d keret túllépve</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d közel a határhoz</item>
+        <item quantity="other">%d közel a határhoz</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">Tranzakció hozzáadása</string>
+    <string name="feature_dashboard_ui_view_calendar">Naptár</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">Minden kategória</string>
+    <string name="feature_dashboard_ui_calendar_filters">Szűrők</string>
+    <string name="feature_dashboard_ui_calendar_type">Típus</string>
+    <string name="feature_dashboard_ui_calendar_all_types">Minden típus</string>
+    <string name="feature_dashboard_ui_calendar_category">Kategória</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">Kiadás</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">Bevétel</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">A saját számláid közötti átvezetések itt nem szerepelnek.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">Ebben a hónapban</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">Az egész hónap mutatása</string>
+    <string name="feature_dashboard_ui_calendar_empty">Ebben a hónapban itt nincs semmi.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d tranzakció</item>
+        <item quantity="other">%1$d tranzakció</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">Megnyitás teljes képernyőn</string>
+    <string name="feature_dashboard_ui_chart_empty">Ebben a hónapban nincs mit mutatni.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">Koppints egy szeletre a tranzakcióihoz.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">Egyik tranzakciója sincs még ezen az eszközön.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d tranzakció</item>
+        <item quantity="other">%1$d tranzakció</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">Összegzés</string>
+    <string name="feature_dashboard_ui_total_balance">Teljes egyenleg</string>
+    <string name="feature_dashboard_ui_savings_rate">Megtakarítási ráta</string>
+    <string name="feature_dashboard_ui_by_currency">Pénznemenként: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">Nettó %1$s, benne %2$s, amivel neked tartoznak</string>
+    <string name="feature_dashboard_ui_net_you_owe">Nettó %1$s, te tartozol: %2$s</string>
+    <string name="feature_dashboard_ui_assets">Eszközök</string>
+    <string name="feature_dashboard_ui_spend_projection">Ilyen ütemben a hónap végéig %1$s összeget költesz el</string>
+    <string name="feature_dashboard_ui_this_month">Ugrás erre a hónapra</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">Összes kijelölése</string>
+    <string name="feature_dashboard_ui_delete">Törlés</string>
+    <string name="feature_dashboard_ui_delete_body">Az átvezetéssel a másik oldala, a tranzakcióval a díja is törlődik. A sorozat többi részlete megmarad.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">%1$d kijelölve</item>
+        <item quantity="other">%1$d kijelölve</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">Törölsz %1$d tranzakciót?</item>
+        <item quantity="other">Törölsz %1$d tranzakciót?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">%1$d tranzakció törölve</item>
+        <item quantity="other">%1$d tranzakció törölve</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">Készpénz</string>
+    <string name="feature_dashboard_ui_investments">Befektetések</string>
+    <string name="feature_dashboard_ui_set_category">Kategória beállítása</string>
+    <string name="feature_dashboard_ui_category_search">Kategóriák keresése</string>
+    <string name="feature_dashboard_ui_category_none">Még nincsenek kategóriák</string>
+    <string name="feature_dashboard_ui_categorize_skipped">Ez a tranzakció itt nem kategorizálható.</string>
+</resources>

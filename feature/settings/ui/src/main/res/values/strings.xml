@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_settings_ui_cancel">Cancel</string>
+    <string name="feature_settings_ui_save">Save</string>
+    <string name="feature_settings_ui_confirm_identity">Confirm it\'s you</string>
+    <string name="feature_settings_ui_identity_failed">Couldn\'t confirm it\'s you. Try again.</string>
+
+    <!-- Account -->
+    <string name="feature_settings_ui_section_account">Account</string>
+    <string name="feature_settings_ui_signed_in">Signed in</string>
+    <string name="feature_settings_ui_on_server">On %1$s</string>
+    <string name="feature_settings_ui_sign_out">Sign out</string>
+    <string name="feature_settings_ui_sign_out_title">Sign out?</string>
+    <string name="feature_settings_ui_sign_out_body">Your data is removed from this device. It stays on your server, and you can sign in again anytime. Changes that haven\'t synced yet will be lost.</string>
+    <string name="feature_settings_ui_change_server">Use a different server</string>
+    <string name="feature_settings_ui_change_server_title">Use a different server?</string>
+    <string name="feature_settings_ui_change_server_body">You\'ll be signed out and your data removed from this device. Then you can connect to another Securo server.</string>
+
+    <!-- Appearance -->
+    <string name="feature_settings_ui_section_appearance">Appearance</string>
+    <string name="feature_settings_ui_theme">Theme</string>
+    <string name="feature_settings_ui_theme_system">Same as device</string>
+    <string name="feature_settings_ui_theme_light">Light</string>
+    <string name="feature_settings_ui_theme_dark">Dark</string>
+    <string name="feature_settings_ui_dynamic_color">Colors from wallpaper</string>
+    <string name="feature_settings_ui_dynamic_color_body">Use Material You colors instead of Securo\'s indigo.</string>
+    <string name="feature_settings_ui_workspace_accent">Use workspace accent color</string>
+    <string name="feature_settings_ui_workspace_accent_body">Buttons, the bar and switches take the active workspace\'s color.</string>
+
+    <!-- Privacy -->
+    <string name="feature_settings_ui_section_privacy">Privacy</string>
+    <string name="feature_settings_ui_hide_amounts">Hide amounts</string>
+    <string name="feature_settings_ui_hide_amounts_body">Mask balances and amounts, for using the app in public.</string>
+    <string name="feature_settings_ui_allow_screenshots">Allow screenshots</string>
+    <string name="feature_settings_ui_allow_screenshots_body">Off by default, so your finances don\'t appear in screenshots, screen recordings or the recent apps list.</string>
+    <string name="feature_settings_ui_privacy_info">Your privacy</string>
+
+    <!-- Security -->
+    <string name="feature_settings_ui_section_security">Security</string>
+    <string name="feature_settings_ui_fingerprint">Use fingerprint</string>
+    <string name="feature_settings_ui_fingerprint_body">When your session expires, continue with your fingerprint, face or screen lock instead of typing your password.</string>
+    <string name="feature_settings_ui_fingerprint_unavailable">Set up a fingerprint, face or screen lock on this device to use it.</string>
+    <string name="feature_settings_ui_fingerprint_prompt">Use fingerprint</string>
+    <string name="feature_settings_ui_fingerprint_dialog_body">Enter your password once. It stays encrypted on this device and only opens after your fingerprint, face or screen lock, to sign you back in when your session expires.</string>
+    <string name="feature_settings_ui_fingerprint_password">Password</string>
+    <string name="feature_settings_ui_fingerprint_continue">Continue</string>
+    <string name="feature_settings_ui_fingerprint_wrong_password">That password is not correct.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Your account uses two-step verification, so signing back in needs your code: this option isn\'t available for it.</string>
+    <string name="feature_settings_ui_change_password">Change password</string>
+    <string name="feature_settings_ui_new_password">New password</string>
+    <string name="feature_settings_ui_confirm_password">Confirm new password</string>
+    <string name="feature_settings_ui_password_too_short">At least 8 characters.</string>
+    <string name="feature_settings_ui_password_mismatch">Passwords don\'t match.</string>
+    <string name="feature_settings_ui_password_changed">Password changed.</string>
+
+    <!-- Data -->
+    <string name="feature_settings_ui_section_data">Data</string>
+    <string name="feature_settings_ui_export">Export a backup</string>
+    <string name="feature_settings_ui_export_body">Download everything in this workspace from your server as a zip file.</string>
+    <string name="feature_settings_ui_export_dialog_body">Add a password to encrypt the backup (AES-256). Securo doesn\'t store it and can\'t recover the file without it.</string>
+    <string name="feature_settings_ui_export_password">Password (optional)</string>
+    <string name="feature_settings_ui_export_choose_file">Choose where to save</string>
+    <string name="feature_settings_ui_export_done">Backup saved.</string>
+    <string name="feature_settings_ui_clear_cache">Clear cached data</string>
+    <string name="feature_settings_ui_clear_cache_body">Remove data saved on this device and download it again.</string>
+    <string name="feature_settings_ui_clear_cache_title">Clear cached data?</string>
+    <string name="feature_settings_ui_clear_cache_confirm">Everything saved on this device is removed and downloaded again from your server. Changes that haven\'t synced yet will be lost.</string>
+    <string name="feature_settings_ui_clear_cache_done">Cached data cleared. Syncing again.</string>
+
+    <!-- About -->
+    <string name="feature_settings_ui_section_about">About</string>
+    <string name="feature_settings_ui_version">Version</string>
+    <string name="feature_settings_ui_licenses">Open-source licenses</string>
+
+    <!-- Privacy statement (PRIVACY-3) -->
+    <string name="feature_settings_ui_privacy_point_server">Securo only talks to the server you connected it to. Your financial data lives there, on hardware you control.</string>
+    <string name="feature_settings_ui_privacy_point_tracking">The app has no analytics, advertising or crash-reporting services, and no advertising ID. Nothing about you or how you use the app is sent anywhere else.</string>
+    <string name="feature_settings_ui_privacy_point_device">What the app keeps on this device for offline use is encrypted, never included in device backups, and your session is protected by the Android Keystore.</string>
+    <string name="feature_settings_ui_privacy_point_signout">Signing out removes your data from this device. It stays on your server.</string>
+    <string name="feature_settings_ui_privacy_point_banks">Bank connections are made by your server. The app never sees your bank credentials.</string>
+
+    <!-- Errors -->
+    <string name="feature_settings_ui_error_offline">Can\'t reach your server. Try again when you\'re online.</string>
+    <string name="feature_settings_ui_error_certificate">Android doesn\'t trust your server\'s certificate anymore.</string>
+    <string name="feature_settings_ui_error_rejected">Your server didn\'t accept this.</string>
+    <string name="feature_settings_ui_error_server">Your server returned an error. Try again later.</string>
+    <string name="feature_settings_ui_error_write">The file couldn\'t be saved. Choose another location.</string>
+    <string name="feature_settings_ui_ok">OK</string>
+    <string name="feature_settings_ui_primary_currency">Main currency</string>
+    <string name="feature_settings_ui_primary_currency_offline">Needs a connection to your server</string>
+    <string name="feature_settings_ui_primary_currency_title">Switch to %1$s?</string>
+    <string name="feature_settings_ui_primary_currency_body">Balances, totals and reports will be shown in %1$s. Transactions you already have keep the amounts Securo converted to %2$s when they were recorded, so totals that include them can mix both currencies.</string>
+    <string name="feature_settings_ui_primary_currency_confirm">Switch</string>
+    <string name="feature_settings_ui_primary_currency_done">Main currency is now %1$s</string>
+    <string name="feature_settings_ui_attachments">Attachments</string>
+    <string name="feature_settings_ui_attachments_body">Attach receipts and documents to transactions.</string>
+    <string name="feature_settings_ui_attachment_size">Maximum file size</string>
+    <string name="feature_settings_ui_attachment_size_value">%1$d MB</string>
+    <string name="feature_settings_ui_attachment_size_default">%1$d MB (default)</string>
+    <string name="feature_settings_ui_user_ca_title">Your server is trusted through a certificate installed on this phone</string>
+    <string name="feature_settings_ui_user_ca_body">That\'s normal for a self-hosted server with its own certificate. But anyone who can install a certificate on this phone could also read your traffic. Remove certificates you don\'t recognise in Settings › Security › Encryption &amp; credentials.</string>
+    <string name="feature_settings_ui_ticker_logos">Show ticker logos</string>
+    <string name="feature_settings_ui_ticker_logos_body">Logos load from the market data provider, which can tell which tickers you hold.</string>
+    <string name="feature_settings_ui_mask_server">Mask server domain</string>
+    <string name="feature_settings_ui_mask_server_body">Hides your server\'s address in Preferences — useful for screenshots or screen-sharing. The sign-in screen still shows it.</string>
+    <string name="feature_settings_ui_delete_account">Delete account</string>
+    <string name="feature_settings_ui_delete_account_subtitle">Done by your server\'s administrator</string>
+    <string name="feature_settings_ui_delete_account_title">Delete your account?</string>
+    <string name="feature_settings_ui_delete_account_body">Your account (%1$s) and its data live on your own Securo server, %2$s. This app doesn\'t keep them anywhere else, and the server only lets its administrator delete accounts.\n\nTo delete it, ask the server\'s administrator to open Securo on the web, go to Admin › Settings › Users, and delete your account. If you are the administrator, another administrator has to delete it for you.\n\nYou can remove everything this app keeps on this device now: sign out, and your cached data and saved sign-in are erased.</string>
+    <string name="feature_settings_ui_delete_account_unknown_email">your email</string>
+    <string name="feature_settings_ui_delete_account_unknown_server">its address</string>
+    <string name="feature_settings_ui_delete_account_confirm">Sign out and remove from this device</string>
+    <string name="feature_settings_ui_delete_account_close">Close</string>
+    <string name="feature_settings_ui_workspaces">Workspaces</string>
+    <string name="feature_settings_ui_workspace_subtitle">Workspace</string>
+    <string name="feature_settings_ui_workspace_subtitle_role">Workspace · %1$s</string>
+    <string name="feature_settings_ui_workspace_owner">Owner</string>
+    <string name="feature_settings_ui_workspace_editor">Editor</string>
+    <string name="feature_settings_ui_workspace_viewer">Viewer</string>
+    <string name="feature_settings_ui_workspace_manager">Manager</string>
+    <string name="feature_settings_ui_two_factor">Two-step verification</string>
+    <string name="feature_settings_ui_two_factor_on">On</string>
+    <string name="feature_settings_ui_two_factor_off">Off</string>
+    <string name="feature_settings_ui_two_factor_intro">Signing in will also ask for a 6-digit code from an authenticator app, such as Google Authenticator, Aegis or 2FAS.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">Turning this on also turns off “Use fingerprint”: signing back in will need a code.</string>
+    <string name="feature_settings_ui_two_factor_set_up">Set up</string>
+    <string name="feature_settings_ui_two_factor_step_add">1. Add Securo to your authenticator</string>
+    <string name="feature_settings_ui_two_factor_step_add_body">Scan the code with another device, open it in an authenticator on this phone, or type the key.</string>
+    <string name="feature_settings_ui_two_factor_qr">QR code for your authenticator app</string>
+    <string name="feature_settings_ui_two_factor_open_app">Open in authenticator app</string>
+    <string name="feature_settings_ui_two_factor_no_app">No authenticator app on this phone opens it. Copy the key instead.</string>
+    <string name="feature_settings_ui_two_factor_key">Setup key</string>
+    <string name="feature_settings_ui_two_factor_copy">Copy key</string>
+    <string name="feature_settings_ui_two_factor_step_code">2. Enter the 6-digit code it shows</string>
+    <string name="feature_settings_ui_two_factor_code">Code</string>
+    <string name="feature_settings_ui_two_factor_turn_on">Turn on</string>
+    <string name="feature_settings_ui_two_factor_enabled_body">Signing in asks for a code from your authenticator app.</string>
+    <string name="feature_settings_ui_two_factor_turn_off_body">To turn it off, enter your password and a current code.</string>
+    <string name="feature_settings_ui_two_factor_password">Password</string>
+    <string name="feature_settings_ui_two_factor_turn_off">Turn off two-step verification</string>
+    <string name="feature_settings_ui_two_factor_turned_on">Two-step verification is on</string>
+    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Two-step verification is on. “Use fingerprint” was turned off.</string>
+    <string name="feature_settings_ui_two_factor_turned_off">Two-step verification is off</string>
+    <string name="feature_settings_ui_error_invalid_code">That code isn\'t right. Use the newest one, and check that your phone\'s time is set automatically.</string>
+    <string name="feature_settings_ui_error_invalid_password">That password is not correct.</string>
+    <string name="feature_settings_ui_error_too_large">The server sent a file larger than the app accepts.</string>
+    <string name="feature_settings_ui_section_notifications">Notifications</string>
+    <string name="feature_settings_ui_budget_notifications">Budget alerts</string>
+    <string name="feature_settings_ui_budget_notifications_body" formatted="false">A notification when a budget reaches 80% of its limit and when it goes over, for the current month.</string>
+    <string name="feature_settings_ui_budget_notifications_blocked">Notifications are blocked for this app. Allow them in the phone\'s settings.</string>
+    <string name="feature_settings_ui_notifications_permission_title">Allow notifications?</string>
+    <string name="feature_settings_ui_notifications_permission_body">Budget alerts are notifications: the app needs your permission to show them.</string>
+    <string name="feature_settings_ui_keep_data">Keep data on this device</string>
+    <plurals name="feature_settings_ui_keep_data_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <plurals name="feature_settings_ui_keep_data_default">
+        <item quantity="one">%1$d month (default)</item>
+        <item quantity="other">%1$d months (default)</item>
+    </plurals>
+    <string name="feature_settings_ui_keep_data_forever">Forever</string>
+    <string name="feature_settings_ui_keep_data_body">Older synced transactions and saved months leave the device after the next sync, and download again when you open them.</string>
+    <string name="feature_settings_ui_section_transactions">Transactions</string>
+    <string name="feature_settings_ui_lock_fee_category">Lock the Taxes &amp; Fees category</string>
+    <string name="feature_settings_ui_lock_fee_category_body">Recommended. Fees and taxes always go to “Taxes &amp; Fees”, which can’t be edited, hidden or deleted, so they stay together in totals and reports.</string>
+    <string name="feature_settings_ui_lock_fee_category_off_body">Off: fees can go to any category, and “Taxes &amp; Fees” can be edited or deleted. Turning it back on is recommended.</string>
+    <string name="feature_settings_ui_unlock_fee_category_title">Unlock “Taxes &amp; Fees”?</string>
+    <string name="feature_settings_ui_unlock_fee_category_body">Fees could then be filed under any category and “Taxes &amp; Fees” could be changed or deleted, which scatters them across your reports. Keeping it locked is recommended.</string>
+    <string name="feature_settings_ui_unlock_fee_category">Unlock</string>
+    <string name="feature_settings_ui_title">Preferences</string>
+    <string name="feature_settings_ui_device_lock_title">No screen lock</string>
+    <string name="feature_settings_ui_device_lock_body">This phone has no PIN, pattern or password. Securo can\'t ask you to confirm your identity, so steps like turning off Hide amounts aren\'t protected. Add a screen lock in your phone\'s settings.</string>
+    <string name="feature_settings_ui_export_no_password_warning">Without a password, the backup is saved unencrypted and anyone who opens the file can read your data.</string>
+    <string name="feature_settings_ui_accountant">Accountant export</string>
+    <string name="feature_settings_ui_accountant_body">Download transactions and a profit and loss statement for your accountant, in your workspace currency.</string>
+    <string name="feature_settings_ui_accountant_note">Amounts are the full value of each transaction, before splitting with other people.</string>
+    <string name="feature_settings_ui_accountant_start">From</string>
+    <string name="feature_settings_ui_accountant_end">To</string>
+    <string name="feature_settings_ui_accountant_download">Download</string>
+    <string name="feature_settings_ui_accountant_done">Export saved.</string>
+</resources>

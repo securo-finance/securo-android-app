@@ -1,0 +1,100 @@
+package com.usesecuro.appdatabase
+
+import androidx.room.Database
+import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.usesecuro.core.database.SecuroTypeConverters
+import com.usesecuro.feature.accounts.data.local.AccountDao
+import com.usesecuro.feature.accounts.data.local.AccountEntity
+import com.usesecuro.feature.accounts.data.local.AccountsMetaEntity
+import com.usesecuro.feature.assets.data.local.AssetDao
+import com.usesecuro.feature.assets.data.local.AssetEntity
+import com.usesecuro.feature.assets.data.local.AssetGroupEntity
+import com.usesecuro.feature.assets.data.local.AssetValueEntity
+import com.usesecuro.feature.budgets.data.local.BudgetDao
+import com.usesecuro.feature.budgets.data.local.BudgetEntity
+import com.usesecuro.feature.budgets.data.local.BudgetSpendingCacheEntity
+import com.usesecuro.feature.categories.data.local.CategoryDao
+import com.usesecuro.feature.categories.data.local.CategoryEntity
+import com.usesecuro.feature.categories.data.local.CategoryGroupEntity
+import com.usesecuro.feature.dashboard.data.local.DashboardCacheDao
+import com.usesecuro.feature.dashboard.data.local.DashboardCacheEntity
+import com.usesecuro.feature.goals.data.local.GoalDao
+import com.usesecuro.feature.goals.data.local.GoalEntity
+import com.usesecuro.feature.groups.data.local.SplitGroupDao
+import com.usesecuro.feature.groups.data.local.SplitGroupEntity
+import com.usesecuro.feature.payees.data.local.PayeeDao
+import com.usesecuro.feature.payees.data.local.PayeeEntity
+import com.usesecuro.feature.recurring.data.local.RecurringDao
+import com.usesecuro.feature.recurring.data.local.RecurringEntity
+import com.usesecuro.feature.reports.data.local.ReportCacheDao
+import com.usesecuro.feature.reports.data.local.ReportCacheEntity
+import com.usesecuro.feature.rules.data.local.RuleDao
+import com.usesecuro.feature.rules.data.local.RuleEntity
+import com.usesecuro.feature.transactions.data.local.QueuedAttachmentEntity
+import com.usesecuro.feature.transactions.data.local.TransactionIdSwapEntity
+import com.usesecuro.feature.transactions.data.local.TransactionDao
+import com.usesecuro.feature.transactions.data.local.TransactionEntity
+import com.usesecuro.feature.transactions.data.local.TransactionFeeLinkEntity
+import com.usesecuro.feature.transactions.data.local.TransactionMonthEntity
+
+/**
+ * The app's single encrypted database (spec section 4, `:app-database`), assembled from every
+ * feature's entities. Features never add foreign keys across each other; they reference rows by id.
+ */
+@Database(
+    entities = [
+        AccountEntity::class,
+        AccountsMetaEntity::class,
+        DashboardCacheEntity::class,
+        CategoryEntity::class,
+        CategoryGroupEntity::class,
+        BudgetEntity::class,
+        BudgetSpendingCacheEntity::class,
+        TransactionEntity::class,
+        TransactionMonthEntity::class,
+        TransactionFeeLinkEntity::class,
+        QueuedAttachmentEntity::class,
+        TransactionIdSwapEntity::class,
+        RecurringEntity::class,
+        ReportCacheEntity::class,
+        GoalEntity::class,
+        AssetEntity::class,
+        AssetGroupEntity::class,
+        AssetValueEntity::class,
+        PayeeEntity::class,
+        SplitGroupEntity::class,
+        RuleEntity::class,
+    ],
+    version = 1,
+    // QA builds: a schema change only needs this version bumped. There are no migrations; the
+    // database is rebuilt and the next sync downloads everything again (see DatabaseModule).
+    // Before release, migrations come back (spec section 6): the exported schemas are kept for that.
+    exportSchema = true,
+)
+@TypeConverters(SecuroTypeConverters::class)
+abstract class SecuroDatabase : RoomDatabase() {
+    abstract fun accountDao(): AccountDao
+
+    abstract fun dashboardCacheDao(): DashboardCacheDao
+
+    abstract fun categoryDao(): CategoryDao
+
+    abstract fun budgetDao(): BudgetDao
+
+    abstract fun transactionDao(): TransactionDao
+
+    abstract fun recurringDao(): RecurringDao
+
+    abstract fun reportCacheDao(): ReportCacheDao
+
+    abstract fun goalDao(): GoalDao
+
+    abstract fun assetDao(): AssetDao
+
+    abstract fun payeeDao(): PayeeDao
+
+    abstract fun splitGroupDao(): SplitGroupDao
+
+    abstract fun ruleDao(): RuleDao
+}

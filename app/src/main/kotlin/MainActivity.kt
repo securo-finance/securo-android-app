@@ -1,0 +1,233 @@
+package com.usesecuro.securoapp
+
+import com.usesecuro.core.designsystem.theme.CappedFontScale
+import com.usesecuro.core.ui.money.LocalShowTickerLogos
+import android.app.UiModeManager
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.usesecuro.core.designsystem.component.ContentLoadingProgressIndicator
+import com.usesecuro.core.designsystem.theme.AccentTheme
+import com.usesecuro.core.ui.color.parseHexColor
+import com.usesecuro.securoapp.ui.ProfileViewModel
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
+import androidx.compose.ui.Modifier
+import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.connectivity.NetworkMonitor
+import com.usesecuro.core.notifications.NotificationTokens
+import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.model.ThemeMode
+import com.usesecuro.core.model.UserPreferences
+import com.usesecuro.core.ui.money.LocalHideAmounts
+import com.usesecuro.feature.auth.navigation.AuthKey
+import com.usesecuro.feature.auth.ui.expired.SessionExpiredRoute
+import com.usesecuro.feature.dashboard.navigation.DashboardKey
+import com.usesecuro.feature.onboarding.navigation.OnboardingKey
+import com.usesecuro.securoapp.ui.SecuroApp
+import com.usesecuro.securoapp.ui.SectionRequests
+import dagger.hilt.android.AndroidEntryPoint
+import com.usesecuro.core.navigation.EntryProviderInstaller
+import com.usesecuro.securoapp.navigation.NavigationEntryPoint
+import dagger.hilt.android.EntryPointAccessors
+import javax.inject.Inject
+
+/** A [FragmentActivity] because BiometricPrompt (app lock) requires one. */
+@AndroidEntryPoint
+class MainActivity : FragmentActivity() {
+    @Inject
+    lateinit var networkMonitor: NetworkMonitor
+
+    private val viewModel: MainActivityViewModel by viewModels()
+
+    /** Every screen's installer, from all features and the app (a Hilt set). */
+    private val entryInstallers by lazy {
+        EntryPointAccessors.fromApplication(applicationContext, NavigationEntryPoint::class.java)
+            .entryInstallers()
+    }
+
+    /** The user allowed screenshots in Preferences; until then the window stays secure. */
+    private var screenshotsAllowed = false
+
+    @Inject
+    lateinit var notificationTokens: NotificationTokens
+
+    /** A section the app's own notification asked to open (checked by its token). */
+    private val sectionRequests by lazy {
+        SectionRequests(
+            lifecycleScope,
+            notificationTokens::isOurs
+        )
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        sectionRequests.take(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Belt and braces: whatever happened while away (a system prompt, a recreated window),
+        // the screen is protected again unless screenshots are allowed.
+        if (!screenshotsAllowed) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Spec section 8, PLATFORM-3: no screenshots, screen recordings or Recents previews,
+        // from the first frame, unless the user allows them in Settings.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        // Tapjacking: a touch that reaches the app through another app's window drawn on top is
+        // ignored, so an overlay can't trick a tap on Delete or Sign out.
+        window.decorView.filterTouchesWhenObscured = true
+        enableEdgeToEdge()
+        // Only a fresh start: after a rotation the request was already handled.
+        if (savedInstanceState == null) sectionRequests.take(intent)
+        setContent {
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val preferences by viewModel.preferences.collectAsStateWithLifecycle()
+            val prefs = preferences ?: UserPreferences()
+
+            // The splash screen is drawn before the app runs, from the system's light/dark mode.
+            // Android 12+ can remember the app's own choice and use it for the splash next time.
+            val theme = preferences?.theme
+            LaunchedEffect(theme) {
+                if (theme != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    getSystemService(UiModeManager::class.java)?.setApplicationNightMode(theme.nightMode)
+                }
+            }
+
+            LaunchedEffect(prefs.allowScreenshots) {
+                screenshotsAllowed = prefs.allowScreenshots
+                if (prefs.allowScreenshots) {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                } else {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
+            }
+
+            SecuroTheme(
+                darkTheme = when (prefs.theme) {
+                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                    ThemeMode.LIGHT -> false
+                    ThemeMode.DARK -> true
+                },
+                dynamicColor = prefs.dynamicColor,
+            ) {
+                // Text grows with the phone's font size up to MAX_FONT_SCALE; past it, layouts break.
+                CappedFontScale {
+                    CompositionLocalProvider(
+                        LocalHideAmounts provides prefs.hideAmounts,
+                        LocalShowTickerLogos provides prefs.showTickerLogos,
+                    ) {
+                        SecuroRoot(
+                            uiState,
+                            networkMonitor,
+                            entryInstallers,
+                            sectionRequests
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SecuroRoot(
+    uiState: MainActivityUiState,
+    networkMonitor: NetworkMonitor,
+    entryInstallers: Set<EntryProviderInstaller>,
+    sectionRequests: SectionRequests,
+    profile: ProfileViewModel = hiltViewModel(),
+) {
+    when (uiState) {
+        MainActivityUiState.Loading -> Box(
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
+        )
+
+        MainActivityUiState.Onboarding -> Flow(OnboardingKey, networkMonitor, entryInstallers)
+        MainActivityUiState.SignIn -> Flow(AuthKey, networkMonitor, entryInstallers)
+        is MainActivityUiState.Main -> {
+            val accent by profile.accent.collectAsStateWithLifecycle()
+            // The first screen already wears the workspace's color: right after sign-in this waits
+            // for the workspace to load (at most ACCENT_WAIT); later starts have it remembered.
+            var ready by remember { mutableStateOf(false) }
+            LaunchedEffect(accent) {
+                if (accent == null) delay(ACCENT_WAIT)
+                ready = true
+            }
+            // Always this one call, so content doesn't move (and get rebuilt) when the color arrives.
+            AccentTheme(accent = parseHexColor(accent?.color)) {
+                Box(Modifier.fillMaxSize()) {
+                    // The app stays underneath an expired session, so renewing it carries on where it was.
+                    if (!ready) {
+                        Box(
+                            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+                        ) {
+                            ContentLoadingProgressIndicator(
+                                isLoading = true,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                    } else if (uiState.shownOnce) {
+                        Flow(DashboardKey, networkMonitor, entryInstallers, sectionRequests)
+                    }
+                    if (uiState.expired) SessionExpiredRoute()
+                }
+            }
+        }
+    }
+}
+
+/** A top-level flow with its own back stack, recreated when the flow changes. */
+@Composable
+private fun Flow(
+    startKey: NavKey,
+    networkMonitor: NetworkMonitor,
+    entryInstallers: Set<EntryProviderInstaller>,
+    sectionRequests: SectionRequests = SectionRequests(),
+) {
+    key(startKey) {
+        SecuroApp(
+            networkMonitor = networkMonitor,
+            startKey = startKey,
+            entryInstallers = entryInstallers,
+            sectionRequests = sectionRequests,
+        )
+    }
+}
+
+/** The system's night mode for this app, so its splash screen matches [ThemeMode]. */
+private val ThemeMode.nightMode: Int
+    get() = when (this) {
+        ThemeMode.SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
+        ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO
+        ThemeMode.DARK -> UiModeManager.MODE_NIGHT_YES
+    }
+
+/** The longest the first main screen waits for the workspace's color after sign-in. */
+private val ACCENT_WAIT = 3.seconds

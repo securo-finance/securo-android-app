@@ -1,0 +1,767 @@
+package com.usesecuro.feature.transactions.ui.editor
+
+import com.usesecuro.core.ui.form.SegmentedLabel
+import androidx.compose.runtime.LaunchedEffect
+import com.usesecuro.core.ui.form.AmountInput
+import com.usesecuro.core.designsystem.theme.contentWidth
+import kotlinx.coroutines.android.awaitFrame
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import com.usesecuro.core.ui.form.NoLeadingZeros
+import com.usesecuro.core.ui.form.SecuroTextField
+import androidx.compose.foundation.layout.wrapContentWidth
+import com.usesecuro.core.ui.workspace.ReadOnlyNotice
+import com.usesecuro.core.designsystem.theme.dims
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.Role
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import com.usesecuro.core.common.money.parseAmount
+import com.usesecuro.core.ui.calculator.CalculatorButton
+import com.usesecuro.core.ui.calculator.CalculatorSheet
+import com.usesecuro.core.ui.calculator.toFieldText
+import com.usesecuro.core.ui.category.CategoryPicker
+import com.usesecuro.core.ui.currency.CurrencyPicker
+import com.usesecuro.core.ui.form.CreateFromSearch
+import com.usesecuro.core.ui.form.DatePickerField
+import com.usesecuro.core.ui.form.DropdownField
+import com.usesecuro.core.ui.form.DropdownOption
+import com.usesecuro.core.ui.form.rememberAutoFocus
+import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
+import com.usesecuro.feature.transactions.repositoryapi.Transaction
+import com.usesecuro.feature.transactions.ui.R
+
+/**
+ * The form, section by section. Each section reads only what it shows from [uiState]
+ * (PERFORMANCE_IMPROVEMENT.md, step 3: sections that can be skipped on their own).
+ */
+@Composable
+internal fun EditorContent(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit,
+    onDelete: () -> Unit,
+    onDiscard: () -> Unit,
+    save: () -> Unit,
+    onPickSuggestion: (Transaction) -> Unit,
+    onDismissSuggestions: () -> Unit,
+    onAddGroup: () -> Unit,
+    onAddSplitMember: (name: String, email: String?) -> Unit,
+    attachments: @Composable () -> Unit,
+    onOpenOtherSide: (transactionId: String) -> Unit,
+    createActions: PickerCreateActions = PickerCreateActions(),
+    onUnlinkRecurring: () -> Unit = {},
+) {
+    val dims = MaterialTheme.dims
+    // The description hands the keyboard to the amount once a suggestion is picked.
+    val amountFocus = remember { FocusRequester() }
+    val scroll = rememberScrollState()
+    // Save is at the bottom: a mistake in the form's first fields is scrolled into view, so the
+    // tap shows why nothing was saved (the others sit right above Save).
+    LaunchedEffect(uiState.errors) {
+        if (uiState.errors.any { it in TopFormErrors }) scroll.animateScrollTo(0)
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()
+            .verticalScroll(scroll)
+            // Centered, at most the content width, on tablets; the whole width still scrolls.
+            .wrapContentWidth()
+            .contentWidth()
+            .padding(dims.spacing.l),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    ) {
+        Notices(uiState, onDiscard, onOpenOtherSide, onUnlinkRecurring)
+        DescriptionSection(
+            uiState,
+            onFormChange,
+            onPickSuggestion,
+            onDismissSuggestions,
+            amountFocus
+        )
+        KindSection(uiState, onFormChange)
+        AmountSection(uiState, onFormChange, amountFocus)
+        CurrencySection(uiState, onFormChange)
+        if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
+        AccountsSection(uiState, onFormChange, createActions)
+        DateAndNotesSection(uiState, onFormChange)
+        // Room between the fields and the switches below.
+        Spacer(Modifier.height(dims.spacing.m))
+        OptionsSection(uiState, onFormChange)
+
+        // Split and attachments last, after the switches, with room before Save.
+        if (uiState.canSplit) {
+            SplitSection(
+                uiState,
+                onFormChange,
+                onAddGroup = onAddGroup,
+                onAddMember = onAddSplitMember
+            )
+            // Room between the split and the attachments under it.
+            if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+        }
+        if (uiState.canPayback) {
+            PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
+            if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+        }
+        attachments()
+        Spacer(Modifier.height(dims.spacing.xl))
+        ActionsSection(uiState, save, onDelete)
+    }
+}
+
+/** What it was, first; past descriptions are suggested while typing (new transactions). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun DescriptionSection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit,
+    onPickSuggestion: (Transaction) -> Unit,
+    onDismissSuggestions: () -> Unit,
+    amountFocus: FocusRequester
+) {
+    val form = uiState.form
+    val errors = uiState.errors
+    val editable = uiState.canEditDescription
+    val autoFocus = rememberAutoFocus(enabled = editable)
+    var descriptionFocused by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val showSuggestions = uiState.isNew && descriptionFocused && uiState.suggestions.isNotEmpty()
+    Column {
+        ExposedDropdownMenuBox(
+            expanded = showSuggestions,
+            onExpandedChange = { if (!it) onDismissSuggestions() }) {
+            SecuroTextField(
+                value = form.description,
+                onValueChange = { onFormChange(form.copy(description = it)) },
+                label = { Text(stringResource(R.string.feature_transactions_ui_description)) },
+                enabled = editable,
+                isError = TransactionFormError.DESCRIPTION_REQUIRED in errors,
+                supportingText = errorText(
+                    TransactionFormError.DESCRIPTION_REQUIRED in errors,
+                    R.string.feature_transactions_ui_error_description
+                ),
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Sentences,
+                    imeAction = ImeAction.Done
+                ),
+                modifier = Modifier
+                    .focusRequester(autoFocus)
+                    .fillMaxWidth()
+                    // Editable anchor: the keyboard stays up and typing goes on while the menu shows.
+                    .menuAnchor(
+                        ExposedDropdownMenuAnchorType.PrimaryEditable,
+                        enabled = uiState.isNew
+                    )
+                    .onFocusChanged { descriptionFocused = it.isFocused },
+            )
+            ExposedDropdownMenu(
+                expanded = showSuggestions,
+                onDismissRequest = onDismissSuggestions
+            ) {
+                uiState.suggestions.forEach { suggestion ->
+                    SuggestionItem(suggestion, onClick = {
+                        onPickSuggestion(suggestion)
+                        // The amount is what's left to fill in; asked once the menu has closed, which
+                        // would otherwise hand the focus back to the description.
+                        scope.launch {
+                            awaitFrame()
+                            amountFocus.requestFocus()
+                        }
+                    })
+                }
+            }
+        }
+        uiState.originalToRestore?.let { original ->
+            OriginalDescription(
+                original,
+                onRestore = { onFormChange(form.copy(description = original)) })
+        }
+    }
+}
+
+/**
+ * Expense, income or transfer for a new transaction. Editing switches only between expense and
+ * income (Securo's PATCH takes `type`); transfers, fees, bank-synced and read-only rows keep theirs.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun KindSection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val form = uiState.form
+    val kinds = when {
+        uiState.isNew -> TransactionKind.entries
+        uiState.isTransfer || uiState.isFee || uiState.isRestricted || uiState.isReadOnly -> return
+        else -> listOf(TransactionKind.EXPENSE, TransactionKind.INCOME)
+    }
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        kinds.forEachIndexed { index, kind ->
+            SegmentedButton(
+                selected = form.kind == kind,
+                onClick = { onFormChange(form.copy(kind = kind)) },
+                shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
+            ) { SegmentedLabel(stringResource(kind.labelRes)) }
+        }
+    }
+}
+
+/** The amount, with the calculator. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun AmountSection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit,
+    amountFocus: FocusRequester
+) {
+    val form = uiState.form
+    val errors = uiState.errors
+    // A split across categories keeps its amount: Securo would need new parts with it.
+    val restricted = uiState.isRestricted || uiState.isReadOnly || uiState.isCategorySplit
+    var showCalculator by rememberSaveable { mutableStateOf(false) }
+    SecuroTextField(
+        value = form.amount,
+        onValueChange = { onFormChange(form.withAmount(it)) },
+        label = { Text(stringResource(R.string.feature_transactions_ui_amount)) },
+        // Always a suffix: the field ignored one that only arrived with the account (null at first).
+        suffix = { uiState.currency?.let { Text(it) } },
+        trailingIcon = {
+            CalculatorButton(
+                onClick = { showCalculator = true },
+                enabled = !restricted && !uiState.isFee
+            )
+        },
+        textStyle = MaterialTheme.typography.headlineSmall,
+        enabled = !restricted && !uiState.isFee,
+        isError = TransactionFormError.INVALID_AMOUNT in errors,
+        supportingText = errorText(
+            TransactionFormError.INVALID_AMOUNT in errors,
+            R.string.feature_transactions_ui_error_amount
+        ),
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Decimal,
+            imeAction = ImeAction.Done
+        ),
+        modifier = Modifier.focusRequester(amountFocus).fillMaxWidth(),
+        inputTransformation = AmountInput,
+    )
+    if (showCalculator) {
+        CalculatorSheet(
+            initial = parseAmount(form.amount),
+            onResult = { result ->
+                showCalculator = false
+                // Expense or income gives the sign; the amount itself is always positive.
+                onFormChange(form.withAmount(result.abs().toFieldText()))
+            },
+            onDismiss = { showCalculator = false },
+        )
+    }
+}
+
+/** Like the web: the currency next to the amount, and its conversion when it isn't the primary one. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CurrencySection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val dims = MaterialTheme.dims
+    val form = uiState.form
+    val errors = uiState.errors
+    val restricted = uiState.isRestricted || uiState.isReadOnly
+    if (!uiState.isTransfer && uiState.currencies.isNotEmpty()) {
+        CurrencyPicker(
+            selectedCode = uiState.currency.orEmpty(),
+            currencies = uiState.currencies,
+            onSelect = { onFormChange(form.withCurrency(it.code, uiState.primaryCurrency)) },
+            label = stringResource(R.string.feature_transactions_ui_currency),
+            enabled = !restricted && !uiState.isFee,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    if (uiState.showsConversion) {
+        val invalid = TransactionFormError.INVALID_CONVERSION in errors
+        Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+            SecuroTextField(
+                value = form.convertedAmount,
+                onValueChange = { onFormChange(form.withConvertedAmount(it)) },
+                label = {
+                    Text(
+                        stringResource(
+                            R.string.feature_transactions_ui_converted_amount,
+                            uiState.primaryCurrency.orEmpty()
+                        )
+                    )
+                },
+                placeholder = { Text(stringResource(R.string.feature_transactions_ui_auto)) },
+                isError = invalid,
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Decimal,
+                    imeAction = ImeAction.Unspecified
+                ),
+                modifier = Modifier.weight(1f),
+                inputTransformation = NoLeadingZeros,
+            )
+            SecuroTextField(
+                value = form.fxRate,
+                onValueChange = { onFormChange(form.withFxRate(it)) },
+                label = { Text(stringResource(R.string.feature_transactions_ui_fx_rate)) },
+                placeholder = { Text(stringResource(R.string.feature_transactions_ui_auto)) },
+                isError = invalid,
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Decimal,
+                    imeAction = ImeAction.Next
+                ),
+                modifier = Modifier.weight(1f),
+                inputTransformation = NoLeadingZeros,
+            )
+        }
+        Text(
+            stringResource(if (invalid) R.string.feature_transactions_ui_error_conversion else R.string.feature_transactions_ui_conversion_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (invalid) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (uiState.transaction?.isFxEstimate == true) {
+            Text(
+                stringResource(R.string.feature_transactions_ui_fx_fallback),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+    }
+}
+
+/** The account (or from and to accounts), then category and payee. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun AccountsSection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit,
+    createActions: PickerCreateActions = PickerCreateActions()
+) {
+    val form = uiState.form
+    val errors = uiState.errors
+    val restricted = uiState.isRestricted || uiState.isReadOnly
+    AccountField(
+        label = stringResource(if (uiState.isTransfer) R.string.feature_transactions_ui_from_account else R.string.feature_transactions_ui_account),
+        selectedId = form.accountId,
+        accounts = uiState.accounts,
+        enabled = !restricted && !uiState.isFee && !(uiState.isTransfer && !uiState.isNew),
+        isError = TransactionFormError.ACCOUNT_REQUIRED in errors,
+        onSelect = { onFormChange(form.copy(accountId = it)) },
+    )
+    // The card this bank-synced purchase was made with (Securo 0.21); read-only.
+    uiState.transaction?.cardMaskedNumber?.takeIf { !uiState.isTransfer }?.let { card ->
+        Text(
+            stringResource(R.string.feature_transactions_ui_card_hint, card),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = MaterialTheme.dims.spacing.m, top = MaterialTheme.dims.spacing.xs),
+        )
+    }
+    if (uiState.isTransfer) {
+        AccountField(
+            label = stringResource(R.string.feature_transactions_ui_to_account),
+            selectedId = form.toAccountId,
+            accounts = uiState.accounts.filter { it.id != form.accountId || !uiState.isNew },
+            enabled = uiState.isNew,
+            isError = TransactionFormError.TO_ACCOUNT_INVALID in errors,
+            onSelect = { onFormChange(form.copy(toAccountId = it)) },
+            // Nothing picked, or the same account as the money leaves.
+            errorRes = if (form.toAccountId == null) {
+                R.string.feature_transactions_ui_error_account_required
+            } else {
+                R.string.feature_transactions_ui_error_account
+            },
+        )
+        // Accounts in different currencies: each gets its own amount.
+        if (uiState.editsAmountReceived) AmountReceivedField(uiState, onFormChange)
+        if (uiState.showsOtherSideAmount) OtherSideAmountField(uiState)
+    } else {
+        val splitting = form.splitCategories && uiState.canSplitCategories
+        when {
+            // While split, the switch comes first and its parts below it (the one category hides).
+            splitting -> Unit
+            // Split on Securo, but this row can't change here (shared, read only): its parts, read only.
+            uiState.isCategorySplit && !uiState.canSplitCategories -> CategoryLinesField(uiState.transaction?.categoryLines.orEmpty())
+            else -> CategoryChoice(uiState, onFormChange, createActions)
+        }
+        if (uiState.canSplitCategories) CategorySplitSwitch(uiState, onFormChange)
+        if (splitting) CategoryLinesSection(uiState, onFormChange)
+        // Once there are payees (Setup › Payees), or one can be made from its search; a fee has none.
+        if ((uiState.payees.isNotEmpty() || uiState.canCreateFromPickers) && !uiState.isFee) {
+            PayeeField(
+                uiState,
+                onSelect = { onFormChange(form.copy(payeeId = it)) },
+                create = if (uiState.canCreateFromPickers) CreateFromSearch(
+                    uiState.payeeCreate,
+                    createActions.payee,
+                    createActions.clearErrors
+                ) else null,
+                onEditPayee = createActions.payeeEdit.takeIf { uiState.canCreateFromPickers },
+            )
+        }
+    }
+}
+
+/** The one category of an expense or income. */
+@Composable
+private fun CategoryChoice(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit,
+    createActions: PickerCreateActions
+) {
+    val form = uiState.form
+    run {
+        CategoryPicker(
+            selectedId = form.categoryId,
+            options = uiState.categories,
+            onSelect = { onFormChange(form.copy(categoryId = it.id)) },
+            label = stringResource(R.string.feature_transactions_ui_category),
+            searchHint = stringResource(R.string.feature_transactions_ui_category_search),
+            emptyText = stringResource(R.string.feature_transactions_ui_category_none),
+            // A fee always stays in "Taxes & Fees".
+            enabled = !uiState.isReadOnly && !uiState.isFee,
+            supportingText = if (form.categoryId != null && !uiState.isReadOnly && !uiState.isFee) {
+                { TextClearCategory { onFormChange(form.copy(categoryId = null)) } }
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth(),
+            create = if (uiState.canCreateFromPickers) CreateFromSearch(
+                uiState.categoryCreate,
+                createActions.category,
+                createActions.clearErrors
+            ) else null,
+        )
+    }
+}
+
+/** The date, then notes (before the switches). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ColumnScope.DateAndNotesSection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val form = uiState.form
+    val restricted = uiState.isRestricted || uiState.isReadOnly
+    DatePickerField(
+        label = stringResource(R.string.feature_transactions_ui_date),
+        value = form.date,
+        onChange = { onFormChange(form.copy(date = it)) },
+        enabled = !restricted && !uiState.isFee,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    if (uiState.showsBillDate) {
+        BillDateField(
+            uiState,
+            onChange = { onFormChange(form.copy(billDate = it)) },
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+    if (uiState.showsReportingDate) {
+        ReportingDateField(
+            value = form.reportingDate,
+            onChange = { onFormChange(form.copy(reportingDate = it)) },
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+
+    // Notes before the switches (pending, installments, recurring).
+    SecuroTextField(
+        value = form.notes,
+        onValueChange = { onFormChange(form.copy(notes = it.take(NOTES_MAX))) },
+        label = { Text(stringResource(R.string.feature_transactions_ui_notes)) },
+        supportingText = { Text(stringResource(R.string.feature_transactions_ui_notes_hint)) },
+        enabled = !uiState.isReadOnly,
+        minLines = 2,
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+/**
+ * The switches (pending, installments, make recurring, and ignore / exclude / paid / flag when
+ * editing), under a collapsible "Extra options" header so they don't crowd the form.
+ */
+@Composable
+internal fun OptionsSection(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val form = uiState.form
+    val restricted = uiState.isRestricted || uiState.isReadOnly
+    val anyOption = (!restricted && !uiState.isTransfer && !uiState.isFee) ||
+        (uiState.isNew && form.kind != TransactionKind.TRANSFER) ||
+        (!uiState.isNew && !uiState.isReadOnly)
+    if (!anyOption) return
+    val dims = MaterialTheme.dims
+    // Open when something here is already set, so an active option isn't hidden behind the header.
+    val hasActive = form.isPending || form.payInInstallments || form.makeRecurring ||
+        form.isIgnored || form.excludeFromReports || !form.isPaid || form.isFlagged
+    var expanded by rememberSaveable { mutableStateOf(hasActive) }
+    ExtraOptionsHeader(expanded = expanded) { expanded = !expanded }
+    AnimatedVisibility(visible = expanded) {
+        Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+            OptionsSwitches(uiState, onFormChange)
+        }
+    }
+}
+
+/** A tappable "Extra options" header; the chevron turns as the switches below expand or collapse. */
+@Composable
+private fun ExtraOptionsHeader(expanded: Boolean, onToggle: () -> Unit) {
+    val dims = MaterialTheme.dims
+    val rotation by animateFloatAsState(if (expanded) HALF_TURN else 0f, label = "extraOptionsChevron")
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onToggle)
+            .padding(vertical = dims.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.feature_transactions_ui_extra_options),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(
+            Icons.Rounded.ExpandMore,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.rotate(rotation),
+        )
+    }
+}
+
+private const val HALF_TURN = 180f
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun OptionsSwitches(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val form = uiState.form
+    val errors = uiState.errors
+    val restricted = uiState.isRestricted || uiState.isReadOnly
+    if (!restricted && !uiState.isTransfer && !uiState.isFee) {
+        SwitchRow(
+            title = R.string.feature_transactions_ui_pending,
+            body = R.string.feature_transactions_ui_pending_body,
+            checked = form.isPending,
+            onChange = { onFormChange(form.copy(isPending = it)) },
+        )
+    }
+
+    if (uiState.isNew && form.kind == TransactionKind.EXPENSE) {
+        SwitchRow(
+            title = R.string.feature_transactions_ui_installments,
+            body = R.string.feature_transactions_ui_installments_body,
+            checked = form.payInInstallments,
+            onChange = { onFormChange(form.copy(payInInstallments = it)) },
+        )
+        if (form.payInInstallments) {
+            SecuroTextField(
+                value = form.installments,
+                onValueChange = {
+                    onFormChange(
+                        form.copy(
+                            installments = it.filter(Char::isDigit).take(INSTALLMENT_DIGITS)
+                        )
+                    )
+                },
+                label = { Text(stringResource(R.string.feature_transactions_ui_installment_count)) },
+                isError = TransactionFormError.INVALID_INSTALLMENTS in errors,
+                supportingText = {
+                    Text(
+                        stringResource(
+                            if (TransactionFormError.INVALID_INSTALLMENTS in errors) R.string.feature_transactions_ui_error_installments else R.string.feature_transactions_ui_installment_hint,
+                        ),
+                    )
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth(),
+                inputTransformation = NoLeadingZeros,
+            )
+        }
+    }
+
+    if (uiState.isNew && form.kind != TransactionKind.TRANSFER && !form.payInInstallments) {
+        SwitchRow(
+            title = R.string.feature_transactions_ui_make_recurring,
+            body = R.string.feature_transactions_ui_make_recurring_body,
+            checked = form.makeRecurring,
+            onChange = { onFormChange(form.copy(makeRecurring = it)) },
+        )
+        if (form.makeRecurring) {
+            DropdownField(
+                label = stringResource(R.string.feature_transactions_ui_repeats),
+                selectedId = form.recurringFrequency.name,
+                options = RecurringFrequency.entries.map {
+                    DropdownOption(
+                        it.name,
+                        stringResource(it.labelRes)
+                    )
+                },
+                onSelect = {
+                    onFormChange(
+                        form.copy(
+                            recurringFrequency = RecurringFrequency.valueOf(
+                                it
+                            )
+                        )
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            DatePickerField(
+                label = stringResource(R.string.feature_transactions_ui_repeat_until),
+                value = form.recurringEndDate,
+                onChange = { onFormChange(form.copy(recurringEndDate = it)) },
+                onClear = { onFormChange(form.copy(recurringEndDate = null)) },
+                isError = TransactionFormError.RECURRING_END_BEFORE_DATE in errors,
+                supportingText = if (TransactionFormError.RECURRING_END_BEFORE_DATE in errors) {
+                    { Text(stringResource(R.string.feature_transactions_ui_error_repeat_until)) }
+                } else {
+                    null
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+
+    if (!uiState.isNew && !uiState.isReadOnly) {
+        SwitchRow(
+            title = R.string.feature_transactions_ui_ignore,
+            body = R.string.feature_transactions_ui_ignore_body,
+            checked = form.isIgnored,
+            onChange = { onFormChange(form.copy(isIgnored = it)) },
+        )
+        SwitchRow(
+            title = R.string.feature_transactions_ui_exclude,
+            body = R.string.feature_transactions_ui_exclude_body,
+            checked = form.excludeFromReports,
+            onChange = { onFormChange(form.copy(excludeFromReports = it)) },
+        )
+        SwitchRow(
+            title = R.string.feature_transactions_ui_paid,
+            body = R.string.feature_transactions_ui_paid_body,
+            checked = form.isPaid,
+            onChange = { onFormChange(form.copy(isPaid = it)) },
+        )
+        SwitchRow(
+            title = R.string.feature_transactions_ui_flag,
+            body = R.string.feature_transactions_ui_flag_body,
+            checked = form.isFlagged,
+            onChange = { onFormChange(form.copy(isFlagged = it)) },
+        )
+        if (form.isFlagged) {
+            DatePickerField(
+                label = stringResource(R.string.feature_transactions_ui_flag_date),
+                value = form.flagDueDate,
+                onChange = { onFormChange(form.copy(flagDueDate = it)) },
+                onClear = { onFormChange(form.copy(flagDueDate = null)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SecuroTextField(
+                value = form.flagNote,
+                onValueChange = { onFormChange(form.copy(flagNote = it.take(FLAG_NOTE_MAX))) },
+                label = { Text(stringResource(R.string.feature_transactions_ui_flag_note)) },
+                minLines = 2,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+/** Save (last when adding, right above Delete when editing), then Delete. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ActionsSection(
+    uiState: TransactionEditorUiState,
+    save: () -> Unit,
+    onDelete: () -> Unit
+) {
+    if (uiState.workspaceReadOnly) return ReadOnlyNotice()
+    // Last when adding, right above Delete when editing.
+    Button(
+        onClick = save,
+        // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
+        enabled = !uiState.isLoading,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(stringResource(R.string.feature_transactions_ui_save))
+    }
+
+    if (!uiState.isNew && !uiState.isReadOnly) {
+        OutlinedButton(
+            onClick = onDelete,
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(stringResource(R.string.feature_transactions_ui_delete)) }
+    }
+}
+
+/** Errors on the fields at the top of the form, far from Save. */
+private val TopFormErrors = setOf(
+    TransactionFormError.INVALID_AMOUNT,
+    TransactionFormError.DESCRIPTION_REQUIRED,
+    TransactionFormError.ACCOUNT_REQUIRED,
+    TransactionFormError.TO_ACCOUNT_INVALID,
+    TransactionFormError.INVALID_AMOUNT_RECEIVED,
+    TransactionFormError.INVALID_CONVERSION,
+)

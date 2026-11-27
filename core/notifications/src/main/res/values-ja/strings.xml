@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">予算アラート</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">今月の予算が 80% に達したとき、または超えたとき</string>
+    <string name="core_notifications_budget_warning_title">%1$s の予算が %2$d%% に到達</string>
+    <string name="core_notifications_budget_over_title">%1$s の予算を超過</string>
+    <string name="core_notifications_budget_amounts">今月 %2$s のうち %1$s を使用</string>
+    <string name="core_notifications_budget_warning_hidden">今月の予算の %1$d%% を使いました。</string>
+    <string name="core_notifications_budget_over_hidden">今月の予算を超えて支出しました。</string>
+</resources>

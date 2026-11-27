@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">תקציבים</string>
+    <string name="feature_budgets_ui_add">הוספת תקציב</string>
+    <string name="feature_budgets_ui_more">אפשרויות נוספות</string>
+    <string name="feature_budgets_ui_options">אפשרויות תקציב</string>
+    <string name="feature_budgets_ui_suggest">הצעת תקציבים</string>
+    <string name="feature_budgets_ui_copy_next">העתקה לחודש הבא</string>
+    <string name="feature_budgets_ui_outlook">תחזית</string>
+    <string name="feature_budgets_ui_copy_title">העתקה אל %1$s</string>
+    <string name="feature_budgets_ui_copy_adjust">שינוי הסכומים ב-(%)</string>
+    <string name="feature_budgets_ui_copy_overwrite">החלפת התקציבים שכבר קיימים באותו חודש</string>
+    <string name="feature_budgets_ui_copy_confirm">העתקה</string>
+    <string name="feature_budgets_ui_suggest_hint">ממוצע ההוצאות לכל קטגוריה בחודשים האחרונים.</string>
+    <string name="feature_budgets_ui_suggest_has_budget">כבר יש תקציב</string>
+    <string name="feature_budgets_ui_suggest_empty">אין הוצאות שאפשר להציע מהן מגבלות.</string>
+    <string name="feature_budgets_ui_outlook_budgeted">תוקצב</string>
+    <string name="feature_budgets_ui_outlook_spent">הוצא עד כה</string>
+    <string name="feature_budgets_ui_outlook_projected">צפוי עד סוף החודש</string>
+    <string name="feature_budgets_ui_outlook_surplus">יישאר בסוף החודש</string>
+    <string name="feature_budgets_ui_outlook_by_category">יתרה לפי קטגוריה</string>
+    <string name="feature_budgets_ui_outlook_forecast">החודשים הבאים (תקציב פחות הוצאות צפויות)</string>
+    <string name="feature_budgets_ui_view_transactions">הצגת התנועות</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="one">%1$d תקציב הועתק</item>
+        <item quantity="two">%1$d תקציבים הועתקו</item>
+        <item quantity="other">%1$d תקציבים הועתקו</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="one">הוספת %1$d תקציב</item>
+        <item quantity="two">הוספת %1$d תקציבים</item>
+        <item quantity="other">הוספת %1$d תקציבים</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="one">%1$d חודש</item>
+        <item quantity="two">%1$d חודשים</item>
+        <item quantity="other">%1$d חודשים</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">מעבר לחודש הנוכחי</string>
+
+    <string name="feature_budgets_ui_spent_this_month">הוצאות בקטגוריות עם תקציב</string>
+    <string name="feature_budgets_ui_of_amount">מתוך %1$s</string>
+    <string name="feature_budgets_ui_left">נותרו %1$s</string>
+    <string name="feature_budgets_ui_over">חריגה של %1$s</string>
+    <string name="feature_budgets_ui_used">נוצלו %1$s</string>
+    <string name="feature_budgets_ui_expected_total">צפוי עד סוף החודש: %1$s</string>
+    <string name="feature_budgets_ui_expected">צפוי עד סוף החודש: %1$s</string>
+    <string name="feature_budgets_ui_expected_over">חריגה צפויה עד סוף החודש: %1$s</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="one">%d בחריגה מהתקציב</item>
+        <item quantity="two">%d בחריגה מהתקציב</item>
+        <item quantity="other">%d בחריגה מהתקציב</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="one">%d קרוב למגבלה</item>
+        <item quantity="two">%d קרובים למגבלה</item>
+        <item quantity="other">%d קרובים למגבלה</item>
+    </plurals>
+
+    <string name="feature_budgets_ui_section_budgets">תקציבים</string>
+    <string name="feature_budgets_ui_section_unbudgeted">הוצאות ללא תקציב</string>
+    <string name="feature_budgets_ui_set_budget">הגדרת תקציב</string>
+    <string name="feature_budgets_ui_recurring">חוזר בכל חודש</string>
+    <string name="feature_budgets_ui_pending">ממתין לסנכרון</string>
+    <string name="feature_budgets_ui_conflict">השרת דחה את השינוי הזה.</string>
+    <string name="feature_budgets_ui_conflict_duplicate">לקטגוריה הזו כבר יש תקציב לחודש הזה בשרת.</string>
+    <string name="feature_budgets_ui_conflict_read_only">התפקיד שלכם בסביבת העבודה הזו לא מאפשר לשנות תקציבים.</string>
+    <string name="feature_budgets_ui_discard">ביטול השינוי</string>
+
+    <string name="feature_budgets_ui_empty_title">אין תקציבים לחודש הזה</string>
+    <string name="feature_budgets_ui_empty_body">הגדירו מגבלה חודשית לקטגוריה כדי לראות איך ההוצאות שלכם עומדות ביחס אליה.</string>
+
+    <string name="feature_budgets_ui_updated_now">ההוצאות עודכנו עכשיו</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="one">ההוצאות עודכנו לפני %d דקה</item>
+        <item quantity="two">ההוצאות עודכנו לפני %d דקות</item>
+        <item quantity="other">ההוצאות עודכנו לפני %d דקות</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">ההוצאות עודכנו %1$s</string>
+
+    <string name="feature_budgets_ui_error_offline">אין חיבור לשרת. מוצגים הנתונים האחרונים שנשמרו.</string>
+    <string name="feature_budgets_ui_error_certificate">אישור השרת אינו מהימן.</string>
+    <string name="feature_budgets_ui_error_read_only">התפקיד שלכם בסביבת העבודה הזו לא מאפשר לשנות תקציבים.</string>
+    <string name="feature_budgets_ui_error_server">השרת לא הצליח לטעון את התקציבים.</string>
+
+    <string name="feature_budgets_ui_new_title">תקציב חדש</string>
+    <string name="feature_budgets_ui_edit_title">עריכת תקציב</string>
+    <string name="feature_budgets_ui_cancel">ביטול</string>
+    <string name="feature_budgets_ui_save">שמירה</string>
+    <string name="feature_budgets_ui_for_month">עבור %1$s</string>
+    <string name="feature_budgets_ui_category">קטגוריה</string>
+    <string name="feature_budgets_ui_category_search">חיפוש קטגוריות</string>
+    <string name="feature_budgets_ui_category_none">אין קטגוריות ללא תקציב החודש</string>
+    <string name="feature_budgets_ui_error_category">בחרו קטגוריה</string>
+    <string name="feature_budgets_ui_limit">מגבלה חודשית</string>
+    <string name="feature_budgets_ui_limit_hint">תקבלו אזהרה ב-80 אחוז והתראה ב-100 אחוז.</string>
+    <string name="feature_budgets_ui_error_amount">הזינו סכום גדול מאפס</string>
+    <string name="feature_budgets_ui_context">הוצא החודש עד כה: %1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">הוצא החודש עד כה: %1$s · בחודש שעבר: %2$s</string>
+    <string name="feature_budgets_ui_repeat">חזרה בכל חודש</string>
+    <string name="feature_budgets_ui_repeat_on">חל על החודש הזה ועל כל החודשים שאחריו, עד שתשנו אותו.</string>
+    <string name="feature_budgets_ui_repeat_off">חל על החודש הזה בלבד.</string>
+    <string name="feature_budgets_ui_scope_title">החלת המגבלה החדשה על</string>
+    <string name="feature_budgets_ui_scope_from">%1$s ואילך</string>
+    <string name="feature_budgets_ui_scope_from_body">החודשים הקודמים שומרים על המגבלה הקודמת.</string>
+    <string name="feature_budgets_ui_scope_only">רק %1$s</string>
+    <string name="feature_budgets_ui_scope_only_body">החודשים הבאים חוזרים למגבלה הקבועה.</string>
+    <string name="feature_budgets_ui_scope_all">כל החודשים</string>
+    <string name="feature_budgets_ui_scope_all_body">משנה את התקציב הקבוע עצמו, כולל החודשים הקודמים.</string>
+    <string name="feature_budgets_ui_delete">מחיקת התקציב</string>
+    <string name="feature_budgets_ui_delete_title">למחוק את התקציב?</string>
+    <string name="feature_budgets_ui_delete_body">התקציב של \"%1$s\" יימחק. התנועות הקיימות לא יושפעו.</string>
+    <string name="feature_budgets_ui_delete_recurring_body">התקציב הקבוע של \"%1$s\" יימחק ולא יחול יותר על אף חודש. התנועות הקיימות לא יושפעו.</string>
+    <string name="feature_budgets_ui_category_fixed">אי אפשר לשנות את הקטגוריה של תקציב. כדי להשתמש בקטגוריה אחרת, מחקו את התקציב הזה וצרו תקציב חדש.</string>
+    <string name="feature_budgets_ui_category_taken">קטגוריות שכבר יש להן תקציב החודש לא מופיעות ברשימה. כדי לשנות אחת מהן, ערכו את התקציב שלה.</string>
+    <string name="feature_budgets_ui_copy_from">העתקה מחודש קודם</string>
+    <string name="feature_budgets_ui_copy_from_title">העתקה מ-%1$s</string>
+    <string name="feature_budgets_ui_copy_none">לאותו חודש אין תקציבים להעתקה</string>
+</resources>

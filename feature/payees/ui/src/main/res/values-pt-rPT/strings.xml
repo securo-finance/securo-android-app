@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Beneficiários</string>
+    <string name="feature_payees_ui_add">Adicionar beneficiário</string>
+    <string name="feature_payees_ui_search">Pesquisar beneficiários</string>
+    <string name="feature_payees_ui_clear_search">Limpar pesquisa</string>
+    <string name="feature_payees_ui_filter_all">Todos</string>
+    <string name="feature_payees_ui_favorites">Favoritos</string>
+    <string name="feature_payees_ui_people">Pessoas</string>
+    <string name="feature_payees_ui_companies">Empresas</string>
+    <string name="feature_payees_ui_sort">Ordenar por</string>
+    <string name="feature_payees_ui_sort_name">Nome</string>
+    <string name="feature_payees_ui_sort_transactions">Mais transações</string>
+    <string name="feature_payees_ui_empty">Ainda não há beneficiários. Aparecem à medida que categoriza transações, ou adicione um.</string>
+    <string name="feature_payees_ui_no_match">Nenhum beneficiário corresponde.</string>
+    <string name="feature_payees_ui_search_no_match">Nenhum beneficiário corresponde a “%1$s”.</string>
+    <string name="feature_payees_ui_favorite">Adicionar aos favoritos</string>
+    <string name="feature_payees_ui_unfavorite">Remover dos favoritos</string>
+    <string name="feature_payees_ui_select">Selecionar</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="many">%1$d selecionados</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transação</item>
+        <item quantity="many">%1$d transações</item>
+        <item quantity="other">%1$d transações</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d beneficiário</item>
+        <item quantity="many">%1$d beneficiários</item>
+        <item quantity="other">%1$d beneficiários</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Juntar</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Juntar %1$d beneficiário</item>
+        <item quantity="many">Juntar %1$d beneficiários</item>
+        <item quantity="other">Juntar %1$d beneficiários</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Todas as transações dos outros passam para o beneficiário que mantiver, e os outros são eliminados.</string>
+    <string name="feature_payees_ui_merge_keep">Manter</string>
+    <string name="feature_payees_ui_merge_into">Juntar em %1$s</string>
+    <string name="feature_payees_ui_merged">%1$s juntado · %2$s movidas</string>
+    <string name="feature_payees_ui_delete">Eliminar</string>
+    <string name="feature_payees_ui_cancel">Cancelar</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Eliminar %1$d beneficiário?</item>
+        <item quantity="many">Eliminar %1$d beneficiários?</item>
+        <item quantity="other">Eliminar %1$d beneficiários?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">As transações mantêm-se, sem beneficiário. Beneficiários com faturas não podem ser eliminados: junte-os a outro.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">%1$d beneficiário eliminado</item>
+        <item quantity="many">%1$d beneficiários eliminados</item>
+        <item quantity="other">%1$d beneficiários eliminados</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Pessoa</string>
+    <string name="feature_payees_ui_type_company">Empresa</string>
+    <string name="feature_payees_ui_type_unknown">Não especificado</string>
+    <string name="feature_payees_ui_edit">Editar</string>
+    <string name="feature_payees_ui_from_sync">Da sincronização bancária</string>
+    <string name="feature_payees_ui_from_import">De uma importação</string>
+    <string name="feature_payees_ui_spent">Gasto</string>
+    <string name="feature_payees_ui_received">Recebido</string>
+    <string name="feature_payees_ui_transactions">Transações</string>
+    <string name="feature_payees_ui_last">Última transação</string>
+    <string name="feature_payees_ui_top_category">Categoria mais usada</string>
+    <string name="feature_payees_ui_recent">Transações recentes</string>
+    <string name="feature_payees_ui_needs_connection">Os totais e as transações recentes precisam de ligação ao seu servidor.</string>
+    <string name="feature_payees_ui_loading">A carregar…</string>
+    <string name="feature_payees_ui_no_transactions">Ainda não há transações com este beneficiário.</string>
+    <string name="feature_payees_ui_notes">Notas</string>
+    <string name="feature_payees_ui_new_title">Novo beneficiário</string>
+    <string name="feature_payees_ui_edit_title">Editar beneficiário</string>
+    <string name="feature_payees_ui_name">Nome</string>
+    <string name="feature_payees_ui_error_name">Introduza um nome</string>
+    <string name="feature_payees_ui_type">Tipo</string>
+    <string name="feature_payees_ui_save">Guardar</string>
+    <string name="feature_payees_ui_error_offline">Não foi possível contactar o seu servidor. As alterações a beneficiários precisam de ligação.</string>
+    <string name="feature_payees_ui_error_certificate">O certificado do seu servidor não é de confiança.</string>
+    <string name="feature_payees_ui_error_read_only">A sua função não permite alterar beneficiários.</string>
+    <string name="feature_payees_ui_error_invoices">Tem faturas, por isso o Securo manteve-o. Junte-o a outro beneficiário.</string>
+    <string name="feature_payees_ui_error_duplicate">Já existe um beneficiário com esse nome</string>
+    <string name="feature_payees_ui_error_server">O seu servidor não conseguiu guardar a alteração. Tente novamente mais tarde.</string>
+</resources>

@@ -1,0 +1,99 @@
+package com.usesecuro.feature.assets.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.usesecuro.core.common.time.DayClock
+import com.usesecuro.core.model.CurrencyCode
+import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
+import com.usesecuro.feature.assets.repositoryapi.AssetsRepository
+import com.usesecuro.feature.assets.repositoryapi.AssetsResult
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+@HiltViewModel
+internal class AssetsViewModel @Inject constructor(
+    private val repository: AssetsRepository,
+    accountsRepository: AccountsRepository,
+    private val dayClock: DayClock,
+) : ViewModel() {
+
+    private val status = MutableStateFlow(AssetsUiState())
+    private var refreshJob: Job? = null
+
+    val uiState: StateFlow<AssetsUiState> = combine(
+        repository.observeAssets(),
+        repository.observeGroups(),
+        accountsRepository.primaryCurrency,
+        status,
+    ) { assets, groups, primary, status ->
+        status.copy(
+            holdings = buildHoldings(assets, groups, primary ?: CurrencyCode("USD"), status.showArchived),
+            groups = groups,
+            today = dayClock.today(),
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AssetsUiState())
+
+    init {
+        refresh()
+    }
+
+    fun setShowArchived(show: Boolean) = status.update { it.copy(showArchived = show) }
+
+    /** Securo 0.21: re-quotes every market-priced holding at once (online); the result is shown once. */
+    fun refreshAllPrices() {
+        if (status.value.refreshingAllPrices) return
+        status.update { it.copy(refreshingAllPrices = true, error = null) }
+        viewModelScope.launch {
+            when (val result = repository.refreshAllPrices()) {
+                is AssetsResult.Success ->
+                    status.update { it.copy(refreshingAllPrices = false, priceRefresh = result.value) }
+
+                is AssetsResult.Failure ->
+                    status.update { it.copy(refreshingAllPrices = false, error = result.error) }
+            }
+        }
+    }
+
+    fun dismissPriceRefresh() = status.update { it.copy(priceRefresh = null) }
+
+    /**
+     * Refreshes from the server. Only a pull-to-refresh passes [showProgress], so the indicator
+     * shows for that gesture alone; opening the screen refreshes quietly.
+     */
+    fun refresh(showProgress: Boolean = false) {
+        if (refreshJob?.isActive == true) return
+        status.update { it.copy(isRefreshing = showProgress, error = null) }
+        refreshJob = viewModelScope.launch {
+            val result = repository.refresh()
+            status.update { it.copy(isRefreshing = false, error = (result as? AssetsResult.Failure)?.error) }
+            // The chart after the holdings: a pull asks the server again.
+            (repository.portfolioTrend(refresh = showProgress || status.value.portfolio != null) as? AssetsResult.Success)?.let { trend ->
+                status.update { it.copy(portfolio = trend.value) }
+            }
+        }
+    }
+
+    fun saveWallet(id: String?, name: String, color: String) {
+        viewModelScope.launch {
+            if (id == null) repository.createGroup(name, color) else repository.updateGroup(id, name, color)
+        }
+    }
+
+    fun deleteWallet(id: String) {
+        viewModelScope.launch { repository.deleteGroup(id) }
+    }
+
+    fun discardLocalChanges(assetId: String) {
+        viewModelScope.launch { repository.discardLocalChanges(assetId) }
+    }
+
+    fun dismissError() = status.update { it.copy(error = null) }
+}

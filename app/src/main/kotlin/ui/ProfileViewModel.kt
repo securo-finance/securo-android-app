@@ -1,0 +1,107 @@
+package com.usesecuro.securoapp.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.usesecuro.core.model.SessionState
+import com.usesecuro.core.session.SessionManager
+import com.usesecuro.core.ui.profile.initialsOf
+import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
+import com.usesecuro.feature.settings.repositoryapi.SettingsResult
+import com.usesecuro.core.ui.workspace.WorkspaceAccess
+import com.usesecuro.feature.workspaces.repositoryapi.DEFAULT_WORKSPACE_COLOR
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceRole
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspacesRepository
+import com.usesecuro.feature.workspaces.repositoryapi.avatarColor
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
+
+/** Initials for the avatar in the section top bars. */
+@HiltViewModel
+class ProfileViewModel @Inject constructor(
+    sessionManager: SessionManager,
+    settingsRepository: SettingsRepository,
+    private val workspacesRepository: WorkspacesRepository,
+) : ViewModel() {
+
+    /** What the active workspace lets the user do and which modules it shows (spec rules 12, 13). */
+    val workspaceAccess: StateFlow<WorkspaceAccess> = workspacesRepository.activeWorkspace
+        .map { active ->
+            val workspace = active?.workspace
+            WorkspaceAccess(canWrite = workspace?.role != WorkspaceRole.VIEWER, modules = workspace?.enabledModules)
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, WorkspaceAccess())
+
+    /** The active workspace's name under each section's title, once the user has more than one. */
+    val workspaceName: StateFlow<String?> = workspacesRepository.activeWorkspace
+        .map { active -> active?.takeIf { it.count > 1 }?.workspace?.name }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /**
+     * The main screens' accent once it's known: the active workspace's own color, or until that
+     * loads the one remembered from last time; `null` before either (the shell waits briefly).
+     * [AccentChoice.color] is `null` for the app's indigo: no color, the default one, or
+     * Preferences' "Use workspace accent color" off.
+     */
+    val accent: StateFlow<AccentChoice?> = combine(workspacesRepository.activeWorkspace, settingsRepository.preferences) { active, prefs ->
+        when {
+            !prefs.workspaceAccent -> AccentChoice(null)
+            active != null -> AccentChoice(ownAccent(active.workspace.color))
+            else -> prefs.lastAccent?.let { AccentChoice(ownAccent(it)) }
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    init {
+        // Remembered for the next start, so its first screen already wears it.
+        viewModelScope.launch {
+            workspacesRepository.activeWorkspace.filterNotNull()
+                .map { it.workspace.color.orEmpty() }
+                .distinctUntilChanged()
+                .collect { settingsRepository.rememberAccent(it) }
+        }
+    }
+
+    /** The active workspace's color for the avatar's ring, once the user has more than one. */
+    val workspaceRing: StateFlow<String?> = workspacesRepository.activeWorkspace
+        .map { active -> active?.takeIf { it.count > 1 }?.workspace?.avatarColor }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /**
+     * Loaded when the user signs in or unlocks, and forgotten on sign-out so another user never
+     * sees them. While the session is expired, or if loading fails (offline), the last initials stay.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val initials: StateFlow<String?> = sessionManager.state
+        .filter { it != SessionState.Loading }
+        .map { Pair(it is SessionState.SignedOut, it == SessionState.SignedIn) }
+        .distinctUntilChanged()
+        .transformLatest { (signedOut, signedIn) ->
+            when {
+                signedOut -> emit(null)
+                signedIn -> {
+                    workspacesRepository.refreshActive()
+                    (settingsRepository.signedInUser() as? SettingsResult.Success)?.value?.let { user ->
+                        emit(initialsOf(user.name, user.email))
+                    }
+                }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+}
+
+/** The main screens' accent: [color] is `#RRGGBB`, or `null` for the app's own indigo. */
+data class AccentChoice(val color: String?)
+
+/** A workspace color as an accent: none, blank or the default indigo keep the app's theme. */
+private fun ownAccent(color: String?): String? =
+    color?.takeUnless { it.isBlank() || it.equals(DEFAULT_WORKSPACE_COLOR, ignoreCase = true) }

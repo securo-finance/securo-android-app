@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">Огляд</string>
+    <string name="app_nav_accounts">Рахунки</string>
+    <string name="app_nav_budgets">Бюджети</string>
+    <string name="app_nav_setup">Керування</string>
+    <string name="app_nav_preferences">Налаштування</string>
+    <string name="app_offline_banner">Ви офлайн. Показано збережені дані.</string>
+    <string name="app_accounts_hub_accounts">Рахунки</string>
+    <string name="app_accounts_hub_transactions">Операції</string>
+    <string name="app_hub_coming_soon">Незабаром</string>
+    <string name="app_hub_group_analysis">Аналіз</string>
+    <string name="app_hub_group_planning">Планування</string>
+    <string name="app_hub_group_organize">Упорядкування</string>
+    <string name="app_hub_group_business">Бізнес</string>
+    <string name="app_hub_reports">Звіти</string>
+    <string name="app_hub_reports_body">Чистий капітал, доходи та витрати, грошовий потік</string>
+    <string name="app_hub_assets">Активи</string>
+    <string name="app_hub_assets_body">Нерухомість, транспорт та інвестиції з часом</string>
+    <string name="app_hub_goals">Цілі</string>
+    <string name="app_hub_goals_body">Цілі заощаджень і прогрес</string>
+    <string name="app_hub_recurring">Регулярні</string>
+    <string name="app_hub_recurring_body">Рахунки та доходи, що повторюються</string>
+    <string name="app_hub_categories">Категорії</string>
+    <string name="app_hub_categories_body">Назви, кольори та групи ваших витрат</string>
+    <string name="app_hub_payees">Отримувачі</string>
+    <string name="app_hub_payees_body">Люди та компанії, яким ви платите</string>
+    <string name="app_hub_groups">Групи</string>
+    <string name="app_hub_groups_body">Спільні витрати і хто кому винен</string>
+    <string name="app_hub_rules">Правила</string>
+    <string name="app_hub_rules_body">Автоматичні категорії та описи</string>
+    <string name="app_hub_import">Імпорт</string>
+    <string name="app_hub_import_body">Банківські виписки: CSV, OFX, QIF, CAMT</string>
+    <string name="app_hub_connections">Підключення банків</string>
+    <string name="app_hub_connections_body">Банки, що синхронізують рахунки та операції</string>
+    <string name="app_hub_invoices">Рахунки-фактури</string>
+    <string name="app_hub_invoices_body">Виставляйте рахунки клієнтам, стежте за боргами й рахунками до оплати</string>
+    <string name="app_accounts_hub_search">Пошук операцій</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">מוטבים</string>
+    <string name="feature_payees_ui_add">הוספת מוטב</string>
+    <string name="feature_payees_ui_search">חיפוש מוטבים</string>
+    <string name="feature_payees_ui_clear_search">ניקוי החיפוש</string>
+    <string name="feature_payees_ui_filter_all">הכול</string>
+    <string name="feature_payees_ui_favorites">מועדפים</string>
+    <string name="feature_payees_ui_people">אנשים</string>
+    <string name="feature_payees_ui_companies">חברות</string>
+    <string name="feature_payees_ui_sort">מיון לפי</string>
+    <string name="feature_payees_ui_sort_name">שם</string>
+    <string name="feature_payees_ui_sort_transactions">הכי הרבה תנועות</string>
+    <string name="feature_payees_ui_empty">אין עדיין מוטבים. הם יופיעו כשתסווגו תנועות, או שאפשר להוסיף מוטב.</string>
+    <string name="feature_payees_ui_no_match">אין מוטבים תואמים.</string>
+    <string name="feature_payees_ui_search_no_match">אין מוטבים שתואמים ל-„%1$s”.</string>
+    <string name="feature_payees_ui_favorite">הוספה למועדפים</string>
+    <string name="feature_payees_ui_unfavorite">הסרה מהמועדפים</string>
+    <string name="feature_payees_ui_select">בחירה</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d נבחר</item>
+        <item quantity="two">%1$d נבחרו</item>
+        <item quantity="other">%1$d נבחרו</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d תנועה</item>
+        <item quantity="two">%1$d תנועות</item>
+        <item quantity="other">%1$d תנועות</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d מוטב</item>
+        <item quantity="two">%1$d מוטבים</item>
+        <item quantity="other">%1$d מוטבים</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">מיזוג</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">מיזוג %1$d מוטב</item>
+        <item quantity="two">מיזוג %1$d מוטבים</item>
+        <item quantity="other">מיזוג %1$d מוטבים</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">כל התנועות של האחרים יעברו למוטב שנשמר, והאחרים יימחקו.</string>
+    <string name="feature_payees_ui_merge_keep">שמירה</string>
+    <string name="feature_payees_ui_merge_into">מיזוג לתוך %1$s</string>
+    <string name="feature_payees_ui_merged">%1$s מוזג · %2$s הועברו</string>
+    <string name="feature_payees_ui_delete">מחיקה</string>
+    <string name="feature_payees_ui_cancel">ביטול</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">למחוק את המוטב?</item>
+        <item quantity="two">למחוק %1$d מוטבים?</item>
+        <item quantity="other">למחוק %1$d מוטבים?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">התנועות שלהם יישארו, בלי מוטב. אי אפשר למחוק מוטבים שיש להם חשבוניות: אפשר למזג אותם במקום.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">המוטב נמחק</item>
+        <item quantity="two">%1$d מוטבים נמחקו</item>
+        <item quantity="other">%1$d מוטבים נמחקו</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">אדם</string>
+    <string name="feature_payees_ui_type_company">חברה</string>
+    <string name="feature_payees_ui_type_unknown">לא צוין</string>
+    <string name="feature_payees_ui_edit">עריכה</string>
+    <string name="feature_payees_ui_from_sync">מסנכרון הבנק</string>
+    <string name="feature_payees_ui_from_import">מייבוא</string>
+    <string name="feature_payees_ui_spent">הוצאה</string>
+    <string name="feature_payees_ui_received">התקבל</string>
+    <string name="feature_payees_ui_transactions">תנועות</string>
+    <string name="feature_payees_ui_last">תנועה אחרונה</string>
+    <string name="feature_payees_ui_top_category">הקטגוריה הנפוצה ביותר</string>
+    <string name="feature_payees_ui_recent">תנועות אחרונות</string>
+    <string name="feature_payees_ui_needs_connection">סיכומים ותנועות אחרונות דורשים חיבור לשרת.</string>
+    <string name="feature_payees_ui_loading">טוען…</string>
+    <string name="feature_payees_ui_no_transactions">אין עדיין תנועות עם המוטב הזה.</string>
+    <string name="feature_payees_ui_notes">הערות</string>
+    <string name="feature_payees_ui_new_title">מוטב חדש</string>
+    <string name="feature_payees_ui_edit_title">עריכת מוטב</string>
+    <string name="feature_payees_ui_name">שם</string>
+    <string name="feature_payees_ui_error_name">הזינו שם</string>
+    <string name="feature_payees_ui_type">סוג</string>
+    <string name="feature_payees_ui_save">שמירה</string>
+    <string name="feature_payees_ui_error_offline">אין חיבור לשרת. שינויים במוטבים דורשים חיבור.</string>
+    <string name="feature_payees_ui_error_certificate">אין אמון באישור האבטחה של השרת.</string>
+    <string name="feature_payees_ui_error_read_only">התפקיד שלך לא מאפשר לשנות מוטבים.</string>
+    <string name="feature_payees_ui_error_invoices">יש לו חשבוניות, ולכן Securo לא מחק אותו. אפשר למזג אותו למוטב אחר במקום.</string>
+    <string name="feature_payees_ui_error_duplicate">כבר קיים מוטב בשם הזה</string>
+    <string name="feature_payees_ui_error_server">השרת לא הצליח לשמור את השינוי. נסו שוב מאוחר יותר.</string>
+</resources>

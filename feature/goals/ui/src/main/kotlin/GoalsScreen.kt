@@ -1,0 +1,233 @@
+package com.usesecuro.feature.goals.ui
+
+import com.usesecuro.core.ui.pager.settleOnWholePage
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.HorizontalPager
+import com.usesecuro.core.designsystem.component.listSidePadding
+import com.usesecuro.core.designsystem.component.listColumns
+import com.usesecuro.core.designsystem.component.listColumnGap
+import com.usesecuro.core.designsystem.component.fullLineItem
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import androidx.compose.material3.MaterialTheme
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import com.usesecuro.core.designsystem.component.SecuroExtendedFab
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usesecuro.core.designsystem.component.ShimmerList
+import com.usesecuro.feature.goals.navigation.GoalEditorKey
+import com.usesecuro.feature.goals.repositoryapi.GoalStatus
+
+@Composable
+internal fun GoalsRoute(
+    onOpenEditor: (GoalEditorKey) -> Unit,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    viewModel: GoalsViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    GoalsScreen(
+        uiState = uiState,
+        onSelectFilter = viewModel::selectFilter,
+        onRefresh = { viewModel.refresh(showProgress = true) },
+        onSetStatus = viewModel::setStatus,
+        onDelete = viewModel::delete,
+        onDiscard = viewModel::discardLocalChanges,
+        onDismissError = viewModel::dismissError,
+        onOpenEditor = onOpenEditor,
+        onBack = onBack,
+        modifier = modifier,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun GoalsScreen(
+    uiState: GoalsUiState,
+    onSelectFilter: (GoalFilter) -> Unit,
+    onRefresh: () -> Unit,
+    onSetStatus: (String, GoalStatus) -> Unit,
+    onDelete: (String) -> Unit,
+    onDiscard: (String) -> Unit,
+    onDismissError: () -> Unit,
+    onOpenEditor: (GoalEditorKey) -> Unit,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+) {
+    val dims = MaterialTheme.dims
+    val snackbarHostState = remember { SnackbarHostState() }
+    val errorText = uiState.error?.let { stringResource(it.messageRes) }
+    LaunchedEffect(errorText) {
+        if (errorText != null) {
+            snackbarHostState.showSnackbar(errorText)
+            onDismissError()
+        }
+    }
+    var actionsFor by rememberSaveable { mutableStateOf<String?>(null) }
+    var confirmDelete by rememberSaveable { mutableStateOf<String?>(null) }
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            SecuroTopAppBar(
+                title = stringResource(R.string.feature_goals_ui_title),
+                onBack = onBack
+            )
+        },
+        floatingActionButton = {
+            if (LocalWorkspaceAccess.current.canWrite) {
+                SecuroExtendedFab(
+                    onClick = { onOpenEditor(GoalEditorKey()) },
+                    text = stringResource(R.string.feature_goals_ui_add),
+                )
+            }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+    ) { padding ->
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            // The tabs are pages: swiping the list moves between them, like tapping a tab.
+            val pagerState =
+                rememberPagerState(initialPage = uiState.filter.ordinal) { GoalFilter.entries.size }
+            val scope = rememberCoroutineScope()
+            val latestOnSelectFilter by rememberUpdatedState(onSelectFilter)
+            // A settled page selects its filter (which lists its goals).
+            LaunchedEffect(pagerState) {
+                snapshotFlow { pagerState.settledPage }.collect { latestOnSelectFilter(GoalFilter.entries[it]) }
+            }
+            // The filter changed elsewhere (restored state): the pager follows.
+            LaunchedEffect(uiState.filter) {
+                if (!pagerState.isScrollInProgress && pagerState.settledPage != uiState.filter.ordinal) {
+                    pagerState.animateScrollToPage(uiState.filter.ordinal)
+                }
+            }
+            FilterTabs(
+                selected = pagerState.currentPage,
+                onSelect = { scope.launch { pagerState.animateScrollToPage(it.ordinal) } },
+            )
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .settleOnWholePage(pagerState),
+                key = { it },
+            ) { page ->
+                // Only the selected filter's page has its goals; the others shimmer until the swipe settles.
+                if (page != uiState.filter.ordinal) {
+                    ShimmerList(Modifier.padding(top = dims.spacing.l))
+                } else {
+                    PullToRefreshBox(
+                        isRefreshing = uiState.isRefreshing,
+                        onRefresh = onRefresh,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        val goals = uiState.goals
+                        // One column, or two on wide windows (a tablet in landscape).
+                        BoxWithConstraints(Modifier.fillMaxSize()) {
+                            val columns = dims.listColumns(maxWidth)
+                            val side = dims.listSidePadding(maxWidth, columns)
+                            LazyVerticalGrid(
+                                columns = GridCells.Fixed(columns),
+                                modifier = Modifier.fillMaxSize(),
+                                // Room between the tabs and the first goal.
+                                contentPadding = PaddingValues(
+                                    start = side,
+                                    top = dims.spacing.l,
+                                    end = side,
+                                    bottom = dims.layout.fabClearance
+                                ),
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    dims.listColumnGap(
+                                        columns
+                                    )
+                                ),
+                            ) {
+                                when {
+                                    goals == null -> fullLineItem(key = GoalsScreenItem.LOADING.key) { ShimmerList() }
+                                    goals.isEmpty() -> fullLineItem(key = GoalsScreenItem.EMPTY.key) {
+                                        GoalsEmptyState(
+                                            uiState.filter,
+                                            onAdd = { onOpenEditor(GoalEditorKey()) })
+                                    }
+
+                                    else -> items(goals, key = { it.id }) { goal ->
+                                        GoalRow(
+                                            goal = goal,
+                                            onClick = { onOpenEditor(GoalEditorKey(goal.id)) },
+                                            onActions = { actionsFor = goal.id },
+                                            onDiscard = { onDiscard(goal.id) },
+                                            asCard = columns > 1,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    val selected = uiState.goals?.firstOrNull { it.id == actionsFor }
+    if (selected != null) {
+        GoalActionsSheet(
+            goal = selected,
+            onAction = { action ->
+                actionsFor = null
+                when (action) {
+                    GoalAction.EDIT -> onOpenEditor(GoalEditorKey(selected.id))
+                    GoalAction.DELETE -> confirmDelete = selected.id
+                    else -> action.status?.let { onSetStatus(selected.id, it) }
+                }
+            },
+            onDismiss = { actionsFor = null },
+        )
+    }
+    val deleting = uiState.goals?.firstOrNull { it.id == confirmDelete }
+    if (deleting != null) {
+        DeleteGoalDialog(
+            name = deleting.name,
+            onConfirm = {
+                confirmDelete = null
+                onDelete(deleting.id)
+            },
+            onDismiss = { confirmDelete = null },
+        )
+    }
+}
+
+/** This file's fixed list rows, by key. */
+private enum class GoalsScreenItem(val key: String) {
+    LOADING("loading"),
+    EMPTY("empty"),
+}

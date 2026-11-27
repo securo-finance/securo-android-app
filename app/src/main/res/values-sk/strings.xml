@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">Nástenka</string>
+    <string name="app_nav_accounts">Účty</string>
+    <string name="app_nav_budgets">Rozpočty</string>
+    <string name="app_nav_setup">Správa</string>
+    <string name="app_nav_preferences">Nastavenia</string>
+    <string name="app_offline_banner">Ste offline. Zobrazujú sa uložené údaje.</string>
+    <string name="app_accounts_hub_accounts">Účty</string>
+    <string name="app_accounts_hub_transactions">Transakcie</string>
+    <string name="app_hub_coming_soon">Už čoskoro</string>
+    <string name="app_hub_group_analysis">Analýza</string>
+    <string name="app_hub_group_planning">Plánovanie</string>
+    <string name="app_hub_group_organize">Usporiadanie</string>
+    <string name="app_hub_group_business">Firma</string>
+    <string name="app_hub_reports">Prehľady</string>
+    <string name="app_hub_reports_body">Čisté imanie, príjmy a výdavky a peňažný tok</string>
+    <string name="app_hub_assets">Majetok</string>
+    <string name="app_hub_assets_body">Nehnuteľnosti, vozidlá a investície v čase</string>
+    <string name="app_hub_goals">Ciele</string>
+    <string name="app_hub_goals_body">Ciele sporenia a pokrok</string>
+    <string name="app_hub_recurring">Opakované</string>
+    <string name="app_hub_recurring_body">Platby a príjmy, ktoré sa opakujú</string>
+    <string name="app_hub_categories">Kategórie</string>
+    <string name="app_hub_categories_body">Názvy, farby a skupiny pre vaše výdavky</string>
+    <string name="app_hub_payees">Príjemcovia</string>
+    <string name="app_hub_payees_body">Osoby a firmy, ktorým platíte</string>
+    <string name="app_hub_groups">Skupiny</string>
+    <string name="app_hub_groups_body">Spoločné výdavky a kto komu koľko dlhuje</string>
+    <string name="app_hub_rules">Pravidlá</string>
+    <string name="app_hub_rules_body">Automatické kategórie a popisy</string>
+    <string name="app_hub_import">Import</string>
+    <string name="app_hub_import_body">Bankové výpisy: CSV, OFX, QIF, CAMT</string>
+    <string name="app_hub_connections">Bankové pripojenia</string>
+    <string name="app_hub_connections_body">Banky, ktoré synchronizujú účty a transakcie</string>
+    <string name="app_hub_invoices">Faktúry</string>
+    <string name="app_hub_invoices_body">Fakturujte klientom, sledujte pohľadávky a faktúry na úhradu</string>
+    <string name="app_accounts_hub_search">Hľadať transakcie</string>
+</resources>

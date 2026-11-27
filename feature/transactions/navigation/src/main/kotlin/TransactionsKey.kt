@@ -1,0 +1,36 @@
+package com.usesecuro.feature.transactions.navigation
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+/** Opens the transactions of the current month. Other features navigate here with this key. */
+@Serializable
+data object TransactionsKey : NavKey
+
+/**
+ * Opens the transactions of [month] (`YYYY-MM-01`) already filtered, e.g. a drill-down from a
+ * report into one category.
+ */
+@Serializable
+data class TransactionsFilterKey(
+    val month: String,
+    val categoryId: String? = null,
+    val accountId: String? = null,
+) : NavKey
+
+/**
+ * Opens the transaction form: a new one when [transactionId] is `null`, optionally dated [date]
+ * (`YYYY-MM-DD`) and on [accountId]. With [duplicateOf], a new one filled from that transaction
+ * (amount included, dated today).
+ */
+@Serializable
+data class TransactionEditorKey(
+    val transactionId: String? = null,
+    val date: String? = null,
+    val accountId: String? = null,
+    val duplicateOf: String? = null,
+) : NavKey
+
+/** Opens the search over every transaction on the device. */
+@Serializable
+data object TransactionSearchKey : NavKey

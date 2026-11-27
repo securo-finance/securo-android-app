@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">予算</string>
+    <string name="feature_budgets_ui_add">予算を追加</string>
+    <string name="feature_budgets_ui_more">その他のオプション</string>
+    <string name="feature_budgets_ui_options">予算のオプション</string>
+    <string name="feature_budgets_ui_suggest">予算を提案</string>
+    <string name="feature_budgets_ui_copy_next">翌月にコピー</string>
+    <string name="feature_budgets_ui_outlook">見通し</string>
+    <string name="feature_budgets_ui_copy_title">%1$s にコピー</string>
+    <string name="feature_budgets_ui_copy_adjust">金額を変更 (%)</string>
+    <string name="feature_budgets_ui_copy_overwrite">その月の既存の予算を置き換える</string>
+    <string name="feature_budgets_ui_copy_confirm">コピー</string>
+    <string name="feature_budgets_ui_suggest_hint">直近の月のカテゴリ別の平均支出です。</string>
+    <string name="feature_budgets_ui_suggest_has_budget">予算あり</string>
+    <string name="feature_budgets_ui_suggest_empty">上限を提案できる支出がありません。</string>
+    <string name="feature_budgets_ui_outlook_budgeted">予算</string>
+    <string name="feature_budgets_ui_outlook_spent">これまでの支出</string>
+    <string name="feature_budgets_ui_outlook_projected">月末までの見込み</string>
+    <string name="feature_budgets_ui_outlook_surplus">月末の残り</string>
+    <string name="feature_budgets_ui_outlook_by_category">カテゴリ別の残り</string>
+    <string name="feature_budgets_ui_outlook_forecast">今後の月（予算から見込み支出を引いた額）</string>
+    <string name="feature_budgets_ui_view_transactions">取引を見る</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="other">%1$d 件の予算をコピーしました</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="other">%1$d 件の予算を追加</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="other">%1$d か月</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">今月へ移動</string>
+    <string name="feature_budgets_ui_spent_this_month">予算のあるカテゴリの支出</string>
+    <string name="feature_budgets_ui_of_amount">/ %1$s</string>
+    <string name="feature_budgets_ui_left">残り %1$s</string>
+    <string name="feature_budgets_ui_over">%1$s 超過</string>
+    <string name="feature_budgets_ui_used">%1$s 使用</string>
+    <string name="feature_budgets_ui_expected_total">月末の見込み: %1$s</string>
+    <string name="feature_budgets_ui_expected">月末の見込み: %1$s</string>
+    <string name="feature_budgets_ui_expected_over">月末に %1$s 超過の見込み</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="other">%d 件が予算超過</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="other">%d 件が上限に近づいています</item>
+    </plurals>
+    <string name="feature_budgets_ui_section_budgets">予算</string>
+    <string name="feature_budgets_ui_section_unbudgeted">予算のない支出</string>
+    <string name="feature_budgets_ui_set_budget">予算を設定</string>
+    <string name="feature_budgets_ui_recurring">毎月繰り返し</string>
+    <string name="feature_budgets_ui_pending">同期待ち</string>
+    <string name="feature_budgets_ui_conflict">サーバーがこの変更を拒否しました。</string>
+    <string name="feature_budgets_ui_conflict_duplicate">このカテゴリには、サーバー上で今月の予算がすでにあります。</string>
+    <string name="feature_budgets_ui_conflict_read_only">このワークスペースでのあなたのロールでは、予算を変更できません。</string>
+    <string name="feature_budgets_ui_discard">破棄</string>
+    <string name="feature_budgets_ui_empty_title">今月の予算はありません</string>
+    <string name="feature_budgets_ui_empty_body">カテゴリに月の上限を設定すると、支出と比べられます。</string>
+    <string name="feature_budgets_ui_updated_now">支出をたった今更新</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="other">支出を %d 分前に更新</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">支出を %1$s に更新</string>
+    <string name="feature_budgets_ui_error_offline">オフラインです。最後に保存したデータを表示しています。</string>
+    <string name="feature_budgets_ui_error_certificate">サーバーの証明書が信頼されていません。</string>
+    <string name="feature_budgets_ui_error_read_only">このワークスペースでのあなたのロールでは、予算を変更できません。</string>
+    <string name="feature_budgets_ui_error_server">サーバーで予算を読み込めませんでした。</string>
+    <string name="feature_budgets_ui_new_title">新しい予算</string>
+    <string name="feature_budgets_ui_edit_title">予算を編集</string>
+    <string name="feature_budgets_ui_cancel">キャンセル</string>
+    <string name="feature_budgets_ui_save">保存</string>
+    <string name="feature_budgets_ui_for_month">%1$s の予算</string>
+    <string name="feature_budgets_ui_category">カテゴリ</string>
+    <string name="feature_budgets_ui_category_search">カテゴリを検索</string>
+    <string name="feature_budgets_ui_category_none">今月、予算のないカテゴリはありません</string>
+    <string name="feature_budgets_ui_error_category">カテゴリを選んでください</string>
+    <string name="feature_budgets_ui_limit">月の上限</string>
+    <string name="feature_budgets_ui_limit_hint">80% で注意、100% で警告が表示されます。</string>
+    <string name="feature_budgets_ui_error_amount">0 より大きい金額を入力してください</string>
+    <string name="feature_budgets_ui_context">今月これまでの支出: %1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">今月これまでの支出: %1$s · 先月: %2$s</string>
+    <string name="feature_budgets_ui_repeat">毎月繰り返す</string>
+    <string name="feature_budgets_ui_repeat_on">変更するまで、今月以降の毎月に適用されます。</string>
+    <string name="feature_budgets_ui_repeat_off">今月だけに適用されます。</string>
+    <string name="feature_budgets_ui_scope_title">新しい上限の適用範囲</string>
+    <string name="feature_budgets_ui_scope_from">%1$s 以降</string>
+    <string name="feature_budgets_ui_scope_from_body">それより前の月は以前の上限のままです。</string>
+    <string name="feature_budgets_ui_scope_only">%1$s のみ</string>
+    <string name="feature_budgets_ui_scope_only_body">翌月以降は繰り返しの上限に戻ります。</string>
+    <string name="feature_budgets_ui_scope_all">すべての月</string>
+    <string name="feature_budgets_ui_scope_all_body">過去の月も含め、繰り返しの予算そのものを変更します。</string>
+    <string name="feature_budgets_ui_delete">予算を削除</string>
+    <string name="feature_budgets_ui_delete_title">予算を削除しますか？</string>
+    <string name="feature_budgets_ui_delete_body">「%1$s」の予算を削除します。既存の取引には影響しません。</string>
+    <string name="feature_budgets_ui_delete_recurring_body">「%1$s」の繰り返しの予算を削除し、どの月にも適用されなくなります。既存の取引には影響しません。</string>
+    <string name="feature_budgets_ui_category_fixed">予算のカテゴリは変更できません。別のカテゴリを使うには、この予算を削除して新しく作成してください。</string>
+    <string name="feature_budgets_ui_category_taken">今月すでに予算があるカテゴリは表示されません。変更するには、その予算を編集してください。</string>
+    <string name="feature_budgets_ui_copy_from">前の月からコピー</string>
+    <string name="feature_budgets_ui_copy_from_title">%1$s からコピー</string>
+    <string name="feature_budgets_ui_copy_none">その月にはコピーできる予算がありません</string>
+</resources>

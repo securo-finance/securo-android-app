@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">प्राप्तकर्ता</string>
+    <string name="feature_payees_ui_add">प्राप्तकर्ता जोड़ें</string>
+    <string name="feature_payees_ui_search">प्राप्तकर्ता खोजें</string>
+    <string name="feature_payees_ui_clear_search">खोज साफ़ करें</string>
+    <string name="feature_payees_ui_filter_all">सभी</string>
+    <string name="feature_payees_ui_favorites">पसंदीदा</string>
+    <string name="feature_payees_ui_people">लोग</string>
+    <string name="feature_payees_ui_companies">कंपनियाँ</string>
+    <string name="feature_payees_ui_sort">क्रम</string>
+    <string name="feature_payees_ui_sort_name">नाम</string>
+    <string name="feature_payees_ui_sort_transactions">सबसे ज़्यादा लेन-देन</string>
+    <string name="feature_payees_ui_empty">अभी कोई प्राप्तकर्ता नहीं। लेन-देन की श्रेणी तय करते समय वे दिखते हैं, या एक जोड़ें।</string>
+    <string name="feature_payees_ui_no_match">कोई प्राप्तकर्ता मेल नहीं खाता।</string>
+    <string name="feature_payees_ui_search_no_match">“%1$s” से कोई प्राप्तकर्ता मेल नहीं खाता।</string>
+    <string name="feature_payees_ui_favorite">पसंदीदा में जोड़ें</string>
+    <string name="feature_payees_ui_unfavorite">पसंदीदा से हटाएँ</string>
+    <string name="feature_payees_ui_select">चुनें</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d चुना गया</item>
+        <item quantity="other">%1$d चुने गए</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d लेन-देन</item>
+        <item quantity="other">%1$d लेन-देन</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d प्राप्तकर्ता</item>
+        <item quantity="other">%1$d प्राप्तकर्ता</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">मर्ज करें</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">%1$d प्राप्तकर्ता मर्ज करें</item>
+        <item quantity="other">%1$d प्राप्तकर्ता मर्ज करें</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">बाकी सभी का हर लेन-देन उस प्राप्तकर्ता पर चला जाता है जिसे आप रखते हैं, और बाकी हटा दिए जाते हैं।</string>
+    <string name="feature_payees_ui_merge_keep">रखें</string>
+    <string name="feature_payees_ui_merge_into">%1$s में मर्ज करें</string>
+    <string name="feature_payees_ui_merged">%1$s मर्ज किए गए · %2$s ले जाए गए</string>
+    <string name="feature_payees_ui_delete">हटाएँ</string>
+    <string name="feature_payees_ui_cancel">रद्द करें</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">%1$d प्राप्तकर्ता हटाएँ?</item>
+        <item quantity="other">%1$d प्राप्तकर्ता हटाएँ?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">उनके लेन-देन बने रहेंगे, बिना प्राप्तकर्ता के। जिन प्राप्तकर्ताओं के चालान हैं उन्हें हटाया नहीं जा सकता: इसके बजाय उन्हें मर्ज करें।</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">%1$d प्राप्तकर्ता हटाया गया</item>
+        <item quantity="other">%1$d प्राप्तकर्ता हटाए गए</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">व्यक्ति</string>
+    <string name="feature_payees_ui_type_company">कंपनी</string>
+    <string name="feature_payees_ui_type_unknown">तय नहीं</string>
+    <string name="feature_payees_ui_edit">संपादित करें</string>
+    <string name="feature_payees_ui_from_sync">बैंक सिंक से</string>
+    <string name="feature_payees_ui_from_import">इम्पोर्ट से</string>
+    <string name="feature_payees_ui_spent">खर्च किया</string>
+    <string name="feature_payees_ui_received">प्राप्त हुआ</string>
+    <string name="feature_payees_ui_transactions">लेन-देन</string>
+    <string name="feature_payees_ui_last">आखिरी लेन-देन</string>
+    <string name="feature_payees_ui_top_category">सबसे ज़्यादा इस्तेमाल हुई श्रेणी</string>
+    <string name="feature_payees_ui_recent">हाल के लेन-देन</string>
+    <string name="feature_payees_ui_needs_connection">कुल योग और हाल के लेन-देन के लिए आपके सर्वर से कनेक्शन चाहिए।</string>
+    <string name="feature_payees_ui_loading">लोड हो रहा है…</string>
+    <string name="feature_payees_ui_no_transactions">इस प्राप्तकर्ता के साथ अभी कोई लेन-देन नहीं।</string>
+    <string name="feature_payees_ui_notes">नोट्स</string>
+    <string name="feature_payees_ui_new_title">नया प्राप्तकर्ता</string>
+    <string name="feature_payees_ui_edit_title">प्राप्तकर्ता संपादित करें</string>
+    <string name="feature_payees_ui_name">नाम</string>
+    <string name="feature_payees_ui_error_name">नाम डालें</string>
+    <string name="feature_payees_ui_type">प्रकार</string>
+    <string name="feature_payees_ui_save">सहेजें</string>
+    <string name="feature_payees_ui_error_offline">आपके सर्वर तक नहीं पहुँच पा रहे। प्राप्तकर्ताओं में बदलाव के लिए कनेक्शन चाहिए।</string>
+    <string name="feature_payees_ui_error_certificate">आपके सर्वर का सर्टिफ़िकेट भरोसेमंद नहीं है।</string>
+    <string name="feature_payees_ui_error_read_only">आपकी भूमिका प्राप्तकर्ता नहीं बदल सकती।</string>
+    <string name="feature_payees_ui_error_invoices">इसके चालान हैं, इसलिए Securo ने इसे रखा। इसके बजाय इसे किसी दूसरे प्राप्तकर्ता में मर्ज करें।</string>
+    <string name="feature_payees_ui_error_duplicate">इस नाम का प्राप्तकर्ता पहले से मौजूद है</string>
+    <string name="feature_payees_ui_error_server">आपका सर्वर बदलाव सहेज नहीं सका। बाद में फिर से कोशिश करें।</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_budget_channel">Avvisi sul budget</string>
+    <string name="core_notifications_budget_channel_description" formatted="false">Quando un budget raggiunge l\'80% o viene superato questo mese</string>
+    <string name="core_notifications_budget_warning_title">Budget %1$s al %2$d%%</string>
+    <string name="core_notifications_budget_over_title">Budget %1$s superato</string>
+    <string name="core_notifications_budget_amounts">%1$s spesi su %2$s questo mese</string>
+    <string name="core_notifications_budget_warning_hidden">Hai usato il %1$d%% del budget di questo mese.</string>
+    <string name="core_notifications_budget_over_hidden">Hai speso più del budget di questo mese.</string>
+</resources>

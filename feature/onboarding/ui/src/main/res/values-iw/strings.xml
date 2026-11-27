@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_onboarding_ui_server_title">התחברות לשרת Securo שלכם</string>
+    <string name="feature_onboarding_ui_server_body">Securo פועל על שרת שבשליטתכם. הזינו את הכתובת שלו כדי להמשיך.</string>
+    <string name="feature_onboarding_ui_server_label">כתובת השרת</string>
+    <string name="feature_onboarding_ui_import_cert_text_btn">יש לכם אישור מותאם אישית?</string>
+    <string name="feature_onboarding_ui_server_placeholder">https://yourhost.com</string>
+    <string name="feature_onboarding_ui_server_hint">כתובת ה-IP או הדומיין שלכם.</string>
+    <string name="feature_onboarding_ui_connect">התחברות</string>
+    <string name="feature_onboarding_ui_error_url_empty">הזינו את כתובת השרת.</string>
+    <string name="feature_onboarding_ui_error_url_malformed">הכתובת הזו לא נראית תקינה.</string>
+    <string name="feature_onboarding_ui_error_url_insecure">לשמירה על האבטחה, מותרות רק כתובות https://.</string>
+    <string name="feature_onboarding_ui_error_url_scheme">השתמשו בכתובת https://.</string>
+    <string name="feature_onboarding_ui_error_url_credentials">הסירו את שם המשתמש והסיסמה מהכתובת.</string>
+    <string name="feature_onboarding_ui_error_url_query">הסירו מהכתובת את כל מה שאחרי ? או #.</string>
+    <string name="feature_onboarding_ui_certificate_cancel">ביטול</string>
+
+    <string name="feature_onboarding_ui_client_cert_title">אישור לקוח (אופציונלי)</string>
+    <string name="feature_onboarding_ui_client_cert_subtitle">נדרש רק אם השרת נמצא מאחורי פרוקסי שמבקש אישור לקוח. בחרו אישור שמותקן במכשיר הזה, או ייבאו קובץ PKCS#12 (.p12, .pfx).</string>
+    <string name="feature_onboarding_ui_client_cert_current_system">בשימוש: %1$s מהמכשיר הזה.</string>
+    <string name="feature_onboarding_ui_client_cert_current_imported">בשימוש: האישור המיובא %1$s.</string>
+    <string name="feature_onboarding_ui_client_cert_choose">מהמכשיר</string>
+    <string name="feature_onboarding_ui_client_cert_import">ייבוא קובץ</string>
+    <string name="feature_onboarding_ui_client_cert_remove">הסרת האישור</string>
+    <string name="feature_onboarding_ui_client_cert_password_title">סיסמת האישור</string>
+    <string name="feature_onboarding_ui_client_cert_password_label">הסיסמה לקובץ הזה</string>
+    <string name="feature_onboarding_ui_client_cert_password_confirm">ייבוא</string>
+    <string name="feature_onboarding_ui_client_cert_imported">אישור הלקוח מוכן.</string>
+    <string name="feature_onboarding_ui_client_cert_removed">אישור הלקוח הוסר.</string>
+    <string name="feature_onboarding_ui_client_cert_invalid">קובץ האישור לא תקין או שהסיסמה שגויה.</string>
+    <string name="feature_onboarding_ui_client_cert_unavailable">ל-Securo אין גישה לאישור הזה. בחרו אותו שוב.</string>
+
+    <string name="feature_onboarding_ui_setup_title">יצירת המשתמש הראשון</string>
+    <string name="feature_onboarding_ui_setup_body">בשרת הזה עדיין אין משתמשים. המשתמש שתיצרו עכשיו יהיה מנהל השרת.</string>
+    <string name="feature_onboarding_ui_setup_name">שם</string>
+    <string name="feature_onboarding_ui_setup_email">אימייל</string>
+    <string name="feature_onboarding_ui_setup_password">סיסמה</string>
+    <string name="feature_onboarding_ui_setup_password_hint">לפחות 8 תווים.</string>
+    <string name="feature_onboarding_ui_setup_confirm_password">אימות סיסמה</string>
+    <string name="feature_onboarding_ui_setup_currency">מטבע ראשי</string>
+    <string name="feature_onboarding_ui_setup_currency_hint">קוד בן 3 אותיות, כמו USD, EUR או ILS.</string>
+    <string name="feature_onboarding_ui_setup_submit">יצירת חשבון</string>
+    <string name="feature_onboarding_ui_setup_error_email">הזינו כתובת אימייל תקינה.</string>
+    <string name="feature_onboarding_ui_setup_error_password_mismatch">הסיסמאות לא תואמות.</string>
+    <string name="feature_onboarding_ui_setup_error_currency">הזינו קוד מטבע תקין.</string>
+    <string name="feature_onboarding_ui_setup_rejected">השרת לא קיבל את הפרטים האלה. בדקו אותם ונסו שוב.</string>
+
+    <string name="feature_onboarding_ui_try_again">ניסיון חוזר</string>
+    <string name="feature_onboarding_ui_open_security_settings">פתיחת הגדרות האבטחה</string>
+    <string name="feature_onboarding_ui_error_unreachable_title">אין חיבור לשרת</string>
+    <string name="feature_onboarding_ui_error_unknown_host">לא נמצא שרת בכתובת הזו. בדקו שאין בה שגיאות הקלדה.</string>
+    <string name="feature_onboarding_ui_error_unreachable">השרת לא ענה. ודאו שהוא פועל ושאפשר להגיע אליו מהרשת הזו. אם הוא נמצא מאחורי פרוקסי שמבקש אישור לקוח, הוסיפו אישור מתחת לשדה הכתובת.</string>
+    <string name="feature_onboarding_ui_error_timeout">השרת לא ענה בזמן. נסו שוב בעוד רגע.</string>
+    <string name="feature_onboarding_ui_error_untrusted_title">Android לא סומך על השרת הזה</string>
+    <string name="feature_onboarding_ui_error_untrusted">האישור של השרת לא הונפק על ידי רשות ש-Android סומך עליה. אם אתם משתמשים באישור בחתימה עצמית או ב-CA משלכם, התקינו את אישור ה-CA במכשיר הזה (הגדרות › אבטחה › הצפנה ופרטי כניסה › התקנת אישור › אישור CA), ונסו שוב.</string>
+    <string name="feature_onboarding_ui_error_tls_title">החיבור המאובטח נכשל</string>
+    <string name="feature_onboarding_ui_error_tls">לא ניתן היה ליצור חיבור מאובטח. בדקו ש-HTTPS מופעל בשרת. אם הוא נמצא מאחורי פרוקסי שמבקש אישור לקוח, הוסיפו אישור מתחת לשדה הכתובת.</string>
+    <string name="feature_onboarding_ui_error_hostname">האישור של השרת הונפק לכתובת אחרת. בדקו את הכתובת שהזנתם.</string>
+    <string name="feature_onboarding_ui_error_client_cert_title">נדרש אישור לקוח</string>
+    <string name="feature_onboarding_ui_error_client_cert">הפרוקסי שלפני השרת מבקש אישור לקוח. הוסיפו אישור מתחת לשדה הכתובת, ואז התחברו שוב.</string>
+    <string name="feature_onboarding_ui_error_server_title">הייתה בעיה בשרת</string>
+    <string name="feature_onboarding_ui_error_server">השרת החזיר שגיאה. בדקו את היומנים שלו ונסו שוב.</string>
+    <string name="feature_onboarding_ui_error_not_securo_title">זה לא שרת Securo</string>
+    <string name="feature_onboarding_ui_error_not_securo_body">משהו ענה בכתובת הזו, אבל הוא לא מדבר ב-API של Securo. בדקו את הכתובת, כולל נתיב כמו /securo.</string>
+    <string name="feature_onboarding_ui_error_sso_only_title">הגדרת השרת דרך הדפדפן</string>
+    <string name="feature_onboarding_ui_error_sso_only_body">השרת הזה מאפשר רק כניסה יחידה (SSO), ולכן אי אפשר ליצור כאן את המשתמש הראשון. סיימו את ההגדרה בדפדפן, ואז התחברו שוב.</string>
+</resources>

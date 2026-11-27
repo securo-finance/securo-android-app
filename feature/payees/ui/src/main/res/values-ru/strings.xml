@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Получатели</string>
+    <string name="feature_payees_ui_add">Добавить получателя</string>
+    <string name="feature_payees_ui_search">Поиск получателей</string>
+    <string name="feature_payees_ui_clear_search">Очистить поиск</string>
+    <string name="feature_payees_ui_filter_all">Все</string>
+    <string name="feature_payees_ui_favorites">Избранные</string>
+    <string name="feature_payees_ui_people">Люди</string>
+    <string name="feature_payees_ui_companies">Компании</string>
+    <string name="feature_payees_ui_sort">Сортировка</string>
+    <string name="feature_payees_ui_sort_name">По имени</string>
+    <string name="feature_payees_ui_sort_transactions">Больше всего операций</string>
+    <string name="feature_payees_ui_empty">Получателей пока нет. Они появляются по мере распределения операций по категориям, либо добавьте получателя сами.</string>
+    <string name="feature_payees_ui_no_match">Подходящих получателей нет.</string>
+    <string name="feature_payees_ui_search_no_match">Нет получателей, подходящих под «%1$s».</string>
+    <string name="feature_payees_ui_favorite">Добавить в избранное</string>
+    <string name="feature_payees_ui_unfavorite">Убрать из избранного</string>
+    <string name="feature_payees_ui_select">Выбрать</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">Выбран %1$d</item>
+        <item quantity="few">Выбрано %1$d</item>
+        <item quantity="many">Выбрано %1$d</item>
+        <item quantity="other">Выбрано %1$d</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d операция</item>
+        <item quantity="few">%1$d операции</item>
+        <item quantity="many">%1$d операций</item>
+        <item quantity="other">%1$d операции</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d получатель</item>
+        <item quantity="few">%1$d получателя</item>
+        <item quantity="many">%1$d получателей</item>
+        <item quantity="other">%1$d получателя</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Объединить</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Объединить %1$d получателя</item>
+        <item quantity="few">Объединить %1$d получателей</item>
+        <item quantity="many">Объединить %1$d получателей</item>
+        <item quantity="other">Объединить %1$d получателя</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Все операции остальных перейдут к получателю, которого вы оставите, а остальные будут удалены.</string>
+    <string name="feature_payees_ui_merge_keep">Оставить</string>
+    <string name="feature_payees_ui_merge_into">Объединить в %1$s</string>
+    <string name="feature_payees_ui_merged">Объединено: %1$s · перенесено: %2$s</string>
+    <string name="feature_payees_ui_delete">Удалить</string>
+    <string name="feature_payees_ui_cancel">Отмена</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Удалить %1$d получателя?</item>
+        <item quantity="few">Удалить %1$d получателей?</item>
+        <item quantity="many">Удалить %1$d получателей?</item>
+        <item quantity="other">Удалить %1$d получателя?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Их операции останутся, но без получателя. Получателей со счетами на оплату удалить нельзя: вместо этого объедините их.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Удалён %1$d получатель</item>
+        <item quantity="few">Удалено %1$d получателя</item>
+        <item quantity="many">Удалено %1$d получателей</item>
+        <item quantity="other">Удалено %1$d получателя</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Человек</string>
+    <string name="feature_payees_ui_type_company">Компания</string>
+    <string name="feature_payees_ui_type_unknown">Не указано</string>
+    <string name="feature_payees_ui_edit">Изменить</string>
+    <string name="feature_payees_ui_from_sync">Из синхронизации с банком</string>
+    <string name="feature_payees_ui_from_import">Из импорта</string>
+    <string name="feature_payees_ui_spent">Потрачено</string>
+    <string name="feature_payees_ui_received">Получено</string>
+    <string name="feature_payees_ui_transactions">Операции</string>
+    <string name="feature_payees_ui_last">Последняя операция</string>
+    <string name="feature_payees_ui_top_category">Самая частая категория</string>
+    <string name="feature_payees_ui_recent">Последние операции</string>
+    <string name="feature_payees_ui_needs_connection">Для итогов и последних операций нужно подключение к серверу.</string>
+    <string name="feature_payees_ui_loading">Загрузка…</string>
+    <string name="feature_payees_ui_no_transactions">С этим получателем пока нет операций.</string>
+    <string name="feature_payees_ui_notes">Заметки</string>
+    <string name="feature_payees_ui_new_title">Новый получатель</string>
+    <string name="feature_payees_ui_edit_title">Изменить получателя</string>
+    <string name="feature_payees_ui_name">Имя</string>
+    <string name="feature_payees_ui_error_name">Введите имя</string>
+    <string name="feature_payees_ui_type">Тип</string>
+    <string name="feature_payees_ui_save">Сохранить</string>
+    <string name="feature_payees_ui_error_offline">Не удаётся связаться с сервером. Для изменения получателей нужно подключение.</string>
+    <string name="feature_payees_ui_error_certificate">Сертификат вашего сервера не является доверенным.</string>
+    <string name="feature_payees_ui_error_read_only">Ваша роль не позволяет изменять получателей.</string>
+    <string name="feature_payees_ui_error_invoices">У него есть счета на оплату, поэтому Securo его сохранил. Вместо этого объедините его с другим получателем.</string>
+    <string name="feature_payees_ui_error_duplicate">Получатель с таким именем уже есть</string>
+    <string name="feature_payees_ui_error_server">Серверу не удалось сохранить изменение. Повторите попытку позже.</string>
+</resources>

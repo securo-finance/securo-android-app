@@ -1,0 +1,30 @@
+# Only the checks that enforce ANDROID_CLEAN_CODE_RULES.md are active. Run with type resolution
+# (./gradlew detektMain), which UnusedImport needs.
+style:
+  active: true
+  # Code rule 2: no unused imports.
+  UnusedImport:
+    active: true
+    autoCorrect: true
+  # Code rule 1: no raw numbers. Exempt: -1, 0 and 1 as neutral values, 2 to halve or double, dp/sp and durations
+  # (extension receivers), constant and named-property declarations, annotations, previews.
+  MagicNumber:
+    active: true
+    # 2 is exempt only when it halves or doubles; a 2 that means something still gets a name (reviewed by hand).
+    ignoreNumbers: ['-1', '0', '1', '2']
+    ignoreHashCodeFunction: true
+    ignorePropertyDeclaration: true
+    ignoreLocalVariableDeclaration: false
+    ignoreConstantDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotation: true
+    ignoreNamedArgument: true
+    # An enum entry names its value (BAD_REQUEST(400)): a declaration, like a constant.
+    ignoreEnums: true
+    ignoreRanges: false
+    ignoreExtensionFunctions: true
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']
+
+# detekt-rules-ktlint-wrapper: formatting is Spotless's job (spotlessApply), so its rules are off.
+ktlint:
+  active: false

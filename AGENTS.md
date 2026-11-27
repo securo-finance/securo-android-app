@@ -1,0 +1,177 @@
+# AGENTS.md — working in this repository
+
+Guidance for contributors and AI coding agents working on the Securo Android
+client: a native Kotlin + Jetpack Compose app for self-hosted
+[Securo](https://github.com/securo-finance/securo) servers. Read the relevant
+section before changing a feature.
+
+## Stack
+
+- **AGP 9.3** with built-in Kotlin, **Gradle 9.9**, **KSP**.
+- **Hilt** (DI), **Room + SQLCipher** (encrypted cache), **Navigation 3** (type-safe keys).
+- **Retrofit 3 / OkHttp 5**, **kotlinx-serialization**, **kotlinx-datetime**.
+- **Jetpack Compose** with **Material 3** (expressive components), **WorkManager**, **Tink** (encrypted DataStore), **Coil**.
+- **minSdk 29**, target/compile **SDK 37**, **NDK 29**, **Java 21** (the Gradle daemon is pinned to 21).
+
+## Commands
+
+```bash
+./gradlew test :app:assembleDebug lintDebug     # full check; run before calling work done
+./gradlew :feature:<name>:ui:testDebugUnitTest  # one module's tests
+./gradlew preCommit                             # code + design + stability rules in every module
+./gradlew spotlessApply                         # format: unused imports, trailing spaces, final newlines (LF)
+./gradlew validateDebugScreenshotTest           # compare main screens to reference images
+./gradlew updateDebugScreenshotTest             # re-record references after an intended UI change (review before committing)
+```
+
+Lint must end with **0 errors**. `testing` modules are JVM modules — use
+`compileKotlin`, not `compileDebugKotlin`.
+
+### Enforced rules (fail the build)
+
+`preCommit` runs detekt, Spotless (ktlint), Slack's Compose lint checks, and the
+project's design and stability checks:
+
+- **No magic numbers** (detekt `MagicNumber`) — shared constants live in
+  `:core:common`, `:core:network`, `:core:designsystem` (`theme/Dims.kt`,
+  `theme/Alpha.kt`), etc. Pills use `CircleShape`.
+- **No unused imports** (detekt `UnusedImport`, type-resolved) — `spotlessApply`
+  removes them.
+- **No deprecations** — the compiler treats them as errors; lint's `Deprecated`
+  checks are errors.
+- **Text** goes in each module's `res/values/strings.xml`, prefixed by module;
+  a new/changed English string needs **all 18 translations** (`MissingTranslation`).
+- **Sizes** come from `MaterialTheme.dims`, not `.dp` literals.
+- **Screens** split `Route` (stateful, Hilt ViewModel) / `Screen` (stateless);
+  `*Screen.kt` files stay ≤ 500 lines; ViewModels ≤ 400 lines.
+- **Previews** — every `*Screen` and shared component has a `@PreviewLightDark`.
+- **Common components** from `:core:ui` (`SecuroTopAppBar`, `SecuroAlertDialog`,
+  `SecuroBottomSheet`, `SecuroCard`, `SecuroTextField`, …) — Material's raw
+  `TopAppBar` / `AlertDialog` / `ModalBottomSheet` fail outside `:core:ui`.
+- **Main thread** — UI that touches files, streams, JSON, bitmaps or PDFs switches
+  dispatchers; picked/created documents go through `DocumentFiles` (`:core:files`).
+
+After adding or updating a dependency, regenerate the dependency-verification
+checksums (`gradle/verification-metadata.xml`):
+
+```bash
+./gradlew --write-verification-metadata sha256 test :app:assembleDebug :app:assembleRelease lintDebug preCommit --dry-run
+```
+
+## CI and releases (GitHub Actions)
+
+- **`ci.yml`** runs on every pull request and push to `main`: `preCommit`, `lintDebug`,
+  `test` + `validateDebugScreenshotTest`, and a secret scan (gitleaks; no `*.jks`, `*.keystore` or `local.properties` tracked).
+  A reviewed false positive is excepted in `.gitleaks.toml` by exact value and file (the
+  scan covers every commit, so a code comment can't silence it).
+  Shared runner setup (JDK 21, SDK 37, NDK, Gradle cache) is `.github/actions/setup-build`;
+  keep its SDK/NDK versions in sync with `gradle/libs.versions.toml`.
+- **`release.yml`** runs only when a `v*` tag is pushed; ordinary commits never release.
+  It runs `.github/scripts/check-release.sh`, then all of `ci.yml`, then builds the signed
+  APK and publishes a GitHub Release with `securo-<tag>.apk` and its `.sha256` (GitHub adds
+  the source archives). A tag with a hyphen (`v1.1-beta1`) is a pre-release.
+- **Every release** must, compared with the previous tag (the release check fails otherwise):
+  1. set `securo.versionName` (`gradle.properties`) to the tag without its `v`;
+  2. raise `securo.versionCode` (`gradle.properties`);
+  3. raise the database `version` in `SecuroDatabase.kt` and commit its exported
+     `app-database/schemas/.../<version>.json`. Users' local caches are rebuilt on update
+     (`fallbackToDestructiveMigration`); changes not synced yet are lost.
+- **Signing** reads `local.properties` first, then `SECURO_SIGNING_STOREFILE`,
+  `_STOREPASSWORD`, `_KEYALIAS` and `_KEYPASSWORD`. In CI they come from the `release`
+  environment's secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`);
+  the variable `RELEASE_CERT_SHA256` pins the certificate the APK must be signed with.
+- **Actions are pinned to commit SHAs** (the version in a trailing comment). Update the SHA,
+  never switch to a moving tag.
+- **`dependency-graph.yml`** sends `main`'s dependencies to GitHub for Dependabot alerts.
+- **Screenshot tests** render in dark mode at the six sizes of `@ScreenshotPreviews` (`:core:ui`
+  `preview/`), in UTC and US English on every machine (root `build.gradle.kts`), so times in
+  the references match CI. macOS and Linux render up to 1 pixel differently, which the 0.001%
+  difference threshold (same file) allows, so references can be recorded on either. The test
+  files have no package and `@file:JvmName("Screenshots")`, an exception to the package rule:
+  both are part of each image's path (`reference/Screenshots/Dashboard_phone_<hash>_0.png`). `screenshots.yml` (run by hand) re-records the references
+  on CI's Linux runner; review the images in its artifact before committing them. A failed CI
+  run uploads the rendered images and their diffs (`test-reports` artifact).
+
+## Architecture
+
+Feature-first, multi-module:
+
+```
+:feature:<name>:{ui, navigation, repository-api, repository, data, testing}
+:core:{charts, common, connectivity, database, datastore, designsystem, files, model,
+       navigation, network, notifications, security, session, sync-api, testing, ui}
+:app  :app-database  :sync:work
+```
+
+- **repository-api** is the public bridge: models + the repository interface.
+  Other features may depend only on a feature's `repository-api` (plus
+  `navigation` and `testing`). Dependency rules are enforced at configuration
+  time by the convention plugins in `build-logic`.
+- **Source layout** is flat (`src/main/kotlin/<subfolders>`); files declare full
+  packages, e.g. `com.usesecuro.feature.dashboard.ui`.
+- **Navigation** — each feature contributes an `EntryProviderInstaller` to a Hilt
+  set; `:app` builds the back stacks. A new feature needs its module, its
+  installer, and its installer test.
+- **Sections** — Dashboard · Accounts · Budgets · Setup, in a floating pill bar.
+  Preferences opens from the profile avatar. Each section keeps its own back
+  stack and survives switching.
+- **Database** — all features' Room entities register in `:app-database`
+  (`SecuroDatabase`). One database file per workspace. **While in development
+  there are no migrations:** after changing an entity, bump `version` by one;
+  `fallbackToDestructiveMigration` rebuilds the cache and the next sync refills
+  it. Schemas are still exported so migrations can return before release.
+- **Offline-first** — Room entities carry a `syncState`; repositories implement
+  `Syncable`; `WorkManager` runs sync passes. A pass syncs the active workspace,
+  then others on the device.
+- **Money** — `Money(BigDecimal, CurrencyCode)`, scale ≤ 2, `HALF_EVEN`. Never
+  use `Double` for amounts. JSON numbers parse exactly via `BigDecimalSerializer`.
+- **Dispatchers** — inject with `@Dispatcher(IO | Default)` from `core.common.network`.
+
+## Security (mandatory: OWASP MASVS/MASTG, Mobile Top 10)
+
+- **TLS mirrors Immich** — trust the platform store (system + user CAs), optional
+  client certificate, **no pinning**, **HTTPS only**. TLS verification is bypassed
+  only in `src/debug`.
+- **Database** — SQLCipher with a 32-byte random key wrapped by a Keystore key.
+- **Tokens** — Keystore-wrapped vault; `confirmIdentity()` is the step-up check.
+- **Preferences** — Tink-encrypted DataStore.
+- **Screen protection** — `FLAG_SECURE` (user-toggleable), tapjacking guard,
+  `allowBackup=false`.
+- **Bounded** — responses size-capped, downloads bounded, server text sanitized,
+  the session token sent only to the configured server's host.
+
+## UI conventions
+
+- `XxxRoute` (Hilt ViewModel) → `XxxScreen` (stateless) → `XxxUiState`; collect
+  with `collectAsStateWithLifecycle`.
+- Forms: back arrow (no "Cancel"/"Save" in the bar), a full-width save `Button`
+  at the end, outlined "Delete" for existing items; `DiscardChangesGuard` for
+  unsaved changes; auto-focus the first field in portrait.
+- Every amount is `MoneyText`; it respects privacy mode (`LocalHideAmounts`).
+- Loading states **shimmer** (`:core:designsystem`), not spinners.
+- Right-to-left: use `start`/`end` and `Icons.AutoMirrored`; layouts mirror.
+- Read the locale via `LocalLocale.current.platformLocale` (lint forbids
+  `Locale.getDefault()` in composables).
+
+## Charts
+
+`:core:charts` is an in-house replication of [Vico](https://github.com/patrykandpatrick/vico)'s
+architecture and API (it does not depend on Vico). Heavy work runs once per model
+or size change; animation/marker state is read only in the draw phase.
+
+## Testing
+
+- Fakes live in `:feature:<name>:testing` and `:core:testing`.
+- Use `MainDispatcherRule`; create ViewModels inside the test.
+- Month-based ViewModels take a `MonthClock`; pass a fixed month so tests don't
+  depend on today's date.
+- Repository tests use a local HTTPS `MockWebServer` and in-memory DAOs.
+- JVM unit tests can't use `android.icu` or `android.graphics` — keep logic pure.
+
+## Tooling pitfalls
+
+- A KDoc containing `/*` (e.g. an API path) causes "Unclosed comment".
+- A module that declares `@Serializable` NavKeys must apply the
+  `kotlin-serialization` plugin, or it crashes at runtime with
+  "Serializer for class … is not found".
+- APIs above minSdk 29 need version guards.

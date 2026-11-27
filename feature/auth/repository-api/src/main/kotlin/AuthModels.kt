@@ -1,0 +1,123 @@
+package com.usesecuro.feature.auth.repositoryapi
+
+/**
+ * The server wants a second factor. [token] is the server's 5-minute `temp_token`: it proves the
+ * password step only, so holding it in memory is fine. It is never stored.
+ */
+class TwoFactorChallenge(val token: String) {
+    override fun toString(): String = "TwoFactorChallenge(token=██)"
+}
+
+sealed interface SignInResult {
+    /** Credentials accepted. Call `completeSignIn` to store the session, with or without fingerprint sign-in. */
+    data object Authenticated : SignInResult
+
+    data class TwoFactorRequired(val challenge: TwoFactorChallenge) : SignInResult
+
+    data object InvalidCredentials : SignInResult
+
+    data object InvalidCode : SignInResult
+
+    /** The 5-minute second-factor window closed; sign in again. */
+    data object ChallengeExpired : SignInResult
+
+    /** The server only offers a second factor this app does not support yet (passkeys come in v1.1). */
+    data object UnsupportedSecondFactor : SignInResult
+
+    /** The server only allows single sign-on (OIDC comes in v1.1). */
+    data object LocalAuthDisabled : SignInResult
+
+    /** Securo allows 5 attempts per minute per address. */
+    data class TooManyAttempts(val retryAfterSeconds: Int?) : SignInResult
+
+    data class Failure(val error: AuthError) : SignInResult
+}
+
+enum class AuthError {
+    NO_SERVER,
+    UNREACHABLE,
+    TIMEOUT,
+    /** Android no longer trusts the server's certificate (expired, or its CA was removed). */
+    UNTRUSTED_CERTIFICATE,
+    SERVER_ERROR,
+    /** The Keystore could not store the session. */
+    SECURE_STORAGE,
+}
+
+/** Whether "Use fingerprint" can be offered: it needs strong biometrics or a screen lock. */
+enum class FingerprintAvailability {
+    AVAILABLE,
+
+    /** The device supports it, but no fingerprint, face or screen lock is set up. */
+    NOT_ENROLLED,
+    UNAVAILABLE,
+}
+
+/** Turning "Use fingerprint" on from Settings, where the password is checked with the server first. */
+enum class FingerprintSetupResult {
+    ENABLED,
+    WRONG_PASSWORD,
+
+    /** The account uses two-step verification: a stored password alone can't sign it back in. */
+    TWO_FACTOR_ACCOUNT,
+
+    /** The server couldn't be reached to check the password. */
+    OFFLINE,
+
+    /** The Keystore refused to store the details. */
+    FAILED,
+}
+
+/** Signing back in with the fingerprint after the session expired. */
+sealed interface SessionRenewal {
+    /** A new session started; the app carries on where it was. */
+    data object Renewed : SessionRenewal
+
+    /** The stored details no longer work (password changed, two-step verification): sign in again. */
+    data object SignInRequired : SessionRenewal
+
+    /** The server couldn't be reached; the session stays expired and the user can try again. */
+    data class Failed(val error: AuthError) : SessionRenewal
+}
+
+/** Whether the server lets people create their own account, as the Securo web login page checks. */
+enum class RegistrationAvailability {
+    AVAILABLE,
+
+    /** The admin turned self-registration off, or the server only allows single sign-on. */
+    DISABLED,
+
+    /** The server could not be asked; the option stays hidden. */
+    UNKNOWN,
+}
+
+/** Mirrors the Securo web register page: `POST /api/auth/register`. */
+data class RegistrationRequest(
+    val email: String,
+    val password: String,
+    /** ISO 4217 code of the new account's primary currency. */
+    val currency: String,
+    /** One of Securo's supported languages, e.g. `en`, `pt-BR`. */
+    val language: String,
+) {
+    override fun toString(): String = "RegistrationRequest(email=$email, currency=$currency, language=$language)"
+}
+
+sealed interface RegistrationResult {
+    data object Success : RegistrationResult
+
+    data object EmailAlreadyRegistered : RegistrationResult
+
+    data object InvalidEmail : RegistrationResult
+
+    /** The server's password policy rejected it; [reason] is its message, if any. */
+    data class InvalidPassword(val reason: String?) : RegistrationResult
+
+    /** Registration was turned off after the form was opened. */
+    data object Disabled : RegistrationResult
+
+    /** Securo allows 3 registrations per hour per address. */
+    data object TooManyAttempts : RegistrationResult
+
+    data class Failure(val error: AuthError) : RegistrationResult
+}

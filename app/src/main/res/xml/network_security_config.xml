@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spec section 8, NETWORK-1: HTTPS only. Like the Immich app, certificates the user installs on
+     the device are trusted too, so self-signed servers work once their CA is installed in
+     Settings > Security > Encryption & credentials. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- On purpose (see above); Preferences warns when the server relies on one. -->
+            <certificates src="user" tools:ignore="AcceptsUserCertificates" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

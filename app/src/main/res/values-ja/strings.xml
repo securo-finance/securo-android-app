@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">ダッシュボード</string>
+    <string name="app_nav_accounts">口座</string>
+    <string name="app_nav_budgets">予算</string>
+    <string name="app_nav_setup">管理</string>
+    <string name="app_nav_preferences">設定</string>
+    <string name="app_offline_banner">オフラインです。保存済みのデータを表示しています。</string>
+    <string name="app_accounts_hub_accounts">口座</string>
+    <string name="app_accounts_hub_transactions">取引</string>
+    <string name="app_hub_coming_soon">近日公開</string>
+    <string name="app_hub_group_analysis">分析</string>
+    <string name="app_hub_group_planning">計画</string>
+    <string name="app_hub_group_organize">整理</string>
+    <string name="app_hub_group_business">ビジネス</string>
+    <string name="app_hub_reports">レポート</string>
+    <string name="app_hub_reports_body">純資産、収入と支出、キャッシュフロー</string>
+    <string name="app_hub_assets">資産</string>
+    <string name="app_hub_assets_body">不動産、車両、投資の推移</string>
+    <string name="app_hub_goals">目標</string>
+    <string name="app_hub_goals_body">貯蓄目標と進捗</string>
+    <string name="app_hub_recurring">定期</string>
+    <string name="app_hub_recurring_body">繰り返す請求と収入</string>
+    <string name="app_hub_categories">カテゴリ</string>
+    <string name="app_hub_categories_body">支出の名前、色、グループ</string>
+    <string name="app_hub_payees">支払先</string>
+    <string name="app_hub_payees_body">支払う相手の人や会社</string>
+    <string name="app_hub_groups">グループ</string>
+    <string name="app_hub_groups_body">共有の支出と誰がいくら借りているか</string>
+    <string name="app_hub_rules">ルール</string>
+    <string name="app_hub_rules_body">カテゴリと説明の自動設定</string>
+    <string name="app_hub_import">インポート</string>
+    <string name="app_hub_import_body">銀行の明細書: CSV、OFX、QIF、CAMT</string>
+    <string name="app_hub_connections">銀行連携</string>
+    <string name="app_hub_connections_body">口座と取引を同期する銀行</string>
+    <string name="app_hub_invoices">請求書</string>
+    <string name="app_hub_invoices_body">顧客への請求、未収金と支払うべき請求の管理</string>
+    <string name="app_accounts_hub_search">取引を検索</string>
+</resources>

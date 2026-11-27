@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">Огляд</string>
+    <string name="feature_dashboard_ui_updated_now">Оновлено щойно</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">Оновлено %d хвилину тому</item>
+        <item quantity="few">Оновлено %d хвилини тому</item>
+        <item quantity="many">Оновлено %d хвилин тому</item>
+        <item quantity="other">Оновлено %d хвилини тому</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">Оновлено %1$s</string>
+    <string name="feature_dashboard_ui_income">Дохід</string>
+    <string name="feature_dashboard_ui_expenses">Витрати</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s порівняно з минулим місяцем</string>
+    <string name="feature_dashboard_ui_no_last_month">Минулого місяця немає з чим порівняти</string>
+    <string name="feature_dashboard_ui_spending_by_category">Витрати за категоріями</string>
+    <string name="feature_dashboard_ui_no_spending">Цього місяця витрат немає.</string>
+    <string name="feature_dashboard_ui_other">Інше</string>
+    <string name="feature_dashboard_ui_total">Усього</string>
+    <string name="feature_dashboard_ui_trend">Доходи й витрати за останні 6 місяців</string>
+    <string name="feature_dashboard_ui_trend_note">Поточний місяць враховує також очікувані та майбутні операції.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">Доходи й витрати за кожен місяць за останні 6 місяців</string>
+    <string name="feature_dashboard_ui_upcoming">Найближче цього місяця</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d операція без категорії</item>
+        <item quantity="few">%d операції без категорії</item>
+        <item quantity="many">%d операцій без категорії</item>
+        <item quantity="other">%d операції без категорії</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">Ви офлайн. Показано останні збережені дані.</string>
+    <string name="feature_dashboard_ui_error_certificate">Сертифікат сервера не є довіреним.</string>
+    <string name="feature_dashboard_ui_error_server">Серверу не вдалося завантажити огляд.</string>
+    <string name="feature_dashboard_ui_budgets_title">Витрачено в категоріях із бюджетом</string>
+    <string name="feature_dashboard_ui_budgets_of">з %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">Залишилося %1$s</string>
+    <string name="feature_dashboard_ui_budgets_over">Перевищено на %1$s</string>
+    <string name="feature_dashboard_ui_budgets_used">Використано %1$s</string>
+    <string name="feature_dashboard_ui_budgets_expected">Очікується до кінця місяця: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d перевищує бюджет</item>
+        <item quantity="few">%d перевищують бюджет</item>
+        <item quantity="many">%d перевищують бюджет</item>
+        <item quantity="other">%d перевищують бюджет</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d близько до ліміту</item>
+        <item quantity="few">%d близько до ліміту</item>
+        <item quantity="many">%d близько до ліміту</item>
+        <item quantity="other">%d близько до ліміту</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">Додати операцію</string>
+    <string name="feature_dashboard_ui_view_calendar">Календар</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">Усі категорії</string>
+    <string name="feature_dashboard_ui_calendar_filters">Фільтри</string>
+    <string name="feature_dashboard_ui_calendar_type">Тип</string>
+    <string name="feature_dashboard_ui_calendar_all_types">Усі типи</string>
+    <string name="feature_dashboard_ui_calendar_category">Категорія</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">Витрачено</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">Дохід</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">Перекази між вашими рахунками тут не показано.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">Цей місяць</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">Показати весь місяць</string>
+    <string name="feature_dashboard_ui_calendar_empty">За цей місяць тут нічого немає.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d операція</item>
+        <item quantity="few">%1$d операції</item>
+        <item quantity="many">%1$d операцій</item>
+        <item quantity="other">%1$d операції</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">Відкрити на весь екран</string>
+    <string name="feature_dashboard_ui_chart_empty">За цей місяць нічого показати.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">Торкніться сегмента, щоб побачити його операції.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">Жодної з його операцій ще немає на цьому пристрої.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d операція</item>
+        <item quantity="few">%1$d операції</item>
+        <item quantity="many">%1$d операцій</item>
+        <item quantity="other">%1$d операції</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">Підсумок</string>
+    <string name="feature_dashboard_ui_total_balance">Загальний баланс</string>
+    <string name="feature_dashboard_ui_savings_rate">Норма заощаджень</string>
+    <string name="feature_dashboard_ui_by_currency">За валютами: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">Чисті %1$s, включно з %2$s, які вам винні</string>
+    <string name="feature_dashboard_ui_net_you_owe">Чисті %1$s, ви винні %2$s</string>
+    <string name="feature_dashboard_ui_assets">Активи</string>
+    <string name="feature_dashboard_ui_spend_projection">Такими темпами ви витратите %1$s до кінця місяця</string>
+    <string name="feature_dashboard_ui_this_month">Перейти до цього місяця</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">Вибрати все</string>
+    <string name="feature_dashboard_ui_delete">Видалити</string>
+    <string name="feature_dashboard_ui_delete_body">Переказ видаляється разом з іншою стороною, а операція — зі своєю комісією. Інші платежі серії залишаються.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">Вибрано %1$d</item>
+        <item quantity="few">Вибрано %1$d</item>
+        <item quantity="many">Вибрано %1$d</item>
+        <item quantity="other">Вибрано %1$d</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">Видалити %1$d операцію?</item>
+        <item quantity="few">Видалити %1$d операції?</item>
+        <item quantity="many">Видалити %1$d операцій?</item>
+        <item quantity="other">Видалити %1$d операції?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">Видалено %1$d операцію</item>
+        <item quantity="few">Видалено %1$d операції</item>
+        <item quantity="many">Видалено %1$d операцій</item>
+        <item quantity="other">Видалено %1$d операції</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">Готівка</string>
+    <string name="feature_dashboard_ui_investments">Інвестиції</string>
+    <string name="feature_dashboard_ui_set_category">Задати категорію</string>
+    <string name="feature_dashboard_ui_category_search">Пошук категорій</string>
+    <string name="feature_dashboard_ui_category_none">Категорій поки немає</string>
+    <string name="feature_dashboard_ui_categorize_skipped">Цю транзакцію тут не можна віднести до категорії.</string>
+</resources>

@@ -1,0 +1,23 @@
+# gitleaks configuration (read by the "Secret scan" job in .github/workflows/ci.yml).
+#
+# All of gitleaks' default rules apply. Each exception below is a reviewed false positive and
+# matches only that exact value in that exact file (condition = "AND"), so a real secret anywhere
+# else, including elsewhere in the same file, still fails the scan. The scan covers every commit,
+# so a false positive is silenced here, not with a comment in the code.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Tink's key template name (the public id of an algorithm, like \"AES-256\"); the key itself is generated on the device and kept in the Android Keystore."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^core/files/src/main/kotlin/KeystoreStreamingAeadSource\.kt$''']
+regexes = ['''^AES256_GCM_HKDF_4KB$''']
+
+[[allowlists]]
+description = "Sample token in a Compose preview (base64 of \"https://bridge\"); previews only render in the IDE."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^feature/connections/ui/src/main/kotlin/connect/ConnectBankScreenPreviews\.kt$''']
+regexes = ['''^aHR0cHM6Ly9icmlkZ2U$''']

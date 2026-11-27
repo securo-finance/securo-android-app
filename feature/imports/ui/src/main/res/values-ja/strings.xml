@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_imports_ui_title">明細書をインポート</string>
+    <string name="feature_imports_ui_intro">銀行から受け取った明細書 (CSV、OFX、QFX、QIF、CAMT (XML)) から取引を取り込みます。Securo が読み取り、行を確認したあと、口座に追加されます。</string>
+    <string name="feature_imports_ui_pick">ファイルを選択</string>
+    <string name="feature_imports_ui_pick_another">別のファイルを選択</string>
+    <string name="feature_imports_ui_template">CSV テンプレートをダウンロード</string>
+    <string name="feature_imports_ui_template_saved">テンプレートを保存しました</string>
+    <string name="feature_imports_ui_history">インポート履歴</string>
+    <string name="feature_imports_ui_not_allowed">CSV、OFX、QFX、QIF、CAMT (XML) のファイルを選択してください</string>
+    <string name="feature_imports_ui_wrong_content">このファイルは名前が示す種類の明細書ではないようです</string>
+    <string name="feature_imports_ui_reading">Securo がファイルを読み取っています…</string>
+    <plurals name="feature_imports_ui_summary">
+        <item quantity="other">%1$d 件の取引 · %2$s</item>
+    </plurals>
+    <string name="feature_imports_ui_directions">入金: %1$d · 出金: %2$d</string>
+    <string name="feature_imports_ui_account">インポート先</string>
+    <string name="feature_imports_ui_account_hint">これらの取引が属する口座を選んでください</string>
+    <string name="feature_imports_ui_options">ファイルの読み取り方法</string>
+    <string name="feature_imports_ui_date_format">日付の形式</string>
+    <string name="feature_imports_ui_auto_detect">自動検出</string>
+    <string name="feature_imports_ui_flip">金額の符号を反転</string>
+    <string name="feature_imports_ui_flip_body">支出を正の数で記載している明細書向け</string>
+    <string name="feature_imports_ui_split">入金と出金の列を分ける</string>
+    <string name="feature_imports_ui_split_body">入金と出金が別々の列になっているファイルの場合</string>
+    <string name="feature_imports_ui_inflow">入金の列</string>
+    <string name="feature_imports_ui_outflow">出金の列</string>
+    <string name="feature_imports_ui_choose_column">列を選択</string>
+    <string name="feature_imports_ui_duplicates">重複をスキップ</string>
+    <string name="feature_imports_ui_duplicates_body">口座にすでにある取引を除外します</string>
+    <string name="feature_imports_ui_mapping">列</string>
+    <string name="feature_imports_ui_mapping_body">各項目が入っている列を選んでください。自動検出は Securo が知っている見出しを使います。</string>
+    <string name="feature_imports_ui_mapping_show">列を対応付け</string>
+    <string name="feature_imports_ui_mapping_hide">列を隠す</string>
+    <string name="feature_imports_ui_mapping_needed">Securo はこのファイルの列を判別できませんでした。下で少なくとも日付、説明、金額の列を選んでください。</string>
+    <string name="feature_imports_ui_field_date">日付</string>
+    <string name="feature_imports_ui_field_description">説明</string>
+    <string name="feature_imports_ui_field_amount">金額</string>
+    <string name="feature_imports_ui_field_type">種類 (入金または出金)</string>
+    <string name="feature_imports_ui_field_category">カテゴリ</string>
+    <string name="feature_imports_ui_field_currency">通貨</string>
+    <string name="feature_imports_ui_field_fx_rate">為替レート</string>
+    <string name="feature_imports_ui_field_payee">支払先</string>
+    <string name="feature_imports_ui_field_external_id">参照番号</string>
+    <string name="feature_imports_ui_field_notes">メモ</string>
+    <plurals name="feature_imports_ui_failed_rows">
+        <item quantity="other">%1$d 行を読み取れなかったため、除外されます。</item>
+    </plurals>
+    <string name="feature_imports_ui_failed_details">行を表示</string>
+    <string name="feature_imports_ui_failed_title">除外された行</string>
+    <string name="feature_imports_ui_failed_line">%1$d 行目</string>
+    <string name="feature_imports_ui_failed_value">値: %1$s</string>
+    <string name="feature_imports_ui_reason_invalid_date">Securo が読み取れる日付の形式ではありません</string>
+    <string name="feature_imports_ui_reason_invalid_amount">金額が数値ではありません</string>
+    <string name="feature_imports_ui_reason_ambiguous_amount">入金と出金の両方に金額があります</string>
+    <string name="feature_imports_ui_reason_no_amount">入金にも出金にも金額がありません</string>
+    <string name="feature_imports_ui_reason_invalid_fx_rate">為替レートが数値ではありません</string>
+    <string name="feature_imports_ui_reason_conflicting_amount">項目の金額が一致しません</string>
+    <string name="feature_imports_ui_reason_invalid_direction">入金か出金かが示されていません</string>
+    <string name="feature_imports_ui_reason_other">Securo が読み取れませんでした</string>
+    <string name="feature_imports_ui_no_rows">このファイルに取引が見つかりませんでした。</string>
+    <string name="feature_imports_ui_review">取引</string>
+    <string name="feature_imports_ui_included_count">インポート対象: %2$d 件中 %1$d 件</string>
+    <string name="feature_imports_ui_search">取引を検索</string>
+    <string name="feature_imports_ui_filter_included">対象</string>
+    <string name="feature_imports_ui_filter_excluded">除外</string>
+    <string name="feature_imports_ui_filter_uncategorized">カテゴリなし</string>
+    <string name="feature_imports_ui_filter_category">カテゴリ</string>
+    <string name="feature_imports_ui_all_categories">すべてのカテゴリ</string>
+    <string name="feature_imports_ui_include_shown">表示中を対象にする</string>
+    <string name="feature_imports_ui_exclude_shown">表示中を除外</string>
+    <string name="feature_imports_ui_no_match">一致する取引はありません</string>
+    <string name="feature_imports_ui_no_category">カテゴリなし</string>
+    <string name="feature_imports_ui_category_title">カテゴリ</string>
+    <string name="feature_imports_ui_category_search">カテゴリを検索</string>
+    <string name="feature_imports_ui_category_no_match">一致するカテゴリはありません</string>
+    <string name="feature_imports_ui_include_row">%1$s をインポート</string>
+    <plurals name="feature_imports_ui_import">
+        <item quantity="other">%1$d 件の取引をインポート</item>
+    </plurals>
+    <string name="feature_imports_ui_importing">インポート中…</string>
+    <string name="feature_imports_ui_done_title">インポート完了</string>
+    <plurals name="feature_imports_ui_imported">
+        <item quantity="other">%1$d 件の取引をインポートしました</item>
+    </plurals>
+    <plurals name="feature_imports_ui_skipped">
+        <item quantity="other">%1$d 件の重複をスキップしました</item>
+    </plurals>
+    <plurals name="feature_imports_ui_excluded">
+        <item quantity="other">%1$d 件を除外</item>
+    </plurals>
+    <string name="feature_imports_ui_done_sync">次回の同期後に取引に表示されます。</string>
+    <string name="feature_imports_ui_done">完了</string>
+    <string name="feature_imports_ui_view_history">履歴を表示</string>
+    <string name="feature_imports_ui_error_offline">サーバーに接続できませんでした。明細書のインポートには接続が必要です。</string>
+    <string name="feature_imports_ui_error_certificate">サーバーの証明書が信頼されていません</string>
+    <string name="feature_imports_ui_error_server">サーバーで処理できませんでした。再試行してください。</string>
+    <string name="feature_imports_ui_error_read_only">このワークスペースは閲覧のみで、変更できません</string>
+    <string name="feature_imports_ui_error_not_found">このワークスペースではインポートがオフになっているか、口座またはインポートが削除されています</string>
+    <string name="feature_imports_ui_error_rejected">Securo はこのファイルを読み取れませんでした</string>
+    <string name="feature_imports_ui_error_too_large">ファイルがサーバーの受け付けるサイズを超えています</string>
+    <string name="feature_imports_ui_history_empty_title">インポートはまだありません</string>
+    <string name="feature_imports_ui_history_empty">インポートした明細書がここに表示され、取り消すことができます。</string>
+    <plurals name="feature_imports_ui_history_count">
+        <item quantity="other">%1$d 件の取引</item>
+    </plurals>
+    <string name="feature_imports_ui_history_no_account">削除された口座</string>
+    <string name="feature_imports_ui_undo">元に戻す</string>
+    <string name="feature_imports_ui_undo_title">このインポートを取り消しますか？</string>
+    <string name="feature_imports_ui_undo_body">「%1$s」からインポートしたすべての取引が、添付ファイルとともに Securo から削除されます。この操作は元に戻せません。</string>
+    <string name="feature_imports_ui_undone">「%1$s」のインポートを取り消しました</string>
+    <string name="feature_imports_ui_cancel">キャンセル</string>
+    <string name="feature_imports_ui_read_ai">AIで読み取る</string>
+</resources>

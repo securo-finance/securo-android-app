@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">Dashboard</string>
+    <string name="feature_dashboard_ui_updated_now">Updated just now</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">Updated %d minute ago</item>
+        <item quantity="other">Updated %d minutes ago</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">Updated %1$s</string>
+    <string name="feature_dashboard_ui_income">Income</string>
+    <string name="feature_dashboard_ui_expenses">Expenses</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s vs last month</string>
+    <string name="feature_dashboard_ui_no_last_month">Nothing last month to compare</string>
+    <string name="feature_dashboard_ui_spending_by_category">Spending by category</string>
+    <string name="feature_dashboard_ui_no_spending">No spending this month.</string>
+    <string name="feature_dashboard_ui_other">Other</string>
+    <string name="feature_dashboard_ui_total">Total</string>
+    <string name="feature_dashboard_ui_trend">Income and expenses, last 6 months</string>
+    <string name="feature_dashboard_ui_trend_note">This month also counts pending and future-dated transactions.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">Income and expenses per month for the last 6 months</string>
+    <string name="feature_dashboard_ui_upcoming">Coming up this month</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d transaction has no category</item>
+        <item quantity="other">%d transactions have no category</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">You are offline. Showing the last saved data.</string>
+    <string name="feature_dashboard_ui_error_certificate">The server certificate is not trusted.</string>
+    <string name="feature_dashboard_ui_error_server">The server could not load the dashboard.</string>
+    <string name="feature_dashboard_ui_budgets_title">Spent in budgeted categories</string>
+    <string name="feature_dashboard_ui_budgets_of">of %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">%1$s left</string>
+    <string name="feature_dashboard_ui_budgets_over">%1$s over</string>
+    <string name="feature_dashboard_ui_budgets_used">%1$s used</string>
+    <string name="feature_dashboard_ui_budgets_expected">Expected by the end of the month: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d over budget</item>
+        <item quantity="other">%d over budget</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d near the limit</item>
+        <item quantity="other">%d near the limit</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">Add transaction</string>
+    <string name="feature_dashboard_ui_view_calendar">Calendar</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">All categories</string>
+    <string name="feature_dashboard_ui_calendar_filters">Filters</string>
+    <string name="feature_dashboard_ui_calendar_type">Type</string>
+    <string name="feature_dashboard_ui_calendar_all_types">All types</string>
+    <string name="feature_dashboard_ui_calendar_category">Category</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">Spent</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">Income</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">Transfers between your accounts aren\'t listed here.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">This month</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">Show the whole month</string>
+    <string name="feature_dashboard_ui_calendar_empty">Nothing here for this month.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d transaction</item>
+        <item quantity="other">%1$d transactions</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">Open full screen</string>
+    <string name="feature_dashboard_ui_chart_empty">Nothing to show for this month.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">Tap a slice to see its transactions.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">None of its transactions are on this device yet.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d transaction</item>
+        <item quantity="other">%1$d transactions</item>
+    </plurals>
+    <!-- Summary card -->
+    <string name="feature_dashboard_ui_summary">Summary</string>
+    <string name="feature_dashboard_ui_total_balance">Total balance</string>
+    <string name="feature_dashboard_ui_savings_rate">Savings rate</string>
+    <string name="feature_dashboard_ui_by_currency">By currency: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">Net %1$s including %2$s owed to you</string>
+    <string name="feature_dashboard_ui_net_you_owe">Net %1$s, you owe %2$s</string>
+    <string name="feature_dashboard_ui_assets">Assets</string>
+    <string name="feature_dashboard_ui_spend_projection">At this pace, you\'ll spend %1$s by month end</string>
+    <string name="feature_dashboard_ui_this_month">Go to this month</string>
+    <!-- Selection in the Calendar and the chart's list -->
+    <string name="feature_dashboard_ui_select_all">Select all</string>
+    <string name="feature_dashboard_ui_delete">Delete</string>
+    <string name="feature_dashboard_ui_delete_body">A transfer goes with its other side, and a transaction with its fee. Other installments of a series stay.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">Delete %1$d transaction?</item>
+        <item quantity="other">Delete %1$d transactions?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">%1$d transaction deleted</item>
+        <item quantity="other">%1$d transactions deleted</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">Cash</string>
+    <string name="feature_dashboard_ui_investments">Investments</string>
+    <string name="feature_dashboard_ui_set_category">Set category</string>
+    <string name="feature_dashboard_ui_category_search">Search categories</string>
+    <string name="feature_dashboard_ui_category_none">No categories yet</string>
+    <string name="feature_dashboard_ui_categorize_skipped">This transaction can\'t be categorized here.</string>
+</resources>

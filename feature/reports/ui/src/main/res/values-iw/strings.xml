@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_reports_ui_title">דוחות</string>
+    <string name="feature_reports_ui_net_worth">שווי נקי</string>
+    <string name="feature_reports_ui_income_expenses">הכנסות מול הוצאות</string>
+    <string name="feature_reports_ui_cash_flow">תזרים מזומנים</string>
+    <string name="feature_reports_ui_net_income">הכנסה נטו</string>
+    <string name="feature_reports_ui_projected_balance">יתרה צפויה</string>
+
+    <string name="feature_reports_ui_range_30d">30 י׳</string>
+    <string name="feature_reports_ui_range_3m">3 ח׳</string>
+    <string name="feature_reports_ui_range_6m">6 ח׳</string>
+    <string name="feature_reports_ui_range_ytd">מתחילת השנה</string>
+    <string name="feature_reports_ui_range_1y">שנה</string>
+    <string name="feature_reports_ui_range_2y">שנתיים</string>
+    <string name="feature_reports_ui_range_custom">מותאם אישית</string>
+    <string name="feature_reports_ui_options">תקופה וקיבוץ</string>
+    <string name="feature_reports_ui_options_period">תקופה</string>
+    <string name="feature_reports_ui_options_group">קיבוץ לפי</string>
+    <string name="feature_reports_ui_statement">דוח הכנסות והוצאות</string>
+    <string name="feature_reports_ui_pick_year">שנה</string>
+    <string name="feature_reports_ui_range_this_month">החודש</string>
+    <string name="feature_reports_ui_range_last_month">החודש שעבר</string>
+    <string name="feature_reports_ui_previous_period">התקופה הקודמת</string>
+    <string name="feature_reports_ui_next_period">התקופה הבאה</string>
+    <string name="feature_reports_ui_range_next_3m">3 ח׳ הבאים</string>
+    <string name="feature_reports_ui_range_next_6m">6 ח׳ הבאים</string>
+    <string name="feature_reports_ui_range_next_12m">12 ח׳ הבאים</string>
+    <string name="feature_reports_ui_custom_range">%1$s – %2$s</string>
+    <string name="feature_reports_ui_daily">יום</string>
+    <string name="feature_reports_ui_weekly">שבוע</string>
+    <string name="feature_reports_ui_monthly">חודש</string>
+    <string name="feature_reports_ui_yearly">שנה</string>
+    <string name="feature_reports_ui_include_estimate">כולל הערכה</string>
+    <string name="feature_reports_ui_include_estimate_body">מעריך תקבולים ותשלומים עתידיים לפי הממוצע בהיסטוריה שלכם, במקום לפי התנועות החוזרות.</string>
+    <string name="feature_reports_ui_apply">החלה</string>
+    <string name="feature_reports_ui_cancel">ביטול</string>
+
+    <string name="feature_reports_ui_vs_start">לעומת תחילת התקופה</string>
+
+    <string name="feature_reports_ui_vs_first">האחרון לעומת הראשון בתקופה</string>
+
+    <string name="feature_reports_ui_money_map_caption">מאיפה הגיעו ההכנסות שלך ולאן הן הלכו, לפי קטגוריה. נכללים גם פריטים ממתינים וצפויים וחלקם של אחרים בתנועות מפוצלות, ולכן הסכומים עשויים להיות שונים מההכנסות וההוצאות שלמעלה.</string>
+    <string name="feature_reports_ui_projected_change">שינוי צפוי</string>
+    <string name="feature_reports_ui_lowest_point">הנקודה הנמוכה ביותר: %1$s ב-%2$s</string>
+    <string name="feature_reports_ui_runs_out">היתרה תיגמר ב-%1$s</string>
+    <string name="feature_reports_ui_over_time">מגמת %1$s לאורך זמן</string>
+    <string name="feature_reports_ui_chart_description">מגמת %1$s לאורך זמן, כרגע %2$s</string>
+    <string name="feature_reports_ui_evolution">התפתחות</string>
+    <string name="feature_reports_ui_money_map">מפת כספים</string>
+    <string name="feature_reports_ui_investments">השקעות</string>
+    <string name="feature_reports_ui_surplus">עודף</string>
+    <string name="feature_reports_ui_deficit">גירעון</string>
+    <string name="feature_reports_ui_other">אחר</string>
+    <string name="feature_reports_ui_money_map_description">מפת כספים. נכנס: %1$s. יוצא: %2$s.</string>
+    <string name="feature_reports_ui_category_trends">מגמות לפי קטגוריה</string>
+    <string name="feature_reports_ui_category_trend_description">הקטגוריה %1$s, %2$s בתקופה</string>
+    <string name="feature_reports_ui_show_all">הצגת הכול (%1$d)</string>
+    <string name="feature_reports_ui_show_fewer">הצגת פחות</string>
+    <string name="feature_reports_ui_evolution_description">חשבונות, נכסים והתחייבויות לאורך זמן; השווי הנקי כרגע %1$s</string>
+    <string name="feature_reports_ui_accounts">חשבונות</string>
+    <string name="feature_reports_ui_assets">נכסים</string>
+    <string name="feature_reports_ui_liabilities">חובות (כרטיסים והלוואות)</string>
+    <string name="feature_reports_ui_income">הכנסות</string>
+    <string name="feature_reports_ui_expenses">הוצאות</string>
+    <string name="feature_reports_ui_net">נטו</string>
+    <string name="feature_reports_ui_projected_income">הכנסות צפויות</string>
+    <string name="feature_reports_ui_projected_expenses">הוצאות צפויות</string>
+    <string name="feature_reports_ui_actual">בפועל</string>
+    <string name="feature_reports_ui_forecast">תחזית</string>
+    <string name="feature_reports_ui_inflow_outflow">תקבולים מול תשלומים</string>
+    <string name="feature_reports_ui_inflow">תקבולים</string>
+    <string name="feature_reports_ui_outflow">תשלומים</string>
+
+    <string name="feature_reports_ui_composition">הרכב</string>
+    <string name="feature_reports_ui_what_you_own">מה שבבעלותכם</string>
+    <string name="feature_reports_ui_what_you_owe">מה שאתם חייבים</string>
+    <string name="feature_reports_ui_by_expenses">הוצאות</string>
+    <string name="feature_reports_ui_by_income">הכנסות</string>
+    <string name="feature_reports_ui_total">סה״כ</string>
+    <string name="feature_reports_ui_nothing_here">אין מה להציג לתקופה הזו.</string>
+    <string name="feature_reports_ui_uncategorized">ללא קטגוריה</string>
+    <string name="feature_reports_ui_baseline">הערכה</string>
+    <string name="feature_reports_ui_baseline_income">הכנסות משוערות</string>
+    <string name="feature_reports_ui_baseline_expenses">הוצאות משוערות</string>
+
+    <string name="feature_reports_ui_empty">אין נתונים לתקופה הזו.</string>
+    <string name="feature_reports_ui_retry">ניסיון חוזר</string>
+    <string name="feature_reports_ui_updated_now">עודכן עכשיו</string>
+    <plurals name="feature_reports_ui_updated_minutes">
+        <item quantity="one">עודכן לפני %d דקה</item>
+        <item quantity="two">עודכן לפני %d דקות</item>
+        <item quantity="other">עודכן לפני %d דקות</item>
+    </plurals>
+    <string name="feature_reports_ui_updated_at">עודכן %1$s</string>
+    <string name="feature_reports_ui_error_offline">אין חיבור לשרת. הדוחות דורשים את השרת; מוצג העותק האחרון שנשמר, אם יש כזה.</string>
+    <string name="feature_reports_ui_error_certificate">אישור השרת אינו מהימן.</string>
+    <string name="feature_reports_ui_error_range">השרת לא מקבל את התקופה הזו. בחרו עד 10 שנים, שמסתיימות היום לכל המאוחר.</string>
+    <string name="feature_reports_ui_error_server">השרת לא הצליח להפיק את הדוח הזה.</string>
+    <string name="feature_reports_ui_error_not_available">שרת ה-Securo שלכם עדיין לא כולל את הדוח הזה. נדרשת גרסה Securo 0.19 ומעלה.</string>
+    <string name="feature_reports_ui_change_in_parentheses">(%1$s)</string>
+
+    <string name="feature_reports_ui_filter_all">כל החשבונות</string>
+    <plurals name="feature_reports_ui_filter_accounts">
+        <item quantity="one">%d חשבון</item>
+        <item quantity="two">%d חשבונות</item>
+        <item quantity="other">%d חשבונות</item>
+    </plurals>
+    <plurals name="feature_reports_ui_filter_wallets">
+        <item quantity="one">%d ארנק</item>
+        <item quantity="two">%d ארנקים</item>
+        <item quantity="other">%d ארנקים</item>
+    </plurals>
+    <string name="feature_reports_ui_filter_title">על אילו חשבונות לדווח</string>
+    <string name="feature_reports_ui_filter_hint">חל על כל הכרטיסיות. בחרו אחד מהאוספים שלכם או סמנו את החשבונות הרצויים.</string>
+    <string name="feature_reports_ui_filter_collections">אוספים</string>
+    <string name="feature_reports_ui_filter_collections_offline">האוספים שלכם דורשים חיבור לשרת.</string>
+    <string name="feature_reports_ui_filter_closed">חשבונות סגורים</string>
+    <string name="feature_reports_ui_filter_net_worth_note">השווי הנקי כולל רק נכסים שנמצאים בארנק של האוסף שנבחר. בחירת חשבונות אחד אחד משאירה את הנכסים מחוץ לחישוב.</string>
+    <string name="feature_reports_ui_filter_empty">האוסף הזה מכיל רק ארנקים, ולכן רק לשווי הנקי יש מה להציג עבורו.</string>
+</resources>

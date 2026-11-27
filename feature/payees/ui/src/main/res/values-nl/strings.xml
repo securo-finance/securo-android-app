@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Begunstigden</string>
+    <string name="feature_payees_ui_add">Begunstigde toevoegen</string>
+    <string name="feature_payees_ui_search">Begunstigden zoeken</string>
+    <string name="feature_payees_ui_clear_search">Zoekopdracht wissen</string>
+    <string name="feature_payees_ui_filter_all">Alle</string>
+    <string name="feature_payees_ui_favorites">Favorieten</string>
+    <string name="feature_payees_ui_people">Personen</string>
+    <string name="feature_payees_ui_companies">Bedrijven</string>
+    <string name="feature_payees_ui_sort">Sorteren op</string>
+    <string name="feature_payees_ui_sort_name">Naam</string>
+    <string name="feature_payees_ui_sort_transactions">Meeste transacties</string>
+    <string name="feature_payees_ui_empty">Nog geen begunstigden. Ze verschijnen als je transacties categoriseert, of voeg er een toe.</string>
+    <string name="feature_payees_ui_no_match">Geen begunstigden gevonden.</string>
+    <string name="feature_payees_ui_search_no_match">Geen begunstigden komen overeen met ‘%1$s’.</string>
+    <string name="feature_payees_ui_favorite">Aan favorieten toevoegen</string>
+    <string name="feature_payees_ui_unfavorite">Uit favorieten verwijderen</string>
+    <string name="feature_payees_ui_select">Selecteren</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d geselecteerd</item>
+        <item quantity="other">%1$d geselecteerd</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transactie</item>
+        <item quantity="other">%1$d transacties</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d begunstigde</item>
+        <item quantity="other">%1$d begunstigden</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Samenvoegen</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">%1$d begunstigde samenvoegen</item>
+        <item quantity="other">%1$d begunstigden samenvoegen</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Alle transacties van de andere gaan naar de begunstigde die je houdt, en de andere worden verwijderd.</string>
+    <string name="feature_payees_ui_merge_keep">Houden</string>
+    <string name="feature_payees_ui_merge_into">Samenvoegen in %1$s</string>
+    <string name="feature_payees_ui_merged">%1$s samengevoegd · %2$s verplaatst</string>
+    <string name="feature_payees_ui_delete">Verwijderen</string>
+    <string name="feature_payees_ui_cancel">Annuleren</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Begunstigde verwijderen?</item>
+        <item quantity="other">%1$d begunstigden verwijderen?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Hun transacties blijven, zonder begunstigde. Begunstigden met facturen kunnen niet worden verwijderd: voeg ze samen.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Begunstigde verwijderd</item>
+        <item quantity="other">%1$d begunstigden verwijderd</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Persoon</string>
+    <string name="feature_payees_ui_type_company">Bedrijf</string>
+    <string name="feature_payees_ui_type_unknown">Niet opgegeven</string>
+    <string name="feature_payees_ui_edit">Bewerken</string>
+    <string name="feature_payees_ui_from_sync">Uit banksynchronisatie</string>
+    <string name="feature_payees_ui_from_import">Uit een import</string>
+    <string name="feature_payees_ui_spent">Uitgegeven</string>
+    <string name="feature_payees_ui_received">Ontvangen</string>
+    <string name="feature_payees_ui_transactions">Transacties</string>
+    <string name="feature_payees_ui_last">Laatste transactie</string>
+    <string name="feature_payees_ui_top_category">Meest gebruikte categorie</string>
+    <string name="feature_payees_ui_recent">Recente transacties</string>
+    <string name="feature_payees_ui_needs_connection">Totalen en recente transacties hebben een verbinding met je server nodig.</string>
+    <string name="feature_payees_ui_loading">Laden…</string>
+    <string name="feature_payees_ui_no_transactions">Nog geen transacties met deze begunstigde.</string>
+    <string name="feature_payees_ui_notes">Notities</string>
+    <string name="feature_payees_ui_new_title">Nieuwe begunstigde</string>
+    <string name="feature_payees_ui_edit_title">Begunstigde bewerken</string>
+    <string name="feature_payees_ui_name">Naam</string>
+    <string name="feature_payees_ui_error_name">Vul een naam in</string>
+    <string name="feature_payees_ui_type">Type</string>
+    <string name="feature_payees_ui_save">Opslaan</string>
+    <string name="feature_payees_ui_error_offline">Kan je server niet bereiken. Wijzigingen aan begunstigden hebben een verbinding nodig.</string>
+    <string name="feature_payees_ui_error_certificate">Het certificaat van je server wordt niet vertrouwd.</string>
+    <string name="feature_payees_ui_error_read_only">Met je rol kun je begunstigden niet wijzigen.</string>
+    <string name="feature_payees_ui_error_invoices">Er zijn facturen aan gekoppeld, dus Securo heeft hem behouden. Voeg hem samen met een andere begunstigde.</string>
+    <string name="feature_payees_ui_error_duplicate">Er bestaat al een begunstigde met deze naam</string>
+    <string name="feature_payees_ui_error_server">Je server kon de wijziging niet opslaan. Probeer het later opnieuw.</string>
+</resources>

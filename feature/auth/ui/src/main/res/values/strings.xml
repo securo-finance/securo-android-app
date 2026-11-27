@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign in -->
+    <string name="feature_auth_ui_signin_title">Sign in</string>
+    <string name="feature_auth_ui_signin_body">Sign in to your Securo account on %1$s.</string>
+    <string name="feature_auth_ui_signin_body_no_host">Sign in to your Securo account.</string>
+    <string name="feature_auth_ui_email">Email</string>
+    <string name="feature_auth_ui_password">Password</string>
+    <string name="feature_auth_ui_signin">Sign in</string>
+    <string name="feature_auth_ui_change_server">Use a different server</string>
+    <string name="feature_auth_ui_cancel">Cancel</string>
+
+    <!-- Create account (like the Securo web register page) -->
+    <string name="feature_auth_ui_register_open">Create account</string>
+    <string name="feature_auth_ui_register_title">Create your account</string>
+    <string name="feature_auth_ui_register_body">Create a Securo account on %1$s.</string>
+    <string name="feature_auth_ui_register_body_no_host">Create a Securo account.</string>
+    <string name="feature_auth_ui_register_password_hint">At least 8 characters.</string>
+    <string name="feature_auth_ui_register_confirm_password">Confirm password</string>
+    <string name="feature_auth_ui_register_currency">Primary currency</string>
+    <string name="feature_auth_ui_register_currency_hint">Used for totals and reports. Type to search.</string>
+    <string name="feature_auth_ui_register_submit">Create account</string>
+    <string name="feature_auth_ui_register_have_account">Already have an account? Sign in</string>
+    <string name="feature_auth_ui_register_error_email">Enter a valid email address.</string>
+    <string name="feature_auth_ui_register_error_password_mismatch">Passwords don\'t match.</string>
+    <string name="feature_auth_ui_register_error_currency">Choose a currency from the list.</string>
+    <string name="feature_auth_ui_register_error_email_taken">An account with this email already exists. Sign in instead.</string>
+    <string name="feature_auth_ui_register_error_password_rejected">The server didn\'t accept this password. Choose a stronger one.</string>
+    <string name="feature_auth_ui_register_error_disabled">This server doesn\'t allow new accounts. Ask its administrator to create one for you.</string>
+    <string name="feature_auth_ui_register_error_rate_limited">Too many new accounts from this network. Try again in an hour.</string>
+
+    <!-- Two-factor -->
+    <string name="feature_auth_ui_2fa_title">Enter your code</string>
+    <string name="feature_auth_ui_2fa_body">Open your authenticator app and enter the 6-digit code for Securo.</string>
+    <string name="feature_auth_ui_2fa_code">6-digit code</string>
+    <string name="feature_auth_ui_2fa_verify">Verify</string>
+    <string name="feature_auth_ui_2fa_back">Back to sign in</string>
+
+    <!-- App lock offer -->
+    <string name="feature_auth_ui_fingerprint_title">Use your fingerprint to stay signed in?</string>
+    <string name="feature_auth_ui_fingerprint_body">Your session ends after a while. Instead of typing your password again, confirm with your fingerprint, face or screen lock. Your password stays encrypted on this device and only opens with that confirmation.</string>
+    <string name="feature_auth_ui_fingerprint_enable">Use fingerprint</string>
+    <string name="feature_auth_ui_fingerprint_skip">Not now</string>
+    <string name="feature_auth_ui_fingerprint_prompt_title">Use fingerprint</string>
+    <string name="feature_auth_ui_fingerprint_prompt_subtitle">Confirm it\'s you to keep your password for signing back in</string>
+
+    <!-- Unlock -->
+    <string name="feature_auth_ui_expired_title">Your session expired</string>
+    <string name="feature_auth_ui_expired_body">Confirm it\'s you with your fingerprint, face or screen lock to continue where you left off.</string>
+    <string name="feature_auth_ui_expired_continue">Continue</string>
+    <string name="feature_auth_ui_expired_password">Sign in with password</string>
+    <string name="feature_auth_ui_expired_prompt_title">Continue in Securo</string>
+
+    <!-- Notices -->
+    <string name="feature_auth_ui_notice_expired">For your security, you were signed out after a while. Sign in again to continue.</string>
+    <string name="feature_auth_ui_notice_key_invalidated">A fingerprint or face was added to this device, so you were signed out for your security. Sign in again.</string>
+
+    <!-- Errors -->
+    <string name="feature_auth_ui_error_credentials">Wrong email or password.</string>
+    <string name="feature_auth_ui_error_code">That code didn\'t work. Check your authenticator app and try again.</string>
+    <string name="feature_auth_ui_error_code_expired">The code step timed out after 5 minutes. Sign in again.</string>
+    <string name="feature_auth_ui_error_unsupported_2fa">Your account uses a second factor this app doesn\'t support yet. Sign in on the web.</string>
+    <string name="feature_auth_ui_error_sso_only">This server only allows single sign-on, which the app doesn\'t support yet.</string>
+    <string name="feature_auth_ui_error_rate_limited">Too many attempts. Wait a minute and try again.</string>
+    <string name="feature_auth_ui_error_no_server">No server is set up. Connect to your server first.</string>
+    <string name="feature_auth_ui_error_unreachable">Can\'t reach your server. Check your connection and that the server is running.</string>
+    <string name="feature_auth_ui_error_timeout">Your server took too long to answer. Try again.</string>
+    <string name="feature_auth_ui_error_untrusted_certificate">Android no longer trusts your server\'s certificate. It may have expired, or its CA certificate was removed from this device.</string>
+    <string name="feature_auth_ui_error_server">Your server returned an error. Try again later.</string>
+    <string name="feature_auth_ui_error_secure_storage">Your session couldn\'t be stored securely on this device. Try again.</string>
+    <string name="feature_auth_ui_error_fingerprint">Couldn\'t confirm it\'s you. Try again.</string>
+</resources>

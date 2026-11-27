@@ -1,0 +1,151 @@
+package com.usesecuro.feature.dashboard.ui
+
+import com.usesecuro.core.common.time.DayClock
+import com.usesecuro.core.common.time.MonthClock
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.usesecuro.core.common.network.Dispatcher
+import com.usesecuro.core.common.network.SecuroDispatchers.Default
+import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
+import com.usesecuro.feature.budgets.repositoryapi.BudgetsRepository
+import com.usesecuro.feature.budgets.repositoryapi.summary
+import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
+import com.usesecuro.feature.dashboard.repositoryapi.DashboardRepository
+import com.usesecuro.feature.transactions.repositoryapi.TransactionsRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+
+internal data class DashboardUiState(
+    val month: LocalDate,
+    /** The month shown is the current one, so there is no "next". */
+    val isCurrentMonth: Boolean = true,
+    /** `null` until a copy of this month exists on the device. */
+    val presentation: DashboardPresentation? = null,
+    val isRefreshing: Boolean = false,
+    val error: DashboardError? = null,
+    /** The current month: the last one that can be shown. */
+    val latestMonth: LocalDate = month,
+    /** The month's budgets added up; `null` without budgets. */
+    val budgets: BudgetSummary? = null,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@HiltViewModel
+internal class DashboardViewModel @Inject constructor(
+    private val repository: DashboardRepository,
+    private val budgetsRepository: BudgetsRepository,
+    transactionsRepository: TransactionsRepository,
+    @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
+    private val dayClock: DayClock,
+    private val clock: MonthClock,
+) : ViewModel() {
+
+    private fun currentMonth(): LocalDate = clock.currentMonth()
+
+    private val month = MutableStateFlow(currentMonth())
+    private val refresh = MutableStateFlow(RefreshState())
+    private var refreshJob: Job? = null
+
+    val uiState: StateFlow<DashboardUiState> = combine(
+        month,
+        // Mapping to the presentation happens here, once per new snapshot, off the draw path.
+        month.flatMapLatest { repository.observe(it) }
+            .map { it?.toPresentation(today = dayClock.today()) }.flowOn(defaultDispatcher),
+        refresh,
+        month.flatMapLatest { budgetsRepository.observeMonth(it) }
+            .map { budgetMonth ->
+                budgetMonth.month to budgetMonth.summary().takeIf { it.budgetCount > 0 }
+            }
+            .flowOn(defaultDispatcher),
+    ) { month, presentation, refresh, (budgetMonth, budgets) ->
+        DashboardUiState(
+            month = month,
+            isCurrentMonth = month >= currentMonth(),
+            latestMonth = currentMonth(),
+            presentation = presentation?.takeIf { it.month == month },
+            isRefreshing = refresh.isRefreshing,
+            error = refresh.error,
+            budgets = budgets.takeIf { budgetMonth == month },
+        )
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5_000),
+        DashboardUiState(month = month.value)
+    )
+
+    init {
+        refresh(showProgress = false)
+        // A transaction added, edited or deleted reached Securo: its totals changed. Quietly, and
+        // even if a refresh started before the change was sent (it would bring the old figures).
+        viewModelScope.launch {
+            transactionsRepository.serverChanges.collect {
+                refreshJob?.cancel()
+                refresh(showProgress = false)
+            }
+        }
+    }
+
+    fun previousMonth() = selectMonth(month.value.minus(DatePeriod(months = 1)))
+
+    fun nextMonth() = selectMonth(month.value.plus(DatePeriod(months = 1)))
+
+    /** Shows [target] (never past the current month): the saved copy at once, updated quietly. */
+    fun selectMonth(target: LocalDate) {
+        val first = LocalDate(target.year, target.month, 1)
+        if (first == month.value || first > currentMonth()) return
+        month.value = first
+        refreshJob?.cancel()
+        refresh.value = RefreshState()
+        refresh(showProgress = false)
+    }
+
+    /**
+     * Downloads the shown month. Only a pull shows the progress indicator; opening the screen or
+     * changing month refreshes quietly behind the saved copy.
+     */
+    fun refresh(showProgress: Boolean = false) {
+        if (refreshJob?.isActive == true) return
+        val target = month.value
+        refresh.update { it.copy(isRefreshing = showProgress, error = null) }
+        // The budgets card has its own figures; they update alongside, quietly.
+        viewModelScope.launch { budgetsRepository.refresh(target) }
+        refreshJob = viewModelScope.launch {
+            val error = repository.refresh(target)
+            // A month change meanwhile makes this result stale.
+            if (month.value == target) refresh.value = RefreshState(error = error)
+        }
+    }
+
+    fun dismissError() = refresh.update { it.copy(error = null) }
+
+    private val _view = MutableStateFlow(DashboardView.STATS)
+
+    /** Stats or Calendar; kept while the Dashboard is (it's retained across sections). */
+    val view: StateFlow<DashboardView> = _view
+
+    fun selectView(view: DashboardView) {
+        _view.value = view
+    }
+
+    private data class RefreshState(
+        val isRefreshing: Boolean = false,
+        val error: DashboardError? = null
+    )
+}

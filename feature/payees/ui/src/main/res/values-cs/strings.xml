@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Příjemci</string>
+    <string name="feature_payees_ui_add">Přidat příjemce</string>
+    <string name="feature_payees_ui_search">Hledat příjemce</string>
+    <string name="feature_payees_ui_clear_search">Vymazat hledání</string>
+    <string name="feature_payees_ui_filter_all">Vše</string>
+    <string name="feature_payees_ui_favorites">Oblíbení</string>
+    <string name="feature_payees_ui_people">Lidé</string>
+    <string name="feature_payees_ui_companies">Firmy</string>
+    <string name="feature_payees_ui_sort">Řadit podle</string>
+    <string name="feature_payees_ui_sort_name">Název</string>
+    <string name="feature_payees_ui_sort_transactions">Nejvíce transakcí</string>
+    <string name="feature_payees_ui_empty">Zatím žádní příjemci. Objeví se, když budete kategorizovat transakce, nebo nějakého přidejte.</string>
+    <string name="feature_payees_ui_no_match">Žádný příjemce neodpovídá.</string>
+    <string name="feature_payees_ui_search_no_match">Žádný příjemce neodpovídá „%1$s“.</string>
+    <string name="feature_payees_ui_favorite">Přidat do oblíbených</string>
+    <string name="feature_payees_ui_unfavorite">Odebrat z oblíbených</string>
+    <string name="feature_payees_ui_select">Vybrat</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">Vybráno: %1$d</item>
+        <item quantity="few">Vybráno: %1$d</item>
+        <item quantity="many">Vybráno: %1$d</item>
+        <item quantity="other">Vybráno: %1$d</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transakce</item>
+        <item quantity="few">%1$d transakce</item>
+        <item quantity="many">%1$d transakcí</item>
+        <item quantity="other">%1$d transakcí</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d příjemce</item>
+        <item quantity="few">%1$d příjemci</item>
+        <item quantity="many">%1$d příjemců</item>
+        <item quantity="other">%1$d příjemců</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Sloučit</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Sloučit %1$d příjemce</item>
+        <item quantity="few">Sloučit %1$d příjemce</item>
+        <item quantity="many">Sloučit %1$d příjemců</item>
+        <item quantity="other">Sloučit %1$d příjemců</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Všechny transakce ostatních přejdou k příjemci, kterého ponecháte, a ostatní se smažou.</string>
+    <string name="feature_payees_ui_merge_keep">Ponechat</string>
+    <string name="feature_payees_ui_merge_into">Sloučit do: %1$s</string>
+    <string name="feature_payees_ui_merged">Sloučeno: %1$s · přesunuto %2$s</string>
+    <string name="feature_payees_ui_delete">Smazat</string>
+    <string name="feature_payees_ui_cancel">Zrušit</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Smazat příjemce?</item>
+        <item quantity="few">Smazat %1$d příjemce?</item>
+        <item quantity="many">Smazat %1$d příjemců?</item>
+        <item quantity="other">Smazat %1$d příjemců?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Jejich transakce zůstanou, bez příjemce. Příjemce s fakturami nelze smazat: místo toho je slučte.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Příjemce smazán</item>
+        <item quantity="few">Smazáni %1$d příjemci</item>
+        <item quantity="many">Smazáno %1$d příjemců</item>
+        <item quantity="other">Smazáno %1$d příjemců</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Osoba</string>
+    <string name="feature_payees_ui_type_company">Firma</string>
+    <string name="feature_payees_ui_type_unknown">Neuvedeno</string>
+    <string name="feature_payees_ui_edit">Upravit</string>
+    <string name="feature_payees_ui_from_sync">Ze synchronizace banky</string>
+    <string name="feature_payees_ui_from_import">Z importu</string>
+    <string name="feature_payees_ui_spent">Utraceno</string>
+    <string name="feature_payees_ui_received">Přijato</string>
+    <string name="feature_payees_ui_transactions">Transakce</string>
+    <string name="feature_payees_ui_last">Poslední transakce</string>
+    <string name="feature_payees_ui_top_category">Nejčastější kategorie</string>
+    <string name="feature_payees_ui_recent">Nedávné transakce</string>
+    <string name="feature_payees_ui_needs_connection">Součty a nedávné transakce vyžadují připojení k vašemu serveru.</string>
+    <string name="feature_payees_ui_loading">Načítání…</string>
+    <string name="feature_payees_ui_no_transactions">S tímto příjemcem zatím nejsou žádné transakce.</string>
+    <string name="feature_payees_ui_notes">Poznámky</string>
+    <string name="feature_payees_ui_new_title">Nový příjemce</string>
+    <string name="feature_payees_ui_edit_title">Upravit příjemce</string>
+    <string name="feature_payees_ui_name">Název</string>
+    <string name="feature_payees_ui_error_name">Zadejte název</string>
+    <string name="feature_payees_ui_type">Typ</string>
+    <string name="feature_payees_ui_save">Uložit</string>
+    <string name="feature_payees_ui_error_offline">Nelze se spojit se serverem. Změny příjemců vyžadují připojení.</string>
+    <string name="feature_payees_ui_error_certificate">Certifikát vašeho serveru není důvěryhodný.</string>
+    <string name="feature_payees_ui_error_read_only">Vaše role nemůže měnit příjemce.</string>
+    <string name="feature_payees_ui_error_invoices">Má faktury, proto ho Securo ponechalo. Místo toho ho slučte s jiným příjemcem.</string>
+    <string name="feature_payees_ui_error_duplicate">Příjemce s tímto názvem už existuje</string>
+    <string name="feature_payees_ui_error_server">Server nemohl změnu uložit. Zkuste to později.</string>
+</resources>

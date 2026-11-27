@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">Áttekintés</string>
+    <string name="app_nav_accounts">Számlák</string>
+    <string name="app_nav_budgets">Költségkeretek</string>
+    <string name="app_nav_setup">Kezelés</string>
+    <string name="app_nav_preferences">Beállítások</string>
+    <string name="app_offline_banner">Nincs kapcsolat. A mentett adatokat látod.</string>
+    <string name="app_accounts_hub_accounts">Számlák</string>
+    <string name="app_accounts_hub_transactions">Tranzakciók</string>
+    <string name="app_hub_coming_soon">Hamarosan</string>
+    <string name="app_hub_group_analysis">Elemzés</string>
+    <string name="app_hub_group_planning">Tervezés</string>
+    <string name="app_hub_group_organize">Rendszerezés</string>
+    <string name="app_hub_group_business">Üzlet</string>
+    <string name="app_hub_reports">Jelentések</string>
+    <string name="app_hub_reports_body">Nettó vagyon, bevételek és kiadások, pénzforgalom</string>
+    <string name="app_hub_assets">Eszközök</string>
+    <string name="app_hub_assets_body">Ingatlan, járművek és befektetések időben</string>
+    <string name="app_hub_goals">Célok</string>
+    <string name="app_hub_goals_body">Megtakarítási célok és haladás</string>
+    <string name="app_hub_recurring">Ismétlődő</string>
+    <string name="app_hub_recurring_body">Ismétlődő számlák és bevételek</string>
+    <string name="app_hub_categories">Kategóriák</string>
+    <string name="app_hub_categories_body">Nevek, színek és csoportok a kiadásaidhoz</string>
+    <string name="app_hub_payees">Partnerek</string>
+    <string name="app_hub_payees_body">Személyek és cégek, akiknek fizetsz</string>
+    <string name="app_hub_groups">Csoportok</string>
+    <string name="app_hub_groups_body">Közös kiadások, és ki mennyivel tartozik</string>
+    <string name="app_hub_rules">Szabályok</string>
+    <string name="app_hub_rules_body">Automatikus kategóriák és leírások</string>
+    <string name="app_hub_import">Importálás</string>
+    <string name="app_hub_import_body">Bankszámlakivonatok: CSV, OFX, QIF, CAMT</string>
+    <string name="app_hub_connections">Bankkapcsolatok</string>
+    <string name="app_hub_connections_body">Bankok, amelyek szinkronizálják a számlákat és tranzakciókat</string>
+    <string name="app_hub_invoices">Számlázás</string>
+    <string name="app_hub_invoices_body">Számlázz ügyfeleknek, kövesd a kintlévőségeket és a fizetendő számlákat</string>
+    <string name="app_accounts_hub_search">Tranzakciók keresése</string>
+</resources>

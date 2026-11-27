@@ -1,0 +1,33 @@
+package com.usesecuro.feature.settings.ui.navigation
+
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.settings.navigation.LicensesKey
+import com.usesecuro.feature.settings.navigation.PrivacyInfoKey
+import com.usesecuro.feature.settings.navigation.SettingsKey
+import com.usesecuro.feature.settings.navigation.TwoFactorKey
+import com.usesecuro.feature.settings.ui.PrivacyInfoScreen
+import com.usesecuro.feature.settings.ui.SettingsRoute
+import com.usesecuro.feature.settings.ui.twofactor.TwoFactorRoute
+import com.usesecuro.feature.workspaces.navigation.WorkspacesKey
+
+/**
+ * Registers the settings screens. `LicensesKey` is registered by the app, which generates the
+ * licenses list at build time (`LicensesScreen` with its content).
+ */
+internal fun EntryProviderScope<NavKey>.settingsEntry(
+    navigate: (NavKey) -> Unit,
+    back: () -> Unit,
+) {
+    entry<SettingsKey> {
+        SettingsRoute(
+            onBack = back,
+            onOpenPrivacy = { navigate(PrivacyInfoKey) },
+            onOpenLicenses = { navigate(LicensesKey) },
+            onOpenWorkspaces = { navigate(WorkspacesKey) },
+            onOpenTwoFactor = { navigate(TwoFactorKey) },
+        )
+    }
+    entry<PrivacyInfoKey> { PrivacyInfoScreen(onBack = back) }
+    entry<TwoFactorKey> { TwoFactorRoute(onBack = back) }
+}

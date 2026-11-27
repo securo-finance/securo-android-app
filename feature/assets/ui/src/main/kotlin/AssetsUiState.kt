@@ -1,0 +1,114 @@
+package com.usesecuro.feature.assets.ui
+
+import com.usesecuro.core.common.unit.PERCENT_WHOLE
+import com.usesecuro.core.common.unit.RATIO_SCALE
+import androidx.compose.runtime.Immutable
+import com.usesecuro.core.model.CurrencyCode
+import com.usesecuro.core.model.Money
+import com.usesecuro.feature.assets.repositoryapi.Asset
+import com.usesecuro.feature.assets.repositoryapi.AssetGroup
+import com.usesecuro.feature.assets.repositoryapi.AssetsError
+import com.usesecuro.feature.assets.repositoryapi.GrowthFrequency
+import com.usesecuro.feature.assets.repositoryapi.GrowthRule
+import com.usesecuro.feature.assets.repositoryapi.GrowthType
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
+import java.math.BigDecimal
+import java.math.MathContext
+import java.math.RoundingMode
+
+internal data class AssetsUiState(
+    val holdings: Holdings? = null,
+    /** The portfolio chart's data, once downloaded (online). */
+    val portfolio: com.usesecuro.feature.assets.repositoryapi.PortfolioTrend? = null,
+    val groups: List<AssetGroup> = emptyList(),
+    val showArchived: Boolean = false,
+    val isRefreshing: Boolean = false,
+    /** "Refresh all prices" is running (its own spinner, not the pull-to-refresh one). */
+    val refreshingAllPrices: Boolean = false,
+    /** The last bulk re-quote's result, shown once as a message. */
+    val priceRefresh: com.usesecuro.feature.assets.repositoryapi.PriceRefreshResult? = null,
+    val error: AssetsError? = null,
+    /** Today, for flagging a synced holding whose provider stopped updating (Securo 0.22). */
+    val today: LocalDate? = null,
+)
+
+/** The web's holdings layout: wallets (with totals), then ungrouped, sold and archived holdings. */
+@Immutable
+internal data class Holdings(
+    /** Active holdings (not sold or archived), in the primary currency. */
+    val total: Money,
+    val activeCount: Int,
+    val wallets: List<WalletSection>,
+    val ungrouped: List<Asset>,
+    val sold: List<Asset>,
+    /** Empty unless archived holdings are shown. */
+    val archived: List<Asset>,
+    /** Each active holding's share of [total] (0 to 1), like the web's "Portfolio %". */
+    val shares: Map<String, Double> = emptyMap(),
+) {
+    val isEmpty: Boolean get() = wallets.isEmpty() && ungrouped.isEmpty() && sold.isEmpty() && archived.isEmpty()
+}
+
+@Immutable
+internal data class WalletSection(val group: AssetGroup, val assets: List<Asset>, val total: Money)
+
+internal fun buildHoldings(assets: List<Asset>, groups: List<AssetGroup>, primary: CurrencyCode, showArchived: Boolean): Holdings {
+    fun total(items: List<Asset>) = Money(
+        items.filter { !it.isSold && !it.isArchived }
+            .mapNotNull { it.currentValuePrimary?.amount }
+            .fold(BigDecimal.ZERO, BigDecimal::add)
+            .setScale(2, RoundingMode.HALF_EVEN),
+        primary,
+    )
+    val archived = assets.filter { it.isArchived }
+    val sold = assets.filter { it.isSold && !it.isArchived }
+    val active = assets.filter { !it.isSold && !it.isArchived }
+    val groupIds = groups.map { it.id }.toSet()
+    return Holdings(
+        total = total(active),
+        activeCount = active.size,
+        wallets = groups.map { group ->
+            val inWallet = active.filter { it.groupId == group.id }
+            WalletSection(group, inWallet, total(inWallet))
+        },
+        ungrouped = active.filter { it.groupId == null || it.groupId !in groupIds },
+        sold = sold,
+        archived = if (showArchived) archived else emptyList(),
+        shares = total(active).amount.takeIf { it.signum() > 0 }?.let { sum ->
+            active.mapNotNull { asset -> asset.currentValuePrimary?.amount?.let { asset.id to it.divide(sum, RATIO_SCALE, RoundingMode.HALF_EVEN).toDouble() } }.toMap()
+        }.orEmpty(),
+    )
+}
+
+/**
+ * What a growth rule makes of [base] by [today], for the form's preview: compounded for a percentage,
+ * added for an amount, once per whole period since [GrowthRule.startDate] (or [from]).
+ */
+internal fun projectGrowth(base: BigDecimal, rule: GrowthRule, from: LocalDate, today: LocalDate): BigDecimal {
+    val start = rule.startDate ?: from
+    var periods = 0
+    var next = start.step(rule.frequency)
+    while (next <= today && periods < MAX_PERIODS) {
+        periods++
+        next = next.step(rule.frequency)
+    }
+    val result = when (rule.type) {
+        GrowthType.PERCENTAGE -> base.multiply(
+            (BigDecimal.ONE + rule.rate.divide(BigDecimal(PERCENT_WHOLE), MathContext.DECIMAL64)).pow(periods, MathContext.DECIMAL64),
+            MathContext.DECIMAL64,
+        )
+        GrowthType.ABSOLUTE -> base + rule.rate.multiply(BigDecimal(periods))
+    }
+    return result.setScale(2, RoundingMode.HALF_EVEN)
+}
+
+private const val MAX_PERIODS = 20_000
+
+private fun LocalDate.step(frequency: GrowthFrequency): LocalDate = when (frequency) {
+    GrowthFrequency.DAILY -> plus(DatePeriod(days = 1))
+    GrowthFrequency.WEEKLY -> plus(DatePeriod(days = 7))
+    GrowthFrequency.MONTHLY -> plus(DatePeriod(months = 1))
+    GrowthFrequency.YEARLY -> plus(DatePeriod(years = 1))
+}

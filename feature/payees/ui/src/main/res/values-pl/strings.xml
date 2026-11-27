@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Odbiorcy</string>
+    <string name="feature_payees_ui_add">Dodaj odbiorcę</string>
+    <string name="feature_payees_ui_search">Szukaj odbiorców</string>
+    <string name="feature_payees_ui_clear_search">Wyczyść wyszukiwanie</string>
+    <string name="feature_payees_ui_filter_all">Wszystkie</string>
+    <string name="feature_payees_ui_favorites">Ulubieni</string>
+    <string name="feature_payees_ui_people">Osoby</string>
+    <string name="feature_payees_ui_companies">Firmy</string>
+    <string name="feature_payees_ui_sort">Sortuj według</string>
+    <string name="feature_payees_ui_sort_name">Nazwa</string>
+    <string name="feature_payees_ui_sort_transactions">Najwięcej transakcji</string>
+    <string name="feature_payees_ui_empty">Nie ma jeszcze odbiorców. Pojawią się, gdy będziesz kategoryzować transakcje, albo dodaj ich sam.</string>
+    <string name="feature_payees_ui_no_match">Brak pasujących odbiorców.</string>
+    <string name="feature_payees_ui_search_no_match">Żaden odbiorca nie pasuje do „%1$s”.</string>
+    <string name="feature_payees_ui_favorite">Dodaj do ulubionych</string>
+    <string name="feature_payees_ui_unfavorite">Usuń z ulubionych</string>
+    <string name="feature_payees_ui_select">Zaznacz</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">Zaznaczono %1$d</item>
+        <item quantity="few">Zaznaczono %1$d</item>
+        <item quantity="many">Zaznaczono %1$d</item>
+        <item quantity="other">Zaznaczono %1$d</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transakcja</item>
+        <item quantity="few">%1$d transakcje</item>
+        <item quantity="many">%1$d transakcji</item>
+        <item quantity="other">%1$d transakcji</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d odbiorca</item>
+        <item quantity="few">%1$d odbiorców</item>
+        <item quantity="many">%1$d odbiorców</item>
+        <item quantity="other">%1$d odbiorcy</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Scal</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Scal %1$d odbiorcę</item>
+        <item quantity="few">Scal %1$d odbiorców</item>
+        <item quantity="many">Scal %1$d odbiorców</item>
+        <item quantity="other">Scal %1$d odbiorcy</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Wszystkie transakcje pozostałych przejdą do zachowanego odbiorcy, a pozostali zostaną usunięci.</string>
+    <string name="feature_payees_ui_merge_keep">Zachowaj</string>
+    <string name="feature_payees_ui_merge_into">Scal w: %1$s</string>
+    <string name="feature_payees_ui_merged">Scalono w: %1$s · przeniesiono %2$s</string>
+    <string name="feature_payees_ui_delete">Usuń</string>
+    <string name="feature_payees_ui_cancel">Anuluj</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Usunąć odbiorcę?</item>
+        <item quantity="few">Usunąć %1$d odbiorców?</item>
+        <item quantity="many">Usunąć %1$d odbiorców?</item>
+        <item quantity="other">Usunąć %1$d odbiorcy?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">Ich transakcje zostaną, bez odbiorcy. Odbiorców z fakturami nie można usunąć: zamiast tego je scal.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">Usunięto odbiorcę</item>
+        <item quantity="few">Usunięto %1$d odbiorców</item>
+        <item quantity="many">Usunięto %1$d odbiorców</item>
+        <item quantity="other">Usunięto %1$d odbiorcy</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Osoba</string>
+    <string name="feature_payees_ui_type_company">Firma</string>
+    <string name="feature_payees_ui_type_unknown">Nie określono</string>
+    <string name="feature_payees_ui_edit">Edytuj</string>
+    <string name="feature_payees_ui_from_sync">Z synchronizacji z bankiem</string>
+    <string name="feature_payees_ui_from_import">Z importu</string>
+    <string name="feature_payees_ui_spent">Wydano</string>
+    <string name="feature_payees_ui_received">Otrzymano</string>
+    <string name="feature_payees_ui_transactions">Transakcje</string>
+    <string name="feature_payees_ui_last">Ostatnia transakcja</string>
+    <string name="feature_payees_ui_top_category">Najczęstsza kategoria</string>
+    <string name="feature_payees_ui_recent">Ostatnie transakcje</string>
+    <string name="feature_payees_ui_needs_connection">Sumy i ostatnie transakcje wymagają połączenia z serwerem.</string>
+    <string name="feature_payees_ui_loading">Wczytywanie…</string>
+    <string name="feature_payees_ui_no_transactions">Brak transakcji z tym odbiorcą.</string>
+    <string name="feature_payees_ui_notes">Notatki</string>
+    <string name="feature_payees_ui_new_title">Nowy odbiorca</string>
+    <string name="feature_payees_ui_edit_title">Edytuj odbiorcę</string>
+    <string name="feature_payees_ui_name">Nazwa</string>
+    <string name="feature_payees_ui_error_name">Wpisz nazwę</string>
+    <string name="feature_payees_ui_type">Typ</string>
+    <string name="feature_payees_ui_save">Zapisz</string>
+    <string name="feature_payees_ui_error_offline">Brak połączenia z serwerem. Zmiany odbiorców wymagają połączenia.</string>
+    <string name="feature_payees_ui_error_certificate">Certyfikat serwera nie jest zaufany.</string>
+    <string name="feature_payees_ui_error_read_only">Twoja rola nie pozwala zmieniać odbiorców.</string>
+    <string name="feature_payees_ui_error_invoices">Ma faktury, więc Securo go zachowało. Zamiast tego scal go z innym odbiorcą.</string>
+    <string name="feature_payees_ui_error_duplicate">Odbiorca o tej nazwie już istnieje</string>
+    <string name="feature_payees_ui_error_server">Serwer nie mógł zapisać zmiany. Spróbuj ponownie później.</string>
+</resources>

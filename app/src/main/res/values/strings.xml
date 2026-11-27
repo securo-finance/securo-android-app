@@ -1,0 +1,42 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">Dashboard</string>
+    <string name="app_nav_accounts">Accounts</string>
+    <string name="app_nav_budgets">Budgets</string>
+    <string name="app_nav_setup">Setup</string>
+    <!-- Kept for when Preferences returns to the bar (TopLevelDestination.PREFERENCES). -->
+    <string name="app_nav_preferences" tools:ignore="UnusedResources">Preferences</string>
+    <string name="app_offline_banner">You\'re offline. Showing saved data.</string>
+
+    <string name="app_accounts_hub_accounts">Accounts</string>
+    <string name="app_accounts_hub_transactions">Transactions</string>
+
+    <string name="app_hub_coming_soon">Coming soon</string>
+    <string name="app_hub_group_analysis">Analysis</string>
+    <string name="app_hub_group_planning">Planning</string>
+    <string name="app_hub_group_organize">Organize</string>
+    <string name="app_hub_group_business">Business</string>
+    <string name="app_hub_reports">Reports</string>
+    <string name="app_hub_reports_body">Net worth, income vs expenses and cash flow</string>
+    <string name="app_hub_assets">Assets</string>
+    <string name="app_hub_assets_body">Property, vehicles and investments over time</string>
+    <string name="app_hub_goals">Goals</string>
+    <string name="app_hub_goals_body">Savings targets and progress</string>
+    <string name="app_hub_recurring">Recurring</string>
+    <string name="app_hub_recurring_body">Bills and income that repeat</string>
+    <string name="app_hub_categories">Categories</string>
+    <string name="app_hub_categories_body">Names, colors and groups for your spending</string>
+    <string name="app_hub_payees">Payees</string>
+    <string name="app_hub_payees_body">People and companies you pay</string>
+    <string name="app_hub_groups">Groups</string>
+    <string name="app_hub_groups_body">Shared expenses and who owes what</string>
+    <string name="app_hub_rules">Rules</string>
+    <string name="app_hub_rules_body">Automatic categories and descriptions</string>
+    <string name="app_hub_import">Import</string>
+    <string name="app_hub_import_body">Bank statements: CSV, OFX, QIF, CAMT</string>
+    <string name="app_hub_connections">Bank connections</string>
+    <string name="app_hub_connections_body">Banks that sync accounts and transactions</string>
+    <string name="app_hub_invoices">Invoices</string>
+    <string name="app_hub_invoices_body">Bill clients, track what\'s owed and bills to pay</string>
+    <string name="app_accounts_hub_search">Search transactions</string>
+</resources>

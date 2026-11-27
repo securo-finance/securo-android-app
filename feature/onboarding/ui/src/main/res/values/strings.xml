@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Server step -->
+    <string name="feature_onboarding_ui_server_title">Connect to your Securo server</string>
+    <string name="feature_onboarding_ui_server_body">Securo runs on a server you control. Enter its address to continue.</string>
+    <string name="feature_onboarding_ui_server_label">Server address</string>
+    <string name="feature_onboarding_ui_import_cert_text_btn">Do you have a custom certificate?</string>
+    <string name="feature_onboarding_ui_server_placeholder">https://yourhost.com</string>
+    <string name="feature_onboarding_ui_server_hint">Your custom ip address or domain.</string>
+    <string name="feature_onboarding_ui_connect">Connect</string>
+    <string name="feature_onboarding_ui_error_url_empty">Enter your server\'s address.</string>
+    <string name="feature_onboarding_ui_error_url_malformed">This doesn\'t look like a valid address.</string>
+    <string name="feature_onboarding_ui_error_url_insecure">For your security, only https:// addresses are allowed.</string>
+    <string name="feature_onboarding_ui_error_url_scheme">Use an https:// address.</string>
+    <string name="feature_onboarding_ui_error_url_credentials">Remove the username and password from the address.</string>
+    <string name="feature_onboarding_ui_error_url_query">Remove everything after ? or # from the address.</string>
+    <string name="feature_onboarding_ui_certificate_cancel">Cancel</string>
+
+    <!-- Client certificate (mutual TLS), as in the Immich app -->
+    <string name="feature_onboarding_ui_client_cert_title">Client certificate (optional)</string>
+    <string name="feature_onboarding_ui_client_cert_subtitle">Only needed if your server is behind a proxy that asks for a client certificate. Choose one installed on this device, or import a PKCS#12 file (.p12, .pfx).</string>
+    <string name="feature_onboarding_ui_client_cert_current_system">Using %1$s from this device.</string>
+    <string name="feature_onboarding_ui_client_cert_current_imported">Using imported certificate %1$s.</string>
+    <string name="feature_onboarding_ui_client_cert_choose">From device</string>
+    <string name="feature_onboarding_ui_client_cert_import">Import file</string>
+    <string name="feature_onboarding_ui_client_cert_remove">Remove certificate</string>
+    <string name="feature_onboarding_ui_client_cert_password_title">Certificate password</string>
+    <string name="feature_onboarding_ui_client_cert_password_label">Password for this file</string>
+    <string name="feature_onboarding_ui_client_cert_password_confirm">Import</string>
+    <string name="feature_onboarding_ui_client_cert_imported">Client certificate ready.</string>
+    <string name="feature_onboarding_ui_client_cert_removed">Client certificate removed.</string>
+    <string name="feature_onboarding_ui_client_cert_invalid">Invalid certificate file or wrong password.</string>
+    <string name="feature_onboarding_ui_client_cert_unavailable">Securo couldn\'t access that certificate. Choose it again.</string>
+
+    <!-- Progress -->
+
+    <!-- First-run setup -->
+    <string name="feature_onboarding_ui_setup_title">Create the first account</string>
+    <string name="feature_onboarding_ui_setup_body">This server has no accounts yet. The account you create now will be its administrator.</string>
+    <string name="feature_onboarding_ui_setup_name">Name</string>
+    <string name="feature_onboarding_ui_setup_email">Email</string>
+    <string name="feature_onboarding_ui_setup_password">Password</string>
+    <string name="feature_onboarding_ui_setup_password_hint">At least 8 characters.</string>
+    <string name="feature_onboarding_ui_setup_confirm_password">Confirm password</string>
+    <string name="feature_onboarding_ui_setup_currency">Primary currency</string>
+    <string name="feature_onboarding_ui_setup_currency_hint">3-letter code, like USD, EUR or BRL.</string>
+    <string name="feature_onboarding_ui_setup_submit">Create account</string>
+    <string name="feature_onboarding_ui_setup_error_email">Enter a valid email address.</string>
+    <string name="feature_onboarding_ui_setup_error_password_mismatch">Passwords don\'t match.</string>
+    <string name="feature_onboarding_ui_setup_error_currency">Enter a valid currency code.</string>
+    <string name="feature_onboarding_ui_setup_rejected">The server didn\'t accept these details. Check them and try again.</string>
+
+    <!-- Failures -->
+    <string name="feature_onboarding_ui_try_again">Try again</string>
+    <string name="feature_onboarding_ui_open_security_settings">Open security settings</string>
+    <string name="feature_onboarding_ui_error_unreachable_title">Can\'t reach the server</string>
+    <string name="feature_onboarding_ui_error_unknown_host">No server was found at this address. Check it for typos.</string>
+    <string name="feature_onboarding_ui_error_unreachable">The server didn\'t answer. Make sure it\'s running and reachable from this network. If it sits behind a proxy that asks for a client certificate, add one below the address field.</string>
+    <string name="feature_onboarding_ui_error_timeout">The server took too long to answer. Try again in a moment.</string>
+    <string name="feature_onboarding_ui_error_untrusted_title">Android doesn\'t trust this server</string>
+    <string name="feature_onboarding_ui_error_untrusted">The server\'s certificate isn\'t from an authority Android trusts. If you use a self-signed certificate or your own CA, install its CA certificate on this device (Settings › Security › Encryption &amp; credentials › Install a certificate › CA certificate), then try again.</string>
+    <string name="feature_onboarding_ui_error_tls_title">Secure connection failed</string>
+    <string name="feature_onboarding_ui_error_tls">A secure connection couldn\'t be set up. Check that the server has HTTPS enabled. If it sits behind a proxy that asks for a client certificate, add one below the address field.</string>
+    <string name="feature_onboarding_ui_error_hostname">The server\'s certificate was issued for a different address. Check the address you entered.</string>
+    <string name="feature_onboarding_ui_error_client_cert_title">A client certificate is needed</string>
+    <string name="feature_onboarding_ui_error_client_cert">The proxy in front of your server asks for a client certificate. Add one below the address field, then connect again.</string>
+    <string name="feature_onboarding_ui_error_server_title">The server had a problem</string>
+    <string name="feature_onboarding_ui_error_server">The server returned an error. Check its logs and try again.</string>
+    <string name="feature_onboarding_ui_error_not_securo_title">This isn\'t a Securo server</string>
+    <string name="feature_onboarding_ui_error_not_securo_body">Something answered at this address, but it doesn\'t speak Securo\'s API. Check the address, including any path such as /securo.</string>
+    <string name="feature_onboarding_ui_error_sso_only_title">Set up this server on the web</string>
+    <string name="feature_onboarding_ui_error_sso_only_body">This server only allows single sign-on, so the first account can\'t be created here. Finish setup in a browser, then connect again.</string>
+</resources>

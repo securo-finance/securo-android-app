@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">Favorecidos</string>
+    <string name="feature_payees_ui_add">Adicionar favorecido</string>
+    <string name="feature_payees_ui_search">Buscar favorecidos</string>
+    <string name="feature_payees_ui_clear_search">Limpar busca</string>
+    <string name="feature_payees_ui_filter_all">Todas</string>
+    <string name="feature_payees_ui_favorites">Favoritos</string>
+    <string name="feature_payees_ui_people">Pessoas</string>
+    <string name="feature_payees_ui_companies">Empresas</string>
+    <string name="feature_payees_ui_sort">Ordenar por</string>
+    <string name="feature_payees_ui_sort_name">Nome</string>
+    <string name="feature_payees_ui_sort_transactions">Mais transações</string>
+    <string name="feature_payees_ui_empty">Nenhum favorecido ainda. Eles aparecem conforme você categoriza transações, ou adicione um.</string>
+    <string name="feature_payees_ui_no_match">Nenhum favorecido encontrado.</string>
+    <string name="feature_payees_ui_search_no_match">Nenhum favorecido corresponde a “%1$s”.</string>
+    <string name="feature_payees_ui_favorite">Adicionar aos favoritos</string>
+    <string name="feature_payees_ui_unfavorite">Remover dos favoritos</string>
+    <string name="feature_payees_ui_select">Selecionar</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="many">%1$d selecionados</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="one">%1$d transação</item>
+        <item quantity="many">%1$d de transações</item>
+        <item quantity="other">%1$d transações</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="one">%1$d favorecido</item>
+        <item quantity="many">%1$d de favorecidos</item>
+        <item quantity="other">%1$d favorecidos</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">Mesclar</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="one">Mesclar %1$d favorecido</item>
+        <item quantity="many">Mesclar %1$d de favorecidos</item>
+        <item quantity="other">Mesclar %1$d favorecidos</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">Todas as transações dos outros passam para o favorecido que você mantiver, e os outros são excluídos.</string>
+    <string name="feature_payees_ui_merge_keep">Manter</string>
+    <string name="feature_payees_ui_merge_into">Mesclar em %1$s</string>
+    <string name="feature_payees_ui_merged">%1$s mesclado · %2$s movidas</string>
+    <string name="feature_payees_ui_delete">Excluir</string>
+    <string name="feature_payees_ui_cancel">Cancelar</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="one">Excluir %1$d favorecido?</item>
+        <item quantity="many">Excluir %1$d de favorecidos?</item>
+        <item quantity="other">Excluir %1$d favorecidos?</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">As transações deles continuam, sem favorecido. Favorecidos com faturas não podem ser excluídos: mescle-os.</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="one">%1$d favorecido excluído</item>
+        <item quantity="many">%1$d de favorecidos excluídos</item>
+        <item quantity="other">%1$d favorecidos excluídos</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">Pessoa</string>
+    <string name="feature_payees_ui_type_company">Empresa</string>
+    <string name="feature_payees_ui_type_unknown">Não informado</string>
+    <string name="feature_payees_ui_edit">Editar</string>
+    <string name="feature_payees_ui_from_sync">Da sincronização bancária</string>
+    <string name="feature_payees_ui_from_import">De uma importação</string>
+    <string name="feature_payees_ui_spent">Gasto</string>
+    <string name="feature_payees_ui_received">Recebido</string>
+    <string name="feature_payees_ui_transactions">Transações</string>
+    <string name="feature_payees_ui_last">Última transação</string>
+    <string name="feature_payees_ui_top_category">Categoria mais usada</string>
+    <string name="feature_payees_ui_recent">Transações recentes</string>
+    <string name="feature_payees_ui_needs_connection">Totais e transações recentes precisam de conexão com seu servidor.</string>
+    <string name="feature_payees_ui_loading">Carregando…</string>
+    <string name="feature_payees_ui_no_transactions">Nenhuma transação com este favorecido ainda.</string>
+    <string name="feature_payees_ui_notes">Observações</string>
+    <string name="feature_payees_ui_new_title">Novo favorecido</string>
+    <string name="feature_payees_ui_edit_title">Editar favorecido</string>
+    <string name="feature_payees_ui_name">Nome</string>
+    <string name="feature_payees_ui_error_name">Digite um nome</string>
+    <string name="feature_payees_ui_type">Tipo</string>
+    <string name="feature_payees_ui_save">Salvar</string>
+    <string name="feature_payees_ui_error_offline">Não foi possível acessar seu servidor. Alterações em favorecidos precisam de conexão.</string>
+    <string name="feature_payees_ui_error_certificate">O certificado do seu servidor não é confiável.</string>
+    <string name="feature_payees_ui_error_read_only">Sua função não permite alterar favorecidos.</string>
+    <string name="feature_payees_ui_error_invoices">Ele tem faturas, então o Securo o manteve. Mescle-o em outro favorecido.</string>
+    <string name="feature_payees_ui_error_duplicate">Já existe um favorecido com esse nome</string>
+    <string name="feature_payees_ui_error_server">Seu servidor não conseguiu salvar a alteração. Tente novamente mais tarde.</string>
+</resources>

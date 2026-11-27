@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">לוח בקרה</string>
+    <string name="feature_dashboard_ui_updated_now">עודכן הרגע</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="one">עודכן לפני %d דקה</item>
+        <item quantity="two">עודכן לפני %d דקות</item>
+        <item quantity="other">עודכן לפני %d דקות</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">עודכן %1$s</string>
+    <string name="feature_dashboard_ui_income">הכנסות</string>
+    <string name="feature_dashboard_ui_expenses">הוצאות</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s לעומת החודש שעבר</string>
+    <string name="feature_dashboard_ui_no_last_month">אין נתונים מהחודש שעבר להשוואה</string>
+    <string name="feature_dashboard_ui_spending_by_category">הוצאות לפי קטגוריה</string>
+    <string name="feature_dashboard_ui_no_spending">אין הוצאות החודש.</string>
+    <string name="feature_dashboard_ui_other">אחר</string>
+    <string name="feature_dashboard_ui_total">סה״כ</string>
+    <string name="feature_dashboard_ui_trend">הכנסות והוצאות, 6 החודשים האחרונים</string>
+    <string name="feature_dashboard_ui_trend_note">החודש הנוכחי כולל גם תנועות ממתינות ועתידיות.</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">הכנסות והוצאות לפי חודש ב-6 החודשים האחרונים</string>
+    <string name="feature_dashboard_ui_upcoming">צפוי החודש</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="one">%d תנועה בלי קטגוריה</item>
+        <item quantity="two">%d תנועות בלי קטגוריה</item>
+        <item quantity="other">%d תנועות בלי קטגוריה</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">אין חיבור לשרת. מוצגים הנתונים האחרונים שנשמרו.</string>
+    <string name="feature_dashboard_ui_error_certificate">אישור האבטחה של השרת אינו מהימן.</string>
+    <string name="feature_dashboard_ui_error_server">השרת לא הצליח לטעון את לוח הבקרה.</string>
+    <string name="feature_dashboard_ui_budgets_title">הוצאות בקטגוריות מתוקצבות</string>
+    <string name="feature_dashboard_ui_budgets_of">מתוך %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">נותרו %1$s</string>
+    <string name="feature_dashboard_ui_budgets_over">חריגה של %1$s</string>
+    <string name="feature_dashboard_ui_budgets_used">נוצלו %1$s</string>
+    <string name="feature_dashboard_ui_budgets_expected">צפוי עד סוף החודש: %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="one">%d בחריגה מהתקציב</item>
+        <item quantity="two">%d בחריגה מהתקציב</item>
+        <item quantity="other">%d בחריגה מהתקציב</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="one">%d קרוב למגבלה</item>
+        <item quantity="two">%d קרובים למגבלה</item>
+        <item quantity="other">%d קרובים למגבלה</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">הוספת תנועה</string>
+    <string name="feature_dashboard_ui_view_calendar">לוח שנה</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">כל הקטגוריות</string>
+    <string name="feature_dashboard_ui_calendar_filters">מסננים</string>
+    <string name="feature_dashboard_ui_calendar_type">סוג</string>
+    <string name="feature_dashboard_ui_calendar_all_types">כל הסוגים</string>
+    <string name="feature_dashboard_ui_calendar_category">קטגוריה</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">הוצאות</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">הכנסות</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">העברות בין החשבונות שלך לא מופיעות כאן.</string>
+    <string name="feature_dashboard_ui_calendar_transactions">החודש</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">הצגת החודש כולו</string>
+    <string name="feature_dashboard_ui_calendar_empty">אין כאן כלום לחודש הזה.</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="one">%1$d תנועה</item>
+        <item quantity="two">%1$d תנועות</item>
+        <item quantity="other">%1$d תנועות</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">פתיחה במסך מלא</string>
+    <string name="feature_dashboard_ui_chart_empty">אין מה להציג לחודש הזה.</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">הקישו על פלח כדי לראות את התנועות שלו.</string>
+    <string name="feature_dashboard_ui_chart_slice_none">אף אחת מהתנועות שלו עדיין לא נמצאת במכשיר.</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="one">%1$d תנועה</item>
+        <item quantity="two">%1$d תנועות</item>
+        <item quantity="other">%1$d תנועות</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">סיכום</string>
+    <string name="feature_dashboard_ui_total_balance">יתרה כוללת</string>
+    <string name="feature_dashboard_ui_savings_rate">שיעור חיסכון</string>
+    <string name="feature_dashboard_ui_by_currency">לפי מטבע: %1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">נטו %1$s, כולל %2$s שחייבים לך</string>
+    <string name="feature_dashboard_ui_net_you_owe">נטו %1$s, עליך לשלם %2$s</string>
+    <string name="feature_dashboard_ui_assets">נכסים</string>
+    <string name="feature_dashboard_ui_spend_projection">בקצב הזה, ההוצאות יגיעו ל-%1$s עד סוף החודש</string>
+    <string name="feature_dashboard_ui_this_month">מעבר לחודש הנוכחי</string>
+    <string name="feature_dashboard_ui_select_all">בחירת הכול</string>
+    <string name="feature_dashboard_ui_delete">מחיקה</string>
+    <string name="feature_dashboard_ui_delete_body">העברה נמחקת יחד עם הצד השני שלה, ותנועה יחד עם העמלה שלה. שאר התשלומים בסדרה נשארים.</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="one">%1$d נבחרה</item>
+        <item quantity="two">%1$d נבחרו</item>
+        <item quantity="other">%1$d נבחרו</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="one">למחוק %1$d תנועה?</item>
+        <item quantity="two">למחוק %1$d תנועות?</item>
+        <item quantity="other">למחוק %1$d תנועות?</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="one">%1$d תנועה נמחקה</item>
+        <item quantity="two">%1$d תנועות נמחקו</item>
+        <item quantity="other">%1$d תנועות נמחקו</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">מזומן</string>
+    <string name="feature_dashboard_ui_investments">השקעות</string>
+    <string name="feature_dashboard_ui_set_category">הגדרת קטגוריה</string>
+    <string name="feature_dashboard_ui_category_search">חיפוש קטגוריות</string>
+    <string name="feature_dashboard_ui_category_none">אין עדיין קטגוריות</string>
+    <string name="feature_dashboard_ui_categorize_skipped">לא ניתן לשייך עסקה זו לקטגוריה כאן.</string>
+</resources>

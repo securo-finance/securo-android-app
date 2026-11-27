@@ -1,0 +1,94 @@
+# CI: "is this change good?"
+#
+# Runs every project rule on every pull request and every push to main. It never signs or
+# publishes anything and uses no signing secrets, so any pull request can run it safely.
+# The release workflow (release.yml) runs this same file before it builds a release.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Lets release.yml call this workflow as its first stage.
+  workflow_call:
+
+# Least privilege: jobs can read the code and nothing else, unless a job asks for more.
+permissions:
+  contents: read
+
+jobs:
+  # detekt, Spotless, the design rules and the stability rules, in every module.
+  quality:
+    name: Code quality (preCommit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-build
+      - run: ./gradlew preCommit
+
+  # Android lint with the Compose lint checks; must end with 0 errors.
+  lint:
+    name: Android lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-build
+      - run: ./gradlew lintDebug
+      # When lint fails, keep its HTML reports so they can be downloaded from the run's page.
+      - name: Upload lint reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lint-reports
+          path: "**/build/reports/lint-results-*.html"
+
+  # Unit tests and screenshot tests. (The SonarQube analysis runs locally: ./gradlew sonarScan.)
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-build
+      # --continue: one failing module doesn't hide the others' results.
+      - run: ./gradlew test validateDebugScreenshotTest --continue
+      # When something fails, keep the reports and, for screenshots, the images this runner rendered
+      # and their differences from the references (diffs/), to download from the run's page.
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/tests/
+            **/build/reports/screenshotTest/
+            **/build/outputs/screenshotTest-results/
+
+  # Secrets must never reach the repository: a public repo's history is readable forever.
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: No signing material or local settings are tracked
+        run: |
+          tracked=$(git ls-files '*.jks' '*.keystore' '*.p12' 'local.properties' '**/local.properties')
+          if [ -n "$tracked" ]; then
+            echo "::error::These files must never be committed: $tracked"
+            exit 1
+          fi
+      # Downloads gitleaks and checks it against the checksums its authors published, so a
+      # tampered download can't run here.
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$archive"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          sha256sum --check --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "$archive" gitleaks
+      # Scans every commit for passwords, tokens and keys; --redact keeps them out of the log.
+      - run: ./gitleaks git --redact --verbose .

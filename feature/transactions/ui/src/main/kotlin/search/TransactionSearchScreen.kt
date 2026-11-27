@@ -1,0 +1,314 @@
+package com.usesecuro.feature.transactions.ui.search
+
+import com.usesecuro.core.ui.form.SecuroFilledTextField
+import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import com.usesecuro.core.ui.transition.isSettledOnScreen
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import com.usesecuro.core.designsystem.component.ShimmerList
+import com.usesecuro.core.ui.category.CategoryOption
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.feature.transactions.ui.R
+import com.usesecuro.feature.transactions.ui.SelectionActions
+import com.usesecuro.feature.transactions.ui.SelectionState
+import com.usesecuro.feature.transactions.ui.TransactionRow
+import com.usesecuro.feature.transactions.ui.TransactionsSelectionBar
+import com.usesecuro.feature.transactions.ui.rememberExportLauncher
+import com.usesecuro.feature.transactions.ui.editor.SplitGroupOption
+import com.usesecuro.feature.transactions.ui.editor.toRuleSource
+import com.usesecuro.feature.rules.navigation.RuleFromTransaction
+import com.usesecuro.feature.transactions.ui.bulkOutcomeMessage
+import kotlinx.coroutines.flow.first
+
+@Composable
+internal fun TransactionSearchRoute(
+    onOpenTransaction: (String) -> Unit,
+    onBack: () -> Unit,
+    onCreateRule: ((RuleFromTransaction) -> Unit)? = null,
+    viewModel: TransactionSearchViewModel = hiltViewModel(),
+) {
+    val query by viewModel.query.collectAsStateWithLifecycle()
+    val results by viewModel.results.collectAsStateWithLifecycle()
+    val selection by viewModel.selection.state.collectAsStateWithLifecycle()
+    val categories by viewModel.categoryOptions.collectAsStateWithLifecycle()
+    val groups by viewModel.groupOptions.collectAsStateWithLifecycle()
+    val exportLauncher = rememberExportLauncher(viewModel.selection::export)
+    val actions = remember(onCreateRule, exportLauncher) {
+        val processor = viewModel.selection
+        SelectionActions(
+            onToggle = processor::toggle,
+            onSelectAll = { viewModel.results.value?.let { processor.selectAll(it.transactions) } },
+            onClear = processor::clear,
+            onSetCategory = processor::setCategory,
+            onAddTags = processor::addTags,
+            onRemoveTags = processor::removeTags,
+            onMarkPosted = processor::markPosted,
+            onDelete = processor::delete,
+            onAddToGroup = processor::addToGroup,
+            onLinkTransfer = processor::linkAsTransfer,
+            onLinkWith = processor::linkWith,
+            onCreateCounterpart = processor::createCounterpart,
+            onExport = exportLauncher,
+            onCreateRule = onCreateRule?.let { open ->
+                { transaction ->
+                    processor.clear()
+                    open(transaction.toRuleSource())
+                }
+            },
+            onDismissOutcome = processor::dismissOutcome,
+        )
+    }
+    TransactionSearchScreen(
+        query = query,
+        results = results,
+        onQueryChange = viewModel::onQueryChange,
+        onSearchServer = viewModel::searchServer,
+        onOpenTransaction = onOpenTransaction,
+        onDiscard = viewModel::discardLocalChanges,
+        onBack = onBack,
+        selection = selection,
+        categories = categories,
+        groups = groups,
+        selectionActions = actions,
+    )
+}
+
+/** Full-screen search, like the currency list: Back, the search field in the top bar, results below. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun TransactionSearchScreen(
+    query: String,
+    results: SearchResults?,
+    onQueryChange: (String) -> Unit,
+    onOpenTransaction: (String) -> Unit,
+    onDiscard: (String) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    onSearchServer: () -> Unit = {},
+    selection: SelectionState = SelectionState(),
+    categories: List<CategoryOption> = emptyList(),
+    groups: List<SplitGroupOption> = emptyList(),
+    selectionActions: SelectionActions = SelectionActions(),
+) {
+    val dims = MaterialTheme.dims
+    val focusManager = LocalFocusManager.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val outcomeText = selection.outcome?.let { bulkOutcomeMessage(it) }
+    LaunchedEffect(outcomeText) {
+        if (outcomeText != null) {
+            snackbarHostState.showSnackbar(outcomeText)
+            selectionActions.onDismissOutcome()
+        }
+    }
+    // Viewers can't change transactions, so there's no multi-select.
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val selecting = selection.isSelecting && canWrite
+    BackHandler(enabled = selecting, onBack = selectionActions.onClear)
+    // Once only: the search field comes back after a selection ends, without the keyboard.
+    var focused by rememberSaveable { mutableStateOf(false) }
+    Scaffold(
+        modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            if (selecting) {
+                TransactionsSelectionBar(
+                    selection = selection,
+                    categories = categories,
+                    actions = selectionActions,
+                    groups = groups
+                )
+            } else {
+                SecuroTopAppBar(
+                    title = {
+                        // The keyboard opens once the screen has finished sliding in: opening it during
+                        // the transition resizes the window under both screens.
+                        val focusRequester = remember { FocusRequester() }
+                        val transition = LocalNavAnimatedContentScope.current.transition
+                        LaunchedEffect(transition) {
+                            if (focused) return@LaunchedEffect
+                            snapshotFlow { transition.isSettledOnScreen }.first { it }
+                            focusRequester.requestFocus()
+                            focused = true
+                        }
+                        SecuroFilledTextField(
+                            value = query,
+                            onValueChange = onQueryChange,
+                            placeholder = { Text(stringResource(R.string.feature_transactions_ui_search)) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            // The keyboard's search key also asks Securo, beyond the device.
+                            keyboardActions = KeyboardActions(
+                                onSearch = {
+                                    focusManager.clearFocus()
+                                    onSearchServer()
+                                },
+                            ),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester),
+                        )
+                    },
+                    onBack = onBack,
+                    actions = {
+                        if (query.isNotEmpty()) {
+                            IconButton(onClick = { onQueryChange("") }) {
+                                Icon(
+                                    Icons.Rounded.Close,
+                                    contentDescription = stringResource(R.string.feature_transactions_ui_search_clear)
+                                )
+                            }
+                        }
+                    },
+                )
+            }
+        },
+    ) { padding ->
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .imePadding(),
+        ) {
+            if (results == null) {
+                ShimmerList()
+            } else {
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = dims.spacing.l),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    item(key = TransactionSearchScreenItem.COUNT.key, contentType = "count") {
+                        val text = when {
+                            results.transactions.isNotEmpty() ->
+                                pluralStringResource(
+                                    R.plurals.feature_transactions_ui_search_count,
+                                    results.transactions.size,
+                                    results.transactions.size
+                                )
+
+                            results.onDevice == 0 -> stringResource(R.string.feature_transactions_ui_search_none_on_device)
+                            else -> stringResource(
+                                R.string.feature_transactions_ui_search_no_match,
+                                query.trim()
+                            )
+                        }
+                        if (results.transactions.isEmpty()) {
+                            Message(text)
+                        } else {
+                            Text(
+                                text,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        horizontal = dims.spacing.l,
+                                        vertical = dims.spacing.s
+                                    ),
+                            )
+                        }
+                    }
+                    items(
+                        results.transactions,
+                        key = { it.id },
+                        contentType = { "transaction" }) { transaction ->
+                        TransactionRow(
+                            transaction = transaction,
+                            onClick = {
+                                when {
+                                    !selecting -> onOpenTransaction(transaction.id)
+                                    !transaction.isShared -> selectionActions.onToggle(transaction)
+                                }
+                            },
+                            onDiscard = { onDiscard(transaction.id) },
+                            showDate = true,
+                            selecting = selecting,
+                            selected = selecting && transaction.id in selection.selected,
+                            onLongClick = { selectionActions.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared },
+                        )
+                    }
+                    if (query.isNotBlank() && !selecting) {
+                        item(key = TransactionSearchScreenItem.SERVER.key, contentType = "server") {
+                            ServerSearchFooter(
+                                server = results.server,
+                                query = query.trim(),
+                                onSearch = onSearchServer
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Message(text: String) {
+    val dims = MaterialTheme.dims
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(dims.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+/** This file's fixed list rows, by key. */
+private enum class TransactionSearchScreenItem(val key: String) {
+    COUNT("count"),
+    SERVER("server"),
+}
