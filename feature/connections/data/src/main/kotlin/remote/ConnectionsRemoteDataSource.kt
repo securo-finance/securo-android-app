@@ -7,6 +7,7 @@ import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.NetworkFailure
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.SecuroHttpClientFactory
+import com.usesecuro.core.network.isServerBusy
 import com.usesecuro.core.network.sanitizedServerText
 import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
@@ -110,7 +111,8 @@ class ConnectionsRemoteDataSource @Inject constructor(
                 else -> ConnectionsError.REJECTED
             }
             HTTP_GONE -> ConnectionsError.SESSION_EXPIRED
-            HTTP_SERVICE_UNAVAILABLE -> ConnectionsError.NOT_CONFIGURED
+            // A busy server (Securo 0.23) is temporary: only a plain 503 means "not set up on this server".
+            HttpStatus.SERVICE_UNAVAILABLE -> if (isServerBusy()) ConnectionsError.SERVER_ERROR else ConnectionsError.NOT_CONFIGURED
             HttpStatus.BAD_REQUEST, HttpStatus.UNPROCESSABLE_ENTITY -> ConnectionsError.REJECTED
             HttpStatus.UNAUTHORIZED -> ConnectionsError.OFFLINE
             else -> ConnectionsError.SERVER_ERROR
@@ -120,7 +122,6 @@ class ConnectionsRemoteDataSource @Inject constructor(
 
     private companion object {
         const val HTTP_GONE = 410
-        const val HTTP_SERVICE_UNAVAILABLE = 503
         const val CODE_CREDENTIALS_INVALID = "credentials_invalid"
         const val CODE_NO_ACCOUNTS = "no_accounts_linked"
         const val CODE_TOKEN_USED = "setup_token_used"
