@@ -114,6 +114,11 @@ data class Asset(
     val totalInvested: Money? = null,
     /** Gain or loss from sells so far. */
     val realizedGain: Money? = null,
+    /**
+     * [currentValuePrimary] before rounding to cents, for adding holdings up: totals round once,
+     * like Securo and the web, so they don't drift a cent from theirs. `null` when unknown.
+     */
+    val currentValuePrimaryExact: BigDecimal? = null,
     /** Imported from a bank or broker connection: Securo keeps it up to date. */
     val isSynced: Boolean,
     /** Buys and sells recorded (market-priced holdings). */
