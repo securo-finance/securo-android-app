@@ -118,7 +118,6 @@ internal fun BudgetRow(line: BudgetLine, onClick: () -> Unit, onDiscard: () -> U
             }
             LimitProgressBar(
                 fraction = (line.usedFraction ?: 0.0).toFloat(),
-                projectedFraction = line.projectedFraction?.toFloat(),
                 modifier = Modifier.fillMaxWidth().height(dims.bar.regular),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -143,19 +142,6 @@ internal fun BudgetRow(line: BudgetLine, onClick: () -> Unit, onDiscard: () -> U
                         color = statusColor
                     )
                 }
-            }
-            val projectedFraction = line.projectedFraction
-            if (line.projected.amount > line.spent.amount) {
-                val goesOver =
-                    projectedFraction != null && projectedFraction > 1.0 && line.status != BudgetStatus.OVER
-                Text(
-                    stringResource(
-                        if (goesOver) R.string.feature_budgets_ui_expected_over else R.string.feature_budgets_ui_expected,
-                        amountText(line.projected),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (goesOver) SecuroTheme.extendedColors.warning else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
             SyncNote(budget.syncState, budget.syncError, onDiscard)
         }

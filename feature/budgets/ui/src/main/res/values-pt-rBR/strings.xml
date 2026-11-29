@@ -42,9 +42,7 @@
     <string name="feature_budgets_ui_left">Restam %1$s</string>
     <string name="feature_budgets_ui_over">%1$s acima</string>
     <string name="feature_budgets_ui_used">%1$s usado</string>
-    <string name="feature_budgets_ui_expected_total">Previsto para o fim do mês: %1$s</string>
-    <string name="feature_budgets_ui_expected">Previsto para o fim do mês: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Previsão de ultrapassar: %1$s até o fim do mês</string>
+    <string name="feature_budgets_ui_includes_projected">Inclui gastos pendentes e previstos</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d acima do orçamento</item>
         <item quantity="many">%d acima do orçamento</item>

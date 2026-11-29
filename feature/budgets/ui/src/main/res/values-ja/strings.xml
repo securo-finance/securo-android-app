@@ -36,9 +36,7 @@
     <string name="feature_budgets_ui_left">残り %1$s</string>
     <string name="feature_budgets_ui_over">%1$s 超過</string>
     <string name="feature_budgets_ui_used">%1$s 使用</string>
-    <string name="feature_budgets_ui_expected_total">月末の見込み: %1$s</string>
-    <string name="feature_budgets_ui_expected">月末の見込み: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">月末に %1$s 超過の見込み</string>
+    <string name="feature_budgets_ui_includes_projected">保留中と予定の支出を含みます</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="other">%d 件が予算超過</item>
     </plurals>

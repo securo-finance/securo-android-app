@@ -33,7 +33,6 @@
     <string name="feature_dashboard_ui_budgets_left">%1$s restants</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s de dépassement</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s utilisés</string>
-    <string name="feature_dashboard_ui_budgets_expected">Prévu d\'ici la fin du mois : %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d budget dépassé</item>
         <item quantity="many">%d de budgets dépassés</item>

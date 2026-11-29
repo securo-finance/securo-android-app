@@ -31,7 +31,6 @@
     <string name="feature_dashboard_ui_budgets_left">Απομένουν %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s πάνω από το όριο</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s σε χρήση</string>
-    <string name="feature_dashboard_ui_budgets_expected">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d πάνω από τον προϋπολογισμό</item>
         <item quantity="other">%d πάνω από τον προϋπολογισμό</item>

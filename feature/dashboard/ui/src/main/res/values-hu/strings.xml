@@ -31,7 +31,6 @@
     <string name="feature_dashboard_ui_budgets_left">%1$s maradt</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s túllépés</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s felhasználva</string>
-    <string name="feature_dashboard_ui_budgets_expected">Várható a hónap végéig: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d keret túllépve</item>
         <item quantity="other">%d keret túllépve</item>

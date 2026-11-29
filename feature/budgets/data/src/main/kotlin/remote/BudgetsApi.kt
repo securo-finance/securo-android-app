@@ -133,8 +133,9 @@ data class BudgetComparisonDto(
     @SerialName("group_name") val groupName: String? = null,
     @SerialName("actual_amount") @Serializable(with = BigDecimalSerializer::class)
     val actualAmount: BigDecimal = BigDecimal.ZERO,
+    /** Posted + pending + future + recurring projections; `null` from servers before it existed. */
     @SerialName("projected_amount") @Serializable(with = BigDecimalSerializer::class)
-    val projectedAmount: BigDecimal = BigDecimal.ZERO,
+    val projectedAmount: BigDecimal? = null,
     @SerialName("prev_month_amount") @Serializable(with = BigDecimalSerializer::class)
     val previousMonthAmount: BigDecimal = BigDecimal.ZERO,
 )
