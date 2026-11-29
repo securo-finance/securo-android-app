@@ -237,7 +237,7 @@ internal fun SpendingDonut(
                 overflow = TextOverflow.Ellipsis,
             )
             ChartMoneyText(
-                share?.total ?: p.expenses,
+                share?.total ?: p.spendingTotal,
                 style = if (large) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium
             )
             if (share != null) {
