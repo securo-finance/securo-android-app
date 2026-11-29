@@ -2,18 +2,25 @@
 // src/screenshotTestDebug/reference/Screenshots/Accounts_<size>_<hash>_0.png.
 @file:JvmName("Screenshots")
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import com.android.tools.screenshot.PreviewTest
 import com.usesecuro.core.ui.preview.ScreenshotPreviews
+import com.usesecuro.core.ui.preview.ScreenshotSection
+import com.usesecuro.core.ui.preview.ScreenshotSectionBar
 import com.usesecuro.feature.accounts.ui.list.AccountsScreenSample
 
 /**
- * Accounts at phone, foldable, tablet and desktop sizes, in dark mode. Record with
+ * Accounts at phone, foldable, tablet and desktop sizes, in dark mode. Phone sizes show the floating
+ * section bar with Accounts selected, as the app does; wide sizes don't (the app shows a rail there).
+ * Record with
  * `./gradlew :feature:accounts:ui:updateDebugScreenshotTest`, check with `validateDebugScreenshotTest`.
  */
 @PreviewTest
 @ScreenshotPreviews
 @Composable
 fun Accounts() {
-    AccountsScreenSample()
+    ScreenshotSectionBar(ScreenshotSection.ACCOUNTS) { contentModifier ->
+        Box(contentModifier) { AccountsScreenSample() }
+    }
 }

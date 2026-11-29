@@ -30,3 +30,22 @@ private fun SecuroFloatingNavBarPreview() {
         }
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun FloatingNavBarHostPreview() {
+    SecuroTheme {
+        FloatingNavBarHost(
+            items = listOf(
+                FloatingNavItem(SecuroIcons.Dashboard, "Dashboard"),
+                FloatingNavItem(SecuroIcons.Accounts, "Accounts"),
+                FloatingNavItem(SecuroIcons.Budgets, "Budgets"),
+                FloatingNavItem(SecuroIcons.More, "Setup"),
+            ),
+            selectedIndex = 1,
+            onSelect = {},
+        ) { contentModifier ->
+            Surface(contentModifier) {}
+        }
+    }
+}

@@ -2,18 +2,25 @@
 // src/screenshotTestDebug/reference/Screenshots/Dashboard_<size>_<hash>_0.png.
 @file:JvmName("Screenshots")
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import com.android.tools.screenshot.PreviewTest
 import com.usesecuro.core.ui.preview.ScreenshotPreviews
+import com.usesecuro.core.ui.preview.ScreenshotSection
+import com.usesecuro.core.ui.preview.ScreenshotSectionBar
 import com.usesecuro.feature.dashboard.ui.DashboardScreenSample
 
 /**
- * Dashboard at phone, foldable, tablet and desktop sizes, in dark mode. Record with
+ * Dashboard at phone, foldable, tablet and desktop sizes, in dark mode. Phone sizes show the floating
+ * section bar with Dashboard selected, as the app does; wide sizes don't (the app shows a rail there).
+ * Record with
  * `./gradlew :feature:dashboard:ui:updateDebugScreenshotTest`, check with `validateDebugScreenshotTest`.
  */
 @PreviewTest
 @ScreenshotPreviews
 @Composable
 fun Dashboard() {
-    DashboardScreenSample()
+    ScreenshotSectionBar(ScreenshotSection.DASHBOARD) { contentModifier ->
+        Box(contentModifier) { DashboardScreenSample() }
+    }
 }
