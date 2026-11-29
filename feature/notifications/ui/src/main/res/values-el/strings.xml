@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Ειδοποιήσεις</string>
+    <string name="feature_notifications_ui_mark_all_read">Σήμανση όλων ως αναγνωσμένων</string>
+    <string name="feature_notifications_ui_empty_title">Είστε ενήμεροι για όλα</string>
+    <string name="feature_notifications_ui_empty_body">Όταν κάτι χρειάζεται την προσοχή σας, όπως ένας συγχρονισμός τράπεζας που σταμάτησε ή ένας προϋπολογισμός κοντά στο όριο, εμφανίζεται εδώ.</string>
+    <string name="feature_notifications_ui_error_offline">Είστε εκτός σύνδεσης. Εμφανίζονται όσα είναι αποθηκευμένα σε αυτό το τηλέφωνο.</string>
+    <string name="feature_notifications_ui_error_certificate">Αυτό το τηλέφωνο δεν εμπιστεύεται πλέον το πιστοποιητικό του διακομιστή.</string>
+    <string name="feature_notifications_ui_error_server">Ο διακομιστής αντιμετώπισε πρόβλημα. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="feature_notifications_ui_unread">Μη αναγνωσμένη</string>
+    <string name="feature_notifications_ui_connection_title">Το %1$s σταμάτησε να συγχρονίζεται</string>
+    <string name="feature_notifications_ui_connection_detail">Ανοίξτε τις συνδέσεις τραπεζών για να δείτε τι χρειάζεται.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">Η τράπεζα περιορίζει τα αιτήματα. Το Securo θα δοκιμάσει ξανά αργότερα.</string>
+    <string name="feature_notifications_ui_recurring_title">Το %1$s δεν δημιουργήθηκε</string>
+    <string name="feature_notifications_ui_recurring_detail">Έληγε στις %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">Το %1$s είναι στο %2$d%% του προϋπολογισμού</string>
+    <string name="feature_notifications_ui_budget_reached">Το %1$s έφτασε τον προϋπολογισμό του</string>
+    <string name="feature_notifications_ui_budget_detail">Δαπανήθηκαν %1$s από %2$s</string>
+    <string name="feature_notifications_ui_flag_title">Επισημασμένες συναλλαγές μετά την ημερομηνία υπενθύμισης: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Ελέγξτε τις στις Συναλλαγές.</string>
+    <string name="feature_notifications_ui_match_title">Ερωτήσεις συμφωνίας σε αναμονή: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Απαντήστε τις στους Κανόνες.</string>
+    <string name="feature_notifications_ui_invoice_title">Το %1$s είναι εκπρόθεσμο</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, λήξη %2$s</string>
+    <string name="feature_notifications_ui_group_added">Ο/Η %1$s μοιράστηκε το %2$s μαζί σας</string>
+    <string name="feature_notifications_ui_group_changed">Ο/Η %1$s άλλαξε το μερίδιό σας στο %2$s</string>
+    <string name="feature_notifications_ui_group_batch">Ο/Η %1$s μοιράστηκε έξοδα μαζί σας: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · το μερίδιό σας: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">Ο/Η %1$s κατέγραψε μια πληρωμή</string>
+    <string name="feature_notifications_ui_group_paid_detail">Ο/Η %1$s πλήρωσε στον/στην %2$s %3$s · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Το προγραμματισμένο αντίγραφο ασφαλείας απέτυχε</string>
+    <string name="feature_notifications_ui_backup_detail">Τελευταία προσπάθεια: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Κάτι χρειάζεται την προσοχή σας</string>
+    <string name="feature_notifications_ui_just_now">Μόλις τώρα</string>
+</resources>

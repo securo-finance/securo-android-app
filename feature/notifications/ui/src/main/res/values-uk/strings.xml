@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Сповіщення</string>
+    <string name="feature_notifications_ui_mark_all_read">Позначити всі як прочитані</string>
+    <string name="feature_notifications_ui_empty_title">Усе переглянуто</string>
+    <string name="feature_notifications_ui_empty_body">Коли щось потребуватиме вашої уваги, наприклад зупиниться синхронізація з банком або бюджет наблизиться до ліміту, це з’явиться тут.</string>
+    <string name="feature_notifications_ui_error_offline">Немає з’єднання. Показано те, що збережено на цьому телефоні.</string>
+    <string name="feature_notifications_ui_error_certificate">Цей телефон більше не довіряє сертифікату сервера.</string>
+    <string name="feature_notifications_ui_error_server">На сервері виникла проблема. Спробуйте трохи згодом.</string>
+    <string name="feature_notifications_ui_unread">Не прочитано</string>
+    <string name="feature_notifications_ui_connection_title">%1$s перестав синхронізуватися</string>
+    <string name="feature_notifications_ui_connection_detail">Відкрийте підключення до банків, щоб дізнатися, що потрібно.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">Банк обмежує кількість запитів. Securo спробує знову пізніше.</string>
+    <string name="feature_notifications_ui_recurring_title">Платіж «%1$s» не створено</string>
+    <string name="feature_notifications_ui_recurring_detail">Термін був %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">%1$s: використано %2$d%% бюджету</string>
+    <string name="feature_notifications_ui_budget_reached">%1$s: бюджет вичерпано</string>
+    <string name="feature_notifications_ui_budget_detail">Витрачено %1$s із %2$s</string>
+    <string name="feature_notifications_ui_flag_title">Позначені операції з простроченим нагадуванням: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Перегляньте їх у розділі «Операції».</string>
+    <string name="feature_notifications_ui_match_title">Питання звірки без відповіді: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Дайте відповідь у розділі «Правила».</string>
+    <string name="feature_notifications_ui_invoice_title">Рахунок «%1$s» прострочено</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, термін %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s поділився(-лася) з вами: %2$s</string>
+    <string name="feature_notifications_ui_group_changed">%1$s змінив(-ла) вашу частку в «%2$s»</string>
+    <string name="feature_notifications_ui_group_batch">%1$s поділився(-лася) з вами витратами: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · ваша частка: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s записав(-ла) платіж</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s заплатив(-ла) %2$s %3$s · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Не вдалося створити заплановану резервну копію</string>
+    <string name="feature_notifications_ui_backup_detail">Остання спроба: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Щось потребує вашої уваги</string>
+    <string name="feature_notifications_ui_just_now">Щойно</string>
+</resources>

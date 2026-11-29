@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">सूचनाएं</string>
+    <string name="feature_notifications_ui_mark_all_read">सभी को पढ़ा हुआ मार्क करें</string>
+    <string name="feature_notifications_ui_empty_title">सब कुछ देख लिया गया है</string>
+    <string name="feature_notifications_ui_empty_body">जब किसी चीज़ पर आपका ध्यान चाहिए, जैसे रुका हुआ बैंक सिंक या अपनी सीमा के करीब पहुंचा बजट, तो वह यहां दिखेगी।</string>
+    <string name="feature_notifications_ui_error_offline">आप ऑफ़लाइन हैं। इस फ़ोन पर सेव की गई जानकारी दिखाई जा रही है।</string>
+    <string name="feature_notifications_ui_error_certificate">यह फ़ोन अब सर्वर के सर्टिफ़िकेट पर भरोसा नहीं करता।</string>
+    <string name="feature_notifications_ui_error_server">सर्वर में समस्या आई। थोड़ी देर बाद फिर से कोशिश करें।</string>
+    <string name="feature_notifications_ui_unread">अपठित</string>
+    <string name="feature_notifications_ui_connection_title">%1$s ने सिंक करना बंद कर दिया</string>
+    <string name="feature_notifications_ui_connection_detail">क्या चाहिए, यह देखने के लिए बैंक कनेक्शन खोलें।</string>
+    <string name="feature_notifications_ui_connection_rate_limited">बैंक अनुरोधों को सीमित कर रहा है। Securo बाद में फिर से कोशिश करेगा।</string>
+    <string name="feature_notifications_ui_recurring_title">%1$s नहीं बना</string>
+    <string name="feature_notifications_ui_recurring_detail">इसकी तारीख %1$s थी।</string>
+    <string name="feature_notifications_ui_budget_close">%1$s अपने बजट के %2$d%% पर है</string>
+    <string name="feature_notifications_ui_budget_reached">%1$s अपने बजट तक पहुंच गया</string>
+    <string name="feature_notifications_ui_budget_detail">%2$s में से %1$s खर्च हुए</string>
+    <string name="feature_notifications_ui_flag_title">रिमाइंडर की तारीख निकल चुके फ़्लैग किए गए लेन-देन: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">उन्हें लेन-देन में देखें।</string>
+    <string name="feature_notifications_ui_match_title">मिलान के बाकी सवाल: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">नियमों में उनके जवाब दें।</string>
+    <string name="feature_notifications_ui_invoice_title">%1$s की तारीख निकल चुकी है</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, देय %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s ने आपके साथ %2$s शेयर किया</string>
+    <string name="feature_notifications_ui_group_changed">%1$s ने %2$s में आपका हिस्सा बदला</string>
+    <string name="feature_notifications_ui_group_batch">%1$s ने आपके साथ खर्च शेयर किए: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · आपका हिस्सा: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s ने एक भुगतान दर्ज किया</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s ने %2$s को %3$s चुकाए · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">शेड्यूल किया गया बैकअप विफल रहा</string>
+    <string name="feature_notifications_ui_backup_detail">पिछली कोशिश: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">किसी चीज़ पर आपका ध्यान चाहिए</string>
+    <string name="feature_notifications_ui_just_now">अभी-अभी</string>
+</resources>

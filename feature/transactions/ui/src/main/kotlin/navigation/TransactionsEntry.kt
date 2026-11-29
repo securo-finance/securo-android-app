@@ -39,6 +39,7 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
                 // Reports call transactions without a category "uncategorized".
                 categoryId = if (key.categoryId == "uncategorized") TransactionFilters.UNCATEGORIZED else key.categoryId,
                 accountId = key.accountId,
+                flaggedOnly = key.flaggedOnly,
             ),
             onBack = back,
             onCreateRule = createRule,

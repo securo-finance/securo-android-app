@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Oznámení</string>
+    <string name="feature_notifications_ui_mark_all_read">Označit vše jako přečtené</string>
+    <string name="feature_notifications_ui_empty_title">Všechno máte vyřízené</string>
+    <string name="feature_notifications_ui_empty_body">Když bude něco vyžadovat vaši pozornost, například zastavená synchronizace s bankou nebo rozpočet blízko limitu, objeví se to tady.</string>
+    <string name="feature_notifications_ui_error_offline">Jste offline. Zobrazuje se to, co je uložené v tomto telefonu.</string>
+    <string name="feature_notifications_ui_error_certificate">Tento telefon už nedůvěřuje certifikátu serveru.</string>
+    <string name="feature_notifications_ui_error_server">Na serveru nastal problém. Zkuste to za chvíli znovu.</string>
+    <string name="feature_notifications_ui_unread">Nepřečteno</string>
+    <string name="feature_notifications_ui_connection_title">%1$s přestal synchronizovat</string>
+    <string name="feature_notifications_ui_connection_detail">Otevřete bankovní připojení a zjistěte, co je potřeba.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">Banka omezuje počet požadavků. Securo to zkusí znovu později.</string>
+    <string name="feature_notifications_ui_recurring_title">Platba %1$s nebyla vytvořena</string>
+    <string name="feature_notifications_ui_recurring_detail">Byla splatná %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">%1$s je na %2$d %% rozpočtu</string>
+    <string name="feature_notifications_ui_budget_reached">%1$s dosáhl rozpočtu</string>
+    <string name="feature_notifications_ui_budget_detail">Utraceno %1$s z %2$s</string>
+    <string name="feature_notifications_ui_flag_title">Označené transakce po termínu připomenutí: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Projděte je v Transakcích.</string>
+    <string name="feature_notifications_ui_match_title">Čekající otázky k párování: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Odpovězte na ně v Pravidlech.</string>
+    <string name="feature_notifications_ui_invoice_title">Faktura %1$s je po splatnosti</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, splatná %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s s vámi sdílí %2$s</string>
+    <string name="feature_notifications_ui_group_changed">%1$s změnil váš podíl na %2$s</string>
+    <string name="feature_notifications_ui_group_batch">%1$s s vámi sdílí výdaje: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · váš podíl: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s zaznamenal platbu</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s zaplatil %2$s %3$s · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Plánovaná záloha selhala</string>
+    <string name="feature_notifications_ui_backup_detail">Poslední pokus: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Něco vyžaduje vaši pozornost</string>
+    <string name="feature_notifications_ui_just_now">Právě teď</string>
+</resources>

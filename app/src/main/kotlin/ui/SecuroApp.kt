@@ -67,9 +67,11 @@ import com.usesecuro.core.connectivity.NetworkMonitor
 import com.usesecuro.core.designsystem.component.FloatingNavItem
 import com.usesecuro.core.designsystem.component.SecuroFloatingNavBar
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
+import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.color.parseHexColor
+import com.usesecuro.feature.notifications.navigation.NotificationsKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
 import com.usesecuro.securoapp.R
 import com.usesecuro.securoapp.navigation.TopLevelDestination
@@ -151,13 +153,19 @@ private fun MainSections(
             SettingsKey
         )
     }
+    // The bell beside it opens the notifications over the current section, the same way.
+    val openNotifications by rememberUpdatedState {
+        if (stack.lastOrNull() != NotificationsKey) stack.add(NotificationsKey)
+    }
     val workspaceRing by profile.workspaceRing.collectAsStateWithLifecycle()
     val workspaceName by profile.workspaceName.collectAsStateWithLifecycle()
-    val avatar = remember(initials, workspaceRing, workspaceName) {
+    val unreadNotifications by profile.notificationBell.collectAsStateWithLifecycle()
+    val avatar = remember(initials, workspaceRing, workspaceName, unreadNotifications) {
         ProfileAvatarState(
             initials,
             ring = workspaceRing?.let(::parseHexColor),
-            workspaceName = workspaceName
+            workspaceName = workspaceName,
+            notificationBell = unreadNotifications?.let { unread -> NotificationBellState(unread) { openNotifications() } },
         ) { openPreferences() }
     }
 
@@ -191,6 +199,19 @@ private fun MainSections(
             sectionIndex = index
         }
     }
+    // Navigating to a section's first screen (a notification about a budget) shows that section
+    // instead of stacking its screen here; from that section itself, back to its first screen.
+    val openSection: (NavKey) -> Boolean = { key ->
+        val shownIndex = shownSections.indexOfFirst { it.key == key }
+        if (shownIndex >= 0) {
+            // Leaving the notifications for another section: they did their job, so coming back
+            // shows this section's own screen rather than the list again.
+            val leavesSection = shownSections[shownIndex].ordinal != sectionIndex
+            if (leavesSection && stack.lastOrNull() == NotificationsKey) stack.removeLastOrNull()
+            selectSection(shownIndex)
+        }
+        shownIndex >= 0
+    }
     val screens: @Composable (Modifier) -> Unit = { screensModifier ->
         Column(screensModifier) {
             if (isOffline) OfflineBanner()
@@ -199,6 +220,7 @@ private fun MainSections(
                 AppNavDisplay(
                     stack,
                     entryInstallers,
+                    openSection = openSection,
                     decorators = listOf(
                         stateDecorators[sectionIndex],
                         viewModelDecorators[sectionIndex],
@@ -319,12 +341,18 @@ private fun AppNavDisplay(
     entryInstallers: Set<EntryProviderInstaller>,
     decorators: List<NavEntryDecorator<NavKey>>,
     modifier: Modifier = Modifier,
+    /** Shows another section for its first screen's key; `true` when it did, so nothing is pushed. */
+    openSection: (NavKey) -> Boolean = { false },
 ) {
     val guard = rememberNavigationGuard()
+    val currentOpenSection by rememberUpdatedState(openSection)
     val navigator = remember(stack, guard) {
         object : AppNavigator {
-            override fun navigate(key: NavKey) =
-                guard.navigate(stack, key, replaceTop = replacesOpenDetail(stack.lastOrNull(), key))
+            override fun navigate(key: NavKey) {
+                if (!currentOpenSection(key)) {
+                    guard.navigate(stack, key, replaceTop = replacesOpenDetail(stack.lastOrNull(), key))
+                }
+            }
 
             override fun back() = guard.back(stack)
         }

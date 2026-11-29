@@ -3,6 +3,7 @@ package com.usesecuro.core.ui.topbar
 import androidx.compose.ui.platform.LocalDensity
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
+import com.usesecuro.core.ui.profile.NotificationBellButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -73,6 +74,7 @@ fun SecuroTopAppBar(
     }
     val allActions: @Composable RowScope.() -> Unit = {
         actions()
+        if (showProfile) NotificationBellButton()
         if (showProfile) ProfileAvatarButton()
     }
     // A section's bar says which workspace it shows, under the title (Dashboard / Personal). Only

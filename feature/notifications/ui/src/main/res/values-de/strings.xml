@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Benachrichtigungen</string>
+    <string name="feature_notifications_ui_mark_all_read">Alle als gelesen markieren</string>
+    <string name="feature_notifications_ui_empty_title">Alles erledigt</string>
+    <string name="feature_notifications_ui_empty_body">Wenn etwas deine Aufmerksamkeit braucht, etwa eine angehaltene Banksynchronisierung oder ein Budget nahe am Limit, erscheint es hier.</string>
+    <string name="feature_notifications_ui_error_offline">Du bist offline. Angezeigt wird, was auf diesem Telefon gespeichert ist.</string>
+    <string name="feature_notifications_ui_error_certificate">Dieses Telefon vertraut dem Zertifikat des Servers nicht mehr.</string>
+    <string name="feature_notifications_ui_error_server">Der Server hatte ein Problem. Versuche es gleich noch einmal.</string>
+    <string name="feature_notifications_ui_unread">Ungelesen</string>
+    <string name="feature_notifications_ui_connection_title">%1$s synchronisiert nicht mehr</string>
+    <string name="feature_notifications_ui_connection_detail">Öffne die Bankverbindungen, um zu sehen, was nötig ist.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">Die Bank begrenzt die Anfragen. Securo versucht es später erneut.</string>
+    <string name="feature_notifications_ui_recurring_title">%1$s wurde nicht erstellt</string>
+    <string name="feature_notifications_ui_recurring_detail">Fällig war es am %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">%1$s liegt bei %2$d %% des Budgets</string>
+    <string name="feature_notifications_ui_budget_reached">%1$s hat das Budget erreicht</string>
+    <string name="feature_notifications_ui_budget_detail">%1$s von %2$s ausgegeben</string>
+    <string name="feature_notifications_ui_flag_title">Markierte Umsätze nach dem Erinnerungsdatum: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Sieh sie dir unter Umsätze an.</string>
+    <string name="feature_notifications_ui_match_title">Offene Abgleichsfragen: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Beantworte sie unter Regeln.</string>
+    <string name="feature_notifications_ui_invoice_title">%1$s ist überfällig</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, fällig am %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s hat %2$s mit dir geteilt</string>
+    <string name="feature_notifications_ui_group_changed">%1$s hat deinen Anteil an %2$s geändert</string>
+    <string name="feature_notifications_ui_group_batch">%1$s hat Ausgaben mit dir geteilt: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · dein Anteil: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s hat eine Zahlung erfasst</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s hat %2$s %3$s gezahlt · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Geplante Sicherung fehlgeschlagen</string>
+    <string name="feature_notifications_ui_backup_detail">Letzter Versuch: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Etwas braucht deine Aufmerksamkeit</string>
+    <string name="feature_notifications_ui_just_now">Gerade eben</string>
+</resources>

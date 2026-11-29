@@ -103,6 +103,8 @@ dependencies {
     runtimeOnly(projects.feature.documentai.data)
     // The profile avatar (ProfileViewModel) loads the signed-in user.
     implementation(projects.feature.settings.repositoryApi)
+    // The bell beside the avatar: its unread count, and whether the server has notifications.
+    implementation(projects.feature.notifications.repositoryApi)
     // The active workspace's color on the profile avatar.
     implementation(projects.feature.workspaces.repositoryApi)
 

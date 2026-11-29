@@ -16,6 +16,8 @@ data class TransactionsFilterKey(
     val month: String,
     val categoryId: String? = null,
     val accountId: String? = null,
+    /** Only flagged transactions: a notification about flags past their reminder date. */
+    val flaggedOnly: Boolean = false,
 ) : NavKey
 
 /**

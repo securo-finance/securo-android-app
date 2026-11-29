@@ -14,6 +14,7 @@ import com.usesecuro.feature.categories.data.local.CategoryDao
 import com.usesecuro.feature.dashboard.data.local.DashboardCacheDao
 import com.usesecuro.feature.goals.data.local.GoalDao
 import com.usesecuro.feature.groups.data.local.SplitGroupDao
+import com.usesecuro.feature.notifications.data.local.NotificationDao
 import com.usesecuro.feature.payees.data.local.PayeeDao
 import com.usesecuro.feature.recurring.data.local.RecurringDao
 import com.usesecuro.feature.reports.data.local.ReportCacheDao
@@ -60,6 +61,9 @@ internal object DatabaseModule {
 
     @Provides
     fun providesPayeeDao(databases: WorkspaceDatabases): PayeeDao = databases.dao { it.payeeDao() }
+
+    @Provides
+    fun providesNotificationDao(databases: WorkspaceDatabases): NotificationDao = databases.dao { it.notificationDao() }
 
     @Provides
     fun providesSplitGroupDao(databases: WorkspaceDatabases): SplitGroupDao = databases.dao { it.splitGroupDao() }

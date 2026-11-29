@@ -1,0 +1,73 @@
+package com.usesecuro.feature.notifications.data.local
+
+import androidx.room.Dao
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Transaction
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * A notification as the server last sent it. [data] is its facts as JSON (`{"name": …}`), read by
+ * the repository; the server's list replaces the cached one on every refresh.
+ */
+@Entity(tableName = "notifications")
+data class NotificationEntity(
+    @PrimaryKey val id: String,
+    val kind: String,
+    val data: String,
+    val notifiedAtEpochMillis: Long,
+    val readAtEpochMillis: Long?,
+    val resolvedAtEpochMillis: Long?,
+)
+
+/** Whether this workspace's server has notifications (Securo 0.23 or newer); one row. */
+@Entity(tableName = "notifications_meta")
+data class NotificationsMetaEntity(
+    @PrimaryKey val id: Int = SINGLE_ROW,
+    val available: Boolean,
+) {
+    companion object {
+        const val SINGLE_ROW = 0
+    }
+}
+
+@Dao
+interface NotificationDao {
+    /** Open ones first (the bell's), then the resolved history; newest first in each. */
+    @Query("SELECT * FROM notifications ORDER BY resolvedAtEpochMillis IS NOT NULL, notifiedAtEpochMillis DESC")
+    fun observeAll(): Flow<List<NotificationEntity>>
+
+    @Query("SELECT COUNT(*) FROM notifications WHERE readAtEpochMillis IS NULL AND resolvedAtEpochMillis IS NULL")
+    fun observeUnreadCount(): Flow<Int>
+
+    @Query("SELECT available FROM notifications_meta WHERE id = ${NotificationsMetaEntity.SINGLE_ROW}")
+    fun observeAvailable(): Flow<Boolean?>
+
+    @Upsert
+    suspend fun upsertMeta(meta: NotificationsMetaEntity)
+
+    @Upsert
+    suspend fun upsertAll(notifications: List<NotificationEntity>)
+
+    @Query("DELETE FROM notifications WHERE id NOT IN (:keep)")
+    suspend fun deleteExcept(keep: List<String>)
+
+    @Query("DELETE FROM notifications")
+    suspend fun deleteAll()
+
+    @Query("UPDATE notifications SET readAtEpochMillis = :at WHERE id = :id AND readAtEpochMillis IS NULL")
+    suspend fun markRead(id: String, at: Long)
+
+    @Query("UPDATE notifications SET readAtEpochMillis = :at WHERE readAtEpochMillis IS NULL")
+    suspend fun markAllRead(at: Long)
+
+    /** The server's list replaces the cached one; an older server leaves nothing behind. */
+    @Transaction
+    suspend fun replaceAll(notifications: List<NotificationEntity>, available: Boolean) {
+        if (notifications.isEmpty()) deleteAll() else deleteExcept(notifications.map { it.id })
+        upsertAll(notifications)
+        upsertMeta(NotificationsMetaEntity(available = available))
+    }
+}

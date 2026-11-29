@@ -23,6 +23,9 @@ import com.usesecuro.feature.goals.data.local.GoalDao
 import com.usesecuro.feature.goals.data.local.GoalEntity
 import com.usesecuro.feature.groups.data.local.SplitGroupDao
 import com.usesecuro.feature.groups.data.local.SplitGroupEntity
+import com.usesecuro.feature.notifications.data.local.NotificationDao
+import com.usesecuro.feature.notifications.data.local.NotificationEntity
+import com.usesecuro.feature.notifications.data.local.NotificationsMetaEntity
 import com.usesecuro.feature.payees.data.local.PayeeDao
 import com.usesecuro.feature.payees.data.local.PayeeEntity
 import com.usesecuro.feature.recurring.data.local.RecurringDao
@@ -63,10 +66,12 @@ import com.usesecuro.feature.transactions.data.local.TransactionMonthEntity
         AssetGroupEntity::class,
         AssetValueEntity::class,
         PayeeEntity::class,
+        NotificationEntity::class,
+        NotificationsMetaEntity::class,
         SplitGroupEntity::class,
         RuleEntity::class,
     ],
-    version = 1,
+    version = 2,
     // QA builds: a schema change only needs this version bumped. There are no migrations; the
     // database is rebuilt and the next sync downloads everything again (see DatabaseModule).
     // Before release, migrations come back (spec section 6): the exported schemas are kept for that.
@@ -93,6 +98,8 @@ abstract class SecuroDatabase : RoomDatabase() {
     abstract fun assetDao(): AssetDao
 
     abstract fun payeeDao(): PayeeDao
+
+    abstract fun notificationDao(): NotificationDao
 
     abstract fun splitGroupDao(): SplitGroupDao
 
