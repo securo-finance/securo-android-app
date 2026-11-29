@@ -8,6 +8,7 @@ import com.usesecuro.core.model.SyncState
 import com.usesecuro.feature.recurring.repositoryapi.RecurringDraft
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
 import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
+import com.usesecuro.feature.recurring.repositoryapi.RecurringMonthSummary
 import com.usesecuro.feature.recurring.repositoryapi.RecurringRepository
 import com.usesecuro.feature.recurring.repositoryapi.RecurringResult
 import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
@@ -34,6 +35,12 @@ class FakeRecurringRepository : RecurringRepository {
     val discarded = mutableListOf<String>()
 
     override fun observeAll(): Flow<List<RecurringTransaction>> = rules
+
+    /** Securo's summary, by month (its first day). */
+    val monthSummaries = MutableStateFlow<Map<LocalDate, RecurringMonthSummary>>(emptyMap())
+
+    override fun observeMonthSummary(month: LocalDate): Flow<RecurringMonthSummary?> =
+        monthSummaries.map { it[month] }
 
     override fun observe(id: String): Flow<RecurringTransaction?> =
         rules.map { all -> all.firstOrNull { it.id == id } }

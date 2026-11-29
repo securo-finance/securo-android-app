@@ -10,6 +10,11 @@
     <string name="feature_recurring_ui_bills">請求</string>
     <string name="feature_recurring_ui_income">収入</string>
     <string name="feature_recurring_ui_per_month_hint">有効な項目のみ。毎週・毎年の項目は月平均に換算しています。</string>
+    <string name="feature_recurring_ui_this_month_total">今月の見込み</string>
+    <string name="feature_recurring_ui_this_month_hint">今月に発生する各回をメイン通貨で合計しています。振替は含みません。</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="other">為替レートのない %d 件の金額は含まれていません。</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">有効</string>
     <string name="feature_recurring_ui_section_inactive">一時停止または終了</string>
     <string name="feature_recurring_ui_weekly">毎週</string>

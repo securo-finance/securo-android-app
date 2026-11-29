@@ -71,8 +71,11 @@ internal fun SummaryCard(p: RecurringPresentation) {
             Modifier.padding(dims.spacing.l),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
         ) {
+            val thisMonth = p.totalsBasis == TotalsBasis.THIS_MONTH
             Text(
-                stringResource(R.string.feature_recurring_ui_per_month),
+                stringResource(
+                    if (thisMonth) R.string.feature_recurring_ui_this_month_total else R.string.feature_recurring_ui_per_month,
+                ),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -103,10 +106,23 @@ internal fun SummaryCard(p: RecurringPresentation) {
                 }
             }
             Text(
-                stringResource(R.string.feature_recurring_ui_per_month_hint),
+                stringResource(
+                    if (thisMonth) R.string.feature_recurring_ui_this_month_hint else R.string.feature_recurring_ui_per_month_hint,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (p.unconvertedCount > 0) {
+                Text(
+                    pluralStringResource(
+                        R.plurals.feature_recurring_ui_unconverted,
+                        p.unconvertedCount,
+                        p.unconvertedCount,
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SecuroTheme.extendedColors.warning,
+                )
+            }
         }
     }
 }
