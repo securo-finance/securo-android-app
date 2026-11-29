@@ -7,6 +7,7 @@ import com.usesecuro.core.model.SupportedCurrency
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
 import com.usesecuro.feature.auth.repositoryapi.FingerprintAvailability
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
+import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
@@ -31,6 +32,9 @@ class FakeAuthRepository : AuthRepository {
     var registration: RegistrationAvailability = RegistrationAvailability.AVAILABLE
     var currencies: List<SupportedCurrency> = SupportedCurrency.Defaults
     var nextRegistrationResult: RegistrationResult = RegistrationResult.Success
+    var passwordRecovery: Boolean = true
+    var nextPasswordRecoveryResult: PasswordRecoveryResult = PasswordRecoveryResult.Sent
+    val passwordResetRequests = mutableListOf<String>()
     val registrations = mutableListOf<RegistrationRequest>()
     var fingerprint: FingerprintAvailability = FingerprintAvailability.AVAILABLE
     var deviceSecure: Boolean = true
@@ -77,6 +81,13 @@ class FakeAuthRepository : AuthRepository {
     override suspend fun register(request: RegistrationRequest): RegistrationResult {
         registrations += request
         return nextRegistrationResult
+    }
+
+    override suspend fun passwordRecoveryAvailable(): Boolean = passwordRecovery
+
+    override suspend fun requestPasswordReset(email: String): PasswordRecoveryResult {
+        passwordResetRequests += email
+        return nextPasswordRecoveryResult
     }
 
     override suspend fun supportedCurrencies(): List<SupportedCurrency> = currencies

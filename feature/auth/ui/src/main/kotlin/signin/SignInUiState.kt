@@ -13,6 +13,8 @@ internal data class SignInUiState(
     val notice: SignOutReason? = null,
     /** The server allows self-registration (same check as the Securo web login page). */
     val canRegister: Boolean = false,
+    /** The server can email a password-recovery link (Securo 0.23 or newer). */
+    val canRecoverPassword: Boolean = false,
 )
 
 internal sealed interface SignInStep {
@@ -46,6 +48,19 @@ internal sealed interface SignInStep {
         val canSubmit: Boolean
             get() = !isSubmitting && AccountRules.isValidEmail(form.email) &&
                     form.password.isNotEmpty() && form.confirmPassword.isNotEmpty()
+    }
+
+    /**
+     * "Forgot password?": the server emails a link to the server's web page, where the new password
+     * is chosen. [sentTo] is set once the server took the request.
+     */
+    data class ForgotPassword(
+        val email: String = "",
+        val error: SignInError? = null,
+        val isSubmitting: Boolean = false,
+        val sentTo: String? = null,
+    ) : SignInStep {
+        val canSubmit: Boolean get() = !isSubmitting && AccountRules.isValidEmail(email)
     }
 
     data class TwoFactor(
@@ -105,6 +120,8 @@ internal enum class SignInError {
     PASSWORD_REJECTED,
     REGISTRATION_DISABLED,
     REGISTRATION_RATE_LIMITED,
+    RECOVERY_NOT_ENABLED,
+    RECOVERY_RATE_LIMITED,
 }
 
 internal sealed interface SignInAction {
@@ -117,6 +134,9 @@ internal sealed interface SignInAction {
     data object OpenRegistration : SignInAction
     data class RegistrationChanged(val form: RegistrationForm) : SignInAction
     data object SubmitRegistration : SignInAction
+    data object OpenForgotPassword : SignInAction
+    data class ForgotPasswordEmailChanged(val email: String) : SignInAction
+    data object SubmitForgotPassword : SignInAction
     data object EnableFingerprint : SignInAction
     data object SkipFingerprint : SignInAction
     data class FingerprintAuthenticated(val cipher: Cipher) : SignInAction

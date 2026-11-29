@@ -30,6 +30,14 @@ interface AuthRepository {
 
     suspend fun register(request: RegistrationRequest): RegistrationResult
 
+    /**
+     * Whether "Forgot password?" can be offered: a Securo 0.23 or newer server (older ones accept
+     * the request but never send the email) that allows password sign-in.
+     */
+    suspend fun passwordRecoveryAvailable(): Boolean
+
+    suspend fun requestPasswordReset(email: String): PasswordRecoveryResult
+
     /** Currencies the server accepts (its `SUPPORTED_CURRENCIES`), or Securo's defaults if it can't be asked. */
     suspend fun supportedCurrencies(): List<SupportedCurrency>
 

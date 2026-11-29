@@ -26,6 +26,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">השרת לא קיבל את הסיסמה הזו. בחרו סיסמה חזקה יותר.</string>
     <string name="feature_auth_ui_register_error_disabled">השרת הזה לא מאפשר יצירת חשבונות חדשים. בקשו ממנהל השרת ליצור לכם חשבון.</string>
     <string name="feature_auth_ui_register_error_rate_limited">נוצרו יותר מדי חשבונות חדשים מהרשת הזו. נסו שוב בעוד שעה.</string>
+    <string name="feature_auth_ui_forgot_open">שכחתם את הסיסמה?</string>
+    <string name="feature_auth_ui_forgot_title">איפוס סיסמה</string>
+    <string name="feature_auth_ui_forgot_body">הזינו את האימייל של החשבון שלכם ב-%1$s. נשלח לכם קישור לבחירת סיסמה חדשה.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">הזינו את האימייל של החשבון שלכם. נשלח לכם קישור לבחירת סיסמה חדשה.</string>
+    <string name="feature_auth_ui_forgot_submit">שליחת קישור</string>
+    <string name="feature_auth_ui_forgot_sent_title">בדקו את האימייל</string>
+    <string name="feature_auth_ui_forgot_sent_body">אם קיים חשבון עבור %1$s, שלחנו אליו קישור לאיפוס הסיסמה. פתחו אותו בטלפון הזה, בחרו סיסמה חדשה ואז היכנסו כאן.</string>
+    <string name="feature_auth_ui_forgot_back">חזרה לכניסה</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">השרת הזה לא יכול לשלוח הודעות אימייל לאיפוס סיסמה. בקשו ממנהל השרת להפעיל שחזור סיסמה.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">יותר מדי בקשות איפוס מהרשת הזו. נסו שוב בעוד שעה.</string>
 
     <string name="feature_auth_ui_2fa_title">הזנת קוד</string>
     <string name="feature_auth_ui_2fa_body">פתחו את אפליקציית האימות והזינו את הקוד בן 6 הספרות של Securo.</string>

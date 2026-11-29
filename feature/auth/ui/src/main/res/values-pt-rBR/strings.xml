@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">O servidor não aceitou esta senha. Escolha uma mais forte.</string>
     <string name="feature_auth_ui_register_error_disabled">Este servidor não permite novas contas. Peça ao administrador que crie uma para você.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Muitas contas novas a partir desta rede. Tente novamente em uma hora.</string>
+    <string name="feature_auth_ui_forgot_open">Esqueceu a senha?</string>
+    <string name="feature_auth_ui_forgot_title">Redefinir a senha</string>
+    <string name="feature_auth_ui_forgot_body">Digite o e-mail da sua conta em %1$s. Enviaremos um link para você escolher uma nova senha.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Digite o e-mail da sua conta. Enviaremos um link para você escolher uma nova senha.</string>
+    <string name="feature_auth_ui_forgot_submit">Enviar link</string>
+    <string name="feature_auth_ui_forgot_sent_title">Confira seu e-mail</string>
+    <string name="feature_auth_ui_forgot_sent_body">Se existir uma conta para %1$s, enviamos a ela um link para redefinir a senha. Abra-o neste celular, escolha uma nova senha e depois entre aqui.</string>
+    <string name="feature_auth_ui_forgot_back">Voltar para entrar</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Este servidor não pode enviar e-mails de redefinição de senha. Peça ao administrador que ative a recuperação de senha.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Muitos pedidos de redefinição a partir desta rede. Tente novamente em uma hora.</string>
     <string name="feature_auth_ui_2fa_title">Digite seu código</string>
     <string name="feature_auth_ui_2fa_body">Abra seu app autenticador e digite o código de 6 dígitos do Securo.</string>
     <string name="feature_auth_ui_2fa_code">Código de 6 dígitos</string>

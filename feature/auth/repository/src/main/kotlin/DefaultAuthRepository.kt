@@ -17,6 +17,7 @@ import com.usesecuro.feature.auth.repositoryapi.AuthError
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
 import com.usesecuro.feature.auth.repositoryapi.FingerprintAvailability
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
+import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
@@ -88,6 +89,11 @@ internal class DefaultAuthRepository @Inject constructor(
 
     override suspend fun register(request: RegistrationRequest): RegistrationResult =
         remoteDataSource.register(request)
+
+    override suspend fun passwordRecoveryAvailable(): Boolean = remoteDataSource.passwordRecoveryAvailable()
+
+    override suspend fun requestPasswordReset(email: String): PasswordRecoveryResult =
+        remoteDataSource.requestPasswordReset(email)
 
     override suspend fun supportedCurrencies(): List<SupportedCurrency> =
         remoteDataSource.supportedCurrencies() ?: SupportedCurrency.Defaults

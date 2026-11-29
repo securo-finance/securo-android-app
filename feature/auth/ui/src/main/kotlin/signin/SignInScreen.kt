@@ -67,7 +67,10 @@ internal fun SignInScreen(
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
-    BackHandler(enabled = uiState.step is SignInStep.TwoFactor || uiState.step is SignInStep.Register) {
+    BackHandler(
+        enabled = uiState.step is SignInStep.TwoFactor || uiState.step is SignInStep.Register ||
+            uiState.step is SignInStep.ForgotPassword,
+    ) {
         onAction(SignInAction.BackToCredentials)
     }
 
@@ -78,10 +81,12 @@ internal fun SignInScreen(
                 step,
                 uiState.serverHost,
                 uiState.canRegister,
+                uiState.canRecoverPassword,
                 onAction
             )
 
             is SignInStep.Register -> RegisterStep(step, uiState.serverHost, onAction)
+            is SignInStep.ForgotPassword -> ForgotPasswordStep(step, uiState.serverHost, onAction)
             is SignInStep.TwoFactor -> TwoFactorStep(step, onAction)
             is SignInStep.OfferFingerprint -> OfferFingerprintStep(step, onAction)
             SignInStep.Finishing -> Box(
@@ -98,6 +103,7 @@ private fun ColumnScope.CredentialsStep(
     step: SignInStep.Credentials,
     serverHost: String?,
     canRegister: Boolean,
+    canRecoverPassword: Boolean,
     onAction: (SignInAction) -> Unit,
 ) {
     val enabled = !step.isSubmitting
@@ -162,6 +168,16 @@ private fun ColumnScope.CredentialsStep(
         modifier = Modifier.fillMaxWidth(),
     ) {
         if (step.isSubmitting) ButtonProgress() else Text(stringResource(R.string.feature_auth_ui_signin))
+    }
+    // Only on servers that can email a recovery link (Securo 0.23 or newer).
+    AnimatedVisibility(canRecoverPassword, enter = fadeIn(), exit = fadeOut()) {
+        TextButton(
+            onClick = { onAction(SignInAction.OpenForgotPassword) },
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.feature_auth_ui_forgot_open))
+        }
     }
     // Shown only when the server allows it, like the Securo web login page.
     AnimatedVisibility(canRegister, enter = fadeIn(), exit = fadeOut()) {
@@ -320,6 +336,8 @@ internal fun SignInError.messageRes(): Int = when (this) {
     SignInError.PASSWORD_REJECTED -> R.string.feature_auth_ui_register_error_password_rejected
     SignInError.REGISTRATION_DISABLED -> R.string.feature_auth_ui_register_error_disabled
     SignInError.REGISTRATION_RATE_LIMITED -> R.string.feature_auth_ui_register_error_rate_limited
+    SignInError.RECOVERY_NOT_ENABLED -> R.string.feature_auth_ui_forgot_error_not_enabled
+    SignInError.RECOVERY_RATE_LIMITED -> R.string.feature_auth_ui_forgot_error_rate_limited
 }
 
 // One preview per step, so every screen of the flow can be checked without a server.

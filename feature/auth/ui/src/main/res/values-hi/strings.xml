@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">सर्वर ने यह पासवर्ड स्वीकार नहीं किया। कोई मज़बूत पासवर्ड चुनें।</string>
     <string name="feature_auth_ui_register_error_disabled">यह सर्वर नए खाते बनाने की अनुमति नहीं देता। इसके एडमिनिस्ट्रेटर से आपके लिए एक खाता बनाने को कहें।</string>
     <string name="feature_auth_ui_register_error_rate_limited">इस नेटवर्क से बहुत सारे नए खाते बने हैं। एक घंटे बाद फिर से कोशिश करें।</string>
+    <string name="feature_auth_ui_forgot_open">पासवर्ड भूल गए?</string>
+    <string name="feature_auth_ui_forgot_title">अपना पासवर्ड रीसेट करें</string>
+    <string name="feature_auth_ui_forgot_body">%1$s पर अपने खाते का ईमेल दर्ज करें। हम आपको नया पासवर्ड चुनने के लिए एक लिंक भेजेंगे।</string>
+    <string name="feature_auth_ui_forgot_body_no_host">अपने खाते का ईमेल दर्ज करें। हम आपको नया पासवर्ड चुनने के लिए एक लिंक भेजेंगे।</string>
+    <string name="feature_auth_ui_forgot_submit">रीसेट लिंक भेजें</string>
+    <string name="feature_auth_ui_forgot_sent_title">अपना ईमेल देखें</string>
+    <string name="feature_auth_ui_forgot_sent_body">अगर %1$s के लिए कोई खाता है, तो हमने उस पर पासवर्ड रीसेट करने का लिंक भेज दिया है। उसे इसी फ़ोन पर खोलें, नया पासवर्ड चुनें, फिर यहां साइन इन करें।</string>
+    <string name="feature_auth_ui_forgot_back">साइन इन पर वापस जाएं</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">यह सर्वर पासवर्ड रीसेट ईमेल नहीं भेज सकता। इसके एडमिनिस्ट्रेटर से पासवर्ड रिकवरी चालू करने को कहें।</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">इस नेटवर्क से रीसेट के बहुत सारे अनुरोध आए हैं। एक घंटे बाद फिर से कोशिश करें।</string>
     <string name="feature_auth_ui_2fa_title">अपना कोड डालें</string>
     <string name="feature_auth_ui_2fa_body">अपना ऑथेंटिकेटर ऐप खोलें और Securo के लिए 6 अंकों का कोड डालें।</string>
     <string name="feature_auth_ui_2fa_code">6 अंकों का कोड</string>

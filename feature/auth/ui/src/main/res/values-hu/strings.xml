@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">A szerver nem fogadta el ezt a jelszót. Válassz erősebbet.</string>
     <string name="feature_auth_ui_register_error_disabled">Ez a szerver nem engedélyez új fiókokat. Kérd meg a rendszergazdáját, hogy hozzon létre neked egyet.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Túl sok új fiók erről a hálózatról. Próbáld újra egy óra múlva.</string>
+    <string name="feature_auth_ui_forgot_open">Elfelejtetted a jelszót?</string>
+    <string name="feature_auth_ui_forgot_title">Jelszó visszaállítása</string>
+    <string name="feature_auth_ui_forgot_body">Add meg a(z) %1$s szerveren lévő fiókod e-mail-címét. Küldünk egy linket, amellyel új jelszót választhatsz.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Add meg a fiókod e-mail-címét. Küldünk egy linket, amellyel új jelszót választhatsz.</string>
+    <string name="feature_auth_ui_forgot_submit">Link küldése</string>
+    <string name="feature_auth_ui_forgot_sent_title">Nézd meg az e-mailjeidet</string>
+    <string name="feature_auth_ui_forgot_sent_body">Ha létezik fiók a(z) %1$s címhez, elküldtük rá a jelszó-visszaállító linket. Nyisd meg ezen a telefonon, válassz új jelszót, majd jelentkezz be itt.</string>
+    <string name="feature_auth_ui_forgot_back">Vissza a bejelentkezéshez</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Ez a szerver nem tud jelszó-visszaállító e-maileket küldeni. Kérd meg a rendszergazdáját, hogy kapcsolja be a jelszó-visszaállítást.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Túl sok visszaállítási kérés erről a hálózatról. Próbáld újra egy óra múlva.</string>
     <string name="feature_auth_ui_2fa_title">Add meg a kódot</string>
     <string name="feature_auth_ui_2fa_body">Nyisd meg a hitelesítő alkalmazást, és add meg a Securo 6 jegyű kódját.</string>
     <string name="feature_auth_ui_2fa_code">6 jegyű kód</string>

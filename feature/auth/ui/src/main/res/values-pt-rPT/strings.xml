@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">O servidor não aceitou esta palavra-passe. Escolha uma mais forte.</string>
     <string name="feature_auth_ui_register_error_disabled">Este servidor não permite novas contas. Peça ao administrador que crie uma para si.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Demasiadas contas novas a partir desta rede. Tente novamente daqui a uma hora.</string>
+    <string name="feature_auth_ui_forgot_open">Esqueceu-se da palavra-passe?</string>
+    <string name="feature_auth_ui_forgot_title">Repor a palavra-passe</string>
+    <string name="feature_auth_ui_forgot_body">Introduza o email da sua conta em %1$s. Enviar-lhe-emos uma ligação para escolher uma nova palavra-passe.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Introduza o email da sua conta. Enviar-lhe-emos uma ligação para escolher uma nova palavra-passe.</string>
+    <string name="feature_auth_ui_forgot_submit">Enviar ligação</string>
+    <string name="feature_auth_ui_forgot_sent_title">Verifique o seu email</string>
+    <string name="feature_auth_ui_forgot_sent_body">Se existir uma conta para %1$s, enviámos-lhe uma ligação para repor a palavra-passe. Abra-a neste telemóvel, escolha uma nova palavra-passe e depois inicie sessão aqui.</string>
+    <string name="feature_auth_ui_forgot_back">Voltar ao início de sessão</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Este servidor não pode enviar emails para repor a palavra-passe. Peça ao administrador que ative a recuperação da palavra-passe.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Demasiados pedidos de reposição a partir desta rede. Tente novamente daqui a uma hora.</string>
     <string name="feature_auth_ui_2fa_title">Introduza o código</string>
     <string name="feature_auth_ui_2fa_body">Abra a sua app de autenticação e introduza o código de 6 dígitos do Securo.</string>
     <string name="feature_auth_ui_2fa_code">Código de 6 dígitos</string>

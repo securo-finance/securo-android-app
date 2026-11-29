@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Il server non ha accettato questa password. Scegline una più sicura.</string>
     <string name="feature_auth_ui_register_error_disabled">Questo server non consente nuovi account. Chiedi al suo amministratore di crearne uno per te.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Troppi nuovi account da questa rete. Riprova tra un\'ora.</string>
+    <string name="feature_auth_ui_forgot_open">Password dimenticata?</string>
+    <string name="feature_auth_ui_forgot_title">Reimposta la password</string>
+    <string name="feature_auth_ui_forgot_body">Inserisci l\'email del tuo account su %1$s. Ti invieremo un link per scegliere una nuova password.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Inserisci l\'email del tuo account. Ti invieremo un link per scegliere una nuova password.</string>
+    <string name="feature_auth_ui_forgot_submit">Invia link</string>
+    <string name="feature_auth_ui_forgot_sent_title">Controlla la tua email</string>
+    <string name="feature_auth_ui_forgot_sent_body">Se esiste un account per %1$s, gli abbiamo inviato un link per reimpostare la password. Aprilo su questo telefono, scegli una nuova password e poi accedi qui.</string>
+    <string name="feature_auth_ui_forgot_back">Torna all\'accesso</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Questo server non può inviare email per reimpostare la password. Chiedi al suo amministratore di attivare il recupero della password.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Troppe richieste di reimpostazione da questa rete. Riprova tra un\'ora.</string>
     <string name="feature_auth_ui_2fa_title">Inserisci il codice</string>
     <string name="feature_auth_ui_2fa_body">Apri la tua app di autenticazione e inserisci il codice a 6 cifre per Securo.</string>
     <string name="feature_auth_ui_2fa_code">Codice a 6 cifre</string>

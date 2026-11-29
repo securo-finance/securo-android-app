@@ -5,10 +5,14 @@ import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers.IO
 import com.usesecuro.core.datastore.ServerConfigDataSource
 import com.usesecuro.core.model.SupportedCurrency
+import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.NetworkFailure
+import com.usesecuro.core.network.RETRY_AFTER_HEADER
 import com.usesecuro.core.network.SecuroHttpClientFactory
+import com.usesecuro.core.network.isServerBusy
 import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.auth.repositoryapi.AuthError
+import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
@@ -110,6 +114,48 @@ class AuthRemoteDataSource @Inject internal constructor(
         }
     }
 
+    /**
+     * "Forgot password?" needs Securo 0.23: older servers accept the request but never send the
+     * email. Securo publishes no version, so this looks for `performance_benchmarks` among the
+     * features `/api/info` lists, a key 0.23 added; and, as for registration, for password sign-in.
+     */
+    suspend fun passwordRecoveryAvailable(): Boolean = withContext(ioDispatcher) {
+        val config = serverConfigDataSource.serverConfig.first() ?: return@withContext false
+        val api = clientFactory.retrofit(config).create(SecuroAuthApi::class.java)
+        try {
+            val recentServer = PASSWORD_RECOVERY_MARKER in api.info().features
+            // Older servers without the OIDC config route allow local accounts.
+            val localAuth = try {
+                api.authConfig().localAuthEnabled
+            } catch (_: HttpException) {
+                true
+            }
+            recentServer && localAuth
+        } catch (_: HttpException) {
+            false
+        } catch (_: SerializationException) {
+            false
+        } catch (_: IOException) {
+            false
+        }
+    }
+
+    suspend fun requestPasswordReset(email: String): PasswordRecoveryResult = withContext(ioDispatcher) {
+        val config = serverConfigDataSource.serverConfig.first()
+            ?: return@withContext PasswordRecoveryResult.Failure(AuthError.NO_SERVER)
+        val api = clientFactory.retrofit(config).create(SecuroAuthApi::class.java)
+        try {
+            api.forgotPassword(ForgotPasswordDto(email))
+            PasswordRecoveryResult.Sent
+        } catch (exception: HttpException) {
+            exception.toPasswordRecoveryResult()
+        } catch (_: SerializationException) {
+            PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR)
+        } catch (exception: IOException) {
+            PasswordRecoveryResult.Failure(exception.toAuthError())
+        }
+    }
+
     private suspend fun call(block: suspend (SecuroAuthApi) -> RemoteSignIn): RemoteSignIn =
         withContext(ioDispatcher) {
             val config = serverConfigDataSource.serverConfig.first()
@@ -179,6 +225,25 @@ class AuthRemoteDataSource @Inject internal constructor(
         }
     }
 
+    /** Maps `backend/app/api/password_reset.py`, its rate limit, and the single-sign-on-only guard. */
+    private fun HttpException.toPasswordRecoveryResult(): PasswordRecoveryResult = when (code()) {
+        StatusCodes.INVALID_ENTITY.code -> PasswordRecoveryResult.InvalidEmail
+        StatusCodes.FORBIDDEN.code -> if (errorDetail() == LOCAL_AUTH_DISABLED) {
+            PasswordRecoveryResult.LocalAuthDisabled
+        } else {
+            PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR)
+        }
+        StatusCodes.TOO_MANY_ATTEMPTS.code ->
+            PasswordRecoveryResult.TooManyAttempts(response()?.headers()?.get(RETRY_AFTER_HEADER)?.toIntOrNull())
+        // A busy server says so with Retry-After (and other words): only this answer means email is off.
+        HttpStatus.SERVICE_UNAVAILABLE -> if (!isServerBusy() && errorDetail() == RECOVERY_NOT_ENABLED) {
+            PasswordRecoveryResult.NotEnabled
+        } else {
+            PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR)
+        }
+        else -> PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR)
+    }
+
     private fun HttpException.errorDetail(): String? = (errorDetailElement() as? JsonPrimitive)?.contentOrNull
 
     private fun HttpException.errorDetailElement(): JsonElement? = try {
@@ -196,6 +261,12 @@ class AuthRemoteDataSource @Inject internal constructor(
         const val LOGIN_BAD_CREDS = "LOGIN_BAD_CREDENTIALS"
         const val INVALID_2FA = "Invalid 2FA code"
         const val LOCAL_AUTH_DISABLED = "LOCAL_AUTH_DISABLED"
+
+        /** A feature key `/api/info` lists since Securo 0.23, the first version that emails recovery links. */
+        const val PASSWORD_RECOVERY_MARKER = "performance_benchmarks"
+
+        /** Securo 0.23's answer when EMAIL_ENABLED is off. */
+        const val RECOVERY_NOT_ENABLED = "Password recovery by email is not enabled on this instance"
     }
 
     enum class StatusCodes(val code: Int) {

@@ -6,6 +6,7 @@ import com.usesecuro.core.model.SessionState
 import com.usesecuro.core.model.SignOutReason
 import com.usesecuro.core.model.SupportedCurrency
 import com.usesecuro.core.testing.util.MainDispatcherRule
+import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
@@ -360,6 +361,95 @@ class SignInViewModelTest {
     fun showsServerHost() = runTest {
         viewModel.uiState.test {
             assertEquals("securo.lan", expectMostRecentItem().serverHost)
+        }
+    }
+    private fun requestPasswordReset(email: String = "alex@example.com") {
+        viewModel.onAction(SignInAction.OpenForgotPassword)
+        viewModel.onAction(SignInAction.ForgotPasswordEmailChanged(email))
+        viewModel.onAction(SignInAction.SubmitForgotPassword)
+    }
+
+    @Test
+    fun forgotPasswordIsHiddenOnServersThatCantSendTheEmail() = runTest {
+        repository.passwordRecovery = false
+        viewModel.uiState.test {
+            viewModel.onAction(SignInAction.OpenForgotPassword)
+
+            val state = expectMostRecentItem()
+            assertFalse(state.canRecoverPassword)
+            assertTrue(state.step is SignInStep.Credentials)
+        }
+    }
+
+    @Test
+    fun forgotPasswordStartsWithTheTypedEmail() = runTest {
+        viewModel.uiState.test {
+            viewModel.onAction(SignInAction.EmailChanged("alex@example.com"))
+            viewModel.onAction(SignInAction.OpenForgotPassword)
+
+            val state = expectMostRecentItem()
+            assertTrue(state.canRecoverPassword)
+            assertEquals(SignInStep.ForgotPassword(email = "alex@example.com"), state.step)
+        }
+    }
+
+    @Test
+    fun sendingTheLinkConfirmsWithoutSayingWhetherTheAccountExists() = runTest {
+        viewModel.uiState.test {
+            requestPasswordReset(email = "  alex@example.com ")
+
+            val step = expectMostRecentItem().step as SignInStep.ForgotPassword
+            assertEquals("alex@example.com", step.sentTo)
+            assertNull(step.error)
+            assertEquals(listOf("alex@example.com"), repository.passwordResetRequests)
+        }
+    }
+
+    @Test
+    fun anInvalidEmailIsNotSent() = runTest {
+        viewModel.uiState.test {
+            requestPasswordReset(email = "not-an-email")
+
+            val step = expectMostRecentItem().step as SignInStep.ForgotPassword
+            assertFalse(step.canSubmit)
+            assertTrue(repository.passwordResetRequests.isEmpty())
+        }
+    }
+
+    @Test
+    fun aServerWithoutEmailSaysSoAndStopsOfferingIt() = runTest {
+        repository.nextPasswordRecoveryResult = PasswordRecoveryResult.NotEnabled
+        viewModel.uiState.test {
+            requestPasswordReset()
+
+            val state = expectMostRecentItem()
+            val step = state.step as SignInStep.ForgotPassword
+            assertEquals(SignInError.RECOVERY_NOT_ENABLED, step.error)
+            assertNull(step.sentTo)
+            assertFalse(state.canRecoverPassword)
+        }
+    }
+
+    @Test
+    fun passwordResetFailuresKeepTheFormWithAnError() = runTest {
+        viewModel.uiState.test {
+            repository.nextPasswordRecoveryResult = PasswordRecoveryResult.TooManyAttempts(3600)
+            requestPasswordReset()
+            assertEquals(SignInError.RECOVERY_RATE_LIMITED, (expectMostRecentItem().step as SignInStep.ForgotPassword).error)
+
+            repository.nextPasswordRecoveryResult = PasswordRecoveryResult.LocalAuthDisabled
+            viewModel.onAction(SignInAction.SubmitForgotPassword)
+            assertEquals(SignInError.SSO_ONLY, (expectMostRecentItem().step as SignInStep.ForgotPassword).error)
+        }
+    }
+
+    @Test
+    fun backFromForgotPasswordKeepsTheEmail() = runTest {
+        viewModel.uiState.test {
+            requestPasswordReset()
+            viewModel.onAction(SignInAction.BackToCredentials)
+
+            assertEquals(SignInStep.Credentials(email = "alex@example.com"), expectMostRecentItem().step)
         }
     }
 }

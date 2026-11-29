@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Serwer nie zaakceptował tego hasła. Wybierz silniejsze.</string>
     <string name="feature_auth_ui_register_error_disabled">Ten serwer nie pozwala tworzyć nowych kont. Poproś administratora, aby utworzył je dla Ciebie.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Za dużo nowych kont z tej sieci. Spróbuj ponownie za godzinę.</string>
+    <string name="feature_auth_ui_forgot_open">Nie pamiętasz hasła?</string>
+    <string name="feature_auth_ui_forgot_title">Resetowanie hasła</string>
+    <string name="feature_auth_ui_forgot_body">Wpisz adres e-mail swojego konta na %1$s. Wyślemy Ci link do ustawienia nowego hasła.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Wpisz adres e-mail swojego konta. Wyślemy Ci link do ustawienia nowego hasła.</string>
+    <string name="feature_auth_ui_forgot_submit">Wyślij link</string>
+    <string name="feature_auth_ui_forgot_sent_title">Sprawdź pocztę</string>
+    <string name="feature_auth_ui_forgot_sent_body">Jeśli istnieje konto dla %1$s, wysłaliśmy na nie link do zresetowania hasła. Otwórz go na tym telefonie, ustaw nowe hasło, a potem zaloguj się tutaj.</string>
+    <string name="feature_auth_ui_forgot_back">Wróć do logowania</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Ten serwer nie może wysyłać e-maili do resetowania hasła. Poproś administratora o włączenie odzyskiwania hasła.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Za dużo próśb o reset hasła z tej sieci. Spróbuj ponownie za godzinę.</string>
     <string name="feature_auth_ui_2fa_title">Wpisz kod</string>
     <string name="feature_auth_ui_2fa_body">Otwórz aplikację uwierzytelniającą i wpisz 6-cyfrowy kod dla Securo.</string>
     <string name="feature_auth_ui_2fa_code">6-cyfrowy kod</string>

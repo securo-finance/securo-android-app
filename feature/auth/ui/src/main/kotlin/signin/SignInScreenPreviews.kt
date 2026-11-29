@@ -15,7 +15,7 @@ private const val PREVIEW_HOST = "securo.example.com"
 private fun SignInCredentialsEmptyPreview() {
     SecuroTheme {
         SignInScreen(
-            uiState = SignInUiState(serverHost = PREVIEW_HOST, canRegister = true),
+            uiState = SignInUiState(serverHost = PREVIEW_HOST, canRegister = true, canRecoverPassword = true),
             onAction = {})
     }
 }
@@ -105,5 +105,49 @@ private fun SignInFinishingPreview() {
                 step = SignInStep.Finishing,
                 serverHost = PREVIEW_HOST
             ), onAction = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInForgotPasswordPreview() {
+    SecuroTheme {
+        SignInScreen(
+            uiState = SignInUiState(
+                step = SignInStep.ForgotPassword(email = "alex@example.com"),
+                serverHost = PREVIEW_HOST,
+                canRecoverPassword = true,
+            ),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInForgotPasswordNotEnabledPreview() {
+    SecuroTheme {
+        SignInScreen(
+            uiState = SignInUiState(
+                step = SignInStep.ForgotPassword(email = "alex@example.com", error = SignInError.RECOVERY_NOT_ENABLED),
+                serverHost = PREVIEW_HOST,
+            ),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInForgotPasswordSentPreview() {
+    SecuroTheme {
+        SignInScreen(
+            uiState = SignInUiState(
+                step = SignInStep.ForgotPassword(email = "alex@example.com", sentTo = "alex@example.com"),
+                serverHost = PREVIEW_HOST,
+                canRecoverPassword = true,
+            ),
+            onAction = {},
+        )
     }
 }

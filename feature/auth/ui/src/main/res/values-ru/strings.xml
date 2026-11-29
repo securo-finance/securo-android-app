@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Сервер не принял этот пароль. Выберите более надёжный.</string>
     <string name="feature_auth_ui_register_error_disabled">Этот сервер не разрешает создавать новые аккаунты. Попросите администратора создать его для вас.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Слишком много новых аккаунтов из этой сети. Повторите попытку через час.</string>
+    <string name="feature_auth_ui_forgot_open">Забыли пароль?</string>
+    <string name="feature_auth_ui_forgot_title">Сброс пароля</string>
+    <string name="feature_auth_ui_forgot_body">Введите эл. почту вашего аккаунта на %1$s. Мы пришлём ссылку, чтобы задать новый пароль.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Введите эл. почту вашего аккаунта. Мы пришлём ссылку, чтобы задать новый пароль.</string>
+    <string name="feature_auth_ui_forgot_submit">Отправить ссылку</string>
+    <string name="feature_auth_ui_forgot_sent_title">Проверьте почту</string>
+    <string name="feature_auth_ui_forgot_sent_body">Если для %1$s есть аккаунт, мы отправили на этот адрес ссылку для сброса пароля. Откройте её на этом телефоне, задайте новый пароль и войдите здесь.</string>
+    <string name="feature_auth_ui_forgot_back">Вернуться ко входу</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Этот сервер не может отправлять письма для сброса пароля. Попросите администратора включить восстановление пароля.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Слишком много запросов на сброс из этой сети. Повторите попытку через час.</string>
     <string name="feature_auth_ui_2fa_title">Введите код</string>
     <string name="feature_auth_ui_2fa_body">Откройте приложение-аутентификатор и введите 6-значный код для Securo.</string>
     <string name="feature_auth_ui_2fa_code">6-значный код</string>

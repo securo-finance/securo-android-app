@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Сервер не прийняв цей пароль. Виберіть надійніший.</string>
     <string name="feature_auth_ui_register_error_disabled">Цей сервер не дозволяє створювати нові облікові записи. Попросіть адміністратора створити його для вас.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Забагато нових облікових записів із цієї мережі. Спробуйте через годину.</string>
+    <string name="feature_auth_ui_forgot_open">Забули пароль?</string>
+    <string name="feature_auth_ui_forgot_title">Скидання пароля</string>
+    <string name="feature_auth_ui_forgot_body">Введіть ел. пошту свого облікового запису на %1$s. Ми надішлемо посилання, щоб задати новий пароль.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Введіть ел. пошту свого облікового запису. Ми надішлемо посилання, щоб задати новий пароль.</string>
+    <string name="feature_auth_ui_forgot_submit">Надіслати посилання</string>
+    <string name="feature_auth_ui_forgot_sent_title">Перевірте пошту</string>
+    <string name="feature_auth_ui_forgot_sent_body">Якщо для %1$s існує обліковий запис, ми надіслали на цю адресу посилання для скидання пароля. Відкрийте його на цьому телефоні, задайте новий пароль і увійдіть тут.</string>
+    <string name="feature_auth_ui_forgot_back">Повернутися до входу</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Цей сервер не може надсилати листи для скидання пароля. Попросіть адміністратора увімкнути відновлення пароля.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Забагато запитів на скидання з цієї мережі. Спробуйте через годину.</string>
     <string name="feature_auth_ui_2fa_title">Введіть код</string>
     <string name="feature_auth_ui_2fa_body">Відкрийте застосунок-автентифікатор і введіть 6-значний код для Securo.</string>
     <string name="feature_auth_ui_2fa_code">6-значний код</string>

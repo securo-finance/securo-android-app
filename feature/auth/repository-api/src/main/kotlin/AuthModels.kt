@@ -121,3 +121,28 @@ sealed interface RegistrationResult {
 
     data class Failure(val error: AuthError) : RegistrationResult
 }
+
+/**
+ * Asking the server to email a password-recovery link (Securo 0.23, `POST /api/auth/forgot-password`).
+ * The new password is set on the server's web page that the link opens.
+ */
+sealed interface PasswordRecoveryResult {
+    /**
+     * The server took the request. Like Securo, the app never says whether the address has an
+     * account: the server answers the same for every address.
+     */
+    data object Sent : PasswordRecoveryResult
+
+    data object InvalidEmail : PasswordRecoveryResult
+
+    /** The server can't send email: its administrator hasn't turned password recovery on. */
+    data object NotEnabled : PasswordRecoveryResult
+
+    /** The server only allows single sign-on, so there is no password to recover. */
+    data object LocalAuthDisabled : PasswordRecoveryResult
+
+    /** Securo allows 3 requests per hour per address. */
+    data class TooManyAttempts(val retryAfterSeconds: Int?) : PasswordRecoveryResult
+
+    data class Failure(val error: AuthError) : PasswordRecoveryResult
+}

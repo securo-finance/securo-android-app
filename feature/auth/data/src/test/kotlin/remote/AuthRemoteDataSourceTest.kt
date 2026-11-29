@@ -6,6 +6,7 @@ import com.usesecuro.core.network.auth.SessionTokenProvider
 import com.usesecuro.core.network.SecuroTls
 import com.usesecuro.core.testing.datastore.FakeServerConfigDataSource
 import com.usesecuro.feature.auth.repositoryapi.AuthError
+import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
@@ -243,6 +244,88 @@ class AuthRemoteDataSourceTest {
         currency = "BRL",
         language = "pt-BR",
     )
+
+    @Test
+    fun passwordRecoveryIsOfferedOnSecuro023() = runTest {
+        // 0.23's /api/info lists performance_benchmarks, even when the admin turned that feature off.
+        server.enqueue(MockResponse(body = """{"features":{"agents":false,"performance_benchmarks":false,"plugins":false}}"""))
+        server.enqueue(MockResponse(body = """{"enabled":false,"local_auth_enabled":true}"""))
+
+        assertTrue(dataSource.passwordRecoveryAvailable())
+        assertEquals("/api/info", server.takeRequest().url.encodedPath)
+        assertEquals("/api/auth/oidc/config", server.takeRequest().url.encodedPath)
+    }
+
+    @Test
+    fun passwordRecoveryIsHiddenOnOlderServers() = runTest {
+        // 0.22 accepted forgot-password requests but never sent the email.
+        server.enqueue(MockResponse(body = """{"features":{"agents":false,"tesouro_direto":true,"plugins":false,"document_ai":false}}"""))
+        server.enqueue(MockResponse(body = """{"local_auth_enabled":true}"""))
+
+        assertEquals(false, dataSource.passwordRecoveryAvailable())
+    }
+
+    @Test
+    fun passwordRecoveryIsHiddenOnSsoOnlyServersAndWhenTheServerCantBeAsked() = runTest {
+        server.enqueue(MockResponse(body = """{"features":{"performance_benchmarks":true}}"""))
+        server.enqueue(MockResponse(body = """{"enabled":true,"local_auth_enabled":false}"""))
+        server.enqueue(MockResponse(code = 500))
+
+        assertEquals(false, dataSource.passwordRecoveryAvailable())
+        assertEquals(false, dataSource.passwordRecoveryAvailable())
+    }
+
+    @Test
+    fun requestsAPasswordResetLinkWithoutBearerToken() = runTest {
+        server.enqueue(MockResponse(code = 202, body = "null"))
+
+        assertEquals(PasswordRecoveryResult.Sent, dataSource.requestPasswordReset("alex@example.com"))
+        val request = server.takeRequest()
+        assertEquals("POST", request.method)
+        assertEquals("/api/auth/forgot-password", request.url.encodedPath)
+        assertEquals("""{"email":"alex@example.com"}""", request.body?.utf8())
+        assertNull(request.headers["Authorization"])
+    }
+
+    @Test
+    fun passwordResetOnAServerWithoutEmail() = runTest {
+        server.enqueue(
+            MockResponse(code = 503, body = """{"detail":"Password recovery by email is not enabled on this instance"}"""),
+        )
+
+        assertEquals(PasswordRecoveryResult.NotEnabled, dataSource.requestPasswordReset("alex@example.com"))
+    }
+
+    @Test
+    fun aBusyOrProxiedServiceUnavailableIsAServerErrorNotEmailOff() = runTest {
+        server.enqueue(
+            MockResponse(
+                code = 503,
+                headers = headersOf("Retry-After", "5"),
+                body = """{"detail":"The instance is at its database connection limit. Try again in a moment."}""",
+            ),
+        )
+        // A reverse proxy's own 503, without Securo's words.
+        server.enqueue(MockResponse(code = 503, body = "<html>Service Unavailable</html>"))
+
+        assertEquals(PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR), dataSource.requestPasswordReset("a@b.co"))
+        assertEquals(PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR), dataSource.requestPasswordReset("a@b.co"))
+    }
+
+    @Test
+    fun mapsPasswordResetErrors() = runTest {
+        server.enqueue(MockResponse(code = 422, body = """{"detail":[{"type":"value_error","loc":["body","email"]}]}"""))
+        server.enqueue(MockResponse(code = 403, body = """{"detail":"LOCAL_AUTH_DISABLED"}"""))
+        server.enqueue(
+            MockResponse(code = 429, headers = headersOf("Retry-After", "3600"), body = """{"detail":"Too many requests"}"""),
+        )
+        server.enqueue(MockResponse(code = 500))
+
+        assertEquals(PasswordRecoveryResult.InvalidEmail, dataSource.requestPasswordReset("a@b.test"))
+        assertEquals(PasswordRecoveryResult.LocalAuthDisabled, dataSource.requestPasswordReset("a@b.co"))
+        assertEquals(PasswordRecoveryResult.TooManyAttempts(3600), dataSource.requestPasswordReset("a@b.co"))
+        assertEquals(PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR), dataSource.requestPasswordReset("a@b.co"))
+    }
 
     /** A session exists; public sign-in calls must still not send its token. */
     private object SignedInElsewhere : SessionTokenProvider {
