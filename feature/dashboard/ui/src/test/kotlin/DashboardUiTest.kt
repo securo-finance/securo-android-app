@@ -82,6 +82,15 @@ class DashboardUiTest {
     }
 
     @Test
+    fun donutTotalAddsUpItsSlicesNotSettledExpenses() {
+        // Slices count pending and projected spending, so they can exceed the settled expenses.
+        val categories = listOf(spending("Rent", "447.38"), spending("Food", "135.86"))
+        val presentation = snapshot(expenses = "100", spending = categories).toPresentation()
+
+        assertEquals(BigDecimal("583.24"), presentation.spendingTotal.amount)
+    }
+
+    @Test
     fun changesComeFromPreviousMonth() {
         val presentation = snapshot(income = "2000", expenses = "1500").toPresentation()
 
