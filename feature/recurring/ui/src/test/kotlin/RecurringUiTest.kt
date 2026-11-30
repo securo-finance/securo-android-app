@@ -4,6 +4,8 @@ package com.usesecuro.feature.recurring.ui
 
 import com.usesecuro.core.common.time.MonthClock
 import com.usesecuro.core.model.CurrencyCode
+import com.usesecuro.core.model.Money
+import com.usesecuro.core.model.SyncState
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
 import com.usesecuro.feature.accounts.testing.FakeAccountsRepository.Companion.account
@@ -11,6 +13,7 @@ import com.usesecuro.feature.auth.testing.FakeAuthRepository
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
 import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
+import com.usesecuro.feature.recurring.repositoryapi.RecurringMonthSummary
 import com.usesecuro.feature.recurring.repositoryapi.RecurringResult
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
 import com.usesecuro.feature.recurring.testing.FakeRecurringRepository
@@ -41,6 +44,7 @@ class RecurringUiTest {
     private val accounts = FakeAccountsRepository()
     private val categories = FakeCategoriesRepository()
     private val brl = CurrencyCode("BRL")
+    private val usd = CurrencyCode("USD")
 
     // --- Presentation ---
 
@@ -100,7 +104,67 @@ class RecurringUiTest {
         assertEquals(BigDecimal("1207.00"), p.monthlyExpenses.amount)
         assertEquals(BigDecimal("5000.00"), p.monthlyIncome.amount)
         assertEquals(listOf("paused"), p.inactive.map { it.id })
+        assertEquals(TotalsBasis.AVERAGE, p.totalsBasis)
+        // The USD rule without a rate is left out, and said so.
+        assertEquals(1, p.unconvertedCount)
     }
+
+    @Test
+    fun cardShowsSecurosMonthSummaryOverTheEstimate() {
+        // Rules in another currency without a converted amount: the estimate would be zero.
+        val rules = listOf(
+            rule("salary", amount = "8000", type = RecurringType.INCOME, currency = "BRL"),
+            rule("rent", amount = "2500", currency = "BRL"),
+        )
+        val p = rules.toPresentation(usd, monthSummary())
+
+        assertEquals(TotalsBasis.THIS_MONTH, p.totalsBasis)
+        assertEquals(BigDecimal("1470.72"), p.monthlyIncome.amount)
+        assertEquals(BigDecimal("531.65"), p.monthlyExpenses.amount)
+        assertEquals(1, p.unconvertedCount)
+    }
+
+    @Test
+    fun cardFallsBackToTheEstimateWhileLocalChangesAreNotSynced() {
+        val rules = listOf(
+            rule("rent", amount = "2500", currency = "USD")
+                .copy(syncState = SyncState.PENDING_UPDATE),
+        )
+        val p = rules.toPresentation(usd, monthSummary())
+
+        // The server's summary doesn't have the edit yet.
+        assertEquals(TotalsBasis.AVERAGE, p.totalsBasis)
+        assertEquals(BigDecimal("2500.00"), p.monthlyExpenses.amount)
+    }
+
+    @Test
+    fun listShowsTheCachedSummaryOfThisMonth() = runTest {
+        repository.rules.value = listOf(rule("rent", amount = "2500", currency = "BRL"))
+        accounts.primaryCurrency.value = usd
+        repository.monthSummaries.value = mapOf(
+            LocalDate(2026, 9, 1) to monthSummary(LocalDate(2026, 9, 1), income = "1.00"),
+            LocalDate(2026, 10, 1) to monthSummary(),
+        )
+        val viewModel = RecurringViewModel(repository, accounts, october)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        val p = viewModel.uiState.value.presentation!!
+        assertEquals(TotalsBasis.THIS_MONTH, p.totalsBasis)
+        assertEquals(BigDecimal("1470.72"), p.monthlyIncome.amount)
+    }
+
+    private fun monthSummary(
+        month: LocalDate = LocalDate(2026, 10, 1),
+        income: String = "1470.72",
+    ) = RecurringMonthSummary(
+        month = month,
+        income = Money(BigDecimal(income), usd),
+        expenses = Money(BigDecimal("531.65"), usd),
+        net = Money(BigDecimal(income) - BigDecimal("531.65"), usd),
+        transferCount = 0,
+        unconvertedCount = 1,
+    )
 
     @Test
     fun activeRulesAreSoonestFirst() {

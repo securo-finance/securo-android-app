@@ -13,6 +13,10 @@ import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.categories.repositoryapi.CategoriesRepository
 import com.usesecuro.feature.recurring.data.local.RecurringDao
 import com.usesecuro.feature.recurring.data.local.RecurringEntity
+import com.usesecuro.feature.recurring.data.local.RecurringMonthSummaryEntity
+import com.usesecuro.feature.recurring.data.local.RecurringSummaryDao
+import com.usesecuro.core.common.time.MonthClock
+import com.usesecuro.feature.recurring.repositoryapi.RecurringMonthSummary
 import com.usesecuro.feature.recurring.data.remote.RecurringRemoteDataSource
 import com.usesecuro.feature.recurring.repositoryapi.RecurringDraft
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
@@ -25,6 +29,7 @@ import com.usesecuro.feature.recurring.repositoryapi.WeekendAdjustment
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.LocalDate
@@ -47,6 +52,8 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
     private val sessionManager: SessionManager,
     /** Counts each refresh as sync activity, so a workspace switch waits for it. */
     private val activity: SyncStatus,
+    private val summaryDao: RecurringSummaryDao,
+    private val monthClock: MonthClock,
 ) : RecurringRepository, Syncable {
 
     private val syncMutex = Mutex()
@@ -75,8 +82,12 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
         )
     }
 
-    override suspend fun refresh(): RecurringResult<Unit> =
-        activity.track { syncMutex.withLock { pushThenPull() } }
+    override suspend fun refresh(): RecurringResult<Unit> = activity.track {
+        syncMutex.withLock { pushThenPull() }.also { if (it is RecurringResult.Success) pullMonthSummary() }
+    }
+
+    override fun observeMonthSummary(month: LocalDate): Flow<RecurringMonthSummary?> =
+        summaryDao.observe(month.toString()).map { it?.toModel() }
 
     override suspend fun sync(): Boolean {
         if (sessionManager.state.value != SessionState.SignedIn) return true
@@ -178,6 +189,26 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
         return result
     }
 
+    /**
+     * This month's summary, after the rules (so it sums what the server now has). A failure keeps
+     * the last one; a server without the endpoint (older Securo answers 404, or 422 reading
+     * "summary" as a rule id) has none, so the screen falls back to its own estimate.
+     */
+    private suspend fun pullMonthSummary() {
+        val month = monthClock.currentMonth()
+        when (val result = remote.monthSummary(month)) {
+            is RecurringResult.Success -> {
+                summaryDao.upsert(result.value)
+                summaryDao.deleteOthers(month.toString())
+            }
+
+            is RecurringResult.Failure ->
+                if (result.error == RecurringError.NOT_FOUND || result.error == RecurringError.REJECTED) {
+                    summaryDao.delete(month.toString())
+                }
+        }
+    }
+
     /** The picked currency, else the account's (Securo's own default would be USD). */
     private suspend fun currencyOf(draft: RecurringDraft): CurrencyCode = draft.currency
         ?: accountsRepository.observeAccount(draft.accountId).first()?.currency
@@ -276,6 +307,18 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
     private companion object {
         const val DEFAULT_CURRENCY = "USD"
     }
+}
+
+private fun RecurringMonthSummaryEntity.toModel(): RecurringMonthSummary {
+    val currency = CurrencyCode(currency)
+    return RecurringMonthSummary(
+        month = LocalDate.parse(month),
+        income = Money(income, currency),
+        expenses = Money(expenses, currency),
+        net = Money(net, currency),
+        transferCount = transferCount,
+        unconvertedCount = unconvertedCount,
+    )
 }
 
 /**

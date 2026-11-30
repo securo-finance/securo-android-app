@@ -13,6 +13,14 @@
     <string name="feature_recurring_ui_bills">Rachunki</string>
     <string name="feature_recurring_ui_income">Przychody</string>
     <string name="feature_recurring_ui_per_month_hint">Aktywne pozycje; tygodniowe i roczne uśrednione do miesiąca.</string>
+    <string name="feature_recurring_ui_this_month_total">Oczekiwane w tym miesiącu</string>
+    <string name="feature_recurring_ui_this_month_hint">Każde wystąpienie w tym miesiącu, w walucie głównej. Przelewy własne nie są liczone.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d kwota nie ma kursu wymiany i nie jest liczona.</item>
+        <item quantity="few">%d kwoty nie mają kursu wymiany i nie są liczone.</item>
+        <item quantity="many">%d kwot nie ma kursu wymiany i nie są liczone.</item>
+        <item quantity="other">%d kwoty nie ma kursu wymiany i nie jest liczona.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Aktywne</string>
     <string name="feature_recurring_ui_section_inactive">Wstrzymane lub zakończone</string>
     <string name="feature_recurring_ui_weekly">Co tydzień</string>

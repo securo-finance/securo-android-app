@@ -13,6 +13,14 @@
     <string name="feature_recurring_ui_bills">Platby</string>
     <string name="feature_recurring_ui_income">Príjmy</string>
     <string name="feature_recurring_ui_per_month_hint">Aktívne položky, týždenné a ročné prepočítané na mesačný priemer.</string>
+    <string name="feature_recurring_ui_this_month_total">Očakávané tento mesiac</string>
+    <string name="feature_recurring_ui_this_month_hint">Každý výskyt splatný tento mesiac, v primárnej mene. Prevody sa nezapočítavajú.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d suma nemá výmenný kurz a nezapočítava sa.</item>
+        <item quantity="few">%d sumy nemajú výmenný kurz a nezapočítavajú sa.</item>
+        <item quantity="many">%d sumy nemá výmenný kurz a nezapočítava sa.</item>
+        <item quantity="other">%d súm nemá výmenný kurz a nezapočítavajú sa.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Aktívne</string>
     <string name="feature_recurring_ui_section_inactive">Pozastavené alebo ukončené</string>
     <string name="feature_recurring_ui_weekly">Týždenne</string>
