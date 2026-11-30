@@ -53,11 +53,12 @@ internal class RecurringViewModel @Inject constructor(
         repository.observeAll(),
         accountsRepository.primaryCurrency,
         closedAccountIds,
+        repository.observeMonthSummary(currentMonth),
         status,
-    ) { rules, primaryCurrency, closed, status ->
+    ) { rules, primaryCurrency, closed, summary, status ->
         val primary = primaryCurrency ?: CurrencyCode("USD")
         status.copy(
-            presentation = rules.toPresentation(primary),
+            presentation = rules.toPresentation(primary, summary),
             upcoming = buildUpcoming(status.month, rules, closed, primary, status.selectedDay),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), status.value)

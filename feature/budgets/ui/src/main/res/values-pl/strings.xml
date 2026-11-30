@@ -45,9 +45,7 @@
     <string name="feature_budgets_ui_left">Zostało %1$s</string>
     <string name="feature_budgets_ui_over">Przekroczono o %1$s</string>
     <string name="feature_budgets_ui_used">Wykorzystano %1$s</string>
-    <string name="feature_budgets_ui_expected_total">Prognoza na koniec miesiąca: %1$s</string>
-    <string name="feature_budgets_ui_expected">Prognoza na koniec miesiąca: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Prognozowane przekroczenie na koniec miesiąca: %1$s</string>
+    <string name="feature_budgets_ui_includes_projected">Obejmuje oczekujące i przewidywane wydatki</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d przekroczony</item>
         <item quantity="few">%d przekroczone</item>

@@ -368,7 +368,6 @@ private fun SummaryCard(p: BudgetsPresentation) {
             }
             LimitProgressBar(
                 fraction = (p.usedFraction ?: 0.0).toFloat(),
-                projectedFraction = p.projectedFraction?.toFloat(),
                 modifier = Modifier.fillMaxWidth().height(dims.bar.thick),
             )
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -396,16 +395,11 @@ private fun SummaryCard(p: BudgetsPresentation) {
                     )
                 }
             }
-            if (p.totalProjected.amount > p.totalSpent.amount) {
-                Text(
-                    stringResource(
-                        R.string.feature_budgets_ui_expected_total,
-                        amountText(p.totalProjected)
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text(
+                stringResource(R.string.feature_budgets_ui_includes_projected),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             if (p.overCount > 0 || p.warningCount > 0) {
                 Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                     if (p.overCount > 0) {

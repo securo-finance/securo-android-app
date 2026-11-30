@@ -108,14 +108,14 @@ internal fun TickerSearchField(
                         supportingContent = {
                             Text(
                                 listOfNotNull(
-                                    match.name,
+                                    match.name.takeUnless { TesouroDireto.isBond(match.symbol) },
                                     match.exchange,
                                     match.quoteType
                                 ).joinToString(" · "), maxLines = 1
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        content = { Text(match.symbol) },
+                        content = { Text(displaySymbol(match.symbol, match.name)) },
                     )
                 }
             }

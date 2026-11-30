@@ -86,7 +86,7 @@ class BudgetsUiTest {
                 "food",
                 budget = budget(id = "1", categoryId = "food", amount = "500"),
                 spent = "300",
-                projected = "450"
+                settled = "200"
             ),
             line(
                 "fun",
@@ -100,7 +100,6 @@ class BudgetsUiTest {
         assertEquals(BigDecimal("450.00"), presentation.totalSpent.amount)
         assertEquals(BigDecimal("150.00"), presentation.remaining.amount)
         assertEquals(0.75, presentation.usedFraction!!, 1e-9)
-        assertEquals(1.0, presentation.projectedFraction!!, 1e-9)
     }
 
     @Test

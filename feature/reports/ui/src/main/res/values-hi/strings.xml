@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">अनुमानित बदलाव</string>
     <string name="feature_reports_ui_lowest_point">सबसे निचला स्तर: %2$s को %1$s</string>
     <string name="feature_reports_ui_runs_out">शेष राशि %1$s को खत्म हो जाएगी</string>
+    <string name="feature_reports_ui_already_negative">पहले से ऋणात्मक</string>
     <string name="feature_reports_ui_over_time">समय के साथ %1$s</string>
     <string name="feature_reports_ui_chart_description">समय के साथ %1$s, अभी %2$s</string>
     <string name="feature_reports_ui_evolution">बदलाव</string>

@@ -54,10 +54,13 @@ internal data class Holdings(
 @Immutable
 internal data class WalletSection(val group: AssetGroup, val assets: List<Asset>, val total: Money)
 
+/** The primary-currency value to add up: unrounded when known, so a total rounds once, like Securo's. */
+private val Asset.valueToSum: BigDecimal? get() = currentValuePrimaryExact ?: currentValuePrimary?.amount
+
 internal fun buildHoldings(assets: List<Asset>, groups: List<AssetGroup>, primary: CurrencyCode, showArchived: Boolean): Holdings {
     fun total(items: List<Asset>) = Money(
         items.filter { !it.isSold && !it.isArchived }
-            .mapNotNull { it.currentValuePrimary?.amount }
+            .mapNotNull { it.valueToSum }
             .fold(BigDecimal.ZERO, BigDecimal::add)
             .setScale(2, RoundingMode.HALF_EVEN),
         primary,
@@ -77,7 +80,7 @@ internal fun buildHoldings(assets: List<Asset>, groups: List<AssetGroup>, primar
         sold = sold,
         archived = if (showArchived) archived else emptyList(),
         shares = total(active).amount.takeIf { it.signum() > 0 }?.let { sum ->
-            active.mapNotNull { asset -> asset.currentValuePrimary?.amount?.let { asset.id to it.divide(sum, RATIO_SCALE, RoundingMode.HALF_EVEN).toDouble() } }.toMap()
+            active.mapNotNull { asset -> asset.valueToSum?.let { asset.id to it.divide(sum, RATIO_SCALE, RoundingMode.HALF_EVEN).toDouble() } }.toMap()
         }.orEmpty(),
     )
 }

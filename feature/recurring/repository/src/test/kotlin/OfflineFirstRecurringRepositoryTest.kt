@@ -18,6 +18,8 @@ import com.usesecuro.feature.accounts.testing.FakeAccountsRepository.Companion.a
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository
 import com.usesecuro.feature.recurring.data.local.RecurringDao
 import com.usesecuro.feature.recurring.data.local.RecurringEntity
+import com.usesecuro.feature.recurring.data.local.RecurringMonthSummaryEntity
+import com.usesecuro.feature.recurring.data.local.RecurringSummaryDao
 import com.usesecuro.feature.recurring.data.remote.RecurringRemoteDataSource
 import com.usesecuro.feature.recurring.repositoryapi.RecurringDraft
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
@@ -68,6 +70,8 @@ class OfflineFirstRecurringRepositoryTest {
     private val securo = FakeSecuro()
     private val deviceCa = HeldCertificate.Builder().certificateAuthority(0).build()
     private val dao = InMemoryRecurringDao()
+    private val summaryDao = InMemoryRecurringSummaryDao()
+    private val october = LocalDate(2026, 10, 1)
     private val accounts = FakeAccountsRepository()
     private val syncRequests = CountingSyncRequester()
     private lateinit var repository: OfflineFirstRecurringRepository
@@ -126,7 +130,9 @@ class OfflineFirstRecurringRepositoryTest {
             FakeCategoriesRepository(),
             syncRequests,
             sessionManager,
-            activity
+            activity,
+            summaryDao,
+            { october },
         )
     }
 
@@ -305,6 +311,55 @@ class OfflineFirstRecurringRepositoryTest {
     }
 
     @Test
+    fun refreshDownloadsThisMonthsSummary() = runTest {
+        securo.rows += securo.row("r1", "Rent", next = "2026-10-05")
+
+        assertTrue(repository.refresh() is RecurringResult.Success)
+
+        assertTrue("GET /api/recurring-transactions/summary?month=2026-10-01" in securo.requests)
+        val summary = repository.observeMonthSummary(october).first()!!
+        assertEquals(BigDecimal("1470.72"), summary.income.amount)
+        assertEquals(BigDecimal("531.65"), summary.expenses.amount)
+        assertEquals(BigDecimal("939.07"), summary.net.amount)
+        assertEquals(CurrencyCode("USD"), summary.income.currency)
+        assertEquals(2, summary.unconvertedCount)
+        assertEquals(1, summary.transferCount)
+    }
+
+    @Test
+    fun serverWithoutTheSummaryLeavesNoneCached() = runTest {
+        summaryDao.upsert(
+            RecurringMonthSummaryEntity(
+                month = "2026-10-01",
+                currency = "USD",
+                income = BigDecimal.ONE,
+                expenses = BigDecimal.ONE,
+                net = BigDecimal.ZERO,
+                transferCount = 0,
+                unconvertedCount = 0,
+            ),
+        )
+        securo.summaryCode = 404
+
+        // The rules still refresh; the screen falls back to its own estimate.
+        assertTrue(repository.refresh() is RecurringResult.Success)
+        assertNull(repository.observeMonthSummary(october).first())
+    }
+
+    @Test
+    fun offlineKeepsTheLastSummary() = runTest {
+        repository.refresh()
+        securo.summaryCode = 503
+
+        repository.refresh()
+
+        assertEquals(
+            BigDecimal("1470.72"),
+            repository.observeMonthSummary(october).first()!!.income.amount
+        )
+    }
+
+    @Test
     fun deleteReachesTheServer() = runTest {
         securo.rows += securo.row("r1", "Rent", next = "2026-10-05")
         repository.refresh()
@@ -352,6 +407,9 @@ class OfflineFirstRecurringRepositoryTest {
 
         @Volatile
         var generated = 0
+
+        @Volatile
+        var summaryCode = 200
         private var nextId = 1
 
         fun row(
@@ -371,7 +429,7 @@ class OfflineFirstRecurringRepositoryTest {
 
         override fun dispatch(request: RecordedRequest): MockResponse {
             val path = request.url.encodedPath
-            requests += "${request.method} $path"
+            requests += "${request.method} $path" + (request.url.query?.let { "?$it" } ?: "")
             val body = request.body?.utf8()?.takeIf { it.isNotBlank() }
                 ?.let { Json.parseToJsonElement(it).jsonObject }
             return when {
@@ -380,6 +438,13 @@ class OfflineFirstRecurringRepositoryTest {
                         {"previous_date":"2026-08-05","current_date":"2026-09-05","previous_amount":"10.00","current_amount":"12.00",
                         "currency":"USD","direction":"increase","percent_delta":"20.00","absolute_delta":"2.00"}]}""",
                 )
+
+                request.method == "GET" && path.endsWith("/summary") ->
+                    if (summaryCode != 200) MockResponse(code = summaryCode, body = """{"detail":"Not Found"}""")
+                    else MockResponse(
+                        body = """{"month":"2026-10-01","currency":"USD","income":"1470.72","expenses":"531.65",
+                        "net":"939.07","transfer_count":1,"unconverted_count":2}""",
+                    )
 
                 request.method == "GET" -> MockResponse(body = rows.joinToString(",", "[", "]"))
                 request.method == "POST" && path.endsWith("/generate") -> MockResponse(body = """{"generated":$generated}""")
@@ -480,6 +545,24 @@ class OfflineFirstRecurringRepositoryTest {
         override suspend fun deleteSyncedExcept(keep: List<String>) {
             rows.value =
                 rows.value.filter { (id, row) -> row.syncState != SyncState.SYNCED || id in keep }
+        }
+    }
+
+    private class InMemoryRecurringSummaryDao : RecurringSummaryDao {
+        private val rows = MutableStateFlow<Map<String, RecurringMonthSummaryEntity>>(emptyMap())
+
+        override fun observe(month: String): Flow<RecurringMonthSummaryEntity?> = rows.map { it[month] }
+
+        override suspend fun upsert(summary: RecurringMonthSummaryEntity) {
+            rows.value = rows.value + (summary.month to summary)
+        }
+
+        override suspend fun delete(month: String) {
+            rows.value = rows.value - month
+        }
+
+        override suspend fun deleteOthers(month: String) {
+            rows.value = rows.value.filterKeys { it == month }
         }
     }
 }

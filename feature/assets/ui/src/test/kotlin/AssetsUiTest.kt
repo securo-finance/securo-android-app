@@ -44,6 +44,7 @@ class AssetsUiTest {
         groupId: String? = null,
         sold: Boolean = false,
         archived: Boolean = false,
+        exact: String? = null,
     ) = Asset(
         id = id,
         name = id,
@@ -67,6 +68,7 @@ class AssetsUiTest {
         transactionCount = 0,
         syncState = SyncState.SYNCED,
         syncError = null,
+        currentValuePrimaryExact = exact?.let(::BigDecimal),
     )
 
     private val wallet = AssetGroup(
@@ -102,6 +104,26 @@ class AssetsUiTest {
         // Sold and archived holdings leave the total.
         assertEquals(BigDecimal("520005.00"), holdings.total.amount)
         assertEquals(3, holdings.activeCount)
+    }
+
+    @Test
+    fun totalsAddUnroundedValuesAndRoundOnce() {
+        // Three conversions of 0.334 each: rounded one by one they add up to 1.02, but Securo
+        // and the web add the unrounded values (1.002) and round once.
+        val holdings = buildHoldings(
+            listOf(
+                asset("a", "0.33", groupId = "w1", exact = "0.334"),
+                asset("b", "0.33", groupId = "w1", exact = "0.334"),
+                asset("c", "0.33", exact = "0.334"),
+                // No unrounded value (a local edit): its cents count as they are.
+                asset("d", "1.00"),
+            ),
+            listOf(wallet),
+            brl,
+            showArchived = false,
+        )
+        assertEquals(BigDecimal("0.67"), holdings.wallets.single().total.amount)
+        assertEquals(BigDecimal("2.00"), holdings.total.amount)
     }
 
     @Test

@@ -82,6 +82,15 @@ class DashboardUiTest {
     }
 
     @Test
+    fun donutTotalAddsUpItsSlicesNotSettledExpenses() {
+        // Slices count pending and projected spending, so they can exceed the settled expenses.
+        val categories = listOf(spending("Rent", "447.38"), spending("Food", "135.86"))
+        val presentation = snapshot(expenses = "100", spending = categories).toPresentation()
+
+        assertEquals(BigDecimal("583.24"), presentation.spendingTotal.amount)
+    }
+
+    @Test
     fun changesComeFromPreviousMonth() {
         val presentation = snapshot(income = "2000", expenses = "1500").toPresentation()
 
@@ -280,6 +289,53 @@ class DashboardUiTest {
         assertNull(viewModel.uiState.value.error)
     }
 
+    @Test
+    fun failedRefreshMarksSavedCopyAsNotUpdatedUntilOneSucceeds() = runTest {
+        repository.emit(snapshot())
+        repository.nextRefreshError = DashboardError.SERVER_ERROR
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        assertEquals(DashboardError.SERVER_ERROR, viewModel.uiState.value.updateFailure)
+        assertEquals(september, viewModel.uiState.value.presentation?.month)
+
+        // The snackbar goes away; the saved copy is still not up to date.
+        viewModel.dismissError()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.error)
+        assertEquals(DashboardError.SERVER_ERROR, viewModel.uiState.value.updateFailure)
+
+        // A pull that fails again (the server unreachable now) reports the new reason.
+        repository.nextRefreshError = DashboardError.OFFLINE
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+        assertEquals(DashboardError.OFFLINE, viewModel.uiState.value.error)
+        assertEquals(DashboardError.OFFLINE, viewModel.uiState.value.updateFailure)
+        assertFalse(viewModel.uiState.value.isRefreshing)
+
+        repository.nextRefreshError = null
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.error)
+        assertNull(viewModel.uiState.value.updateFailure)
+    }
+
+    @Test
+    fun failedRefreshIsForgottenOnAnotherMonth() = runTest {
+        repository.emit(snapshot())
+        repository.nextRefreshError = DashboardError.OFFLINE
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(DashboardError.OFFLINE, viewModel.uiState.value.updateFailure)
+
+        repository.nextRefreshError = null
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.updateFailure)
+    }
+
     // --- Fixtures ---
 
     private fun money(value: String) = Money(BigDecimal(value).setScale(2), CurrencyCode("BRL"))
@@ -395,10 +451,8 @@ class DashboardUiTest {
     private fun budgetSummary() = BudgetSummary(
         totalBudget = money("10"),
         totalSpent = money("5"),
-        totalProjected = money("5"),
         remaining = money("5"),
         usedFraction = 0.5,
-        projectedFraction = 0.5,
         overCount = 0,
         warningCount = 0,
         budgetCount = 1,

@@ -23,7 +23,7 @@
         <item quantity="one">%d लेन-देन की कोई श्रेणी नहीं है</item>
         <item quantity="other">%d लेन-देन की कोई श्रेणी नहीं है</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">आप ऑफ़लाइन हैं। आख़िरी सेव किया गया डेटा दिखाया जा रहा है।</string>
+    <string name="feature_dashboard_ui_error_offline">आपके सर्वर तक नहीं पहुँच पा रहे। सहेजा गया डेटा दिखा रहे हैं।</string>
     <string name="feature_dashboard_ui_error_certificate">सर्वर सर्टिफ़िकेट भरोसेमंद नहीं है।</string>
     <string name="feature_dashboard_ui_error_server">सर्वर डैशबोर्ड लोड नहीं कर सका।</string>
     <string name="feature_dashboard_ui_budgets_title">बजट वाली श्रेणियों में खर्च</string>
@@ -31,7 +31,6 @@
     <string name="feature_dashboard_ui_budgets_left">%1$s बाकी</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s ज़्यादा</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s इस्तेमाल हुआ</string>
-    <string name="feature_dashboard_ui_budgets_expected">महीने के अंत तक अनुमानित: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d बजट से ज़्यादा</item>
         <item quantity="other">%d बजट से ज़्यादा</item>

@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">прогнозована зміна</string>
     <string name="feature_reports_ui_lowest_point">Найнижча точка: %1$s, %2$s</string>
     <string name="feature_reports_ui_runs_out">Баланс закінчиться %1$s</string>
+    <string name="feature_reports_ui_already_negative">Уже від’ємний</string>
     <string name="feature_reports_ui_over_time">%1$s у часі</string>
     <string name="feature_reports_ui_chart_description">%1$s у часі, зараз %2$s</string>
     <string name="feature_reports_ui_evolution">Динаміка</string>

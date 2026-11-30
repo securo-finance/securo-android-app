@@ -98,10 +98,8 @@ internal val PreviewDashboardPresentation = DashboardPresentation(
 private val PreviewBudgets = BudgetSummary(
     totalBudget = usd("2500.00"),
     totalSpent = usd("1980.40"),
-    totalProjected = usd("2620.00"),
     remaining = usd("519.60"),
     usedFraction = 0.79,
-    projectedFraction = 1.05,
     overCount = 1,
     warningCount = 2,
     budgetCount = 6,
@@ -235,6 +233,24 @@ private fun DashboardStatsErrorPreview() {
     SecuroTheme {
         DashboardScreen(
             uiState = DashboardUiState(month = PreviewMonth, error = DashboardError.OFFLINE),
+            onSelectMonth = {},
+            onRefresh = {},
+            onDismissError = {},
+        )
+    }
+}
+
+/** The saved copy, after a refresh that couldn't reach the server: the "Updated" line says so. */
+@PreviewLightDark
+@Composable
+private fun DashboardStatsUpdateFailedPreview() {
+    SecuroTheme {
+        DashboardScreen(
+            uiState = DashboardUiState(
+                month = PreviewMonth,
+                presentation = PreviewDashboardPresentation,
+                updateFailure = DashboardError.OFFLINE,
+            ),
             onSelectMonth = {},
             onRefresh = {},
             onDismissError = {},

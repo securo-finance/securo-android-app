@@ -4,6 +4,7 @@ import com.usesecuro.feature.transactions.repositoryapi.CategoryLineDraft
 import com.usesecuro.feature.transactions.repositoryapi.CategoryLinesDraft
 import com.usesecuro.feature.transactions.data.remote.toCategoryLinesJson
 import com.usesecuro.feature.transactions.data.remote.CategoryLineDto
+import com.usesecuro.feature.transactions.data.remote.patchFields
 import com.usesecuro.feature.transactions.repositoryapi.ServerMatches
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsError
 
@@ -464,6 +465,64 @@ class OfflineFirstTransactionsRepositoryTest {
     }
 
     @Test
+    fun anOfflineEditSendsOnlyWhatChangedSoAWebEditToAnotherFieldIsKept() = runTest {
+        securo.add(Row("t", "wallet", "8.88", "2026-09-12", description = "QA offline"))
+        repository.refresh(september)
+
+        // Offline, only the amount changes on the device...
+        securo.down = true
+        repository.update("t", draft(amount = "6.66", description = "QA offline"))
+        assertEquals(SyncState.PENDING_UPDATE, dao.get("t")!!.syncState)
+        // ...while the web changes the amount and the description.
+        securo.rows[0] = securo.rows[0].copy(amount = "9.99", description = "QA web edit")
+
+        securo.down = false
+        repository.refresh(september)
+
+        assertEquals(setOf("amount"), securo.patches.single().keys)
+        assertEquals("6.66", securo.patches.single()["amount"]!!.jsonPrimitive.content)
+        val server = securo.rows.single()
+        assertEquals("QA web edit", server.description)
+        assertEquals("6.66", server.amount)
+        val local = dao.get("t")!!
+        assertEquals(SyncState.SYNCED, local.syncState)
+        assertEquals("QA web edit", local.description)
+        assertNull(local.syncedFields)
+    }
+
+    @Test
+    fun editsQueuedTogetherSendEveryChangeButNotOneUndone() = runTest {
+        securo.add(Row("t", "wallet", "8.88", "2026-09-12", description = "Lunch"))
+        repository.refresh(september)
+        securo.down = true
+
+        repository.update("t", draft(amount = "6.66").copy(notes = "with Ana"))
+        // The second edit puts the amount back and changes the category: the amount isn't sent.
+        repository.update("t", draft(amount = "8.88").copy(notes = "with Ana", categoryId = "food"))
+        securo.down = false
+        repository.refresh(september)
+
+        val patch = securo.patches.single()
+        assertEquals(setOf("notes", "category_id"), patch.keys)
+        assertEquals("food", securo.rows.single().categoryId)
+    }
+
+    @Test
+    fun discardingLocalChangesForgetsTheSyncedCopy() = runTest {
+        securo.add(Row("t", "wallet", "8.88", "2026-09-12", description = "Lunch"))
+        repository.refresh(september)
+        securo.down = true
+        repository.update("t", draft(amount = "6.66"))
+        assertTrue(dao.get("t")!!.syncedFields != null)
+
+        securo.down = false
+        repository.discardLocalChanges("t")
+
+        assertNull(dao.get("t")!!.syncedFields)
+        assertTrue(securo.patches.isEmpty())
+    }
+
+    @Test
     fun installmentSeriesIsExpandedByTheServer() = runTest {
         repository.create(draft(amount = "50", installments = 3))
         assertEquals(3, repository.observeMonth(september).first().single().installment!!.total)
@@ -490,7 +549,9 @@ class OfflineFirstTransactionsRepositoryTest {
         )
         repository.refresh(september)
 
+        // Only what changed goes; the amount and description typed in aren't the user's to change.
         val body = securo.patches.single()
+        assertEquals(setOf("category_id", "notes", "payee_id"), body.keys)
         // The payee is the user's to set, like the category; the reminder flag (0.21) and paid mark
         // (0.22) are personal fields allowed on any row, like notes.
         assertEquals(
@@ -498,7 +559,7 @@ class OfflineFirstTransactionsRepositoryTest {
                 "category_id", "notes", "is_ignored", "exclude_from_pnl", "payee_id",
                 "is_flagged", "flag_due_date", "flag_note", "is_paid",
             ),
-            body.keys
+            dao.get("s1")!!.patchFields().keys
         )
         assertEquals("\"p1\"", body["payee_id"].toString())
         val row = securo.rows.single()
@@ -640,12 +701,11 @@ class OfflineFirstTransactionsRepositoryTest {
         assertEquals(SyncState.SYNCED, dao.get("d")!!.syncState)
 
         repository.refresh(september)
-        // A bank-synced row sends the category without its locked fields.
-        val synced =
-            securo.patches.single { it["category_id"]!!.jsonPrimitive.content == "move" && "amount" !in it }
-        assertEquals("move", synced["category_id"]!!.jsonPrimitive.content)
-        assertEquals("move", securo.rows.single { it.id == "m" }.categoryId)
+        // Each row, the bank-synced one too, sends only the category it changed.
         assertEquals(2, securo.patches.size)
+        assertTrue(securo.patches.all { it.keys == setOf("category_id") })
+        assertTrue(securo.patches.all { it["category_id"]!!.jsonPrimitive.content == "move" })
+        assertEquals("move", securo.rows.single { it.id == "m" }.categoryId)
     }
 
     @Test
@@ -778,7 +838,9 @@ class OfflineFirstTransactionsRepositoryTest {
         assertEquals("Lunch", dao.get("b")!!.notes)
 
         repository.refresh(september)
-        assertTrue(securo.patches.all { "notes" in it })
+        // "a" got its tag back off: nothing changed to send. "b" sends its new notes only.
+        assertEquals(setOf(emptySet(), setOf("notes")), securo.patches.map { it.keys }.toSet())
+        assertTrue(securo.patches.any { it["notes"]?.jsonPrimitive?.content == "Lunch" })
     }
 
     @Test

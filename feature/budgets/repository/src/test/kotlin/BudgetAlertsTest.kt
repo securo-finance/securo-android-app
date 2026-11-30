@@ -49,6 +49,14 @@ class BudgetAlertsTest {
     }
 
     @Test
+    fun onlyPostedSpendingAlerts() {
+        // 600 of 500 with pending and projected spending, but only 100 posted: nothing yet.
+        val pending = BudgetMonth(september, listOf(line(spent = "600", settled = "100")), CurrencyCode("BRL"), 0)
+
+        assertTrue(newBudgetAlerts(pending, emptySet()).isEmpty())
+    }
+
+    @Test
     fun spendingWithoutABudgetNeverAlerts() {
         val noBudget = BudgetMonth(september, listOf(line(categoryId = "rent", budget = null, spent = "900")), CurrencyCode("BRL"), 0)
 

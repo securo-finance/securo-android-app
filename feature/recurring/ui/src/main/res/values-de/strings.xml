@@ -11,6 +11,12 @@
     <string name="feature_recurring_ui_bills">Rechnungen</string>
     <string name="feature_recurring_ui_income">Einnahmen</string>
     <string name="feature_recurring_ui_per_month_hint">Aktive Einträge, wöchentliche und jährliche auf einen Monat gemittelt.</string>
+    <string name="feature_recurring_ui_this_month_total">Erwartet in diesem Monat</string>
+    <string name="feature_recurring_ui_this_month_hint">Jedes Vorkommen in diesem Monat, in deiner Hauptwährung. Umbuchungen werden nicht gezählt.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d Betrag hat keinen Wechselkurs und wird nicht gezählt.</item>
+        <item quantity="other">%d Beträge haben keinen Wechselkurs und werden nicht gezählt.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Aktiv</string>
     <string name="feature_recurring_ui_section_inactive">Pausiert oder beendet</string>
     <string name="feature_recurring_ui_weekly">Wöchentlich</string>
