@@ -11,6 +11,7 @@ import com.usesecuro.core.common.unit.PERCENT_WHOLE
 import com.usesecuro.feature.budgets.repositoryapi.BudgetLine
 import com.usesecuro.feature.budgets.repositoryapi.BudgetMonth
 import com.usesecuro.feature.budgets.repositoryapi.BudgetStatus
+import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -45,7 +46,8 @@ private fun warningKey(categoryId: String) = "$categoryId:WARNING"
 private fun overKey(categoryId: String) = "$categoryId:OVER"
 
 /**
- * Preferences › Budget alerts: posts each new alert of the current month and remembers it (per
+ * Preferences › Budget alerts on servers older than 0.23 (newer ones send budget notifications of
+ * their own, posted by the notifications feature under the same switch): posts each new alert of the current month and remembers it (per
  * month, in the encrypted preferences), so a later sync doesn't say it again. Amounts stay out of
  * the notification while Hide amounts is on.
  */
@@ -53,12 +55,15 @@ private fun overKey(categoryId: String) = "$categoryId:OVER"
 internal class BudgetAlertsChecker @Inject constructor(
     private val preferences: UserPreferencesDataSource,
     private val notifier: BudgetAlertNotifier,
+    private val notifications: NotificationsRepository,
 ) : BudgetAlertsCheck {
     private val mutex = Mutex()
 
     override suspend fun check(month: BudgetMonth) = mutex.withLock {
         val current = preferences.preferences.first()
         if (!current.budgetNotifications || !notifier.canNotify()) return@withLock
+        // Securo 0.23+ sends its own budget notifications, which the phone posts instead.
+        if (notifications.observeAvailable().first()) return@withLock
         val key = month.month.toString()
         val sent = current.budgetAlertsSent.takeIf { it.month == key }?.keys.orEmpty()
         val alerts = newBudgetAlerts(month, sent)

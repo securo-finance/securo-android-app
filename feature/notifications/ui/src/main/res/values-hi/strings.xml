@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">सूचनाएं</string>
+    <string name="feature_notifications_ui_channel_description">आपके Securo सर्वर पर जिन पर ध्यान देना है: बैंक सिंक, बिल, बजट और समूह</string>
     <string name="feature_notifications_ui_mark_all_read">सभी को पढ़ा हुआ मार्क करें</string>
     <string name="feature_notifications_ui_empty_title">सब कुछ देख लिया गया है</string>
     <string name="feature_notifications_ui_empty_body">जब किसी चीज़ पर आपका ध्यान चाहिए, जैसे रुका हुआ बैंक सिंक या अपनी सीमा के करीब पहुंचा बजट, तो वह यहां दिखेगी।</string>

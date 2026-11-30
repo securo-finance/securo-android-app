@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Notifications</string>
+    <string name="feature_notifications_ui_channel_description">Ce qui demande votre attention sur votre serveur Securo : synchronisations bancaires, factures, budgets et groupes</string>
     <string name="feature_notifications_ui_mark_all_read">Tout marquer comme lu</string>
     <string name="feature_notifications_ui_empty_title">Vous êtes à jour</string>
     <string name="feature_notifications_ui_empty_body">Quand quelque chose demande votre attention, comme une synchronisation bancaire arrêtée ou un budget proche de sa limite, cela apparaît ici.</string>

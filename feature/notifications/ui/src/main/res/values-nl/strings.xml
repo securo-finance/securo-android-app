@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Meldingen</string>
+    <string name="feature_notifications_ui_channel_description">Wat aandacht nodig heeft op je Securo-server: banksynchronisaties, rekeningen, budgetten en groepen</string>
     <string name="feature_notifications_ui_mark_all_read">Alles als gelezen markeren</string>
     <string name="feature_notifications_ui_empty_title">Je bent helemaal bij</string>
     <string name="feature_notifications_ui_empty_body">Als iets je aandacht nodig heeft, zoals een banksynchronisatie die is gestopt of een budget dat bijna op is, zie je het hier.</string>

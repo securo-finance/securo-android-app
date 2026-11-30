@@ -96,3 +96,15 @@ enum class NotificationsError {
     UNTRUSTED_CERTIFICATE,
     SERVER_ERROR,
 }
+
+/**
+ * Posts notifications on the phone (the system's notification shade). The repository calls it with
+ * the ones that are new since the last check, after a sync pass or the hourly check.
+ */
+interface NotificationAnnouncer {
+    /** Amounts are masked while [hideAmounts] (Preferences › Hide amounts) is on. */
+    fun announce(notifications: List<AppNotification>, hideAmounts: Boolean)
+
+    /** Takes them all off the screen (sign-out: they name the user's budgets, groups, invoices). */
+    fun cancelAll()
+}

@@ -11,6 +11,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.usesecuro.core.syncapi.SyncRequester
+import com.usesecuro.sync.work.workers.FrequentCheckWorker
 import com.usesecuro.sync.work.workers.SyncWorker
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
@@ -51,12 +52,19 @@ internal class WorkManagerSyncRequester @Inject constructor(
             .setInputData(workDataOf(SyncWorker.KEY_DOWNLOAD_OTHERS to true))
             .build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(PERIODIC_WORK, ExistingPeriodicWorkPolicy.UPDATE, request)
+        // Lighter checks (new notifications) every hour: one small download each.
+        val check = PeriodicWorkRequestBuilder<FrequentCheckWorker>(CHECK_PERIOD_HOURS, TimeUnit.HOURS)
+            .setConstraints(onlineOnly)
+            .build()
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(CHECK_WORK, ExistingPeriodicWorkPolicy.UPDATE, check)
     }
 
     private companion object {
         const val ONE_TIME_WORK = "securo.sync"
         const val PERIODIC_WORK = "securo.sync.periodic"
         const val PERIOD_HOURS = 6L
+        const val CHECK_WORK = "securo.check.hourly"
+        const val CHECK_PERIOD_HOURS = 1L
         const val BACKOFF_SECONDS = 30L
     }
 }

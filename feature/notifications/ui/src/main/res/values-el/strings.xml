@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Ειδοποιήσεις</string>
+    <string name="feature_notifications_ui_channel_description">Ό,τι χρειάζεται την προσοχή σας στον διακομιστή Securo: συγχρονισμοί τραπεζών, λογαριασμοί, προϋπολογισμοί και ομάδες</string>
     <string name="feature_notifications_ui_mark_all_read">Σήμανση όλων ως αναγνωσμένων</string>
     <string name="feature_notifications_ui_empty_title">Είστε ενήμεροι για όλα</string>
     <string name="feature_notifications_ui_empty_body">Όταν κάτι χρειάζεται την προσοχή σας, όπως ένας συγχρονισμός τράπεζας που σταμάτησε ή ένας προϋπολογισμός κοντά στο όριο, εμφανίζεται εδώ.</string>

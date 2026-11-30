@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Upozornenia</string>
+    <string name="feature_notifications_ui_channel_description">Čo na vašom serveri Securo vyžaduje pozornosť: synchronizácie bánk, platby, rozpočty a skupiny</string>
     <string name="feature_notifications_ui_mark_all_read">Označiť všetko ako prečítané</string>
     <string name="feature_notifications_ui_empty_title">Všetko máte vybavené</string>
     <string name="feature_notifications_ui_empty_body">Keď bude niečo vyžadovať vašu pozornosť, napríklad zastavená synchronizácia s bankou alebo rozpočet blízko limitu, zobrazí sa to tu.</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">התראות</string>
+    <string name="feature_notifications_ui_channel_description">מה שדורש את תשומת לבך בשרת Securo: סנכרוני בנקים, חשבונות, תקציבים וקבוצות</string>
     <string name="feature_notifications_ui_mark_all_read">סימון הכול כנקרא</string>
     <string name="feature_notifications_ui_empty_title">אין שום דבר חדש</string>
     <string name="feature_notifications_ui_empty_body">כשמשהו ידרוש את תשומת הלב שלכם, כמו סנכרון בנק שנעצר או תקציב שמתקרב למגבלה, הוא יופיע כאן.</string>

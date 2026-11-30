@@ -38,3 +38,6 @@ const val EXTRA_SECTION_TOKEN = "com.usesecuro.extra.SECTION_TOKEN"
 
 /** [EXTRA_OPEN_SECTION]'s value for budget alerts. */
 const val SECTION_BUDGETS = "BUDGETS"
+
+/** [EXTRA_OPEN_SECTION]'s value for the server's notifications: opens their list. */
+const val SECTION_NOTIFICATIONS = "NOTIFICATIONS"

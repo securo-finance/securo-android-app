@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Уведомления</string>
+    <string name="feature_notifications_ui_channel_description">Что требует внимания на вашем сервере Securo: синхронизация банков, счета, бюджеты и группы</string>
     <string name="feature_notifications_ui_mark_all_read">Отметить все как прочитанные</string>
     <string name="feature_notifications_ui_empty_title">Всё просмотрено</string>
     <string name="feature_notifications_ui_empty_body">Когда что-то потребует вашего внимания, например остановится синхронизация с банком или бюджет приблизится к лимиту, это появится здесь.</string>

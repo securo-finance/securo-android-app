@@ -22,11 +22,15 @@ data class NotificationEntity(
     val resolvedAtEpochMillis: Long?,
 )
 
-/** Whether this workspace's server has notifications (Securo 0.23 or newer); one row. */
+/**
+ * Whether this workspace's server has notifications (Securo 0.23 or newer), and up to when they
+ * were announced on the phone ([announcedUntilEpochMillis], `null` before the first check); one row.
+ */
 @Entity(tableName = "notifications_meta")
 data class NotificationsMetaEntity(
     @PrimaryKey val id: Int = SINGLE_ROW,
     val available: Boolean,
+    val announcedUntilEpochMillis: Long? = null,
 ) {
     companion object {
         const val SINGLE_ROW = 0
@@ -45,8 +49,21 @@ interface NotificationDao {
     @Query("SELECT available FROM notifications_meta WHERE id = ${NotificationsMetaEntity.SINGLE_ROW}")
     fun observeAvailable(): Flow<Boolean?>
 
-    @Upsert
-    suspend fun upsertMeta(meta: NotificationsMetaEntity)
+    // Inserted once, then only [available] changes: a refresh keeps how far they were announced.
+    @Query("INSERT OR IGNORE INTO notifications_meta (id, available) VALUES (${NotificationsMetaEntity.SINGLE_ROW}, :available)")
+    suspend fun insertMeta(available: Boolean)
+
+    @Query("UPDATE notifications_meta SET available = :available WHERE id = ${NotificationsMetaEntity.SINGLE_ROW}")
+    suspend fun updateAvailable(available: Boolean)
+
+    @Query("SELECT announcedUntilEpochMillis FROM notifications_meta WHERE id = ${NotificationsMetaEntity.SINGLE_ROW}")
+    suspend fun announcedUntil(): Long?
+
+    @Query("UPDATE notifications_meta SET announcedUntilEpochMillis = :at WHERE id = ${NotificationsMetaEntity.SINGLE_ROW}")
+    suspend fun setAnnouncedUntil(at: Long)
+
+    @Query("SELECT * FROM notifications")
+    suspend fun all(): List<NotificationEntity>
 
     @Upsert
     suspend fun upsertAll(notifications: List<NotificationEntity>)
@@ -68,6 +85,7 @@ interface NotificationDao {
     suspend fun replaceAll(notifications: List<NotificationEntity>, available: Boolean) {
         if (notifications.isEmpty()) deleteAll() else deleteExcept(notifications.map { it.id })
         upsertAll(notifications)
-        upsertMeta(NotificationsMetaEntity(available = available))
+        insertMeta(available)
+        updateAvailable(available)
     }
 }
