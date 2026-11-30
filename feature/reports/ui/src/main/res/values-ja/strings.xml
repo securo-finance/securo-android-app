@@ -106,4 +106,10 @@
     <string name="feature_reports_ui_filter_closed">解約済みの口座</string>
     <string name="feature_reports_ui_filter_net_worth_note">純資産には、選んだコレクションのポートフォリオにある資産だけが含まれます。口座を個別に選ぶと資産は含まれません。</string>
     <string name="feature_reports_ui_filter_empty">このコレクションにはポートフォリオしかないため、表示できるのは純資産だけです。</string>
+    <string name="feature_reports_ui_plugin_reports">プラグインのレポート</string>
+    <string name="feature_reports_ui_plugin_reports_body">サーバーのプラグインが追加したレポートです。</string>
+    <string name="feature_reports_ui_plugin_block_web">レポートのこの部分は Web 版の Securo で表示されます。</string>
+    <string name="feature_reports_ui_plugin_none_installed">サーバーのプラグインはレポートを追加していません。</string>
+    <string name="feature_reports_ui_plugin_empty">この期間のデータはありません。</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

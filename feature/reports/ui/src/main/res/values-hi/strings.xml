@@ -109,4 +109,10 @@
     <string name="feature_reports_ui_filter_closed">बंद खाते</string>
     <string name="feature_reports_ui_filter_net_worth_note">नेट वर्थ में सिर्फ़ वही संपत्ति गिनी जाती है जो चुने गए कलेक्शन के किसी पोर्टफोलियो में है। एक-एक करके खाते चुनने पर संपत्ति इसमें शामिल नहीं होती।</string>
     <string name="feature_reports_ui_filter_empty">इस कलेक्शन में सिर्फ़ पोर्टफोलियो हैं, इसलिए इसके लिए सिर्फ़ नेट वर्थ में दिखाने को कुछ है।</string>
+    <string name="feature_reports_ui_plugin_reports">प्लगइन रिपोर्ट</string>
+    <string name="feature_reports_ui_plugin_reports_body">आपके सर्वर के प्लगइन जो रिपोर्ट जोड़ते हैं।</string>
+    <string name="feature_reports_ui_plugin_block_web">रिपोर्ट का यह हिस्सा वेब पर Securo में दिखता है।</string>
+    <string name="feature_reports_ui_plugin_none_installed">आपके सर्वर का कोई प्लगइन रिपोर्ट नहीं जोड़ता।</string>
+    <string name="feature_reports_ui_plugin_empty">इस अवधि के लिए इस रिपोर्ट में कुछ नहीं है।</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

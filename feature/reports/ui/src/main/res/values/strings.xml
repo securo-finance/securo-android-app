@@ -116,4 +116,10 @@
     <string name="feature_reports_ui_filter_closed">Closed accounts</string>
     <string name="feature_reports_ui_filter_net_worth_note">Net worth only counts assets that sit in a wallet of the chosen collection. Picking accounts one by one leaves assets out of it.</string>
     <string name="feature_reports_ui_filter_empty">This collection holds only wallets, so only Net worth has something to show for it.</string>
+    <string name="feature_reports_ui_plugin_reports">Plugin reports</string>
+    <string name="feature_reports_ui_plugin_reports_body">Reports added by your server\'s plugins.</string>
+    <string name="feature_reports_ui_plugin_block_web">This part of the report shows in Securo on the web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">No plugin on your server adds a report.</string>
+    <string name="feature_reports_ui_plugin_empty">This report has nothing for this period.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

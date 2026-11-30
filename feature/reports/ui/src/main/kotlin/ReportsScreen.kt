@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Scaffold
@@ -33,6 +37,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.feature.reports.repositoryapi.ReportInterval
+import com.usesecuro.feature.reports.ui.plugin.PluginReportsViewModel
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
@@ -46,9 +51,12 @@ internal fun ReportsRoute(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     onOpenStatement: () -> Unit = {},
+    onOpenPluginReports: () -> Unit = {},
     viewModel: ReportsViewModel = hiltViewModel(),
+    pluginReports: PluginReportsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val plugins by pluginReports.reports.collectAsStateWithLifecycle()
     ReportsScreen(
         uiState = uiState,
         onSelectTab = viewModel::selectTab,
@@ -66,6 +74,7 @@ internal fun ReportsRoute(
         onRetry = { viewModel.refresh() },
         onDismissError = viewModel::dismissError,
         onBack = onBack,
+        onOpenPluginReports = onOpenPluginReports.takeIf { !plugins.isNullOrEmpty() },
         modifier = modifier,
     )
 }
@@ -90,6 +99,8 @@ internal fun ReportsScreen(
     onOpenStatement: () -> Unit = {},
     onRetry: () -> Unit = onRefresh,
     onBack: (() -> Unit)? = null,
+    /** Opens the reports the server's plugins add; `null` when none does. */
+    onOpenPluginReports: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -111,6 +122,11 @@ internal fun ReportsScreen(
                 title = stringResource(R.string.feature_reports_ui_title),
                 onBack = onBack,
                 actions = {
+                    if (onOpenPluginReports != null) {
+                        IconButton(onClick = onOpenPluginReports) {
+                            Icon(Icons.Rounded.Extension, contentDescription = stringResource(R.string.feature_reports_ui_plugin_reports))
+                        }
+                    }
                     // Every report takes an account filter (Securo's account_ids), so it sits in the bar.
                     AccountFilterButton(
                         filter = uiState.filter,

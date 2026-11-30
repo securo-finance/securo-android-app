@@ -109,4 +109,10 @@
     <string name="feature_reports_ui_filter_closed">Gesloten rekeningen</string>
     <string name="feature_reports_ui_filter_net_worth_note">Nettovermogen telt alleen bezittingen in een portefeuille van de gekozen collectie. Kies je rekeningen los, dan vallen bezittingen erbuiten.</string>
     <string name="feature_reports_ui_filter_empty">Deze collectie bevat alleen portefeuilles, dus alleen Nettovermogen heeft er iets voor te tonen.</string>
+    <string name="feature_reports_ui_plugin_reports">Rapporten van plug-ins</string>
+    <string name="feature_reports_ui_plugin_reports_body">Rapporten die de plug-ins van je server toevoegen.</string>
+    <string name="feature_reports_ui_plugin_block_web">Dit deel van het rapport staat in Securo op het web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Geen plug-in op je server voegt een rapport toe.</string>
+    <string name="feature_reports_ui_plugin_empty">Dit rapport heeft niets voor deze periode.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>
