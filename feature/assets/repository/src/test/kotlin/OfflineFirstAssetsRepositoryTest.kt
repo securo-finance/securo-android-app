@@ -154,6 +154,28 @@ class OfflineFirstAssetsRepositoryTest {
     }
 
     @Test
+    fun keepsTheUnroundedValueForTotalsUntilALocalEdit() = runTest {
+        // Securo converts with six decimals and multiplies units by price unrounded.
+        securo.assets += securo.asset("a1", "ETF", currency = "USD", value = 100.123456, primary = 557.026789)
+        securo.assets += securo.asset("a2", "CDB", value = 10.005)
+
+        assertEquals(AssetsResult.Success(Unit), repository.refresh())
+
+        val assets = repository.observeAssets().first().associateBy { it.id }
+        assertEquals(BigDecimal("557.03"), assets.getValue("a1").currentValuePrimary!!.amount)
+        assertEquals(BigDecimal("557.026789"), assets.getValue("a1").currentValuePrimaryExact)
+        // Already in the primary currency: its own value, rounded for display only.
+        assertEquals(BigDecimal("10.00"), assets.getValue("a2").currentValuePrimary!!.amount)
+        assertEquals(BigDecimal("10.005"), assets.getValue("a2").currentValuePrimaryExact)
+
+        // A new value replaces the server's; its stale decimals no longer count.
+        repository.addValue("a2", BigDecimal("12"), LocalDate(2026, 9, 1))
+        val edited = repository.observeAssets().first().single { it.id == "a2" }
+        assertEquals(BigDecimal("12.00"), edited.currentValuePrimary!!.amount)
+        assertEquals(null, edited.currentValuePrimaryExact)
+    }
+
+    @Test
     fun offlineWalletAssetAndValueArePushedInOrderWithServerIds() = runTest {
         val walletId =
             (repository.createGroup("Real estate", "#10B981") as AssetsResult.Success).value
