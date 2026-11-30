@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.trades
 
+import com.usesecuro.feature.assets.ui.shared.displaySymbol
+
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.component.filterRowArrangement
 import com.usesecuro.core.ui.format.forwardArrow
@@ -164,7 +166,7 @@ internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Uni
             ) {
                 if (showAsset) {
                     Text(
-                        trade.ticker ?: trade.assetName.orEmpty(),
+                        trade.ticker?.let { displaySymbol(it, trade.assetName) } ?: trade.assetName.orEmpty(),
                         style = MaterialTheme.typography.bodyLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

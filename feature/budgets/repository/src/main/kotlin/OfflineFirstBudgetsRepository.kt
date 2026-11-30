@@ -96,7 +96,7 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
                 Money(value.abs().setScale(2, RoundingMode.HALF_EVEN), currency)
 
             val categoryIds = budgets.keys + spending.values
-                .filter { it.actualAmount.signum() != 0 || it.projectedAmount.signum() != 0 }
+                .filter { it.actualAmount.signum() != 0 || it.spentAmount.signum() != 0 }
                 .map { it.categoryId }
             val lines = categoryIds.map { id ->
                 val category = categoryById[id]
@@ -108,8 +108,8 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
                     categoryIcon = category?.icon ?: figures?.categoryIcon ?: FALLBACK_ICON,
                     groupName = category?.groupId?.let(groupName::get) ?: figures?.groupName,
                     budget = budgets[id]?.toModel(currency),
-                    spent = money(figures?.actualAmount ?: BigDecimal.ZERO),
-                    projected = money(figures?.projectedAmount ?: BigDecimal.ZERO),
+                    spent = money(figures?.spentAmount ?: BigDecimal.ZERO),
+                    settled = money(figures?.actualAmount ?: BigDecimal.ZERO),
                     previousMonthSpent = money(figures?.previousMonthAmount ?: BigDecimal.ZERO),
                 )
             }
@@ -405,6 +405,13 @@ internal fun effectiveBudgets(rows: List<BudgetEntity>, month: String): Map<Stri
         }
     return result
 }
+
+/**
+ * What the category spent this month, as the web's budgets page shows it: `projected_amount`
+ * (posted, pending and future transactions plus the recurring ones still due). A server too old
+ * to send it falls back to the posted figure.
+ */
+private val BudgetComparisonDto.spentAmount: BigDecimal get() = projectedAmount ?: actualAmount
 
 private fun LocalDate.firstOfMonth(): String = LocalDate(year, month, 1).toString()
 

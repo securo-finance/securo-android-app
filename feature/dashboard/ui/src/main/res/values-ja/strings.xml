@@ -29,7 +29,6 @@
     <string name="feature_dashboard_ui_budgets_left">残り %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s 超過</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s 使用</string>
-    <string name="feature_dashboard_ui_budgets_expected">月末までの見込み: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="other">%d 件が予算超過</item>
     </plurals>

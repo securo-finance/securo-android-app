@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.trades
 
+import com.usesecuro.feature.assets.ui.shared.visibleTicker
+
 import com.usesecuro.core.ui.form.SegmentedLabel
 import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.designsystem.theme.dims
@@ -296,7 +298,7 @@ internal fun AddTradeScreen(
                             options = uiState.holdings.map {
                                 SheetOption(
                                     it.id,
-                                    it.ticker?.let { t -> "$t · ${it.name}" } ?: it.name)
+                                    visibleTicker(it.ticker)?.let { t -> "$t · ${it.name}" } ?: it.name)
                             },
                             selectedId = holdingId,
                             onSelect = { holdingId = it },

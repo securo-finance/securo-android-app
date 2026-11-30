@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.ui.editor
 
+import com.usesecuro.feature.assets.ui.shared.TesouroDireto
+import com.usesecuro.feature.assets.ui.shared.displaySymbol
+
 import com.usesecuro.core.ui.form.SegmentedLabel
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
@@ -530,9 +533,12 @@ internal fun ColumnScope.MarketFields(
                 ) {
                     AssetLogo(quote.logoUrl, quote.assetType)
                     Column(Modifier.weight(1f)) {
-                        Text(quote.symbol, style = MaterialTheme.typography.titleSmall)
+                        Text(displaySymbol(quote.symbol, quote.name), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            listOfNotNull(quote.name, quote.exchange).joinToString(" · "),
+                            listOfNotNull(
+                                quote.name.takeUnless { TesouroDireto.isBond(quote.symbol) },
+                                quote.exchange
+                            ).joinToString(" · "),
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 1
                         )

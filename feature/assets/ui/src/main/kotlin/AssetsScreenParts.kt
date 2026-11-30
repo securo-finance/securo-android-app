@@ -1,5 +1,9 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.feature.assets.ui.shared.TesouroDireto
+import com.usesecuro.feature.assets.ui.shared.displayName
+import com.usesecuro.feature.assets.ui.shared.isTesouroBond
+
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.layout.SectionHeading
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -210,8 +214,7 @@ internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDisca
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.xxs)
             ) {
                 Text(
-                    asset.ticker?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
-                        ?: asset.name,
+                    asset.displayName,
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -230,9 +233,9 @@ internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDisca
                 }
                 Text(
                     listOfNotNull(
-                        stringResource(asset.type.labelRes),
+                        if (asset.isTesouroBond) TesouroDireto.LABEL else stringResource(asset.type.labelRes),
                         position
-                            ?: asset.name.takeIf { asset.ticker != null && asset.valuationMethod == ValuationMethod.MARKET_PRICE })
+                            ?: asset.name.takeIf { asset.displayName != asset.name })
                         .joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

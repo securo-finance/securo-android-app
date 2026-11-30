@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 2,
-    "identityHash": "3e5773de4ee5f0496b38b400acabe79a",
+    "identityHash": "0c0a9f85df9e175d36148b9e81cd616b",
     "entities": [
       {
         "tableName": "accounts",
@@ -1044,60 +1044,6 @@
         }
       },
       {
-        "tableName": "recurring_month_summary",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`month` TEXT NOT NULL, `currency` TEXT NOT NULL, `income` TEXT NOT NULL, `expenses` TEXT NOT NULL, `net` TEXT NOT NULL, `transferCount` INTEGER NOT NULL, `unconvertedCount` INTEGER NOT NULL, PRIMARY KEY(`month`))",
-        "fields": [
-          {
-            "fieldPath": "month",
-            "columnName": "month",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "currency",
-            "columnName": "currency",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "income",
-            "columnName": "income",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "expenses",
-            "columnName": "expenses",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "net",
-            "columnName": "net",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "transferCount",
-            "columnName": "transferCount",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "unconvertedCount",
-            "columnName": "unconvertedCount",
-            "affinity": "INTEGER",
-            "notNull": true
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": false,
-          "columnNames": [
-            "month"
-          ]
-        }
-      },
-      {
         "tableName": "report_cache",
         "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`queryKey` TEXT NOT NULL, `json` TEXT NOT NULL, `fetchedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`queryKey`))",
         "fields": [
@@ -1261,7 +1207,7 @@
       },
       {
         "tableName": "assets",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `currency` TEXT NOT NULL, `valuationMethod` TEXT NOT NULL, `units` TEXT, `groupId` TEXT, `currentValue` TEXT, `currentValuePrimary` TEXT, `gainLoss` TEXT, `purchaseDate` TEXT, `purchasePrice` TEXT, `sellDate` TEXT, `sellPrice` TEXT, `growthType` TEXT, `growthRate` TEXT, `growthFrequency` TEXT, `growthStartDate` TEXT, `isArchived` INTEGER NOT NULL, `position` INTEGER NOT NULL, `ticker` TEXT, `lastPrice` TEXT, `source` TEXT NOT NULL, `transactionCount` INTEGER NOT NULL, `tickerExchange` TEXT, `connectionId` TEXT, `lastPriceAt` TEXT, `providerValueDate` TEXT, `logoUrl` TEXT, `averagePrice` TEXT, `totalInvested` TEXT, `realizedGain` TEXT, `syncState` TEXT NOT NULL, `syncError` TEXT, `initialValue` TEXT, `regenerateGrowth` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `currency` TEXT NOT NULL, `valuationMethod` TEXT NOT NULL, `units` TEXT, `groupId` TEXT, `currentValue` TEXT, `currentValuePrimary` TEXT, `gainLoss` TEXT, `purchaseDate` TEXT, `purchasePrice` TEXT, `sellDate` TEXT, `sellPrice` TEXT, `growthType` TEXT, `growthRate` TEXT, `growthFrequency` TEXT, `growthStartDate` TEXT, `isArchived` INTEGER NOT NULL, `position` INTEGER NOT NULL, `ticker` TEXT, `lastPrice` TEXT, `source` TEXT NOT NULL, `transactionCount` INTEGER NOT NULL, `tickerExchange` TEXT, `connectionId` TEXT, `lastPriceAt` TEXT, `providerValueDate` TEXT, `logoUrl` TEXT, `averagePrice` TEXT, `totalInvested` TEXT, `realizedGain` TEXT, `syncState` TEXT NOT NULL, `syncError` TEXT, `currentValueExact` TEXT, `currentValuePrimaryExact` TEXT, `initialValue` TEXT, `regenerateGrowth` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -1441,6 +1387,16 @@
           {
             "fieldPath": "syncError",
             "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "currentValueExact",
+            "columnName": "currentValueExact",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "currentValuePrimaryExact",
+            "columnName": "currentValuePrimaryExact",
             "affinity": "TEXT"
           },
           {
@@ -1785,7 +1741,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3e5773de4ee5f0496b38b400acabe79a')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0c0a9f85df9e175d36148b9e81cd616b')"
     ]
   }
 }

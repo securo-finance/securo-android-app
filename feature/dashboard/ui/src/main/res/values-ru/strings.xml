@@ -35,7 +35,6 @@
     <string name="feature_dashboard_ui_budgets_left">Осталось %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">Превышение %1$s</string>
     <string name="feature_dashboard_ui_budgets_used">Использовано %1$s</string>
-    <string name="feature_dashboard_ui_budgets_expected">Ожидается к концу месяца: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d сверх бюджета</item>
         <item quantity="few">%d сверх бюджета</item>

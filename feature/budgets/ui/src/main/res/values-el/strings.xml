@@ -39,9 +39,7 @@
     <string name="feature_budgets_ui_left">Απομένουν %1$s</string>
     <string name="feature_budgets_ui_over">%1$s πάνω από το όριο</string>
     <string name="feature_budgets_ui_used">%1$s χρησιμοποιήθηκαν</string>
-    <string name="feature_budgets_ui_expected_total">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
-    <string name="feature_budgets_ui_expected">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Αναμένεται υπέρβαση: %1$s έως το τέλος του μήνα</string>
+    <string name="feature_budgets_ui_includes_projected">Περιλαμβάνει εκκρεμείς και προβλεπόμενες δαπάνες</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d πάνω από τον προϋπολογισμό</item>
         <item quantity="other">%d πάνω από τον προϋπολογισμό</item>

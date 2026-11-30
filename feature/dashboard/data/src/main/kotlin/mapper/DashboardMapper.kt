@@ -1,8 +1,11 @@
 package com.usesecuro.feature.dashboard.data.mapper
 
+import com.usesecuro.core.common.unit.PERCENT_WHOLE
+import com.usesecuro.core.common.unit.RATIO_SCALE
 import com.usesecuro.core.network.TRANSACTION_TYPE_CREDIT
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
+import com.usesecuro.feature.dashboard.data.remote.CategorySpendingDto
 import com.usesecuro.feature.dashboard.data.remote.DailyBalanceDto
 import com.usesecuro.feature.dashboard.data.remote.DashboardBundleDto
 import com.usesecuro.feature.dashboard.data.remote.SummaryDto
@@ -43,18 +46,7 @@ fun DashboardBundleDto.toSnapshot(fetchedAtEpochMillis: Long): DashboardSnapshot
             balanceByCurrency = summary.balanceByCurrency(currency),
             pendingSharesNet = summary.pendingSharesNet.money(),
         ),
-        spendingByCategory = spending
-            .filter { it.total.signum() != 0 }
-            .sortedByDescending { it.total.abs() }
-            .map {
-                CategorySpending(
-                    it.categoryId,
-                    it.categoryName,
-                    it.categoryColor,
-                    it.total.abs().money(),
-                    it.percentage
-                )
-            },
+        spendingByCategory = spending.toCategorySpending { it.money() },
         monthlyTrend = trend.map {
             MonthTotals(
                 LocalDate.parse("${it.month}-01"),
@@ -84,6 +76,30 @@ fun DashboardBundleDto.toSnapshot(fetchedAtEpochMillis: Long): DashboardSnapshot
             .sortedBy { it.date },
         fetchedAtEpochMillis = fetchedAtEpochMillis,
     )
+}
+
+/**
+ * What each category took this month, largest first, as the web's spending ring shows it: the
+ * all-in amount (settled plus pending and future transactions and recurring projections), falling
+ * back to the settled total on servers that don't send it. Categories with nothing spent are left
+ * out, and each share is of the amounts shown, so the shares add up to 100%.
+ */
+private fun List<CategorySpendingDto>.toCategorySpending(money: (BigDecimal) -> Money): List<CategorySpending> {
+    val rows = map { it to (it.projectedTotal ?: it.total) }
+        .filter { (_, amount) -> amount.signum() > 0 }
+        .sortedByDescending { (_, amount) -> amount }
+    val sum = rows.fold(BigDecimal.ZERO) { acc, (_, amount) -> acc + amount }
+    return rows.map { (row, amount) ->
+        CategorySpending(
+            categoryId = row.categoryId,
+            name = row.categoryName,
+            color = row.categoryColor,
+            total = money(amount),
+            percentage = amount.divide(sum, RATIO_SCALE, RoundingMode.HALF_EVEN)
+                .multiply(BigDecimal(PERCENT_WHOLE))
+                .toDouble(),
+        )
+    }
 }
 
 /** Orders by day so index 0 is day 1, whatever order the server used. */

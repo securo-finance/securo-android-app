@@ -127,10 +127,16 @@ class OfflineFirstBudgetsRepositoryTest {
         assertEquals(BigDecimal("800.00"), food.budget!!.amount.amount)
         assertEquals("Food", food.categoryName)
         assertEquals(CurrencyCode("BRL"), food.spent.currency)
-        assertEquals(BigDecimal("640.00"), food.spent.amount)
-        assertEquals(0.8, food.usedFraction!!, 1e-9)
-        // Rent has spending but no budget; Fun's budget starts later.
-        assertNull(month.lines.single { it.categoryId == "rent" }.budget)
+        // Spent is the web's figure (projected_amount: posted + pending + projected), as is the use.
+        assertEquals(BigDecimal("700.00"), food.spent.amount)
+        assertEquals(BigDecimal("640.00"), food.settled.amount)
+        assertEquals(0.875, food.usedFraction!!, 1e-9)
+        assertEquals(0.8, food.settledFraction!!, 1e-9)
+        // Rent has only pending spending and no budget; Fun's budget starts later.
+        val rent = month.lines.single { it.categoryId == "rent" }
+        assertNull(rent.budget)
+        assertEquals(BigDecimal("1500.00"), rent.spent.amount)
+        assertEquals(BigDecimal("0.00"), rent.settled.amount)
         assertTrue(month.lines.none { it.categoryId == "fun" })
         assertEquals(1_000L, month.spendingFetchedAtEpochMillis)
 
@@ -138,6 +144,21 @@ class OfflineFirstBudgetsRepositoryTest {
         val augustFood = repository.observeMonth(august).first().lines.single { it.categoryId == "food" }
         assertEquals(BigDecimal("500.00"), augustFood.budget!!.amount.amount)
         assertEquals(BigDecimal("0.00"), augustFood.spent.amount)
+    }
+
+    @Test
+    fun serverWithoutProjectedAmountShowsPostedSpending() = runTest {
+        securo.rows += Row("r1", "food", "800.00", "2026-09-01", recurring = false)
+        securo.comparison = """
+            [{"category_id":"food","category_name":"Food","category_color":"#F43F5E",
+              "budget_amount":"800.00","actual_amount":"640.00","prev_month_amount":"0"}]
+        """.trimIndent()
+
+        repository.refresh(september)
+
+        val food = repository.observeMonth(september).first().lines.single { it.categoryId == "food" }
+        assertEquals(BigDecimal("640.00"), food.spent.amount)
+        assertEquals(BigDecimal("640.00"), food.settled.amount)
     }
 
     @Test
@@ -278,6 +299,9 @@ class OfflineFirstBudgetsRepositoryTest {
 
         @Volatile
         var down = false
+
+        @Volatile
+        var comparison = COMPARISON
         private var nextId = 1
 
         override fun dispatch(request: RecordedRequest): MockResponse {
@@ -287,7 +311,7 @@ class OfflineFirstBudgetsRepositoryTest {
             val body = request.body?.utf8()
             return when {
                 request.method == "GET" && path == "/api/budgets" -> MockResponse(body = rows.joinToString(",", "[", "]") { it.json() })
-                request.method == "GET" && path == "/api/budgets/comparison" -> MockResponse(body = COMPARISON)
+                request.method == "GET" && path == "/api/budgets/comparison" -> MockResponse(body = comparison)
                 request.method == "POST" && path == "/api/budgets" -> {
                     val fields = Json.parseToJsonElement(body!!).jsonObject
                     val row = Row(
@@ -383,7 +407,7 @@ class OfflineFirstBudgetsRepositoryTest {
               "group_id":null,"group_name":null,"budget_amount":"800.00","actual_amount":"640.00","projected_amount":"700.00",
               "prev_month_amount":"520.00","projected_prev_month_amount":"520.00","percentage_used":87.5,"is_recurring":false},
              {"category_id":"rent","category_name":"Rent","category_icon":"home","category_color":"#6366F1",
-              "group_id":null,"group_name":null,"budget_amount":null,"actual_amount":"1500.00","projected_amount":"1500.00",
+              "group_id":null,"group_name":null,"budget_amount":null,"actual_amount":"0","projected_amount":"1500.00",
               "prev_month_amount":"1500.00","projected_prev_month_amount":"1500.00","percentage_used":null,"is_recurring":false},
              {"category_id":"fun","category_name":"Fun","category_icon":"music","category_color":"#8B5CF6",
               "group_id":null,"group_name":null,"budget_amount":null,"actual_amount":"0","projected_amount":"0",
