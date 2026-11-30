@@ -27,7 +27,7 @@
         <item quantity="many">%d transakcií nemá kategóriu</item>
         <item quantity="other">%d transakcií nemá kategóriu</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Ste offline. Zobrazujú sa naposledy uložené údaje.</string>
+    <string name="feature_dashboard_ui_error_offline">Server je nedostupný. Zobrazujú sa uložené údaje.</string>
     <string name="feature_dashboard_ui_error_certificate">Certifikát servera nie je dôveryhodný.</string>
     <string name="feature_dashboard_ui_error_server">Server nedokázal načítať nástenku.</string>
     <string name="feature_dashboard_ui_budgets_title">Minuté v kategóriách s rozpočtom</string>

@@ -23,7 +23,7 @@
         <item quantity="one">%d Buchung hat keine Kategorie</item>
         <item quantity="other">%d Buchungen haben keine Kategorie</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Du bist offline. Die zuletzt gespeicherten Daten werden angezeigt.</string>
+    <string name="feature_dashboard_ui_error_offline">Dein Server ist nicht erreichbar. Gespeicherte Daten werden angezeigt.</string>
     <string name="feature_dashboard_ui_error_certificate">Dem Serverzertifikat wird nicht vertraut.</string>
     <string name="feature_dashboard_ui_error_server">Der Server konnte die Übersicht nicht laden.</string>
     <string name="feature_dashboard_ui_budgets_title">Ausgegeben in budgetierten Kategorien</string>

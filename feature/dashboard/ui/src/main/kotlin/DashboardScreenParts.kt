@@ -39,7 +39,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -75,6 +78,7 @@ internal fun MonthContent(
             DashboardColumns(
                 presentation,
                 uiState.budgets,
+                updateFailure = uiState.updateFailure,
                 onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                 showTrend = showsTrend(uiState.month, uiState.latestMonth),
                 sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l),
@@ -95,6 +99,7 @@ internal fun MonthContent(
                     presentation != null -> dashboardItems(
                         presentation,
                         uiState.budgets,
+                        updateFailure = uiState.updateFailure,
                         onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                         showTrend = showsTrend(uiState.month, uiState.latestMonth),
                     )
@@ -123,6 +128,7 @@ internal fun MonthContent(
 private fun DashboardColumns(
     p: DashboardPresentation,
     budgets: BudgetSummary?,
+    updateFailure: DashboardError?,
     onOpenChart: (slice: Int?) -> Unit,
     showTrend: Boolean,
     sidePadding: Dp,
@@ -145,7 +151,7 @@ private fun DashboardColumns(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, onOpenChart)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart)
             }
         }
     }
@@ -173,9 +179,10 @@ internal fun LazyListScope.dashboardItems(
     budgets: BudgetSummary?,
     onOpenChart: (slice: Int?) -> Unit,
     showTrend: Boolean = true,
+    updateFailure: DashboardError? = null,
 ) {
     dashboardCards(p, budgets, showTrend = showTrend).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, onOpenChart) }
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart) }
     }
 }
 
@@ -185,10 +192,11 @@ private fun DashboardCardFor(
     card: DashBoardItemsKeys,
     p: DashboardPresentation,
     budgets: BudgetSummary?,
+    updateFailure: DashboardError?,
     onOpenChart: (slice: Int?) -> Unit,
 ) {
     when (card) {
-        DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis)
+        DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
         DashBoardItemsKeys.SUMMARY -> SummaryCard(
             p.summary,
             income = p.income,
@@ -242,9 +250,19 @@ enum class DashBoardItemsKeys(val key: String) {
     UPCOMING("upcoming"),
 }
 
+/**
+ * When the copy shown was downloaded, counting up while the screen stays open. After a failed
+ * refresh ([updateFailure]) the reason leads, in the error color: the figures may be out of date.
+ */
 @Composable
-internal fun UpdatedLine(fetchedAt: Long) {
-    val minutes = ((System.currentTimeMillis() - fetchedAt) / MILLIS_PER_MINUTE).coerceAtLeast(0)
+internal fun UpdatedLine(fetchedAt: Long, updateFailure: DashboardError? = null) {
+    val now by produceState(System.currentTimeMillis()) {
+        while (true) {
+            delay(MILLIS_PER_MINUTE)
+            value = System.currentTimeMillis()
+        }
+    }
+    val minutes = ((now - fetchedAt) / MILLIS_PER_MINUTE).coerceAtLeast(0)
     val text = when {
         minutes < 1 -> stringResource(R.string.feature_dashboard_ui_updated_now)
         minutes < MINUTES_PER_HOUR -> pluralStringResource(
@@ -259,12 +277,20 @@ internal fun UpdatedLine(fetchedAt: Long) {
                 .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)),
         )
     }
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.contentWidth()
-    )
+    Column(Modifier.contentWidth()) {
+        if (updateFailure != null) {
+            Text(
+                stringResource(updateFailure.messageRes),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Text(
+            text,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 @Composable

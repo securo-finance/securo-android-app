@@ -25,7 +25,7 @@
         <item quantity="many">%d transações sem categoria</item>
         <item quantity="other">%d transações sem categoria</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Você está offline. Mostrando os últimos dados salvos.</string>
+    <string name="feature_dashboard_ui_error_offline">Não foi possível acessar seu servidor. Mostrando dados salvos.</string>
     <string name="feature_dashboard_ui_error_certificate">O certificado do servidor não é confiável.</string>
     <string name="feature_dashboard_ui_error_server">O servidor não conseguiu carregar o painel.</string>
     <string name="feature_dashboard_ui_budgets_title">Gasto em categorias com orçamento</string>

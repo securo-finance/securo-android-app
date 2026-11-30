@@ -23,7 +23,7 @@
         <item quantity="one">%d tranzakciónak nincs kategóriája</item>
         <item quantity="other">%d tranzakciónak nincs kategóriája</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Offline vagy. Az utoljára mentett adatok látszanak.</string>
+    <string name="feature_dashboard_ui_error_offline">A szerver nem érhető el. A mentett adatokat látod.</string>
     <string name="feature_dashboard_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>
     <string name="feature_dashboard_ui_error_server">A szerver nem tudta betölteni az áttekintést.</string>
     <string name="feature_dashboard_ui_budgets_title">Elköltve a keretes kategóriákban</string>
