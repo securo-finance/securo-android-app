@@ -114,7 +114,8 @@ private fun ColumnScope.ChartBlock(block: ReportBlock.Chart, currency: String) {
         return
     }
     val single = block.series.size == 1
-    block.x.forEachIndexed { index, x ->
+    val locale = LocalLocale.current.platformLocale
+    block.x.map { formatAxisLabel(it, block.xFormat, locale) }.forEachIndexed { index, x ->
         if (single) {
             ValueLine(x, block.series[0].values.getOrNull(index), block.format, currency)
         } else {
@@ -167,7 +168,8 @@ private fun ColumnScope.TableBlock(block: ReportBlock.Table, currency: String) {
         if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xxs)) {
             Text(formatPluginCell(row[first.key], first.format, currency, locale), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            rest.forEach { column ->
+            // An empty cell (a column the plugin fills only sometimes) isn't a line.
+            rest.filter { !row[it.key].isNullOrBlank() }.forEach { column ->
                 CellLine(column.label, row[column.key], column.format, currency)
             }
         }

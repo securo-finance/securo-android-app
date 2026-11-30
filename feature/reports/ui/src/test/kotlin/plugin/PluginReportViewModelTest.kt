@@ -81,5 +81,8 @@ class PluginReportViewModelTest {
         assertEquals("1,234.5", formatPluginValue(1234.5, ValueFormat.CURRENCY, "???", us))
         assertEquals("abc", formatPluginCell("abc", ValueFormat.CURRENCY, "USD", us))
         assertEquals(listOf(1f, 0.5f, 0f), sharesOf(listOf(-10.0, 5.0, 0.0)))
+        assertEquals("Nov 3, 2026", formatPluginCell("2026-11-03", ValueFormat.DATE, "USD", us))
+        assertEquals("Jun 2026", formatAxisLabel("2026-06", "month", us))
+        assertEquals("Q3", formatAxisLabel("Q3", "month", us))
     }
 }

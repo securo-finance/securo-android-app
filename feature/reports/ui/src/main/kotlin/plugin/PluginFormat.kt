@@ -7,6 +7,9 @@ import com.usesecuro.feature.reports.repositoryapi.ValueFormat
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /** [value] as a plugin report's [format] reads, as on the web: amounts in [currency], numbers up to two decimals, percentages up to one. */
@@ -19,8 +22,21 @@ internal fun formatPluginValue(value: Double, format: ValueFormat, currency: Str
 /** A table cell: numbers formatted like [formatPluginValue], words and dates as the plugin wrote them. */
 internal fun formatPluginCell(raw: String?, format: ValueFormat, currency: String, locale: Locale): String {
     if (raw == null) return ""
-    if (format == ValueFormat.TEXT || format == ValueFormat.DATE) return raw
+    if (format == ValueFormat.DATE) return formatPluginDate(raw, locale)
+    if (format == ValueFormat.TEXT) return raw
     return raw.toDoubleOrNull()?.let { formatPluginValue(it, format, currency, locale) } ?: raw
+}
+
+/** An ISO date (`2026-11-03`) as the phone writes dates; anything else as the plugin wrote it. */
+internal fun formatPluginDate(raw: String, locale: Locale): String =
+    runCatching { java.time.LocalDate.parse(raw).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)) }
+        .getOrDefault(raw)
+
+/** A chart's x label: months (`2026-06`) and dates read as on the phone, other labels as they are. */
+internal fun formatAxisLabel(raw: String, xFormat: String, locale: Locale): String = when (xFormat) {
+    "month" -> runCatching { YearMonth.parse(raw).format(DateTimeFormatter.ofPattern("LLL yyyy", locale)) }.getOrDefault(raw)
+    "date" -> formatPluginDate(raw, locale)
+    else -> raw
 }
 
 /** Amounts and plain numbers hide in privacy mode; percentages and words don't. */
