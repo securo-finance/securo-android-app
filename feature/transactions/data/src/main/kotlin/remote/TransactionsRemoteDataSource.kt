@@ -17,7 +17,6 @@ import com.usesecuro.core.network.NetworkFailure
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.transactions.data.local.TransactionEntity
-import com.usesecuro.feature.transactions.repositoryapi.TransactionSource
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsError
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsResult
 import kotlinx.coroutines.CoroutineDispatcher
@@ -25,10 +24,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.JsonUnquotedLiteral
-import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import retrofit2.HttpException
 import java.io.IOException
@@ -88,9 +84,8 @@ class TransactionsRemoteDataSource @Inject constructor(
         }
 
     /**
-     * Sends what the user may change. Bank-synced rows only send category, payee, notes and flags,
-     * as the web does, plus the description on servers that keep the bank's text (0.16.3+); transfer
-     * sides keep their account and type (Securo updates the other side).
+     * Sends what the user changed since Securo's last copy, out of what they may change
+     * ([patchFields]), so edits made elsewhere to other fields meanwhile are kept.
      */
     suspend fun update(local: TransactionEntity): TransactionsResult<TransactionEntity> =
         call { api ->
@@ -103,93 +98,7 @@ class TransactionsRemoteDataSource @Inject constructor(
                     unlinked
                 )
             }
-            val body = buildJsonObject {
-                // A row split across categories (Securo 0.18) has no category of its own: Securo refuses one,
-                // and a new amount without the lines, so a changed split goes with its lines.
-                val splitByCategory = local.categoryLinesJson != null
-                if (!splitByCategory) put(
-                    "category_id",
-                    local.categoryId?.let(::JsonPrimitive) ?: JsonNull
-                )
-                if (local.pendingCategoryLines) put(
-                    "category_lines",
-                    categoryLinesBody(local.categoryLinesJson)
-                )
-                put("notes", local.notes?.let(::JsonPrimitive) ?: JsonNull)
-                put("is_ignored", JsonPrimitive(local.isIgnored))
-                put("exclude_from_pnl", JsonPrimitive(local.excludeFromPnl))
-                // A personal reminder flag (Securo 0.21); allowed on any row, like notes.
-                put("is_flagged", JsonPrimitive(local.isFlagged))
-                put("flag_due_date", local.flagDueDate?.let(::JsonPrimitive) ?: JsonNull)
-                put("flag_note", local.flagNote?.let(::JsonPrimitive) ?: JsonNull)
-                // Securo 0.22: whether the money has moved; exclude_unset means re-sync keeps the mark.
-                put("is_paid", JsonPrimitive(local.isPaid))
-                // Transfers have no payee; a shared row isn't the user's to change.
-                if (local.transferPairId == null && !local.isShared) put(
-                    "payee_id",
-                    local.payeeId?.let(::JsonPrimitive) ?: JsonNull
-                )
-                // Securo replaces the whole list: only when the split changed (an empty list clears it).
-                if (local.pendingSplit) put(
-                    "splits",
-                    local.splitJson.toSplitsElement() ?: noSplitsElement()
-                )
-                // Securo 0.22: the group debts this income settles; empty payers clears them.
-                if (local.pendingPayback) put(
-                    "payback",
-                    local.paybackJson.toPaybackElement() ?: noPaybackElement()
-                )
-                // The bill a credit-card purchase counts on, also for bank-synced rows (as on the web); `null` is automatic again.
-                if (local.pendingBillDate && !local.isShared) put(
-                    "effective_bill_date",
-                    local.effectiveBillDate?.let(::JsonPrimitive) ?: JsonNull
-                )
-                // The period it counts in, also on bank-synced rows (Securo 0.19); `null` resets it.
-                if (local.pendingReportingDate && !local.isShared) {
-                    put(
-                        "reporting_date_override",
-                        local.reportingDate?.let(::JsonPrimitive) ?: JsonNull
-                    )
-                }
-                val bankSynced = local.source == TransactionSource.SYNC.wireName
-                // A rename: Securo keeps the bank's text in `original_description` the first time.
-                if (bankSynced && local.serverKeepsOriginal && !local.isShared) put(
-                    "description",
-                    JsonPrimitive(local.description)
-                )
-                if (!bankSynced && !local.isShared) {
-                    put("description", JsonPrimitive(local.description))
-                    if (!splitByCategory || local.pendingCategoryLines) put(
-                        "amount",
-                        JsonUnquotedLiteral(local.amount.toPlainString())
-                    )
-                    put("date", JsonPrimitive(local.date))
-                    put("status", JsonPrimitive(local.status))
-                    if (local.transferPairId == null) put("currency", JsonPrimitive(local.currency))
-                    // A conversion typed (or cleared) in the form; otherwise Securo keeps working it out.
-                    if (local.pendingConversion) {
-                        put(
-                            "amount_primary",
-                            local.amountPrimary?.let { JsonUnquotedLiteral(it.toPlainString()) }
-                                ?: JsonNull)
-                        put(
-                            "fx_rate_used",
-                            local.fxRateUsed?.let { JsonUnquotedLiteral(it.toPlainString()) }
-                                ?: JsonNull)
-                    }
-                    if (local.transferPairId == null) {
-                        put("type", JsonPrimitive(local.type))
-                        put("account_id", JsonPrimitive(local.accountId))
-                    } else {
-                        // Securo copies date and texts to the other side. A new amount carries over in one
-                        // currency; across currencies the other side keeps a typed amount (0.14.2) and
-                        // is converted again otherwise.
-                        put("apply_to_transfer_pair", JsonPrimitive(true))
-                    }
-                }
-                local.pendingScope?.let { put("apply_to", JsonPrimitive(it)) }
-            }
-            api.update(local.id, body).toEntity()
+            api.update(local.id, local.patchBody()).toEntity()
         }
 
     /** Links [debitId] and [creditId] as one transfer; the answer is the pair's id. */

@@ -9,6 +9,7 @@ import kotlinx.coroutines.NonCancellable
 import com.usesecuro.feature.transactions.data.remote.splitFromJson
 import com.usesecuro.feature.transactions.data.remote.toSplitJson
 import com.usesecuro.feature.transactions.data.remote.toPaybackJson
+import com.usesecuro.feature.transactions.data.remote.patchFields
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SessionState
@@ -348,9 +349,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
             installmentCount = if (row.isLocalOnly) draft.installments?.takeIf { it >= 2 }
                 ?: row.installmentCount else null,
             pendingScope = scope.wireName.takeIf { row.installmentSeriesId != null && scope != SeriesScope.THIS },
-            syncState = if (row.syncState == SyncState.PENDING_CREATE) SyncState.PENDING_CREATE else SyncState.PENDING_UPDATE,
-            syncError = null,
-        ).let { edited ->
+        ).queuedFrom(row).let { edited ->
             // A transfer not sent yet still carries its amount received; a synced side edits its own amount.
             val toAccountId = row.transferToAccountId
             if (toAccountId == null || draft.destinationAmount == null) {
@@ -538,11 +537,19 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
             categoryId = categoryId ?: this.categoryId,
         )
         if (next == this) return this
-        return next.copy(
-            syncState = if (syncState == SyncState.PENDING_CREATE) SyncState.PENDING_CREATE else SyncState.PENDING_UPDATE,
-            syncError = null,
-        )
+        return next.queuedFrom(this)
     }
+
+    /**
+     * [this], edited from [before], waiting to reach Securo: still a create if it never got there,
+     * else an update that keeps the fields of Securo's copy, so the push sends only what changed.
+     */
+    private fun TransactionEntity.queuedFrom(before: TransactionEntity): TransactionEntity = copy(
+        syncState = if (before.syncState == SyncState.PENDING_CREATE) SyncState.PENDING_CREATE else SyncState.PENDING_UPDATE,
+        syncError = null,
+        syncedFields = before.syncedFields
+            ?: before.takeIf { it.syncState == SyncState.SYNCED }?.patchFields()?.toString(),
+    )
 
     /** A fee is an expense on [main]'s account, worked out on [base]: in "Taxes & Fees" unless another category was picked. */
     private suspend fun newFeeRow(
@@ -589,12 +596,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
         if (uncategorized.isEmpty()) return
         val categoryId = feeCategoryId() ?: return
         uncategorized.forEach {
-            dao.upsert(
-                it.copy(
-                    categoryId = categoryId,
-                    syncState = if (it.syncState == SyncState.PENDING_CREATE) SyncState.PENDING_CREATE else SyncState.PENDING_UPDATE,
-                ),
-            )
+            dao.upsert(it.copy(categoryId = categoryId).queuedFrom(it))
         }
     }
 
@@ -782,12 +784,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
                 if (countUnchanged) changed++
                 continue
             }
-            dao.upsert(
-                edited.copy(
-                    syncState = if (row.syncState == SyncState.PENDING_CREATE) SyncState.PENDING_CREATE else SyncState.PENDING_UPDATE,
-                    syncError = null,
-                ),
-            )
+            dao.upsert(edited.queuedFrom(row))
             changed++
             wrote = true
         }
@@ -864,12 +861,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
         // Rows made offline are never linked; a shared row isn't the user's to change.
         if (row.recurringTransactionId == null || row.isLocalOnly || row.isShared) return
         dao.upsert(
-            row.copy(
-                recurringTransactionId = null,
-                pendingUnlinkRecurring = true,
-                syncState = SyncState.PENDING_UPDATE,
-                syncError = null,
-            ),
+            row.copy(recurringTransactionId = null, pendingUnlinkRecurring = true).queuedFrom(row),
         )
         syncRequester.requestSync()
     }
@@ -889,7 +881,8 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
                     syncState = SyncState.SYNCED,
                     syncError = null,
                     pendingScope = null,
-                    pendingUnlinkRecurring = false
+                    pendingUnlinkRecurring = false,
+                    syncedFields = null,
                 )
             )
             refresh(LocalDate.parse(row.listDate))

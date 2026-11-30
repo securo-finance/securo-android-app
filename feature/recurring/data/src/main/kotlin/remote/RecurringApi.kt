@@ -12,6 +12,7 @@ import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 import java.math.BigDecimal
 
 /** `backend/app/api/recurring_transactions.py`. */
@@ -36,6 +37,10 @@ internal interface RecurringApi {
 
     @GET("api/recurring-transactions/{id}/price-changes")
     suspend fun priceChanges(@Path("id") id: String): PriceHistoryDto
+
+    /** Income, expenses and net the rules expect in the month of [month] (`YYYY-MM-DD`), in the primary currency. */
+    @GET("api/recurring-transactions/summary")
+    suspend fun monthSummary(@Query("month") month: String): MonthSummaryDto
 }
 
 @Serializable
@@ -101,4 +106,16 @@ data class PriceChangeDto(
     val currency: String,
     /** A percentage (20 is 20%). */
     @SerialName("percent_delta") @Serializable(with = BigDecimalSerializer::class) val percentDelta: BigDecimal,
+)
+
+/** `RecurringMonthSummary`: each occurrence in the month, converted at the month's first-day rate. */
+@Serializable
+data class MonthSummaryDto(
+    val month: String,
+    val currency: String,
+    @Serializable(with = BigDecimalSerializer::class) val income: BigDecimal,
+    @Serializable(with = BigDecimalSerializer::class) val expenses: BigDecimal,
+    @Serializable(with = BigDecimalSerializer::class) val net: BigDecimal,
+    @SerialName("transfer_count") val transferCount: Int = 0,
+    @SerialName("unconverted_count") val unconvertedCount: Int = 0,
 )

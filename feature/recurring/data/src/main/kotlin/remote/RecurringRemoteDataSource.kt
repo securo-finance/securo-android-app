@@ -18,6 +18,7 @@ import com.usesecuro.core.network.NetworkFailure
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.recurring.data.local.RecurringEntity
+import com.usesecuro.feature.recurring.data.local.RecurringMonthSummaryEntity
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
 import com.usesecuro.feature.recurring.repositoryapi.RecurringResult
 import kotlinx.coroutines.CoroutineDispatcher
@@ -117,6 +118,20 @@ class RecurringRemoteDataSource @Inject constructor(
                     fraction = change.percentDelta.movePointLeft(2),
                 )
             },
+        )
+    }
+
+    /** [month] is the month's first day; the totals come in the user's primary currency. */
+    suspend fun monthSummary(month: LocalDate): RecurringResult<RecurringMonthSummaryEntity> = call { api ->
+        val dto = api.monthSummary(month.toString())
+        RecurringMonthSummaryEntity(
+            month = month.toString(),
+            currency = dto.currency,
+            income = dto.income.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+            expenses = dto.expenses.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+            net = dto.net.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+            transferCount = dto.transferCount,
+            unconvertedCount = dto.unconvertedCount,
         )
     }
 

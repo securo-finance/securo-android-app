@@ -45,9 +45,7 @@
     <string name="feature_budgets_ui_left">Залишилося %1$s</string>
     <string name="feature_budgets_ui_over">Перевищено на %1$s</string>
     <string name="feature_budgets_ui_used">Використано %1$s</string>
-    <string name="feature_budgets_ui_expected_total">Очікується на кінець місяця: %1$s</string>
-    <string name="feature_budgets_ui_expected">Очікується на кінець місяця: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Очікуване перевищення на кінець місяця: %1$s</string>
+    <string name="feature_budgets_ui_includes_projected">Включає очікувані та прогнозовані витрати</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d понад бюджет</item>
         <item quantity="few">%d понад бюджет</item>

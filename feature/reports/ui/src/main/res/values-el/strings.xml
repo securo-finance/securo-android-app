@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">προβλεπόμενη μεταβολή</string>
     <string name="feature_reports_ui_lowest_point">Χαμηλότερο σημείο: %1$s στις %2$s</string>
     <string name="feature_reports_ui_runs_out">Το υπόλοιπο εξαντλείται στις %1$s</string>
+    <string name="feature_reports_ui_already_negative">Ήδη αρνητικό</string>
     <string name="feature_reports_ui_over_time">%1$s με την πάροδο του χρόνου</string>
     <string name="feature_reports_ui_chart_description">%1$s με την πάροδο του χρόνου, τώρα %2$s</string>
     <string name="feature_reports_ui_evolution">Εξέλιξη</string>

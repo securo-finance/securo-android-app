@@ -25,7 +25,7 @@
         <item quantity="many">%d transacciones no tienen categoría</item>
         <item quantity="other">%d transacciones no tienen categoría</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Estás sin conexión. Se muestran los últimos datos guardados.</string>
+    <string name="feature_dashboard_ui_error_offline">No se puede conectar con tu servidor. Mostrando datos guardados.</string>
     <string name="feature_dashboard_ui_error_certificate">El certificado del servidor no es de confianza.</string>
     <string name="feature_dashboard_ui_error_server">El servidor no pudo cargar el panel.</string>
     <string name="feature_dashboard_ui_budgets_title">Gastado en categorías con presupuesto</string>
@@ -33,7 +33,6 @@
     <string name="feature_dashboard_ui_budgets_left">Quedan %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s de más</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s usado</string>
-    <string name="feature_dashboard_ui_budgets_expected">Previsto a fin de mes: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d por encima del presupuesto</item>
         <item quantity="many">%d por encima del presupuesto</item>

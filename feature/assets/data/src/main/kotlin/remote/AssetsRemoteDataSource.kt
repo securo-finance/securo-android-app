@@ -283,6 +283,8 @@ private fun AssetDto.toEntity() = AssetEntity(
     averagePrice = averagePrice,
     totalInvested = totalInvested?.money(),
     realizedGain = realizedGain?.money(),
+    currentValueExact = currentValue,
+    currentValuePrimaryExact = currentValuePrimary,
     syncState = SyncState.SYNCED,
 )
 

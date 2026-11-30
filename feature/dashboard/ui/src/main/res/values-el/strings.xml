@@ -23,7 +23,7 @@
         <item quantity="one">%d συναλλαγή δεν έχει κατηγορία</item>
         <item quantity="other">%d συναλλαγές δεν έχουν κατηγορία</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Είστε εκτός σύνδεσης. Εμφανίζονται τα τελευταία αποθηκευμένα δεδομένα.</string>
+    <string name="feature_dashboard_ui_error_offline">Δεν είναι δυνατή η σύνδεση με τον διακομιστή σας. Εμφανίζονται τα αποθηκευμένα δεδομένα.</string>
     <string name="feature_dashboard_ui_error_certificate">Το πιστοποιητικό του διακομιστή δεν είναι αξιόπιστο.</string>
     <string name="feature_dashboard_ui_error_server">Ο διακομιστής δεν μπόρεσε να φορτώσει την επισκόπηση.</string>
     <string name="feature_dashboard_ui_budgets_title">Δαπάνες σε κατηγορίες με προϋπολογισμό</string>
@@ -31,7 +31,6 @@
     <string name="feature_dashboard_ui_budgets_left">Απομένουν %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s πάνω από το όριο</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s σε χρήση</string>
-    <string name="feature_dashboard_ui_budgets_expected">Αναμενόμενο έως το τέλος του μήνα: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d πάνω από τον προϋπολογισμό</item>
         <item quantity="other">%d πάνω από τον προϋπολογισμό</item>

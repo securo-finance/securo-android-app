@@ -233,13 +233,24 @@ internal enum class MoneyMapKind { INCOME, EXPENSE, INVESTMENT, NEUTRAL, SURPLUS
 /** Like the web: past this many categories per group, the smallest are folded into "Other". */
 internal const val MoneyMapMaxNodes = 9
 
-/** [runsOutOn] is set only when the projected balance goes below zero. */
+/**
+ * [runsOutOn] is set only when the projected balance goes below zero. [alreadyNegative]: it already
+ * is today, so there is no day ahead to name.
+ */
 @Immutable
 internal data class RunwayLine(
     val lowest: Money,
     val lowestOn: LocalDate,
-    val runsOutOn: LocalDate?
+    val runsOutOn: LocalDate?,
+    val alreadyNegative: Boolean,
 )
+
+/**
+ * Like the web: Securo reports today as the run-out day when the balance is already below zero,
+ * which says something different from "it will run out on …".
+ */
+internal fun isAlreadyNegative(runsOutOn: LocalDate?, today: LocalDate): Boolean =
+    runsOutOn != null && runsOutOn <= today
 
 @Immutable
 internal data class CashFlowNet(val flows: List<CompositionShare>, val net: Money)
@@ -283,7 +294,8 @@ internal data class CompositionShare(val item: ReportItem, val amount: Money, va
 /** The net worth evolution's stacked series, bottom to top. */
 internal val EvolutionKeys = listOf("accounts", "assets", "liabilities")
 
-internal fun Report.toPresentation(labels: List<String>): ReportPresentation {
+/** [today] decides whether the cash flow balance is already negative. */
+internal fun Report.toPresentation(labels: List<String>, today: LocalDate): ReportPresentation {
     fun money(value: BigDecimal) = Money(value.setScale(2, RoundingMode.HALF_EVEN), currency)
     val (firstKey, secondKey) = when (query.type) {
         ReportType.NET_WORTH -> "assets" to "liabilities"
@@ -337,7 +349,14 @@ internal fun Report.toPresentation(labels: List<String>): ReportPresentation {
         cashFlowNet = if (query.type == ReportType.CASH_FLOW) cashFlowNet(::money) else null,
         moneyMap = if (query.type == ReportType.INCOME_EXPENSES) moneyMap(::money) else null,
         runway = runway?.takeIf { query.type == ReportType.CASH_FLOW }
-            ?.let { RunwayLine(money(it.lowestBalance), it.lowestOn, it.runsOutOn) },
+            ?.let {
+                RunwayLine(
+                    money(it.lowestBalance),
+                    it.lowestOn,
+                    it.runsOutOn,
+                    alreadyNegative = isAlreadyNegative(it.runsOutOn, today),
+                )
+            },
     )
 }
 

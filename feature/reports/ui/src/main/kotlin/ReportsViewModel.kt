@@ -121,7 +121,8 @@ internal class ReportsViewModel @Inject constructor(
                             labelsFor(
                                 it.points.map { point -> point.label },
                                 query.interval
-                            )
+                            ),
+                            today(),
                         )
                     }
                 }

@@ -718,6 +718,11 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
         val growthKind = GrowthType.fromWire(growthType)
         val frequency = GrowthFrequency.fromWire(growthFrequency)
         val rate = growthRate
+        val valuePrimary = if (code == primary) money(currentValue) else primary?.let { p ->
+            currentValuePrimary?.let { Money(it, p) }
+        }
+        // The unrounded value, while it still rounds to the cached one (a local edit replaces it).
+        val exact = if (code == primary) currentValueExact else currentValuePrimaryExact
         return Asset(
             id = id,
             name = name,
@@ -728,14 +733,8 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
             groupId = groupId,
             currentValue = money(currentValue),
             // Same currency: the value itself (it follows local edits); otherwise Securo's conversion.
-            currentValuePrimary = if (code == primary) money(currentValue) else primary?.let { p ->
-                currentValuePrimary?.let {
-                    Money(
-                        it,
-                        p
-                    )
-                }
-            },
+            currentValuePrimary = valuePrimary,
+            currentValuePrimaryExact = exact?.takeIf { valuePrimary != null && it.money().compareTo(valuePrimary.amount) == 0 },
             gainLoss = money(gainLoss),
             purchaseDate = purchaseDate?.let(LocalDate::parse),
             purchasePrice = money(purchasePrice),

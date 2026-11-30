@@ -27,7 +27,7 @@
         <item quantity="many">%d transakcií nemá kategóriu</item>
         <item quantity="other">%d transakcií nemá kategóriu</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Ste offline. Zobrazujú sa naposledy uložené údaje.</string>
+    <string name="feature_dashboard_ui_error_offline">Server je nedostupný. Zobrazujú sa uložené údaje.</string>
     <string name="feature_dashboard_ui_error_certificate">Certifikát servera nie je dôveryhodný.</string>
     <string name="feature_dashboard_ui_error_server">Server nedokázal načítať nástenku.</string>
     <string name="feature_dashboard_ui_budgets_title">Minuté v kategóriách s rozpočtom</string>
@@ -35,7 +35,6 @@
     <string name="feature_dashboard_ui_budgets_left">Zostáva %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">Prekročené o %1$s</string>
     <string name="feature_dashboard_ui_budgets_used">Použité %1$s</string>
-    <string name="feature_dashboard_ui_budgets_expected">Očakávané do konca mesiaca: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d nad rozpočtom</item>
         <item quantity="few">%d nad rozpočtom</item>

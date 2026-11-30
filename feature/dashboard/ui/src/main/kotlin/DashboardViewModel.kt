@@ -39,7 +39,13 @@ internal data class DashboardUiState(
     /** `null` until a copy of this month exists on the device. */
     val presentation: DashboardPresentation? = null,
     val isRefreshing: Boolean = false,
+    /** The last refresh's failure, shown once (a snackbar, or the full error without a copy). */
     val error: DashboardError? = null,
+    /**
+     * Why the copy shown could not be updated: the last refresh of this month failed. Stays until
+     * one succeeds, so the "Updated" line keeps saying the figures may be out of date.
+     */
+    val updateFailure: DashboardError? = null,
     /** The current month: the last one that can be shown. */
     val latestMonth: LocalDate = month,
     /** The month's budgets added up; `null` without budgets. */
@@ -82,6 +88,7 @@ internal class DashboardViewModel @Inject constructor(
             presentation = presentation?.takeIf { it.month == month },
             isRefreshing = refresh.isRefreshing,
             error = refresh.error,
+            updateFailure = refresh.updateFailure,
             budgets = budgets.takeIf { budgetMonth == month },
         )
     }.stateIn(
@@ -129,7 +136,7 @@ internal class DashboardViewModel @Inject constructor(
         refreshJob = viewModelScope.launch {
             val error = repository.refresh(target)
             // A month change meanwhile makes this result stale.
-            if (month.value == target) refresh.value = RefreshState(error = error)
+            if (month.value == target) refresh.value = RefreshState(error = error, updateFailure = error)
         }
     }
 
@@ -146,6 +153,8 @@ internal class DashboardViewModel @Inject constructor(
 
     private data class RefreshState(
         val isRefreshing: Boolean = false,
-        val error: DashboardError? = null
+        val error: DashboardError? = null,
+        /** Kept while a new refresh runs and after [error] is dismissed; cleared by a success. */
+        val updateFailure: DashboardError? = null,
     )
 }

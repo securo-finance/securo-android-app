@@ -11,6 +11,12 @@
     <string name="feature_recurring_ui_bills">बिल</string>
     <string name="feature_recurring_ui_income">आय</string>
     <string name="feature_recurring_ui_per_month_hint">सक्रिय आइटम, साप्ताहिक और वार्षिक को महीने के औसत में बदलकर।</string>
+    <string name="feature_recurring_ui_this_month_total">इस महीने अपेक्षित</string>
+    <string name="feature_recurring_ui_this_month_hint">इस महीने देय हर घटना, आपकी प्राथमिक मुद्रा में। ट्रांसफ़र नहीं गिने जाते।</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d राशि की विनिमय दर नहीं है, इसलिए वह नहीं गिनी गई।</item>
+        <item quantity="other">%d राशियों की विनिमय दर नहीं है, इसलिए वे नहीं गिनी गईं।</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">सक्रिय</string>
     <string name="feature_recurring_ui_section_inactive">रुके हुए या समाप्त</string>
     <string name="feature_recurring_ui_weekly">साप्ताहिक</string>

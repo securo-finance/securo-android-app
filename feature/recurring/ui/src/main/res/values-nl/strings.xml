@@ -11,6 +11,12 @@
     <string name="feature_recurring_ui_bills">Rekeningen</string>
     <string name="feature_recurring_ui_income">Inkomsten</string>
     <string name="feature_recurring_ui_per_month_hint">Actieve items, wekelijkse en jaarlijkse omgerekend naar een maand.</string>
+    <string name="feature_recurring_ui_this_month_total">Verwacht deze maand</string>
+    <string name="feature_recurring_ui_this_month_hint">Elke keer dat iets deze maand valt, in je hoofdvaluta. Overboekingen tellen niet mee.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d bedrag heeft geen wisselkoers en telt niet mee.</item>
+        <item quantity="other">%d bedragen hebben geen wisselkoers en tellen niet mee.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Actief</string>
     <string name="feature_recurring_ui_section_inactive">Gepauzeerd of beëindigd</string>
     <string name="feature_recurring_ui_weekly">Wekelijks</string>

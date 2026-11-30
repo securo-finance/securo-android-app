@@ -55,6 +55,12 @@ data class AssetEntity(
     val realizedGain: BigDecimal? = null,
     val syncState: SyncState,
     val syncError: String? = null,
+    /**
+     * Securo's [currentValue] and [currentValuePrimary] with every decimal it sent (units × price
+     * and conversions keep six), so totals add them up before rounding, like Securo and the web.
+     */
+    val currentValueExact: BigDecimal? = null,
+    val currentValuePrimaryExact: BigDecimal? = null,
     /** Local only: a pending create's first value (manual assets). */
     val initialValue: BigDecimal? = null,
     /** Local only: the growth rule changed, so Securo must rewrite its generated values. */

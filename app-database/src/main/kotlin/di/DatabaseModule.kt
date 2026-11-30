@@ -16,6 +16,7 @@ import com.usesecuro.feature.goals.data.local.GoalDao
 import com.usesecuro.feature.groups.data.local.SplitGroupDao
 import com.usesecuro.feature.payees.data.local.PayeeDao
 import com.usesecuro.feature.recurring.data.local.RecurringDao
+import com.usesecuro.feature.recurring.data.local.RecurringSummaryDao
 import com.usesecuro.feature.reports.data.local.ReportCacheDao
 import com.usesecuro.feature.rules.data.local.RuleDao
 import com.usesecuro.feature.transactions.data.local.TransactionDao
@@ -48,6 +49,9 @@ internal object DatabaseModule {
 
     @Provides
     fun providesRecurringDao(databases: WorkspaceDatabases): RecurringDao = databases.dao { it.recurringDao() }
+
+    @Provides
+    fun providesRecurringSummaryDao(databases: WorkspaceDatabases): RecurringSummaryDao = databases.dao { it.recurringSummaryDao() }
 
     @Provides
     fun providesReportCacheDao(databases: WorkspaceDatabases): ReportCacheDao = databases.dao { it.reportCacheDao() }

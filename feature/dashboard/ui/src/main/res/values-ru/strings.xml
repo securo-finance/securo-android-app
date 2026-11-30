@@ -27,7 +27,7 @@
         <item quantity="many">%d операций без категории</item>
         <item quantity="other">%d операции без категории</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Нет подключения к сети. Показаны последние сохранённые данные.</string>
+    <string name="feature_dashboard_ui_error_offline">Не удаётся связаться с сервером. Показаны сохранённые данные.</string>
     <string name="feature_dashboard_ui_error_certificate">Сертификат сервера не является доверенным.</string>
     <string name="feature_dashboard_ui_error_server">Серверу не удалось загрузить обзор.</string>
     <string name="feature_dashboard_ui_budgets_title">Потрачено в категориях с бюджетом</string>
@@ -35,7 +35,6 @@
     <string name="feature_dashboard_ui_budgets_left">Осталось %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">Превышение %1$s</string>
     <string name="feature_dashboard_ui_budgets_used">Использовано %1$s</string>
-    <string name="feature_dashboard_ui_budgets_expected">Ожидается к концу месяца: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d сверх бюджета</item>
         <item quantity="few">%d сверх бюджета</item>
