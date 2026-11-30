@@ -35,7 +35,6 @@
     <string name="feature_dashboard_ui_budgets_left">Zbývá %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">Překročeno o %1$s</string>
     <string name="feature_dashboard_ui_budgets_used">Využito %1$s</string>
-    <string name="feature_dashboard_ui_budgets_expected">Očekáváno na konci měsíce: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d nad rozpočtem</item>
         <item quantity="few">%d nad rozpočtem</item>

@@ -404,10 +404,8 @@ class DashboardUiTest {
     private fun budgetSummary() = BudgetSummary(
         totalBudget = money("10"),
         totalSpent = money("5"),
-        totalProjected = money("5"),
         remaining = money("5"),
         usedFraction = 0.5,
-        projectedFraction = 0.5,
         overCount = 0,
         warningCount = 0,
         budgetCount = 1,

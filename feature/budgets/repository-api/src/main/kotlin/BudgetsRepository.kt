@@ -61,16 +61,20 @@ data class BudgetLine(
     val groupName: String?,
     /** The budget in effect this month; `null` for spending without one. */
     val budget: Budget?,
-    /** Posted spending so far. Pending transactions never count (spec section 6, rule 7). */
+    /**
+     * The month's spending as the web shows it since Securo 0.22: posted, pending and future
+     * transactions plus the recurring ones still to come this month.
+     */
     val spent: Money,
-    /** [spent] plus what recurring and scheduled transactions will add by the end of the month. */
-    val projected: Money,
+    /** Posted spending only; what the server's budget notifications count. */
+    val settled: Money,
     val previousMonthSpent: Money,
 ) {
     /** [spent] as a fraction of the limit; `null` without a positive limit. */
     val usedFraction: Double? get() = fractionOf(spent)
 
-    val projectedFraction: Double? get() = fractionOf(projected)
+    /** [settled] as a fraction of the limit; `null` without a positive limit. */
+    val settledFraction: Double? get() = fractionOf(settled)
 
     /** Limit minus spent; negative when over. */
     val remaining: Money? get() = budget?.let { it.amount - spent }
@@ -112,11 +116,9 @@ data class BudgetMonth(
 data class BudgetSummary(
     val totalBudget: Money,
     val totalSpent: Money,
-    val totalProjected: Money,
     /** Limits minus spent; negative when over. */
     val remaining: Money,
     val usedFraction: Double?,
-    val projectedFraction: Double?,
     val overCount: Int,
     val warningCount: Int,
     val budgetCount: Int,
@@ -127,7 +129,6 @@ fun BudgetMonth.summary(): BudgetSummary {
     val zero = Money(BigDecimal.ZERO.setScale(2), currency)
     val totalBudget = budgeted.fold(zero) { sum, line -> sum + line.budget!!.amount }
     val totalSpent = budgeted.fold(zero) { sum, line -> sum + line.spent }
-    val totalProjected = budgeted.fold(zero) { sum, line -> sum + line.projected }
     fun fraction(value: Money) =
         if (totalBudget.amount.signum() > 0) value.amount.divide(
             totalBudget.amount,
@@ -136,10 +137,8 @@ fun BudgetMonth.summary(): BudgetSummary {
     return BudgetSummary(
         totalBudget = totalBudget,
         totalSpent = totalSpent,
-        totalProjected = totalProjected,
         remaining = totalBudget - totalSpent,
         usedFraction = fraction(totalSpent),
-        projectedFraction = fraction(totalProjected),
         overCount = budgeted.count { it.status == BudgetStatus.OVER },
         warningCount = budgeted.count { it.status == BudgetStatus.WARNING },
         budgetCount = budgeted.size,

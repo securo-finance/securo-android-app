@@ -89,7 +89,7 @@ class FakeBudgetsRepository : BudgetsRepository {
             name: String = categoryId,
             budget: Budget? = budget(categoryId = categoryId),
             spent: String = "0",
-            projected: String = spent,
+            settled: String = spent,
         ) = BudgetLine(
             categoryId,
             name,
@@ -98,7 +98,7 @@ class FakeBudgetsRepository : BudgetsRepository {
             null,
             budget,
             money(spent),
-            money(projected),
+            money(settled),
             money("0")
         )
 

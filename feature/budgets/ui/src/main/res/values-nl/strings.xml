@@ -39,9 +39,7 @@
     <string name="feature_budgets_ui_left">%1$s over</string>
     <string name="feature_budgets_ui_over">%1$s te veel</string>
     <string name="feature_budgets_ui_used">%1$s gebruikt</string>
-    <string name="feature_budgets_ui_expected_total">Verwacht aan het eind van de maand: %1$s</string>
-    <string name="feature_budgets_ui_expected">Verwacht aan het eind van de maand: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Verwachte overschrijding: %1$s aan het eind van de maand</string>
+    <string name="feature_budgets_ui_includes_projected">Inclusief openstaande en verwachte uitgaven</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d over budget</item>
         <item quantity="other">%d over budget</item>

@@ -43,9 +43,7 @@
     <string name="feature_budgets_ui_left">נותרו %1$s</string>
     <string name="feature_budgets_ui_over">חריגה של %1$s</string>
     <string name="feature_budgets_ui_used">נוצלו %1$s</string>
-    <string name="feature_budgets_ui_expected_total">צפוי עד סוף החודש: %1$s</string>
-    <string name="feature_budgets_ui_expected">צפוי עד סוף החודש: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">חריגה צפויה עד סוף החודש: %1$s</string>
+    <string name="feature_budgets_ui_includes_projected">כולל הוצאות ממתינות וצפויות</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d בחריגה מהתקציב</item>
         <item quantity="two">%d בחריגה מהתקציב</item>
