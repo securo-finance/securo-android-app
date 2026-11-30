@@ -93,6 +93,7 @@ internal fun AssetsRoute(
         onShowArchived = viewModel::setShowArchived,
         onSaveWallet = viewModel::saveWallet,
         onDeleteWallet = viewModel::deleteWallet,
+        onMoveWallet = viewModel::moveWallet,
         onDiscard = viewModel::discardLocalChanges,
         onDismissError = viewModel::dismissError,
         onNavigate = onNavigate,
@@ -125,6 +126,7 @@ internal fun AssetsScreen(
     onNavigate: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
     onRefreshAllPrices: () -> Unit = {},
+    onMoveWallet: (id: String, up: Boolean) -> Unit = { _, _ -> },
     onDismissPriceRefresh: () -> Unit = {},
     onBack: (() -> Unit)? = null,
 ) {
@@ -168,6 +170,7 @@ internal fun AssetsScreen(
     val tab = AssetsTab.entries[pagerState.currentPage]
     var collapsed by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var walletActions by rememberSaveable { mutableStateOf<String?>(null) }
+    var soldOpen by rememberSaveable { mutableStateOf(false) }
     var editingWallet by remember { mutableStateOf<WalletEdit?>(null) }
     var deletingWallet by rememberSaveable { mutableStateOf<String?>(null) }
     val canWrite = LocalWorkspaceAccess.current.canWrite
@@ -357,13 +360,11 @@ internal fun AssetsScreen(
                                         )
                                     }
                                     if (holdings.sold.isNotEmpty()) {
-                                        item(key = AssetsScreenItem.SOLD.key) { SectionHeader(R.string.feature_assets_ui_sold) }
-                                        assetRows(
-                                            holdings.sold,
-                                            holdings.shares,
-                                            onNavigate,
-                                            onDiscard
-                                        )
+                                        // Closed at first, like the web: sold holdings are history.
+                                        item(key = AssetsScreenItem.SOLD.key) {
+                                            SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen) { soldOpen = !soldOpen }
+                                        }
+                                        if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard)
                                     }
                                     if (holdings.archived.isNotEmpty()) {
                                         item(key = AssetsScreenItem.ARCHIVED.key) { SectionHeader(R.string.feature_assets_ui_archived) }
@@ -420,7 +421,8 @@ internal fun AssetsScreen(
         }
     }
 
-    val actionsFor = uiState.holdings?.wallets?.firstOrNull { it.group.id == walletActions }?.group
+    val wallets = uiState.holdings?.wallets.orEmpty()
+    val actionsFor = wallets.firstOrNull { it.group.id == walletActions }?.group
     if (actionsFor != null) {
         WalletActionsSheet(
             group = actionsFor,
@@ -437,6 +439,8 @@ internal fun AssetsScreen(
                 deletingWallet = actionsFor.id
             },
             onDismiss = { walletActions = null },
+            onMoveUp = { onMoveWallet(actionsFor.id, true) }.takeIf { wallets.firstOrNull()?.group?.id != actionsFor.id },
+            onMoveDown = { onMoveWallet(actionsFor.id, false) }.takeIf { wallets.lastOrNull()?.group?.id != actionsFor.id },
         )
     }
     editingWallet?.let { edit ->

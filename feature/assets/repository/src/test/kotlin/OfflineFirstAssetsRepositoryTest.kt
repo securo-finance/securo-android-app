@@ -245,6 +245,20 @@ class OfflineFirstAssetsRepositoryTest {
     }
 
     @Test
+    fun walletsAreOrderedOnTheServerThenHere() = runTest {
+        securo.groups += """{"id":"w1","name":"Brokerage","icon":"wallet","color":"#0EA5E9","position":0,"source":"manual"}"""
+        securo.groups += """{"id":"w2","name":"Property","icon":"wallet","color":"#0EA5E9","position":1,"source":"manual"}"""
+        repository.refresh()
+        // Not on the server yet: it isn't sent, but it keeps its place here.
+        val local = (repository.createGroup("Cash", "#10B981") as AssetsResult.Success).value
+
+        assertEquals(AssetsResult.Success(Unit), repository.orderGroups(listOf("w2", local, "w1")))
+
+        assertEquals("""["w2","w1"]""", securo.orders.single())
+        assertEquals(listOf("w2", local, "w1"), repository.observeGroups().first().sortedBy { dao.groupPosition(it.id) }.map { it.id })
+    }
+
+    @Test
     fun deletingAWalletUngroupsItsHoldings() = runTest {
         securo.groups += """{"id":"w1","name":"Brokerage","icon":"wallet","color":"#0EA5E9","position":0,"source":"manual"}"""
         securo.assets += securo.asset("a1", "Apartment", groupId = "w1")
@@ -546,6 +560,7 @@ class OfflineFirstAssetsRepositoryTest {
         val tradeBodies = CopyOnWriteArrayList<JsonObject>()
         val patches = CopyOnWriteArrayList<JsonObject>()
         val regenerate = CopyOnWriteArrayList<String>()
+        val orders = CopyOnWriteArrayList<String>()
         val uploads = CopyOnWriteArrayList<String>()
 
         @Volatile
@@ -650,6 +665,11 @@ class OfflineFirstAssetsRepositoryTest {
                     )
                 )
 
+                request.method == "PUT" && path == "/api/asset-groups/order" -> {
+                    orders += body!!["group_ids"].toString()
+                    MockResponse(code = 204)
+                }
+
                 request.method == "POST" && path == "/api/asset-groups" -> {
                     val json =
                         """{"id":"srv-g1","name":${body!!["name"]},"icon":"wallet","color":${body["color"]},"position":0,"source":"manual"}"""
@@ -749,6 +769,12 @@ class OfflineFirstAssetsRepositoryTest {
 
         override suspend fun deleteGroup(id: String) {
             groups.value = groups.value - id
+        }
+
+        fun groupPosition(id: String): Int? = groups.value[id]?.position
+
+        override suspend fun setGroupPosition(id: String, position: Int) {
+            groups.value[id]?.let { groups.value = groups.value + (id to it.copy(position = position)) }
         }
 
         override suspend fun groupIdsWithLocalChanges() =

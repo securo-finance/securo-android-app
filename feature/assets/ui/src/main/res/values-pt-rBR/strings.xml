@@ -243,4 +243,8 @@
     <string name="feature_assets_ui_refresh_all">Atualizar todos os preços</string>
     <string name="feature_assets_ui_prices_refreshed">Preços atualizados: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Preços atualizados: %1$d (%2$d com limite)</string>
+    <string name="feature_assets_ui_wallet_move_up">Mover para cima</string>
+    <string name="feature_assets_ui_wallet_move_down">Mover para baixo</string>
+    <string name="feature_assets_ui_sold_open">Exibidos</string>
+    <string name="feature_assets_ui_sold_closed">Ocultos</string>
 </resources>

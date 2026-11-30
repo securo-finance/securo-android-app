@@ -447,6 +447,12 @@ interface AssetsRepository {
     /** Its holdings become ungrouped. */
     suspend fun deleteGroup(id: String)
 
+    /**
+     * Securo 0.23: puts the wallets in the order of [ids] (online only, like the web). Wallets not
+     * on the server yet keep their places until they sync.
+     */
+    suspend fun orderGroups(ids: List<String>): AssetsResult<Unit>
+
     /** Asks Securo for a market-priced holding's latest price (online only). */
     suspend fun refreshPrice(id: String): AssetsResult<Unit>
 

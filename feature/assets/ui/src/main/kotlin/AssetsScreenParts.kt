@@ -30,6 +30,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
@@ -344,12 +346,17 @@ internal fun WalletActionsSheet(
     onAddAsset: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** `null` when it can't move that way (first or last wallet). */
+    onMoveUp: (() -> Unit)? = null,
+    onMoveDown: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(group.name)
         Column(Modifier.padding(bottom = dims.spacing.l)) {
+            onMoveUp?.let { SheetAction(Icons.Rounded.ArrowUpward, stringResource(R.string.feature_assets_ui_wallet_move_up), onClick = it) }
+            onMoveDown?.let { SheetAction(Icons.Rounded.ArrowDownward, stringResource(R.string.feature_assets_ui_wallet_move_down), onClick = it) }
             SheetAction(
                 Icons.Rounded.Add,
                 stringResource(R.string.feature_assets_ui_add_to_wallet),

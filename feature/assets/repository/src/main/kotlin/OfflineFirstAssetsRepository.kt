@@ -585,6 +585,11 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
         syncRequester.requestSync()
     }
 
+    override suspend fun orderGroups(ids: List<String>): AssetsResult<Unit> {
+        val onServer = ids.filterNot { it.startsWith(LOCAL_ID_PREFIX) }
+        return remote.orderGroups(onServer).also { if (it is AssetsResult.Success) dao.orderGroups(ids) }
+    }
+
     override suspend fun deleteGroup(id: String) {
         val group = dao.getGroup(id) ?: return
         dao.moveAssets(id, null)

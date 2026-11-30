@@ -251,4 +251,8 @@
     <string name="feature_assets_ui_refresh_all">Обновить все цены</string>
     <string name="feature_assets_ui_prices_refreshed">Обновлено цен: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Обновлено цен: %1$d (%2$d ограничено)</string>
+    <string name="feature_assets_ui_wallet_move_up">Переместить вверх</string>
+    <string name="feature_assets_ui_wallet_move_down">Переместить вниз</string>
+    <string name="feature_assets_ui_sold_open">Показаны</string>
+    <string name="feature_assets_ui_sold_closed">Скрыты</string>
 </resources>

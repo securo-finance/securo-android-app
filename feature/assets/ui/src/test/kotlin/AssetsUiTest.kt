@@ -107,6 +107,27 @@ class AssetsUiTest {
     }
 
     @Test
+    fun soldHoldingsAddUpWhatTheyGainedPerCurrency() {
+        val usd = CurrencyCode("USD")
+        val holdings = buildHoldings(
+            listOf(
+                // Securo's realized gain wins over the prices.
+                asset("car", "0", sold = true).copy(realizedGain = Money(BigDecimal("-2000.00"), brl), sellPrice = Money(BigDecimal("1"), brl), purchasePrice = Money(BigDecimal("9"), brl)),
+                asset("flat", "0", sold = true).copy(sellPrice = Money(BigDecimal("300000.00"), brl), purchasePrice = Money(BigDecimal("250000.00"), brl)),
+                asset("stock", "0", sold = true).copy(currency = usd, realizedGain = Money(BigDecimal("15.50"), usd)),
+                // Nothing to tell: left out.
+                asset("gift", "0", sold = true),
+            ),
+            emptyList(),
+            usd,
+            showArchived = false,
+        )
+
+        // The primary currency first.
+        assertEquals(listOf(Money(BigDecimal("15.50"), usd), Money(BigDecimal("48000.00"), brl)), holdings.soldRealized)
+    }
+
+    @Test
     fun totalsAddUnroundedValuesAndRoundOnce() {
         // Three conversions of 0.334 each: rounded one by one they add up to 1.02, but Securo
         // and the web add the unrounded values (1.002) and round once.

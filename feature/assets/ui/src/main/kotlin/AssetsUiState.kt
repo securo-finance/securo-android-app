@@ -47,6 +47,8 @@ internal data class Holdings(
     val archived: List<Asset>,
     /** Each active holding's share of [total] (0 to 1), like the web's "Portfolio %". */
     val shares: Map<String, Double> = emptyMap(),
+    /** What the sold holdings gained or lost, one total per currency, the primary one first. */
+    val soldRealized: List<Money> = emptyList(),
 ) {
     val isEmpty: Boolean get() = wallets.isEmpty() && ungrouped.isEmpty() && sold.isEmpty() && archived.isEmpty()
 }
@@ -79,11 +81,26 @@ internal fun buildHoldings(assets: List<Asset>, groups: List<AssetGroup>, primar
         ungrouped = active.filter { it.groupId == null || it.groupId !in groupIds },
         sold = sold,
         archived = if (showArchived) archived else emptyList(),
+        soldRealized = realizedTotals(sold, primary),
         shares = total(active).amount.takeIf { it.signum() > 0 }?.let { sum ->
             active.mapNotNull { asset -> asset.valueToSum?.let { asset.id to it.divide(sum, RATIO_SCALE, RoundingMode.HALF_EVEN).toDouble() } }.toMap()
         }.orEmpty(),
     )
 }
+
+/** A sold holding's result, like the web: Securo's realized gain, else sell price minus purchase price. */
+internal val Asset.realized: Money?
+    get() = realizedGain ?: run {
+        val sell = sellPrice ?: return@run null
+        val bought = purchasePrice ?: return@run null
+        (sell - bought).takeIf { sell.currency == bought.currency }
+    }
+
+private fun realizedTotals(sold: List<Asset>, primary: CurrencyCode): List<Money> =
+    sold.mapNotNull { it.realized }
+        .groupBy { it.currency }
+        .map { (currency, amounts) -> Money(amounts.fold(BigDecimal.ZERO) { sum, it -> sum + it.amount }, currency) }
+        .sortedWith(compareBy<Money> { it.currency != primary }.thenBy { it.currency.value })
 
 /**
  * What a growth rule makes of [base] by [today], for the form's preview: compounded for a percentage,

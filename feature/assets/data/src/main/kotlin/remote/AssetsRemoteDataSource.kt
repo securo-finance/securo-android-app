@@ -122,6 +122,9 @@ class AssetsRemoteDataSource @Inject constructor(
     suspend fun deleteGroup(id: String): AssetsResult<Unit> =
         call { api -> api.deleteGroup(id).orThrow() }
 
+    suspend fun orderGroups(ids: List<String>): AssetsResult<Unit> =
+        call { api -> api.orderGroups(AssetGroupOrderDto(ids)).orThrow() }
+
     // --- Market data and ledgers ---
 
     suspend fun search(query: String): AssetsResult<List<MarketSymbolDto>> =

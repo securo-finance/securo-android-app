@@ -81,6 +81,12 @@ class FakeAssetsRepository : AssetsRepository {
         groups.value = groups.value.filterNot { it.id == id }
     }
 
+    var nextOrderResult: AssetsResult<Unit> = AssetsResult.Success(Unit)
+
+    override suspend fun orderGroups(ids: List<String>): AssetsResult<Unit> = nextOrderResult.also { result ->
+        if (result is AssetsResult.Success) groups.value = groups.value.sortedBy { ids.indexOf(it.id).takeIf { i -> i >= 0 } ?: Int.MAX_VALUE }
+    }
+
     override suspend fun refreshPrice(id: String): AssetsResult<Unit> = AssetsResult.Success(Unit)
 
     override suspend fun discardLocalChanges(assetId: String) = Unit

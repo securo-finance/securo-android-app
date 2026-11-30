@@ -251,4 +251,8 @@
     <string name="feature_assets_ui_refresh_all">Obnovit všechny ceny</string>
     <string name="feature_assets_ui_prices_refreshed">Aktualizované ceny: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Aktualizované ceny: %1$d (%2$d omezeno)</string>
+    <string name="feature_assets_ui_wallet_move_up">Posunout nahoru</string>
+    <string name="feature_assets_ui_wallet_move_down">Posunout dolů</string>
+    <string name="feature_assets_ui_sold_open">Zobrazeno</string>
+    <string name="feature_assets_ui_sold_closed">Skryto</string>
 </resources>

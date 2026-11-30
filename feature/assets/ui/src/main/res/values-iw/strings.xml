@@ -243,4 +243,8 @@
     <string name="feature_assets_ui_refresh_all">רענון כל המחירים</string>
     <string name="feature_assets_ui_prices_refreshed">מחירים שעודכנו: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">מחירים שעודכנו: %1$d (%2$d מוגבלים)</string>
+    <string name="feature_assets_ui_wallet_move_up">העברה למעלה</string>
+    <string name="feature_assets_ui_wallet_move_down">העברה למטה</string>
+    <string name="feature_assets_ui_sold_open">מוצגים</string>
+    <string name="feature_assets_ui_sold_closed">מוסתרים</string>
 </resources>
