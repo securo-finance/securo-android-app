@@ -17,6 +17,7 @@ import com.usesecuro.core.ui.money.MASKED_QUANTITY
 import com.usesecuro.core.designsystem.theme.BadgeSky
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,6 +80,7 @@ internal fun LazyListScope.assetRows(
     onNavigate: (NavKey) -> Unit,
     onDiscard: (String) -> Unit,
     today: LocalDate? = null,
+    onLongClick: ((Asset) -> Unit)? = null,
 ) {
     items(assets, key = { it.id }) { asset ->
         AssetRow(
@@ -87,6 +89,7 @@ internal fun LazyListScope.assetRows(
             onClick = { onNavigate(AssetDetailKey(asset.id)) },
             onDiscard = { onDiscard(asset.id) },
             today = today,
+            onLongClick = onLongClick?.let { { it(asset) } },
         )
     }
 }
@@ -197,7 +200,14 @@ internal fun WalletHeader(
 }
 
 @Composable
-internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDiscard: () -> Unit, today: LocalDate? = null) {
+internal fun AssetRow(
+    asset: Asset,
+    share: Double?,
+    onClick: () -> Unit,
+    onDiscard: () -> Unit,
+    today: LocalDate? = null,
+    onLongClick: (() -> Unit)? = null,
+) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val hide = LocalHideAmounts.current
@@ -205,7 +215,11 @@ internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDisca
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                    onLongClickLabel = onLongClick?.let { stringResource(R.string.feature_assets_ui_wallet_actions, asset.displayName) },
+                )
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),

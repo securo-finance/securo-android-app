@@ -11,6 +11,7 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
+import com.usesecuro.feature.assets.repositoryapi.Asset
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -94,6 +95,12 @@ internal fun AssetsRoute(
         onSaveWallet = viewModel::saveWallet,
         onDeleteWallet = viewModel::deleteWallet,
         onMoveWallet = viewModel::moveWallet,
+        holdingActionHandlers = HoldingActions(
+            onEdit = { onNavigate(AssetEditorKey(it.id)) },
+            onRefreshPrice = { viewModel.refreshPrice(it.id) },
+            onMove = { asset, group -> viewModel.moveToWallet(asset.id, group) },
+            onDelete = { viewModel.deleteAsset(it.id) },
+        ),
         onDiscard = viewModel::discardLocalChanges,
         onDismissError = viewModel::dismissError,
         onNavigate = onNavigate,
@@ -127,6 +134,7 @@ internal fun AssetsScreen(
     modifier: Modifier = Modifier,
     onRefreshAllPrices: () -> Unit = {},
     onMoveWallet: (id: String, up: Boolean) -> Unit = { _, _ -> },
+    holdingActionHandlers: HoldingActions = HoldingActions(),
     onDismissPriceRefresh: () -> Unit = {},
     onBack: (() -> Unit)? = null,
 ) {
@@ -171,9 +179,12 @@ internal fun AssetsScreen(
     var collapsed by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var walletActions by rememberSaveable { mutableStateOf<String?>(null) }
     var soldOpen by rememberSaveable { mutableStateOf(false) }
+    // A long press on a holding opens its menu; viewers can't change holdings.
+    var holdingActions by rememberSaveable { mutableStateOf<String?>(null) }
     var editingWallet by remember { mutableStateOf<WalletEdit?>(null) }
     var deletingWallet by rememberSaveable { mutableStateOf<String?>(null) }
     val canWrite = LocalWorkspaceAccess.current.canWrite
+    val openActions: ((Asset) -> Unit)? = { asset: Asset -> holdingActions = asset.id }.takeIf { canWrite }
 
     Scaffold(
         modifier = modifier,
@@ -340,40 +351,23 @@ internal fun AssetsScreen(
                                                     )
                                                 }
                                             }
-                                            assetRows(
-                                                section.assets,
-                                                holdings.shares,
-                                                onNavigate,
-                                                onDiscard,
-                                                uiState.today
-                                            )
+                                            assetRows(section.assets, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
                                         }
                                     }
                                     if (holdings.ungrouped.isNotEmpty()) {
                                         item(key = AssetsScreenItem.UNGROUPED.key) { SectionHeader(R.string.feature_assets_ui_ungrouped) }
-                                        assetRows(
-                                            holdings.ungrouped,
-                                            holdings.shares,
-                                            onNavigate,
-                                            onDiscard,
-                                            uiState.today
-                                        )
+                                        assetRows(holdings.ungrouped, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
                                     }
                                     if (holdings.sold.isNotEmpty()) {
                                         // Closed at first, like the web: sold holdings are history.
                                         item(key = AssetsScreenItem.SOLD.key) {
                                             SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen) { soldOpen = !soldOpen }
                                         }
-                                        if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard)
+                                        if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
                                     }
                                     if (holdings.archived.isNotEmpty()) {
                                         item(key = AssetsScreenItem.ARCHIVED.key) { SectionHeader(R.string.feature_assets_ui_archived) }
-                                        assetRows(
-                                            holdings.archived,
-                                            holdings.shares,
-                                            onNavigate,
-                                            onDiscard
-                                        )
+                                        assetRows(holdings.archived, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
                                     }
                                 }
                             }
@@ -421,6 +415,9 @@ internal fun AssetsScreen(
         }
     }
 
+    uiState.holdings?.all?.firstOrNull { it.id == holdingActions }?.let { asset ->
+        HoldingActionsSheet(asset, uiState.groups, holdingActionHandlers) { holdingActions = null }
+    }
     val wallets = uiState.holdings?.wallets.orEmpty()
     val actionsFor = wallets.firstOrNull { it.group.id == walletActions }?.group
     if (actionsFor != null) {

@@ -99,6 +99,21 @@ internal class AssetsViewModel @Inject constructor(
         }
     }
 
+    fun moveToWallet(assetId: String, groupId: String?) {
+        viewModelScope.launch { repository.moveToGroup(assetId, groupId) }
+    }
+
+    fun deleteAsset(id: String) {
+        viewModelScope.launch { repository.deleteAsset(id) }
+    }
+
+    /** Online only; a failure is said like the screen's other errors. */
+    fun refreshPrice(id: String) {
+        viewModelScope.launch {
+            (repository.refreshPrice(id) as? AssetsResult.Failure)?.let { failure -> status.update { it.copy(error = failure.error) } }
+        }
+    }
+
     fun deleteWallet(id: String) {
         viewModelScope.launch { repository.deleteGroup(id) }
     }

@@ -50,6 +50,9 @@ internal data class Holdings(
     /** What the sold holdings gained or lost, one total per currency, the primary one first. */
     val soldRealized: List<Money> = emptyList(),
 ) {
+    /** Every holding listed, wherever it shows. */
+    val all: List<Asset> get() = wallets.flatMap { it.assets } + ungrouped + sold + archived
+
     val isEmpty: Boolean get() = wallets.isEmpty() && ungrouped.isEmpty() && sold.isEmpty() && archived.isEmpty()
 }
 
