@@ -109,7 +109,7 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
         val row = RecurringEntity(
             id = RecurringEntity.LOCAL_ID_PREFIX + UUID.randomUUID(),
             description = draft.description.trim(),
-            amount = draft.amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+            amount = draft.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
             currency = currency.value,
             type = draft.type.wireName,
             frequency = draft.frequency.wireName,
@@ -333,7 +333,7 @@ private fun RecurringEntity.withDraft(
     draft: RecurringDraft,
     currency: CurrencyCode
 ): RecurringEntity {
-    val amount = draft.amount.abs().setScale(2, RoundingMode.HALF_EVEN)
+    val amount = draft.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN)
     val sameValue = amount.compareTo(this.amount) == 0 && currency.value == this.currency
     return copy(
         description = draft.description.trim(),

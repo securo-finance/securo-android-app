@@ -93,7 +93,7 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
             val groupName = groups.associate { it.id to it.name }
             val budgets = effectiveBudgets(rows, key)
             fun money(value: BigDecimal) =
-                Money(value.abs().setScale(2, RoundingMode.HALF_EVEN), currency)
+                Money(value.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency)
 
             val categoryIds = budgets.keys + spending.values
                 .filter { it.actualAmount.signum() != 0 || it.spentAmount.signum() != 0 }
@@ -203,7 +203,7 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
         accountsRepository.primaryCurrency.first() ?: CurrencyCode(DEFAULT_SUGGESTION_CURRENCY)
 
     private fun BigDecimal.money(currency: CurrencyCode) =
-        Money(setScale(2, RoundingMode.HALF_EVEN), currency)
+        Money(setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency)
 
     override suspend fun refresh(month: LocalDate): BudgetsResult<Unit> = activity.track {
         syncMutex.withLock {
@@ -237,7 +237,7 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
         val row = BudgetEntity(
             id = BudgetEntity.LOCAL_ID_PREFIX + UUID.randomUUID(),
             categoryId = draft.categoryId,
-            amount = draft.amount.setScale(2, RoundingMode.HALF_EVEN),
+            amount = draft.amount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
             month = draft.month.firstOfMonth(),
             isRecurring = draft.isRecurring,
             syncState = SyncState.PENDING_CREATE,
@@ -254,7 +254,7 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
         scope: BudgetEditScope
     ) {
         val row = dao.get(id) ?: return
-        val value = amount.setScale(2, RoundingMode.HALF_EVEN)
+        val value = amount.setScale(Money.SCALE, RoundingMode.HALF_EVEN)
         val shownMonth = month.firstOfMonth()
         val splitsRecurring = row.isRecurring && when (scope) {
             BudgetEditScope.ALL_MONTHS -> false

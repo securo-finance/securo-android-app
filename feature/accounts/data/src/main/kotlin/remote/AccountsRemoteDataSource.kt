@@ -92,8 +92,8 @@ class AccountsRemoteDataSource @Inject constructor(
         val answer = api.adjustLoanBalance(id, body)
         val code = CurrencyCode(currency)
         LoanBalanceAdjustment(
-            adjustment = Money(answer.adjustment.setScale(2, RoundingMode.HALF_EVEN), code),
-            currentDebt = Money(answer.currentDebt.setScale(2, RoundingMode.HALF_EVEN), code),
+            adjustment = Money(answer.adjustment.setScale(Money.SCALE, RoundingMode.HALF_EVEN), code),
+            currentDebt = Money(answer.currentDebt.setScale(Money.SCALE, RoundingMode.HALF_EVEN), code),
         )
     }
 

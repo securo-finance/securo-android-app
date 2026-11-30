@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.data.remote
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.filePart
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.ISO_DATE_LENGTH
@@ -248,7 +249,7 @@ private fun BigDecimal.literal() = JsonUnquotedLiteral(toPlainString())
 
 private fun String?.orNull() = this?.let(::JsonPrimitive) ?: JsonNull
 
-private fun BigDecimal.money() = setScale(2, RoundingMode.HALF_EVEN)
+private fun BigDecimal.money() = setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
 private fun AssetDto.toEntity() = AssetEntity(
     id = id,

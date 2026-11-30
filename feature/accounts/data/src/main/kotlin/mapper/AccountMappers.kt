@@ -297,7 +297,7 @@ internal data class LoanTermsJson(
 
 internal fun LoanScheduleDto.toModel(): LoanSchedule {
     val code = CurrencyCode(currency)
-    fun BigDecimal.cents() = Money(setScale(2, RoundingMode.HALF_EVEN), code)
+    fun BigDecimal.cents() = Money(setScale(Money.SCALE, RoundingMode.HALF_EVEN), code)
     return LoanSchedule(
         isConfigured = configured,
         currentDebt = currentDebt.cents(),

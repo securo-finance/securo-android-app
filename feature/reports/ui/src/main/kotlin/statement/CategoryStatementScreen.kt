@@ -201,7 +201,7 @@ private fun StatementLine(
         )
         Column(horizontalAlignment = Alignment.End) {
             MoneyText(
-                Money(current.abs().setScale(2, RoundingMode.HALF_EVEN), currency),
+                Money(current.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency),
                 style = if (header != null) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
                 color = header ?: Color.Unspecified,
             )

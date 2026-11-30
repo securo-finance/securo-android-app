@@ -62,7 +62,7 @@ internal fun buildHoldings(assets: List<Asset>, groups: List<AssetGroup>, primar
         items.filter { !it.isSold && !it.isArchived }
             .mapNotNull { it.valueToSum }
             .fold(BigDecimal.ZERO, BigDecimal::add)
-            .setScale(2, RoundingMode.HALF_EVEN),
+            .setScale(Money.SCALE, RoundingMode.HALF_EVEN),
         primary,
     )
     val archived = assets.filter { it.isArchived }
@@ -104,7 +104,7 @@ internal fun projectGrowth(base: BigDecimal, rule: GrowthRule, from: LocalDate, 
         )
         GrowthType.ABSOLUTE -> base + rule.rate.multiply(BigDecimal(periods))
     }
-    return result.setScale(2, RoundingMode.HALF_EVEN)
+    return result.setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 }
 
 private const val MAX_PERIODS = 20_000

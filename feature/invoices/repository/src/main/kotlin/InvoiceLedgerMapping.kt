@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.repository
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.feature.invoices.data.remote.CandidateDto
 import com.usesecuro.feature.invoices.data.remote.DeductionCreateDto
 import com.usesecuro.feature.invoices.data.remote.InvoiceAttachmentDto
@@ -27,7 +28,7 @@ internal const val INITIAL_STATE_OPEN = "open"
 private const val INITIAL_STATE_DRAFT = "draft"
 
 /** Cents, as Securo stores money. */
-internal fun BigDecimal.cents(): BigDecimal = setScale(2, RoundingMode.HALF_EVEN)
+internal fun BigDecimal.cents(): BigDecimal = setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
 /** `null` when the date isn't one. */
 internal fun CandidateDto.toModel(): PaymentCandidate? = PaymentCandidate(

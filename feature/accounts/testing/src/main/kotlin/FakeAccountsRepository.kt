@@ -111,7 +111,7 @@ class FakeAccountsRepository : AccountsRepository {
     }
 
     companion object {
-        fun usd(amount: String) = Money(BigDecimal(amount).setScale(2), CurrencyCode("USD"))
+        fun usd(amount: String) = Money(BigDecimal(amount).setScale(Money.SCALE), CurrencyCode("USD"))
 
         /** Builds an account with sensible defaults for tests. */
         fun account(

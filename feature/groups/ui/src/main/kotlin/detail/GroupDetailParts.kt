@@ -393,7 +393,7 @@ internal fun SpendingCard(
     val primary = MaterialTheme.colorScheme.primary
     Section(R.string.feature_groups_ui_spending) {
         MoneyText(
-            Money(spending.total.setScale(2, RoundingMode.HALF_EVEN), group.defaultCurrency),
+            Money(spending.total.setScale(Money.SCALE, RoundingMode.HALF_EVEN), group.defaultCurrency),
             style = MaterialTheme.typography.titleLarge
         )
         val axisLabel = rememberAxisLabelComponent()
@@ -483,7 +483,7 @@ internal fun SpendingCard(
                 // The amount, then its share in one end column, like Reports' composition.
                 Text(
                     if (hide) MASKED_AMOUNT else Money(
-                        amount.setScale(2, RoundingMode.HALF_EVEN),
+                        amount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                         group.defaultCurrency
                     ).format(locale), style = MaterialTheme.typography.bodyMedium
                 )

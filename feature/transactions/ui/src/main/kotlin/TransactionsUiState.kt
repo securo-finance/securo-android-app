@@ -107,7 +107,7 @@ internal fun buildPresentation(
         if (transaction.type == TransactionType.CREDIT) income += amount else expense += amount
     }
     val days = visible.groupBy { it.listDate }.map { (date, rows) -> DayGroup(date, rows) }
-    fun money(value: BigDecimal) = Money(value.setScale(2), primary)
+    fun money(value: BigDecimal) = Money(value.setScale(Money.SCALE), primary)
     return TransactionsPresentation(
         days = days,
         count = visible.size,

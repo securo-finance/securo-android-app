@@ -18,7 +18,7 @@ import java.math.BigDecimal
 class GroupsUiTest {
 
     private val brl = CurrencyCode("BRL")
-    private fun money(value: String) = Money(BigDecimal(value).setScale(2), brl)
+    private fun money(value: String) = Money(BigDecimal(value).setScale(Money.SCALE), brl)
     private fun line(member: String, amount: String) = BalanceLine(member, money(amount), money(amount))
 
     private val trip = group("trip", members = listOf(member("me", "Me", isSelf = true), member("ana", "Ana"), member("bo", "Bo")))
@@ -58,7 +58,7 @@ class GroupsUiTest {
     @Test
     fun spendingCountsExpensesInTheGroupCurrencyPerMonthAndCategory() {
         fun tx(date: LocalDate, amount: String, category: String?, income: Boolean = false, currency: CurrencyCode = brl) =
-            GroupTransaction("t$date$amount", date, "x", Money(BigDecimal(amount).setScale(2), currency), income, category, 2)
+            GroupTransaction("t$date$amount", date, "x", Money(BigDecimal(amount).setScale(Money.SCALE), currency), income, category, 2)
         val summary = spendingSummary(
             listOf(
                 tx(LocalDate(2026, 9, 3), "100", "food"),

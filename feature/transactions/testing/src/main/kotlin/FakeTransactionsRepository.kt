@@ -310,7 +310,7 @@ class FakeTransactionsRepository : TransactionsRepository {
             categoryName = categoryName,
             categoryColor = "#6366F1",
             description = description,
-            amount = Money(BigDecimal(amount).setScale(2), CurrencyCode(currency)),
+            amount = Money(BigDecimal(amount).setScale(Money.SCALE), CurrencyCode(currency)),
             type = type,
             status = status,
             source = source,

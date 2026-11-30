@@ -442,8 +442,8 @@ internal fun previewGoal(
     return Goal(
         id = id,
         name = name,
-        target = Money(BigDecimal(target).setScale(2), brl),
-        current = Money(BigDecimal(current).setScale(2), brl),
+        target = Money(BigDecimal(target).setScale(Money.SCALE), brl),
+        current = Money(BigDecimal(current).setScale(Money.SCALE), brl),
         targetDate = LocalDate(year = 2027, month = 4, day = 1),
         tracking = GoalTracking.MANUAL,
         accountId = null,

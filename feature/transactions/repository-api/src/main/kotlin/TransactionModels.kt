@@ -338,8 +338,8 @@ enum class FeeMode(val wireName: String) {
 data class FeeSpec(val mode: FeeMode, val value: BigDecimal, val fixed: BigDecimal? = null) {
     /** The fee on [amount], rounded to cents like every amount: amount × %, the fixed amount, or both added. */
     fun amountFor(amount: BigDecimal): BigDecimal = when (mode) {
-        FeeMode.PERCENT -> percentOf(amount).setScale(2, RoundingMode.HALF_EVEN)
-        FeeMode.FIXED -> value.abs().setScale(2, RoundingMode.HALF_EVEN)
+        FeeMode.PERCENT -> percentOf(amount).setScale(Money.SCALE, RoundingMode.HALF_EVEN)
+        FeeMode.FIXED -> value.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN)
         FeeMode.BOTH -> (percentOf(amount) + (fixed ?: BigDecimal.ZERO).abs()).setScale(
             2,
             RoundingMode.HALF_EVEN

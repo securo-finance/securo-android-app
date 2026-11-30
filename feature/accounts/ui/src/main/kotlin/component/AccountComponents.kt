@@ -48,7 +48,7 @@ internal fun previewAccount(
     name = name,
     type = type,
     currency = CurrencyCode("USD"),
-    currentBalance = Money(BigDecimal(balance).setScale(2), CurrencyCode("USD")),
+    currentBalance = Money(BigDecimal(balance).setScale(Money.SCALE), CurrencyCode("USD")),
     balanceInPrimaryCurrency = null,
     openingBalance = Money(BigDecimal("0.00"), CurrencyCode("USD")),
     institutionName = null,

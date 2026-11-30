@@ -176,8 +176,8 @@ internal class OfflineFirstGoalsRepository @Inject constructor(
 /** The form's fields; links that don't match the tracking are cleared. */
 private fun GoalEntity.withDraft(draft: GoalDraft) = copy(
     name = draft.name.trim(),
-    targetAmount = draft.target.abs().setScale(2, RoundingMode.HALF_EVEN),
-    currentAmount = if (draft.tracking == GoalTracking.MANUAL) draft.currentAmount.abs().setScale(2, RoundingMode.HALF_EVEN) else currentAmount,
+    targetAmount = draft.target.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+    currentAmount = if (draft.tracking == GoalTracking.MANUAL) draft.currentAmount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN) else currentAmount,
     currency = draft.currency.value,
     targetDate = draft.targetDate?.toString(),
     trackingType = draft.tracking.wireName,

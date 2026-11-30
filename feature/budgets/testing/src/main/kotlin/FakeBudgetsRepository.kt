@@ -73,7 +73,7 @@ class FakeBudgetsRepository : BudgetsRepository {
     companion object {
         private val BRL = CurrencyCode("BRL")
 
-        fun money(value: String) = Money(BigDecimal(value).setScale(2), BRL)
+        fun money(value: String) = Money(BigDecimal(value).setScale(Money.SCALE), BRL)
 
         fun budget(
             id: String = "b1",

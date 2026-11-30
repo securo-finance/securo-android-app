@@ -108,11 +108,11 @@ class RecurringRemoteDataSource @Inject constructor(
                     previousDate = LocalDate.parse(change.previousDate.take(ISO_DATE_LENGTH)),
                     currentDate = LocalDate.parse(change.currentDate.take(ISO_DATE_LENGTH)),
                     previous = Money(
-                        change.previousAmount.setScale(2, RoundingMode.HALF_EVEN),
+                        change.previousAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                         currency
                     ),
                     current = Money(
-                        change.currentAmount.setScale(2, RoundingMode.HALF_EVEN),
+                        change.currentAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                         currency
                     ),
                     fraction = change.percentDelta.movePointLeft(2),
@@ -186,7 +186,7 @@ class RecurringRemoteDataSource @Inject constructor(
 private fun RecurringDto.toEntity() = RecurringEntity(
     id = id,
     description = description,
-    amount = amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+    amount = amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     currency = currency,
     type = type,
     frequency = frequency,
@@ -203,6 +203,6 @@ private fun RecurringDto.toEntity() = RecurringEntity(
     // read) or a stale value: Securo doesn't convert again when an update moves a rule out of the
     // primary currency, and its FX jobs treat such a 1:1 as "not converted" too.
     amountPrimary = amountPrimary?.takeUnless { fxRateUsed?.compareTo(BigDecimal.ONE) == 0 }
-        ?.abs()?.setScale(2, RoundingMode.HALF_EVEN),
+        ?.abs()?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     syncState = SyncState.SYNCED,
 )

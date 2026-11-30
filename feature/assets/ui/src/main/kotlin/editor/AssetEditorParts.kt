@@ -611,7 +611,7 @@ internal fun ColumnScope.MarketFields(
             stringResource(
                 R.string.feature_assets_ui_buy_total,
                 if (hide) MASKED_AMOUNT else Money(
-                    quantity.multiply(price).setScale(2, java.math.RoundingMode.HALF_EVEN), currency
+                    quantity.multiply(price).setScale(Money.SCALE, java.math.RoundingMode.HALF_EVEN), currency
                 ).format(locale),
             ),
             style = MaterialTheme.typography.bodyMedium,

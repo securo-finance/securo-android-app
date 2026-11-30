@@ -1,5 +1,6 @@
 package com.usesecuro.feature.goals.data.remote
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
@@ -133,8 +134,8 @@ class GoalsRemoteDataSource @Inject constructor(
 private fun GoalDto.toEntity() = GoalEntity(
     id = id,
     name = name,
-    targetAmount = targetAmount.setScale(2, RoundingMode.HALF_EVEN),
-    currentAmount = currentAmount.setScale(2, RoundingMode.HALF_EVEN),
+    targetAmount = targetAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+    currentAmount = currentAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     currency = currency,
     targetDate = targetDate?.take(ISO_DATE_LENGTH),
     trackingType = trackingType,
@@ -146,7 +147,7 @@ private fun GoalDto.toEntity() = GoalEntity(
     color = color,
     position = position,
     createdAt = createdAt,
-    monthlyContribution = monthlyContribution?.setScale(2, RoundingMode.HALF_EVEN),
+    monthlyContribution = monthlyContribution?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     onTrack = onTrack,
     accountName = accountName,
     assetName = assetName,

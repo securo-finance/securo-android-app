@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.feature.transactions.repositoryapi.CategoryLinesDraft
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.common.money.parseDecimal
@@ -125,7 +126,7 @@ internal class TransactionSaver(
                     FeeMode.BOTH -> it.bothNote.format(
                         description,
                         percent,
-                        spec.fixed?.setScale(2, RoundingMode.HALF_EVEN)?.toPlainString().orEmpty()
+                        spec.fixed?.setScale(Money.SCALE, RoundingMode.HALF_EVEN)?.toPlainString().orEmpty()
                     )
                 }
             },
