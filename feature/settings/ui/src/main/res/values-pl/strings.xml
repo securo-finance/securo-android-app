@@ -167,4 +167,6 @@
     <string name="feature_settings_ui_accountant_end">Do</string>
     <string name="feature_settings_ui_accountant_download">Pobierz</string>
     <string name="feature_settings_ui_accountant_done">Eksport zapisany.</string>
+    <string name="feature_settings_ui_notifications">Powiadomienia</string>
+    <string name="feature_settings_ui_notifications_subtitle">Wybierz, o czym Securo ma Cię informować</string>
 </resources>

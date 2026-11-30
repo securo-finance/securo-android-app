@@ -32,4 +32,16 @@
     <string name="feature_notifications_ui_backup_detail">Posledný pokus: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Niečo vyžaduje vašu pozornosť</string>
     <string name="feature_notifications_ui_just_now">Práve teraz</string>
+    <string name="feature_notifications_ui_settings_title">Nastavenia upozornení</string>
+    <string name="feature_notifications_ui_settings_intro">Vyberte, čo sa tu pre tento pracovný priestor zobrazí. Securo ďalej kontroluje aj ostatné, takže znova zapnutý typ sa ukáže hneď.</string>
+    <string name="feature_notifications_ui_settings_unsupported">Tento server zatiaľ nemá upozornenia. Vyžadujú Securo 0.23 alebo novšie.</string>
+    <string name="feature_notifications_ui_kind_connection">Problémy so synchronizáciou banky</string>
+    <string name="feature_notifications_ui_kind_recurring">Nevytvorené opakované platby</string>
+    <string name="feature_notifications_ui_kind_budget">Rozpočty blízko limitu alebo nad ním</string>
+    <string name="feature_notifications_ui_kind_flag">Označené transakcie po termíne pripomenutia</string>
+    <string name="feature_notifications_ui_kind_match">Otázky k párovaniu</string>
+    <string name="feature_notifications_ui_kind_invoice">Faktúry po splatnosti</string>
+    <string name="feature_notifications_ui_kind_group_expense">Výdavky zdieľané s vami</string>
+    <string name="feature_notifications_ui_kind_group_payment">Platby vo vašich skupinách</string>
+    <string name="feature_notifications_ui_kind_backup">Neúspešné plánované zálohy</string>
 </resources>

@@ -32,4 +32,16 @@
     <string name="feature_notifications_ui_backup_detail">पिछली कोशिश: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">किसी चीज़ पर आपका ध्यान चाहिए</string>
     <string name="feature_notifications_ui_just_now">अभी-अभी</string>
+    <string name="feature_notifications_ui_settings_title">सूचना सेटिंग</string>
+    <string name="feature_notifications_ui_settings_intro">चुनें कि इस वर्कस्पेस के लिए यहां क्या दिखे। Securo बाकी की जांच करता रहता है, इसलिए दोबारा चालू किया गया प्रकार तुरंत दिखता है।</string>
+    <string name="feature_notifications_ui_settings_unsupported">इस सर्वर पर अभी सूचनाएं नहीं हैं। इनके लिए Securo 0.23 या नया वर्शन चाहिए।</string>
+    <string name="feature_notifications_ui_kind_connection">बैंक सिंक की समस्याएं</string>
+    <string name="feature_notifications_ui_kind_recurring">नहीं बने आवर्ती भुगतान</string>
+    <string name="feature_notifications_ui_kind_budget">सीमा के करीब या उससे ऊपर बजट</string>
+    <string name="feature_notifications_ui_kind_flag">रिमाइंडर निकल चुके फ़्लैग किए गए लेन-देन</string>
+    <string name="feature_notifications_ui_kind_match">मिलान के सवाल</string>
+    <string name="feature_notifications_ui_kind_invoice">तारीख निकल चुके इनवॉइस</string>
+    <string name="feature_notifications_ui_kind_group_expense">आपके साथ शेयर किए गए खर्च</string>
+    <string name="feature_notifications_ui_kind_group_payment">आपके समूहों में भुगतान</string>
+    <string name="feature_notifications_ui_kind_backup">विफल शेड्यूल किए गए बैकअप</string>
 </resources>

@@ -2,6 +2,7 @@ package com.usesecuro.feature.settings.ui.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.notifications.navigation.NotificationSettingsKey
 import com.usesecuro.feature.settings.navigation.LicensesKey
 import com.usesecuro.feature.settings.navigation.PrivacyInfoKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
@@ -26,6 +27,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntry(
             onOpenLicenses = { navigate(LicensesKey) },
             onOpenWorkspaces = { navigate(WorkspacesKey) },
             onOpenTwoFactor = { navigate(TwoFactorKey) },
+            onOpenNotifications = { navigate(NotificationSettingsKey) },
         )
     }
     entry<PrivacyInfoKey> { PrivacyInfoScreen(onBack = back) }

@@ -163,4 +163,6 @@
     <string name="feature_settings_ui_accountant_end">Tot</string>
     <string name="feature_settings_ui_accountant_download">Downloaden</string>
     <string name="feature_settings_ui_accountant_done">Export opgeslagen.</string>
+    <string name="feature_settings_ui_notifications">Meldingen</string>
+    <string name="feature_settings_ui_notifications_subtitle">Kies waarover Securo je informeert</string>
 </resources>

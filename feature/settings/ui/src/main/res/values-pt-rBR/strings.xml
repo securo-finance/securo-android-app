@@ -165,4 +165,6 @@
     <string name="feature_settings_ui_accountant_end">Até</string>
     <string name="feature_settings_ui_accountant_download">Baixar</string>
     <string name="feature_settings_ui_accountant_done">Exportação salva.</string>
+    <string name="feature_settings_ui_notifications">Notificações</string>
+    <string name="feature_settings_ui_notifications_subtitle">Escolha sobre o que o Securo avisa você</string>
 </resources>

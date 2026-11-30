@@ -167,4 +167,6 @@
     <string name="feature_settings_ui_accountant_end">По</string>
     <string name="feature_settings_ui_accountant_download">Завантажити</string>
     <string name="feature_settings_ui_accountant_done">Експорт збережено.</string>
+    <string name="feature_settings_ui_notifications">Сповіщення</string>
+    <string name="feature_settings_ui_notifications_subtitle">Виберіть, про що Securo повідомлятиме</string>
 </resources>

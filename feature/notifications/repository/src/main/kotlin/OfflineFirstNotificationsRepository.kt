@@ -7,9 +7,12 @@ import com.usesecuro.core.syncapi.Syncable
 import com.usesecuro.feature.notifications.data.local.NotificationDao
 import com.usesecuro.feature.notifications.data.remote.NotificationsFetch
 import com.usesecuro.feature.notifications.data.remote.NotificationsRemoteDataSource
+import com.usesecuro.feature.notifications.data.remote.PreferencesFetch
 import com.usesecuro.feature.notifications.repositoryapi.AppNotification
+import com.usesecuro.feature.notifications.repositoryapi.NotificationKind
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
+import com.usesecuro.feature.notifications.repositoryapi.PreferencesResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
@@ -61,6 +64,18 @@ internal class OfflineFirstNotificationsRepository @Inject constructor(
     override suspend fun markAllRead(): NotificationsError? = activity.track {
         remote.markAllRead().also { error -> if (error == null) dao.markAllRead(System.currentTimeMillis()) }
     }
+
+    override suspend fun preferences(): PreferencesResult = when (val result = remote.preferences()) {
+        // A kind newer than this app has no words here, so it isn't offered.
+        is PreferencesFetch.Success -> PreferencesResult.Success(result.preferences.toPreferences())
+
+        PreferencesFetch.Unsupported -> PreferencesResult.Unsupported
+        is PreferencesFetch.Failure -> PreferencesResult.Failure(result.error)
+    }
+
+    // The server hides a kind turned off (and shows it again when turned on) at once: the list follows.
+    override suspend fun setPreference(kind: NotificationKind, enabled: Boolean): NotificationsError? =
+        remote.setInAppPreference(kind.wireName, enabled).also { error -> if (error == null) refresh() }
 
     override suspend fun sync(): Boolean {
         if (sessionManager.state.value != SessionState.SignedIn) return true

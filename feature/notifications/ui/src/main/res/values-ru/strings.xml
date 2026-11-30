@@ -32,4 +32,16 @@
     <string name="feature_notifications_ui_backup_detail">Последняя попытка: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Что-то требует вашего внимания</string>
     <string name="feature_notifications_ui_just_now">Только что</string>
+    <string name="feature_notifications_ui_settings_title">Настройки уведомлений</string>
+    <string name="feature_notifications_ui_settings_intro">Выберите, что показывать здесь для этого рабочего пространства. Securo продолжает проверять остальное, поэтому снова включённый тип появится сразу.</string>
+    <string name="feature_notifications_ui_settings_unsupported">На этом сервере пока нет уведомлений. Для них нужен Securo 0.23 или новее.</string>
+    <string name="feature_notifications_ui_kind_connection">Проблемы синхронизации с банком</string>
+    <string name="feature_notifications_ui_kind_recurring">Несозданные регулярные платежи</string>
+    <string name="feature_notifications_ui_kind_budget">Бюджеты у лимита или сверх него</string>
+    <string name="feature_notifications_ui_kind_flag">Отмеченные операции с прошедшим напоминанием</string>
+    <string name="feature_notifications_ui_kind_match">Вопросы сверки</string>
+    <string name="feature_notifications_ui_kind_invoice">Просроченные счета</string>
+    <string name="feature_notifications_ui_kind_group_expense">Расходы, которыми с вами поделились</string>
+    <string name="feature_notifications_ui_kind_group_payment">Платежи в ваших группах</string>
+    <string name="feature_notifications_ui_kind_backup">Неудачные плановые резервные копии</string>
 </resources>

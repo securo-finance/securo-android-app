@@ -27,6 +27,16 @@ sealed interface NotificationsFetch {
     data class Failure(val error: NotificationsError) : NotificationsFetch
 }
 
+/** The server's notification settings, or why there are none. */
+sealed interface PreferencesFetch {
+    data class Success(val preferences: List<NotificationPreferenceDto>) : PreferencesFetch
+
+    /** A server older than Securo 0.23. */
+    data object Unsupported : PreferencesFetch
+
+    data class Failure(val error: NotificationsError) : PreferencesFetch
+}
+
 /** Talks to `/api/notifications` with the session token, in the active workspace. */
 class NotificationsRemoteDataSource @Inject constructor(
     private val serverConfigDataSource: ServerConfigDataSource,
@@ -50,6 +60,23 @@ class NotificationsRemoteDataSource @Inject constructor(
     suspend fun markRead(id: String): NotificationsError? = send { it.markRead(id) }
 
     suspend fun markAllRead(): NotificationsError? = send { it.markAllRead() }
+
+    suspend fun preferences(): PreferencesFetch = withContext(ioDispatcher) {
+        val api = api() ?: return@withContext PreferencesFetch.Failure(NotificationsError.OFFLINE)
+        try {
+            PreferencesFetch.Success(api.preferences())
+        } catch (exception: HttpException) {
+            if (exception.code() == HttpStatus.NOT_FOUND) PreferencesFetch.Unsupported else PreferencesFetch.Failure(exception.toError())
+        } catch (_: SerializationException) {
+            PreferencesFetch.Failure(NotificationsError.SERVER_ERROR)
+        } catch (exception: IOException) {
+            PreferencesFetch.Failure(exception.toError())
+        }
+    }
+
+    /** Whether [kind] shows inside the app. */
+    suspend fun setInAppPreference(kind: String, enabled: Boolean): NotificationsError? =
+        send { it.setPreference(kind, NotificationsApi.CHANNEL_IN_APP, PreferenceUpdateDto(enabled)) }
 
     private suspend fun send(block: suspend (NotificationsApi) -> Response<Unit>): NotificationsError? =
         withContext(ioDispatcher) {

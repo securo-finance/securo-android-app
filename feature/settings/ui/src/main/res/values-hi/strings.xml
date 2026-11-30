@@ -163,4 +163,6 @@
     <string name="feature_settings_ui_accountant_end">तक</string>
     <string name="feature_settings_ui_accountant_download">डाउनलोड करें</string>
     <string name="feature_settings_ui_accountant_done">निर्यात सहेजा गया।</string>
+    <string name="feature_settings_ui_notifications">सूचनाएं</string>
+    <string name="feature_settings_ui_notifications_subtitle">चुनें कि Securo आपको किन चीज़ों के बारे में बताए</string>
 </resources>

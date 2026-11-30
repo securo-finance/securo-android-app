@@ -32,4 +32,16 @@
     <string name="feature_notifications_ui_backup_detail">Last attempt: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Something needs your attention</string>
     <string name="feature_notifications_ui_just_now">Just now</string>
+    <string name="feature_notifications_ui_settings_title">Notification settings</string>
+    <string name="feature_notifications_ui_settings_intro">Choose what shows here for this workspace. Securo keeps checking the rest, so a kind you turn back on appears right away.</string>
+    <string name="feature_notifications_ui_settings_unsupported">This server doesn\'t have notifications yet. They need Securo 0.23 or newer.</string>
+    <string name="feature_notifications_ui_kind_connection">Bank sync problems</string>
+    <string name="feature_notifications_ui_kind_recurring">Recurring bills not created</string>
+    <string name="feature_notifications_ui_kind_budget">Budgets close to or over their limit</string>
+    <string name="feature_notifications_ui_kind_flag">Flagged transactions past their reminder</string>
+    <string name="feature_notifications_ui_kind_match">Reconciliation questions</string>
+    <string name="feature_notifications_ui_kind_invoice">Overdue invoices</string>
+    <string name="feature_notifications_ui_kind_group_expense">Expenses shared with you</string>
+    <string name="feature_notifications_ui_kind_group_payment">Payments in your groups</string>
+    <string name="feature_notifications_ui_kind_backup">Failed scheduled backups</string>
 </resources>

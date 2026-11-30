@@ -32,4 +32,16 @@
     <string name="feature_notifications_ui_backup_detail">Último intento: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Algo necesita tu atención</string>
     <string name="feature_notifications_ui_just_now">Justo ahora</string>
+    <string name="feature_notifications_ui_settings_title">Ajustes de notificaciones</string>
+    <string name="feature_notifications_ui_settings_intro">Elige qué se muestra aquí en este espacio de trabajo. Securo sigue comprobando el resto, así que un tipo que vuelvas a activar aparece al instante.</string>
+    <string name="feature_notifications_ui_settings_unsupported">Este servidor aún no tiene notificaciones. Requieren Securo 0.23 o posterior.</string>
+    <string name="feature_notifications_ui_kind_connection">Problemas de sincronización bancaria</string>
+    <string name="feature_notifications_ui_kind_recurring">Pagos recurrentes no creados</string>
+    <string name="feature_notifications_ui_kind_budget">Presupuestos cerca o por encima del límite</string>
+    <string name="feature_notifications_ui_kind_flag">Transacciones marcadas con el recordatorio vencido</string>
+    <string name="feature_notifications_ui_kind_match">Preguntas de conciliación</string>
+    <string name="feature_notifications_ui_kind_invoice">Facturas vencidas</string>
+    <string name="feature_notifications_ui_kind_group_expense">Gastos compartidos contigo</string>
+    <string name="feature_notifications_ui_kind_group_payment">Pagos en tus grupos</string>
+    <string name="feature_notifications_ui_kind_backup">Copias de seguridad programadas fallidas</string>
 </resources>

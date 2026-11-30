@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DoneAll
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +55,7 @@ import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 internal fun NotificationsRoute(
     onNavigate: (NavKey) -> Unit,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: NotificationsViewModel = hiltViewModel(),
 ) {
@@ -63,6 +65,7 @@ internal fun NotificationsRoute(
         onAction = viewModel::onAction,
         onOpen = { notification -> viewModel.open(notification)?.let(onNavigate) },
         onBack = onBack,
+        onOpenSettings = onOpenSettings,
         modifier = modifier,
     )
 }
@@ -73,6 +76,7 @@ internal fun NotificationsScreen(
     onAction: (NotificationsAction) -> Unit,
     onOpen: (AppNotification) -> Unit,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -94,6 +98,9 @@ internal fun NotificationsScreen(
                         IconButton(onClick = { onAction(NotificationsAction.MarkAllRead) }) {
                             Icon(Icons.Outlined.DoneAll, contentDescription = stringResource(R.string.feature_notifications_ui_mark_all_read))
                         }
+                    }
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.feature_notifications_ui_settings_title))
                     }
                 },
             )
@@ -217,7 +224,7 @@ private fun notifiedText(notifiedAtEpochMillis: Long, now: Long): String =
         DateUtils.getRelativeTimeSpanString(notifiedAtEpochMillis, now, DateUtils.MINUTE_IN_MILLIS).toString()
     }
 
-private val NotificationsError.messageRes: Int
+internal val NotificationsError.messageRes: Int
     get() = when (this) {
         NotificationsError.OFFLINE -> R.string.feature_notifications_ui_error_offline
         NotificationsError.UNTRUSTED_CERTIFICATE -> R.string.feature_notifications_ui_error_certificate

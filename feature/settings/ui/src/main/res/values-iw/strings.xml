@@ -173,4 +173,6 @@
     <string name="feature_settings_ui_accountant_end">עד</string>
     <string name="feature_settings_ui_accountant_download">הורדה</string>
     <string name="feature_settings_ui_accountant_done">הייצוא נשמר.</string>
+    <string name="feature_settings_ui_notifications">התראות</string>
+    <string name="feature_settings_ui_notifications_subtitle">בחרו על מה Securo יעדכן אתכם</string>
 </resources>
