@@ -8,7 +8,8 @@ import com.usesecuro.core.ui.preview.ScreenshotPreviews
 import com.usesecuro.feature.reports.ui.ReportsScreenSample
 
 /**
- * Reports at phone, foldable, tablet and desktop sizes, in dark mode. Record with
+ * Reports at phone, foldable, tablet and desktop sizes, in dark mode. No floating section bar:
+ * the app opens Reports from Setup and hides the bar over it. Record with
  * `./gradlew :feature:reports:ui:updateDebugScreenshotTest`, check with `validateDebugScreenshotTest`.
  */
 @PreviewTest

@@ -10,12 +10,9 @@ import com.usesecuro.core.designsystem.component.SecuroNavigationRail
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxWithConstraints
-import com.usesecuro.core.designsystem.component.rememberGlassBackdrop
-import com.usesecuro.core.designsystem.component.glassBackdropSource
 import androidx.compose.animation.ContentTransform
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,7 +25,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -44,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -65,7 +60,7 @@ import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import com.usesecuro.core.connectivity.NetworkMonitor
 import com.usesecuro.core.designsystem.component.FloatingNavItem
-import com.usesecuro.core.designsystem.component.SecuroFloatingNavBar
+import com.usesecuro.core.designsystem.component.FloatingNavBarHost
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
 import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
@@ -236,8 +231,6 @@ private fun MainSections(
         }
     }
 
-    // The screens behind the floating bar, which shows them blurred (frosted glass).
-    val barBackdrop = rememberGlassBackdrop()
     CompositionLocalProvider(
         LocalProfileAvatar provides avatar,
         LocalWorkspaceAccess provides access
@@ -270,27 +263,15 @@ private fun MainSections(
                     }
                 }
             } else {
-                screens(Modifier.fillMaxSize().glassBackdropSource(barBackdrop))
-
-                // Only the five main screens show the bar; it fades out for everything opened from them.
-                AnimatedVisibility(
-                    visible = showBar,
-                    enter = fadeIn(tween(BAR_FADE_MILLIS)),
-                    exit = fadeOut(tween(BAR_FADE_MILLIS)),
-                    modifier = Modifier.align(Alignment.BottomCenter),
-                ) {
-                    SecuroFloatingNavBar(
-                        items = navItems,
-                        selectedIndex = shownSections.indexOf(sections[sectionIndex]),
-                        onSelect = selectSection,
-                        modifier = Modifier
-                            .navigationBarsPadding()
-                            .padding(
-                                horizontal = dims.spacing.l,
-                                vertical = dims.layout.floatingNavBarMargin
-                            ),
-                        backdrop = barBackdrop,
-                    )
+                // Phones: the floating bar over the screens, shown only over a section's first screen.
+                FloatingNavBarHost(
+                    items = navItems,
+                    selectedIndex = shownSections.indexOf(sections[sectionIndex]),
+                    onSelect = selectSection,
+                    showBar = showBar,
+                    modifier = Modifier.fillMaxSize(),
+                ) { contentModifier ->
+                    screens(contentModifier)
                 }
             }
         }
@@ -395,7 +376,6 @@ private fun popTransition(): ContentTransform =
 private val RetainedKeys: Set<NavKey> =
     TopLevelDestination.entries.flatMap { listOf(it.key) + it.sectionKeys }.toSet()
 
-private const val BAR_FADE_MILLIS = 200
 private const val SCREEN_SLIDE_MILLIS = 250
 private const val SCREEN_FADE_OUT_MILLIS = 150
 
