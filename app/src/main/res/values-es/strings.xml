@@ -3,7 +3,7 @@
     <string name="app_name">Securo</string>
     <string name="app_nav_dashboard">Panel</string>
     <string name="app_nav_accounts">Cuentas</string>
-    <string name="app_nav_budgets">Límites</string>
+    <string name="app_nav_budgets">Presup.</string>
     <string name="app_nav_setup">Gestión</string>
     <string name="app_nav_preferences">Preferencias</string>
     <string name="app_offline_banner">Estás sin conexión. Mostrando datos guardados.</string>
