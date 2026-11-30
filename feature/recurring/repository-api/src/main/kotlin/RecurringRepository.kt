@@ -162,8 +162,14 @@ interface RecurringRepository {
 
     fun observe(id: String): Flow<RecurringTransaction?>
 
-    /** Pushes local changes, then pulls every rule. */
+    /** Pushes local changes, then pulls every rule and this month's [RecurringMonthSummary]. */
     suspend fun refresh(): RecurringResult<Unit>
+
+    /**
+     * Securo's summary of [month] (its first day) as last downloaded; `null` before the first
+     * download, or from a server too old to compute it.
+     */
+    fun observeMonthSummary(month: LocalDate): Flow<RecurringMonthSummary?>
 
     /** Returns the new rule's id, or [RecurringError.DUPLICATE] (nothing is queued then). */
     suspend fun create(draft: RecurringDraft): RecurringResult<String>
@@ -181,6 +187,22 @@ interface RecurringRepository {
     /** How the charge's amount changed over its transactions (Securo 0.20), worked out by the server each time. */
     suspend fun priceHistory(id: String): RecurringResult<PriceHistory>
 }
+
+/**
+ * What the active rules expect in one month, worked out by Securo (`RecurringMonthSummary`): each
+ * occurrence in the month counts once, converted at the month's rate; transfers are left out.
+ */
+data class RecurringMonthSummary(
+    /** The month's first day. */
+    val month: LocalDate,
+    val income: Money,
+    val expenses: Money,
+    val net: Money,
+    /** Occurrences of transfer-like categories, kept out of the totals. */
+    val transferCount: Int,
+    /** Occurrences left out because Securo had no exchange rate for them. */
+    val unconvertedCount: Int,
+)
 
 /** Whether Securo could compare the charge's transactions yet. */
 enum class PriceHistoryStatus { NOT_ENOUGH_CHARGES, NO_CHANGE, CHANGED }

@@ -12,6 +12,12 @@
     <string name="feature_recurring_ui_bills">Bills</string>
     <string name="feature_recurring_ui_income">Income</string>
     <string name="feature_recurring_ui_per_month_hint">Active items, weekly and yearly ones averaged to a month.</string>
+    <string name="feature_recurring_ui_this_month_total">Expected this month</string>
+    <string name="feature_recurring_ui_this_month_hint">Each occurrence due this month, in your primary currency. Transfers are left out.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d amount has no exchange rate and is left out.</item>
+        <item quantity="other">%d amounts have no exchange rate and are left out.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Active</string>
     <string name="feature_recurring_ui_section_inactive">Paused or ended</string>
 

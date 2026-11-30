@@ -13,6 +13,13 @@
     <string name="feature_recurring_ui_bills">חיובים</string>
     <string name="feature_recurring_ui_income">הכנסות</string>
     <string name="feature_recurring_ui_per_month_hint">פריטים פעילים; פריטים שבועיים ושנתיים מחושבים כממוצע חודשי.</string>
+    <string name="feature_recurring_ui_this_month_total">צפוי החודש</string>
+    <string name="feature_recurring_ui_this_month_hint">כל מופע שחל החודש, במטבע הראשי שלך. העברות אינן נספרות.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">לסכום %d אין שער חליפין והוא לא נספר.</item>
+        <item quantity="two">ל־%d סכומים אין שער חליפין והם לא נספרים.</item>
+        <item quantity="other">ל־%d סכומים אין שער חליפין והם לא נספרים.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">פעילות</string>
     <string name="feature_recurring_ui_section_inactive">מושהות או שהסתיימו</string>
 

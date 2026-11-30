@@ -11,6 +11,12 @@
     <string name="feature_recurring_ui_bills">Számlák</string>
     <string name="feature_recurring_ui_income">Bevétel</string>
     <string name="feature_recurring_ui_per_month_hint">Aktív tételek, a hetiek és évesek havi átlagra számolva.</string>
+    <string name="feature_recurring_ui_this_month_total">Várható ebben a hónapban</string>
+    <string name="feature_recurring_ui_this_month_hint">Minden ebben a hónapban esedékes alkalom, az elsődleges pénznemben. Az átvezetések nem számítanak bele.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d összegnek nincs árfolyama, ezért kimarad.</item>
+        <item quantity="other">%d összegnek nincs árfolyama, ezért kimaradnak.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Aktív</string>
     <string name="feature_recurring_ui_section_inactive">Szüneteltetett vagy lejárt</string>
     <string name="feature_recurring_ui_weekly">Hetente</string>

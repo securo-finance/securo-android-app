@@ -12,6 +12,13 @@
     <string name="feature_recurring_ui_bills">Facturas</string>
     <string name="feature_recurring_ui_income">Ingresos</string>
     <string name="feature_recurring_ui_per_month_hint">Elementos activos; los semanales y anuales se promedian al mes.</string>
+    <string name="feature_recurring_ui_this_month_total">Previsto este mes</string>
+    <string name="feature_recurring_ui_this_month_hint">Cada repetición de este mes, en tu moneda principal. Las transferencias no se cuentan.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d importe no tiene tipo de cambio y no se cuenta.</item>
+        <item quantity="many">%d importes no tienen tipo de cambio y no se cuentan.</item>
+        <item quantity="other">%d importes no tienen tipo de cambio y no se cuentan.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Activas</string>
     <string name="feature_recurring_ui_section_inactive">En pausa o terminadas</string>
     <string name="feature_recurring_ui_weekly">Semanal</string>
