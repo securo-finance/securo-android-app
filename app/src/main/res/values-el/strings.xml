@@ -3,7 +3,7 @@
     <string name="app_name">Securo</string>
     <string name="app_nav_dashboard">Επισκόπηση</string>
     <string name="app_nav_accounts">Λογαριασμοί</string>
-    <string name="app_nav_budgets">Προϋπολογισμοί</string>
+    <string name="app_nav_budgets">Προϋπ/σμοί</string>
     <string name="app_nav_setup">Διαχείριση</string>
     <string name="app_nav_preferences">Ρυθμίσεις</string>
     <string name="app_offline_banner">Είστε εκτός σύνδεσης. Εμφανίζονται αποθηκευμένα δεδομένα.</string>

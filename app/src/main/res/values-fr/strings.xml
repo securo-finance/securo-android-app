@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Securo</string>
-    <string name="app_nav_dashboard">Tableau de bord</string>
+    <string name="app_nav_dashboard">Synthèse</string>
     <string name="app_nav_accounts">Comptes</string>
     <string name="app_nav_budgets">Budgets</string>
     <string name="app_nav_setup">Gestion</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Securo</string>
-    <string name="app_nav_dashboard">ダッシュボード</string>
+    <string name="app_nav_dashboard">概要</string>
     <string name="app_nav_accounts">口座</string>
     <string name="app_nav_budgets">予算</string>
     <string name="app_nav_setup">管理</string>
