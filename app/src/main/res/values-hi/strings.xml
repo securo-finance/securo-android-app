@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">चालान</string>
     <string name="app_hub_invoices_body">ग्राहकों को बिल भेजें, बकाया और देय बिलों पर नज़र रखें</string>
     <string name="app_accounts_hub_search">लेन-देन खोजें</string>
+    <string name="app_email_change_title">ईमेल पता बदलें</string>
+    <string name="app_email_change_body">किसी व्यवस्थापक ने आपके खाते का पता %1$s करने का अनुरोध किया है। जब तक आप पुष्टि नहीं करते, खाता अपना वर्तमान पता बनाए रखता है।</string>
+    <string name="app_email_change_review">देखें</string>
+    <string name="app_email_change_later">बाद में</string>
 </resources>

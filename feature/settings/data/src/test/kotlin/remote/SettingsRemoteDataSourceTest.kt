@@ -5,6 +5,8 @@ import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.SecuroTls
 import com.usesecuro.core.network.auth.SessionTokenProvider
 import com.usesecuro.core.testing.datastore.FakeServerConfigDataSource
+import com.usesecuro.feature.settings.repositoryapi.AccessLogAction
+import com.usesecuro.feature.settings.repositoryapi.EmailChangeRecord
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.repositoryapi.TwoFactorSetup
@@ -64,6 +66,67 @@ class SettingsRemoteDataSourceTest {
         val request = server.takeRequest()
         assertEquals("/api/users/me", request.url.encodedPath)
         assertEquals("Bearer jwt", request.headers["Authorization"])
+    }
+
+    @Test
+    fun readsAPendingChangeOfAddress() = runTest {
+        server.enqueue(MockResponse(body = """{"id":"u1","email":"alex@example.com","pending_email":"alex.new@example.com"}"""))
+
+        val user = (dataSource.signedInUser() as SettingsResult.Success).value
+        assertEquals("alex.new@example.com", user.pendingEmail)
+    }
+
+    @Test
+    fun acceptingSendsTheAddressShownAndDecliningDeletesTheRequest() = runTest {
+        server.enqueue(MockResponse(body = """{"id":"u1","email":"alex.new@example.com"}"""))
+        server.enqueue(MockResponse(code = 204))
+
+        assertEquals(SettingsResult.Success(Unit), dataSource.acceptEmailChange("alex.new@example.com"))
+        assertEquals(SettingsResult.Success(Unit), dataSource.declineEmailChange())
+
+        val accept = server.takeRequest()
+        assertEquals("POST", accept.method)
+        assertEquals("/api/users/me/email-change", accept.url.encodedPath)
+        assertEquals("alex.new@example.com", Json.parseToJsonElement(accept.body!!.utf8()).jsonObject["email"]!!.jsonPrimitive.content)
+        val decline = server.takeRequest()
+        assertEquals("DELETE", decline.method)
+        assertEquals("/api/users/me/email-change", decline.url.encodedPath)
+    }
+
+    @Test
+    fun aReplacedRequestIsRefusedWithTheServersReason() = runTest {
+        server.enqueue(MockResponse(code = 400, body = """{"detail":"The address waiting for you is no longer the one you were shown"}"""))
+
+        val result = dataSource.acceptEmailChange("old@example.com") as SettingsResult.Failure
+        assertEquals(SettingsError.REJECTED, result.error)
+    }
+
+    @Test
+    fun readsTheAccessLog() = runTest {
+        server.enqueue(
+            MockResponse(
+                body = """{"items":[{"id":"e1","actor_email":"admin@example.com","target_email":"alex@example.com","target_user_id":"u1","action":"user.update","changes":{"email":{"from":"alex@example.com","to":"alex.new@example.com","pending":true},"is_active":{"from":true,"to":false}},"reason":"Ticket 42","ip":"192.0.2.1","created_at":"2026-11-30T18:33:24.643693Z"},{"id":"e2","actor_email":"admin@example.com","target_email":"sam@example.com","action":"user.delete","changes":null,"reason":"Left","ip":null,"created_at":"not a date"}],"total":7}""",
+            ),
+        )
+
+        val page = (dataSource.accessLog(2) as SettingsResult.Success).value!!
+
+        assertEquals(7, page.total)
+        val entry = page.entries.single()
+        assertEquals(AccessLogAction.UPDATE, entry.action)
+        assertEquals(EmailChangeRecord("alex@example.com", "alex.new@example.com", pending = true), entry.emailChange)
+        assertEquals(listOf("is_active"), entry.otherChanges)
+        assertEquals(1_796_063_604_643L, entry.atEpochMillis)
+        val request = server.takeRequest()
+        assertEquals("/api/access-log/mine", request.url.encodedPath)
+        assertEquals("2", request.url.queryParameter("page"))
+    }
+
+    @Test
+    fun aServerWithoutAnAccessLogAnswersNothing() = runTest {
+        server.enqueue(MockResponse(code = 404, body = """{"detail":"Not Found"}"""))
+
+        assertEquals(SettingsResult.Success(null), dataSource.accessLog(1))
     }
 
     @Test

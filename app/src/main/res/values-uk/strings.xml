@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Рахунки-фактури</string>
     <string name="app_hub_invoices_body">Виставляйте рахунки клієнтам, стежте за боргами й рахунками до оплати</string>
     <string name="app_accounts_hub_search">Пошук операцій</string>
+    <string name="app_email_change_title">Зміна адреси електронної пошти</string>
+    <string name="app_email_change_body">Адміністратор попросив змінити адресу вашого облікового запису на %1$s. Доки ви не підтвердите, запис зберігає поточну адресу.</string>
+    <string name="app_email_change_review">Переглянути</string>
+    <string name="app_email_change_later">Пізніше</string>
 </resources>

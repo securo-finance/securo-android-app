@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Τιμολόγια</string>
     <string name="app_hub_invoices_body">Τιμολογήστε πελάτες, παρακολουθήστε οφειλές και λογαριασμούς προς πληρωμή</string>
     <string name="app_accounts_hub_search">Αναζήτηση συναλλαγών</string>
+    <string name="app_email_change_title">Αλλαγή διεύθυνσης email</string>
+    <string name="app_email_change_body">Ένας διαχειριστής ζήτησε να αλλάξει η διεύθυνση του λογαριασμού σας σε %1$s. Μέχρι να επιβεβαιώσετε, ο λογαριασμός διατηρεί την τρέχουσα διεύθυνση.</string>
+    <string name="app_email_change_review">Έλεγχος</string>
+    <string name="app_email_change_later">Αργότερα</string>
 </resources>
