@@ -25,7 +25,7 @@
         <item quantity="two">%d תנועות בלי קטגוריה</item>
         <item quantity="other">%d תנועות בלי קטגוריה</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">אין חיבור לשרת. מוצגים הנתונים האחרונים שנשמרו.</string>
+    <string name="feature_dashboard_ui_error_offline">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
     <string name="feature_dashboard_ui_error_certificate">אישור האבטחה של השרת אינו מהימן.</string>
     <string name="feature_dashboard_ui_error_server">השרת לא הצליח לטעון את לוח הבקרה.</string>
     <string name="feature_dashboard_ui_budgets_title">הוצאות בקטגוריות מתוקצבות</string>

@@ -23,7 +23,7 @@
         <item quantity="one">%d transaction has no category</item>
         <item quantity="other">%d transactions have no category</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">You are offline. Showing the last saved data.</string>
+    <string name="feature_dashboard_ui_error_offline">Can\'t reach your server. Showing saved data.</string>
     <string name="feature_dashboard_ui_error_certificate">The server certificate is not trusted.</string>
     <string name="feature_dashboard_ui_error_server">The server could not load the dashboard.</string>
     <string name="feature_dashboard_ui_budgets_title">Spent in budgeted categories</string>

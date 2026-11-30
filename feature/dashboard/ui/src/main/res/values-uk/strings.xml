@@ -27,7 +27,7 @@
         <item quantity="many">%d операцій без категорії</item>
         <item quantity="other">%d операції без категорії</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Ви офлайн. Показано останні збережені дані.</string>
+    <string name="feature_dashboard_ui_error_offline">Не вдається зв’язатися з сервером. Показано збережені дані.</string>
     <string name="feature_dashboard_ui_error_certificate">Сертифікат сервера не є довіреним.</string>
     <string name="feature_dashboard_ui_error_server">Серверу не вдалося завантажити огляд.</string>
     <string name="feature_dashboard_ui_budgets_title">Витрачено в категоріях із бюджетом</string>

@@ -240,6 +240,24 @@ private fun DashboardStatsErrorPreview() {
     }
 }
 
+/** The saved copy, after a refresh that couldn't reach the server: the "Updated" line says so. */
+@PreviewLightDark
+@Composable
+private fun DashboardStatsUpdateFailedPreview() {
+    SecuroTheme {
+        DashboardScreen(
+            uiState = DashboardUiState(
+                month = PreviewMonth,
+                presentation = PreviewDashboardPresentation,
+                updateFailure = DashboardError.OFFLINE,
+            ),
+            onSelectMonth = {},
+            onRefresh = {},
+            onDismissError = {},
+        )
+    }
+}
+
 @PreviewLightDark
 @Composable
 private fun DashboardCalendarLoadedPreview() {

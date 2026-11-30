@@ -25,7 +25,7 @@
         <item quantity="many">%d d\'opérations sans catégorie</item>
         <item quantity="other">%d opérations sans catégorie</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Vous êtes hors ligne. Affichage des dernières données enregistrées.</string>
+    <string name="feature_dashboard_ui_error_offline">Impossible de joindre votre serveur. Données enregistrées affichées.</string>
     <string name="feature_dashboard_ui_error_certificate">Le certificat du serveur n\'est pas approuvé.</string>
     <string name="feature_dashboard_ui_error_server">Le serveur n\'a pas pu charger le tableau de bord.</string>
     <string name="feature_dashboard_ui_budgets_title">Dépensé dans les catégories budgétées</string>
