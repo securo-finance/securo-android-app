@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Le serveur n\'a pas accepté ce mot de passe. Choisissez-en un plus robuste.</string>
     <string name="feature_auth_ui_register_error_disabled">Ce serveur n\'autorise pas les nouveaux comptes. Demandez à son administrateur de vous en créer un.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Trop de nouveaux comptes depuis ce réseau. Réessayez dans une heure.</string>
+    <string name="feature_auth_ui_forgot_open">Mot de passe oublié ?</string>
+    <string name="feature_auth_ui_forgot_title">Réinitialiser le mot de passe</string>
+    <string name="feature_auth_ui_forgot_body">Saisissez l\'e-mail de votre compte sur %1$s. Nous vous enverrons un lien pour choisir un nouveau mot de passe.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Saisissez l\'e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.</string>
+    <string name="feature_auth_ui_forgot_submit">Envoyer le lien</string>
+    <string name="feature_auth_ui_forgot_sent_title">Consultez vos e-mails</string>
+    <string name="feature_auth_ui_forgot_sent_body">Si un compte existe pour %1$s, nous lui avons envoyé un lien pour réinitialiser le mot de passe. Ouvrez-le sur ce téléphone, choisissez un nouveau mot de passe, puis connectez-vous ici.</string>
+    <string name="feature_auth_ui_forgot_back">Retour à la connexion</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Ce serveur ne peut pas envoyer d\'e-mails de réinitialisation. Demandez à son administrateur d\'activer la récupération du mot de passe.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Trop de demandes de réinitialisation depuis ce réseau. Réessayez dans une heure.</string>
     <string name="feature_auth_ui_2fa_title">Saisissez votre code</string>
     <string name="feature_auth_ui_2fa_body">Ouvrez votre application d\'authentification et saisissez le code à 6 chiffres pour Securo.</string>
     <string name="feature_auth_ui_2fa_code">Code à 6 chiffres</string>

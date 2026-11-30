@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Server toto heslo nepřijal. Zvolte silnější.</string>
     <string name="feature_auth_ui_register_error_disabled">Tento server nepovoluje nové účty. Požádejte jeho správce, aby vám účet vytvořil.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Z této sítě vzniklo příliš mnoho nových účtů. Zkuste to znovu za hodinu.</string>
+    <string name="feature_auth_ui_forgot_open">Zapomenuté heslo?</string>
+    <string name="feature_auth_ui_forgot_title">Obnovení hesla</string>
+    <string name="feature_auth_ui_forgot_body">Zadejte e-mail svého účtu na %1$s. Pošleme vám odkaz pro nastavení nového hesla.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Zadejte e-mail svého účtu. Pošleme vám odkaz pro nastavení nového hesla.</string>
+    <string name="feature_auth_ui_forgot_submit">Odeslat odkaz</string>
+    <string name="feature_auth_ui_forgot_sent_title">Zkontrolujte e-mail</string>
+    <string name="feature_auth_ui_forgot_sent_body">Pokud pro %1$s existuje účet, poslali jsme na něj odkaz pro obnovení hesla. Otevřete ho v tomto telefonu, nastavte nové heslo a pak se zde přihlaste.</string>
+    <string name="feature_auth_ui_forgot_back">Zpět na přihlášení</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Tento server nemůže posílat e-maily pro obnovení hesla. Požádejte jeho správce, aby obnovení hesla zapnul.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Z této sítě přišlo příliš mnoho žádostí o obnovení. Zkuste to znovu za hodinu.</string>
     <string name="feature_auth_ui_2fa_title">Zadejte kód</string>
     <string name="feature_auth_ui_2fa_body">Otevřete ověřovací aplikaci a zadejte 6místný kód pro Securo.</string>
     <string name="feature_auth_ui_2fa_code">6místný kód</string>

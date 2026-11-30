@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">サーバーがこのパスワードを受け付けませんでした。より強力なパスワードを選んでください。</string>
     <string name="feature_auth_ui_register_error_disabled">このサーバーでは新しいアカウントを作成できません。管理者に作成を依頼してください。</string>
     <string name="feature_auth_ui_register_error_rate_limited">このネットワークからのアカウント作成が多すぎます。1 時間後にもう一度お試しください。</string>
+    <string name="feature_auth_ui_forgot_open">パスワードをお忘れですか？</string>
+    <string name="feature_auth_ui_forgot_title">パスワードの再設定</string>
+    <string name="feature_auth_ui_forgot_body">%1$s のアカウントのメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。</string>
+    <string name="feature_auth_ui_forgot_body_no_host">アカウントのメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。</string>
+    <string name="feature_auth_ui_forgot_submit">リンクを送信</string>
+    <string name="feature_auth_ui_forgot_sent_title">メールを確認してください</string>
+    <string name="feature_auth_ui_forgot_sent_body">%1$s のアカウントが存在する場合、パスワード再設定用のリンクを送信しました。このスマートフォンでリンクを開いて新しいパスワードを設定し、ここでログインしてください。</string>
+    <string name="feature_auth_ui_forgot_back">ログインに戻る</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">このサーバーはパスワード再設定メールを送信できません。管理者にパスワード回復を有効にするよう依頼してください。</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">このネットワークからの再設定リクエストが多すぎます。1 時間後にもう一度お試しください。</string>
     <string name="feature_auth_ui_2fa_title">コードを入力</string>
     <string name="feature_auth_ui_2fa_body">認証アプリを開き、Securo の 6 桁のコードを入力してください。</string>
     <string name="feature_auth_ui_2fa_code">6 桁のコード</string>

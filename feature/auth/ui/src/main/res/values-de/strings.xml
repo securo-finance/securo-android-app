@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Der Server hat dieses Passwort nicht akzeptiert. Wähle ein stärkeres.</string>
     <string name="feature_auth_ui_register_error_disabled">Dieser Server erlaubt keine neuen Konten. Bitte den Administrator, eines für dich zu erstellen.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Zu viele neue Konten aus diesem Netzwerk. Versuche es in einer Stunde erneut.</string>
+    <string name="feature_auth_ui_forgot_open">Passwort vergessen?</string>
+    <string name="feature_auth_ui_forgot_title">Passwort zurücksetzen</string>
+    <string name="feature_auth_ui_forgot_body">Gib die E-Mail-Adresse deines Kontos auf %1$s ein. Wir senden dir einen Link, mit dem du ein neues Passwort festlegen kannst.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, mit dem du ein neues Passwort festlegen kannst.</string>
+    <string name="feature_auth_ui_forgot_submit">Link senden</string>
+    <string name="feature_auth_ui_forgot_sent_title">Prüfe deine E-Mails</string>
+    <string name="feature_auth_ui_forgot_sent_body">Falls es ein Konto für %1$s gibt, haben wir einen Link zum Zurücksetzen des Passworts gesendet. Öffne ihn auf diesem Telefon, lege ein neues Passwort fest und melde dich dann hier an.</string>
+    <string name="feature_auth_ui_forgot_back">Zurück zur Anmeldung</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Dieser Server kann keine E-Mails zum Zurücksetzen des Passworts senden. Bitte den Administrator, die Passwort-Wiederherstellung zu aktivieren.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Zu viele Anfragen zum Zurücksetzen aus diesem Netzwerk. Versuche es in einer Stunde erneut.</string>
     <string name="feature_auth_ui_2fa_title">Code eingeben</string>
     <string name="feature_auth_ui_2fa_body">Öffne deine Authenticator-App und gib den 6-stelligen Code für Securo ein.</string>
     <string name="feature_auth_ui_2fa_code">6-stelliger Code</string>

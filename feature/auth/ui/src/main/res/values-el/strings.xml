@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">Ο διακομιστής δεν δέχτηκε αυτόν τον κωδικό πρόσβασης. Επιλέξτε έναν ισχυρότερο.</string>
     <string name="feature_auth_ui_register_error_disabled">Αυτός ο διακομιστής δεν επιτρέπει νέους λογαριασμούς. Ζητήστε από τον διαχειριστή του να σας δημιουργήσει έναν.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Πάρα πολλοί νέοι λογαριασμοί από αυτό το δίκτυο. Δοκιμάστε ξανά σε μία ώρα.</string>
+    <string name="feature_auth_ui_forgot_open">Ξεχάσατε τον κωδικό πρόσβασης;</string>
+    <string name="feature_auth_ui_forgot_title">Επαναφορά κωδικού πρόσβασης</string>
+    <string name="feature_auth_ui_forgot_body">Εισαγάγετε το email του λογαριασμού σας στο %1$s. Θα σας στείλουμε έναν σύνδεσμο για να ορίσετε νέο κωδικό πρόσβασης.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Εισαγάγετε το email του λογαριασμού σας. Θα σας στείλουμε έναν σύνδεσμο για να ορίσετε νέο κωδικό πρόσβασης.</string>
+    <string name="feature_auth_ui_forgot_submit">Αποστολή συνδέσμου</string>
+    <string name="feature_auth_ui_forgot_sent_title">Ελέγξτε το email σας</string>
+    <string name="feature_auth_ui_forgot_sent_body">Αν υπάρχει λογαριασμός για το %1$s, στείλαμε έναν σύνδεσμο επαναφοράς του κωδικού πρόσβασης. Ανοίξτε τον σε αυτό το τηλέφωνο, ορίστε νέο κωδικό πρόσβασης και, στη συνέχεια, συνδεθείτε εδώ.</string>
+    <string name="feature_auth_ui_forgot_back">Επιστροφή στη σύνδεση</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Αυτός ο διακομιστής δεν μπορεί να στείλει email επαναφοράς κωδικού πρόσβασης. Ζητήστε από τον διαχειριστή του να ενεργοποιήσει την ανάκτηση κωδικού πρόσβασης.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Πάρα πολλά αιτήματα επαναφοράς από αυτό το δίκτυο. Δοκιμάστε ξανά σε μία ώρα.</string>
     <string name="feature_auth_ui_2fa_title">Εισαγάγετε τον κωδικό σας</string>
     <string name="feature_auth_ui_2fa_body">Ανοίξτε την εφαρμογή ελέγχου ταυτότητας και εισαγάγετε τον 6ψήφιο κωδικό για το Securo.</string>
     <string name="feature_auth_ui_2fa_code">6ψήφιος κωδικός</string>

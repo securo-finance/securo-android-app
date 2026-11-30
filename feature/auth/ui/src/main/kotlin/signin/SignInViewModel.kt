@@ -8,12 +8,14 @@ import com.usesecuro.core.model.SignOutReason
 import com.usesecuro.core.model.SupportedCurrency
 import com.usesecuro.feature.auth.repositoryapi.AuthError
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
+import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Credentials
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Finishing
+import com.usesecuro.feature.auth.ui.signin.SignInStep.ForgotPassword
 import com.usesecuro.feature.auth.ui.signin.SignInStep.OfferFingerprint
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Register
 import com.usesecuro.feature.auth.ui.signin.SignInStep.TwoFactor
@@ -42,6 +44,8 @@ internal class SignInViewModel @Inject constructor(
 
     private val canRegister = MutableStateFlow(false)
 
+    private val canRecoverPassword = MutableStateFlow(false)
+
     private var currencies: List<SupportedCurrency> = SupportedCurrency.Defaults
 
     val uiState: StateFlow<SignInUiState> = combine(
@@ -49,17 +53,19 @@ internal class SignInViewModel @Inject constructor(
         authRepository.serverHost,
         authRepository.sessionState,
         showNotice,
-        canRegister,
-    ) { step, host, session, showNotice, canRegister ->
+        combine(canRegister, canRecoverPassword, ::Pair),
+    ) { step, host, session, showNotice, (canRegister, canRecoverPassword) ->
         SignInUiState(
             step = step,
             serverHost = host,
             notice = (session as? SessionState.SignedOut)?.reason?.takeIf { showNotice && it != SignOutReason.USER },
             canRegister = canRegister,
+            canRecoverPassword = canRecoverPassword,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SignInUiState())
 
     init {
+        viewModelScope.launch { canRecoverPassword.value = authRepository.passwordRecoveryAvailable() }
         viewModelScope.launch {
             canRegister.value =
                 authRepository.registrationAvailability() == RegistrationAvailability.AVAILABLE
@@ -93,6 +99,7 @@ internal class SignInViewModel @Inject constructor(
                 when (current) {
                     is TwoFactor -> Credentials()
                     is Register -> Credentials(email = current.form.email)
+                    is ForgotPassword -> Credentials(email = current.email)
                     else -> current
                 }
             }
@@ -118,6 +125,15 @@ internal class SignInViewModel @Inject constructor(
             }
 
             SignInAction.SubmitRegistration -> submitRegistration()
+            SignInAction.OpenForgotPassword -> updateStep<Credentials> {
+                if (canRecoverPassword.value) ForgotPassword(email = it.email) else it
+            }
+
+            is SignInAction.ForgotPasswordEmailChanged -> updateStep<ForgotPassword> {
+                if (it.sentTo == null) it.copy(email = action.email, error = null) else it
+            }
+
+            SignInAction.SubmitForgotPassword -> submitForgotPassword()
             SignInAction.EnableFingerprint -> enableFingerprint()
             SignInAction.SkipFingerprint -> complete(fingerprintCipher = null, declinedOffer = true)
             is SignInAction.FingerprintAuthenticated -> complete(fingerprintCipher = action.cipher)
@@ -178,6 +194,22 @@ internal class SignInViewModel @Inject constructor(
                     error = result.toError(),
                     serverMessage = (result as? RegistrationResult.InvalidPassword)?.reason,
                 )
+            }
+        }
+    }
+
+    private fun submitForgotPassword() {
+        val current = step.value as? ForgotPassword ?: return
+        if (!current.canSubmit || current.sentTo != null) return
+        showNotice.value = false
+        step.value = current.copy(isSubmitting = true, error = null)
+        viewModelScope.launch {
+            val email = current.email.trim()
+            val result = authRepository.requestPasswordReset(email)
+            if (result == PasswordRecoveryResult.NotEnabled) canRecoverPassword.value = false
+            step.value = when (result) {
+                PasswordRecoveryResult.Sent -> current.copy(isSubmitting = false, sentTo = email)
+                else -> current.copy(isSubmitting = false, error = result.toError())
             }
         }
     }
@@ -267,6 +299,15 @@ internal fun RegistrationForm.validate(currencies: List<SupportedCurrency>): Set
         if (password != confirmPassword) add(RegistrationFormError.PASSWORDS_DIFFER)
         if (currencies.none { it.code == currency }) add(RegistrationFormError.INVALID_CURRENCY)
     }
+
+private fun PasswordRecoveryResult.toError(): SignInError? = when (this) {
+    PasswordRecoveryResult.Sent -> null
+    PasswordRecoveryResult.InvalidEmail -> SignInError.INVALID_EMAIL
+    PasswordRecoveryResult.NotEnabled -> SignInError.RECOVERY_NOT_ENABLED
+    PasswordRecoveryResult.LocalAuthDisabled -> SignInError.SSO_ONLY
+    is PasswordRecoveryResult.TooManyAttempts -> SignInError.RECOVERY_RATE_LIMITED
+    is PasswordRecoveryResult.Failure -> SignInResult.Failure(error).toError()
+}
 
 private fun RegistrationResult.toError(): SignInError? = when (this) {
     RegistrationResult.Success -> null

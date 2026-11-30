@@ -3,6 +3,7 @@ package com.usesecuro.feature.auth.data.remote
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import retrofit2.http.Body
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -37,7 +38,25 @@ internal interface SecuroAuthApi {
     /** fastapi-users register route; answers with the created user, which the app does not need. */
     @POST("api/auth/register")
     suspend fun register(@Body body: RegisterDto): JsonElement
+
+    /** The server's optional features (`backend/app/api/info.py`, public); only its keys are read. */
+    @GET("api/info")
+    suspend fun info(): InfoDto
+
+    /** Emails a recovery link (Securo 0.23, `backend/app/api/password_reset.py`); answers 202, empty. */
+    @POST("api/auth/forgot-password")
+    suspend fun forgotPassword(@Body body: ForgotPasswordDto)
 }
+
+@Serializable
+internal data class InfoDto(
+    val features: JsonObject = JsonObject(emptyMap()),
+)
+
+@Serializable
+internal data class ForgotPasswordDto(
+    val email: String,
+)
 
 /** Either a token, or a second-factor challenge. */
 @Serializable

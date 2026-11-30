@@ -28,6 +28,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">The server didn\'t accept this password. Choose a stronger one.</string>
     <string name="feature_auth_ui_register_error_disabled">This server doesn\'t allow new accounts. Ask its administrator to create one for you.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Too many new accounts from this network. Try again in an hour.</string>
+    <string name="feature_auth_ui_forgot_open">Forgot password?</string>
+    <string name="feature_auth_ui_forgot_title">Reset your password</string>
+    <string name="feature_auth_ui_forgot_body">Enter the email of your account on %1$s. We\'ll send you a link to choose a new password.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Enter the email of your account. We\'ll send you a link to choose a new password.</string>
+    <string name="feature_auth_ui_forgot_submit">Send reset link</string>
+    <string name="feature_auth_ui_forgot_sent_title">Check your email</string>
+    <string name="feature_auth_ui_forgot_sent_body">If an account exists for %1$s, we\'ve sent it a link to reset the password. Open it on this phone, choose a new password, then sign in here.</string>
+    <string name="feature_auth_ui_forgot_back">Back to sign in</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">This server can\'t send password reset emails. Ask its administrator to turn on password recovery.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Too many reset requests from this network. Try again in an hour.</string>
 
     <!-- Two-factor -->
     <string name="feature_auth_ui_2fa_title">Enter your code</string>

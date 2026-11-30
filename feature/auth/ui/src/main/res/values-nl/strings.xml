@@ -25,6 +25,16 @@
     <string name="feature_auth_ui_register_error_password_rejected">De server accepteerde dit wachtwoord niet. Kies een sterker wachtwoord.</string>
     <string name="feature_auth_ui_register_error_disabled">Deze server staat geen nieuwe accounts toe. Vraag de beheerder er een voor je aan te maken.</string>
     <string name="feature_auth_ui_register_error_rate_limited">Te veel nieuwe accounts vanaf dit netwerk. Probeer het over een uur opnieuw.</string>
+    <string name="feature_auth_ui_forgot_open">Wachtwoord vergeten?</string>
+    <string name="feature_auth_ui_forgot_title">Wachtwoord opnieuw instellen</string>
+    <string name="feature_auth_ui_forgot_body">Vul het e-mailadres van je account op %1$s in. We sturen je een link om een nieuw wachtwoord te kiezen.</string>
+    <string name="feature_auth_ui_forgot_body_no_host">Vul het e-mailadres van je account in. We sturen je een link om een nieuw wachtwoord te kiezen.</string>
+    <string name="feature_auth_ui_forgot_submit">Link versturen</string>
+    <string name="feature_auth_ui_forgot_sent_title">Controleer je e-mail</string>
+    <string name="feature_auth_ui_forgot_sent_body">Als er een account bestaat voor %1$s, hebben we er een link naartoe gestuurd om het wachtwoord opnieuw in te stellen. Open die op deze telefoon, kies een nieuw wachtwoord en log daarna hier in.</string>
+    <string name="feature_auth_ui_forgot_back">Terug naar inloggen</string>
+    <string name="feature_auth_ui_forgot_error_not_enabled">Deze server kan geen e-mails sturen om wachtwoorden opnieuw in te stellen. Vraag de beheerder om wachtwoordherstel in te schakelen.</string>
+    <string name="feature_auth_ui_forgot_error_rate_limited">Te veel herstelverzoeken vanaf dit netwerk. Probeer het over een uur opnieuw.</string>
     <string name="feature_auth_ui_2fa_title">Vul je code in</string>
     <string name="feature_auth_ui_2fa_body">Open je authenticator-app en vul de 6-cijferige code voor Securo in.</string>
     <string name="feature_auth_ui_2fa_code">6-cijferige code</string>
