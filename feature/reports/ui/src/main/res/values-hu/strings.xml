@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">várható változás</string>
     <string name="feature_reports_ui_lowest_point">Mélypont: %1$s, %2$s</string>
     <string name="feature_reports_ui_runs_out">Az egyenleg elfogy: %1$s</string>
+    <string name="feature_reports_ui_already_negative">Már negatív</string>
     <string name="feature_reports_ui_over_time">%1$s időben</string>
     <string name="feature_reports_ui_chart_description">%1$s időben, most %2$s</string>
     <string name="feature_reports_ui_evolution">Alakulás</string>

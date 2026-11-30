@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">прогнозное изменение</string>
     <string name="feature_reports_ui_lowest_point">Минимум: %1$s, %2$s</string>
     <string name="feature_reports_ui_runs_out">Деньги закончатся %1$s</string>
+    <string name="feature_reports_ui_already_negative">Уже отрицательный</string>
     <string name="feature_reports_ui_over_time">%1$s во времени</string>
     <string name="feature_reports_ui_chart_description">%1$s во времени, сейчас %2$s</string>
     <string name="feature_reports_ui_evolution">Динамика</string>

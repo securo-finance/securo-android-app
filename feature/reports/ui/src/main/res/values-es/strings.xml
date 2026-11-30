@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">cambio previsto</string>
     <string name="feature_reports_ui_lowest_point">Punto más bajo: %1$s el %2$s</string>
     <string name="feature_reports_ui_runs_out">El saldo se agota el %1$s</string>
+    <string name="feature_reports_ui_already_negative">Ya está en negativo</string>
     <string name="feature_reports_ui_over_time">%1$s a lo largo del tiempo</string>
     <string name="feature_reports_ui_chart_description">%1$s a lo largo del tiempo, ahora %2$s</string>
     <string name="feature_reports_ui_evolution">Evolución</string>

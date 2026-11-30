@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">předpokládaná změna</string>
     <string name="feature_reports_ui_lowest_point">Nejnižší bod: %1$s dne %2$s</string>
     <string name="feature_reports_ui_runs_out">Zůstatek dojde %1$s</string>
+    <string name="feature_reports_ui_already_negative">Už v mínusu</string>
     <string name="feature_reports_ui_over_time">%1$s v čase</string>
     <string name="feature_reports_ui_chart_description">%1$s v čase, nyní %2$s</string>
     <string name="feature_reports_ui_evolution">Vývoj</string>
