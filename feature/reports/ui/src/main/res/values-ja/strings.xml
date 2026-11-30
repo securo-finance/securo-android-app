@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">予測される変化</string>
     <string name="feature_reports_ui_lowest_point">最低額: %2$s に %1$s</string>
     <string name="feature_reports_ui_runs_out">%1$s に残高がなくなります</string>
+    <string name="feature_reports_ui_already_negative">すでにマイナス</string>
     <string name="feature_reports_ui_over_time">%1$s の推移</string>
     <string name="feature_reports_ui_chart_description">%1$s の推移、現在 %2$s</string>
     <string name="feature_reports_ui_evolution">推移</string>

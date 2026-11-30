@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">variação projetada</string>
     <string name="feature_reports_ui_lowest_point">Ponto mais baixo: %1$s em %2$s</string>
     <string name="feature_reports_ui_runs_out">O saldo acaba em %1$s</string>
+    <string name="feature_reports_ui_already_negative">Já está negativo</string>
     <string name="feature_reports_ui_over_time">%1$s ao longo do tempo</string>
     <string name="feature_reports_ui_chart_description">%1$s ao longo do tempo, agora %2$s</string>
     <string name="feature_reports_ui_evolution">Evolução</string>

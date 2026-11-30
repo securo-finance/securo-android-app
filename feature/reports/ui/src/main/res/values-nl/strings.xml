@@ -40,6 +40,7 @@
     <string name="feature_reports_ui_projected_change">verwachte verandering</string>
     <string name="feature_reports_ui_lowest_point">Laagste punt: %1$s op %2$s</string>
     <string name="feature_reports_ui_runs_out">Saldo raakt op op %1$s</string>
+    <string name="feature_reports_ui_already_negative">Al negatief</string>
     <string name="feature_reports_ui_over_time">%1$s door de tijd</string>
     <string name="feature_reports_ui_chart_description">%1$s door de tijd, nu %2$s</string>
     <string name="feature_reports_ui_evolution">Verloop</string>

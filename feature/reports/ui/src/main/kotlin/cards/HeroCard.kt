@@ -99,7 +99,10 @@ internal fun HeroCard(p: ReportPresentation, type: ReportType, title: Int = type
     }
 }
 
-/** Cash flow: "Lowest point: … on …" and, when the projection goes below zero, the day it does. */
+/**
+ * Cash flow: "Lowest point: … on …" and, when the projection goes below zero, the day it does (or
+ * that it already is).
+ */
 @Composable
 private fun RunwayLines(runway: RunwayLine) {
     val locale = LocalLocale.current.platformLocale
@@ -118,10 +121,15 @@ private fun RunwayLines(runway: RunwayLine) {
     )
     runway.runsOutOn?.let { day ->
         Text(
-            stringResource(
-                R.string.feature_reports_ui_runs_out,
-                day.toJavaLocalDate().format(format)
-            ),
+            // Like the web: a balance below zero today has no day ahead to run out on.
+            if (runway.alreadyNegative) {
+                stringResource(R.string.feature_reports_ui_already_negative)
+            } else {
+                stringResource(
+                    R.string.feature_reports_ui_runs_out,
+                    day.toJavaLocalDate().format(format)
+                )
+            },
             style = MaterialTheme.typography.titleSmall,
             color = expense,
         )
