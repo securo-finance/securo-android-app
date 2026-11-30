@@ -22,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.usesecuro.core.common.unit.MILLIS_PER_MINUTE
-import com.usesecuro.core.common.unit.MINUTES_PER_HOUR
+import com.usesecuro.core.ui.time.UpdatedAgo
+import com.usesecuro.core.ui.time.rememberUpdatedAgo
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.theme.INACTIVE_ALPHA
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -248,16 +248,15 @@ private fun Message(text: Int, action: Int? = null, onAction: () -> Unit = {}) {
 @Composable
 private fun UpdatedLine(fetchedAt: Long) {
     val dims = MaterialTheme.dims
-    val minutes = ((System.currentTimeMillis() - fetchedAt) / MILLIS_PER_MINUTE).coerceAtLeast(0)
-    val text = when {
-        minutes < 1 -> stringResource(R.string.feature_reports_ui_updated_now)
-        minutes < MINUTES_PER_HOUR -> pluralStringResource(
+    val text = when (val ago = rememberUpdatedAgo(fetchedAt)) {
+        UpdatedAgo.JustNow -> stringResource(R.string.feature_reports_ui_updated_now)
+        is UpdatedAgo.Minutes -> pluralStringResource(
             R.plurals.feature_reports_ui_updated_minutes,
-            minutes.toInt(),
-            minutes
+            ago.minutes,
+            ago.minutes
         )
 
-        else -> stringResource(
+        UpdatedAgo.At -> stringResource(
             R.string.feature_reports_ui_updated_at,
             Instant.ofEpochMilli(fetchedAt).atZone(ZoneId.systemDefault())
                 .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)),

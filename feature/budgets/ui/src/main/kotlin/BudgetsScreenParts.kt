@@ -8,8 +8,8 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
-import com.usesecuro.core.common.unit.MILLIS_PER_MINUTE
-import com.usesecuro.core.common.unit.MINUTES_PER_HOUR
+import com.usesecuro.core.ui.time.UpdatedAgo
+import com.usesecuro.core.ui.time.rememberUpdatedAgo
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -245,16 +245,15 @@ internal fun SectionHeader(
 
 @Composable
 internal fun UpdatedLine(fetchedAt: Long) {
-    val minutes = ((System.currentTimeMillis() - fetchedAt) / MILLIS_PER_MINUTE).coerceAtLeast(0)
-    val text = when {
-        minutes < 1 -> stringResource(R.string.feature_budgets_ui_updated_now)
-        minutes < MINUTES_PER_HOUR -> pluralStringResource(
+    val text = when (val ago = rememberUpdatedAgo(fetchedAt)) {
+        UpdatedAgo.JustNow -> stringResource(R.string.feature_budgets_ui_updated_now)
+        is UpdatedAgo.Minutes -> pluralStringResource(
             R.plurals.feature_budgets_ui_updated_minutes,
-            minutes.toInt(),
-            minutes
+            ago.minutes,
+            ago.minutes
         )
 
-        else -> stringResource(
+        UpdatedAgo.At -> stringResource(
             R.string.feature_budgets_ui_updated_at,
             java.time.Instant.ofEpochMilli(fetchedAt).atZone(java.time.ZoneId.systemDefault())
                 .format(java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT)),
