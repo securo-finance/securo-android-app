@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -141,10 +140,9 @@ private fun ColumnScope.BreakdownForm(uiState: LoanPaymentUiState, payment: Mone
         SecuroCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(dims.spacing.l), verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                 Text(row.name, style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
-                    PartField(R.string.feature_transactions_ui_loan_principal, row.principal, { actions.onPrincipalChange(row.id, it) }, Modifier.weight(1f))
-                    PartField(R.string.feature_transactions_ui_loan_interest, row.interest, { actions.onInterestChange(row.id, it) }, Modifier.weight(1f))
-                }
+                // One above the other: each gets the width an amount needs.
+                PartField(R.string.feature_transactions_ui_loan_principal, row.principal, { actions.onPrincipalChange(row.id, it) }, Modifier.fillMaxWidth())
+                PartField(R.string.feature_transactions_ui_loan_interest, row.interest, { actions.onInterestChange(row.id, it) }, Modifier.fillMaxWidth())
                 Text(
                     stringResource(R.string.feature_transactions_ui_loan_split, percent(row.principal, payment), percent(row.interest, payment)),
                     style = MaterialTheme.typography.bodySmall,
