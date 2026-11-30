@@ -10,8 +10,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.ErrorState
-import com.usesecuro.core.common.unit.MILLIS_PER_MINUTE
-import com.usesecuro.core.common.unit.MINUTES_PER_HOUR
+import com.usesecuro.core.ui.time.UpdatedAgo
+import com.usesecuro.core.ui.time.rememberUpdatedAgo
 import com.usesecuro.core.ui.color.parseHexColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -244,16 +244,15 @@ enum class DashBoardItemsKeys(val key: String) {
 
 @Composable
 internal fun UpdatedLine(fetchedAt: Long) {
-    val minutes = ((System.currentTimeMillis() - fetchedAt) / MILLIS_PER_MINUTE).coerceAtLeast(0)
-    val text = when {
-        minutes < 1 -> stringResource(R.string.feature_dashboard_ui_updated_now)
-        minutes < MINUTES_PER_HOUR -> pluralStringResource(
+    val text = when (val ago = rememberUpdatedAgo(fetchedAt)) {
+        UpdatedAgo.JustNow -> stringResource(R.string.feature_dashboard_ui_updated_now)
+        is UpdatedAgo.Minutes -> pluralStringResource(
             R.plurals.feature_dashboard_ui_updated_minutes,
-            minutes.toInt(),
-            minutes
+            ago.minutes,
+            ago.minutes
         )
 
-        else -> stringResource(
+        UpdatedAgo.At -> stringResource(
             R.string.feature_dashboard_ui_updated_at,
             ofEpochMilli(fetchedAt).atZone(systemDefault())
                 .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)),
