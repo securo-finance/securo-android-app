@@ -44,6 +44,7 @@
     <string name="feature_reports_ui_projected_change">projected change</string>
     <string name="feature_reports_ui_lowest_point">Lowest point: %1$s on %2$s</string>
     <string name="feature_reports_ui_runs_out">Balance runs out on %1$s</string>
+    <string name="feature_reports_ui_already_negative">Already negative</string>
     <string name="feature_reports_ui_over_time">%1$s over time</string>
     <string name="feature_reports_ui_chart_description">%1$s over time, now %2$s</string>
     <string name="feature_reports_ui_evolution">Evolution</string>

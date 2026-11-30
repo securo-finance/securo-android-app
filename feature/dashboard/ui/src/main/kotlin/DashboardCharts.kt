@@ -237,7 +237,7 @@ internal fun SpendingDonut(
                 overflow = TextOverflow.Ellipsis,
             )
             ChartMoneyText(
-                share?.total ?: p.expenses,
+                share?.total ?: p.spendingTotal,
                 style = if (large) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium
             )
             if (share != null) {
@@ -391,7 +391,6 @@ internal fun BudgetsCard(summary: BudgetSummary) {
         }
         LimitProgressBar(
             fraction = (summary.usedFraction ?: 0.0).toFloat(),
-            projectedFraction = summary.projectedFraction?.toFloat(),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(dims.bar.thick),
@@ -424,16 +423,6 @@ internal fun BudgetsCard(summary: BudgetSummary) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
-        if (summary.totalProjected.amount > summary.totalSpent.amount) {
-            Text(
-                stringResource(
-                    R.string.feature_dashboard_ui_budgets_expected,
-                    maskedAmount(summary.totalProjected)
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
         if (summary.overCount > 0 || summary.warningCount > 0) {
             Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {

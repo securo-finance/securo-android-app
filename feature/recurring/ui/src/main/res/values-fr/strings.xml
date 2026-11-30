@@ -12,6 +12,13 @@
     <string name="feature_recurring_ui_bills">Factures</string>
     <string name="feature_recurring_ui_income">Revenus</string>
     <string name="feature_recurring_ui_per_month_hint">Éléments actifs ; les hebdomadaires et annuels sont ramenés à une moyenne mensuelle.</string>
+    <string name="feature_recurring_ui_this_month_total">Prévu ce mois-ci</string>
+    <string name="feature_recurring_ui_this_month_hint">Chaque échéance de ce mois, dans votre devise principale. Les virements ne sont pas comptés.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d montant n\'a pas de taux de change et n\'est pas compté.</item>
+        <item quantity="many">%d montants n\'ont pas de taux de change et ne sont pas comptés.</item>
+        <item quantity="other">%d montants n\'ont pas de taux de change et ne sont pas comptés.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Actifs</string>
     <string name="feature_recurring_ui_section_inactive">En pause ou terminés</string>
     <string name="feature_recurring_ui_weekly">Chaque semaine</string>

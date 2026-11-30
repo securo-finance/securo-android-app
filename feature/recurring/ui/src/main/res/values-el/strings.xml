@@ -11,6 +11,12 @@
     <string name="feature_recurring_ui_bills">Λογαριασμοί πληρωμής</string>
     <string name="feature_recurring_ui_income">Έσοδα</string>
     <string name="feature_recurring_ui_per_month_hint">Ενεργά στοιχεία· τα εβδομαδιαία και ετήσια υπολογίζονται κατά μέσο όρο ανά μήνα.</string>
+    <string name="feature_recurring_ui_this_month_total">Αναμένεται αυτόν τον μήνα</string>
+    <string name="feature_recurring_ui_this_month_hint">Κάθε επανάληψη που λήγει αυτόν τον μήνα, στο κύριο νόμισμά σας. Οι μεταφορές δεν υπολογίζονται.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d ποσό δεν έχει συναλλαγματική ισοτιμία και δεν υπολογίζεται.</item>
+        <item quantity="other">%d ποσά δεν έχουν συναλλαγματική ισοτιμία και δεν υπολογίζονται.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Ενεργές</string>
     <string name="feature_recurring_ui_section_inactive">Σε παύση ή λήξη</string>
     <string name="feature_recurring_ui_weekly">Εβδομαδιαία</string>

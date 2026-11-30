@@ -3,7 +3,9 @@ package com.usesecuro.feature.recurring.ui
 import androidx.compose.runtime.Immutable
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
+import com.usesecuro.core.model.SyncState
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
+import com.usesecuro.feature.recurring.repositoryapi.RecurringMonthSummary
 import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
 import com.usesecuro.feature.recurring.ui.calendar.UpcomingPresentation
@@ -43,26 +45,63 @@ internal data class RecurringPresentation(
     val active: List<RecurringTransaction>,
     /** Paused or past their end date. */
     val inactive: List<RecurringTransaction>,
-    /** About how much active bills cost per month, in the primary currency. */
+    /** What active bills cost per month, in the primary currency ([totalsBasis] says how). */
     val monthlyExpenses: Money,
     val monthlyIncome: Money,
+    val totalsBasis: TotalsBasis = TotalsBasis.AVERAGE,
+    /** Amounts the totals leave out for lack of an exchange rate. */
+    val unconvertedCount: Int = 0,
 )
 
-internal fun List<RecurringTransaction>.toPresentation(primary: CurrencyCode): RecurringPresentation {
+/** How the summary card's totals were worked out. */
+internal enum class TotalsBasis {
+    /** Securo's summary of this month: each occurrence in it, converted at the month's rate. */
+    THIS_MONTH,
+
+    /** The app's estimate: weekly and yearly rules averaged to a month, at their stored rates. */
+    AVERAGE,
+}
+
+/**
+ * The rules, and the card's totals: Securo's [summary] of this month when it has every rule as the
+ * device does, else the app's own estimate (offline before a first download, an older server, or
+ * local changes not synced yet).
+ */
+internal fun List<RecurringTransaction>.toPresentation(
+    primary: CurrencyCode,
+    summary: RecurringMonthSummary? = null,
+): RecurringPresentation {
     val (active, inactive) = partition { it.isActive }
-    var expenses = BigDecimal.ZERO
-    var income = BigDecimal.ZERO
-    for (rule in active) {
-        // Foreign amounts count through their converted value; without a rate they are left out.
-        val base = rule.amountInPrimaryCurrency ?: rule.amount.takeIf { it.currency == primary }
-        ?: continue
-        val monthly = rule.monthlyEquivalent(base)?.amount ?: continue
-        if (rule.type == RecurringType.INCOME) income += monthly else expenses += monthly
-    }
-    return RecurringPresentation(
+    val base = RecurringPresentation(
         active = active.sortedWith(compareBy(nullsLast()) { it.nextOccurrence }),
         inactive = inactive.sortedBy { it.description.lowercase() },
+        monthlyExpenses = Money(BigDecimal.ZERO.setScale(2), primary),
+        monthlyIncome = Money(BigDecimal.ZERO.setScale(2), primary),
+    )
+    if (summary != null && all { it.syncState == SyncState.SYNCED }) {
+        return base.copy(
+            monthlyExpenses = summary.expenses,
+            monthlyIncome = summary.income,
+            totalsBasis = TotalsBasis.THIS_MONTH,
+            unconvertedCount = summary.unconvertedCount,
+        )
+    }
+    var expenses = BigDecimal.ZERO
+    var income = BigDecimal.ZERO
+    var unconverted = 0
+    for (rule in active) {
+        // Foreign amounts count through their converted value; without a rate they are left out.
+        val converted = rule.amountInPrimaryCurrency ?: rule.amount.takeIf { it.currency == primary }
+        val monthly = rule.monthlyEquivalent(converted)?.amount
+        when {
+            monthly == null -> unconverted++
+            rule.type == RecurringType.INCOME -> income += monthly
+            else -> expenses += monthly
+        }
+    }
+    return base.copy(
         monthlyExpenses = Money(expenses.setScale(2), primary),
         monthlyIncome = Money(income.setScale(2), primary),
+        unconvertedCount = unconverted,
     )
 }

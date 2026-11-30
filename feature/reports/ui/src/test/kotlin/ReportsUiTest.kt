@@ -40,6 +40,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+/** A fixed day: tests never depend on the real date. */
+private val Today = LocalDate(2026, 9, 26)
+
 class ReportsUiTest {
 
     @get:Rule
@@ -86,7 +89,7 @@ class ReportsUiTest {
                 ReportItem("projectedIncome", "Projected", BigDecimal.ZERO, "#10B981"),
                 ReportItem("netIncome", "Net", BigDecimal("200"), "#6366F1"),
             ),
-        ).toPresentation(listOf("Sep"))
+        ).toPresentation(listOf("Sep"), Today)
 
         assertEquals(listOf("income"), p.breakdowns.map { it.first.key })
     }
@@ -106,7 +109,7 @@ class ReportsUiTest {
                 ),
                 point("2026-09", "6000", "accounts" to "2000", "assets" to "4000"),
             ),
-        ).toPresentation(listOf("Aug", "Sep"))
+        ).toPresentation(listOf("Aug", "Sep"), Today)
 
         assertEquals(listOf(1000f, 2000f), p.evolution[0].toList())
         assertEquals(listOf(4500f, 4000f), p.evolution[1].toList())
@@ -117,7 +120,8 @@ class ReportsUiTest {
     fun onlyNetWorthHasAnEvolution() {
         val p =
             report(ReportQuery(ReportType.INCOME_EXPENSES, ReportRange.Months(12))).toPresentation(
-                listOf("Sep")
+                listOf("Sep"),
+                Today,
             )
 
         assertTrue(p.evolution.isEmpty())
@@ -153,7 +157,7 @@ class ReportsUiTest {
                     listOf(BigDecimal("2500"), BigDecimal("2500"))
                 ),
             ),
-        ).toPresentation(listOf("Aug", "Sep"))
+        ).toPresentation(listOf("Aug", "Sep"), Today)
 
         val expenses = p.categoryTrends.getValue(CompositionView.EXPENSES)
         assertEquals(listOf("rent"), expenses.map { it.key })
@@ -168,7 +172,8 @@ class ReportsUiTest {
     fun noCategoryTrendsWithoutData() {
         val p =
             report(ReportQuery(ReportType.INCOME_EXPENSES, ReportRange.Months(12))).toPresentation(
-                listOf("Sep")
+                listOf("Sep"),
+                Today,
             )
 
         assertTrue(p.categoryTrends.isEmpty())
@@ -193,7 +198,7 @@ class ReportsUiTest {
                 ReportItem("rent", "Rent", BigDecimal("1000"), "#EF4444", "expenses"),
                 ReportItem("salary", "Salary", BigDecimal("300"), "#10B981", "income"),
             ),
-        ).toPresentation(listOf("Oct"))
+        ).toPresentation(listOf("Oct"), Today)
 
         assertEquals(
             listOf("rent", "salary"),
@@ -221,7 +226,7 @@ class ReportsUiTest {
                 ),
                 ReportItem("stocks", "Stocks", BigDecimal("300"), "#0EA5E9", "investments"),
             ),
-        ).toPresentation(listOf("Sep"))
+        ).toPresentation(listOf("Sep"), Today)
 
         val map = p.moneyMap!!
         assertEquals(listOf("salary", "bonus"), map.sources.map { it.key })
@@ -248,7 +253,7 @@ class ReportsUiTest {
                 "income"
             )
         )
-            .toPresentation(listOf("Sep"))
+            .toPresentation(listOf("Sep"), Today)
 
         val map = p.moneyMap!!
         assertEquals(MoneyMapMaxNodes + 1, map.targets.size)
@@ -278,7 +283,7 @@ class ReportsUiTest {
                 ReportItem("salary", "Salary", BigDecimal("1000"), "#10B981", "income"),
                 ReportItem("stocks", "Stocks", BigDecimal("50"), "#0EA5E9", "investments"),
             ),
-        ).toPresentation(listOf("Sep"))
+        ).toPresentation(listOf("Sep"), Today)
 
         val expenses = p.composition.getValue(CompositionView.EXPENSES)
         assertEquals(listOf("food", "uncategorized"), expenses.map { it.item.key })
@@ -299,7 +304,7 @@ class ReportsUiTest {
                 point("2026-09-27", "990", "inflow" to "0", "outflow" to "40"),
             ),
             forecastStart = "2026-09-26",
-        ).toPresentation(listOf("25", "26", "27"))
+        ).toPresentation(listOf("25", "26", "27"), Today)
 
         assertEquals(1, p.forecastIndex)
         assertEquals(listOf(50f, 0f, 0f), p.firstSeries.toList())
@@ -311,21 +316,37 @@ class ReportsUiTest {
         val query = ReportQuery(ReportType.CASH_FLOW, ReportRange.Months(6))
         val runway =
             CashFlowRunway(BigDecimal("-120.5"), LocalDate(2026, 11, 30), LocalDate(2026, 11, 2))
-        val p = report(query).copy(runway = runway).toPresentation(listOf("Sep"))
+        val p = report(query).copy(runway = runway).toPresentation(listOf("Sep"), Today)
 
         assertEquals(Money(BigDecimal("-120.50"), CurrencyCode("BRL")), p.runway!!.lowest)
         assertEquals(LocalDate(2026, 11, 30), p.runway!!.lowestOn)
         assertEquals(LocalDate(2026, 11, 2), p.runway!!.runsOutOn)
         // Older servers send nothing; other reports never show it.
-        assertNull(report(query).toPresentation(listOf("Sep")).runway)
+        assertNull(report(query).toPresentation(listOf("Sep"), Today).runway)
         assertNull(
             report(
                 ReportQuery(
                     ReportType.NET_WORTH,
                     ReportRange.Months(6)
                 )
-            ).copy(runway = runway).toPresentation(listOf("Sep")).runway
+            ).copy(runway = runway).toPresentation(listOf("Sep"), Today).runway
         )
+    }
+
+    @Test
+    fun cashFlowSaysWhenTheBalanceIsAlreadyNegative() {
+        val query = ReportQuery(ReportType.CASH_FLOW, ReportRange.Months(6))
+        val today = LocalDate(2026, 11, 30)
+        fun runwayFrom(runsOutOn: LocalDate?) = report(query)
+            .copy(runway = CashFlowRunway(BigDecimal("-180991.86"), today, runsOutOn))
+            .toPresentation(listOf("Nov"), today)
+            .runway!!
+
+        // Securo names today when the balance is below zero already: no day ahead to name.
+        assertTrue(runwayFrom(today).alreadyNegative)
+        assertTrue(runwayFrom(LocalDate(2026, 11, 2)).alreadyNegative)
+        assertFalse(runwayFrom(LocalDate(2026, 12, 1)).alreadyNegative)
+        assertFalse(runwayFrom(null).alreadyNegative)
     }
 
     @Test

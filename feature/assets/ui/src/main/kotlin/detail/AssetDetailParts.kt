@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.detail
 
+import com.usesecuro.feature.assets.ui.shared.visibleTicker
+
 import androidx.compose.ui.semantics.heading
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.money.hiddenOr
@@ -170,7 +172,7 @@ internal fun HeroCard(asset: Asset, walletName: String?) {
                 stringResource(asset.valuationMethod.labelRes)
             )
             if (asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
-                asset.ticker?.let { Detail(R.string.feature_assets_ui_ticker, it) }
+                visibleTicker(asset.ticker)?.let { Detail(R.string.feature_assets_ui_ticker, it) }
                 asset.units?.let {
                     Detail(
                         R.string.feature_assets_ui_quantity,

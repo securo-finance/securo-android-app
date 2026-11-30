@@ -45,9 +45,7 @@
     <string name="feature_budgets_ui_left">Zbývá %1$s</string>
     <string name="feature_budgets_ui_over">Překročeno o %1$s</string>
     <string name="feature_budgets_ui_used">Vyčerpáno %1$s</string>
-    <string name="feature_budgets_ui_expected_total">Očekáváno do konce měsíce: %1$s</string>
-    <string name="feature_budgets_ui_expected">Očekáváno do konce měsíce: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Očekávané překročení do konce měsíce: %1$s</string>
+    <string name="feature_budgets_ui_includes_projected">Zahrnuje čekající a předpokládané výdaje</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d nad rozpočtem</item>
         <item quantity="few">%d nad rozpočtem</item>

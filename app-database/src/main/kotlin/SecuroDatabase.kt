@@ -30,6 +30,8 @@ import com.usesecuro.feature.payees.data.local.PayeeDao
 import com.usesecuro.feature.payees.data.local.PayeeEntity
 import com.usesecuro.feature.recurring.data.local.RecurringDao
 import com.usesecuro.feature.recurring.data.local.RecurringEntity
+import com.usesecuro.feature.recurring.data.local.RecurringMonthSummaryEntity
+import com.usesecuro.feature.recurring.data.local.RecurringSummaryDao
 import com.usesecuro.feature.reports.data.local.ReportCacheDao
 import com.usesecuro.feature.reports.data.local.ReportCacheEntity
 import com.usesecuro.feature.rules.data.local.RuleDao
@@ -60,6 +62,7 @@ import com.usesecuro.feature.transactions.data.local.TransactionMonthEntity
         QueuedAttachmentEntity::class,
         TransactionIdSwapEntity::class,
         RecurringEntity::class,
+        RecurringMonthSummaryEntity::class,
         ReportCacheEntity::class,
         GoalEntity::class,
         AssetEntity::class,
@@ -71,7 +74,7 @@ import com.usesecuro.feature.transactions.data.local.TransactionMonthEntity
         SplitGroupEntity::class,
         RuleEntity::class,
     ],
-    version = 2,
+    version = 5,
     // QA builds: a schema change only needs this version bumped. There are no migrations; the
     // database is rebuilt and the next sync downloads everything again (see DatabaseModule).
     // Before release, migrations come back (spec section 6): the exported schemas are kept for that.
@@ -90,6 +93,8 @@ abstract class SecuroDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
 
     abstract fun recurringDao(): RecurringDao
+
+    abstract fun recurringSummaryDao(): RecurringSummaryDao
 
     abstract fun reportCacheDao(): ReportCacheDao
 

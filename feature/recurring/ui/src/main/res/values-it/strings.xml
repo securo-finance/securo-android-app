@@ -12,6 +12,13 @@
     <string name="feature_recurring_ui_bills">Bollette</string>
     <string name="feature_recurring_ui_income">Entrate</string>
     <string name="feature_recurring_ui_per_month_hint">Voci attive, con quelle settimanali e annuali riportate a una media mensile.</string>
+    <string name="feature_recurring_ui_this_month_total">Previsto questo mese</string>
+    <string name="feature_recurring_ui_this_month_hint">Ogni scadenza di questo mese, nella tua valuta principale. I trasferimenti non sono conteggiati.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d importo non ha un tasso di cambio e non è conteggiato.</item>
+        <item quantity="many">%d importi non hanno un tasso di cambio e non sono conteggiati.</item>
+        <item quantity="other">%d importi non hanno un tasso di cambio e non sono conteggiati.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Attive</string>
     <string name="feature_recurring_ui_section_inactive">In pausa o terminate</string>
     <string name="feature_recurring_ui_weekly">Settimanale</string>

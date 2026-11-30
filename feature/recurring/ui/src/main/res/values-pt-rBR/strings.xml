@@ -12,6 +12,13 @@
     <string name="feature_recurring_ui_bills">Contas a pagar</string>
     <string name="feature_recurring_ui_income">Receitas</string>
     <string name="feature_recurring_ui_per_month_hint">Itens ativos; os semanais e anuais são convertidos em média mensal.</string>
+    <string name="feature_recurring_ui_this_month_total">Previsto neste mês</string>
+    <string name="feature_recurring_ui_this_month_hint">Cada ocorrência deste mês, na sua moeda principal. Transferências ficam de fora.</string>
+    <plurals name="feature_recurring_ui_unconverted">
+        <item quantity="one">%d valor não tem taxa de câmbio e ficou de fora.</item>
+        <item quantity="many">%d valores não têm taxa de câmbio e ficaram de fora.</item>
+        <item quantity="other">%d valores não têm taxa de câmbio e ficaram de fora.</item>
+    </plurals>
     <string name="feature_recurring_ui_section_active">Ativos</string>
     <string name="feature_recurring_ui_section_inactive">Pausados ou encerrados</string>
     <string name="feature_recurring_ui_weekly">Semanal</string>

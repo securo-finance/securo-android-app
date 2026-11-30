@@ -82,7 +82,15 @@ data class CategorySpendingDto(
     @SerialName("category_id") val categoryId: String? = null,
     @SerialName("category_name") val categoryName: String,
     @SerialName("category_color") val categoryColor: String = "#6B7280",
+    /** Settled transactions only. */
     @Serializable(with = BigDecimalSerializer::class) val total: BigDecimal,
+    /**
+     * Settled plus pending and future transactions and recurring projections: the amount the web
+     * shows. Servers before Securo 0.22 don't send it; [total] stands in.
+     */
+    @SerialName("projected_total") @Serializable(with = BigDecimalSerializer::class)
+    val projectedTotal: BigDecimal? = null,
+    /** The share of [total]; the app recomputes it from the amount it shows. */
     val percentage: Double = 0.0,
 )
 

@@ -39,9 +39,7 @@
     <string name="feature_budgets_ui_left">%1$s maradt</string>
     <string name="feature_budgets_ui_over">%1$s túllépés</string>
     <string name="feature_budgets_ui_used">%1$s felhasználva</string>
-    <string name="feature_budgets_ui_expected_total">Várható a hónap végére: %1$s</string>
-    <string name="feature_budgets_ui_expected">Várható a hónap végére: %1$s</string>
-    <string name="feature_budgets_ui_expected_over">Várható túllépés a hónap végére: %1$s</string>
+    <string name="feature_budgets_ui_includes_projected">Tartalmazza a függő és várható kiadásokat</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d keret túllépve</item>
         <item quantity="other">%d keret túllépve</item>

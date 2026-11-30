@@ -27,7 +27,7 @@
         <item quantity="many">%d transakcji nie ma kategorii</item>
         <item quantity="other">%d transakcji nie ma kategorii</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Jesteś offline. Wyświetlane są ostatnio zapisane dane.</string>
+    <string name="feature_dashboard_ui_error_offline">Brak połączenia z serwerem. Pokazuję zapisane dane.</string>
     <string name="feature_dashboard_ui_error_certificate">Certyfikat serwera nie jest zaufany.</string>
     <string name="feature_dashboard_ui_error_server">Serwer nie mógł wczytać pulpitu.</string>
     <string name="feature_dashboard_ui_budgets_title">Wydano w kategoriach z budżetem</string>
@@ -35,7 +35,6 @@
     <string name="feature_dashboard_ui_budgets_left">Zostało %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s ponad budżet</string>
     <string name="feature_dashboard_ui_budgets_used">Wykorzystano %1$s</string>
-    <string name="feature_dashboard_ui_budgets_expected">Przewidywane do końca miesiąca: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d ponad budżet</item>
         <item quantity="few">%d ponad budżet</item>

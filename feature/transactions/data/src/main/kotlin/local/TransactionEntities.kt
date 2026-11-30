@@ -116,6 +116,12 @@ data class TransactionEntity(
      * already `null`), so the next push calls Securo's `unlink-recurring` before the PATCH.
      */
     val pendingUnlinkRecurring: Boolean = false,
+    /**
+     * Local only: the PATCH fields of the copy Securo last sent (`patchFields`, as JSON), kept when
+     * a synced row is first edited on the device. The push sends only the fields that differ from
+     * it, so an edit made elsewhere meanwhile to another field isn't overwritten; `null` sends all.
+     */
+    val syncedFields: String? = null,
 ) {
     val isLocalOnly: Boolean get() = id.startsWith(LOCAL_ID_PREFIX)
 

@@ -23,6 +23,9 @@ private val PreviewCurrency = CurrencyCode("USD")
 
 private const val PreviewFetchedAt = 1_790_000_000_000L
 
+/** Before the cash flow preview runs out, so it names the day. */
+private val PreviewToday = LocalDate(2026, 9, 26)
+
 private val PreviewMonth = LocalDate(2026, 9, 1)
 
 private val PreviewLabels = listOf("Apr", "May", "Jun", "Jul", "Aug", "Sep")
@@ -266,7 +269,7 @@ private fun ReportsScreenNetWorthPreview() {
                 tab = ReportTab.NET_WORTH,
                 preset = RangePreset.SIX_MONTHS,
                 compositionView = CompositionView.ASSETS,
-                presentation = PreviewNetWorthReport.toPresentation(PreviewLabels),
+                presentation = PreviewNetWorthReport.toPresentation(PreviewLabels, PreviewToday),
             ),
         )
     }
@@ -281,7 +284,7 @@ internal fun ReportsScreenSample() {
                 tab = ReportTab.INCOME_EXPENSES,
                 preset = RangePreset.SIX_MONTHS,
                 compositionView = CompositionView.EXPENSES,
-                presentation = PreviewIncomeExpensesReport.toPresentation(PreviewLabels),
+                presentation = PreviewIncomeExpensesReport.toPresentation(PreviewLabels, PreviewToday),
                 // Narrowed to two accounts: the chip says so.
                 filter = ReportFilter.Accounts(setOf("a1", "a2")),
             ),
@@ -318,7 +321,8 @@ private fun ReportsScreenCashFlowPreview() {
                         "Oct",
                         "Nov",
                         "Dec"
-                    )
+                    ),
+                    PreviewToday,
                 ),
             ),
         )
@@ -334,7 +338,7 @@ private fun ReportsScreenMoneyMapPreview() {
                 tab = ReportTab.MONEY_MAP,
                 preset = RangePreset.SIX_MONTHS,
                 compositionView = CompositionView.EXPENSES,
-                presentation = PreviewIncomeExpensesReport.toPresentation(PreviewLabels),
+                presentation = PreviewIncomeExpensesReport.toPresentation(PreviewLabels, PreviewToday),
             ),
         )
     }
@@ -347,7 +351,8 @@ private fun ReportsScreenEmptyPreview() {
         ReportsPreviewContent(
             ReportsUiState(
                 presentation = PreviewEmptyReport.toPresentation(
-                    emptyList()
+                    emptyList(),
+                    PreviewToday,
                 )
             )
         )

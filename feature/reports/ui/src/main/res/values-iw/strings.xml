@@ -44,6 +44,7 @@
     <string name="feature_reports_ui_projected_change">שינוי צפוי</string>
     <string name="feature_reports_ui_lowest_point">הנקודה הנמוכה ביותר: %1$s ב-%2$s</string>
     <string name="feature_reports_ui_runs_out">היתרה תיגמר ב-%1$s</string>
+    <string name="feature_reports_ui_already_negative">כבר שלילית</string>
     <string name="feature_reports_ui_over_time">מגמת %1$s לאורך זמן</string>
     <string name="feature_reports_ui_chart_description">מגמת %1$s לאורך זמן, כרגע %2$s</string>
     <string name="feature_reports_ui_evolution">התפתחות</string>

@@ -25,7 +25,7 @@
         <item quantity="many">%d transazioni senza categoria</item>
         <item quantity="other">%d transazioni senza categoria</item>
     </plurals>
-    <string name="feature_dashboard_ui_error_offline">Sei offline. Vengono mostrati gli ultimi dati salvati.</string>
+    <string name="feature_dashboard_ui_error_offline">Impossibile raggiungere il tuo server. Mostro i dati salvati.</string>
     <string name="feature_dashboard_ui_error_certificate">Il certificato del server non è attendibile.</string>
     <string name="feature_dashboard_ui_error_server">Il server non è riuscito a caricare la panoramica.</string>
     <string name="feature_dashboard_ui_budgets_title">Speso nelle categorie con budget</string>
@@ -33,7 +33,6 @@
     <string name="feature_dashboard_ui_budgets_left">%1$s rimanenti</string>
     <string name="feature_dashboard_ui_budgets_over">%1$s oltre</string>
     <string name="feature_dashboard_ui_budgets_used">%1$s usati</string>
-    <string name="feature_dashboard_ui_budgets_expected">Previsto a fine mese: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d oltre il budget</item>
         <item quantity="many">%d oltre il budget</item>

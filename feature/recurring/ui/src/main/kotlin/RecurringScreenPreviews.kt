@@ -230,3 +230,21 @@ private fun RecurringScreenCalendarDayPreview() {
         )
     }
 }
+
+/** Securo's summary of this month, with amounts it had no exchange rate for. */
+@PreviewLightDark
+@Composable
+private fun SummaryCardThisMonthPreview() {
+    SecuroTheme {
+        SummaryCard(
+            RecurringPresentation(
+                active = listOf(PreviewRent, PreviewSalary),
+                inactive = emptyList(),
+                monthlyExpenses = Money(BigDecimal("531.65"), PreviewUsd),
+                monthlyIncome = Money(BigDecimal("1470.72"), PreviewUsd),
+                totalsBasis = TotalsBasis.THIS_MONTH,
+                unconvertedCount = 2,
+            ),
+        )
+    }
+}
