@@ -1,5 +1,11 @@
 package com.usesecuro.feature.settings.repository
 
+import com.usesecuro.feature.settings.repositoryapi.StoredBackup
+import com.usesecuro.feature.settings.repositoryapi.RestoreResult
+import com.usesecuro.feature.settings.repositoryapi.RestoreMode
+import com.usesecuro.feature.settings.repositoryapi.BackupSchedule
+import com.usesecuro.feature.settings.repositoryapi.BackupPreview
+import com.usesecuro.feature.settings.repositoryapi.BackupContent
 import com.usesecuro.core.network.UserCaStatus
 import com.usesecuro.core.datastore.ServerConfigDataSource
 import com.usesecuro.core.datastore.UserPreferencesDataSource
@@ -109,6 +115,42 @@ internal class DefaultSettingsRepository @Inject constructor(
         destination: OutputStream
     ): SettingsResult<Unit> =
         remote.exportAccountant(start, end, destination)
+
+    override suspend fun backupSchedule(): SettingsResult<BackupSchedule?> = remote.backupSchedule()
+
+    override suspend fun saveBackupSchedule(schedule: BackupSchedule): SettingsResult<BackupSchedule> = remote.saveBackupSchedule(schedule)
+
+    override suspend fun storedBackups(): SettingsResult<List<StoredBackup>> = remote.storedBackups()
+
+    override suspend fun runBackup(content: BackupContent): SettingsResult<StoredBackup> = remote.runBackup(content)
+
+    override suspend fun previewStoredBackup(id: String): SettingsResult<BackupPreview> = remote.previewStoredBackup(id)
+
+    override suspend fun downloadStoredBackup(id: String, destination: OutputStream): SettingsResult<Unit> =
+        remote.downloadStoredBackup(id, destination)
+
+    override suspend fun restoreStoredBackup(id: String, content: BackupContent, mode: RestoreMode): SettingsResult<RestoreResult> =
+        remote.restoreStoredBackup(id, content, mode).also { afterRestore(it) }
+
+    override suspend fun previewBackupFile(file: ByteArray, fileName: String, password: CharArray?): SettingsResult<BackupPreview> =
+        remote.previewBackupFile(file, fileName, password)
+
+    override suspend fun restoreBackupFile(
+        file: ByteArray,
+        fileName: String,
+        content: BackupContent,
+        mode: RestoreMode,
+        password: CharArray?,
+    ): SettingsResult<RestoreResult> = remote.restoreBackupFile(file, fileName, content, mode, password).also { afterRestore(it) }
+
+    /**
+     * Over the current workspace, what's cached here no longer matches: it's rebuilt from the
+     * server. A new workspace only needs a sync to appear in the switcher.
+     */
+    private suspend fun afterRestore(result: SettingsResult<RestoreResult>) {
+        val restored = (result as? SettingsResult.Success)?.value ?: return
+        if (restored.mode == RestoreMode.CURRENT_WORKSPACE) clearCachedData() else syncRequester.requestSync()
+    }
 
     override suspend fun clearCachedData() {
         sessionManager.clearCachedDataKeepingSession()

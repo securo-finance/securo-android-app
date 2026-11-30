@@ -1,5 +1,21 @@
 package com.usesecuro.feature.settings.data.remote
 
+import retrofit2.http.Path
+import retrofit2.http.Part
+import retrofit2.http.PUT
+import retrofit2.http.Multipart
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.RequestBody
+import okhttp3.MultipartBody
+import okhttp3.MediaType.Companion.toMediaType
+import com.usesecuro.feature.settings.repositoryapi.StoredBackup
+import com.usesecuro.feature.settings.repositoryapi.RestoreResult
+import com.usesecuro.feature.settings.repositoryapi.RestoreMode
+import com.usesecuro.feature.settings.repositoryapi.RESTORE_CONFIRMATION
+import com.usesecuro.feature.settings.repositoryapi.BackupSchedule
+import com.usesecuro.feature.settings.repositoryapi.BackupPreview
+import com.usesecuro.feature.settings.repositoryapi.BackupContent
+import com.usesecuro.core.network.filePart
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.sanitizedServerText
 import com.usesecuro.core.common.network.Dispatcher
@@ -73,6 +89,44 @@ internal interface SettingsApi {
 
     @POST("api/auth/2fa/disable")
     suspend fun twoFactorDisable(@Body body: TwoFactorDisableDto): JsonElement
+
+    // --- Securo 0.21 `backend/app/api/backups.py` ---
+
+    @GET("api/backups/config")
+    suspend fun backupConfig(): BackupConfigDto
+
+    @PUT("api/backups/config")
+    suspend fun saveBackupConfig(@Body body: BackupConfigUpdateDto): BackupConfigDto
+
+    @GET("api/backups")
+    suspend fun backups(): List<BackupItemDto>
+
+    @POST("api/backups/run")
+    suspend fun runBackup(@Body body: BackupRunDto): BackupItemDto
+
+    @GET("api/backups/{id}/preview")
+    suspend fun previewBackup(@Path("id") id: String): BackupPreviewDto
+
+    @Streaming
+    @GET("api/backups/{id}/download")
+    suspend fun downloadBackup(@Path("id") id: String): ResponseBody
+
+    @POST("api/backups/{id}/restore")
+    suspend fun restoreBackup(@Path("id") id: String, @Body body: BackupRestoreDto): BackupRestoreResultDto
+
+    @Multipart
+    @POST("api/backups/preview-upload")
+    suspend fun previewUpload(@Part file: MultipartBody.Part, @Part("password") password: RequestBody?): BackupPreviewDto
+
+    @Multipart
+    @POST("api/backups/restore-upload")
+    suspend fun restoreUpload(
+        @Part file: MultipartBody.Part,
+        @Part("content") content: RequestBody,
+        @Part("mode") mode: RequestBody,
+        @Part("confirmation") confirmation: RequestBody?,
+        @Part("password") password: RequestBody?,
+    ): BackupRestoreResultDto
 }
 
 @Serializable
@@ -167,6 +221,73 @@ class SettingsRemoteDataSource @Inject constructor(
         password.fill('\u0000')
     }
 
+    /** `null` from a server before 0.21 (no such route). */
+    suspend fun backupSchedule(): SettingsResult<BackupSchedule?> = call { api ->
+        try {
+            api.backupConfig().toModel()
+        } catch (exception: HttpException) {
+            if (exception.code() == HttpStatus.NOT_FOUND) null else throw exception
+        }
+    }
+
+    suspend fun saveBackupSchedule(schedule: BackupSchedule): SettingsResult<BackupSchedule> =
+        call { api -> api.saveBackupConfig(schedule.toUpdate()).toModel() }
+
+    suspend fun storedBackups(): SettingsResult<List<StoredBackup>> =
+        call { api -> api.backups().map { it.toModel() }.sortedByDescending { it.createdAtEpochMillis } }
+
+    suspend fun runBackup(content: BackupContent): SettingsResult<StoredBackup> =
+        call { api -> api.runBackup(BackupRunDto(content.wireName)).toModel() }
+
+    suspend fun previewStoredBackup(id: String): SettingsResult<BackupPreview> = call { api -> api.previewBackup(id).toModel() }
+
+    suspend fun downloadStoredBackup(id: String, destination: OutputStream): SettingsResult<Unit> = call { api ->
+        val body = api.downloadBackup(id)
+        try {
+            body.byteStream().use { input -> input.copyTo(destination) }
+            Unit
+        } catch (exception: IOException) {
+            throw WriteFailed(exception)
+        }
+    }
+
+    suspend fun restoreStoredBackup(id: String, content: BackupContent, mode: RestoreMode): SettingsResult<RestoreResult> = call { api ->
+        api.restoreBackup(id, BackupRestoreDto(content.wireName, mode.wireName, mode.confirmation)).toModel()
+    }
+
+    suspend fun previewBackupFile(file: ByteArray, fileName: String, password: CharArray?): SettingsResult<BackupPreview> = try {
+        call { api -> api.previewUpload(file.zipPart(fileName), password.textPart()).toModel() }
+    } finally {
+        password?.fill('\u0000')
+    }
+
+    suspend fun restoreBackupFile(
+        file: ByteArray,
+        fileName: String,
+        content: BackupContent,
+        mode: RestoreMode,
+        password: CharArray?,
+    ): SettingsResult<RestoreResult> = try {
+        call { api ->
+            api.restoreUpload(
+                file = file.zipPart(fileName),
+                content = content.wireName.toRequestBody(TEXT),
+                mode = mode.wireName.toRequestBody(TEXT),
+                confirmation = mode.confirmation?.toRequestBody(TEXT),
+                password = password.textPart(),
+            ).toModel()
+        }
+    } finally {
+        password?.fill('\u0000')
+    }
+
+    private fun ByteArray.zipPart(fileName: String) = filePart(this, fileName, ZIP, fallbackName = "securo-backup.zip")
+
+    private fun CharArray?.textPart(): RequestBody? = this?.takeIf { it.isNotEmpty() }?.let { String(it).toRequestBody(TEXT) }
+
+    private val RestoreMode.confirmation: String?
+        get() = RESTORE_CONFIRMATION.takeIf { this == RestoreMode.CURRENT_WORKSPACE }
+
     private suspend fun <T> call(block: suspend (SettingsApi) -> T): SettingsResult<T> = withContext(ioDispatcher) {
         val config = serverConfigDataSource.serverConfig.first()
             ?: return@withContext SettingsResult.Failure(SettingsError.OFFLINE)
@@ -209,6 +330,8 @@ class SettingsRemoteDataSource @Inject constructor(
 
     private companion object {
         const val CURRENCY_KEY = "currency_display"
+        const val ZIP = "application/zip"
+        val TEXT = "text/plain".toMediaType()
     }
 }
 

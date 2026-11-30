@@ -18,3 +18,11 @@ data object LicensesKey : NavKey
 /** Two-step verification: set up an authenticator, or turn it off. */
 @Serializable
 data object TwoFactorKey : NavKey
+
+/** Securo 0.21's managed backups: back up now, the schedule, and the backups the server keeps. */
+@Serializable
+data object BackupsKey : NavKey
+
+/** Restores a stored backup ([backupId]), or a backup zip picked on the phone (`null`). */
+@Serializable
+data class BackupRestoreKey(val backupId: String? = null) : NavKey

@@ -2,12 +2,16 @@ package com.usesecuro.feature.settings.ui.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.settings.navigation.BackupRestoreKey
+import com.usesecuro.feature.settings.navigation.BackupsKey
 import com.usesecuro.feature.settings.navigation.LicensesKey
 import com.usesecuro.feature.settings.navigation.PrivacyInfoKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
 import com.usesecuro.feature.settings.navigation.TwoFactorKey
 import com.usesecuro.feature.settings.ui.PrivacyInfoScreen
 import com.usesecuro.feature.settings.ui.SettingsRoute
+import com.usesecuro.feature.settings.ui.backups.BackupsRoute
+import com.usesecuro.feature.settings.ui.backups.RestoreRoute
 import com.usesecuro.feature.settings.ui.twofactor.TwoFactorRoute
 import com.usesecuro.feature.workspaces.navigation.WorkspacesKey
 
@@ -26,8 +30,11 @@ internal fun EntryProviderScope<NavKey>.settingsEntry(
             onOpenLicenses = { navigate(LicensesKey) },
             onOpenWorkspaces = { navigate(WorkspacesKey) },
             onOpenTwoFactor = { navigate(TwoFactorKey) },
+            onOpenBackups = { navigate(BackupsKey) },
         )
     }
     entry<PrivacyInfoKey> { PrivacyInfoScreen(onBack = back) }
     entry<TwoFactorKey> { TwoFactorRoute(onBack = back) }
+    entry<BackupsKey> { BackupsRoute(onBack = back, onRestore = { id -> navigate(BackupRestoreKey(id)) }) }
+    entry<BackupRestoreKey> { key -> RestoreRoute(backupId = key.backupId, onDone = back) }
 }
