@@ -186,8 +186,8 @@
     <string name="feature_settings_ui_backups_weekly">Wöchentlich</string>
     <string name="feature_settings_ui_backups_keep_latest">Neueste behalten</string>
     <string name="feature_settings_ui_backups_max_age">Höchstalter in Tagen</string>
-    <string name="feature_settings_ui_backups_last_run">Letzte Ausführung</string>
-    <string name="feature_settings_ui_backups_next_run">Nächste Ausführung</string>
+    <string name="feature_settings_ui_backups_last_run">Letzte Ausführung: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Nächste Ausführung: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Sicherungseinstellungen gespeichert</string>
     <string name="feature_settings_ui_backups_schedule_error">Sicherungseinstellungen konnten nicht gespeichert werden</string>
     <string name="feature_settings_ui_backups_upload_title">Aus Datei wiederherstellen</string>

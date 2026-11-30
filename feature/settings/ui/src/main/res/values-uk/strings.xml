@@ -190,8 +190,8 @@
     <string name="feature_settings_ui_backups_weekly">Щотижня</string>
     <string name="feature_settings_ui_backups_keep_latest">Зберігати останні</string>
     <string name="feature_settings_ui_backups_max_age">Максимальний вік у днях</string>
-    <string name="feature_settings_ui_backups_last_run">Останній запуск</string>
-    <string name="feature_settings_ui_backups_next_run">Наступний запуск</string>
+    <string name="feature_settings_ui_backups_last_run">Останній запуск: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Наступний запуск: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Налаштування копіювання збережено</string>
     <string name="feature_settings_ui_backups_schedule_error">Не вдалося зберегти налаштування копіювання</string>
     <string name="feature_settings_ui_backups_upload_title">Відновити з файлу</string>

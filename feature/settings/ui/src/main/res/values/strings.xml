@@ -202,8 +202,8 @@
     <string name="feature_settings_ui_backups_weekly">Weekly</string>
     <string name="feature_settings_ui_backups_keep_latest">Keep latest</string>
     <string name="feature_settings_ui_backups_max_age">Max age in days</string>
-    <string name="feature_settings_ui_backups_last_run">Last run</string>
-    <string name="feature_settings_ui_backups_next_run">Next run</string>
+    <string name="feature_settings_ui_backups_last_run">Last run: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Next run: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Backup settings saved</string>
     <string name="feature_settings_ui_backups_schedule_error">Could not save backup settings</string>
     <string name="feature_settings_ui_backups_upload_title">Restore from upload</string>

@@ -186,8 +186,8 @@
     <string name="feature_settings_ui_backups_weekly">साप्ताहिक</string>
     <string name="feature_settings_ui_backups_keep_latest">नवीनतम इतने रखें</string>
     <string name="feature_settings_ui_backups_max_age">अधिकतम आयु (दिनों में)</string>
-    <string name="feature_settings_ui_backups_last_run">आख़िरी बार चलाया गया</string>
-    <string name="feature_settings_ui_backups_next_run">अगली बार चलने का समय</string>
+    <string name="feature_settings_ui_backups_last_run">आख़िरी बार चलाया गया: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">अगली बार चलने का समय: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">बैकअप सेटिंग्स सहेजी गईं</string>
     <string name="feature_settings_ui_backups_schedule_error">बैकअप सेटिंग्स सहेजी नहीं जा सकीं</string>
     <string name="feature_settings_ui_backups_upload_title">अपलोड से बहाल करें</string>

@@ -188,8 +188,8 @@
     <string name="feature_settings_ui_backups_weekly">Semanal</string>
     <string name="feature_settings_ui_backups_keep_latest">Manter últimos</string>
     <string name="feature_settings_ui_backups_max_age">Idade máxima em dias</string>
-    <string name="feature_settings_ui_backups_last_run">Última execução</string>
-    <string name="feature_settings_ui_backups_next_run">Próxima execução</string>
+    <string name="feature_settings_ui_backups_last_run">Última execução: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Próxima execução: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Configurações de backup salvas</string>
     <string name="feature_settings_ui_backups_schedule_error">Não foi possível salvar as configurações de backup</string>
     <string name="feature_settings_ui_backups_upload_title">Restaurar por upload</string>

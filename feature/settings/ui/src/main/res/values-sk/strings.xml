@@ -190,8 +190,8 @@
     <string name="feature_settings_ui_backups_weekly">Týždenne</string>
     <string name="feature_settings_ui_backups_keep_latest">Ponechať najnovšie</string>
     <string name="feature_settings_ui_backups_max_age">Maximálny vek v dňoch</string>
-    <string name="feature_settings_ui_backups_last_run">Posledné spustenie</string>
-    <string name="feature_settings_ui_backups_next_run">Ďalšie spustenie</string>
+    <string name="feature_settings_ui_backups_last_run">Posledné spustenie: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Ďalšie spustenie: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Nastavenia zálohovania boli uložené</string>
     <string name="feature_settings_ui_backups_schedule_error">Nastavenia zálohovania sa nepodarilo uložiť</string>
     <string name="feature_settings_ui_backups_upload_title">Obnoviť z nahraného súboru</string>

@@ -186,8 +186,8 @@
     <string name="feature_settings_ui_backups_weekly">Εβδομαδιαία</string>
     <string name="feature_settings_ui_backups_keep_latest">Διατήρηση των πιο πρόσφατων</string>
     <string name="feature_settings_ui_backups_max_age">Μέγιστη ηλικία σε ημέρες</string>
-    <string name="feature_settings_ui_backups_last_run">Τελευταία εκτέλεση</string>
-    <string name="feature_settings_ui_backups_next_run">Επόμενη εκτέλεση</string>
+    <string name="feature_settings_ui_backups_last_run">Τελευταία εκτέλεση: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Επόμενη εκτέλεση: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Οι ρυθμίσεις αντιγράφων ασφαλείας αποθηκεύτηκαν</string>
     <string name="feature_settings_ui_backups_schedule_error">Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων αντιγράφων ασφαλείας</string>
     <string name="feature_settings_ui_backups_upload_title">Επαναφορά από μεταφόρτωση</string>

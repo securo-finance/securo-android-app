@@ -186,8 +186,8 @@
     <string name="feature_settings_ui_backups_weekly">Wekelijks</string>
     <string name="feature_settings_ui_backups_keep_latest">Nieuwste bewaren</string>
     <string name="feature_settings_ui_backups_max_age">Maximale bewaartijd in dagen</string>
-    <string name="feature_settings_ui_backups_last_run">Laatst uitgevoerd</string>
-    <string name="feature_settings_ui_backups_next_run">Volgende uitvoering</string>
+    <string name="feature_settings_ui_backups_last_run">Laatst uitgevoerd: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Volgende uitvoering: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Back-upinstellingen opgeslagen</string>
     <string name="feature_settings_ui_backups_schedule_error">Kan back-upinstellingen niet opslaan</string>
     <string name="feature_settings_ui_backups_upload_title">Herstellen vanuit upload</string>

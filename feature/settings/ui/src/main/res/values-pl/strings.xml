@@ -190,8 +190,8 @@
     <string name="feature_settings_ui_backups_weekly">Co tydzień</string>
     <string name="feature_settings_ui_backups_keep_latest">Zachowaj najnowsze</string>
     <string name="feature_settings_ui_backups_max_age">Maksymalny wiek w dniach</string>
-    <string name="feature_settings_ui_backups_last_run">Ostatnie uruchomienie</string>
-    <string name="feature_settings_ui_backups_next_run">Następne uruchomienie</string>
+    <string name="feature_settings_ui_backups_last_run">Ostatnie uruchomienie: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Następne uruchomienie: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Ustawienia kopii zapisane</string>
     <string name="feature_settings_ui_backups_schedule_error">Nie udało się zapisać ustawień kopii</string>
     <string name="feature_settings_ui_backups_upload_title">Przywróć z pliku</string>

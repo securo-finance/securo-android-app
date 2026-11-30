@@ -190,8 +190,8 @@
     <string name="feature_settings_ui_backups_weekly">Еженедельно</string>
     <string name="feature_settings_ui_backups_keep_latest">Хранить последние</string>
     <string name="feature_settings_ui_backups_max_age">Максимальный возраст в днях</string>
-    <string name="feature_settings_ui_backups_last_run">Последний запуск</string>
-    <string name="feature_settings_ui_backups_next_run">Следующий запуск</string>
+    <string name="feature_settings_ui_backups_last_run">Последний запуск: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Следующий запуск: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Настройки копирования сохранены</string>
     <string name="feature_settings_ui_backups_schedule_error">Не удалось сохранить настройки копирования</string>
     <string name="feature_settings_ui_backups_upload_title">Восстановить из файла</string>

@@ -190,8 +190,8 @@
     <string name="feature_settings_ui_backups_weekly">Týdně</string>
     <string name="feature_settings_ui_backups_keep_latest">Počet uchovávaných záloh</string>
     <string name="feature_settings_ui_backups_max_age">Maximální stáří ve dnech</string>
-    <string name="feature_settings_ui_backups_last_run">Poslední spuštění</string>
-    <string name="feature_settings_ui_backups_next_run">Příští spuštění</string>
+    <string name="feature_settings_ui_backups_last_run">Poslední spuštění: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Příští spuštění: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">Nastavení zálohování uloženo</string>
     <string name="feature_settings_ui_backups_schedule_error">Nastavení zálohování se nepodařilo uložit</string>
     <string name="feature_settings_ui_backups_upload_title">Obnovit z nahraného souboru</string>

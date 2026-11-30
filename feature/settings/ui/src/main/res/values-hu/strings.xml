@@ -186,8 +186,8 @@
     <string name="feature_settings_ui_backups_weekly">Hetente</string>
     <string name="feature_settings_ui_backups_keep_latest">Legutóbbi mentések száma</string>
     <string name="feature_settings_ui_backups_max_age">Megőrzési idő (nap)</string>
-    <string name="feature_settings_ui_backups_last_run">Legutóbbi futtatás</string>
-    <string name="feature_settings_ui_backups_next_run">Következő futtatás</string>
+    <string name="feature_settings_ui_backups_last_run">Legutóbbi futtatás: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">Következő futtatás: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">A biztonsági mentés beállításai mentve</string>
     <string name="feature_settings_ui_backups_schedule_error">Nem sikerült menteni a biztonsági mentés beállításait</string>
     <string name="feature_settings_ui_backups_upload_title">Visszaállítás feltöltött fájlból</string>

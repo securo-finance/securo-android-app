@@ -196,8 +196,8 @@
     <string name="feature_settings_ui_backups_weekly">שבועי</string>
     <string name="feature_settings_ui_backups_keep_latest">שמירת האחרונים</string>
     <string name="feature_settings_ui_backups_max_age">גיל מרבי בימים</string>
-    <string name="feature_settings_ui_backups_last_run">הרצה אחרונה</string>
-    <string name="feature_settings_ui_backups_next_run">הרצה הבאה</string>
+    <string name="feature_settings_ui_backups_last_run">הרצה אחרונה: %1$s</string>
+    <string name="feature_settings_ui_backups_next_run">הרצה הבאה: %1$s</string>
     <string name="feature_settings_ui_backups_schedule_saved">הגדרות הגיבוי נשמרו</string>
     <string name="feature_settings_ui_backups_schedule_error">לא ניתן לשמור את הגדרות הגיבוי</string>
     <string name="feature_settings_ui_backups_upload_title">שחזור מהעלאה</string>

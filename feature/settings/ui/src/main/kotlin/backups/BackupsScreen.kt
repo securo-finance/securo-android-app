@@ -215,8 +215,8 @@ private fun ScheduleCard(uiState: BackupsUiState, actions: BackupsActions) {
             if (!uiState.formValid) {
                 Text(stringResource(R.string.feature_settings_ui_backups_invalid_retention), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
-            uiState.schedule?.lastRunEpochMillis?.let { Note(stringResource(R.string.feature_settings_ui_backups_last_run) + ": " + dateTime(it)) }
-            uiState.schedule?.nextRunEpochMillis?.takeIf { form.enabled }?.let { Note(stringResource(R.string.feature_settings_ui_backups_next_run) + ": " + dateTime(it)) }
+            uiState.schedule?.lastRunEpochMillis?.let { Note(stringResource(R.string.feature_settings_ui_backups_last_run, dateTime(it))) }
+            uiState.schedule?.nextRunEpochMillis?.takeIf { form.enabled }?.let { Note(stringResource(R.string.feature_settings_ui_backups_next_run, dateTime(it))) }
             if (editable) {
                 Button(
                     onClick = actions.onSaveSchedule,
