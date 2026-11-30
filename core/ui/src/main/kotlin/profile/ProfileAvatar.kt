@@ -43,6 +43,8 @@ data class ProfileAvatarState(
     val workspaceName: String? = null,
     /** On wide windows the navigation rail shows the avatar, so the top bars leave it out. */
     val shownInRail: Boolean = false,
+    /** The notifications bell beside the avatar; `null` when the server has no notifications (before 0.23). */
+    val notificationBell: NotificationBellState? = null,
     val onClick: () -> Unit,
 )
 

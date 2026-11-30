@@ -192,4 +192,6 @@
     <string name="core_ui_icon_search_emoji">Αναζήτηση emoji</string>
     <string name="core_ui_emoji_section_sport">Αθλητισμός</string>
     <string name="core_ui_emoji_section_travel">Ταξίδια</string>
+    <string name="core_ui_notifications">Ειδοποιήσεις</string>
+    <string name="core_ui_notifications_unread">Ειδοποιήσεις, %1$d μη αναγνωσμένες</string>
 </resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Notifications</string>
+    <string name="feature_notifications_ui_mark_all_read">Mark all as read</string>
+    <string name="feature_notifications_ui_empty_title">You\'re all caught up</string>
+    <string name="feature_notifications_ui_empty_body">When something needs your attention, like a bank sync that stopped or a budget close to its limit, it shows up here.</string>
+    <string name="feature_notifications_ui_error_offline">You\'re offline. Showing what\'s saved on this phone.</string>
+    <string name="feature_notifications_ui_error_certificate">This phone no longer trusts the server\'s certificate.</string>
+    <string name="feature_notifications_ui_error_server">The server had a problem. Try again in a moment.</string>
+    <string name="feature_notifications_ui_unread">Unread</string>
+    <string name="feature_notifications_ui_connection_title">%1$s stopped syncing</string>
+    <string name="feature_notifications_ui_connection_detail">Open bank connections to see what it needs.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">The bank is limiting requests. Securo will try again later.</string>
+    <string name="feature_notifications_ui_recurring_title">%1$s wasn\'t created</string>
+    <string name="feature_notifications_ui_recurring_detail">It was due on %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">%1$s is at %2$d%% of its budget</string>
+    <string name="feature_notifications_ui_budget_reached">%1$s reached its budget</string>
+    <string name="feature_notifications_ui_budget_detail">%1$s spent of %2$s</string>
+    <string name="feature_notifications_ui_flag_title">Flagged transactions past their reminder date: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Review them in Transactions.</string>
+    <string name="feature_notifications_ui_match_title">Reconciliation questions waiting: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Answer them in Rules.</string>
+    <string name="feature_notifications_ui_invoice_title">%1$s is overdue</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, due %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s shared %2$s with you</string>
+    <string name="feature_notifications_ui_group_changed">%1$s changed your share of %2$s</string>
+    <string name="feature_notifications_ui_group_batch">%1$s shared expenses with you: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · your share: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s recorded a payment</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s paid %2$s %3$s · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Scheduled backup failed</string>
+    <string name="feature_notifications_ui_backup_detail">Last attempt: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Something needs your attention</string>
+    <string name="feature_notifications_ui_just_now">Just now</string>
+</resources>

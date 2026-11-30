@@ -192,4 +192,6 @@
     <string name="core_ui_icon_search_emoji">Hľadať emoji</string>
     <string name="core_ui_emoji_section_sport">Šport</string>
     <string name="core_ui_emoji_section_travel">Cestovanie</string>
+    <string name="core_ui_notifications">Upozornenia</string>
+    <string name="core_ui_notifications_unread">Upozornenia, neprečítané: %1$d</string>
 </resources>

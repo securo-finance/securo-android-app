@@ -66,6 +66,7 @@ val securoFeatures = listOf(
     "groups",
     "imports",
     "invoices",
+    "notifications",
     "rules",
     "payees",
     "recurring",

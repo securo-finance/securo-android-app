@@ -192,4 +192,6 @@
     <string name="core_ui_icon_search_emoji">Поиск эмодзи</string>
     <string name="core_ui_emoji_section_sport">Спорт</string>
     <string name="core_ui_emoji_section_travel">Путешествия</string>
+    <string name="core_ui_notifications">Уведомления</string>
+    <string name="core_ui_notifications_unread">Уведомления, непрочитанных: %1$d</string>
 </resources>

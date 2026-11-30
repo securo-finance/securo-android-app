@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Notifiche</string>
+    <string name="feature_notifications_ui_mark_all_read">Segna tutte come lette</string>
+    <string name="feature_notifications_ui_empty_title">Sei in pari</string>
+    <string name="feature_notifications_ui_empty_body">Quando qualcosa richiede la tua attenzione, come una sincronizzazione bancaria interrotta o un budget vicino al limite, compare qui.</string>
+    <string name="feature_notifications_ui_error_offline">Sei offline. Vedi ciò che è salvato su questo telefono.</string>
+    <string name="feature_notifications_ui_error_certificate">Questo telefono non si fida più del certificato del server.</string>
+    <string name="feature_notifications_ui_error_server">Il server ha avuto un problema. Riprova tra poco.</string>
+    <string name="feature_notifications_ui_unread">Da leggere</string>
+    <string name="feature_notifications_ui_connection_title">%1$s non si sincronizza più</string>
+    <string name="feature_notifications_ui_connection_detail">Apri le connessioni bancarie per vedere cosa serve.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">La banca sta limitando le richieste. Securo riproverà più tardi.</string>
+    <string name="feature_notifications_ui_recurring_title">%1$s non è stato creato</string>
+    <string name="feature_notifications_ui_recurring_detail">Scadeva il %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">%1$s è al %2$d%% del budget</string>
+    <string name="feature_notifications_ui_budget_reached">%1$s ha raggiunto il budget</string>
+    <string name="feature_notifications_ui_budget_detail">%1$s spesi su %2$s</string>
+    <string name="feature_notifications_ui_flag_title">Transazioni contrassegnate con promemoria scaduto: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Controllale in Transazioni.</string>
+    <string name="feature_notifications_ui_match_title">Domande di riconciliazione in attesa: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Rispondi in Regole.</string>
+    <string name="feature_notifications_ui_invoice_title">%1$s è scaduta</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, scadenza %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s ha condiviso %2$s con te</string>
+    <string name="feature_notifications_ui_group_changed">%1$s ha modificato la tua quota di %2$s</string>
+    <string name="feature_notifications_ui_group_batch">%1$s ha condiviso spese con te: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · la tua quota: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s ha registrato un pagamento</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s ha pagato %3$s a %2$s · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Backup programmato non riuscito</string>
+    <string name="feature_notifications_ui_backup_detail">Ultimo tentativo: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Qualcosa richiede la tua attenzione</string>
+    <string name="feature_notifications_ui_just_now">Proprio ora</string>
+</resources>

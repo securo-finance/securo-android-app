@@ -192,4 +192,6 @@
     <string name="core_ui_icon_search_emoji">Pesquisar emoji</string>
     <string name="core_ui_emoji_section_sport">Desporto</string>
     <string name="core_ui_emoji_section_travel">Viagens</string>
+    <string name="core_ui_notifications">Notificações</string>
+    <string name="core_ui_notifications_unread">Notificações, %1$d por ler</string>
 </resources>

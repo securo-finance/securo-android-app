@@ -192,4 +192,6 @@
     <string name="core_ui_icon_search_emoji">Emoji keresése</string>
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Utazás</string>
+    <string name="core_ui_notifications">Értesítések</string>
+    <string name="core_ui_notifications_unread">Értesítések, %1$d olvasatlan</string>
 </resources>

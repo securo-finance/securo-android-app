@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.model.SessionState
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.ui.profile.initialsOf
+import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
@@ -32,6 +33,7 @@ class ProfileViewModel @Inject constructor(
     sessionManager: SessionManager,
     settingsRepository: SettingsRepository,
     private val workspacesRepository: WorkspacesRepository,
+    notificationsRepository: NotificationsRepository,
 ) : ViewModel() {
 
     /** What the active workspace lets the user do and which modules it shows (spec rules 12, 13). */
@@ -70,6 +72,16 @@ class ProfileViewModel @Inject constructor(
                 .collect { settingsRepository.rememberAccent(it) }
         }
     }
+
+    /**
+     * The bell's unread count beside the avatar; `null` while the server has no notifications
+     * (before Securo 0.23), which hides the bell.
+     */
+    val notificationBell: StateFlow<Int?> = combine(
+        notificationsRepository.observeAvailable(),
+        notificationsRepository.observeUnreadCount(),
+    ) { available, unread -> unread.takeIf { available } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** The active workspace's color for the avatar's ring, once the user has more than one. */
     val workspaceRing: StateFlow<String?> = workspacesRepository.activeWorkspace

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_notifications_ui_title">Értesítések</string>
+    <string name="feature_notifications_ui_mark_all_read">Összes megjelölése olvasottként</string>
+    <string name="feature_notifications_ui_empty_title">Mindent elintéztél</string>
+    <string name="feature_notifications_ui_empty_body">Ha valami a figyelmedet igényli, például leállt egy banki szinkronizálás, vagy egy költségkeret a határához közelít, itt jelenik meg.</string>
+    <string name="feature_notifications_ui_error_offline">Offline vagy. A telefonon mentett adatok láthatók.</string>
+    <string name="feature_notifications_ui_error_certificate">Ez a telefon már nem bízik a szerver tanúsítványában.</string>
+    <string name="feature_notifications_ui_error_server">Hiba történt a szerveren. Próbáld újra egy kicsit később.</string>
+    <string name="feature_notifications_ui_unread">Olvasatlan</string>
+    <string name="feature_notifications_ui_connection_title">A(z) %1$s szinkronizálása leállt</string>
+    <string name="feature_notifications_ui_connection_detail">Nyisd meg a bankkapcsolatokat, hogy lásd, mi szükséges.</string>
+    <string name="feature_notifications_ui_connection_rate_limited">A bank korlátozza a kéréseket. A Securo később újra megpróbálja.</string>
+    <string name="feature_notifications_ui_recurring_title">A(z) %1$s nem jött létre</string>
+    <string name="feature_notifications_ui_recurring_detail">Esedékes volt: %1$s.</string>
+    <string name="feature_notifications_ui_budget_close">A(z) %1$s a költségkeret %2$d%%-ánál tart</string>
+    <string name="feature_notifications_ui_budget_reached">A(z) %1$s elérte a költségkeretét</string>
+    <string name="feature_notifications_ui_budget_detail">%1$s elköltve ennyiből: %2$s</string>
+    <string name="feature_notifications_ui_flag_title">Megjelölt tranzakciók lejárt emlékeztetővel: %1$d</string>
+    <string name="feature_notifications_ui_flag_detail">Nézd át őket a Tranzakciókban.</string>
+    <string name="feature_notifications_ui_match_title">Megválaszolatlan egyeztetési kérdések: %1$d</string>
+    <string name="feature_notifications_ui_match_detail">Válaszolj rájuk a Szabályokban.</string>
+    <string name="feature_notifications_ui_invoice_title">A(z) %1$s lejárt</string>
+    <string name="feature_notifications_ui_invoice_detail">%1$s, esedékes: %2$s</string>
+    <string name="feature_notifications_ui_group_added">%1$s megosztotta veled: %2$s</string>
+    <string name="feature_notifications_ui_group_changed">%1$s módosította a részedet ebben: %2$s</string>
+    <string name="feature_notifications_ui_group_batch">%1$s kiadásokat osztott meg veled: %2$d</string>
+    <string name="feature_notifications_ui_group_share">%1$s · a részed: %2$s</string>
+    <string name="feature_notifications_ui_group_paid">%1$s rögzített egy fizetést</string>
+    <string name="feature_notifications_ui_group_paid_detail">%1$s fizetett neki: %2$s, %3$s · %4$s</string>
+    <string name="feature_notifications_ui_backup_title">Az ütemezett biztonsági mentés sikertelen</string>
+    <string name="feature_notifications_ui_backup_detail">Utolsó próbálkozás: %1$s</string>
+    <string name="feature_notifications_ui_unknown_title">Valami a figyelmedet igényli</string>
+    <string name="feature_notifications_ui_just_now">Az imént</string>
+</resources>

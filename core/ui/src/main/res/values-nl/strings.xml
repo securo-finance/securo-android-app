@@ -192,4 +192,6 @@
     <string name="core_ui_icon_search_emoji">Emoji zoeken</string>
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Reizen</string>
+    <string name="core_ui_notifications">Meldingen</string>
+    <string name="core_ui_notifications_unread">Meldingen, %1$d ongelezen</string>
 </resources>
