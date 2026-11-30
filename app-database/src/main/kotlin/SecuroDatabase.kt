@@ -69,7 +69,7 @@ import com.usesecuro.feature.transactions.data.local.TransactionMonthEntity
         SplitGroupEntity::class,
         RuleEntity::class,
     ],
-    version = 3,
+    version = 4,
     // QA builds: a schema change only needs this version bumped. There are no migrations; the
     // database is rebuilt and the next sync downloads everything again (see DatabaseModule).
     // Before release, migrations come back (spec section 6): the exported schemas are kept for that.
