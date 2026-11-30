@@ -1,5 +1,7 @@
 package com.usesecuro.feature.goals.ui.editor
 
+import com.usesecuro.feature.goals.repositoryapi.GoalsResult
+import com.usesecuro.core.common.time.DayClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.money.parseAmount
@@ -69,6 +71,8 @@ internal data class GoalEditorUiState(
     val goal: Goal? = null,
     val errors: Set<GoalFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Securo 0.23's history and projection, for a saved goal. */
+    val chart: GoalChartState = GoalChartState.Loading,
 ) {
     /**
      * Every required field has something in it, so Save can be tapped: the name, the target, and
@@ -94,6 +98,7 @@ internal class GoalEditorViewModel @AssistedInject constructor(
     private val accountsRepository: AccountsRepository,
     private val authRepository: AuthRepository,
     private val assetsRepository: AssetsRepository,
+    private val dayClock: DayClock,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -143,7 +148,23 @@ internal class GoalEditorViewModel @AssistedInject constructor(
                     form = goal?.toForm() ?: state.form.copy(currency = defaultCurrency),
                 )
             }
+            goal?.let { loadChart(it) }
         }
+    }
+
+    fun retryChart() {
+        _uiState.value.goal?.let { goal -> viewModelScope.launch { loadChart(goal) } }
+    }
+
+    /** Online; offline (or refused) the forecast still starts from the goal's current amount. */
+    private suspend fun loadChart(goal: Goal) {
+        _uiState.update { it.copy(chart = GoalChartState.Loading) }
+        val today = dayClock.today()
+        val chart = when (val result = repository.history(goal, today)) {
+            is GoalsResult.Success -> GoalChartState.Loaded(goalChart(goal, result.value.points, today), result.value.note)
+            is GoalsResult.Failure -> GoalChartState.Failed(goalChart(goal, emptyList(), today))
+        }
+        _uiState.update { it.copy(chart = chart) }
     }
 
     fun onFormChange(form: GoalForm) = _uiState.update {
