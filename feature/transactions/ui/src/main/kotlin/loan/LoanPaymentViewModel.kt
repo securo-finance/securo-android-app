@@ -35,6 +35,8 @@ internal data class LoanPaymentUiState(
     /** The payment being divided. */
     val payment: Money? = null,
     val rows: List<LoanRow> = emptyList(),
+    /** The rows as last loaded or saved: what leaving would keep. */
+    val savedRows: List<LoanRow> = emptyList(),
     /** What Securo has saved now (empty: no breakdown yet). */
     val saved: List<LoanPart> = emptyList(),
     val isWorking: Boolean = false,
@@ -45,6 +47,10 @@ internal data class LoanPaymentUiState(
         get() = rows.flatMap { listOf(it.principal, it.interest) }
             .map { text -> if (text.isBlank()) BigDecimal.ZERO else parseAmount(text)?.takeIf { it.signum() >= 0 } ?: return null }
             .fold(BigDecimal.ZERO, BigDecimal::add)
+
+    /** Something typed that isn't saved yet. */
+    val hasChanges: Boolean
+        get() = rows != savedRows
 
     /** The parts add up to the payment, like Securo requires. */
     val canSave: Boolean
@@ -92,16 +98,12 @@ internal class LoanPaymentViewModel @AssistedInject constructor(
                         // A closed loan stays only while this payment still names it.
                         .filter { account -> !account.isClosed || payment.parts.any { it.loanAccountId == account.id } }
                         .sortedBy { it.name.lowercase() }
+                    val rows = loans.map { loan ->
+                        val part = payment.parts.firstOrNull { it.loanAccountId == loan.id }
+                        LoanRow(loan.id, loan.name, part?.principal?.amount?.toPlainString().orEmpty(), part?.interest?.amount?.toPlainString().orEmpty())
+                    }
                     _uiState.update { state ->
-                        state.copy(
-                            isLoading = false,
-                            payment = payment.payment,
-                            saved = payment.parts,
-                            rows = loans.map { loan ->
-                                val part = payment.parts.firstOrNull { it.loanAccountId == loan.id }
-                                LoanRow(loan.id, loan.name, part?.principal?.amount?.toPlainString().orEmpty(), part?.interest?.amount?.toPlainString().orEmpty())
-                            },
-                        )
+                        state.copy(isLoading = false, payment = payment.payment, saved = payment.parts, rows = rows, savedRows = rows)
                     }
                 }
             }
@@ -126,7 +128,9 @@ internal class LoanPaymentViewModel @AssistedInject constructor(
         }
         work {
             when (val result = repository.saveLoanPayment(transactionId, parts)) {
-                is TransactionsResult.Success -> _uiState.update { it.copy(saved = result.value.parts, message = LoanMessage.Saved) }
+                is TransactionsResult.Success -> _uiState.update {
+                    it.copy(saved = result.value.parts, savedRows = state.rows, message = LoanMessage.Saved)
+                }
                 is TransactionsResult.Failure -> failed(result)
             }
         }
@@ -135,7 +139,8 @@ internal class LoanPaymentViewModel @AssistedInject constructor(
     fun remove() = work {
         when (val result = repository.removeLoanPayment(transactionId)) {
             is TransactionsResult.Success -> _uiState.update { state ->
-                state.copy(saved = emptyList(), rows = state.rows.map { it.copy(principal = "", interest = "") }, message = LoanMessage.Removed)
+                val cleared = state.rows.map { it.copy(principal = "", interest = "") }
+                state.copy(saved = emptyList(), rows = cleared, savedRows = cleared, message = LoanMessage.Removed)
             }
 
             is TransactionsResult.Failure -> failed(result)

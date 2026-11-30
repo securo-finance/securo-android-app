@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -33,10 +35,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.ShimmerLines
-import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.form.AmountInput
+import com.usesecuro.core.ui.form.DiscardChangesGuard
+import com.usesecuro.core.ui.form.rememberAutoFocus
+import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
@@ -60,6 +64,9 @@ internal fun LoanPaymentRoute(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // Back with something typed asks first, instead of losing it.
+    val discard = rememberDiscardChangesState()
+    DiscardChangesGuard(discard, uiState.hasChanges, onDiscard = onBack)
     LoanPaymentScreen(
         uiState = uiState,
         actions = LoanPaymentActions(
@@ -70,7 +77,7 @@ internal fun LoanPaymentRoute(
             onRetry = viewModel::load,
             onDismissMessage = viewModel::dismissMessage,
         ),
-        onBack = onBack,
+        onBack = { discard.leave(uiState.hasChanges, onBack) },
         modifier = modifier,
     )
 }
@@ -117,7 +124,7 @@ internal fun LoanPaymentScreen(
                 )
 
                 else -> Column(
-                    Modifier.contentWidth().verticalScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
+                    Modifier.widthIn(max = dims.layout.formMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 ) {
                     BreakdownForm(uiState, payment, actions)
@@ -136,12 +143,19 @@ private fun ColumnScope.BreakdownForm(uiState: LoanPaymentUiState, payment: Mone
         style = MaterialTheme.typography.bodyMedium,
         color = secondary,
     )
-    for (row in uiState.rows) {
+    // The first loan's principal takes the keyboard, like every form's first field.
+    val autoFocus = rememberAutoFocus()
+    for ((index, row) in uiState.rows.withIndex()) {
         SecuroCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(dims.spacing.l), verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                 Text(row.name, style = MaterialTheme.typography.titleMedium)
                 // One above the other: each gets the width an amount needs.
-                PartField(R.string.feature_transactions_ui_loan_principal, row.principal, { actions.onPrincipalChange(row.id, it) }, Modifier.fillMaxWidth())
+                PartField(
+                    R.string.feature_transactions_ui_loan_principal,
+                    row.principal,
+                    { actions.onPrincipalChange(row.id, it) },
+                    if (index == 0) Modifier.focusRequester(autoFocus).fillMaxWidth() else Modifier.fillMaxWidth(),
+                )
                 PartField(R.string.feature_transactions_ui_loan_interest, row.interest, { actions.onInterestChange(row.id, it) }, Modifier.fillMaxWidth())
                 Text(
                     stringResource(R.string.feature_transactions_ui_loan_split, percent(row.principal, payment), percent(row.interest, payment)),

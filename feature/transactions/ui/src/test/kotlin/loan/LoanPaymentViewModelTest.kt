@@ -77,6 +77,20 @@ class LoanPaymentViewModelTest {
     }
 
     @Test
+    fun typingIsAChangeUntilSaved() = runTest {
+        val viewModel = LoanPaymentViewModel("pay", transactions, accounts)
+        advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.hasChanges)
+
+        viewModel.onPrincipalChange("mortgage", "1500")
+        assertTrue(viewModel.uiState.value.hasChanges)
+        viewModel.save()
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.hasChanges)
+    }
+
+    @Test
     fun offlineItCantLoad() = runTest {
         transactions.nextLoanError = TransactionsError.OFFLINE
         val viewModel = LoanPaymentViewModel("pay", transactions, accounts)
