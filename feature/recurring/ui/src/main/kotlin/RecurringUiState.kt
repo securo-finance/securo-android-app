@@ -64,8 +64,8 @@ internal enum class TotalsBasis {
 
 /**
  * The rules, and the card's totals: Securo's [summary] of this month when it has every rule as the
- * device does, else the app's own estimate (offline before a first download, an older server, or
- * local changes not synced yet).
+ * device does, else the app's own estimate (offline before a first download, an older server,
+ * local changes not synced yet, or a summary from before the primary currency changed).
  */
 internal fun List<RecurringTransaction>.toPresentation(
     primary: CurrencyCode,
@@ -75,10 +75,11 @@ internal fun List<RecurringTransaction>.toPresentation(
     val base = RecurringPresentation(
         active = active.sortedWith(compareBy(nullsLast()) { it.nextOccurrence }),
         inactive = inactive.sortedBy { it.description.lowercase() },
-        monthlyExpenses = Money(BigDecimal.ZERO.setScale(2), primary),
-        monthlyIncome = Money(BigDecimal.ZERO.setScale(2), primary),
+        monthlyExpenses = Money(BigDecimal.ZERO.setScale(Money.SCALE), primary),
+        monthlyIncome = Money(BigDecimal.ZERO.setScale(Money.SCALE), primary),
     )
-    if (summary != null && all { it.syncState == SyncState.SYNCED }) {
+    // A summary in another currency is from before the primary currency changed: the next refresh replaces it.
+    if (summary != null && summary.income.currency == primary && all { it.syncState == SyncState.SYNCED }) {
         return base.copy(
             monthlyExpenses = summary.expenses,
             monthlyIncome = summary.income,
@@ -100,8 +101,8 @@ internal fun List<RecurringTransaction>.toPresentation(
         }
     }
     return base.copy(
-        monthlyExpenses = Money(expenses.setScale(2), primary),
-        monthlyIncome = Money(income.setScale(2), primary),
+        monthlyExpenses = Money(expenses.setScale(Money.SCALE), primary),
+        monthlyIncome = Money(income.setScale(Money.SCALE), primary),
         unconvertedCount = unconverted,
     )
 }

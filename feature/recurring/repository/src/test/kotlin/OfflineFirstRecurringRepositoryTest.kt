@@ -347,6 +347,24 @@ class OfflineFirstRecurringRepositoryTest {
     }
 
     @Test
+    fun anUnreadableCachedSummaryIsIgnoredNotACrash() = runTest {
+        // Not an ISO 4217 code: Money would refuse it inside the flow the screen collects.
+        summaryDao.upsert(
+            RecurringMonthSummaryEntity(
+                month = "2026-10-01",
+                currency = "usd",
+                income = BigDecimal.ONE,
+                expenses = BigDecimal.ONE,
+                net = BigDecimal.ZERO,
+                transferCount = 0,
+                unconvertedCount = 0,
+            ),
+        )
+
+        assertNull(repository.observeMonthSummary(october).first())
+    }
+
+    @Test
     fun offlineKeepsTheLastSummary() = runTest {
         repository.refresh()
         securo.summaryCode = 503

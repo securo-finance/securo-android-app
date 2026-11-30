@@ -127,9 +127,9 @@ class RecurringRemoteDataSource @Inject constructor(
         RecurringMonthSummaryEntity(
             month = month.toString(),
             currency = dto.currency,
-            income = dto.income.setScale(2, RoundingMode.HALF_EVEN),
-            expenses = dto.expenses.setScale(2, RoundingMode.HALF_EVEN),
-            net = dto.net.setScale(2, RoundingMode.HALF_EVEN),
+            income = dto.income.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+            expenses = dto.expenses.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+            net = dto.net.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
             transferCount = dto.transferCount,
             unconvertedCount = dto.unconvertedCount,
         )

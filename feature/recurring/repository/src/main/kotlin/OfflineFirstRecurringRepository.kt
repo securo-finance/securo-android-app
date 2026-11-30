@@ -309,9 +309,10 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
     }
 }
 
-private fun RecurringMonthSummaryEntity.toModel(): RecurringMonthSummary {
+/** `null` when the cached row can't be read (an invalid currency or month): the card then shows its own estimate. */
+private fun RecurringMonthSummaryEntity.toModel(): RecurringMonthSummary? = try {
     val currency = CurrencyCode(currency)
-    return RecurringMonthSummary(
+    RecurringMonthSummary(
         month = LocalDate.parse(month),
         income = Money(income, currency),
         expenses = Money(expenses, currency),
@@ -319,6 +320,8 @@ private fun RecurringMonthSummaryEntity.toModel(): RecurringMonthSummary {
         transferCount = transferCount,
         unconvertedCount = unconvertedCount,
     )
+} catch (_: IllegalArgumentException) {
+    null
 }
 
 /**

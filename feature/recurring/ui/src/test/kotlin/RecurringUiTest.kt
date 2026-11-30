@@ -138,6 +138,17 @@ class RecurringUiTest {
     }
 
     @Test
+    fun cardFallsBackToTheEstimateWhenTheSummaryIsInAnotherCurrency() {
+        // The primary currency changed to BRL; the cached summary is still in USD until the next refresh.
+        val rules = listOf(rule("rent", amount = "2500", currency = "BRL"))
+        val p = rules.toPresentation(CurrencyCode("BRL"), monthSummary())
+
+        assertEquals(TotalsBasis.AVERAGE, p.totalsBasis)
+        assertEquals(CurrencyCode("BRL"), p.monthlyExpenses.currency)
+        assertEquals(BigDecimal("2500.00"), p.monthlyExpenses.amount)
+    }
+
+    @Test
     fun listShowsTheCachedSummaryOfThisMonth() = runTest {
         repository.rules.value = listOf(rule("rent", amount = "2500", currency = "BRL"))
         accounts.primaryCurrency.value = usd
