@@ -45,6 +45,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usesecuro.core.ui.form.DiscardChangesGuard
+import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import com.usesecuro.core.designsystem.component.ShimmerLines
@@ -80,6 +82,9 @@ internal fun BackupsRoute(
         if (!viewModel.uiState.value.isLoading) viewModel.loadList()
         onPauseOrDispose {}
     }
+    // Back with an unsaved schedule asks first, instead of losing it.
+    val discard = rememberDiscardChangesState()
+    DiscardChangesGuard(discard, uiState.formChanged, onDiscard = onBack)
     BackupsScreen(
         uiState = uiState,
         actions = BackupsActions(
@@ -93,7 +98,7 @@ internal fun BackupsRoute(
             onRetryList = viewModel::loadList,
             onDismissMessage = viewModel::dismissMessage,
         ),
-        onBack = onBack,
+        onBack = { discard.leave(uiState.formChanged, onBack) },
         modifier = modifier,
     )
 }
