@@ -33,7 +33,6 @@
     <string name="feature_dashboard_ui_budgets_left">נותרו %1$s</string>
     <string name="feature_dashboard_ui_budgets_over">חריגה של %1$s</string>
     <string name="feature_dashboard_ui_budgets_used">נוצלו %1$s</string>
-    <string name="feature_dashboard_ui_budgets_expected">צפוי עד סוף החודש: %1$s</string>
     <plurals name="feature_dashboard_ui_budgets_over_count">
         <item quantity="one">%d בחריגה מהתקציב</item>
         <item quantity="two">%d בחריגה מהתקציב</item>

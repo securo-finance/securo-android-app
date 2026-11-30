@@ -32,10 +32,8 @@ internal data class BudgetsPresentation(
     val totalBudget: Money,
     /** Spent in budgeted categories only, so it compares with [totalBudget]. */
     val totalSpent: Money,
-    val totalProjected: Money,
     val remaining: Money,
     val usedFraction: Double?,
-    val projectedFraction: Double?,
     val overCount: Int,
     val warningCount: Int,
     val spendingFetchedAtEpochMillis: Long?,
@@ -51,13 +49,11 @@ internal fun BudgetMonth.toPresentation(): BudgetsPresentation {
     val summary = summary()
     return BudgetsPresentation(
         budgeted = budgeted,
-        unbudgeted = without.sortedByDescending { it.spent.amount.max(it.projected.amount) },
+        unbudgeted = without.sortedByDescending { it.spent.amount },
         totalBudget = summary.totalBudget,
         totalSpent = summary.totalSpent,
-        totalProjected = summary.totalProjected,
         remaining = summary.remaining,
         usedFraction = summary.usedFraction,
-        projectedFraction = summary.projectedFraction,
         overCount = summary.overCount,
         warningCount = summary.warningCount,
         spendingFetchedAtEpochMillis = spendingFetchedAtEpochMillis,

@@ -41,7 +41,14 @@ internal data class DashboardPresentation(
         cashBalance = Money(BigDecimal.ZERO, netWorth.currency),
         investmentAccounts = Money(BigDecimal.ZERO, netWorth.currency),
     ),
-)
+) {
+    /**
+     * What the spending donut adds up to: its slices, which count pending and projected spending
+     * (Securo's `projected_total`), so it can exceed the month's settled [expenses].
+     */
+    val spendingTotal: Money
+        get() = Money(categories.sumOf { it.total.amount }, expenses.currency)
+}
 
 /** The summary card's figures, all in the primary currency except [balanceByCurrency]. */
 @Immutable

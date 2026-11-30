@@ -35,7 +35,7 @@ private val PreviewBudgetLines = listOf(
             syncError = null,
         ),
         spent = Money(BigDecimal("642.30"), PreviewCurrency),
-        projected = Money(BigDecimal("642.30"), PreviewCurrency),
+        settled = Money(BigDecimal("642.30"), PreviewCurrency),
         previousMonthSpent = Money(BigDecimal("580.10"), PreviewCurrency),
     ),
     BudgetLine(
@@ -54,7 +54,7 @@ private val PreviewBudgetLines = listOf(
             syncError = null,
         ),
         spent = Money(BigDecimal("255.10"), PreviewCurrency),
-        projected = Money(BigDecimal("310.00"), PreviewCurrency),
+        settled = Money(BigDecimal("255.10"), PreviewCurrency),
         previousMonthSpent = Money(BigDecimal("280.00"), PreviewCurrency),
     ),
     BudgetLine(
@@ -73,7 +73,7 @@ private val PreviewBudgetLines = listOf(
             syncError = null,
         ),
         spent = Money(BigDecimal("85.40"), PreviewCurrency),
-        projected = Money(BigDecimal("140.00"), PreviewCurrency),
+        settled = Money(BigDecimal("85.40"), PreviewCurrency),
         previousMonthSpent = Money(BigDecimal("160.00"), PreviewCurrency),
     ),
     BudgetLine(
@@ -92,7 +92,7 @@ private val PreviewBudgetLines = listOf(
             syncError = BudgetSyncError.DUPLICATE,
         ),
         spent = Money(BigDecimal("20.00"), PreviewCurrency),
-        projected = Money(BigDecimal("20.00"), PreviewCurrency),
+        settled = Money(BigDecimal("20.00"), PreviewCurrency),
         previousMonthSpent = PreviewZero,
     ),
     BudgetLine(
@@ -103,7 +103,7 @@ private val PreviewBudgetLines = listOf(
         groupName = null,
         budget = null,
         spent = Money(BigDecimal("120.00"), PreviewCurrency),
-        projected = Money(BigDecimal("120.00"), PreviewCurrency),
+        settled = Money(BigDecimal("120.00"), PreviewCurrency),
         previousMonthSpent = PreviewZero,
     ),
     BudgetLine(
@@ -114,7 +114,7 @@ private val PreviewBudgetLines = listOf(
         groupName = null,
         budget = null,
         spent = Money(BigDecimal("89.99"), PreviewCurrency),
-        projected = Money(BigDecimal("89.99"), PreviewCurrency),
+        settled = Money(BigDecimal("89.99"), PreviewCurrency),
         previousMonthSpent = PreviewZero,
     ),
 )
