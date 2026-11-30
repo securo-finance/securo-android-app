@@ -26,7 +26,18 @@ import com.usesecuro.core.designsystem.component.ShimmerLines
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.core.ui.form.SecuroTextField
+import com.usesecuro.core.ui.form.SecuroFilledTextField
+import com.usesecuro.core.ui.R as CoreUiR
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import com.usesecuro.core.ui.form.rememberAutoFocus
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.feature.assets.repositoryapi.Benchmark
@@ -58,23 +69,57 @@ internal fun BenchmarkSearchScreen(
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
+    // Open on arrival, to type at once; the search icon opens it again once closed.
+    var searchOpen by rememberSaveable { mutableStateOf(true) }
     Scaffold(
         modifier = modifier,
-        topBar = { SecuroTopAppBar(title = stringResource(R.string.feature_assets_ui_performance_compare), onBack = onBack) },
+        topBar = {
+            if (searchOpen) {
+                SecuroTopAppBar(
+                    title = {
+                        SecuroFilledTextField(
+                            value = uiState.query,
+                            onValueChange = onQueryChange,
+                            placeholder = { Text(stringResource(R.string.feature_assets_ui_performance_search), maxLines = 1) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                            modifier = Modifier.fillMaxWidth().focusRequester(rememberAutoFocus()),
+                        )
+                    },
+                    onBack = onBack,
+                    actions = {
+                        IconButton(onClick = {
+                            onQueryChange("")
+                            searchOpen = false
+                        }) {
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(CoreUiR.string.core_ui_clear))
+                        }
+                    },
+                )
+            } else {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_assets_ui_performance_compare),
+                    onBack = onBack,
+                    actions = {
+                        IconButton(onClick = { searchOpen = true }) {
+                            Icon(Icons.Rounded.Search, contentDescription = stringResource(CoreUiR.string.core_ui_search))
+                        }
+                    },
+                )
+            }
+        },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
             Column(
                 Modifier.contentWidth().padding(dims.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
             ) {
-                SecuroTextField(
-                    value = uiState.query,
-                    onValueChange = onQueryChange,
-                    placeholder = { Text(stringResource(R.string.feature_assets_ui_performance_search)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    modifier = Modifier.fillMaxWidth().focusRequester(rememberAutoFocus()),
-                )
                 val note = when {
                     !uiState.isActive -> stringResource(R.string.feature_assets_ui_performance_search_hint)
                     uiState.error != null -> stringResource(uiState.error.messageRes)

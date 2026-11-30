@@ -154,8 +154,9 @@ private fun Results(uiState: PerformanceUiState, palette: List<Color>, actions: 
 private fun BenchmarkRow(benchmark: Benchmark, metrics: BenchmarkResult?, color: Color, onRemove: () -> Unit) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
-        Surface(Modifier.size(dims.chart.legendDot), shape = CircleShape, color = color) {}
+    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+        // At the top, beside the name's line, like a legend's dot.
+        Surface(Modifier.padding(top = dims.spacing.s).size(dims.chart.legendDot), shape = CircleShape, color = color) {}
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dims.spacing.xxs)) {
             Text("${benchmark.name} · ${benchmark.symbol}", style = MaterialTheme.typography.bodyLarge)
             val error = metrics?.error
