@@ -87,4 +87,8 @@
     <string name="feature_groups_ui_error_read_only">A sua função não permite alterar grupos.</string>
     <string name="feature_groups_ui_error_server">O seu servidor não conseguiu guardar a alteração. Tente novamente mais tarde.</string>
     <string name="feature_groups_ui_settle_needs_self">Para acertar contas com alguém, marque-se primeiro em Membros com “Sou eu”.</string>
+    <string name="feature_groups_ui_link_existing">Vincular uma transação existente</string>
+    <string name="feature_groups_ui_link_transaction">Transação</string>
+    <string name="feature_groups_ui_link_hint">Só a parte de um crédito ainda não reembolsada pode ser vinculada.</string>
+    <string name="feature_groups_ui_link_none">Nenhuma transação correspondente neste telemóvel, nesta moeda.</string>
 </resources>
