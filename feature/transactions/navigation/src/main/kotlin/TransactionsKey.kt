@@ -36,3 +36,7 @@ data class TransactionEditorKey(
 /** Opens the search over every transaction on the device. */
 @Serializable
 data object TransactionSearchKey : NavKey
+
+/** Securo 0.23: how the payment [transactionId] divides between a loan's principal and its interest. */
+@Serializable
+data class LoanPaymentKey(val transactionId: String) : NavKey

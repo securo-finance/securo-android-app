@@ -404,4 +404,17 @@
     <string name="feature_transactions_ui_receipt_created">Transazione creata.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Questo file non può essere letto come ricevuta.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Impossibile leggere questo file.</string>
+    <string name="feature_transactions_ui_loan_title">Dettaglio del pagamento del prestito</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Inserisci tutte le parti in %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Quota capitale</string>
+    <string name="feature_transactions_ui_loan_interest">Interessi</string>
+    <string name="feature_transactions_ui_loan_split">Ripartizione del pagamento: %1$s%% capitale / %2$s%% interessi</string>
+    <string name="feature_transactions_ui_loan_total">Totale delle parti: %1$s; pagamento: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Salva dettaglio del prestito</string>
+    <string name="feature_transactions_ui_loan_remove">Rimuovi dettaglio</string>
+    <string name="feature_transactions_ui_loan_saved">Dettaglio del prestito salvato</string>
+    <string name="feature_transactions_ui_loan_removed">Dettaglio del prestito rimosso</string>
+    <string name="feature_transactions_ui_loan_save_error">Impossibile salvare il dettaglio. Verifica che le parti corrispondano all\'importo del pagamento.</string>
+    <string name="feature_transactions_ui_loan_historical">Questo pagamento è precedente al saldo registrato del prestito. La ripartizione viene salvata, ma il debito non viene ridotto di nuovo.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">La tua banca comunica il saldo di questo prestito, quindi la ripartizione viene salvata senza registrare di nuovo la quota capitale.</string>
 </resources>

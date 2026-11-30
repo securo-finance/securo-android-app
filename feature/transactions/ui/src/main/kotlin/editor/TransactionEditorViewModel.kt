@@ -7,6 +7,7 @@ import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.ui.category.CategoryOption
+import com.usesecuro.feature.accounts.repositoryapi.AccountType
 import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
 import com.usesecuro.feature.categories.repositoryapi.CategoriesRepository
@@ -150,13 +151,9 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
                         account.currentBalance,
                         account.institutionName,
                         // Credit cards only: their details carry the cycle.
-                        billing = account.creditCard?.let {
-                            BillingCycle(
-                                it.statementCloseDay,
-                                it.paymentDueDay
-                            )
-                        },
+                        billing = account.creditCard?.let { BillingCycle(it.statementCloseDay, it.paymentDueDay) },
                         balanceInPrimary = account.balanceInPrimaryCurrency,
+                        isLoan = account.type == AccountType.LOAN,
                     )
                 }
             val allCategories = categories.await()

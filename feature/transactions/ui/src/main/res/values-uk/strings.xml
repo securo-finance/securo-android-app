@@ -420,4 +420,17 @@
     <string name="feature_transactions_ui_receipt_created">Операцію створено.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Цей файл не можна прочитати як чек.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Не вдалося прочитати цей файл.</string>
+    <string name="feature_transactions_ui_loan_title">Розподіл платежу за кредитом</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Укажіть усі частини в %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Погашення основної суми</string>
+    <string name="feature_transactions_ui_loan_interest">Відсотки</string>
+    <string name="feature_transactions_ui_loan_split">Розподіл платежу: %1$s%% основної суми / %2$s%% відсотків</string>
+    <string name="feature_transactions_ui_loan_total">Сума частин: %1$s; платіж: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Зберегти розподіл</string>
+    <string name="feature_transactions_ui_loan_remove">Вилучити розподіл</string>
+    <string name="feature_transactions_ui_loan_saved">Розподіл платежу за кредитом збережено</string>
+    <string name="feature_transactions_ui_loan_removed">Розподіл платежу за кредитом вилучено</string>
+    <string name="feature_transactions_ui_loan_save_error">Не вдалося зберегти розподіл. Перевірте, чи сума частин дорівнює платежу.</string>
+    <string name="feature_transactions_ui_loan_historical">Цей платіж передує записаному залишку за кредитом. Розподіл збережено, але борг повторно не зменшується.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Залишок за цим кредитом повідомляє ваш банк, тому розподіл збережено без повторного проведення основної суми.</string>
 </resources>

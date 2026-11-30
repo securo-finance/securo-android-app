@@ -398,4 +398,17 @@
     <string name="feature_transactions_ui_receipt_created">Transaction created.</string>
     <string name="feature_transactions_ui_receipt_pick_type">That file can\'t be read as a receipt.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">That file couldn\'t be read.</string>
+    <string name="feature_transactions_ui_loan_title">Loan payment breakdown</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Enter all parts in %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Principal repayment</string>
+    <string name="feature_transactions_ui_loan_interest">Interest</string>
+    <string name="feature_transactions_ui_loan_split">Payment split: %1$s%% principal / %2$s%% interest</string>
+    <string name="feature_transactions_ui_loan_total">Parts total: %1$s; payment: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Save loan breakdown</string>
+    <string name="feature_transactions_ui_loan_remove">Remove breakdown</string>
+    <string name="feature_transactions_ui_loan_saved">Loan breakdown saved</string>
+    <string name="feature_transactions_ui_loan_removed">Loan breakdown removed</string>
+    <string name="feature_transactions_ui_loan_save_error">Could not save loan breakdown. Check that the parts add up to the payment.</string>
+    <string name="feature_transactions_ui_loan_historical">This payment predates the recorded loan balance. Its split is saved, but the debt is not reduced again.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Your bank reports this loan\'s balance, so the split is saved without posting the principal again.</string>
 </resources>

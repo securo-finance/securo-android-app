@@ -420,4 +420,17 @@
     <string name="feature_transactions_ui_receipt_created">Transakcja utworzona.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Tego pliku nie można odczytać jako paragonu.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Nie udało się odczytać tego pliku.</string>
+    <string name="feature_transactions_ui_loan_title">Rozbicie raty kredytu</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Podaj wszystkie części w %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Spłata kapitału</string>
+    <string name="feature_transactions_ui_loan_interest">Odsetki</string>
+    <string name="feature_transactions_ui_loan_split">Podział raty: %1$s%% kapitału / %2$s%% odsetek</string>
+    <string name="feature_transactions_ui_loan_total">Suma części: %1$s; rata: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Zapisz rozbicie raty</string>
+    <string name="feature_transactions_ui_loan_remove">Usuń rozbicie</string>
+    <string name="feature_transactions_ui_loan_saved">Rozbicie raty zapisane</string>
+    <string name="feature_transactions_ui_loan_removed">Rozbicie raty usunięte</string>
+    <string name="feature_transactions_ui_loan_save_error">Nie udało się zapisać rozbicia. Sprawdź, czy części sumują się do kwoty raty.</string>
+    <string name="feature_transactions_ui_loan_historical">Ta rata jest wcześniejsza niż zapisane saldo kredytu. Podział zostaje zapisany, ale dług nie jest ponownie pomniejszany.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Saldo tego kredytu podaje bank, więc podział zostaje zapisany bez ponownego księgowania kapitału.</string>
 </resources>

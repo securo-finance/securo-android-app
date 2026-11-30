@@ -388,4 +388,17 @@
     <string name="feature_transactions_ui_receipt_created">Transaktion erstellt.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Diese Datei kann nicht als Beleg gelesen werden.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Diese Datei konnte nicht gelesen werden.</string>
+    <string name="feature_transactions_ui_loan_title">Aufteilung der Darlehenszahlung</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Alle Teilbeträge in %1$s angeben.</string>
+    <string name="feature_transactions_ui_loan_principal">Tilgung</string>
+    <string name="feature_transactions_ui_loan_interest">Zinsen</string>
+    <string name="feature_transactions_ui_loan_split">Aufteilung der Zahlung: %1$s%% Tilgung / %2$s%% Zinsen</string>
+    <string name="feature_transactions_ui_loan_total">Summe der Teilbeträge: %1$s; Zahlung: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Aufteilung des Darlehens speichern</string>
+    <string name="feature_transactions_ui_loan_remove">Aufteilung entfernen</string>
+    <string name="feature_transactions_ui_loan_saved">Aufteilung des Darlehens gespeichert</string>
+    <string name="feature_transactions_ui_loan_removed">Aufteilung des Darlehens entfernt</string>
+    <string name="feature_transactions_ui_loan_save_error">Aufteilung konnte nicht gespeichert werden. Prüfen Sie, ob die Teilbeträge die Zahlung ergeben.</string>
+    <string name="feature_transactions_ui_loan_historical">Diese Zahlung liegt vor dem erfassten Darlehenssaldo. Die Aufteilung wird gespeichert, die Schuld wird aber nicht erneut verringert.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Ihre Bank meldet den Saldo dieses Darlehens, daher wird die Aufteilung gespeichert, ohne die Tilgung erneut zu buchen.</string>
 </resources>

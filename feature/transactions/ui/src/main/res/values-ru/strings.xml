@@ -420,4 +420,17 @@
     <string name="feature_transactions_ui_receipt_created">Операция создана.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Этот файл нельзя прочитать как чек.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Не удалось прочитать этот файл.</string>
+    <string name="feature_transactions_ui_loan_title">Разбивка платежа по кредиту</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Укажите все части в %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Погашение основного долга</string>
+    <string name="feature_transactions_ui_loan_interest">Проценты</string>
+    <string name="feature_transactions_ui_loan_split">Разбивка платежа: %1$s%% основного долга / %2$s%% процентов</string>
+    <string name="feature_transactions_ui_loan_total">Сумма частей: %1$s; платёж: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Сохранить разбивку</string>
+    <string name="feature_transactions_ui_loan_remove">Удалить разбивку</string>
+    <string name="feature_transactions_ui_loan_saved">Разбивка платежа по кредиту сохранена</string>
+    <string name="feature_transactions_ui_loan_removed">Разбивка платежа по кредиту удалена</string>
+    <string name="feature_transactions_ui_loan_save_error">Не удалось сохранить разбивку. Проверьте, что сумма частей равна платежу.</string>
+    <string name="feature_transactions_ui_loan_historical">Этот платёж предшествует записанному остатку по кредиту. Разбивка сохраняется, но долг повторно не уменьшается.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Остаток по этому кредиту сообщает банк, поэтому разбивка сохраняется без повторного проведения основного долга.</string>
 </resources>

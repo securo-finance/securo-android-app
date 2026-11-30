@@ -17,12 +17,23 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 import java.math.BigDecimal
 
 /** `backend/app/api/transactions.py`. Dates are `YYYY-MM-DD`; amounts are positive, `type` gives the sign. */
 internal interface TransactionsApi {
+    /** Securo 0.23 `mortgage_payments.py`: a loan payment's principal and interest, per loan. */
+    @GET("api/mortgage-payments/{id}")
+    suspend fun loanPayment(@Path("id") id: String): LoanPaymentDto
+
+    @PUT("api/mortgage-payments/{id}")
+    suspend fun saveLoanPayment(@Path("id") id: String, @Body body: LoanPaymentWriteDto): LoanPaymentDto
+
+    @DELETE("api/mortgage-payments/{id}")
+    suspend fun removeLoanPayment(@Path("id") id: String): Response<Unit>
+
     /** Filters on `coalesce(effective_bill_date, date)`; offset pages of up to 500 rows. */
     @GET("api/transactions")
     suspend fun list(

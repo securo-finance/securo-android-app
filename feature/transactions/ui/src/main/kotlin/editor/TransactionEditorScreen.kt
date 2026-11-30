@@ -59,6 +59,7 @@ internal fun TransactionEditorRoute(
     onDuplicate: (transactionId: String) -> Unit = {},
     onOpenTransaction: (transactionId: String) -> Unit = {},
     onOpenRuleEditor: (ruleId: String?, source: RuleFromTransaction) -> Unit = { _, _ -> },
+    onOpenLoanPayment: (transactionId: String) -> Unit = {},
     viewModel: TransactionEditorViewModel = hiltViewModel<TransactionEditorViewModel, TransactionEditorViewModel.Factory>(
         key = transactionId ?: duplicateOf?.let { "duplicate/$it" }
         ?: "new/${date.orEmpty()}/${accountId.orEmpty()}",
@@ -151,6 +152,7 @@ internal fun TransactionEditorRoute(
         onCreateRule = { uiState.transaction?.let { onOpenRuleEditor(null, it.toRuleSource()) } },
         onAddToRule = { pickingRule = true },
         onMakeRecurring = viewModel::makeRecurring,
+        onOpenLoanPayment = { uiState.transaction?.let { onOpenLoanPayment(it.id) } },
         canReadReceipt = receiptState.canUse && canWrite,
         onReadReceipt = {
             val images = if (receiptState.status.canReadImages) arrayOf("application/pdf", "image/*") else arrayOf("application/pdf")
@@ -230,6 +232,7 @@ internal fun TransactionEditorScreen(
     canReadReceipt: Boolean = false,
     onReadReceipt: () -> Unit = {},
     attachments: @Composable () -> Unit = {},
+    onOpenLoanPayment: () -> Unit = {},
 ) {
     // A series asks which installments to change first; a delete always asks to confirm.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
@@ -271,6 +274,7 @@ internal fun TransactionEditorScreen(
                     }
                     if (uiState.canMakeRule || canReadReceipt) RuleMenu(
                         canMakeRule = uiState.canMakeRule,
+                        loanPayment = onOpenLoanPayment.takeIf { uiState.canSplitLoanPayment },
                         onCreateRule = onCreateRule,
                         onAddToRule = onAddToRule,
                         canMakeRecurring = uiState.canMakeRecurring,
@@ -371,6 +375,7 @@ private fun RuleMenu(
     onMakeRecurring: () -> Unit,
     canReadReceipt: Boolean,
     onReadReceipt: () -> Unit,
+    loanPayment: (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Box {
@@ -405,6 +410,15 @@ private fun RuleMenu(
                         onClick = {
                             expanded = false
                             onAddToRule()
+                        },
+                    )
+                }
+                loanPayment?.let { open ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.feature_transactions_ui_loan_title)) },
+                        onClick = {
+                            expanded = false
+                            open()
                         },
                     )
                 }
