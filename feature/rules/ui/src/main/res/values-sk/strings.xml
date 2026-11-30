@@ -412,4 +412,12 @@
     <string name="feature_rules_ui_error_too_large">Server poslal súbor väčší, než aplikácia prijíma.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Tento súbor sa uloží bez šifrovania. Ktokoľvek, kto ho dokáže otvoriť, uvidí vaše pravidlá.</string>
     <string name="feature_rules_ui_field_provider_category">Kategória banky</string>
+    <string name="feature_rules_ui_scan_transfers">Hľadať prevody</string>
+    <string name="feature_rules_ui_scan_transfers_none">Nenašli sa žiadne nové páry prevodov</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">Vytvorený %1$d pár prevodov</item>
+        <item quantity="few">Vytvorené %1$d páry prevodov</item>
+        <item quantity="many">Vytvorených %1$d páru prevodov</item>
+        <item quantity="other">Vytvorených %1$d párov prevodov</item>
+    </plurals>
 </resources>

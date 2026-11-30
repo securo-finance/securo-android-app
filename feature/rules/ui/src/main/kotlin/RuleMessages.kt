@@ -15,6 +15,7 @@ internal sealed interface RulesMessage {
     data class BulkTurnedOn(val on: Boolean, val count: Int) : RulesMessage
     data class BulkDeleted(val count: Int) : RulesMessage
     data class Applied(val count: Int) : RulesMessage
+    data class TransfersLinked(val pairs: Int) : RulesMessage
     data object Exported : RulesMessage
     data class Imported(val imported: Int, val skipped: Int) : RulesMessage
     data class PackInstalled(val rules: Int, val categories: Int) : RulesMessage
