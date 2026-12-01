@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">通知</string>
+    <string name="feature_notifications_ui_channel_description">Securo サーバーで対応が必要なこと：銀行の同期、請求、予算、グループ</string>
     <string name="feature_notifications_ui_mark_all_read">すべて既読にする</string>
     <string name="feature_notifications_ui_empty_title">新しい通知はありません</string>
     <string name="feature_notifications_ui_empty_body">銀行の同期が止まったときや、予算が上限に近づいたときなど、確認が必要なことがあればここに表示されます。</string>

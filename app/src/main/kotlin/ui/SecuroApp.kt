@@ -67,6 +67,7 @@ import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.feature.notifications.navigation.NotificationsKey
+import com.usesecuro.core.notifications.SECTION_NOTIFICATIONS
 import com.usesecuro.feature.settings.navigation.AccountSecurityKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
@@ -186,9 +187,15 @@ private fun MainSections(
         sectionIndex = TopLevelDestination.DASHBOARD.ordinal
     }
 
-    // A notification asked for a section (a budget alert opens Budgets): its first screen.
+    // A notification asked for a section (a budget alert opens Budgets): its first screen. The
+    // server's notifications open their list over the current section, like the bell.
     val requested = requests.pending
     LaunchedEffect(requested) {
+        if (requested == SECTION_NOTIFICATIONS) {
+            requests.done()
+            openNotifications()
+            return@LaunchedEffect
+        }
         val target = sections.firstOrNull { it.name == requested } ?: return@LaunchedEffect
         requests.done()
         if (target !in shownSections) return@LaunchedEffect

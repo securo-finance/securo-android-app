@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Értesítések</string>
+    <string name="feature_notifications_ui_channel_description">Ami figyelmet igényel a Securo-szervereden: banki szinkronizálások, számlák, költségkeretek és csoportok</string>
     <string name="feature_notifications_ui_mark_all_read">Összes megjelölése olvasottként</string>
     <string name="feature_notifications_ui_empty_title">Mindent elintéztél</string>
     <string name="feature_notifications_ui_empty_body">Ha valami a figyelmedet igényli, például leállt egy banki szinkronizálás, vagy egy költségkeret a határához közelít, itt jelenik meg.</string>

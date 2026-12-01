@@ -3,6 +3,9 @@ plugins {
 }
 
 dependencies {
+    // The phone's notifications: the poster's channel, icon and the token on the intent it opens.
+    implementation(projects.core.notifications)
+    implementation(libs.androidx.core.ktx)
     // Where each notification is fixed: the screens it opens.
     implementation(projects.feature.budgets.navigation)
     implementation(projects.feature.connections.navigation)

@@ -148,4 +148,31 @@ class NotificationMappersTest {
         val entity = NotificationEntity("n1", "flag_overdue", "not json", 0, null, null)
         assertEquals(NotificationDetails.Unknown, entity.toModel(json).details)
     }
+
+    private fun row(id: String, at: Long, read: Long? = null, resolved: Long? = null) =
+        NotificationEntity(id, "flag_overdue", """{"count":1}""", at, read, resolved)
+
+    @Test
+    fun theFirstCheckAnnouncesNothingAndMarksWhatIsThere() {
+        val (fresh, mark) = toAnnounce(listOf(row("a", 100), row("b", 300)), announcedUntil = null)
+
+        assertTrue(fresh.isEmpty())
+        assertEquals(300L, mark)
+    }
+
+    @Test
+    fun laterChecksAnnounceOnlyWhatIsNewUnreadAndOpen() {
+        val rows = listOf(row("old", 100), row("new2", 400), row("new1", 300), row("read", 350, read = 360), row("fixed", 380, resolved = 390))
+
+        val (fresh, mark) = toAnnounce(rows, announcedUntil = 200)
+
+        assertEquals(listOf("new1", "new2"), fresh.map { it.id })
+        assertEquals(400L, mark)
+    }
+
+    @Test
+    fun nothingNewKeepsTheMark() {
+        assertEquals(emptyList<NotificationEntity>() to 500L, toAnnounce(listOf(row("a", 100)), announcedUntil = 500))
+        assertEquals(emptyList<NotificationEntity>() to 500L, toAnnounce(emptyList(), announcedUntil = 500))
+    }
 }

@@ -13,6 +13,7 @@ import com.usesecuro.core.notifications.BudgetAlertNotifier
 import com.usesecuro.feature.budgets.repositoryapi.BudgetMonth
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository.Companion.line
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository.Companion.money
+import com.usesecuro.feature.notifications.testing.FakeNotificationsRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -67,7 +68,7 @@ class BudgetAlertsTest {
     fun theCheckerPostsNewAlertsAndRemembersThemForTheMonth() = runTest {
         val preferences = FakePreferences(UserPreferences(budgetNotifications = true))
         val notifier = RecordingNotifier()
-        val checker = BudgetAlertsChecker(preferences, notifier)
+        val checker = BudgetAlertsChecker(preferences, notifier, olderServer())
 
         checker.check(month("food" to "400"))
         checker.check(month("food" to "410"))
@@ -82,7 +83,7 @@ class BudgetAlertsTest {
         val preferences = FakePreferences(UserPreferences(budgetNotifications = true, budgetAlertsSent = BudgetAlertsSent("2026-08-01", setOf("food:WARNING"))))
         val notifier = RecordingNotifier()
 
-        BudgetAlertsChecker(preferences, notifier).check(month("food" to "400"))
+        BudgetAlertsChecker(preferences, notifier, olderServer()).check(month("food" to "400"))
 
         assertEquals(1, notifier.posted.size)
         assertEquals(BudgetAlertsSent("2026-09-01", setOf("food:WARNING")), preferences.value.budgetAlertsSent)
@@ -93,7 +94,7 @@ class BudgetAlertsTest {
         val preferences = FakePreferences(UserPreferences(budgetNotifications = true, hideAmounts = true))
         val notifier = RecordingNotifier()
 
-        BudgetAlertsChecker(preferences, notifier).check(month("food" to "550"))
+        BudgetAlertsChecker(preferences, notifier, olderServer()).check(month("food" to "550"))
 
         val notice = notifier.posted.single()
         assertTrue(notice.isOver)
@@ -105,16 +106,30 @@ class BudgetAlertsTest {
     @Test
     fun nothingIsPostedWhileOffOrNotAllowed() = runTest {
         val off = RecordingNotifier()
-        BudgetAlertsChecker(FakePreferences(UserPreferences()), off).check(month("food" to "600"))
+        BudgetAlertsChecker(FakePreferences(UserPreferences()), off, olderServer()).check(month("food" to "600"))
         val blocked = RecordingNotifier(allowed = false)
         val preferences = FakePreferences(UserPreferences(budgetNotifications = true))
-        BudgetAlertsChecker(preferences, blocked).check(month("food" to "600"))
+        BudgetAlertsChecker(preferences, blocked, olderServer()).check(month("food" to "600"))
 
         assertTrue(off.posted.isEmpty())
         assertTrue(blocked.posted.isEmpty())
         // Not remembered either: once allowed, the next check says it.
         assertEquals(BudgetAlertsSent(), preferences.value.budgetAlertsSent)
     }
+
+    @Test
+    fun aServerWithItsOwnNotificationsKeepsTheAppsAlertsQuiet() = runTest {
+        val preferences = FakePreferences(UserPreferences(budgetNotifications = true))
+        val notifier = RecordingNotifier()
+
+        BudgetAlertsChecker(preferences, notifier, FakeNotificationsRepository()).check(month("food" to "600"))
+
+        assertTrue(notifier.posted.isEmpty())
+        assertEquals(BudgetAlertsSent(), preferences.value.budgetAlertsSent)
+    }
+
+    /** Securo before 0.23: no notifications of its own. */
+    private fun olderServer() = FakeNotificationsRepository().apply { available.value = false }
 
     private class FakePreferences(initial: UserPreferences) : UserPreferencesDataSource {
         private val state = MutableStateFlow(initial)

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_notifications_ui_title">Notifiche</string>
+    <string name="feature_notifications_ui_channel_description">Ciò che richiede la tua attenzione sul server Securo: sincronizzazioni bancarie, fatture, budget e gruppi</string>
     <string name="feature_notifications_ui_mark_all_read">Segna tutte come lette</string>
     <string name="feature_notifications_ui_empty_title">Sei in pari</string>
     <string name="feature_notifications_ui_empty_body">Quando qualcosa richiede la tua attenzione, come una sincronizzazione bancaria interrotta o un budget vicino al limite, compare qui.</string>

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.notifications.repository.di
 
+import com.usesecuro.core.syncapi.FrequentCheck
 import com.usesecuro.core.syncapi.Syncable
 import com.usesecuro.feature.notifications.repository.OfflineFirstNotificationsRepository
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
@@ -18,4 +19,9 @@ internal interface NotificationsRepositoryModule {
     @Binds
     @IntoSet
     fun bindsNotificationsSyncable(repository: OfflineFirstNotificationsRepository): Syncable
+
+    // The hourly check for new notifications.
+    @Binds
+    @IntoSet
+    fun bindsNotificationsCheck(repository: OfflineFirstNotificationsRepository): FrequentCheck
 }

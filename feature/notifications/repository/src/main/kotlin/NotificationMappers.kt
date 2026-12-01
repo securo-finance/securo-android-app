@@ -143,5 +143,19 @@ internal fun List<NotificationPreferenceDto>.toPreferences(): List<NotificationP
 
 private const val RATE_LIMITED = "rate_limited"
 
+/**
+ * What to post on the phone, and the new high-water mark. New means asked for attention after
+ * [announcedUntil] (Securo re-asks for a condition still true after a week), open and unread.
+ * The first check after the update only sets the mark: what was already there isn't posted again.
+ */
+internal fun toAnnounce(notifications: List<NotificationEntity>, announcedUntil: Long?): Pair<List<NotificationEntity>, Long?> {
+    val newest = notifications.maxOfOrNull { it.notifiedAtEpochMillis }
+    if (announcedUntil == null) return emptyList<NotificationEntity>() to newest
+    val fresh = notifications.filter {
+        it.notifiedAtEpochMillis > announcedUntil && it.readAtEpochMillis == null && it.resolvedAtEpochMillis == null
+    }
+    return fresh.sortedBy { it.notifiedAtEpochMillis } to maxOf(announcedUntil, newest ?: announcedUntil)
+}
+
 /** The channel inside the app. */
 private const val IN_APP = "in_app"
