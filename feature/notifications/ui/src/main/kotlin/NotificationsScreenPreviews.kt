@@ -69,6 +69,7 @@ private fun NotificationsPreview() {
             onAction = {},
             onOpen = {},
             onBack = {},
+            onOpenSettings = {},
         )
     }
 }
@@ -83,6 +84,7 @@ private fun NotificationsHiddenAmountsPreview() {
                 onAction = {},
                 onOpen = {},
                 onBack = {},
+            onOpenSettings = {},
             )
         }
     }
@@ -97,6 +99,7 @@ private fun NotificationsEmptyPreview() {
             onAction = {},
             onOpen = {},
             onBack = {},
+            onOpenSettings = {},
         )
     }
 }
@@ -105,6 +108,6 @@ private fun NotificationsEmptyPreview() {
 @Composable
 private fun NotificationsLoadingPreview() {
     SecuroTheme {
-        NotificationsScreen(uiState = NotificationsUiState(), onAction = {}, onOpen = {}, onBack = {})
+        NotificationsScreen(uiState = NotificationsUiState(), onAction = {}, onOpen = {}, onBack = {}, onOpenSettings = {})
     }
 }

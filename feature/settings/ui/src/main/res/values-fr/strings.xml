@@ -165,6 +165,8 @@
     <string name="feature_settings_ui_accountant_end">Au</string>
     <string name="feature_settings_ui_accountant_download">Télécharger</string>
     <string name="feature_settings_ui_accountant_done">Export enregistré.</string>
+    <string name="feature_settings_ui_notifications">Notifications</string>
+    <string name="feature_settings_ui_notifications_subtitle">Choisissez ce dont Securo vous informe</string>
     <string name="feature_settings_ui_security_title">Sécurité du compte</string>
     <string name="feature_settings_ui_security_summary">Changements d\'e-mail et journal d\'accès</string>
     <string name="feature_settings_ui_email_change_title">Changement d\'adresse e-mail</string>

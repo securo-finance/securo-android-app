@@ -33,4 +33,16 @@
     <string name="feature_notifications_ui_backup_detail">Ostatnia próba: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Coś wymaga Twojej uwagi</string>
     <string name="feature_notifications_ui_just_now">Przed chwilą</string>
+    <string name="feature_notifications_ui_settings_title">Ustawienia powiadomień</string>
+    <string name="feature_notifications_ui_settings_intro">Wybierz, co ma się tu wyświetlać w tym obszarze roboczym. Securo nadal sprawdza resztę, więc ponownie włączony rodzaj pojawi się od razu.</string>
+    <string name="feature_notifications_ui_settings_unsupported">Ten serwer nie ma jeszcze powiadomień. Wymagają Securo 0.23 lub nowszego.</string>
+    <string name="feature_notifications_ui_kind_connection">Problemy z synchronizacją banku</string>
+    <string name="feature_notifications_ui_kind_recurring">Nieutworzone płatności cykliczne</string>
+    <string name="feature_notifications_ui_kind_budget">Budżety bliskie limitu lub ponad nim</string>
+    <string name="feature_notifications_ui_kind_flag">Oznaczone transakcje po terminie przypomnienia</string>
+    <string name="feature_notifications_ui_kind_match">Pytania o uzgodnienie</string>
+    <string name="feature_notifications_ui_kind_invoice">Zaległe faktury</string>
+    <string name="feature_notifications_ui_kind_group_expense">Wydatki udostępnione Ci</string>
+    <string name="feature_notifications_ui_kind_group_payment">Płatności w Twoich grupach</string>
+    <string name="feature_notifications_ui_kind_backup">Nieudane zaplanowane kopie zapasowe</string>
 </resources>

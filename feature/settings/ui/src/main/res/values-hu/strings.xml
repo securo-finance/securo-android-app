@@ -163,6 +163,8 @@
     <string name="feature_settings_ui_accountant_end">Eddig</string>
     <string name="feature_settings_ui_accountant_download">Letöltés</string>
     <string name="feature_settings_ui_accountant_done">Export elmentve.</string>
+    <string name="feature_settings_ui_notifications">Értesítések</string>
+    <string name="feature_settings_ui_notifications_subtitle">Válaszd ki, miről értesítsen a Securo</string>
     <string name="feature_settings_ui_security_title">Fiókbiztonság</string>
     <string name="feature_settings_ui_security_summary">E-mail-módosítások és hozzáférési napló</string>
     <string name="feature_settings_ui_email_change_title">E-mail-cím módosítása</string>

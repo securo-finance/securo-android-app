@@ -165,6 +165,8 @@
     <string name="feature_settings_ui_accountant_end">A</string>
     <string name="feature_settings_ui_accountant_download">Scarica</string>
     <string name="feature_settings_ui_accountant_done">Esportazione salvata.</string>
+    <string name="feature_settings_ui_notifications">Notifiche</string>
+    <string name="feature_settings_ui_notifications_subtitle">Scegli di cosa ti avvisa Securo</string>
     <string name="feature_settings_ui_security_title">Sicurezza dell\'account</string>
     <string name="feature_settings_ui_security_summary">Modifiche dell\'email e registro degli accessi</string>
     <string name="feature_settings_ui_email_change_title">Modifica dell\'indirizzo email</string>

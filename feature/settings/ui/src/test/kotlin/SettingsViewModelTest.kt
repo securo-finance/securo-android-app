@@ -7,6 +7,7 @@ import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
 import com.usesecuro.feature.auth.testing.FakeAuthRepository
+import com.usesecuro.feature.notifications.testing.FakeNotificationsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.testing.FakeSettingsRepository
@@ -28,7 +29,19 @@ class SettingsViewModelTest {
     private val settings = FakeSettingsRepository()
     private val auth = FakeAuthRepository()
     private val files = FakeDocumentFiles()
-    private val viewModel by lazy { SettingsViewModel(settings, auth, files) }
+    private val notifications = FakeNotificationsRepository()
+    private val viewModel by lazy { SettingsViewModel(settings, auth, files, notifications) }
+
+    @Test
+    fun linksToNotificationSettingsOnlyWhenTheServerHasNotifications() = runTest {
+        viewModel.uiState.test {
+            assertTrue(expectMostRecentItem().notificationsAvailable)
+
+            // A server older than Securo 0.23.
+            notifications.available.value = false
+            assertEquals(false, expectMostRecentItem().notificationsAvailable)
+        }
+    }
 
     @Test
     fun showsSignedInUserAndServer() = runTest {

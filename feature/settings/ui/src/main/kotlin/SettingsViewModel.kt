@@ -8,6 +8,7 @@ import com.usesecuro.core.model.SupportedCurrency
 import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
+import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.auth.repositoryapi.FingerprintAvailability
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
@@ -46,6 +47,8 @@ internal data class SettingsUiState(
     val message: SettingsMessage? = null,
     /** The server's currencies, for the main currency list. */
     val currencies: List<SupportedCurrency> = emptyList(),
+    /** The server has notifications (Securo 0.23 or newer): Preferences links to their settings. */
+    val notificationsAvailable: Boolean = false,
 )
 
 internal sealed interface SettingsMessage {
@@ -110,6 +113,7 @@ internal class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val authRepository: AuthRepository,
     private val documentFiles: DocumentFiles,
+    notificationsRepository: NotificationsRepository,
 ) : ViewModel() {
 
     private val local = MutableStateFlow(Local())
@@ -118,8 +122,8 @@ internal class SettingsViewModel @Inject constructor(
         settingsRepository.preferences,
         authRepository.fingerprintEnabled,
         combine(settingsRepository.serverHost, settingsRepository.serverUsesUserCa, ::Pair),
-        local,
-    ) { preferences, fingerprintEnabled, (host, userCa), local ->
+        combine(local, notificationsRepository.observeAvailable(), ::Pair),
+    ) { preferences, fingerprintEnabled, (host, userCa), (local, notificationsAvailable) ->
         SettingsUiState(
             preferences = preferences,
             fingerprintEnabled = fingerprintEnabled,
@@ -132,6 +136,7 @@ internal class SettingsViewModel @Inject constructor(
             isWorking = local.isWorking,
             message = local.message,
             currencies = local.currencies,
+            notificationsAvailable = notificationsAvailable,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 

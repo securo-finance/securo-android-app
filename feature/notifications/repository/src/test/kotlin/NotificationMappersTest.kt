@@ -4,7 +4,10 @@ import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.feature.notifications.data.local.NotificationEntity
 import com.usesecuro.feature.notifications.data.remote.NotificationDto
+import com.usesecuro.feature.notifications.data.remote.NotificationPreferenceDto
 import com.usesecuro.feature.notifications.repositoryapi.NotificationDetails
+import com.usesecuro.feature.notifications.repositoryapi.NotificationKind
+import com.usesecuro.feature.notifications.repositoryapi.NotificationPreference
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -117,6 +120,27 @@ class NotificationMappersTest {
     @Test
     fun anUnreadableTimestampSkipsTheNotification() {
         assertNull(NotificationDto(id = "n1", kind = "flag_overdue", notifiedAt = "yesterday").toEntity())
+    }
+
+    @Test
+    fun preferencesOfferKnownKindsOnUnlessTurnedOff() {
+        val dtos = listOf(
+            NotificationPreferenceDto("budget_threshold", mapOf("in_app" to true)),
+            NotificationPreferenceDto("backup_failed", mapOf("in_app" to false)),
+            // A kind newer than the app isn't offered.
+            NotificationPreferenceDto("subscription_renewal", mapOf("in_app" to true)),
+            // No in_app entry: on, Securo's default inside the app.
+            NotificationPreferenceDto("flag_overdue", emptyMap()),
+        )
+
+        assertEquals(
+            listOf(
+                NotificationPreference(NotificationKind.BUDGET_THRESHOLD, enabled = true),
+                NotificationPreference(NotificationKind.BACKUP_FAILED, enabled = false),
+                NotificationPreference(NotificationKind.FLAG_OVERDUE, enabled = true),
+            ),
+            dtos.toPreferences(),
+        )
     }
 
     @Test

@@ -33,4 +33,16 @@
     <string name="feature_notifications_ui_backup_detail">ניסיון אחרון: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">משהו דורש את תשומת הלב שלכם</string>
     <string name="feature_notifications_ui_just_now">ממש עכשיו</string>
+    <string name="feature_notifications_ui_settings_title">הגדרות התראות</string>
+    <string name="feature_notifications_ui_settings_intro">בחרו מה יוצג כאן בסביבת העבודה הזו. Securo ממשיך לבדוק את השאר, כך שסוג שמפעילים מחדש מופיע מיד.</string>
+    <string name="feature_notifications_ui_settings_unsupported">לשרת הזה עדיין אין התראות. הן דורשות Securo 0.23 ומעלה.</string>
+    <string name="feature_notifications_ui_kind_connection">בעיות בסנכרון הבנק</string>
+    <string name="feature_notifications_ui_kind_recurring">חיובים חוזרים שלא נוצרו</string>
+    <string name="feature_notifications_ui_kind_budget">תקציבים שקרובים למגבלה או חורגים ממנה</string>
+    <string name="feature_notifications_ui_kind_flag">עסקאות מסומנות שמועד התזכורת שלהן עבר</string>
+    <string name="feature_notifications_ui_kind_match">שאלות התאמה</string>
+    <string name="feature_notifications_ui_kind_invoice">חשבוניות שמועד התשלום שלהן עבר</string>
+    <string name="feature_notifications_ui_kind_group_expense">הוצאות ששותפו איתכם</string>
+    <string name="feature_notifications_ui_kind_group_payment">תשלומים בקבוצות שלכם</string>
+    <string name="feature_notifications_ui_kind_backup">גיבויים מתוזמנים שנכשלו</string>
 </resources>

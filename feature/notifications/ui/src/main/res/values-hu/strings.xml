@@ -33,4 +33,16 @@
     <string name="feature_notifications_ui_backup_detail">Utolsó próbálkozás: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Valami a figyelmedet igényli</string>
     <string name="feature_notifications_ui_just_now">Az imént</string>
+    <string name="feature_notifications_ui_settings_title">Értesítési beállítások</string>
+    <string name="feature_notifications_ui_settings_intro">Válaszd ki, mi jelenjen meg itt ennél a munkaterületnél. A Securo a többit is figyeli, így egy újra bekapcsolt típus azonnal megjelenik.</string>
+    <string name="feature_notifications_ui_settings_unsupported">Ezen a szerveren még nincsenek értesítések. Securo 0.23 vagy újabb verzió kell hozzájuk.</string>
+    <string name="feature_notifications_ui_kind_connection">Banki szinkronizálási problémák</string>
+    <string name="feature_notifications_ui_kind_recurring">Létre nem jött ismétlődő fizetések</string>
+    <string name="feature_notifications_ui_kind_budget">Határukhoz közeli vagy azt túllépő költségkeretek</string>
+    <string name="feature_notifications_ui_kind_flag">Lejárt emlékeztetős megjelölt tranzakciók</string>
+    <string name="feature_notifications_ui_kind_match">Egyeztetési kérdések</string>
+    <string name="feature_notifications_ui_kind_invoice">Lejárt számlák</string>
+    <string name="feature_notifications_ui_kind_group_expense">Veled megosztott kiadások</string>
+    <string name="feature_notifications_ui_kind_group_payment">Fizetések a csoportjaidban</string>
+    <string name="feature_notifications_ui_kind_backup">Sikertelen ütemezett biztonsági mentések</string>
 </resources>

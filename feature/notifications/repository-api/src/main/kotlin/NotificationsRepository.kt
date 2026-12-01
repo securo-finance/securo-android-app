@@ -23,6 +23,12 @@ interface NotificationsRepository {
     suspend fun markRead(id: String): NotificationsError?
 
     suspend fun markAllRead(): NotificationsError?
+
+    /** The kinds this person can get in the active workspace, and whether each shows in the app. */
+    suspend fun preferences(): PreferencesResult
+
+    /** Turns a kind on or off in the app; the notifications list follows at once. */
+    suspend fun setPreference(kind: NotificationKind, enabled: Boolean): NotificationsError?
 }
 
 data class AppNotification(
@@ -107,4 +113,36 @@ interface NotificationAnnouncer {
 
     /** Takes them all off the screen (sign-out: they name the user's budgets, groups, invoices). */
     fun cancelAll()
+}
+
+/** The kinds Securo 0.23 sends (`NotificationKind` in `backend/app/schemas/notification.py`). */
+enum class NotificationKind(val wireName: String) {
+    CONNECTION_ERROR("connection_error"),
+    RECURRING_FAILED("recurring_failed"),
+    BUDGET_THRESHOLD("budget_threshold"),
+    FLAG_OVERDUE("flag_overdue"),
+    RECONCILIATION_PENDING("reconciliation_pending"),
+    INVOICE_OVERDUE("invoice_overdue"),
+    GROUP_EXPENSE("group_expense"),
+    GROUP_SETTLEMENT("group_settlement"),
+    BACKUP_FAILED("backup_failed"),
+    ;
+
+    companion object {
+        /** `null` for a kind newer than this app: it isn't offered as a setting. */
+        fun fromWire(value: String): NotificationKind? = entries.firstOrNull { it.wireName == value }
+    }
+}
+
+/** Whether a kind shows in the app. Securo has no other channel yet (email, push come later). */
+data class NotificationPreference(val kind: NotificationKind, val enabled: Boolean)
+
+sealed interface PreferencesResult {
+    /** The kinds the workspace offers (only the modules it has, and what this role may act on). */
+    data class Success(val preferences: List<NotificationPreference>) : PreferencesResult
+
+    /** A server older than Securo 0.23. */
+    data object Unsupported : PreferencesResult
+
+    data class Failure(val error: NotificationsError) : PreferencesResult
 }

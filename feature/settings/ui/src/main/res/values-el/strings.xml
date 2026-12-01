@@ -163,6 +163,8 @@
     <string name="feature_settings_ui_accountant_end">Έως</string>
     <string name="feature_settings_ui_accountant_download">Λήψη</string>
     <string name="feature_settings_ui_accountant_done">Η εξαγωγή αποθηκεύτηκε.</string>
+    <string name="feature_settings_ui_notifications">Ειδοποιήσεις</string>
+    <string name="feature_settings_ui_notifications_subtitle">Επιλέξτε για τι σας ενημερώνει το Securo</string>
     <string name="feature_settings_ui_security_title">Ασφάλεια λογαριασμού</string>
     <string name="feature_settings_ui_security_summary">Αλλαγές email και αρχείο πρόσβασης</string>
     <string name="feature_settings_ui_email_change_title">Αλλαγή διεύθυνσης email</string>

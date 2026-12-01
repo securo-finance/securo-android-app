@@ -33,4 +33,16 @@
     <string name="feature_notifications_ui_backup_detail">Τελευταία προσπάθεια: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Κάτι χρειάζεται την προσοχή σας</string>
     <string name="feature_notifications_ui_just_now">Μόλις τώρα</string>
+    <string name="feature_notifications_ui_settings_title">Ρυθμίσεις ειδοποιήσεων</string>
+    <string name="feature_notifications_ui_settings_intro">Επιλέξτε τι εμφανίζεται εδώ για αυτόν τον χώρο εργασίας. Το Securo συνεχίζει να ελέγχει τα υπόλοιπα, οπότε ένα είδος που ενεργοποιείτε ξανά εμφανίζεται αμέσως.</string>
+    <string name="feature_notifications_ui_settings_unsupported">Αυτός ο διακομιστής δεν έχει ακόμη ειδοποιήσεις. Χρειάζονται Securo 0.23 ή νεότερη έκδοση.</string>
+    <string name="feature_notifications_ui_kind_connection">Προβλήματα συγχρονισμού τράπεζας</string>
+    <string name="feature_notifications_ui_kind_recurring">Επαναλαμβανόμενοι λογαριασμοί που δεν δημιουργήθηκαν</string>
+    <string name="feature_notifications_ui_kind_budget">Προϋπολογισμοί κοντά ή πάνω από το όριο</string>
+    <string name="feature_notifications_ui_kind_flag">Επισημασμένες συναλλαγές μετά την υπενθύμιση</string>
+    <string name="feature_notifications_ui_kind_match">Ερωτήσεις συμφωνίας</string>
+    <string name="feature_notifications_ui_kind_invoice">Εκπρόθεσμα τιμολόγια</string>
+    <string name="feature_notifications_ui_kind_group_expense">Έξοδα που μοιράστηκαν μαζί σας</string>
+    <string name="feature_notifications_ui_kind_group_payment">Πληρωμές στις ομάδες σας</string>
+    <string name="feature_notifications_ui_kind_backup">Αποτυχημένα προγραμματισμένα αντίγραφα ασφαλείας</string>
 </resources>

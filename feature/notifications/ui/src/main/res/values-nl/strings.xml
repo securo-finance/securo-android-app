@@ -33,4 +33,16 @@
     <string name="feature_notifications_ui_backup_detail">Laatste poging: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">Er is iets dat je aandacht nodig heeft</string>
     <string name="feature_notifications_ui_just_now">Zojuist</string>
+    <string name="feature_notifications_ui_settings_title">Meldingsinstellingen</string>
+    <string name="feature_notifications_ui_settings_intro">Kies wat hier voor deze werkruimte verschijnt. Securo blijft de rest controleren, dus een soort die je weer aanzet verschijnt meteen.</string>
+    <string name="feature_notifications_ui_settings_unsupported">Deze server heeft nog geen meldingen. Daarvoor is Securo 0.23 of nieuwer nodig.</string>
+    <string name="feature_notifications_ui_kind_connection">Problemen met banksynchronisatie</string>
+    <string name="feature_notifications_ui_kind_recurring">Niet aangemaakte terugkerende betalingen</string>
+    <string name="feature_notifications_ui_kind_budget">Budgetten bij of over hun limiet</string>
+    <string name="feature_notifications_ui_kind_flag">Gemarkeerde transacties voorbij de herinnering</string>
+    <string name="feature_notifications_ui_kind_match">Afstemmingsvragen</string>
+    <string name="feature_notifications_ui_kind_invoice">Te late facturen</string>
+    <string name="feature_notifications_ui_kind_group_expense">Met je gedeelde uitgaven</string>
+    <string name="feature_notifications_ui_kind_group_payment">Betalingen in je groepen</string>
+    <string name="feature_notifications_ui_kind_backup">Mislukte geplande back-ups</string>
 </resources>

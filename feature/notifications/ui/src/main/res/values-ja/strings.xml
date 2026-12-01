@@ -33,4 +33,16 @@
     <string name="feature_notifications_ui_backup_detail">最終試行: %1$s</string>
     <string name="feature_notifications_ui_unknown_title">確認が必要なことがあります</string>
     <string name="feature_notifications_ui_just_now">たった今</string>
+    <string name="feature_notifications_ui_settings_title">通知設定</string>
+    <string name="feature_notifications_ui_settings_intro">このワークスペースでここに表示する通知を選びます。Securo はほかの通知も確認し続けるため、再度オンにした種類はすぐに表示されます。</string>
+    <string name="feature_notifications_ui_settings_unsupported">このサーバーにはまだ通知機能がありません。Securo 0.23 以降が必要です。</string>
+    <string name="feature_notifications_ui_kind_connection">銀行の同期の問題</string>
+    <string name="feature_notifications_ui_kind_recurring">作成されなかった定期取引</string>
+    <string name="feature_notifications_ui_kind_budget">上限に近い、または超えた予算</string>
+    <string name="feature_notifications_ui_kind_flag">リマインダーの期日を過ぎたフラグ付き取引</string>
+    <string name="feature_notifications_ui_kind_match">照合の質問</string>
+    <string name="feature_notifications_ui_kind_invoice">支払期日を過ぎた請求書</string>
+    <string name="feature_notifications_ui_kind_group_expense">あなたと共有された支出</string>
+    <string name="feature_notifications_ui_kind_group_payment">グループ内の支払い</string>
+    <string name="feature_notifications_ui_kind_backup">失敗したスケジュールバックアップ</string>
 </resources>

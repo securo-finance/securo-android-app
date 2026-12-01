@@ -183,6 +183,16 @@ internal fun ActionRow(
     }
 }
 
+/** Opens the notification settings (which kinds show), on servers that have notifications. */
+@Composable
+internal fun NotificationsRow(onClick: () -> Unit) {
+    ActionRow(
+        R.string.feature_settings_ui_notifications,
+        subtitle = stringResource(R.string.feature_settings_ui_notifications_subtitle),
+        onClick = onClick,
+    )
+}
+
 /** The workspace in use (its avatar, name and role), opening the switcher; a plain row until it's known. */
 @Composable
 internal fun WorkspaceRow(workspace: Workspace?, onClick: () -> Unit) {
