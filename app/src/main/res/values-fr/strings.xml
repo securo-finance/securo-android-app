@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Factures</string>
     <string name="app_hub_invoices_body">Facturez vos clients, suivez ce qui vous est dû et ce que vous devez payer</string>
     <string name="app_accounts_hub_search">Rechercher des opérations</string>
+    <string name="app_email_change_title">Changement d\'adresse e-mail</string>
+    <string name="app_email_change_body">Un administrateur a demandé de remplacer l\'adresse de votre compte par %1$s. Tant que vous ne confirmez pas, votre compte conserve son adresse actuelle.</string>
+    <string name="app_email_change_review">Vérifier</string>
+    <string name="app_email_change_later">Plus tard</string>
 </resources>

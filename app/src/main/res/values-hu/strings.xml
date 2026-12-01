@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Számlázás</string>
     <string name="app_hub_invoices_body">Számlázz ügyfeleknek, kövesd a kintlévőségeket és a fizetendő számlákat</string>
     <string name="app_accounts_hub_search">Tranzakciók keresése</string>
+    <string name="app_email_change_title">E-mail-cím módosítása</string>
+    <string name="app_email_change_body">Egy rendszergazda kérte, hogy a fiókja címe %1$s legyen. Amíg nem erősíti meg, a fiók a jelenlegi címet használja.</string>
+    <string name="app_email_change_review">Megtekintés</string>
+    <string name="app_email_change_later">Később</string>
 </resources>
