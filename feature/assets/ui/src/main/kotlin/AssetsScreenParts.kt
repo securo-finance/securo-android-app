@@ -17,6 +17,7 @@ import com.usesecuro.core.ui.money.MASKED_QUANTITY
 import com.usesecuro.core.designsystem.theme.BadgeSky
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
@@ -77,6 +80,7 @@ internal fun LazyListScope.assetRows(
     onNavigate: (NavKey) -> Unit,
     onDiscard: (String) -> Unit,
     today: LocalDate? = null,
+    onLongClick: ((Asset) -> Unit)? = null,
 ) {
     items(assets, key = { it.id }) { asset ->
         AssetRow(
@@ -85,6 +89,7 @@ internal fun LazyListScope.assetRows(
             onClick = { onNavigate(AssetDetailKey(asset.id)) },
             onDiscard = { onDiscard(asset.id) },
             today = today,
+            onLongClick = onLongClick?.let { { it(asset) } },
         )
     }
 }
@@ -195,7 +200,14 @@ internal fun WalletHeader(
 }
 
 @Composable
-internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDiscard: () -> Unit, today: LocalDate? = null) {
+internal fun AssetRow(
+    asset: Asset,
+    share: Double?,
+    onClick: () -> Unit,
+    onDiscard: () -> Unit,
+    today: LocalDate? = null,
+    onLongClick: (() -> Unit)? = null,
+) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val hide = LocalHideAmounts.current
@@ -203,7 +215,11 @@ internal fun AssetRow(asset: Asset, share: Double?, onClick: () -> Unit, onDisca
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                    onLongClickLabel = onLongClick?.let { stringResource(R.string.feature_assets_ui_wallet_actions, asset.displayName) },
+                )
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
@@ -344,12 +360,17 @@ internal fun WalletActionsSheet(
     onAddAsset: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** `null` when it can't move that way (first or last wallet). */
+    onMoveUp: (() -> Unit)? = null,
+    onMoveDown: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(group.name)
         Column(Modifier.padding(bottom = dims.spacing.l)) {
+            onMoveUp?.let { SheetAction(Icons.Rounded.ArrowUpward, stringResource(R.string.feature_assets_ui_wallet_move_up), onClick = it) }
+            onMoveDown?.let { SheetAction(Icons.Rounded.ArrowDownward, stringResource(R.string.feature_assets_ui_wallet_move_down), onClick = it) }
             SheetAction(
                 Icons.Rounded.Add,
                 stringResource(R.string.feature_assets_ui_add_to_wallet),

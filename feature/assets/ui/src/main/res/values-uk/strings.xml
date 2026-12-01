@@ -251,6 +251,10 @@
     <string name="feature_assets_ui_refresh_all">Оновити всі ціни</string>
     <string name="feature_assets_ui_prices_refreshed">Оновлено цін: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Оновлено цін: %1$d (%2$d обмежено)</string>
+    <string name="feature_assets_ui_wallet_move_up">Перемістити вгору</string>
+    <string name="feature_assets_ui_wallet_move_down">Перемістити вниз</string>
+    <string name="feature_assets_ui_sold_open">Показано</string>
+    <string name="feature_assets_ui_sold_closed">Приховано</string>
     <string name="feature_assets_ui_performance">Дохідність</string>
     <string name="feature_assets_ui_performance_description">Перегляньте, як змінювалася дохідність ваших інвестицій із часом.</string>
     <string name="feature_assets_ui_performance_portfolio_return">Валова дохідність портфеля</string>

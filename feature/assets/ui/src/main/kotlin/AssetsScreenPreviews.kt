@@ -31,7 +31,7 @@ private val PreviewBroker = AssetGroup(
     syncError = null,
 )
 
-private val PreviewStock = Asset(
+internal val PreviewStock = Asset(
     id = "a1",
     name = "Apple Inc.",
     type = AssetType.STOCK,

@@ -235,6 +235,10 @@
     <string name="feature_assets_ui_refresh_all">सभी कीमतें रिफ़्रेश करें</string>
     <string name="feature_assets_ui_prices_refreshed">रिफ़्रेश की गई कीमतें: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">रिफ़्रेश की गई कीमतें: %1$d (%2$d दर-सीमित)</string>
+    <string name="feature_assets_ui_wallet_move_up">ऊपर ले जाएँ</string>
+    <string name="feature_assets_ui_wallet_move_down">नीचे ले जाएँ</string>
+    <string name="feature_assets_ui_sold_open">दिखाए गए</string>
+    <string name="feature_assets_ui_sold_closed">छिपे हुए</string>
     <string name="feature_assets_ui_performance">प्रदर्शन</string>
     <string name="feature_assets_ui_performance_description">देखें कि समय के साथ आपके निवेश का प्रदर्शन कैसा रहा।</string>
     <string name="feature_assets_ui_performance_portfolio_return">सकल पोर्टफ़ोलियो रिटर्न</string>

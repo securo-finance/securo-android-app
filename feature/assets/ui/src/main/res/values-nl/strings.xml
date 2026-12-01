@@ -235,6 +235,10 @@
     <string name="feature_assets_ui_refresh_all">Alle prijzen vernieuwen</string>
     <string name="feature_assets_ui_prices_refreshed">Bijgewerkte prijzen: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Bijgewerkte prijzen: %1$d (%2$d beperkt)</string>
+    <string name="feature_assets_ui_wallet_move_up">Omhoog</string>
+    <string name="feature_assets_ui_wallet_move_down">Omlaag</string>
+    <string name="feature_assets_ui_sold_open">Zichtbaar</string>
+    <string name="feature_assets_ui_sold_closed">Verborgen</string>
     <string name="feature_assets_ui_performance">Rendement</string>
     <string name="feature_assets_ui_performance_description">Bekijk hoe uw beleggingen in de loop van de tijd hebben gepresteerd.</string>
     <string name="feature_assets_ui_performance_portfolio_return">Bruto portefeuillerendement</string>

@@ -87,6 +87,33 @@ internal class AssetsViewModel @Inject constructor(
         }
     }
 
+    /** One place up ([up]) or down among the wallets; online only, like the web. */
+    fun moveWallet(id: String, up: Boolean) {
+        val ids = uiState.value.groups.map { it.id }.toMutableList()
+        val from = ids.indexOf(id)
+        val to = if (up) from - 1 else from + 1
+        if (from < 0 || to !in ids.indices) return
+        ids.add(to, ids.removeAt(from))
+        viewModelScope.launch {
+            (repository.orderGroups(ids) as? AssetsResult.Failure)?.let { failure -> status.update { it.copy(error = failure.error) } }
+        }
+    }
+
+    fun moveToWallet(assetId: String, groupId: String?) {
+        viewModelScope.launch { repository.moveToGroup(assetId, groupId) }
+    }
+
+    fun deleteAsset(id: String) {
+        viewModelScope.launch { repository.deleteAsset(id) }
+    }
+
+    /** Online only; a failure is said like the screen's other errors. */
+    fun refreshPrice(id: String) {
+        viewModelScope.launch {
+            (repository.refreshPrice(id) as? AssetsResult.Failure)?.let { failure -> status.update { it.copy(error = failure.error) } }
+        }
+    }
+
     fun deleteWallet(id: String) {
         viewModelScope.launch { repository.deleteGroup(id) }
     }

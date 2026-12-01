@@ -235,6 +235,10 @@
     <string name="feature_assets_ui_refresh_all">Összes ár frissítése</string>
     <string name="feature_assets_ui_prices_refreshed">Frissített árak: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Frissített árak: %1$d (%2$d korlátozva)</string>
+    <string name="feature_assets_ui_wallet_move_up">Feljebb</string>
+    <string name="feature_assets_ui_wallet_move_down">Lejjebb</string>
+    <string name="feature_assets_ui_sold_open">Megjelenítve</string>
+    <string name="feature_assets_ui_sold_closed">Elrejtve</string>
     <string name="feature_assets_ui_performance">Teljesítmény</string>
     <string name="feature_assets_ui_performance_description">Nézd meg, hogyan teljesítettek a befektetéseid az idő során.</string>
     <string name="feature_assets_ui_performance_portfolio_return">Portfólió bruttó hozama</string>

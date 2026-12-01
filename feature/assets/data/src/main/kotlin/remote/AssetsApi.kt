@@ -11,6 +11,7 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 import java.math.BigDecimal
@@ -134,7 +135,14 @@ internal interface AssetsApi {
 
     @DELETE("api/asset-groups/{id}")
     suspend fun deleteGroup(@Path("id") id: String): Response<Unit>
+
+    /** Securo 0.23: the wallets in this order; the ones left out keep their places. */
+    @PUT("api/asset-groups/order")
+    suspend fun orderGroups(@Body body: AssetGroupOrderDto): Response<Unit>
 }
+
+@Serializable
+data class AssetGroupOrderDto(@SerialName("group_ids") val groupIds: List<String>)
 
 /** Securo 0.21's `AssetPriceRefreshResult`: how the bulk re-quote went. */
 @Serializable

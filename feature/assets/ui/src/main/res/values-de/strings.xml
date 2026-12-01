@@ -236,6 +236,10 @@
     <string name="feature_assets_ui_refresh_all">Alle Preise aktualisieren</string>
     <string name="feature_assets_ui_prices_refreshed">Aktualisierte Preise: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Aktualisierte Preise: %1$d (%2$d begrenzt)</string>
+    <string name="feature_assets_ui_wallet_move_up">Nach oben</string>
+    <string name="feature_assets_ui_wallet_move_down">Nach unten</string>
+    <string name="feature_assets_ui_sold_open">Eingeblendet</string>
+    <string name="feature_assets_ui_sold_closed">Ausgeblendet</string>
     <string name="feature_assets_ui_performance">Performance</string>
     <string name="feature_assets_ui_performance_description">Sehen Sie, wie sich Ihre Anlagen im Laufe der Zeit entwickelt haben.</string>
     <string name="feature_assets_ui_performance_portfolio_return">Brutto-Portfoliorendite</string>

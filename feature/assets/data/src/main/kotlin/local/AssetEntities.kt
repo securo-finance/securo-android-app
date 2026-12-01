@@ -157,6 +157,15 @@ interface AssetDao {
     @Query("DELETE FROM asset_groups WHERE id = :id")
     suspend fun deleteGroup(id: String)
 
+    @Query("UPDATE asset_groups SET position = :position WHERE id = :id")
+    suspend fun setGroupPosition(id: String, position: Int)
+
+    /** The wallets in the order given; the ones left out keep their places. */
+    @Transaction
+    suspend fun orderGroups(ids: List<String>) {
+        ids.forEachIndexed { index, id -> setGroupPosition(id, index) }
+    }
+
     @Query("SELECT id FROM asset_groups WHERE syncState != 'SYNCED'")
     suspend fun groupIdsWithLocalChanges(): List<String>
 

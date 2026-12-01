@@ -251,6 +251,10 @@
     <string name="feature_assets_ui_refresh_all">Odśwież wszystkie ceny</string>
     <string name="feature_assets_ui_prices_refreshed">Zaktualizowane ceny: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Zaktualizowane ceny: %1$d (%2$d ograniczonych)</string>
+    <string name="feature_assets_ui_wallet_move_up">Przenieś w górę</string>
+    <string name="feature_assets_ui_wallet_move_down">Przenieś w dół</string>
+    <string name="feature_assets_ui_sold_open">Widoczne</string>
+    <string name="feature_assets_ui_sold_closed">Ukryte</string>
     <string name="feature_assets_ui_performance">Wyniki</string>
     <string name="feature_assets_ui_performance_description">Sprawdź, jak Twoje inwestycje radziły sobie w czasie.</string>
     <string name="feature_assets_ui_performance_portfolio_return">Stopa zwrotu portfela brutto</string>
