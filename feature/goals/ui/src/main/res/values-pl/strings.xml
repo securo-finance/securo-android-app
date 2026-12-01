@@ -93,4 +93,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartfon</string>
     <string name="feature_goals_ui_icon_dumbbell">Hantel</string>
     <string name="feature_goals_ui_icon_paw_print">Odcisk łapy</string>
+    <string name="feature_goals_ui_chart_title">Historia i prognoza</string>
+    <string name="feature_goals_ui_chart_failed">Nie udało się wczytać historii. Prognoza opiera się na obecnej kwocie celu.</string>
+    <string name="feature_goals_ui_chart_hidden">Wykres ukryty w trybie prywatności</string>
+    <string name="feature_goals_ui_chart_description">Historia i prognoza celu %1$s w %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Kwota historyczna</string>
+    <string name="feature_goals_ui_chart_projected">Prognoza</string>
+    <string name="feature_goals_ui_chart_current">Obecna kwota</string>
+    <string name="feature_goals_ui_chart_note_missing">Brak użytecznej historii dla tego okresu.</string>
+    <string name="feature_goals_ui_chart_note_currency">Historia nie jest dostępna w walucie tego celu. Prognoza opiera się na obecnej kwocie celu; nie zakłada się żadnego kursu wymiany.</string>
 </resources>

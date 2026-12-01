@@ -104,6 +104,7 @@ internal fun RulesRoute(
             onSetSelectedActive = viewModel::setSelectedActive,
             onDeleteSelected = viewModel::deleteSelected,
             onApplyAll = viewModel::applyAll,
+            onScanTransfers = viewModel::scanForTransfers,
             onExport = { pendingExport = PendingExport.RULES },
             onImport = {
                 importLauncher.launch(
@@ -186,6 +187,7 @@ internal class RulesActions(
     val onSetSelectedActive: (Boolean) -> Unit = {},
     val onDeleteSelected: () -> Unit = {},
     val onApplyAll: () -> Unit = {},
+    val onScanTransfers: () -> Unit = {},
     val onExport: () -> Unit = {},
     val onImport: () -> Unit = {},
     val onConfirmImport: () -> Unit = {},

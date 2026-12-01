@@ -87,4 +87,13 @@
     <string name="feature_goals_ui_icon_smartphone">スマートフォン</string>
     <string name="feature_goals_ui_icon_dumbbell">ダンベル</string>
     <string name="feature_goals_ui_icon_paw_print">肉球</string>
+    <string name="feature_goals_ui_chart_title">履歴と見通し</string>
+    <string name="feature_goals_ui_chart_failed">履歴を読み込めませんでした。見通しは目標の現在額をもとにしています。</string>
+    <string name="feature_goals_ui_chart_hidden">プライバシーモードではグラフを表示しません</string>
+    <string name="feature_goals_ui_chart_description">%1$s の履歴と見通し（%2$s）</string>
+    <string name="feature_goals_ui_chart_actual">これまでの金額</string>
+    <string name="feature_goals_ui_chart_projected">見通し</string>
+    <string name="feature_goals_ui_chart_current">現在額</string>
+    <string name="feature_goals_ui_chart_note_missing">この期間に利用できる履歴はありません。</string>
+    <string name="feature_goals_ui_chart_note_currency">この目標の通貨では履歴を利用できません。見通しは目標の現在額をもとにしており、為替レートは仮定していません。</string>
 </resources>

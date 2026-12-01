@@ -68,7 +68,9 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.feature.notifications.navigation.NotificationsKey
 import com.usesecuro.core.notifications.SECTION_NOTIFICATIONS
+import com.usesecuro.feature.settings.navigation.AccountSecurityKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
+import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.securoapp.R
 import com.usesecuro.securoapp.navigation.TopLevelDestination
 
@@ -163,6 +165,22 @@ private fun MainSections(
             workspaceName = workspaceName,
             notificationBell = unreadNotifications?.let { unread -> NotificationBellState(unread) { openNotifications() } },
         ) { openPreferences() }
+    }
+
+    // An administrator asked to change the login address: asked over the app until answered or put off.
+    val emailChange by profile.emailChangePrompt.collectAsStateWithLifecycle()
+    emailChange?.let { email ->
+        SecuroAlertDialog(
+            title = stringResource(R.string.app_email_change_title),
+            text = stringResource(R.string.app_email_change_body, email),
+            confirmText = stringResource(R.string.app_email_change_review),
+            onConfirm = {
+                profile.putOffEmailChange()
+                if (stack.lastOrNull() != AccountSecurityKey) stack.add(AccountSecurityKey)
+            },
+            onDismiss = profile::putOffEmailChange,
+            dismissText = stringResource(R.string.app_email_change_later),
+        )
     }
 
     BackHandler(enabled = stack.size == 1 && sectionIndex != TopLevelDestination.DASHBOARD.ordinal) {

@@ -3,7 +3,6 @@ package com.usesecuro.feature.notifications.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
-import com.usesecuro.core.common.time.MonthClock
 import com.usesecuro.feature.budgets.navigation.BudgetsKey
 import com.usesecuro.feature.connections.navigation.ConnectionsKey
 import com.usesecuro.feature.groups.navigation.GroupDetailKey
@@ -14,7 +13,7 @@ import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.rules.navigation.RulesKey
-import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
+import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,7 +26,6 @@ import javax.inject.Inject
 @HiltViewModel
 internal class NotificationsViewModel @Inject constructor(
     private val repository: NotificationsRepository,
-    private val monthClock: MonthClock,
 ) : ViewModel() {
 
     private val refreshing = MutableStateFlow(false)
@@ -69,7 +67,8 @@ internal class NotificationsViewModel @Inject constructor(
         is NotificationDetails.RecurringFailed -> RecurringKey
         // A section's first screen: the app shows that section instead of stacking it here.
         is NotificationDetails.BudgetThreshold -> BudgetsKey
-        is NotificationDetails.FlagsOverdue -> TransactionsFilterKey(month = monthClock.currentMonth().toString(), flaggedOnly = true)
+        // Overdue flags can be in any month: all flagged transactions on the phone.
+        is NotificationDetails.FlagsOverdue -> FlaggedTransactionsKey
         is NotificationDetails.ReconciliationPending -> RulesKey
         is NotificationDetails.InvoiceOverdue -> InvoiceDetailKey(details.invoiceId)
         is NotificationDetails.GroupExpense -> GroupDetailKey(details.groupId)

@@ -9,7 +9,7 @@
     <string name="feature_dashboard_ui_updated_at">Ενημερώθηκε %1$s</string>
     <string name="feature_dashboard_ui_income">Έσοδα</string>
     <string name="feature_dashboard_ui_expenses">Έξοδα</string>
-    <string name="feature_dashboard_ui_vs_last_month">%1$s σε σχέση με τον προηγούμενο μήνα</string>
+    <string name="feature_dashboard_ui_vs_last_month">%1$s έναντι προηγ. μήνα</string>
     <string name="feature_dashboard_ui_no_last_month">Τίποτα τον προηγούμενο μήνα για σύγκριση</string>
     <string name="feature_dashboard_ui_spending_by_category">Δαπάνες ανά κατηγορία</string>
     <string name="feature_dashboard_ui_no_spending">Καμία δαπάνη αυτόν τον μήνα.</string>

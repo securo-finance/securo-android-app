@@ -89,4 +89,8 @@
     <string name="feature_groups_ui_error_read_only">Vaša rola nemôže meniť skupiny.</string>
     <string name="feature_groups_ui_error_server">Server nemohol uložiť zmenu. Skúste to neskôr.</string>
     <string name="feature_groups_ui_settle_needs_self">Ak sa chcete s niekým vyrovnať, najprv sa v Členoch označte voľbou „Toto som ja“.</string>
+    <string name="feature_groups_ui_link_existing">Prepojiť existujúcu transakciu</string>
+    <string name="feature_groups_ui_link_transaction">Transakcia</string>
+    <string name="feature_groups_ui_link_hint">Prepojiť sa dá len tá časť prichádzajúcej platby, ktorá ešte nebola vrátená.</string>
+    <string name="feature_groups_ui_link_none">V tomto telefóne nie sú žiadne zodpovedajúce transakcie v tejto mene.</string>
 </resources>

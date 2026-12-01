@@ -43,7 +43,7 @@
     <string name="feature_accounts_ui_open_bill">Ανοιχτός λογαριασμός</string>
     <string name="feature_accounts_ui_reserved">Δεσμευμένα, εκτός υπολοίπου</string>
     <string name="feature_accounts_ui_reserved_unnamed">Αποθεματικό</string>
-    <string name="feature_accounts_ui_in_accounts">Στους λογαριασμούς, μετά τα χρέη</string>
+    <string name="feature_accounts_ui_in_accounts">Λογαριασμοί μείον χρέη</string>
     <string name="feature_accounts_ui_end_of_month">Αναμενόμενο στο τέλος του μήνα</string>
     <string name="feature_accounts_ui_empty_title">Δεν υπάρχουν ακόμη λογαριασμοί</string>
     <string name="feature_accounts_ui_empty_body">Προσθέστε τους λογαριασμούς που θέλετε να παρακολουθείτε, όπως έναν τρεχούμενο λογαριασμό, μια κάρτα ή ένα πορτοφόλι.</string>

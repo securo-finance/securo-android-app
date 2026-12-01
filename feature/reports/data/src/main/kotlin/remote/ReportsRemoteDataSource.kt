@@ -1,5 +1,13 @@
 package com.usesecuro.feature.reports.data.remote
 
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.Json
+import com.usesecuro.core.network.sanitizedServerText
+import com.usesecuro.feature.reports.repositoryapi.PluginReportResult
+import com.usesecuro.feature.reports.repositoryapi.PluginReportPeriod
+import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
 import kotlinx.datetime.LocalDate
 import com.usesecuro.core.network.ISO_MONTH_LENGTH
 import com.usesecuro.core.model.CurrencyCode
@@ -101,6 +109,57 @@ class ReportsRemoteDataSource @Inject constructor(
                 )
             }
         }
+
+    /** Securo 0.21's plugin reports; none while plugins are off (404), on older servers, or offline. */
+    suspend fun pluginReports(language: String): List<PluginReportInfo> = withContext(ioDispatcher) {
+        val config = serverConfigDataSource.serverConfig.first() ?: return@withContext emptyList()
+        val api = clientFactory.retrofit(config, authenticated = true).create(ReportsApi::class.java)
+        try {
+            api.installedPlugins().reports(language)
+        } catch (_: HttpException) {
+            emptyList()
+        } catch (_: SerializationException) {
+            emptyList()
+        } catch (_: IOException) {
+            emptyList()
+        }
+    }
+
+    suspend fun pluginReport(info: PluginReportInfo, period: PluginReportPeriod): PluginReportResult = withContext(ioDispatcher) {
+        val config = serverConfigDataSource.serverConfig.first()
+            ?: return@withContext PluginReportResult.Failure(ReportsError.OFFLINE)
+        val api = clientFactory.retrofit(config, authenticated = true).create(ReportsApi::class.java)
+        val owner = info.pluginId.substringBefore('/')
+        val name = info.pluginId.substringAfter('/')
+        try {
+            PluginReportResult.Success(
+                api.pluginReport(owner, name, info.key, period.start.toString(), period.end.toString(), period.accountIds.toList().ifEmpty { null })
+                    .toModel(),
+            )
+        } catch (exception: HttpException) {
+            val detail = exception.response()?.errorBody()?.string()?.let { body ->
+                runCatching { (Json.parseToJsonElement(body) as? JsonObject)?.get("detail")?.sanitizedServerText() as? JsonPrimitive }
+                    .getOrNull()?.contentOrNull
+            }
+            PluginReportResult.Failure(
+                when (exception.code()) {
+                    HttpStatus.UNPROCESSABLE_ENTITY -> ReportsError.INVALID_RANGE
+                    HttpStatus.NOT_FOUND -> ReportsError.NOT_AVAILABLE
+                    else -> ReportsError.SERVER_ERROR
+                },
+                detail,
+            )
+        } catch (_: SerializationException) {
+            PluginReportResult.Failure(ReportsError.SERVER_ERROR)
+        } catch (exception: IOException) {
+            PluginReportResult.Failure(
+                when (exception.toNetworkFailure()) {
+                    NetworkFailure.UNTRUSTED_CERTIFICATE, NetworkFailure.HOSTNAME_MISMATCH -> ReportsError.UNTRUSTED_CERTIFICATE
+                    else -> ReportsError.OFFLINE
+                },
+            )
+        }
+    }
 
     /**
      * The workspace's collections; `null` when they couldn't be read. A server before collections

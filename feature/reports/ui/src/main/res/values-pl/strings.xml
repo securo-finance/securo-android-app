@@ -115,4 +115,10 @@
     <string name="feature_reports_ui_filter_closed">Zamknięte konta</string>
     <string name="feature_reports_ui_filter_net_worth_note">Wartość netto liczy tylko aktywa z portfeli wybranej kolekcji. Wybieranie kont pojedynczo pomija aktywa.</string>
     <string name="feature_reports_ui_filter_empty">Ta kolekcja zawiera tylko portfele, więc dane pokaże tylko Wartość netto.</string>
+    <string name="feature_reports_ui_plugin_reports">Raporty z wtyczek</string>
+    <string name="feature_reports_ui_plugin_reports_body">Raporty dodane przez wtyczki Twojego serwera.</string>
+    <string name="feature_reports_ui_plugin_block_web">Ta część raportu jest widoczna w Securo w przeglądarce.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Żadna wtyczka na Twoim serwerze nie dodaje raportu.</string>
+    <string name="feature_reports_ui_plugin_empty">Ten raport nie ma danych za ten okres.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

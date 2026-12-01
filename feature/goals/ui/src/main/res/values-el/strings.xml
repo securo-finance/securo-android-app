@@ -89,4 +89,13 @@
     <string name="feature_goals_ui_icon_smartphone">Κινητό</string>
     <string name="feature_goals_ui_icon_dumbbell">Αλτήρας</string>
     <string name="feature_goals_ui_icon_paw_print">Πατούσα</string>
+    <string name="feature_goals_ui_chart_title">Ιστορικό &amp; πρόβλεψη</string>
+    <string name="feature_goals_ui_chart_failed">Δεν ήταν δυνατή η φόρτωση του ιστορικού. Η πρόβλεψη χρησιμοποιεί το τρέχον ποσό του στόχου.</string>
+    <string name="feature_goals_ui_chart_hidden">Το γράφημα είναι κρυφό στη λειτουργία απορρήτου</string>
+    <string name="feature_goals_ui_chart_description">Ιστορικό και πρόβλεψη του %1$s σε %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Ιστορικό ποσό</string>
+    <string name="feature_goals_ui_chart_projected">Πρόβλεψη</string>
+    <string name="feature_goals_ui_chart_current">Τρέχον ποσό</string>
+    <string name="feature_goals_ui_chart_note_missing">Δεν υπάρχει αξιοποιήσιμο ιστορικό για αυτή την περίοδο.</string>
+    <string name="feature_goals_ui_chart_note_currency">Το ιστορικό δεν είναι διαθέσιμο στο νόμισμα αυτού του στόχου. Η πρόβλεψη χρησιμοποιεί το τρέχον ποσό του στόχου· δεν υποτίθεται καμία συναλλαγματική ισοτιμία.</string>
 </resources>
