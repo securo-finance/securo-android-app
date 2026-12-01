@@ -50,6 +50,8 @@ class RulesRemoteDataSource @Inject constructor(
 
     suspend fun applyAll(): RulesResult<Int> = call { it.applyAll().applied }
 
+    suspend fun scanForTransfers(): RulesResult<Int> = call { it.detectTransfers().pairsCreated }
+
     suspend fun export(): RulesResult<ByteArray> = call { api -> api.export().use { it.bytesAtMost(DEFAULT_DOWNLOAD_LIMIT_BYTES) } }
 
     suspend fun import(body: JsonObject): RulesResult<ImportResultDto> = call { it.import(body) }

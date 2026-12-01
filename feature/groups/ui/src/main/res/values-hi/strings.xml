@@ -85,4 +85,8 @@
     <string name="feature_groups_ui_error_read_only">आपकी भूमिका समूह नहीं बदल सकती।</string>
     <string name="feature_groups_ui_error_server">आपका सर्वर बदलाव सहेज नहीं सका। बाद में फिर से कोशिश करें।</string>
     <string name="feature_groups_ui_settle_needs_self">किसी के साथ हिसाब बराबर करने के लिए, पहले सदस्यों में “यह मैं हूँ” से ख़ुद को चिह्नित करें।</string>
+    <string name="feature_groups_ui_link_existing">मौजूदा लेन-देन जोड़ें</string>
+    <string name="feature_groups_ui_link_transaction">लेन-देन</string>
+    <string name="feature_groups_ui_link_hint">किसी क्रेडिट का केवल वही हिस्सा लिंक किया जा सकता है जो अभी तक नहीं लौटाया गया है।</string>
+    <string name="feature_groups_ui_link_none">इस फ़ोन पर इस मुद्रा में कोई मिलता-जुलता लेन-देन नहीं है।</string>
 </resources>

@@ -29,6 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -65,7 +67,10 @@ fun SecuroTextField(
     interactionSource: MutableInteractionSource? = null,
     shape: Shape = OutlinedTextFieldDefaults.shape,
     colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
-    /** The password field's state: `true` shows it, `false` hides it, `null` for any other field. */
+    /**
+     * The password field's state: `true` shows it, `false` hides it, `null` for any other field. A
+     * password field is sensitive data for accessibility, shown or hidden.
+     */
     passwordVisible: Boolean? = null,
 ) {
     val state = rememberSyncedState(value, onValueChange)
@@ -78,7 +83,10 @@ fun SecuroTextField(
     if (passwordVisible != null) {
         OutlinedSecureTextField(
             state = state,
-            modifier = modifier,
+            // Compose hands the typed password to accessibility services as plain text, masked or
+            // not; on Android 14+ this keeps it from any service that isn't an accessibility tool
+            // (a screen reader), like the system does for its own password fields.
+            modifier = modifier.semantics { isSensitiveData = true },
             enabled = enabled,
             textStyle = textStyle,
             label = label?.let { { it() } },

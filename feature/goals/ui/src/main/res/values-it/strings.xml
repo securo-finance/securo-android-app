@@ -91,4 +91,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartphone</string>
     <string name="feature_goals_ui_icon_dumbbell">Manubrio</string>
     <string name="feature_goals_ui_icon_paw_print">Impronta</string>
+    <string name="feature_goals_ui_chart_title">Cronologia e proiezione</string>
+    <string name="feature_goals_ui_chart_failed">Impossibile caricare la cronologia. La previsione usa l\'importo attuale dell\'obiettivo.</string>
+    <string name="feature_goals_ui_chart_hidden">Grafico nascosto in modalità privacy</string>
+    <string name="feature_goals_ui_chart_description">Cronologia e proiezione di %1$s in %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Importo storico</string>
+    <string name="feature_goals_ui_chart_projected">Proiezione</string>
+    <string name="feature_goals_ui_chart_current">Importo attuale</string>
+    <string name="feature_goals_ui_chart_note_missing">Nessuna cronologia utilizzabile per questo periodo.</string>
+    <string name="feature_goals_ui_chart_note_currency">La cronologia non è disponibile nella valuta di questo obiettivo. La previsione usa l\'importo attuale dell\'obiettivo; non si presume alcun tasso di cambio.</string>
 </resources>

@@ -235,4 +235,33 @@
     <string name="feature_assets_ui_refresh_all">Refresh all prices</string>
     <string name="feature_assets_ui_prices_refreshed">Prices refreshed: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Prices refreshed: %1$d (%2$d rate-limited)</string>
+    <string name="feature_assets_ui_performance">Performance</string>
+    <string name="feature_assets_ui_performance_description">See how your investments performed over time.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Gross portfolio return</string>
+    <string name="feature_assets_ui_performance_compare">Compare</string>
+    <string name="feature_assets_ui_performance_search">Search an index, ETF, stock or crypto by name or symbol…</string>
+    <string name="feature_assets_ui_performance_search_hint">Compare your portfolio with indices, ETFs, funds, stocks or crypto, such as the S&amp;P 500, Ibovespa or Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">No matching benchmarks found.</string>
+    <string name="feature_assets_ui_performance_no_data">There is not enough portfolio history for this period.</string>
+    <string name="feature_assets_ui_performance_load_error">Could not load performance data.</string>
+    <string name="feature_assets_ui_performance_source_error">Error at the data source. Try again.</string>
+    <string name="feature_assets_ui_performance_source_no_data">The data source returned no history for this period.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">No exchange rate is stored yet to convert this index to your portfolio\'s currency.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">The data source is limiting requests. Try again later.</string>
+    <string name="feature_assets_ui_performance_remove">Remove %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s pp</string>
+    <string name="feature_assets_ui_performance_excess">Portfolio vs. benchmark</string>
+    <string name="feature_assets_ui_performance_limit">Up to five benchmarks can be compared at once.</string>
+    <string name="feature_assets_ui_performance_chart">Portfolio performance chart</string>
+    <string name="feature_assets_ui_performance_period">Time period</string>
+    <string name="feature_assets_ui_performance_benchmarks">Benchmarks</string>
+    <string name="feature_assets_ui_performance_from">from %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">How returns are calculated</string>
+    <string name="feature_assets_ui_performance_methodology_body">Time-weighted gross return: each period\'s change, net of contributions and withdrawals, compounded. Contributions and withdrawals never count as gains or losses.</string>
+    <string name="feature_assets_ui_period_3m" translatable="false">3M</string>
+    <string name="feature_assets_ui_period_6m" translatable="false">6M</string>
+    <string name="feature_assets_ui_period_ytd" translatable="false">YTD</string>
+    <string name="feature_assets_ui_period_1y" translatable="false">1Y</string>
+    <string name="feature_assets_ui_period_3y" translatable="false">3Y</string>
+    <string name="feature_assets_ui_period_5y" translatable="false">5Y</string>
 </resources>

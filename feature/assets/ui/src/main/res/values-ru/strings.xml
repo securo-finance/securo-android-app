@@ -251,4 +251,27 @@
     <string name="feature_assets_ui_refresh_all">Обновить все цены</string>
     <string name="feature_assets_ui_prices_refreshed">Обновлено цен: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Обновлено цен: %1$d (%2$d ограничено)</string>
+    <string name="feature_assets_ui_performance">Доходность</string>
+    <string name="feature_assets_ui_performance_description">Посмотрите, как менялась доходность ваших инвестиций со временем.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Валовая доходность портфеля</string>
+    <string name="feature_assets_ui_performance_compare">Сравнить</string>
+    <string name="feature_assets_ui_performance_search">Найти индекс, ETF, акцию или криптовалюту по названию или символу…</string>
+    <string name="feature_assets_ui_performance_search_hint">Сравните свой портфель с индексами, ETF, фондами, акциями или криптовалютами, такими как S&amp;P 500, Ibovespa или Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Подходящие бенчмарки не найдены.</string>
+    <string name="feature_assets_ui_performance_no_data">Для этого периода недостаточно истории портфеля.</string>
+    <string name="feature_assets_ui_performance_load_error">Не удалось загрузить данные о доходности.</string>
+    <string name="feature_assets_ui_performance_source_error">Ошибка в источнике данных. Попробуйте ещё раз.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Источник данных не вернул историю за этот период.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Пока нет сохранённого курса, чтобы пересчитать этот индекс в валюту вашего портфеля.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Источник данных ограничивает запросы. Попробуйте позже.</string>
+    <string name="feature_assets_ui_performance_remove">Убрать %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s п.п.</string>
+    <string name="feature_assets_ui_performance_excess">Портфель относительно индекса</string>
+    <string name="feature_assets_ui_performance_limit">Одновременно можно сравнить до пяти бенчмарков.</string>
+    <string name="feature_assets_ui_performance_chart">График доходности портфеля</string>
+    <string name="feature_assets_ui_performance_period">Период</string>
+    <string name="feature_assets_ui_performance_benchmarks">Индексы сравнения</string>
+    <string name="feature_assets_ui_performance_from">с %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Как рассчитывается доходность</string>
+    <string name="feature_assets_ui_performance_methodology_body">Взвешенная по времени валовая доходность: изменение за каждый период без учёта пополнений и выводов, сложенное по периодам. Пополнения и выводы никогда не считаются прибылью или убытком.</string>
 </resources>

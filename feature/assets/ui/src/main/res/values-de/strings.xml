@@ -236,4 +236,27 @@
     <string name="feature_assets_ui_refresh_all">Alle Preise aktualisieren</string>
     <string name="feature_assets_ui_prices_refreshed">Aktualisierte Preise: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Aktualisierte Preise: %1$d (%2$d begrenzt)</string>
+    <string name="feature_assets_ui_performance">Performance</string>
+    <string name="feature_assets_ui_performance_description">Sehen Sie, wie sich Ihre Anlagen im Laufe der Zeit entwickelt haben.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Brutto-Portfoliorendite</string>
+    <string name="feature_assets_ui_performance_compare">Vergleichen</string>
+    <string name="feature_assets_ui_performance_search">Index, ETF, Aktie oder Krypto nach Name oder Symbol suchen…</string>
+    <string name="feature_assets_ui_performance_search_hint">Vergleichen Sie Ihr Portfolio mit Indizes, ETFs, Fonds, Aktien oder Kryptowährungen wie dem S&amp;P 500, dem Ibovespa oder Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Keine passenden Benchmarks gefunden.</string>
+    <string name="feature_assets_ui_performance_no_data">Für diesen Zeitraum ist nicht genügend Portfoliohistorie vorhanden.</string>
+    <string name="feature_assets_ui_performance_load_error">Performance-Daten konnten nicht geladen werden.</string>
+    <string name="feature_assets_ui_performance_source_error">Fehler bei der Datenquelle. Versuchen Sie es erneut.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Die Datenquelle hat für diesen Zeitraum keinen Verlauf geliefert.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Für diesen Index ist noch kein Wechselkurs gespeichert, um ihn in die Währung deines Portfolios umzurechnen.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Die Datenquelle begrenzt Anfragen. Versuchen Sie es später erneut.</string>
+    <string name="feature_assets_ui_performance_remove">%1$s entfernen</string>
+    <string name="feature_assets_ui_performance_points">%1$s Pp.</string>
+    <string name="feature_assets_ui_performance_excess">Portfolio im Vergleich zum Index</string>
+    <string name="feature_assets_ui_performance_limit">Bis zu fünf Benchmarks können gleichzeitig verglichen werden.</string>
+    <string name="feature_assets_ui_performance_chart">Diagramm der Portfolio-Rendite</string>
+    <string name="feature_assets_ui_performance_period">Zeitraum</string>
+    <string name="feature_assets_ui_performance_benchmarks">Vergleichsindizes</string>
+    <string name="feature_assets_ui_performance_from">ab %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">So werden Renditen berechnet</string>
+    <string name="feature_assets_ui_performance_methodology_body">Zeitgewichtete Bruttorendite: die Veränderung jeder Periode, bereinigt um Ein- und Auszahlungen, verkettet. Ein- und Auszahlungen zählen nie als Gewinn oder Verlust.</string>
 </resources>

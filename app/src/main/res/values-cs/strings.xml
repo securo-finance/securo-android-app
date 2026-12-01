@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Faktury</string>
     <string name="app_hub_invoices_body">Fakturace klientům, pohledávky a faktury k úhradě</string>
     <string name="app_accounts_hub_search">Hledat transakce</string>
+    <string name="app_email_change_title">Změna e-mailové adresy</string>
+    <string name="app_email_change_body">Správce požádal o změnu adresy vašeho účtu na %1$s. Dokud nepotvrdíte, účet si ponechá současnou adresu.</string>
+    <string name="app_email_change_review">Zkontrolovat</string>
+    <string name="app_email_change_later">Později</string>
 </resources>

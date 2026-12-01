@@ -109,4 +109,10 @@
     <string name="feature_reports_ui_filter_closed">Κλειστοί λογαριασμοί</string>
     <string name="feature_reports_ui_filter_net_worth_note">Η καθαρή περιουσία μετρά μόνο τα περιουσιακά στοιχεία που βρίσκονται σε χαρτοφυλάκιο της επιλεγμένης συλλογής. Αν επιλέξετε λογαριασμούς έναν έναν, τα περιουσιακά στοιχεία εξαιρούνται.</string>
     <string name="feature_reports_ui_filter_empty">Αυτή η συλλογή περιέχει μόνο χαρτοφυλάκια, οπότε μόνο η Καθαρή περιουσία έχει κάτι να δείξει.</string>
+    <string name="feature_reports_ui_plugin_reports">Αναφορές πρόσθετων</string>
+    <string name="feature_reports_ui_plugin_reports_body">Αναφορές που προσθέτουν τα πρόσθετα του διακομιστή σας.</string>
+    <string name="feature_reports_ui_plugin_block_web">Αυτό το μέρος της αναφοράς εμφανίζεται στο Securo στο web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Κανένα πρόσθετο στον διακομιστή σας δεν προσθέτει αναφορά.</string>
+    <string name="feature_reports_ui_plugin_empty">Αυτή η αναφορά δεν έχει δεδομένα για αυτή την περίοδο.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

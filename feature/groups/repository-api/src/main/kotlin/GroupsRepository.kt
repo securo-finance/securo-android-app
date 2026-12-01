@@ -100,6 +100,12 @@ data class SettlementDraft(
     val notes: String? = null,
     /** When you pay: also records the payment as a transaction on this account of yours. */
     val accountId: String? = null,
+    /**
+     * Securo 0.23: a transaction already on your account that is this payment: your debit when you
+     * pay, or your incoming credit when you are paid back ([linkAsReceiver]).
+     */
+    val linkedTransactionId: String? = null,
+    val linkAsReceiver: Boolean = false,
 )
 
 enum class GroupsError {

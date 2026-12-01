@@ -1,5 +1,6 @@
 package com.usesecuro.feature.goals.ui
 
+import kotlinx.datetime.LocalDate
 import com.usesecuro.core.model.SupportedCurrency
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
@@ -89,7 +90,7 @@ class GoalsUiTest {
     fun newGoalDefaultsToThePrimaryCurrencyAndIsValidated() = runTest {
         accounts.primaryCurrency.value = com.usesecuro.core.model.CurrencyCode("BRL")
         auth.currencies = listOf(SupportedCurrency("USD", "$", "US Dollar", ""), SupportedCurrency("BRL", "R$", "Real", ""))
-        val viewModel = GoalEditorViewModel(null, repository, accounts, auth, assets)
+        val viewModel = GoalEditorViewModel(null, repository, accounts, auth, assets) { LocalDate(2026, 11, 30) }
         advanceUntilIdle()
         assertEquals("BRL", viewModel.uiState.value.form.currency)
 
@@ -114,7 +115,7 @@ class GoalsUiTest {
 
     @Test
     fun aWalletGoalNeedsAWallet() = runTest {
-        val viewModel = GoalEditorViewModel(null, repository, accounts, auth, assets)
+        val viewModel = GoalEditorViewModel(null, repository, accounts, auth, assets) { LocalDate(2026, 11, 30) }
         advanceUntilIdle()
         assertTrue(GoalTracking.ASSET_GROUP in TrackingChoices)
 

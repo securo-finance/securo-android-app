@@ -87,4 +87,8 @@
     <string name="feature_groups_ui_error_read_only">Votre rôle ne permet pas de modifier les groupes.</string>
     <string name="feature_groups_ui_error_server">Votre serveur n\'a pas pu enregistrer la modification. Réessayez plus tard.</string>
     <string name="feature_groups_ui_settle_needs_self">Pour régler avec quelqu\'un, indiquez d\'abord qui vous êtes dans Membres avec « C\'est moi ».</string>
+    <string name="feature_groups_ui_link_existing">Lier une transaction existante</string>
+    <string name="feature_groups_ui_link_transaction">Transaction</string>
+    <string name="feature_groups_ui_link_hint">Seule la partie d\'un crédit qui n\'a pas encore été remboursée peut être liée.</string>
+    <string name="feature_groups_ui_link_none">Aucune transaction correspondante sur ce téléphone, dans cette devise.</string>
 </resources>

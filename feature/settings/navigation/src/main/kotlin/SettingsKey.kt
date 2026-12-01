@@ -18,3 +18,7 @@ data object LicensesKey : NavKey
 /** Two-step verification: set up an authenticator, or turn it off. */
 @Serializable
 data object TwoFactorKey : NavKey
+
+/** Account security: a change of login address an administrator asked for, and the access log. */
+@Serializable
+data object AccountSecurityKey : NavKey

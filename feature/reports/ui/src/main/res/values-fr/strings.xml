@@ -112,4 +112,10 @@
     <string name="feature_reports_ui_filter_closed">Comptes clôturés</string>
     <string name="feature_reports_ui_filter_net_worth_note">Le patrimoine net ne compte que les actifs placés dans un portefeuille de la collection choisie. Choisir les comptes un par un en exclut les actifs.</string>
     <string name="feature_reports_ui_filter_empty">Cette collection ne contient que des portefeuilles : seul le patrimoine net a quelque chose à afficher.</string>
+    <string name="feature_reports_ui_plugin_reports">Rapports des plugins</string>
+    <string name="feature_reports_ui_plugin_reports_body">Rapports ajoutés par les plugins de votre serveur.</string>
+    <string name="feature_reports_ui_plugin_block_web">Cette partie du rapport s\'affiche dans Securo sur le web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Aucun plugin de votre serveur n\'ajoute de rapport.</string>
+    <string name="feature_reports_ui_plugin_empty">Ce rapport n\'a rien pour cette période.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

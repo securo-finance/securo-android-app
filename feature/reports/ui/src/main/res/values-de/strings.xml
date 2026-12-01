@@ -109,4 +109,10 @@
     <string name="feature_reports_ui_filter_closed">Geschlossene Konten</string>
     <string name="feature_reports_ui_filter_net_worth_note">Das Nettovermögen zählt nur Vermögenswerte in einem Portfolio der gewählten Sammlung. Einzeln gewählte Konten lassen Vermögenswerte außen vor.</string>
     <string name="feature_reports_ui_filter_empty">Diese Sammlung enthält nur Portfolios, daher hat nur das Nettovermögen etwas anzuzeigen.</string>
+    <string name="feature_reports_ui_plugin_reports">Berichte von Plugins</string>
+    <string name="feature_reports_ui_plugin_reports_body">Berichte, die die Plugins deines Servers hinzufügen.</string>
+    <string name="feature_reports_ui_plugin_block_web">Dieser Teil des Berichts erscheint in Securo im Web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Kein Plugin auf deinem Server fügt einen Bericht hinzu.</string>
+    <string name="feature_reports_ui_plugin_empty">Dieser Bericht enthält für diesen Zeitraum nichts.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

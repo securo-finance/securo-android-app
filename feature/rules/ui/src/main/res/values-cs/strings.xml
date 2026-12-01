@@ -412,4 +412,12 @@
     <string name="feature_rules_ui_error_too_large">Server poslal soubor větší, než aplikace přijímá.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Tento soubor se uloží bez šifrování. Kdokoli, kdo jej otevře, uvidí vaše pravidla.</string>
     <string name="feature_rules_ui_field_provider_category">Kategorie banky</string>
+    <string name="feature_rules_ui_scan_transfers">Hledat převody</string>
+    <string name="feature_rules_ui_scan_transfers_none">Nebyly nalezeny žádné nové páry převodů</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">Vytvořen %1$d pár převodů</item>
+        <item quantity="few">Vytvořeny %1$d páry převodů</item>
+        <item quantity="many">Vytvořeno %1$d páru převodů</item>
+        <item quantity="other">Vytvořeno %1$d párů převodů</item>
+    </plurals>
 </resources>

@@ -87,4 +87,8 @@
     <string name="feature_groups_ui_error_read_only">Tu rol no permite cambiar grupos.</string>
     <string name="feature_groups_ui_error_server">Tu servidor no pudo guardar el cambio. Inténtalo de nuevo más tarde.</string>
     <string name="feature_groups_ui_settle_needs_self">Para saldar cuentas con alguien, primero márcate en Miembros con «Soy yo».</string>
+    <string name="feature_groups_ui_link_existing">Vincular una transacción existente</string>
+    <string name="feature_groups_ui_link_transaction">Transacción</string>
+    <string name="feature_groups_ui_link_hint">Solo se puede vincular la parte de un crédito que aún no se ha devuelto.</string>
+    <string name="feature_groups_ui_link_none">No hay transacciones que coincidan en este teléfono, en esta moneda.</string>
 </resources>
