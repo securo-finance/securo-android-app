@@ -161,6 +161,8 @@
     <string name="feature_settings_ui_accountant_end">終了</string>
     <string name="feature_settings_ui_accountant_download">ダウンロード</string>
     <string name="feature_settings_ui_accountant_done">エクスポートを保存しました。</string>
+    <string name="feature_settings_ui_notifications">通知</string>
+    <string name="feature_settings_ui_notifications_subtitle">Securo から通知する内容を選びます</string>
     <string name="feature_settings_ui_security_title">アカウントのセキュリティ</string>
     <string name="feature_settings_ui_security_summary">メールアドレスの変更とアクセスログ</string>
     <string name="feature_settings_ui_email_change_title">メールアドレスの変更</string>

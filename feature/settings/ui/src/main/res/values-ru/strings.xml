@@ -167,6 +167,8 @@
     <string name="feature_settings_ui_accountant_end">По</string>
     <string name="feature_settings_ui_accountant_download">Скачать</string>
     <string name="feature_settings_ui_accountant_done">Экспорт сохранён.</string>
+    <string name="feature_settings_ui_notifications">Уведомления</string>
+    <string name="feature_settings_ui_notifications_subtitle">Выберите, о чём Securo будет сообщать</string>
     <string name="feature_settings_ui_security_title">Безопасность аккаунта</string>
     <string name="feature_settings_ui_security_summary">Смена адреса почты и журнал доступа</string>
     <string name="feature_settings_ui_email_change_title">Смена адреса электронной почты</string>

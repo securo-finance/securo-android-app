@@ -165,6 +165,8 @@
     <string name="feature_settings_ui_accountant_end">Hasta</string>
     <string name="feature_settings_ui_accountant_download">Descargar</string>
     <string name="feature_settings_ui_accountant_done">Exportación guardada.</string>
+    <string name="feature_settings_ui_notifications">Notificaciones</string>
+    <string name="feature_settings_ui_notifications_subtitle">Elige de qué te avisa Securo</string>
     <string name="feature_settings_ui_security_title">Seguridad de la cuenta</string>
     <string name="feature_settings_ui_security_summary">Cambios de correo y registro de acceso</string>
     <string name="feature_settings_ui_email_change_title">Cambio de correo electrónico</string>

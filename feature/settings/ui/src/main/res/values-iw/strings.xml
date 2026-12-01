@@ -173,6 +173,8 @@
     <string name="feature_settings_ui_accountant_end">עד</string>
     <string name="feature_settings_ui_accountant_download">הורדה</string>
     <string name="feature_settings_ui_accountant_done">הייצוא נשמר.</string>
+    <string name="feature_settings_ui_notifications">התראות</string>
+    <string name="feature_settings_ui_notifications_subtitle">בחרו על מה Securo יעדכן אתכם</string>
     <string name="feature_settings_ui_security_title">אבטחת החשבון</string>
     <string name="feature_settings_ui_security_summary">שינויי דוא״ל ויומן גישה</string>
     <string name="feature_settings_ui_email_change_title">שינוי כתובת דוא״ל</string>

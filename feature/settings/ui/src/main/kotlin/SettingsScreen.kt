@@ -62,6 +62,7 @@ internal fun SettingsRoute(
     onBack: (() -> Unit)? = null,
     onOpenWorkspaces: () -> Unit = {},
     onOpenTwoFactor: () -> Unit = {},
+    onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     workspaceViewModel: CurrentWorkspaceViewModel = hiltViewModel(),
@@ -83,6 +84,7 @@ internal fun SettingsRoute(
         onOpenWorkspaces,
         workspace?.workspace,
         onOpenTwoFactor,
+        onOpenNotifications,
         onOpenAccountSecurity,
     )
 }
@@ -102,6 +104,7 @@ internal fun SettingsScreen(
     onOpenWorkspaces: () -> Unit = {},
     workspace: Workspace? = null,
     onOpenTwoFactor: () -> Unit = {},
+    onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
@@ -225,6 +228,7 @@ internal fun SettingsScreen(
                 if (uiState.deviceHasNoLock) item { DeviceLockWarning() }
                 item { SectionTitle(R.string.feature_settings_ui_section_account) }
                 item { WorkspaceRow(workspace, onClick = onOpenWorkspaces) }
+                if (uiState.notificationsAvailable) item { NotificationsRow(onClick = onOpenNotifications) }
                 item {
                     val code = uiState.user?.primaryCurrency
                     val currency = uiState.currencies.firstOrNull { it.code == code }

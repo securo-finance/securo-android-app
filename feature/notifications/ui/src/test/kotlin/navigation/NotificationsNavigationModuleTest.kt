@@ -3,6 +3,7 @@ package com.usesecuro.feature.notifications.ui.navigation
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import com.usesecuro.core.navigation.AppNavigator
+import com.usesecuro.feature.notifications.navigation.NotificationSettingsKey
 import com.usesecuro.feature.notifications.navigation.NotificationsKey
 import org.junit.Assert.assertNotNull
 import org.junit.Test
@@ -17,6 +18,7 @@ class NotificationsNavigationModuleTest {
 
         // The provider throws for a key nobody registered.
         assertNotNull(provider(NotificationsKey))
+        assertNotNull(provider(NotificationSettingsKey))
     }
 
     private object NoNavigation : AppNavigator {

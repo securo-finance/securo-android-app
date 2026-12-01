@@ -167,6 +167,8 @@
     <string name="feature_settings_ui_accountant_end">Do</string>
     <string name="feature_settings_ui_accountant_download">Stáhnout</string>
     <string name="feature_settings_ui_accountant_done">Export uložen.</string>
+    <string name="feature_settings_ui_notifications">Oznámení</string>
+    <string name="feature_settings_ui_notifications_subtitle">Vyberte, o čem vás Securo informuje</string>
     <string name="feature_settings_ui_security_title">Zabezpečení účtu</string>
     <string name="feature_settings_ui_security_summary">Změny e-mailu a protokol přístupů</string>
     <string name="feature_settings_ui_email_change_title">Změna e-mailové adresy</string>

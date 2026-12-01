@@ -179,6 +179,8 @@
     <string name="feature_settings_ui_accountant_end">To</string>
     <string name="feature_settings_ui_accountant_download">Download</string>
     <string name="feature_settings_ui_accountant_done">Export saved.</string>
+    <string name="feature_settings_ui_notifications">Notifications</string>
+    <string name="feature_settings_ui_notifications_subtitle">Choose what Securo tells you about</string>
     <string name="feature_settings_ui_security_title">Account security</string>
     <string name="feature_settings_ui_security_summary">Email changes and the access log</string>
     <string name="feature_settings_ui_email_change_title">Change of email address</string>
