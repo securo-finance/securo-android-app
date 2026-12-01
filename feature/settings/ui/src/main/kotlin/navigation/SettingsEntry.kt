@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.settings.navigation.BackupRestoreKey
 import com.usesecuro.feature.settings.navigation.BackupsKey
+import com.usesecuro.feature.notifications.navigation.NotificationSettingsKey
 import com.usesecuro.feature.settings.navigation.AccountSecurityKey
 import com.usesecuro.feature.settings.navigation.LicensesKey
 import com.usesecuro.feature.settings.navigation.PrivacyInfoKey
@@ -33,6 +34,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntry(
             onOpenWorkspaces = { navigate(WorkspacesKey) },
             onOpenTwoFactor = { navigate(TwoFactorKey) },
             onOpenBackups = { navigate(BackupsKey) },
+            onOpenNotifications = { navigate(NotificationSettingsKey) },
             onOpenAccountSecurity = { navigate(AccountSecurityKey) },
         )
     }

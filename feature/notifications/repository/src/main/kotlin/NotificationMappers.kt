@@ -4,8 +4,11 @@ import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.feature.notifications.data.local.NotificationEntity
 import com.usesecuro.feature.notifications.data.remote.NotificationDto
+import com.usesecuro.feature.notifications.data.remote.NotificationPreferenceDto
 import com.usesecuro.feature.notifications.repositoryapi.AppNotification
 import com.usesecuro.feature.notifications.repositoryapi.NotificationDetails
+import com.usesecuro.feature.notifications.repositoryapi.NotificationKind
+import com.usesecuro.feature.notifications.repositoryapi.NotificationPreference
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -133,4 +136,12 @@ internal fun String.toEpochMillis(): Long? = try {
     }
 }
 
+/** The kinds this app knows, each on unless the person turned it off inside the app. */
+internal fun List<NotificationPreferenceDto>.toPreferences(): List<NotificationPreference> = mapNotNull { dto ->
+    NotificationKind.fromWire(dto.kind)?.let { kind -> NotificationPreference(kind, enabled = dto.channels[IN_APP] != false) }
+}
+
 private const val RATE_LIMITED = "rate_limited"
+
+/** The channel inside the app. */
+private const val IN_APP = "in_app"

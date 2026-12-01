@@ -215,6 +215,8 @@
     <string name="feature_settings_ui_backups_unsupported">Il tuo server non conserva backup. Serve Securo 0.21 o successivo.</string>
     <string name="feature_settings_ui_backups_last_failed">L\'ultimo backup pianificato non è riuscito il %1$s. Securo riproverà.</string>
     <string name="feature_settings_ui_backups_row_summary">Esegui, pianifica e ripristina i backup sul tuo server</string>
+    <string name="feature_settings_ui_notifications">Notifiche</string>
+    <string name="feature_settings_ui_notifications_subtitle">Scegli di cosa ti avvisa Securo</string>
     <string name="feature_settings_ui_security_title">Sicurezza dell\'account</string>
     <string name="feature_settings_ui_security_summary">Modifiche dell\'email e registro degli accessi</string>
     <string name="feature_settings_ui_email_change_title">Modifica dell\'indirizzo email</string>

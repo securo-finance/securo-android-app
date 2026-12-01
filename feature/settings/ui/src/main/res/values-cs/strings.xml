@@ -217,6 +217,8 @@
     <string name="feature_settings_ui_backups_unsupported">Váš server zálohy neukládá. Vyžaduje Securo 0.21 nebo novější.</string>
     <string name="feature_settings_ui_backups_last_failed">Poslední plánovaná záloha selhala %1$s. Securo to zkusí znovu.</string>
     <string name="feature_settings_ui_backups_row_summary">Spouštějte, plánujte a obnovujte zálohy na svém serveru</string>
+    <string name="feature_settings_ui_notifications">Oznámení</string>
+    <string name="feature_settings_ui_notifications_subtitle">Vyberte, o čem vás Securo informuje</string>
     <string name="feature_settings_ui_security_title">Zabezpečení účtu</string>
     <string name="feature_settings_ui_security_summary">Změny e-mailu a protokol přístupů</string>
     <string name="feature_settings_ui_email_change_title">Změna e-mailové adresy</string>

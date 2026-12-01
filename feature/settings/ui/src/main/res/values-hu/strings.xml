@@ -213,6 +213,8 @@
     <string name="feature_settings_ui_backups_unsupported">A szervered nem tárol biztonsági mentéseket. Ehhez Securo 0.21 vagy újabb kell.</string>
     <string name="feature_settings_ui_backups_last_failed">Az utolsó ütemezett mentés %1$s napon nem sikerült. A Securo újra megpróbálja.</string>
     <string name="feature_settings_ui_backups_row_summary">Mentések futtatása, ütemezése és visszaállítása a szervereden</string>
+    <string name="feature_settings_ui_notifications">Értesítések</string>
+    <string name="feature_settings_ui_notifications_subtitle">Válaszd ki, miről értesítsen a Securo</string>
     <string name="feature_settings_ui_security_title">Fiókbiztonság</string>
     <string name="feature_settings_ui_security_summary">E-mail-módosítások és hozzáférési napló</string>
     <string name="feature_settings_ui_email_change_title">E-mail-cím módosítása</string>

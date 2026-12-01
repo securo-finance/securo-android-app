@@ -109,6 +109,33 @@ class NotificationsRemoteDataSourceTest {
         assertEquals(NotificationsError.SERVER_ERROR, dataSource.markRead("n1"))
     }
 
+    @Test
+    fun readsAndChangesPreferences() = runTest {
+        // What a Securo 0.23 server answered for a workspace without invoices.
+        server.enqueue(MockResponse(body = """[{"kind":"connection_error","channels":{"in_app":true}},{"kind":"budget_threshold","channels":{"in_app":false}}]"""))
+        server.enqueue(MockResponse(code = 204))
+
+        val result = dataSource.preferences() as PreferencesFetch.Success
+        assertEquals(listOf("connection_error", "budget_threshold"), result.preferences.map { it.kind })
+        assertEquals(false, result.preferences[1].channels["in_app"])
+        assertEquals("/api/notifications/preferences", server.takeRequest().url.encodedPath)
+
+        assertNull(dataSource.setInAppPreference("budget_threshold", enabled = true))
+        val put = server.takeRequest()
+        assertEquals("PUT", put.method)
+        assertEquals("/api/notifications/preferences/budget_threshold/in_app", put.url.encodedPath)
+        assertEquals("""{"enabled":true}""", put.body?.utf8())
+    }
+
+    @Test
+    fun preferencesOnAnOlderServerAreUnsupported() = runTest {
+        server.enqueue(MockResponse(code = 404, body = """{"detail":"Not Found"}"""))
+        server.enqueue(MockResponse(code = 500))
+
+        assertEquals(PreferencesFetch.Unsupported, dataSource.preferences())
+        assertEquals(NotificationsError.SERVER_ERROR, dataSource.setInAppPreference("flag_overdue", enabled = false))
+    }
+
     private object SignedIn : SessionTokenProvider {
         override fun currentToken(): String = "jwt"
         override fun onUnauthorized(token: String) = Unit

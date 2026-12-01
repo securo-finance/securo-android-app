@@ -213,6 +213,8 @@
     <string name="feature_settings_ui_backups_unsupported">Ο διακομιστής σας δεν κρατά αντίγραφα ασφαλείας. Χρειάζεται Securo 0.21 ή νεότερο.</string>
     <string name="feature_settings_ui_backups_last_failed">Το τελευταίο προγραμματισμένο αντίγραφο απέτυχε στις %1$s. Το Securo θα ξαναδοκιμάσει.</string>
     <string name="feature_settings_ui_backups_row_summary">Δημιουργία, προγραμματισμός και επαναφορά αντιγράφων στον διακομιστή σας</string>
+    <string name="feature_settings_ui_notifications">Ειδοποιήσεις</string>
+    <string name="feature_settings_ui_notifications_subtitle">Επιλέξτε για τι σας ενημερώνει το Securo</string>
     <string name="feature_settings_ui_security_title">Ασφάλεια λογαριασμού</string>
     <string name="feature_settings_ui_security_summary">Αλλαγές email και αρχείο πρόσβασης</string>
     <string name="feature_settings_ui_email_change_title">Αλλαγή διεύθυνσης email</string>

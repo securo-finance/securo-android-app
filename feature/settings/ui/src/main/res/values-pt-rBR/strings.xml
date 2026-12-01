@@ -215,6 +215,8 @@
     <string name="feature_settings_ui_backups_unsupported">Seu servidor não guarda backups. É preciso o Securo 0.21 ou mais recente.</string>
     <string name="feature_settings_ui_backups_last_failed">O último backup agendado falhou em %1$s. O Securo vai tentar de novo.</string>
     <string name="feature_settings_ui_backups_row_summary">Execute, agende e restaure backups no seu servidor</string>
+    <string name="feature_settings_ui_notifications">Notificações</string>
+    <string name="feature_settings_ui_notifications_subtitle">Escolha sobre o que o Securo avisa você</string>
     <string name="feature_settings_ui_security_title">Segurança da conta</string>
     <string name="feature_settings_ui_security_summary">Trocas de e-mail e registro de acesso</string>
     <string name="feature_settings_ui_email_change_title">Troca de e-mail</string>

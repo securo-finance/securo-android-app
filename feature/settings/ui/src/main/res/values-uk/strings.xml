@@ -217,6 +217,8 @@
     <string name="feature_settings_ui_backups_unsupported">Ваш сервер не зберігає резервних копій. Потрібна версія Securo 0.21 або новіша.</string>
     <string name="feature_settings_ui_backups_last_failed">Останнє планове копіювання не вдалося %1$s. Securo спробує знову.</string>
     <string name="feature_settings_ui_backups_row_summary">Створення, розклад і відновлення копій на вашому сервері</string>
+    <string name="feature_settings_ui_notifications">Сповіщення</string>
+    <string name="feature_settings_ui_notifications_subtitle">Виберіть, про що Securo повідомлятиме</string>
     <string name="feature_settings_ui_security_title">Безпека облікового запису</string>
     <string name="feature_settings_ui_security_summary">Зміни адреси пошти та журнал доступу</string>
     <string name="feature_settings_ui_email_change_title">Зміна адреси електронної пошти</string>

@@ -1,8 +1,11 @@
 package com.usesecuro.feature.notifications.testing
 
 import com.usesecuro.feature.notifications.repositoryapi.AppNotification
+import com.usesecuro.feature.notifications.repositoryapi.NotificationKind
+import com.usesecuro.feature.notifications.repositoryapi.NotificationPreference
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
+import com.usesecuro.feature.notifications.repositoryapi.PreferencesResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -18,6 +21,11 @@ class FakeNotificationsRepository : NotificationsRepository {
     var refreshes = 0
         private set
     val markedRead = mutableListOf<String>()
+    var nextPreferences: PreferencesResult = PreferencesResult.Success(
+        NotificationKind.entries.map { NotificationPreference(it, enabled = true) },
+    )
+    var nextPreferenceError: NotificationsError? = null
+    val preferenceChanges = mutableListOf<Pair<NotificationKind, Boolean>>()
     var markedAllRead = 0
         private set
 
@@ -37,6 +45,14 @@ class FakeNotificationsRepository : NotificationsRepository {
         nextMarkError?.let { return it }
         markedRead += id
         notifications.update { list -> list.map { if (it.id == id) it.copy(isRead = true) else it } }
+        return null
+    }
+
+    override suspend fun preferences(): PreferencesResult = nextPreferences
+
+    override suspend fun setPreference(kind: NotificationKind, enabled: Boolean): NotificationsError? {
+        nextPreferenceError?.let { return it }
+        preferenceChanges += kind to enabled
         return null
     }
 

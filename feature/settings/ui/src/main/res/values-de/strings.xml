@@ -213,6 +213,8 @@
     <string name="feature_settings_ui_backups_unsupported">Dein Server speichert keine Sicherungen. Dafür ist Securo 0.21 oder neuer nötig.</string>
     <string name="feature_settings_ui_backups_last_failed">Die letzte geplante Sicherung ist am %1$s fehlgeschlagen. Securo versucht es erneut.</string>
     <string name="feature_settings_ui_backups_row_summary">Sicherungen auf deinem Server starten, planen und wiederherstellen</string>
+    <string name="feature_settings_ui_notifications">Benachrichtigungen</string>
+    <string name="feature_settings_ui_notifications_subtitle">Wähle, worüber Securo dich informiert</string>
     <string name="feature_settings_ui_security_title">Kontosicherheit</string>
     <string name="feature_settings_ui_security_summary">E-Mail-Änderungen und Zugriffsprotokoll</string>
     <string name="feature_settings_ui_email_change_title">Änderung der E-Mail-Adresse</string>

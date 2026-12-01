@@ -229,6 +229,8 @@
     <string name="feature_settings_ui_backups_unsupported">Your server doesn\'t keep backups. It needs Securo 0.21 or newer.</string>
     <string name="feature_settings_ui_backups_last_failed">The last scheduled backup failed on %1$s. Securo will try again.</string>
     <string name="feature_settings_ui_backups_row_summary">Run, schedule and restore backups on your server</string>
+    <string name="feature_settings_ui_notifications">Notifications</string>
+    <string name="feature_settings_ui_notifications_subtitle">Choose what Securo tells you about</string>
     <string name="feature_settings_ui_security_title">Account security</string>
     <string name="feature_settings_ui_security_summary">Email changes and the access log</string>
     <string name="feature_settings_ui_email_change_title">Change of email address</string>

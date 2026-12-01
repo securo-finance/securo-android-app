@@ -211,6 +211,8 @@
     <string name="feature_settings_ui_backups_unsupported">このサーバーはバックアップを保存しません。Securo 0.21 以降が必要です。</string>
     <string name="feature_settings_ui_backups_last_failed">前回のスケジュールバックアップは %1$s に失敗しました。Securo が再試行します。</string>
     <string name="feature_settings_ui_backups_row_summary">サーバーでバックアップを実行、スケジュール、復元します</string>
+    <string name="feature_settings_ui_notifications">通知</string>
+    <string name="feature_settings_ui_notifications_subtitle">Securo から通知する内容を選びます</string>
     <string name="feature_settings_ui_security_title">アカウントのセキュリティ</string>
     <string name="feature_settings_ui_security_summary">メールアドレスの変更とアクセスログ</string>
     <string name="feature_settings_ui_email_change_title">メールアドレスの変更</string>

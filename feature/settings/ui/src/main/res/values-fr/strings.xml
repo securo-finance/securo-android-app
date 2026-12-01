@@ -215,6 +215,8 @@
     <string name="feature_settings_ui_backups_unsupported">Votre serveur ne garde pas de sauvegardes. Il faut Securo 0.21 ou plus récent.</string>
     <string name="feature_settings_ui_backups_last_failed">La dernière sauvegarde planifiée a échoué le %1$s. Securo réessaiera.</string>
     <string name="feature_settings_ui_backups_row_summary">Lancer, planifier et restaurer les sauvegardes sur votre serveur</string>
+    <string name="feature_settings_ui_notifications">Notifications</string>
+    <string name="feature_settings_ui_notifications_subtitle">Choisissez ce dont Securo vous informe</string>
     <string name="feature_settings_ui_security_title">Sécurité du compte</string>
     <string name="feature_settings_ui_security_summary">Changements d\'e-mail et journal d\'accès</string>
     <string name="feature_settings_ui_email_change_title">Changement d\'adresse e-mail</string>

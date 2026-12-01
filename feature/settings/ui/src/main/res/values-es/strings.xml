@@ -215,6 +215,8 @@
     <string name="feature_settings_ui_backups_unsupported">Tu servidor no guarda copias. Necesita Securo 0.21 o posterior.</string>
     <string name="feature_settings_ui_backups_last_failed">La última copia programada falló el %1$s. Securo lo intentará de nuevo.</string>
     <string name="feature_settings_ui_backups_row_summary">Haz, programa y restaura copias en tu servidor</string>
+    <string name="feature_settings_ui_notifications">Notificaciones</string>
+    <string name="feature_settings_ui_notifications_subtitle">Elige de qué te avisa Securo</string>
     <string name="feature_settings_ui_security_title">Seguridad de la cuenta</string>
     <string name="feature_settings_ui_security_summary">Cambios de correo y registro de acceso</string>
     <string name="feature_settings_ui_email_change_title">Cambio de correo electrónico</string>

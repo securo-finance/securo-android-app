@@ -213,6 +213,8 @@
     <string name="feature_settings_ui_backups_unsupported">आपका सर्वर बैकअप नहीं रखता। इसके लिए Securo 0.21 या नया चाहिए।</string>
     <string name="feature_settings_ui_backups_last_failed">पिछला शेड्यूल किया गया बैकअप %1$s को विफल रहा। Securo फिर से कोशिश करेगा।</string>
     <string name="feature_settings_ui_backups_row_summary">अपने सर्वर पर बैकअप चलाएँ, शेड्यूल करें और वापस लाएँ</string>
+    <string name="feature_settings_ui_notifications">सूचनाएं</string>
+    <string name="feature_settings_ui_notifications_subtitle">चुनें कि Securo आपको किन चीज़ों के बारे में बताए</string>
     <string name="feature_settings_ui_security_title">खाते की सुरक्षा</string>
     <string name="feature_settings_ui_security_summary">ईमेल बदलाव और एक्सेस लॉग</string>
     <string name="feature_settings_ui_email_change_title">ईमेल पता बदलें</string>

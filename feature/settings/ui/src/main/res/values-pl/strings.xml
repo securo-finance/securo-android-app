@@ -217,6 +217,8 @@
     <string name="feature_settings_ui_backups_unsupported">Twój serwer nie przechowuje kopii. Wymaga to Securo 0.21 lub nowszego.</string>
     <string name="feature_settings_ui_backups_last_failed">Ostatnia zaplanowana kopia nie powiodła się %1$s. Securo spróbuje ponownie.</string>
     <string name="feature_settings_ui_backups_row_summary">Twórz, planuj i przywracaj kopie na swoim serwerze</string>
+    <string name="feature_settings_ui_notifications">Powiadomienia</string>
+    <string name="feature_settings_ui_notifications_subtitle">Wybierz, o czym Securo ma Cię informować</string>
     <string name="feature_settings_ui_security_title">Bezpieczeństwo konta</string>
     <string name="feature_settings_ui_security_summary">Zmiany adresu e-mail i dziennik dostępu</string>
     <string name="feature_settings_ui_email_change_title">Zmiana adresu e-mail</string>

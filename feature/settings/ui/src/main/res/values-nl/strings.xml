@@ -213,6 +213,8 @@
     <string name="feature_settings_ui_backups_unsupported">Je server bewaart geen back-ups. Daarvoor is Securo 0.21 of nieuwer nodig.</string>
     <string name="feature_settings_ui_backups_last_failed">De laatste geplande back-up is op %1$s mislukt. Securo probeert het opnieuw.</string>
     <string name="feature_settings_ui_backups_row_summary">Back-ups op je server maken, plannen en terugzetten</string>
+    <string name="feature_settings_ui_notifications">Meldingen</string>
+    <string name="feature_settings_ui_notifications_subtitle">Kies waarover Securo je informeert</string>
     <string name="feature_settings_ui_security_title">Accountbeveiliging</string>
     <string name="feature_settings_ui_security_summary">E-mailwijzigingen en toegangslogboek</string>
     <string name="feature_settings_ui_email_change_title">Wijziging van e-mailadres</string>
