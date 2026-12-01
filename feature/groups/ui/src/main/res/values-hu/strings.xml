@@ -85,4 +85,8 @@
     <string name="feature_groups_ui_error_read_only">A szereped nem engedi a csoportok módosítását.</string>
     <string name="feature_groups_ui_error_server">A szerver nem tudta menteni a módosítást. Próbáld újra később.</string>
     <string name="feature_groups_ui_settle_needs_self">Ha valakivel el akarsz számolni, előbb jelöld meg magad a Tagok között az „Ez én vagyok” beállítással.</string>
+    <string name="feature_groups_ui_link_existing">Meglévő tranzakció kapcsolása</string>
+    <string name="feature_groups_ui_link_transaction">Tranzakció</string>
+    <string name="feature_groups_ui_link_hint">Egy jóváírásnak csak a még vissza nem fizetett része kapcsolható hozzá.</string>
+    <string name="feature_groups_ui_link_none">Ezen a telefonon nincs ilyen pénznemű, megfelelő tranzakció.</string>
 </resources>

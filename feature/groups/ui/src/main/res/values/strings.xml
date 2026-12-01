@@ -85,4 +85,8 @@
     <string name="feature_groups_ui_error_read_only">Your role can’t change groups.</string>
     <string name="feature_groups_ui_error_server">Your server couldn’t save the change. Try again later.</string>
     <string name="feature_groups_ui_settle_needs_self">To settle up with someone, first mark yourself in Members with “This is me”.</string>
+    <string name="feature_groups_ui_link_existing">Link an existing transaction</string>
+    <string name="feature_groups_ui_link_transaction">Transaction</string>
+    <string name="feature_groups_ui_link_hint">Only the part of a credit not yet paid back can be linked.</string>
+    <string name="feature_groups_ui_link_none">No matching transactions on this phone, in this currency.</string>
 </resources>
