@@ -251,4 +251,27 @@
     <string name="feature_assets_ui_refresh_all">Obnovit všechny ceny</string>
     <string name="feature_assets_ui_prices_refreshed">Aktualizované ceny: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Aktualizované ceny: %1$d (%2$d omezeno)</string>
+    <string name="feature_assets_ui_performance">Výkonnost</string>
+    <string name="feature_assets_ui_performance_description">Podívejte se, jak si vaše investice v čase vedly.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Hrubý výnos portfolia</string>
+    <string name="feature_assets_ui_performance_compare">Porovnat</string>
+    <string name="feature_assets_ui_performance_search">Vyhledat index, ETF, akcii nebo kryptoměnu podle názvu či symbolu…</string>
+    <string name="feature_assets_ui_performance_search_hint">Porovnejte své portfolio s indexy, ETF, fondy, akciemi nebo kryptoměnami, jako jsou S&amp;P 500, Ibovespa nebo Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Nenašly se žádné odpovídající benchmarky.</string>
+    <string name="feature_assets_ui_performance_no_data">Pro toto období není k dispozici dostatečná historie portfolia.</string>
+    <string name="feature_assets_ui_performance_load_error">Údaje o výkonnosti se nepodařilo načíst.</string>
+    <string name="feature_assets_ui_performance_source_error">Chyba zdroje dat. Zkuste to znovu.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Zdroj dat pro toto období nevrátil žádnou historii.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Zatím není uložen žádný směnný kurz pro převod tohoto indexu na měnu vašeho portfolia.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Zdroj dat omezuje požadavky. Zkuste to později.</string>
+    <string name="feature_assets_ui_performance_remove">Odebrat %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s p. b.</string>
+    <string name="feature_assets_ui_performance_excess">Portfolio vs. benchmark</string>
+    <string name="feature_assets_ui_performance_limit">Najednou lze porovnat až pět benchmarků.</string>
+    <string name="feature_assets_ui_performance_chart">Graf výkonnosti portfolia</string>
+    <string name="feature_assets_ui_performance_period">Období</string>
+    <string name="feature_assets_ui_performance_benchmarks">Benchmarky</string>
+    <string name="feature_assets_ui_performance_from">od %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Jak se výnosy počítají</string>
+    <string name="feature_assets_ui_performance_methodology_body">Časově vážený hrubý výnos: změna v každém období očištěná o vklady a výběry, složená dohromady. Vklady a výběry se nikdy nepočítají jako zisk ani ztráta.</string>
 </resources>

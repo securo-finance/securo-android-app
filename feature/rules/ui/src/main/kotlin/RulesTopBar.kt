@@ -11,6 +11,7 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PowerOff
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.SyncAlt
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
@@ -110,6 +111,14 @@ internal fun RulesTopBar(
                                     ) {
                                         menuOpen = false
                                         onReapply()
+                                    }
+                                    MenuItem(
+                                        R.string.feature_rules_ui_scan_transfers,
+                                        Icons.Rounded.SyncAlt,
+                                        enabled = !uiState.isWorking
+                                    ) {
+                                        menuOpen = false
+                                        actions.onScanTransfers()
                                     }
                                 }
                                 MenuItem(

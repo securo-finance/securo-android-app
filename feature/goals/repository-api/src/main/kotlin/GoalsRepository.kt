@@ -135,4 +135,24 @@ interface GoalsRepository {
     suspend fun delete(id: String)
 
     suspend fun discardLocalChanges(id: String)
+
+    /**
+     * Securo 0.23's goal chart: the amounts [goal] had, from shortly before it was created to
+     * [today] (online only; the web builds it the same way, from its account, asset or net worth).
+     */
+    suspend fun history(goal: Goal, today: LocalDate): GoalsResult<GoalHistory>
+}
+
+/** A goal's past amounts, oldest first; [note] says why there are none, when there aren't. */
+data class GoalHistory(val points: List<Pair<LocalDate, BigDecimal>>, val note: GoalHistoryNote?)
+
+enum class GoalHistoryNote {
+    /** A manual goal: nothing to look back at. */
+    MANUAL,
+
+    /** What it follows is in another currency; nothing is converted. */
+    CURRENCY,
+
+    /** No usable history for the period. */
+    MISSING,
 }

@@ -141,10 +141,11 @@ internal class OfflineFirstGroupsRepository @Inject constructor(
             put("date", JsonPrimitive(draft.date.toString()))
             draft.notes?.trim()?.takeIf { it.isNotEmpty() }?.let { put("notes", JsonPrimitive(it)) }
             draft.accountId?.let { put("account_id", JsonPrimitive(it)) }
+            draft.linkedTransactionId?.let { put(if (draft.linkAsReceiver) "receiver_transaction_id" else "transaction_id", JsonPrimitive(it)) }
         }
         return remote.settle(groupId, body).also {
-            // A payment recorded on an account is a new transaction.
-            if (it is GroupsResult.Success && draft.accountId != null) syncRequester.requestSync()
+            // A payment recorded on an account is a new transaction; a linked one changes.
+            if (it is GroupsResult.Success && (draft.accountId != null || draft.linkedTransactionId != null)) syncRequester.requestSync()
         }.map { }
     }
 

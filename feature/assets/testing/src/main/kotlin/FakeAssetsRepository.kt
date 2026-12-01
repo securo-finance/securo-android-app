@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.testing
 
+import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
+import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
+import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.feature.assets.repositoryapi.Asset
 import com.usesecuro.feature.assets.repositoryapi.AssetTrade
 import com.usesecuro.feature.assets.repositoryapi.AssetImportLog
@@ -84,6 +87,18 @@ class FakeAssetsRepository : AssetsRepository {
     override suspend fun refreshPrice(id: String): AssetsResult<Unit> = AssetsResult.Success(Unit)
 
     override suspend fun discardLocalChanges(assetId: String) = Unit
+
+    var nextPerformance: AssetsResult<PortfolioPerformance?> = AssetsResult.Success(null)
+    val performanceRequests = mutableListOf<Pair<PerformancePeriod, List<Benchmark>>>()
+    var benchmarkMatches: List<Benchmark> = emptyList()
+
+    override suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?> {
+        performanceRequests += period to benchmarks
+        return nextPerformance
+    }
+
+    override suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>> =
+        AssetsResult.Success(benchmarkMatches.filter { it.symbol.contains(query, ignoreCase = true) || it.name.contains(query, ignoreCase = true) })
 
     override suspend fun moveToGroup(assetId: String, groupId: String?) {
         assets.value = assets.value.map { if (it.id == assetId) it.copy(groupId = groupId) else it }

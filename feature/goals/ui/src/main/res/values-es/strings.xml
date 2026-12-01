@@ -91,4 +91,13 @@
     <string name="feature_goals_ui_icon_smartphone">Móvil</string>
     <string name="feature_goals_ui_icon_dumbbell">Mancuerna</string>
     <string name="feature_goals_ui_icon_paw_print">Huella</string>
+    <string name="feature_goals_ui_chart_title">Historial y proyección</string>
+    <string name="feature_goals_ui_chart_failed">No se pudo cargar el historial. La previsión usa el importe actual de la meta.</string>
+    <string name="feature_goals_ui_chart_hidden">Gráfico oculto en modo privacidad</string>
+    <string name="feature_goals_ui_chart_description">Historial y proyección de %1$s en %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Importe histórico</string>
+    <string name="feature_goals_ui_chart_projected">Proyección</string>
+    <string name="feature_goals_ui_chart_current">Importe actual</string>
+    <string name="feature_goals_ui_chart_note_missing">No hay historial utilizable para este periodo.</string>
+    <string name="feature_goals_ui_chart_note_currency">El historial no está disponible en la moneda de esta meta. La previsión usa el importe actual de la meta; no se supone ningún tipo de cambio.</string>
 </resources>

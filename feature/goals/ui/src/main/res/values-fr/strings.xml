@@ -91,4 +91,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartphone</string>
     <string name="feature_goals_ui_icon_dumbbell">Haltère</string>
     <string name="feature_goals_ui_icon_paw_print">Empreinte de patte</string>
+    <string name="feature_goals_ui_chart_title">Historique et projection</string>
+    <string name="feature_goals_ui_chart_failed">Impossible de charger l\'historique. La prévision utilise le montant actuel de l\'objectif.</string>
+    <string name="feature_goals_ui_chart_hidden">Graphique masqué en mode confidentialité</string>
+    <string name="feature_goals_ui_chart_description">Historique et projection de %1$s en %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Montant historique</string>
+    <string name="feature_goals_ui_chart_projected">Projection</string>
+    <string name="feature_goals_ui_chart_current">Montant actuel</string>
+    <string name="feature_goals_ui_chart_note_missing">Aucun historique exploitable pour cette période.</string>
+    <string name="feature_goals_ui_chart_note_currency">L\'historique n\'est pas disponible dans la devise de cet objectif. La prévision utilise le montant actuel de l\'objectif ; aucun taux de change n\'est supposé.</string>
 </resources>

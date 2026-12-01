@@ -12,6 +12,7 @@ import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.repositoryapi.TwoFactorSetup
 import com.usesecuro.feature.settings.repositoryapi.SignedInUser
+import com.usesecuro.feature.settings.repositoryapi.AccessLogPage
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.io.OutputStream
@@ -78,6 +79,12 @@ internal class DefaultSettingsRepository @Inject constructor(
     }
 
     override suspend fun signedInUser(): SettingsResult<SignedInUser> = remote.signedInUser()
+
+    override suspend fun acceptEmailChange(email: String): SettingsResult<Unit> = remote.acceptEmailChange(email)
+
+    override suspend fun declineEmailChange(): SettingsResult<Unit> = remote.declineEmailChange()
+
+    override suspend fun accessLog(page: Int): SettingsResult<AccessLogPage?> = remote.accessLog(page)
 
     override suspend fun changePassword(newPassword: CharArray): SettingsResult<Unit> =
         remote.changePassword(newPassword)

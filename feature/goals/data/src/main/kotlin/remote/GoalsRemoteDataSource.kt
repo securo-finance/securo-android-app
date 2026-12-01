@@ -1,6 +1,8 @@
 package com.usesecuro.feature.goals.data.remote
 
 import com.usesecuro.core.model.Money
+import kotlinx.datetime.LocalDate
+import com.usesecuro.feature.goals.repositoryapi.GoalHistory
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
@@ -85,6 +87,8 @@ class GoalsRemoteDataSource @Inject constructor(
         val response = api.delete(id)
         if (!response.isSuccessful) throw HttpException(response)
     }
+
+    suspend fun history(source: HistorySource, today: LocalDate): GoalsResult<GoalHistory> = call { it.history(source, today) }
 
     private suspend fun <T> call(block: suspend (GoalsApi) -> T): GoalsResult<T> = withContext(ioDispatcher) {
         val config = serverConfigDataSource.serverConfig.first()

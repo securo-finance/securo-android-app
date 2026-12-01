@@ -91,4 +91,13 @@
     <string name="feature_goals_ui_icon_smartphone">Celular</string>
     <string name="feature_goals_ui_icon_dumbbell">Haltere</string>
     <string name="feature_goals_ui_icon_paw_print">Pegada</string>
+    <string name="feature_goals_ui_chart_title">Histórico e projeção</string>
+    <string name="feature_goals_ui_chart_failed">Não foi possível carregar o histórico. A projeção usa o valor atual da meta.</string>
+    <string name="feature_goals_ui_chart_hidden">Gráfico oculto no modo de privacidade</string>
+    <string name="feature_goals_ui_chart_description">Histórico e projeção de %1$s em %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Valor histórico</string>
+    <string name="feature_goals_ui_chart_projected">Projeção</string>
+    <string name="feature_goals_ui_chart_current">Valor atual</string>
+    <string name="feature_goals_ui_chart_note_missing">Nenhum histórico utilizável foi retornado para este período.</string>
+    <string name="feature_goals_ui_chart_note_currency">O histórico não está disponível na moeda desta meta. A projeção usa o valor atual da meta; nenhuma taxa de câmbio é presumida.</string>
 </resources>

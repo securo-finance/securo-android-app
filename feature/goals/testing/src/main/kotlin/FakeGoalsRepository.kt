@@ -1,5 +1,6 @@
 package com.usesecuro.feature.goals.testing
 
+import com.usesecuro.feature.goals.repositoryapi.GoalHistory
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SyncState
@@ -61,6 +62,12 @@ class FakeGoalsRepository : GoalsRepository {
     override suspend fun discardLocalChanges(id: String) {
         discarded += id
     }
+
+    /** Each goal's history by id; none is an empty one. */
+    val histories = mutableMapOf<String, GoalsResult<GoalHistory>>()
+
+    override suspend fun history(goal: Goal, today: LocalDate): GoalsResult<GoalHistory> =
+        histories[goal.id] ?: GoalsResult.Success(GoalHistory(emptyList(), null))
 
     companion object {
         fun goal(

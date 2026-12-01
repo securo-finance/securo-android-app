@@ -89,4 +89,8 @@
     <string name="feature_groups_ui_error_read_only">Ваша роль не позволяет изменять группы.</string>
     <string name="feature_groups_ui_error_server">Серверу не удалось сохранить изменение. Повторите попытку позже.</string>
     <string name="feature_groups_ui_settle_needs_self">Чтобы рассчитаться с кем-то, сначала отметьте себя в участниках пунктом «Это я».</string>
+    <string name="feature_groups_ui_link_existing">Связать существующую транзакцию</string>
+    <string name="feature_groups_ui_link_transaction">Транзакция</string>
+    <string name="feature_groups_ui_link_hint">Связать можно только ту часть поступления, которая ещё не возвращена.</string>
+    <string name="feature_groups_ui_link_none">На этом телефоне нет подходящих транзакций в этой валюте.</string>
 </resources>

@@ -109,4 +109,10 @@
     <string name="feature_reports_ui_filter_closed">Lezárt számlák</string>
     <string name="feature_reports_ui_filter_net_worth_note">A nettó vagyon csak a kiválasztott gyűjtemény portfólióiban lévő eszközöket számolja. Ha egyenként választasz számlákat, az eszközök kimaradnak belőle.</string>
     <string name="feature_reports_ui_filter_empty">Ez a gyűjtemény csak portfóliókat tartalmaz, így csak a Nettó vagyon lapon van mit mutatni.</string>
+    <string name="feature_reports_ui_plugin_reports">Bővítmények jelentései</string>
+    <string name="feature_reports_ui_plugin_reports_body">A szervered bővítményei által hozzáadott jelentések.</string>
+    <string name="feature_reports_ui_plugin_block_web">A jelentés ezen része a Securo webes felületén látható.</string>
+    <string name="feature_reports_ui_plugin_none_installed">A szervered egyik bővítménye sem ad hozzá jelentést.</string>
+    <string name="feature_reports_ui_plugin_empty">Ebben az időszakban ez a jelentés üres.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

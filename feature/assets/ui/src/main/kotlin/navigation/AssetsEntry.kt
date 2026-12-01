@@ -10,6 +10,8 @@ import com.usesecuro.feature.assets.ui.importing.AssetImportHistoryRoute
 import com.usesecuro.feature.assets.ui.importing.AssetImportRoute
 import com.usesecuro.feature.assets.navigation.AssetsKey
 import com.usesecuro.feature.assets.navigation.AddTradeKey
+import com.usesecuro.feature.assets.navigation.BenchmarkSearchKey
+import com.usesecuro.feature.assets.ui.performance.BenchmarkSearchRoute
 import com.usesecuro.feature.assets.navigation.TradeEditorKey
 import com.usesecuro.feature.assets.ui.trades.AddTradeRoute
 import com.usesecuro.feature.assets.ui.trades.TradeEditorRoute
@@ -42,6 +44,7 @@ internal fun EntryProviderScope<NavKey>.assetsEntry(
     entry<AssetImportHistoryKey> {
         AssetImportHistoryRoute(onBack = back)
     }
+    entry<BenchmarkSearchKey> { BenchmarkSearchRoute(onDone = back) }
     entry<AddTradeKey> {
         AddTradeRoute(onDone = back, onBack = back)
     }

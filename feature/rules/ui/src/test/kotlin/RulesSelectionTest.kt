@@ -87,4 +87,16 @@ class RulesSelectionTest {
         assertFalse(viewModel.uiState.value.isSelecting)
         assertEquals(3, rules.rules.value.size)
     }
+
+    @Test
+    fun scanningForTransfersSaysHowManyPairsWereLinked() = runTest {
+        rules.transferPairs = 3
+        val viewModel = viewModel()
+
+        viewModel.scanForTransfers()
+        advanceUntilIdle()
+
+        assertEquals(1, rules.transferScans)
+        assertEquals(RulesMessage.TransfersLinked(3), viewModel.uiState.value.message)
+    }
 }

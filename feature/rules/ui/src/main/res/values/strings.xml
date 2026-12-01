@@ -376,4 +376,10 @@
     <string name="feature_rules_ui_error_too_large">The server sent a file larger than the app accepts.</string>
     <string name="feature_rules_ui_export_plaintext_warning">This file is saved without encryption. Anyone who can open it will see your rules.</string>
     <string name="feature_rules_ui_field_provider_category">Bank category</string>
+    <string name="feature_rules_ui_scan_transfers">Scan for transfers</string>
+    <string name="feature_rules_ui_scan_transfers_none">No new transfer pairs found</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d transfer pair created</item>
+        <item quantity="other">%1$d transfer pairs created</item>
+    </plurals>
 </resources>

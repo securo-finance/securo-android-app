@@ -86,7 +86,8 @@ internal fun GoalEditorRoute(
         viewModel::save,
         viewModel::delete,
         onBack,
-        modifier
+        modifier,
+        onRetryChart = viewModel::retryChart,
     )
 }
 
@@ -99,6 +100,7 @@ internal fun GoalEditorScreen(
     onDelete: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onRetryChart: () -> Unit = {},
 ) {
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     // Back with something typed asks first, instead of losing it.
@@ -118,7 +120,7 @@ internal fun GoalEditorScreen(
             ShimmerForm(Modifier.fillMaxSize().padding(padding))
         } else {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-                EditorContent(uiState, onFormChange, onSave, onDelete = { confirmDelete = true })
+                EditorContent(uiState, onFormChange, onSave, onDelete = { confirmDelete = true }, onRetryChart = onRetryChart)
             }
         }
     }
@@ -139,7 +141,8 @@ private fun EditorContent(
     uiState: GoalEditorUiState,
     onFormChange: (GoalForm) -> Unit,
     onSave: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onRetryChart: () -> Unit,
 ) {
     val dims = MaterialTheme.dims
     val form = uiState.form
@@ -153,6 +156,8 @@ private fun EditorContent(
             .padding(dims.spacing.l),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {
+        // A saved goal: where it has been and where it's heading, above its settings.
+        uiState.goal?.let { GoalChartCard(it, uiState.chart, onRetryChart) }
         val autoFocus = rememberAutoFocus()
         SecuroTextField(
             value = form.name,

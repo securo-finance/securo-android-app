@@ -376,4 +376,10 @@
     <string name="feature_rules_ui_error_too_large">सर्वर ने ऐसी फ़ाइल भेजी जो ऐप की सीमा से बड़ी है।</string>
     <string name="feature_rules_ui_export_plaintext_warning">यह फ़ाइल बिना एन्क्रिप्शन के सहेजी जाती है. इसे खोलने वाला कोई भी व्यक्ति आपके नियम देख सकता है.</string>
     <string name="feature_rules_ui_field_provider_category">बैंक श्रेणी</string>
+    <string name="feature_rules_ui_scan_transfers">ट्रांसफ़र खोजें</string>
+    <string name="feature_rules_ui_scan_transfers_none">कोई नया ट्रांसफ़र जोड़ा नहीं मिला</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d ट्रांसफ़र जोड़ा बनाया गया</item>
+        <item quantity="other">%1$d ट्रांसफ़र जोड़े बनाए गए</item>
+    </plurals>
 </resources>

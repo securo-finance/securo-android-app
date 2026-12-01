@@ -376,4 +376,10 @@
     <string name="feature_rules_ui_error_too_large">Ο διακομιστής έστειλε αρχείο μεγαλύτερο από όσο δέχεται η εφαρμογή.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Αυτό το αρχείο αποθηκεύεται χωρίς κρυπτογράφηση. Όποιος μπορεί να το ανοίξει θα δει τους κανόνες σας.</string>
     <string name="feature_rules_ui_field_provider_category">Κατηγορία τράπεζας</string>
+    <string name="feature_rules_ui_scan_transfers">Αναζήτηση μεταφορών</string>
+    <string name="feature_rules_ui_scan_transfers_none">Δεν βρέθηκαν νέα ζεύγη μεταφορών</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">Δημιουργήθηκε %1$d ζεύγος μεταφορών</item>
+        <item quantity="other">Δημιουργήθηκαν %1$d ζεύγη μεταφορών</item>
+    </plurals>
 </resources>
