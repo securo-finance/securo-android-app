@@ -83,6 +83,22 @@ class TransactionSearchViewModelTest {
     }
 
     @Test
+    fun openedForFlagsShowsEveryMonthsFlaggedOnesUntilTheChipIsOff() = runTest {
+        transactions.transactions.value = transactions.transactions.value.map { if (it.id == "1" || it.id == "3") it.copy(isFlagged = true) else it }
+        val viewModel = viewModel()
+
+        viewModel.openFlaggedOnly(true)
+        advanceUntilIdle()
+        assertEquals(listOf("1", "3"), viewModel.results.value!!.transactions.map { it.id })
+
+        viewModel.setFlaggedOnly(false)
+        // Opening again (a rotation) doesn't bring the filter back.
+        viewModel.openFlaggedOnly(true)
+        advanceUntilIdle()
+        assertEquals(3, viewModel.results.value!!.transactions.size)
+    }
+
+    @Test
     fun securosMatchesJoinTheDevicesEvenWhenTheDeviceWouldNotMatchThem() = runTest {
         val viewModel = viewModel()
         // Securo matched this one on a field the device doesn't search.

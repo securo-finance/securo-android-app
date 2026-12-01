@@ -12,7 +12,7 @@ import com.usesecuro.feature.notifications.repositoryapi.AppNotification
 import com.usesecuro.feature.notifications.repositoryapi.NotificationDetails
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsError
 import com.usesecuro.feature.notifications.testing.FakeNotificationsRepository
-import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
+import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
@@ -29,7 +29,7 @@ class NotificationsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = FakeNotificationsRepository()
-    private val viewModel by lazy { NotificationsViewModel(repository) { LocalDate(2026, 11, 1) } }
+    private val viewModel by lazy { NotificationsViewModel(repository) }
 
     private val usd = CurrencyCode("USD")
     private val budget = notification(
@@ -101,9 +101,9 @@ class NotificationsViewModelTest {
                 GroupDetailKey("g1"),
                 viewModel.open(notification("g", NotificationDetails.GroupExpense("g1", "Trip", "Ana", expense = null, count = 2))),
             )
-            // Flags past their reminder: this month's flagged transactions.
+            // Flags past their reminder, in any month: every flagged transaction.
             assertEquals(
-                TransactionsFilterKey(month = "2026-11-01", flaggedOnly = true),
+                FlaggedTransactionsKey,
                 viewModel.open(notification("f", NotificationDetails.FlagsOverdue(3))),
             )
             cancelAndIgnoreRemainingEvents()
