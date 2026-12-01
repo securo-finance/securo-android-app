@@ -247,4 +247,27 @@
     <string name="feature_assets_ui_wallet_move_down">Mover para baixo</string>
     <string name="feature_assets_ui_sold_open">Exibidos</string>
     <string name="feature_assets_ui_sold_closed">Ocultos</string>
+    <string name="feature_assets_ui_performance">Performance</string>
+    <string name="feature_assets_ui_performance_description">Veja como seus investimentos evoluíram ao longo do tempo.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Rentabilidade bruta da carteira</string>
+    <string name="feature_assets_ui_performance_compare">Comparar</string>
+    <string name="feature_assets_ui_performance_search">Busque um índice, ETF, ação ou cripto por nome ou código…</string>
+    <string name="feature_assets_ui_performance_search_hint">Compare sua carteira com índices, ETFs, fundos, ações ou criptos, como o S&amp;P 500, o Ibovespa ou o Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Nenhum benchmark correspondente encontrado.</string>
+    <string name="feature_assets_ui_performance_no_data">Não há histórico suficiente da carteira para este período.</string>
+    <string name="feature_assets_ui_performance_load_error">Não foi possível carregar os dados de performance.</string>
+    <string name="feature_assets_ui_performance_source_error">Erro na fonte dos dados. Tente novamente.</string>
+    <string name="feature_assets_ui_performance_source_no_data">A fonte dos dados não retornou histórico para este período.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Ainda não há cotação de câmbio armazenada para converter este índice para a moeda da sua carteira.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">A fonte dos dados está limitando as solicitações. Tente novamente mais tarde.</string>
+    <string name="feature_assets_ui_performance_remove">Remover %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s p.p.</string>
+    <string name="feature_assets_ui_performance_excess">Carteira em relação ao índice</string>
+    <string name="feature_assets_ui_performance_limit">É possível comparar até cinco benchmarks por vez.</string>
+    <string name="feature_assets_ui_performance_chart">Gráfico de rentabilidade da carteira</string>
+    <string name="feature_assets_ui_performance_period">Período</string>
+    <string name="feature_assets_ui_performance_benchmarks">Índices de comparação</string>
+    <string name="feature_assets_ui_performance_from">desde %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Como a rentabilidade é calculada</string>
+    <string name="feature_assets_ui_performance_methodology_body">Rentabilidade bruta ponderada pelo tempo: a variação de cada período, descontados aportes e resgates, acumulada de forma composta. Aportes e resgates nunca contam como ganho ou perda.</string>
 </resources>

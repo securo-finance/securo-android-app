@@ -239,4 +239,27 @@
     <string name="feature_assets_ui_wallet_move_down">Lejjebb</string>
     <string name="feature_assets_ui_sold_open">Megjelenítve</string>
     <string name="feature_assets_ui_sold_closed">Elrejtve</string>
+    <string name="feature_assets_ui_performance">Teljesítmény</string>
+    <string name="feature_assets_ui_performance_description">Nézd meg, hogyan teljesítettek a befektetéseid az idő során.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Portfólió bruttó hozama</string>
+    <string name="feature_assets_ui_performance_compare">Összehasonlítás</string>
+    <string name="feature_assets_ui_performance_search">Index, ETF, részvény vagy kripto keresése név vagy szimbólum alapján…</string>
+    <string name="feature_assets_ui_performance_search_hint">Hasonlítsd össze a portfóliódat indexekkel, ETF-ekkel, alapokkal, részvényekkel vagy kriptókkal, például az S&amp;P 500-zal, az Ibovespával vagy a Bitcoinnal.</string>
+    <string name="feature_assets_ui_performance_no_results">Nem található megfelelő benchmark.</string>
+    <string name="feature_assets_ui_performance_no_data">Ehhez az időszakhoz nincs elég portfólióelőzmény.</string>
+    <string name="feature_assets_ui_performance_load_error">Nem sikerült betölteni a teljesítményadatokat.</string>
+    <string name="feature_assets_ui_performance_source_error">Hiba az adatforrásnál. Próbáld újra.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Az adatforrás nem adott vissza előzményt erre az időszakra.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Még nincs tárolt árfolyam, amellyel ez az index átváltható lenne a portfóliód pénznemére.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Az adatforrás korlátozza a kéréseket. Próbáld újra később.</string>
+    <string name="feature_assets_ui_performance_remove">%1$s eltávolítása</string>
+    <string name="feature_assets_ui_performance_points">%1$s %%-pont</string>
+    <string name="feature_assets_ui_performance_excess">Portfólió vs. benchmark</string>
+    <string name="feature_assets_ui_performance_limit">Egyszerre legfeljebb öt benchmark hasonlítható össze.</string>
+    <string name="feature_assets_ui_performance_chart">A portfólió teljesítményének grafikonja</string>
+    <string name="feature_assets_ui_performance_period">Időszak</string>
+    <string name="feature_assets_ui_performance_benchmarks">Benchmarkok</string>
+    <string name="feature_assets_ui_performance_from">%1$s óta</string>
+    <string name="feature_assets_ui_performance_methodology">Hogyan számoljuk a hozamot</string>
+    <string name="feature_assets_ui_performance_methodology_body">Időarányos bruttó hozam: minden időszak változása a befizetések és kivonások nélkül, egymásra halmozva. A befizetések és kivonások soha nem számítanak nyereségnek vagy veszteségnek.</string>
 </resources>

@@ -115,4 +115,10 @@
     <string name="feature_reports_ui_filter_closed">Закрытые счета</string>
     <string name="feature_reports_ui_filter_net_worth_note">Чистый капитал учитывает только активы из портфелей выбранной коллекции. При выборе отдельных счетов активы не учитываются.</string>
     <string name="feature_reports_ui_filter_empty">В этой коллекции только портфели, поэтому данные есть только для «Чистого капитала».</string>
+    <string name="feature_reports_ui_plugin_reports">Отчёты плагинов</string>
+    <string name="feature_reports_ui_plugin_reports_body">Отчёты, которые добавляют плагины вашего сервера.</string>
+    <string name="feature_reports_ui_plugin_block_web">Эта часть отчёта показана в веб-версии Securo.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Ни один плагин на вашем сервере не добавляет отчёт.</string>
+    <string name="feature_reports_ui_plugin_empty">В этом отчёте нет данных за этот период.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

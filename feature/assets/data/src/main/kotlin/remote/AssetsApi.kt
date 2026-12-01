@@ -116,6 +116,17 @@ internal interface AssetsApi {
     @GET("api/asset-groups")
     suspend fun groups(): List<AssetGroupDto>
 
+    /** Securo 0.23: `provider` and `benchmark` pair up, one per comparison (five at most). */
+    @GET("api/assets/performance")
+    suspend fun performance(
+        @Query("period") period: String,
+        @Query("provider") providers: List<String>,
+        @Query("benchmark") symbols: List<String>,
+    ): PerformanceDto
+
+    @GET("api/assets/benchmarks/search")
+    suspend fun searchBenchmarks(@Query("q") query: String): List<BenchmarkMatchDto>
+
     @POST("api/asset-groups")
     suspend fun createGroup(@Body body: AssetGroupWriteDto): AssetGroupDto
 

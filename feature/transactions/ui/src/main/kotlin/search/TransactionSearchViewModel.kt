@@ -88,6 +88,11 @@ internal class TransactionSearchViewModel @Inject constructor(
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
+    /** Only flagged transactions (opened from the overdue-flags notification); the chip turns it off. */
+    private val _flaggedOnly = MutableStateFlow(false)
+    val flaggedOnly: StateFlow<Boolean> = _flaggedOnly.asStateFlow()
+    private var flaggedApplied = false
+
     private val server = MutableStateFlow<ServerSearch>(ServerSearch.Idle)
     private var serverJob: Job? = null
 
@@ -98,14 +103,26 @@ internal class TransactionSearchViewModel @Inject constructor(
         _query.debounce { if (it.isBlank()) 0L else DEBOUNCE_MILLIS },
         accountsRepository.primaryCurrency,
         server,
-    ) { all, query, primary, server ->
+        _flaggedOnly,
+    ) { all, query, primary, server, flaggedOnly ->
         val currency = primary ?: CurrencyCode(DEFAULT_CURRENCY)
-        val local = buildPresentation(all, TransactionFilters(query = query), currency).days.flatMap { it.transactions }
+        val local = buildPresentation(all, TransactionFilters(query = query, flaggedOnly = flaggedOnly), currency).days.flatMap { it.transactions }
         val found = (server as? ServerSearch.Found)?.takeIf { it.query == query.trim() }
         SearchResults(withServerMatches(local, all, found, currency), onDevice = all.size, server = server)
     }
         .flowOn(defaultDispatcher)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** What the screen was opened for; once, so turning the chip off sticks across rotations. */
+    fun openFlaggedOnly(flaggedOnly: Boolean) {
+        if (flaggedApplied) return
+        flaggedApplied = true
+        _flaggedOnly.value = flaggedOnly
+    }
+
+    fun setFlaggedOnly(flaggedOnly: Boolean) {
+        _flaggedOnly.value = flaggedOnly
+    }
 
     fun onQueryChange(query: String) {
         _query.value = query

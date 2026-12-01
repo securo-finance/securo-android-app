@@ -376,4 +376,10 @@
     <string name="feature_rules_ui_error_too_large">A szerver nagyobb fájlt küldött, mint amit az alkalmazás elfogad.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Ez a fájl titkosítás nélkül kerül mentésre. Bárki, aki meg tudja nyitni, látja a szabályaidat.</string>
     <string name="feature_rules_ui_field_provider_category">Banki kategória</string>
+    <string name="feature_rules_ui_scan_transfers">Átvezetések keresése</string>
+    <string name="feature_rules_ui_scan_transfers_none">Nem található új átvezetés-pár</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d átvezetés-pár létrehozva</item>
+        <item quantity="other">%1$d átvezetés-pár létrehozva</item>
+    </plurals>
 </resources>

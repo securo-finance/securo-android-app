@@ -58,6 +58,7 @@ internal fun SettleUpForm(
     start: SettleStart,
     currencies: List<String>,
     accounts: List<AccountOption>,
+    linkable: List<LinkableTransaction>,
     saving: Boolean,
     onSave: (SettlementDraft) -> Unit,
     modifier: Modifier = Modifier,
@@ -75,11 +76,19 @@ internal fun SettleUpForm(
     var notes by rememberSaveable { mutableStateOf("") }
     var record by rememberSaveable { mutableStateOf(false) }
     var accountId by rememberSaveable { mutableStateOf<String?>(null) }
+    var link by rememberSaveable { mutableStateOf(false) }
+    var linkedId by rememberSaveable { mutableStateOf<String?>(null) }
     var calculator by rememberSaveable { mutableStateOf(false) }
     val value = parseAmount(amount)?.takeIf { it.signum() > 0 }
     val youPay = from != null && from == group.self?.id
+    // Paid back: the money you received can be linked (Securo 0.23).
+    val youReceive = to != null && to == group.self?.id
+    val linking = link && (youPay || youReceive)
+    val candidates = linkable.fitting(asReceiver = youReceive, currency = currency)
+    val linked = linkedId?.takeIf { id -> candidates.any { it.id == id } }
     val valid =
-        from != null && to != null && from != to && value != null && (!record || !youPay || accountId != null)
+        from != null && to != null && from != to && value != null && (!record || !youPay || accountId != null) &&
+            (!linking || linked != null)
     val members = group.members.map { DropdownOption(it.id, it.name) }
 
     Column(
@@ -144,7 +153,10 @@ internal fun SettleUpForm(
                 Modifier.fillMaxWidth().toggleable(
                     value = record,
                     role = Role.Switch,
-                    onValueChange = { record = it }),
+                    onValueChange = {
+                        record = it
+                        if (it) link = false
+                    }),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(Modifier.weight(1f)) {
@@ -164,7 +176,7 @@ internal fun SettleUpForm(
                     onCheckedChange = null
                 )
             }
-            if (record) {
+            if (record && !linking) {
                 AccountPicker(
                     label = stringResource(R.string.feature_groups_ui_account),
                     selectedId = accountId,
@@ -174,6 +186,20 @@ internal fun SettleUpForm(
                 )
             }
         }
+        if (youPay || youReceive) {
+            LinkTransactionRows(
+                on = link,
+                onToggle = { on ->
+                    link = on
+                    // One or the other: a new transaction, or the one already there.
+                    if (on) record = false
+                },
+                asReceiver = youReceive,
+                candidates = candidates,
+                selectedId = linked,
+                onSelect = { linkedId = it },
+            )
+        }
         SaveButton(
             text = stringResource(R.string.feature_groups_ui_save_settlement),
             missing = listOfNotNull(
@@ -181,6 +207,7 @@ internal fun SettleUpForm(
                 stringResource(R.string.feature_groups_ui_to).takeIf { to == null },
                 stringResource(R.string.feature_groups_ui_amount).takeIf { value == null },
                 stringResource(R.string.feature_groups_ui_account).takeIf { record && youPay && accountId == null },
+                stringResource(R.string.feature_groups_ui_link_transaction).takeIf { linking && linked == null },
             ),
             onSave = {
                 if (valid) {
@@ -192,7 +219,9 @@ internal fun SettleUpForm(
                             currency = CurrencyCode(currency),
                             date = LocalDate.parse(date),
                             notes = notes,
-                            accountId = accountId.takeIf { record && youPay },
+                            accountId = accountId.takeIf { record && youPay && !linking },
+                            linkedTransactionId = linked.takeIf { linking },
+                            linkAsReceiver = youReceive,
                         ),
                     )
                 }

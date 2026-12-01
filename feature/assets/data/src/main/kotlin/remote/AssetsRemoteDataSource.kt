@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.data.remote
 
+import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
+import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
+import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.core.network.filePart
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.ISO_DATE_LENGTH
@@ -126,6 +129,24 @@ class AssetsRemoteDataSource @Inject constructor(
         call { api -> api.orderGroups(AssetGroupOrderDto(ids)).orThrow() }
 
     // --- Market data and ledgers ---
+
+    /** `null` from a server before 0.23 (no such route). */
+    suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?> = call { api ->
+        try {
+            api.performance(period.wireName, benchmarks.map { it.provider }, benchmarks.map { it.symbol }).toModel()
+        } catch (exception: HttpException) {
+            if (exception.code() == HttpStatus.NOT_FOUND) null else throw exception
+        }
+    }
+
+    /** The server can turn comparison off (404): then there's nothing to find. */
+    suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>> = call { api ->
+        try {
+            api.searchBenchmarks(query).map { it.toModel() }
+        } catch (exception: HttpException) {
+            if (exception.code() == HttpStatus.NOT_FOUND) emptyList() else throw exception
+        }
+    }
 
     suspend fun search(query: String): AssetsResult<List<MarketSymbolDto>> =
         call { api -> api.search(query) }

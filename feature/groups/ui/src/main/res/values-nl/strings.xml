@@ -85,4 +85,8 @@
     <string name="feature_groups_ui_error_read_only">Met je rol kun je groepen niet wijzigen.</string>
     <string name="feature_groups_ui_error_server">Je server kon de wijziging niet opslaan. Probeer het later opnieuw.</string>
     <string name="feature_groups_ui_settle_needs_self">Om met iemand af te rekenen, markeer jezelf eerst bij Leden met ‘Dit ben ik’.</string>
+    <string name="feature_groups_ui_link_existing">Koppel een bestaande transactie</string>
+    <string name="feature_groups_ui_link_transaction">Transactie</string>
+    <string name="feature_groups_ui_link_hint">Alleen het deel van een tegoed dat nog niet is terugbetaald, kan worden gekoppeld.</string>
+    <string name="feature_groups_ui_link_none">Geen passende transacties in deze valuta op deze telefoon.</string>
 </resources>

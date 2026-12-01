@@ -89,4 +89,13 @@
     <string name="feature_goals_ui_icon_smartphone">Okostelefon</string>
     <string name="feature_goals_ui_icon_dumbbell">Súlyzó</string>
     <string name="feature_goals_ui_icon_paw_print">Mancs</string>
+    <string name="feature_goals_ui_chart_title">Előzmények és előrejelzés</string>
+    <string name="feature_goals_ui_chart_failed">Az előzmények nem tölthetők be. Az előrejelzés a cél jelenlegi összegével számol.</string>
+    <string name="feature_goals_ui_chart_hidden">A diagram adatvédelmi módban rejtve</string>
+    <string name="feature_goals_ui_chart_description">%1$s előzményei és előrejelzése, %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Korábbi összeg</string>
+    <string name="feature_goals_ui_chart_projected">Előrejelzés</string>
+    <string name="feature_goals_ui_chart_current">Jelenlegi összeg</string>
+    <string name="feature_goals_ui_chart_note_missing">Ehhez az időszakhoz nincs használható előzmény.</string>
+    <string name="feature_goals_ui_chart_note_currency">Nincs előzmény a cél pénznemében. Az előrejelzés a cél jelenlegi összegével számol; árfolyamot nem feltételez.</string>
 </resources>

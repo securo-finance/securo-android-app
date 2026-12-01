@@ -255,4 +255,27 @@
     <string name="feature_assets_ui_wallet_move_down">Posunúť nadol</string>
     <string name="feature_assets_ui_sold_open">Zobrazené</string>
     <string name="feature_assets_ui_sold_closed">Skryté</string>
+    <string name="feature_assets_ui_performance">Výkonnosť</string>
+    <string name="feature_assets_ui_performance_description">Pozrite si, ako sa vašim investíciám darilo v priebehu času.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Hrubý výnos portfólia</string>
+    <string name="feature_assets_ui_performance_compare">Porovnať</string>
+    <string name="feature_assets_ui_performance_search">Vyhľadať index, ETF, akciu alebo kryptomenu podľa názvu alebo symbolu…</string>
+    <string name="feature_assets_ui_performance_search_hint">Porovnajte svoje portfólio s indexmi, ETF, fondmi, akciami alebo kryptomenami, ako sú S&amp;P 500, Ibovespa alebo Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Nenašli sa žiadne zodpovedajúce benchmarky.</string>
+    <string name="feature_assets_ui_performance_no_data">Pre toto obdobie nie je k dispozícii dostatočná história portfólia.</string>
+    <string name="feature_assets_ui_performance_load_error">Nepodarilo sa načítať údaje o výkonnosti.</string>
+    <string name="feature_assets_ui_performance_source_error">Chyba v zdroji údajov. Skúste to znova.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Zdroj údajov nevrátil históriu pre toto obdobie.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Zatiaľ nie je uložený žiadny výmenný kurz na prevod tohto indexu na menu vášho portfólia.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Zdroj údajov obmedzuje požiadavky. Skúste to znova neskôr.</string>
+    <string name="feature_assets_ui_performance_remove">Odstrániť %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s p. b.</string>
+    <string name="feature_assets_ui_performance_excess">Portfólio v porovnaní s indexom</string>
+    <string name="feature_assets_ui_performance_limit">Naraz možno porovnať najviac päť benchmarkov.</string>
+    <string name="feature_assets_ui_performance_chart">Graf výkonnosti portfólia</string>
+    <string name="feature_assets_ui_performance_period">Obdobie</string>
+    <string name="feature_assets_ui_performance_benchmarks">Referenčné indexy</string>
+    <string name="feature_assets_ui_performance_from">od %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Ako sa počítajú výnosy</string>
+    <string name="feature_assets_ui_performance_methodology_body">Časovo vážený hrubý výnos: zmena v každom období očistená o vklady a výbery, zložená. Vklady a výbery sa nikdy nepočítajú ako zisk ani strata.</string>
 </resources>

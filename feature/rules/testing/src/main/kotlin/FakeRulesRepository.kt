@@ -60,6 +60,15 @@ class FakeRulesRepository : RulesRepository {
 
     override suspend fun applyAll(): RulesResult<Int> = result(appliedCount)
 
+    var transferPairs = 0
+    var transferScans = 0
+        private set
+
+    override suspend fun scanForTransfers(): RulesResult<Int> {
+        transferScans++
+        return result(transferPairs)
+    }
+
     override suspend fun export(): RulesResult<ByteArray> = result("{}".toByteArray())
 
     override fun inspectImport(file: ByteArray): RulesResult<Int> = result(2)

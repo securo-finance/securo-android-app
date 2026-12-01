@@ -255,4 +255,27 @@
     <string name="feature_assets_ui_wallet_move_down">Przenieś w dół</string>
     <string name="feature_assets_ui_sold_open">Widoczne</string>
     <string name="feature_assets_ui_sold_closed">Ukryte</string>
+    <string name="feature_assets_ui_performance">Wyniki</string>
+    <string name="feature_assets_ui_performance_description">Sprawdź, jak Twoje inwestycje radziły sobie w czasie.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Stopa zwrotu portfela brutto</string>
+    <string name="feature_assets_ui_performance_compare">Porównaj</string>
+    <string name="feature_assets_ui_performance_search">Wyszukaj indeks, ETF, akcję lub kryptowalutę według nazwy lub symbolu…</string>
+    <string name="feature_assets_ui_performance_search_hint">Porównaj swój portfel z indeksami, ETF-ami, funduszami, akcjami lub kryptowalutami, takimi jak S&amp;P 500, Ibovespa czy Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Nie znaleziono pasujących benchmarków.</string>
+    <string name="feature_assets_ui_performance_no_data">Brak wystarczającej historii portfela dla tego okresu.</string>
+    <string name="feature_assets_ui_performance_load_error">Nie udało się załadować danych o wynikach.</string>
+    <string name="feature_assets_ui_performance_source_error">Błąd źródła danych. Spróbuj ponownie.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Źródło danych nie zwróciło historii dla tego okresu.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Nie zapisano jeszcze kursu walut, aby przeliczyć ten indeks na walutę Twojego portfela.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Źródło danych ogranicza liczbę żądań. Spróbuj ponownie później.</string>
+    <string name="feature_assets_ui_performance_remove">Usuń %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s p.p.</string>
+    <string name="feature_assets_ui_performance_excess">Portfel względem indeksu</string>
+    <string name="feature_assets_ui_performance_limit">Można porównać do pięciu benchmarków jednocześnie.</string>
+    <string name="feature_assets_ui_performance_chart">Wykres wyników portfela</string>
+    <string name="feature_assets_ui_performance_period">Okres</string>
+    <string name="feature_assets_ui_performance_benchmarks">Indeksy porównawcze</string>
+    <string name="feature_assets_ui_performance_from">od %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Jak obliczana jest stopa zwrotu</string>
+    <string name="feature_assets_ui_performance_methodology_body">Ważona czasem stopa zwrotu brutto: zmiana w każdym okresie, skorygowana o wpłaty i wypłaty, składana. Wpłaty i wypłaty nigdy nie są liczone jako zysk ani strata.</string>
 </resources>

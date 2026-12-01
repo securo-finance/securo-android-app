@@ -1,5 +1,8 @@
 package com.usesecuro.feature.reports.repository
 
+import com.usesecuro.feature.reports.repositoryapi.PluginReportResult
+import com.usesecuro.feature.reports.repositoryapi.PluginReportPeriod
+import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
 import com.usesecuro.feature.reports.repositoryapi.StatementResult
 import com.usesecuro.core.syncapi.SyncStatus
 import com.usesecuro.core.model.CurrencyCode
@@ -81,6 +84,11 @@ internal class OfflineFirstReportsRepository @Inject constructor(
     // Online and in memory: Securo works it out from the transactions each time, and nothing is written on the device.
     override suspend fun categoryStatement(month: LocalDate, months: Int): StatementResult =
         remote.categoryStatement(month, months)
+
+    override suspend fun pluginReports(language: String): List<PluginReportInfo> = remote.pluginReports(language)
+
+    override suspend fun pluginReport(info: PluginReportInfo, period: PluginReportPeriod): PluginReportResult =
+        remote.pluginReport(info, period)
 
     override suspend fun collections(): List<AccountCollection>? = remote.collections()?.map {
         AccountCollection(it.id, it.name, it.color, it.accountIds.toSet(), it.walletIds.toSet())

@@ -239,4 +239,27 @@
     <string name="feature_assets_ui_wallet_move_down">Omlaag</string>
     <string name="feature_assets_ui_sold_open">Zichtbaar</string>
     <string name="feature_assets_ui_sold_closed">Verborgen</string>
+    <string name="feature_assets_ui_performance">Rendement</string>
+    <string name="feature_assets_ui_performance_description">Bekijk hoe uw beleggingen in de loop van de tijd hebben gepresteerd.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Bruto portefeuillerendement</string>
+    <string name="feature_assets_ui_performance_compare">Vergelijken</string>
+    <string name="feature_assets_ui_performance_search">Zoek een index, ETF, aandeel of crypto op naam of symbool…</string>
+    <string name="feature_assets_ui_performance_search_hint">Vergelijk uw portefeuille met indices, ETF’s, fondsen, aandelen of crypto, zoals de S&amp;P 500, de Ibovespa of Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Geen overeenkomende benchmarks gevonden.</string>
+    <string name="feature_assets_ui_performance_no_data">Er is onvoldoende portefeuillehistorie voor deze periode.</string>
+    <string name="feature_assets_ui_performance_load_error">Rendementsgegevens konden niet worden geladen.</string>
+    <string name="feature_assets_ui_performance_source_error">Fout bij de gegevensbron. Probeer het opnieuw.</string>
+    <string name="feature_assets_ui_performance_source_no_data">De gegevensbron heeft geen historische gegevens voor deze periode teruggegeven.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Er is nog geen wisselkoers opgeslagen om deze index om te rekenen naar de valuta van je portefeuille.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">De gegevensbron beperkt het aantal verzoeken. Probeer het later opnieuw.</string>
+    <string name="feature_assets_ui_performance_remove">%1$s verwijderen</string>
+    <string name="feature_assets_ui_performance_points">%1$s pp</string>
+    <string name="feature_assets_ui_performance_excess">Portefeuille ten opzichte van de index</string>
+    <string name="feature_assets_ui_performance_limit">U kunt maximaal vijf benchmarks tegelijk vergelijken.</string>
+    <string name="feature_assets_ui_performance_chart">Grafiek van het portefeuillerendement</string>
+    <string name="feature_assets_ui_performance_period">Periode</string>
+    <string name="feature_assets_ui_performance_benchmarks">Vergelijkingsindices</string>
+    <string name="feature_assets_ui_performance_from">vanaf %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Hoe rendementen worden berekend</string>
+    <string name="feature_assets_ui_performance_methodology_body">Tijdgewogen brutorendement: de verandering per periode, gecorrigeerd voor stortingen en opnames, samengesteld. Stortingen en opnames tellen nooit als winst of verlies.</string>
 </resources>

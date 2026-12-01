@@ -247,4 +247,27 @@
     <string name="feature_assets_ui_wallet_move_down">העברה למטה</string>
     <string name="feature_assets_ui_sold_open">מוצגים</string>
     <string name="feature_assets_ui_sold_closed">מוסתרים</string>
+    <string name="feature_assets_ui_performance">ביצועים</string>
+    <string name="feature_assets_ui_performance_description">ראה כיצד ההשקעות שלך הניבו לאורך זמן.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">תשואת התיק ברוטו</string>
+    <string name="feature_assets_ui_performance_compare">השוואה</string>
+    <string name="feature_assets_ui_performance_search">חפש מדד, תעודת סל, מניה או מטבע קריפטו לפי שם או סימול…</string>
+    <string name="feature_assets_ui_performance_search_hint">השווה את התיק שלך למדדים, תעודות סל, קרנות, מניות או קריפטו, כמו S&amp;P 500, איבובספה או ביטקוין.</string>
+    <string name="feature_assets_ui_performance_no_results">לא נמצאו מדדי ייחוס תואמים.</string>
+    <string name="feature_assets_ui_performance_no_data">אין מספיק היסטוריה של התיק לתקופה זו.</string>
+    <string name="feature_assets_ui_performance_load_error">לא ניתן לטעון את נתוני הביצועים.</string>
+    <string name="feature_assets_ui_performance_source_error">שגיאה במקור הנתונים. נסה שוב.</string>
+    <string name="feature_assets_ui_performance_source_no_data">מקור הנתונים לא החזיר היסטוריה לתקופה זו.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">עדיין לא שמור שער חליפין להמרת מדד זה למטבע התיק שלך.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">מקור הנתונים מגביל את הבקשות. נסה שוב מאוחר יותר.</string>
+    <string name="feature_assets_ui_performance_remove">הסר את %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s נ״א</string>
+    <string name="feature_assets_ui_performance_excess">התיק מול מדד הייחוס</string>
+    <string name="feature_assets_ui_performance_limit">ניתן להשוות עד חמישה מדדי ייחוס בו־זמנית.</string>
+    <string name="feature_assets_ui_performance_chart">תרשים ביצועי התיק</string>
+    <string name="feature_assets_ui_performance_period">תקופת זמן</string>
+    <string name="feature_assets_ui_performance_benchmarks">מדדי ייחוס</string>
+    <string name="feature_assets_ui_performance_from">מ-%1$s</string>
+    <string name="feature_assets_ui_performance_methodology">כיצד מחושבות התשואות</string>
+    <string name="feature_assets_ui_performance_methodology_body">תשואה ברוטו משוקללת זמן: השינוי בכל תקופה, בניכוי הפקדות ומשיכות, מצטבר. הפקדות ומשיכות לעולם אינן נחשבות לרווח או להפסד.</string>
 </resources>

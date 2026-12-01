@@ -255,4 +255,27 @@
     <string name="feature_assets_ui_wallet_move_down">Перемістити вниз</string>
     <string name="feature_assets_ui_sold_open">Показано</string>
     <string name="feature_assets_ui_sold_closed">Приховано</string>
+    <string name="feature_assets_ui_performance">Дохідність</string>
+    <string name="feature_assets_ui_performance_description">Перегляньте, як змінювалася дохідність ваших інвестицій із часом.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Валова дохідність портфеля</string>
+    <string name="feature_assets_ui_performance_compare">Порівняти</string>
+    <string name="feature_assets_ui_performance_search">Знайти індекс, ETF, акцію або криптовалюту за назвою або символом…</string>
+    <string name="feature_assets_ui_performance_search_hint">Порівняйте свій портфель з індексами, ETF, фондами, акціями або криптовалютами, як-от S&amp;P 500, Ibovespa або Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Відповідних бенчмарків не знайдено.</string>
+    <string name="feature_assets_ui_performance_no_data">Для цього періоду недостатньо історії портфеля.</string>
+    <string name="feature_assets_ui_performance_load_error">Не вдалося завантажити дані про дохідність.</string>
+    <string name="feature_assets_ui_performance_source_error">Помилка в джерелі даних. Спробуйте ще раз.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Джерело даних не повернуло історію за цей період.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Ще немає збереженого курсу, щоб перерахувати цей індекс у валюту вашого портфеля.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Джерело даних обмежує запити. Спробуйте пізніше.</string>
+    <string name="feature_assets_ui_performance_remove">Прибрати %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s в. п.</string>
+    <string name="feature_assets_ui_performance_excess">Портфель порівняно з індексом</string>
+    <string name="feature_assets_ui_performance_limit">Одночасно можна порівняти до п’яти бенчмарків.</string>
+    <string name="feature_assets_ui_performance_chart">Графік дохідності портфеля</string>
+    <string name="feature_assets_ui_performance_period">Період</string>
+    <string name="feature_assets_ui_performance_benchmarks">Індекси порівняння</string>
+    <string name="feature_assets_ui_performance_from">з %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Як розраховується дохідність</string>
+    <string name="feature_assets_ui_performance_methodology_body">Зважена в часі валова дохідність: зміна за кожен період без урахування внесків і виведень, складена. Внески й виведення ніколи не вважаються прибутком чи збитком.</string>
 </resources>

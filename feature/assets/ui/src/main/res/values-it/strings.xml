@@ -247,4 +247,27 @@
     <string name="feature_assets_ui_wallet_move_down">Sposta giù</string>
     <string name="feature_assets_ui_sold_open">Visibili</string>
     <string name="feature_assets_ui_sold_closed">Nascosti</string>
+    <string name="feature_assets_ui_performance">Rendimento</string>
+    <string name="feature_assets_ui_performance_description">Scopri come sono andati i tuoi investimenti nel tempo.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Rendimento lordo del portafoglio</string>
+    <string name="feature_assets_ui_performance_compare">Confronta</string>
+    <string name="feature_assets_ui_performance_search">Cerca un indice, ETF, azione o cripto per nome o simbolo…</string>
+    <string name="feature_assets_ui_performance_search_hint">Confronta il tuo portafoglio con indici, ETF, fondi, azioni o criptovalute come S&amp;P 500, Ibovespa o Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Nessun benchmark corrispondente trovato.</string>
+    <string name="feature_assets_ui_performance_no_data">Lo storico del portafoglio non è sufficiente per questo periodo.</string>
+    <string name="feature_assets_ui_performance_load_error">Impossibile caricare i dati sul rendimento.</string>
+    <string name="feature_assets_ui_performance_source_error">Errore nella fonte dei dati. Riprova.</string>
+    <string name="feature_assets_ui_performance_source_no_data">La fonte dei dati non ha restituito lo storico per questo periodo.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Non è ancora salvato alcun tasso di cambio per convertire questo indice nella valuta del tuo portafoglio.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">La fonte dei dati sta limitando le richieste. Riprova più tardi.</string>
+    <string name="feature_assets_ui_performance_remove">Rimuovi %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s p.p.</string>
+    <string name="feature_assets_ui_performance_excess">Portafoglio rispetto all’indice</string>
+    <string name="feature_assets_ui_performance_limit">È possibile confrontare fino a cinque benchmark alla volta.</string>
+    <string name="feature_assets_ui_performance_chart">Grafico del rendimento del portafoglio</string>
+    <string name="feature_assets_ui_performance_period">Periodo</string>
+    <string name="feature_assets_ui_performance_benchmarks">Indici di riferimento</string>
+    <string name="feature_assets_ui_performance_from">dal %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Come vengono calcolati i rendimenti</string>
+    <string name="feature_assets_ui_performance_methodology_body">Rendimento lordo ponderato nel tempo: la variazione di ogni periodo, al netto di versamenti e prelievi, composta. Versamenti e prelievi non contano mai come guadagno o perdita.</string>
 </resources>

@@ -83,4 +83,8 @@
     <string name="feature_groups_ui_error_read_only">あなたのロールではグループを変更できません。</string>
     <string name="feature_groups_ui_error_server">サーバーで変更を保存できませんでした。後でもう一度お試しください。</string>
     <string name="feature_groups_ui_settle_needs_self">誰かと精算するには、まずメンバーで自分に「これは自分です」を設定してください。</string>
+    <string name="feature_groups_ui_link_existing">既存の取引に紐付け</string>
+    <string name="feature_groups_ui_link_transaction">取引</string>
+    <string name="feature_groups_ui_link_hint">クレジットのうち、まだ返済されていない分だけをリンクできます。</string>
+    <string name="feature_groups_ui_link_none">この端末にこの通貨の該当する取引はありません。</string>
 </resources>

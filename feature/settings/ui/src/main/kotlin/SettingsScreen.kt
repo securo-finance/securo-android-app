@@ -62,6 +62,7 @@ internal fun SettingsRoute(
     onBack: (() -> Unit)? = null,
     onOpenWorkspaces: () -> Unit = {},
     onOpenTwoFactor: () -> Unit = {},
+    onOpenAccountSecurity: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     workspaceViewModel: CurrentWorkspaceViewModel = hiltViewModel(),
 ) {
@@ -81,7 +82,8 @@ internal fun SettingsRoute(
         onBack,
         onOpenWorkspaces,
         workspace?.workspace,
-        onOpenTwoFactor
+        onOpenTwoFactor,
+        onOpenAccountSecurity,
     )
 }
 
@@ -100,6 +102,7 @@ internal fun SettingsScreen(
     onOpenWorkspaces: () -> Unit = {},
     workspace: Workspace? = null,
     onOpenTwoFactor: () -> Unit = {},
+    onOpenAccountSecurity: () -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
     val activity = LocalActivity.current as? FragmentActivity
@@ -280,45 +283,16 @@ internal fun SettingsScreen(
                     onOpenPrivacy = onOpenPrivacy,
                 )
 
-                item { SectionTitle(R.string.feature_settings_ui_section_security) }
-                item {
-                    SwitchRow(
-                        title = R.string.feature_settings_ui_fingerprint,
-                        subtitle = if (uiState.fingerprintAvailable || uiState.fingerprintEnabled) {
-                            R.string.feature_settings_ui_fingerprint_body
-                        } else {
-                            R.string.feature_settings_ui_fingerprint_unavailable
-                        },
-                        checked = uiState.fingerprintEnabled,
-                        enabled = (uiState.fingerprintAvailable || uiState.fingerprintEnabled) && !uiState.isWorking,
-                        onCheckedChange = { enable ->
-                            if (enable) {
-                                dialog = Dialog.FINGERPRINT_PASSWORD
-                            } else {
-                                afterIdentityCheck { onAction(SettingsAction.DisableFingerprint) }
-                            }
-                        },
-                    )
-                }
-                item {
-                    ActionRow(
-                        R.string.feature_settings_ui_change_password,
-                        enabled = !uiState.isWorking
-                    ) {
-                        afterIdentityCheck { dialog = Dialog.PASSWORD }
-                    }
-                }
-                uiState.user?.let { user ->
-                    item {
-                        val status =
-                            if (user.isTwoFactorEnabled) R.string.feature_settings_ui_two_factor_on else R.string.feature_settings_ui_two_factor_off
-                        // Spec AUTH-3: changing it needs the identity check first.
-                        ActionRow(
-                            R.string.feature_settings_ui_two_factor,
-                            subtitle = stringResource(status)
-                        ) { afterIdentityCheck(onOpenTwoFactor) }
-                    }
-                }
+                securitySection(
+                    uiState,
+                    onFingerprint = { enable ->
+                        if (enable) dialog = Dialog.FINGERPRINT_PASSWORD else afterIdentityCheck { onAction(SettingsAction.DisableFingerprint) }
+                    },
+                    onChangePassword = { afterIdentityCheck { dialog = Dialog.PASSWORD } },
+                    // Spec AUTH-3: changing it needs the identity check first.
+                    onOpenTwoFactor = { afterIdentityCheck(onOpenTwoFactor) },
+                    onOpenAccountSecurity = onOpenAccountSecurity,
+                )
 
                 transactionsAndAttachmentsSections(
                     uiState.preferences,

@@ -462,6 +462,15 @@ interface AssetsRepository {
      */
     suspend fun refreshAllPrices(): AssetsResult<PriceRefreshResult>
 
+    /**
+     * Securo 0.23's Performance tab (online only): the portfolio's return over [period] next to up
+     * to five [benchmarks]; `null` from older servers.
+     */
+    suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?>
+
+    /** Indices, ETFs, stocks or crypto to compare with; empty when the server turned comparison off. */
+    suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>>
+
     /** Moves a holding to another wallet (or none); works offline. */
     suspend fun moveToGroup(assetId: String, groupId: String?)
 

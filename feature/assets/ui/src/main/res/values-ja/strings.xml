@@ -231,4 +231,27 @@
     <string name="feature_assets_ui_wallet_move_down">下へ移動</string>
     <string name="feature_assets_ui_sold_open">表示中</string>
     <string name="feature_assets_ui_sold_closed">非表示</string>
+    <string name="feature_assets_ui_performance">パフォーマンス</string>
+    <string name="feature_assets_ui_performance_description">投資のパフォーマンスの推移を確認できます。</string>
+    <string name="feature_assets_ui_performance_portfolio_return">ポートフォリオ総リターン</string>
+    <string name="feature_assets_ui_performance_compare">比較</string>
+    <string name="feature_assets_ui_performance_search">名前またはシンボルで指数・ETF・株式・暗号資産を検索…</string>
+    <string name="feature_assets_ui_performance_search_hint">S&amp;P 500、Ibovespa、ビットコインなどの指数・ETF・ファンド・株式・暗号資産とポートフォリオを比較できます。</string>
+    <string name="feature_assets_ui_performance_no_results">一致するベンチマークが見つかりません。</string>
+    <string name="feature_assets_ui_performance_no_data">この期間のポートフォリオ履歴が不足しています。</string>
+    <string name="feature_assets_ui_performance_load_error">パフォーマンスデータを読み込めませんでした。</string>
+    <string name="feature_assets_ui_performance_source_error">データソースでエラーが発生しました。再試行してください。</string>
+    <string name="feature_assets_ui_performance_source_no_data">データソースからこの期間の履歴が返されませんでした。</string>
+    <string name="feature_assets_ui_performance_source_no_fx">この指数をポートフォリオの通貨に換算するための為替レートがまだ保存されていません。</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">データソースがリクエストを制限しています。後で再試行してください。</string>
+    <string name="feature_assets_ui_performance_remove">%1$sを削除</string>
+    <string name="feature_assets_ui_performance_points">%1$sポイント</string>
+    <string name="feature_assets_ui_performance_excess">ポートフォリオとベンチマークの差</string>
+    <string name="feature_assets_ui_performance_limit">一度に最大5つのベンチマークを比較できます。</string>
+    <string name="feature_assets_ui_performance_chart">ポートフォリオのパフォーマンスグラフ</string>
+    <string name="feature_assets_ui_performance_period">期間</string>
+    <string name="feature_assets_ui_performance_benchmarks">ベンチマーク</string>
+    <string name="feature_assets_ui_performance_from">%1$s から</string>
+    <string name="feature_assets_ui_performance_methodology">リターンの計算方法</string>
+    <string name="feature_assets_ui_performance_methodology_body">時間加重の総リターン:各期間の変動から入出金を除き、複利で積み上げたもの。入金や出金が利益や損失として計上されることはありません。</string>
 </resources>
