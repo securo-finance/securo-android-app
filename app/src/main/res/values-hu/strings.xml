@@ -3,7 +3,7 @@
     <string name="app_name">Securo</string>
     <string name="app_nav_dashboard">Áttekintés</string>
     <string name="app_nav_accounts">Számlák</string>
-    <string name="app_nav_budgets">Költségkeretek</string>
+    <string name="app_nav_budgets">Keretek</string>
     <string name="app_nav_setup">Kezelés</string>
     <string name="app_nav_preferences">Beállítások</string>
     <string name="app_offline_banner">Nincs kapcsolat. A mentett adatokat látod.</string>
