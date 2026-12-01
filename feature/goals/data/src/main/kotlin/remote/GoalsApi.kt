@@ -12,6 +12,7 @@ import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 import java.math.BigDecimal
 
 /** `backend/app/api/goals.py`. */
@@ -29,6 +30,32 @@ internal interface GoalsApi {
 
     @DELETE("api/goals/{id}")
     suspend fun delete(@Path("id") id: String): Response<Unit>
+
+    // --- History, as the web's goal chart builds it (no goal history endpoint) ---
+
+    @GET("api/goals/{id}")
+    suspend fun goal(@Path("id") id: String): GoalDto
+
+    @GET("api/accounts/{id}")
+    suspend fun account(@Path("id") id: String): HistoryAccountDto
+
+    @GET("api/accounts/{id}/balance-history")
+    suspend fun balanceHistory(@Path("id") id: String, @Query("from") from: String, @Query("to") to: String): List<BalancePointDto>
+
+    @GET("api/assets/{id}")
+    suspend fun asset(@Path("id") id: String): HistoryAssetDto
+
+    @GET("api/assets/{id}/value-trend")
+    suspend fun valueTrend(@Path("id") id: String, @Query("months") months: Int): List<ValuePointDto>
+
+    /** Weekly points are ISO weeks (`2026-W48`). */
+    @GET("api/reports/net-worth")
+    suspend fun netWorth(
+        @Query("interval") interval: String,
+        @Query("start_date") start: String,
+        @Query("end_date") end: String,
+        @Query("asset_group_ids") assetGroupIds: List<String>?,
+    ): NetWorthDto
 }
 
 @Serializable

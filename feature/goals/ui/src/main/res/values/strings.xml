@@ -89,4 +89,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartphone</string>
     <string name="feature_goals_ui_icon_dumbbell">Dumbbell</string>
     <string name="feature_goals_ui_icon_paw_print">Paw print</string>
+    <string name="feature_goals_ui_chart_title">History &amp; projection</string>
+    <string name="feature_goals_ui_chart_failed">History could not be loaded. The forecast uses the current goal amount.</string>
+    <string name="feature_goals_ui_chart_hidden">Chart hidden in privacy mode</string>
+    <string name="feature_goals_ui_chart_description">%1$s history and projection in %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Historical amount</string>
+    <string name="feature_goals_ui_chart_projected">Projection</string>
+    <string name="feature_goals_ui_chart_current">Current amount</string>
+    <string name="feature_goals_ui_chart_note_missing">No usable history was returned for this period.</string>
+    <string name="feature_goals_ui_chart_note_currency">History is unavailable in this goal’s currency. The forecast uses the goal’s current amount; no exchange rate is assumed.</string>
 </resources>
