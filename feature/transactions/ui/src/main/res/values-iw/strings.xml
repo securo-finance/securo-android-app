@@ -410,4 +410,17 @@
     <string name="feature_transactions_ui_receipt_created">התנועה נוצרה.</string>
     <string name="feature_transactions_ui_receipt_pick_type">לא ניתן לקרוא קובץ זה כקבלה.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">לא ניתן היה לקרוא קובץ זה.</string>
+    <string name="feature_transactions_ui_loan_title">פירוק תשלום הלוואה</string>
+    <string name="feature_transactions_ui_loan_currency_hint">הזינו את כל החלקים ב-%1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">החזר קרן</string>
+    <string name="feature_transactions_ui_loan_interest">ריבית</string>
+    <string name="feature_transactions_ui_loan_split">חלוקת התשלום: %1$s%% קרן / %2$s%% ריבית</string>
+    <string name="feature_transactions_ui_loan_total">סך החלקים: %1$s; תשלום: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">שמירת פירוק ההלוואה</string>
+    <string name="feature_transactions_ui_loan_remove">הסרת הפירוק</string>
+    <string name="feature_transactions_ui_loan_saved">פירוק ההלוואה נשמר</string>
+    <string name="feature_transactions_ui_loan_removed">פירוק ההלוואה הוסר</string>
+    <string name="feature_transactions_ui_loan_save_error">לא ניתן לשמור את פירוק ההלוואה. ודאו שהחלקים מסתכמים בתשלום.</string>
+    <string name="feature_transactions_ui_loan_historical">תשלום זה קודם ליתרת ההלוואה שנרשמה. החלוקה נשמרת, אך החוב לא מופחת שוב.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">הבנק מדווח את יתרת ההלוואה, ולכן החלוקה נשמרת בלי לרשום את הקרן שוב.</string>
 </resources>

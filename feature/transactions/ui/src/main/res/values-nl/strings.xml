@@ -388,4 +388,17 @@
     <string name="feature_transactions_ui_receipt_created">Transactie aangemaakt.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Dit bestand kan niet als bon worden gelezen.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Dit bestand kon niet worden gelezen.</string>
+    <string name="feature_transactions_ui_loan_title">Verdeling leningbetaling</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Vul alle delen in %1$s in.</string>
+    <string name="feature_transactions_ui_loan_principal">Aflossing</string>
+    <string name="feature_transactions_ui_loan_interest">Rente</string>
+    <string name="feature_transactions_ui_loan_split">Verdeling: %1$s%% aflossing / %2$s%% rente</string>
+    <string name="feature_transactions_ui_loan_total">Delen samen: %1$s; betaling: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Verdeling opslaan</string>
+    <string name="feature_transactions_ui_loan_remove">Verdeling verwijderen</string>
+    <string name="feature_transactions_ui_loan_saved">Leningverdeling opgeslagen</string>
+    <string name="feature_transactions_ui_loan_removed">Leningverdeling verwijderd</string>
+    <string name="feature_transactions_ui_loan_save_error">Opslaan mislukt. Controleer of de bedragen samen gelijk zijn aan de betaling.</string>
+    <string name="feature_transactions_ui_loan_historical">Deze betaling is ouder dan de ingevoerde leningstand. De verdeling is opgeslagen, zonder de schuld opnieuw te verlagen.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Je bank levert het saldo van deze lening, dus de verdeling is opgeslagen zonder de aflossing nogmaals te boeken.</string>
 </resources>

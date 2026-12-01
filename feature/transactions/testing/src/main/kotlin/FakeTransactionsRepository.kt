@@ -3,6 +3,10 @@ package com.usesecuro.feature.transactions.testing
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SyncState
+import com.usesecuro.feature.transactions.repositoryapi.LoanPart
+import com.usesecuro.feature.transactions.repositoryapi.TransactionsError
+import com.usesecuro.feature.transactions.repositoryapi.LoanPartDraft
+import com.usesecuro.feature.transactions.repositoryapi.LoanPayment
 import com.usesecuro.feature.transactions.repositoryapi.BulkResult
 import com.usesecuro.feature.transactions.repositoryapi.BulkSkipReason
 import com.usesecuro.feature.transactions.repositoryapi.InstallmentInfo
@@ -278,6 +282,31 @@ class FakeTransactionsRepository : TransactionsRepository {
     override suspend fun discardLocalChanges(id: String) {
         discarded += id
     }
+
+    /** Each payment's saved loan breakdown; [nextLoanError] fails the next call. */
+    val loanPayments = mutableMapOf<String, LoanPayment>()
+    var nextLoanError: TransactionsError? = null
+    val savedLoanParts = mutableListOf<List<LoanPartDraft>>()
+
+    override suspend fun loanPayment(id: String): TransactionsResult<LoanPayment> = loanResult {
+        loanPayments[id] ?: LoanPayment(transactions.value.first { it.id == id }.amount, emptyList())
+    }
+
+    override suspend fun saveLoanPayment(id: String, parts: List<LoanPartDraft>): TransactionsResult<LoanPayment> = loanResult {
+        savedLoanParts += parts
+        val payment = transactions.value.first { it.id == id }.amount
+        LoanPayment(
+            payment,
+            parts.map {
+                LoanPart(it.loanAccountId, it.loanAccountId, Money(it.principal, payment.currency), Money(it.interest, payment.currency), false, false)
+            },
+        ).also { loanPayments[id] = it }
+    }
+
+    override suspend fun removeLoanPayment(id: String): TransactionsResult<Unit> = loanResult { loanPayments.remove(id); Unit }
+
+    private inline fun <T> loanResult(block: () -> T): TransactionsResult<T> =
+        nextLoanError?.let { nextLoanError = null; TransactionsResult.Failure(it) } ?: TransactionsResult.Success(block())
 
     companion object {
         fun transaction(

@@ -388,4 +388,17 @@
     <string name="feature_transactions_ui_receipt_created">Tranzakció létrehozva.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Ez a fájl nem olvasható be nyugtaként.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Ezt a fájlt nem sikerült beolvasni.</string>
+    <string name="feature_transactions_ui_loan_title">Hitel-törlesztés bontása</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Minden részt %1$s pénznemben adjon meg.</string>
+    <string name="feature_transactions_ui_loan_principal">Tőketörlesztés</string>
+    <string name="feature_transactions_ui_loan_interest">Kamat</string>
+    <string name="feature_transactions_ui_loan_split">A törlesztés megoszlása: %1$s%% tőke / %2$s%% kamat</string>
+    <string name="feature_transactions_ui_loan_total">Részek összege: %1$s; törlesztés: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Bontás mentése</string>
+    <string name="feature_transactions_ui_loan_remove">Bontás eltávolítása</string>
+    <string name="feature_transactions_ui_loan_saved">A hitel bontása mentve</string>
+    <string name="feature_transactions_ui_loan_removed">A hitel bontása eltávolítva</string>
+    <string name="feature_transactions_ui_loan_save_error">A bontást nem sikerült menteni. Ellenőrizze, hogy a részek összege megegyezik a törlesztéssel.</string>
+    <string name="feature_transactions_ui_loan_historical">Ez a törlesztés korábbi, mint a rögzített hitelegyenleg. A megosztás mentésre kerül, de a tartozás nem csökken újra.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Ennek a hitelnek az egyenlegét a bankja jelenti, ezért a megosztás mentése a tőke ismételt könyvelése nélkül történik.</string>
 </resources>

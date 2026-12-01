@@ -1,6 +1,8 @@
 package com.usesecuro.feature.transactions.repository
 
 import com.usesecuro.feature.transactions.data.remote.toCategoryLinesJson
+import com.usesecuro.feature.transactions.repositoryapi.LoanPartDraft
+import com.usesecuro.feature.transactions.repositoryapi.LoanPayment
 import com.usesecuro.feature.transactions.repositoryapi.CategoryLine
 import com.usesecuro.feature.transactions.data.remote.categoryLinesFromJson
 import com.usesecuro.core.syncapi.SyncStatus
@@ -735,6 +737,15 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
     }
 
     /** Tracked: the matches are stored, so they must land in the workspace they were asked in. */
+    override suspend fun loanPayment(id: String): TransactionsResult<LoanPayment> = remote.loanPayment(id)
+
+    // The loans' balances change with the principal: the next sync brings them.
+    override suspend fun saveLoanPayment(id: String, parts: List<LoanPartDraft>): TransactionsResult<LoanPayment> =
+        remote.saveLoanPayment(id, parts).also { if (it is TransactionsResult.Success) syncRequester.requestSync() }
+
+    override suspend fun removeLoanPayment(id: String): TransactionsResult<Unit> =
+        remote.removeLoanPayment(id).also { if (it is TransactionsResult.Success) syncRequester.requestSync() }
+
     override suspend fun searchServer(query: String): TransactionsResult<ServerMatches> =
         activity.track {
             val text = query.trim()

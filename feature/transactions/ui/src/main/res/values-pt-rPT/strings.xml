@@ -404,4 +404,17 @@
     <string name="feature_transactions_ui_receipt_created">Transação criada.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Este ficheiro não pode ser lido como recibo.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Não foi possível ler este ficheiro.</string>
+    <string name="feature_transactions_ui_loan_title">Detalhamento do pagamento do empréstimo</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Informe todas as parcelas em %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Amortização</string>
+    <string name="feature_transactions_ui_loan_interest">Juros</string>
+    <string name="feature_transactions_ui_loan_split">Divisão do pagamento: %1$s%% amortização / %2$s%% juros</string>
+    <string name="feature_transactions_ui_loan_total">Total das parcelas: %1$s; pagamento: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Salvar detalhamento do empréstimo</string>
+    <string name="feature_transactions_ui_loan_remove">Remover detalhamento</string>
+    <string name="feature_transactions_ui_loan_saved">Detalhamento do empréstimo salvo</string>
+    <string name="feature_transactions_ui_loan_removed">Detalhamento do empréstimo removido</string>
+    <string name="feature_transactions_ui_loan_save_error">Não foi possível salvar. Confira se as parcelas somam o valor do pagamento.</string>
+    <string name="feature_transactions_ui_loan_historical">Este pagamento é anterior ao saldo registrado do empréstimo. A divisão foi salva sem reduzir a dívida novamente.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">O banco comunica o saldo deste empréstimo, por isso a amortização não é registada novamente.</string>
 </resources>

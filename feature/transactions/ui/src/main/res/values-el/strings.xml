@@ -388,4 +388,17 @@
     <string name="feature_transactions_ui_receipt_created">Η συναλλαγή δημιουργήθηκε.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Αυτό το αρχείο δεν μπορεί να διαβαστεί ως απόδειξη.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Αυτό το αρχείο δεν ήταν δυνατό να διαβαστεί.</string>
+    <string name="feature_transactions_ui_loan_title">Ανάλυση πληρωμής δανείου</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Καταχωρίστε όλα τα μέρη σε %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Αποπληρωμή κεφαλαίου</string>
+    <string name="feature_transactions_ui_loan_interest">Τόκοι</string>
+    <string name="feature_transactions_ui_loan_split">Κατανομή πληρωμής: %1$s%% κεφάλαιο / %2$s%% τόκοι</string>
+    <string name="feature_transactions_ui_loan_total">Σύνολο μερών: %1$s· πληρωμή: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Αποθήκευση ανάλυσης</string>
+    <string name="feature_transactions_ui_loan_remove">Αφαίρεση ανάλυσης</string>
+    <string name="feature_transactions_ui_loan_saved">Η ανάλυση του δανείου αποθηκεύτηκε</string>
+    <string name="feature_transactions_ui_loan_removed">Η ανάλυση του δανείου αφαιρέθηκε</string>
+    <string name="feature_transactions_ui_loan_save_error">Δεν ήταν δυνατή η αποθήκευση της ανάλυσης. Ελέγξτε ότι τα μέρη αθροίζουν στο ποσό της πληρωμής.</string>
+    <string name="feature_transactions_ui_loan_historical">Αυτή η πληρωμή προηγείται του καταγεγραμμένου υπολοίπου του δανείου. Η κατανομή αποθηκεύεται, αλλά το χρέος δεν μειώνεται ξανά.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Η τράπεζά σας δηλώνει το υπόλοιπο αυτού του δανείου, οπότε η κατανομή αποθηκεύεται χωρίς να καταχωριστεί ξανά το κεφάλαιο.</string>
 </resources>

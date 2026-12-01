@@ -372,4 +372,17 @@
     <string name="feature_transactions_ui_receipt_created">取引を作成しました。</string>
     <string name="feature_transactions_ui_receipt_pick_type">このファイルはレシートとして読み取れません。</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">このファイルを読み取れませんでした。</string>
+    <string name="feature_transactions_ui_loan_title">ローン返済の内訳</string>
+    <string name="feature_transactions_ui_loan_currency_hint">すべての内訳を %1$s で入力してください。</string>
+    <string name="feature_transactions_ui_loan_principal">元金返済</string>
+    <string name="feature_transactions_ui_loan_interest">利息</string>
+    <string name="feature_transactions_ui_loan_split">返済の内訳: 元金 %1$s%% / 利息 %2$s%%</string>
+    <string name="feature_transactions_ui_loan_total">内訳の合計: %1$s、返済額: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">内訳を保存</string>
+    <string name="feature_transactions_ui_loan_remove">内訳を削除</string>
+    <string name="feature_transactions_ui_loan_saved">ローンの内訳を保存しました</string>
+    <string name="feature_transactions_ui_loan_removed">ローンの内訳を削除しました</string>
+    <string name="feature_transactions_ui_loan_save_error">内訳を保存できませんでした。内訳の合計が返済額と一致しているか確認してください。</string>
+    <string name="feature_transactions_ui_loan_historical">この返済は記録されているローン残高より前のものです。内訳は保存されますが、残債は再度減額されません。</string>
+    <string name="feature_transactions_ui_loan_bank_managed">このローンの残高は銀行から取得しているため、元金を再度計上せずに内訳のみを保存します。</string>
 </resources>

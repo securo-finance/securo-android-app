@@ -388,4 +388,17 @@
     <string name="feature_transactions_ui_receipt_created">लेनदेन बनाया गया।</string>
     <string name="feature_transactions_ui_receipt_pick_type">यह फ़ाइल रसीद के रूप में नहीं पढ़ी जा सकती।</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">यह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="feature_transactions_ui_loan_title">ऋण भुगतान का विवरण</string>
+    <string name="feature_transactions_ui_loan_currency_hint">सभी हिस्से %1$s में दर्ज करें।</string>
+    <string name="feature_transactions_ui_loan_principal">मूलधन की अदायगी</string>
+    <string name="feature_transactions_ui_loan_interest">ब्याज</string>
+    <string name="feature_transactions_ui_loan_split">भुगतान का विभाजन: %1$s%% मूलधन / %2$s%% ब्याज</string>
+    <string name="feature_transactions_ui_loan_total">हिस्सों का कुल: %1$s; भुगतान: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">ऋण विवरण सहेजें</string>
+    <string name="feature_transactions_ui_loan_remove">विवरण हटाएँ</string>
+    <string name="feature_transactions_ui_loan_saved">ऋण विवरण सहेजा गया</string>
+    <string name="feature_transactions_ui_loan_removed">ऋण विवरण हटाया गया</string>
+    <string name="feature_transactions_ui_loan_save_error">ऋण विवरण सहेजा नहीं जा सका। जाँचें कि हिस्सों का योग भुगतान के बराबर है।</string>
+    <string name="feature_transactions_ui_loan_historical">यह भुगतान दर्ज किए गए ऋण शेष से पहले का है। इसका विभाजन सहेजा गया है, पर ऋण दोबारा कम नहीं किया जाता।</string>
+    <string name="feature_transactions_ui_loan_bank_managed">इस ऋण का शेष आपका बैंक बताता है, इसलिए विभाजन सहेजा जाता है और मूलधन दोबारा दर्ज नहीं होता।</string>
 </resources>

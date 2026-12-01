@@ -420,4 +420,17 @@
     <string name="feature_transactions_ui_receipt_created">Transakcia vytvorená.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Tento súbor nemožno načítať ako účtenku.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Tento súbor sa nepodarilo načítať.</string>
+    <string name="feature_transactions_ui_loan_title">Rozpis splátky úveru</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Zadajte všetky časti v %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Splátka istiny</string>
+    <string name="feature_transactions_ui_loan_interest">Úrok</string>
+    <string name="feature_transactions_ui_loan_split">Rozdelenie splátky: %1$s%% istina / %2$s%% úrok</string>
+    <string name="feature_transactions_ui_loan_total">Súčet častí: %1$s; splátka: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Uložiť rozpis úveru</string>
+    <string name="feature_transactions_ui_loan_remove">Odstrániť rozpis</string>
+    <string name="feature_transactions_ui_loan_saved">Rozpis úveru uložený</string>
+    <string name="feature_transactions_ui_loan_removed">Rozpis úveru odstránený</string>
+    <string name="feature_transactions_ui_loan_save_error">Rozpis úveru sa nepodarilo uložiť. Skontrolujte, či sa časti rovnajú splátke.</string>
+    <string name="feature_transactions_ui_loan_historical">Táto splátka predchádza zaznamenanému zostatku úveru. Rozdelenie sa uloží, dlh sa však znova neznižuje.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Zostatok tohto úveru hlási vaša banka, preto sa rozdelenie uloží bez opätovného zaúčtovania istiny.</string>
 </resources>

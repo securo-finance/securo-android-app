@@ -404,4 +404,17 @@
     <string name="feature_transactions_ui_receipt_created">Transaction créée.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Ce fichier ne peut pas être lu comme un reçu.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">Ce fichier n\'a pas pu être lu.</string>
+    <string name="feature_transactions_ui_loan_title">Répartition du paiement du prêt</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Saisissez toutes les parts en %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Remboursement du capital</string>
+    <string name="feature_transactions_ui_loan_interest">Intérêts</string>
+    <string name="feature_transactions_ui_loan_split">Répartition du paiement : %1$s%% de capital / %2$s%% d\'intérêts</string>
+    <string name="feature_transactions_ui_loan_total">Total des parts : %1$s ; paiement : %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Enregistrer la répartition</string>
+    <string name="feature_transactions_ui_loan_remove">Supprimer la répartition</string>
+    <string name="feature_transactions_ui_loan_saved">Répartition du prêt enregistrée</string>
+    <string name="feature_transactions_ui_loan_removed">Répartition du prêt supprimée</string>
+    <string name="feature_transactions_ui_loan_save_error">Impossible d\'enregistrer la répartition. Vérifiez que les parts correspondent au montant du paiement.</string>
+    <string name="feature_transactions_ui_loan_historical">Ce paiement est antérieur au solde enregistré du prêt. Sa répartition est enregistrée, mais la dette n\'est pas réduite une seconde fois.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Votre banque communique le solde de ce prêt, la répartition est donc enregistrée sans comptabiliser de nouveau le capital.</string>
 </resources>

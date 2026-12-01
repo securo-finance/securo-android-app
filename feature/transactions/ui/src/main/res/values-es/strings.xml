@@ -404,4 +404,17 @@
     <string name="feature_transactions_ui_receipt_created">Transacción creada.</string>
     <string name="feature_transactions_ui_receipt_pick_type">Ese archivo no se puede leer como recibo.</string>
     <string name="feature_transactions_ui_receipt_pick_unreadable">No se pudo leer ese archivo.</string>
+    <string name="feature_transactions_ui_loan_title">Desglose del pago del préstamo</string>
+    <string name="feature_transactions_ui_loan_currency_hint">Introduce todas las partes en %1$s.</string>
+    <string name="feature_transactions_ui_loan_principal">Amortización de capital</string>
+    <string name="feature_transactions_ui_loan_interest">Intereses</string>
+    <string name="feature_transactions_ui_loan_split">División del pago: %1$s%% capital / %2$s%% intereses</string>
+    <string name="feature_transactions_ui_loan_total">Total de las partes: %1$s; pago: %2$s</string>
+    <string name="feature_transactions_ui_loan_save">Guardar desglose del préstamo</string>
+    <string name="feature_transactions_ui_loan_remove">Eliminar desglose</string>
+    <string name="feature_transactions_ui_loan_saved">Desglose del préstamo guardado</string>
+    <string name="feature_transactions_ui_loan_removed">Desglose del préstamo eliminado</string>
+    <string name="feature_transactions_ui_loan_save_error">No se pudo guardar el desglose. Comprueba que las partes sumen el importe del pago.</string>
+    <string name="feature_transactions_ui_loan_historical">Este pago es anterior al saldo registrado del préstamo. Su división se guarda, pero la deuda no se reduce de nuevo.</string>
+    <string name="feature_transactions_ui_loan_bank_managed">Tu banco informa del saldo de este préstamo, así que la división se guarda sin registrar de nuevo la amortización.</string>
 </resources>

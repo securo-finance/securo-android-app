@@ -101,6 +101,14 @@ interface TransactionsRepository {
 
     /** Drops a refused local change and takes the server's version again. */
     suspend fun discardLocalChanges(id: String)
+
+    /** Securo 0.23: [id]'s loan breakdown (online only); no parts when it has none. */
+    suspend fun loanPayment(id: String): TransactionsResult<LoanPayment>
+
+    /** Replaces [id]'s loan breakdown; the parts must add up to the payment. The loans' balances follow. */
+    suspend fun saveLoanPayment(id: String, parts: List<LoanPartDraft>): TransactionsResult<LoanPayment>
+
+    suspend fun removeLoanPayment(id: String): TransactionsResult<Unit>
 }
 
 /** What a server search found: the ids stored on the device (newest first) out of [total] matches. */

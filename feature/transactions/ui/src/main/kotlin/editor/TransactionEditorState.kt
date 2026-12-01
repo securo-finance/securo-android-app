@@ -4,6 +4,8 @@ import com.usesecuro.feature.groups.repositoryapi.SplitGroup
 import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.ui.form.CreateStatus
 import com.usesecuro.feature.transactions.repositoryapi.SplitMethod
+import com.usesecuro.feature.transactions.repositoryapi.TransactionStatus
+import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SupportedCurrency
@@ -149,6 +151,7 @@ internal data class AccountOption(
     val billing: BillingCycle? = null,
     /** [balance] in the primary currency, when the account uses another (its implied exchange rate). */
     val balanceInPrimary: Money? = null,
+    val isLoan: Boolean = false,
 )
 
 /** A credit card's statement close day and payment due day (either may be unset). */
@@ -340,6 +343,18 @@ internal data class TransactionEditorUiState(
      */
     val canMakeRecurring: Boolean
         get() = canMakeRule && !isTransfer && transaction?.installment == null
+
+    /**
+     * Securo 0.23's loan breakdown: a posted payment out of a non-loan account, not a transfer,
+     * ignored or split across categories, when a loan account shares its currency (like the web).
+     */
+    val canSplitLoanPayment: Boolean
+        get() = transaction?.let { t ->
+            canMakeRule && t.type == TransactionType.DEBIT && t.status == TransactionStatus.POSTED && !t.isIgnored &&
+                t.transfer == null && !t.isSplitByCategory && t.amount.amount.signum() > 0 &&
+                accounts.none { it.id == t.accountId && it.isLoan } &&
+                accounts.any { it.isLoan && it.currency == t.amount.currency.value }
+        } == true
 
     /**
      * The linked-rule notice offers "Unlink" (Securo's `unlink-recurring`), bank-synced rows
