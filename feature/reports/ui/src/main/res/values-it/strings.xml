@@ -112,4 +112,10 @@
     <string name="feature_reports_ui_filter_closed">Conti chiusi</string>
     <string name="feature_reports_ui_filter_net_worth_note">Il patrimonio netto conta solo i beni che si trovano in un portafoglio della raccolta scelta. Scegliendo i conti uno per uno, i beni restano esclusi.</string>
     <string name="feature_reports_ui_filter_empty">Questa raccolta contiene solo portafogli, quindi solo Patrimonio netto ha qualcosa da mostrare.</string>
+    <string name="feature_reports_ui_plugin_reports">Report dei plugin</string>
+    <string name="feature_reports_ui_plugin_reports_body">Report aggiunti dai plugin del tuo server.</string>
+    <string name="feature_reports_ui_plugin_block_web">Questa parte del report si vede in Securo sul web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Nessun plugin del tuo server aggiunge report.</string>
+    <string name="feature_reports_ui_plugin_empty">Questo report non ha dati per questo periodo.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

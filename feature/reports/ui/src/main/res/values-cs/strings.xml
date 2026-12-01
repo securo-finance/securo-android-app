@@ -115,4 +115,10 @@
     <string name="feature_reports_ui_filter_closed">Zavřené účty</string>
     <string name="feature_reports_ui_filter_net_worth_note">Čisté jmění započítává jen majetek, který je v portfoliu zvolené kolekce. Při výběru jednotlivých účtů se majetek nezapočítá.</string>
     <string name="feature_reports_ui_filter_empty">Tato kolekce obsahuje jen portfolia, takže něco k zobrazení má jen Čisté jmění.</string>
+    <string name="feature_reports_ui_plugin_reports">Přehledy z pluginů</string>
+    <string name="feature_reports_ui_plugin_reports_body">Přehledy, které přidávají pluginy vašeho serveru.</string>
+    <string name="feature_reports_ui_plugin_block_web">Tato část přehledu se zobrazuje v Securo na webu.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Žádný plugin na vašem serveru nepřidává přehled.</string>
+    <string name="feature_reports_ui_plugin_empty">Tento přehled nemá pro toto období žádná data.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

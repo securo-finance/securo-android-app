@@ -119,4 +119,10 @@
     <string name="feature_reports_ui_filter_closed">חשבונות סגורים</string>
     <string name="feature_reports_ui_filter_net_worth_note">השווי הנקי כולל רק נכסים שנמצאים בארנק של האוסף שנבחר. בחירת חשבונות אחד אחד משאירה את הנכסים מחוץ לחישוב.</string>
     <string name="feature_reports_ui_filter_empty">האוסף הזה מכיל רק ארנקים, ולכן רק לשווי הנקי יש מה להציג עבורו.</string>
+    <string name="feature_reports_ui_plugin_reports">דוחות של תוספים</string>
+    <string name="feature_reports_ui_plugin_reports_body">דוחות שהתוספים בשרת שלך מוסיפים.</string>
+    <string name="feature_reports_ui_plugin_block_web">החלק הזה בדוח מוצג ב-Securo באתר.</string>
+    <string name="feature_reports_ui_plugin_none_installed">אף תוסף בשרת שלך לא מוסיף דוח.</string>
+    <string name="feature_reports_ui_plugin_empty">אין בדוח הזה נתונים לתקופה הזו.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>
