@@ -806,7 +806,7 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
     }
 }
 
-private fun BigDecimal.money(): BigDecimal = setScale(2, RoundingMode.HALF_EVEN)
+private fun BigDecimal.money(): BigDecimal = setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
 /** Securo's timestamps may omit the zone; they are UTC. */
 private fun String.withZone(): String =
@@ -906,7 +906,7 @@ internal fun parsePortfolioTrend(json: JsonObject, primary: CurrencyCode): Portf
         assets,
         points,
         Money(
-            (json["total"].decimal() ?: BigDecimal.ZERO).setScale(2, RoundingMode.HALF_EVEN),
+            (json["total"].decimal() ?: BigDecimal.ZERO).setScale(Money.SCALE, RoundingMode.HALF_EVEN),
             primary
         )
     )

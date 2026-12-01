@@ -106,7 +106,7 @@ class NetWorthCardTest {
         assertEquals(listOf(september), dashboard.refreshedMonths)
     }
 
-    private fun money(value: String) = Money(BigDecimal(value).setScale(2), BRL)
+    private fun money(value: String) = Money(BigDecimal(value).setScale(Money.SCALE), BRL)
 
     private fun summary(netWorth: String = "5000") = DashboardSummary(
         // Securo's total already includes the assets (4000): 1000 in accounts.

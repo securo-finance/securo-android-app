@@ -45,7 +45,7 @@ internal val ValueFormat.isPrivate: Boolean get() = this == ValueFormat.CURRENCY
 /** [value] in [currency], or `null` when the plugin named no real currency. */
 internal fun moneyOf(value: Double, currency: String): Money? = runCatching {
     java.util.Currency.getInstance(currency)
-    Money(BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_EVEN), CurrencyCode(currency))
+    Money(BigDecimal.valueOf(value).setScale(Money.SCALE, RoundingMode.HALF_EVEN), CurrencyCode(currency))
 }.getOrNull()
 
 /** Each value's share of the largest one, for bars (0 to 1). */

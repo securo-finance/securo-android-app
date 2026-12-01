@@ -199,7 +199,7 @@ internal fun ColumnScope.TradeFormFields(
                 if (LocalHideAmounts.current) {
                     MASKED_AMOUNT
                 } else {
-                    tradeTotalText(total.setScale(2, RoundingMode.HALF_EVEN), currency, locale)
+                    tradeTotalText(total.setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency, locale)
                 },
             ),
             style = MaterialTheme.typography.bodyMedium,

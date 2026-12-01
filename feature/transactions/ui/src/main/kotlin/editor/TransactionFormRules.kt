@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.common.unit.RATIO_SCALE
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.common.money.parseDecimal
@@ -48,7 +49,7 @@ internal fun TransactionForm.withFxRate(text: String): TransactionForm {
     return when {
         rate != null && amount != null -> copy(
             fxRate = text,
-            convertedAmount = amount.multiply(rate).setScale(2, RoundingMode.HALF_EVEN)
+            convertedAmount = amount.multiply(rate).setScale(Money.SCALE, RoundingMode.HALF_EVEN)
                 .toPlainString()
         )
 
@@ -64,7 +65,7 @@ internal fun TransactionForm.withAmount(text: String): TransactionForm {
     return if (rate != null && amount != null) {
         copy(
             amount = text,
-            convertedAmount = amount.multiply(rate).setScale(2, RoundingMode.HALF_EVEN)
+            convertedAmount = amount.multiply(rate).setScale(Money.SCALE, RoundingMode.HALF_EVEN)
                 .toPlainString()
         )
     } else {

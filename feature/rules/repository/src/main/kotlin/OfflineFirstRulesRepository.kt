@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.repository
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.syncapi.SyncStatus
 import com.usesecuro.core.network.TRANSACTION_TYPE_CREDIT
 import com.usesecuro.core.network.ISO_DATE_LENGTH
@@ -118,7 +119,7 @@ internal class OfflineFirstRulesRepository @Inject constructor(
                         id = it.id,
                         date = LocalDate.parse(it.date.take(ISO_DATE_LENGTH)),
                         description = it.description,
-                        amount = it.amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+                        amount = it.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                         currency = it.currency,
                         isIncome = it.type == TRANSACTION_TYPE_CREDIT,
                         currentCategoryName = it.currentCategoryName,

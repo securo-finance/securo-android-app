@@ -1,5 +1,6 @@
 package com.usesecuro.feature.budgets.repository
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.testing.sync.FakeSyncStatus
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.ServerConfig
@@ -317,7 +318,7 @@ class OfflineFirstBudgetsRepositoryTest {
                     val row = Row(
                         id = "srv-${nextId++}",
                         categoryId = fields["category_id"]!!.jsonPrimitive.content,
-                        amount = BigDecimal(fields["amount"]!!.jsonPrimitive.content).setScale(2).toPlainString(),
+                        amount = BigDecimal(fields["amount"]!!.jsonPrimitive.content).setScale(Money.SCALE).toPlainString(),
                         month = fields["month"]!!.jsonPrimitive.content,
                         recurring = fields["is_recurring"]!!.jsonPrimitive.boolean,
                     )
@@ -332,7 +333,7 @@ class OfflineFirstBudgetsRepositoryTest {
                     val id = path.substringAfterLast("/")
                     val index = rows.indexOfFirst { it.id == id }
                     if (index < 0) return MockResponse(code = 404, body = """{"detail":"Budget not found"}""")
-                    val amount = BigDecimal(Json.parseToJsonElement(body!!).jsonObject["amount"]!!.jsonPrimitive.content).setScale(2).toPlainString()
+                    val amount = BigDecimal(Json.parseToJsonElement(body!!).jsonObject["amount"]!!.jsonPrimitive.content).setScale(Money.SCALE).toPlainString()
                     rows[index] = rows[index].copy(amount = amount)
                     MockResponse(body = rows[index].json())
                 }

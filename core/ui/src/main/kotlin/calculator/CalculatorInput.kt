@@ -1,5 +1,6 @@
 package com.usesecuro.core.ui.calculator
 
+import com.usesecuro.core.model.Money
 import androidx.compose.runtime.Immutable
 import java.math.BigDecimal
 import java.math.MathContext
@@ -58,7 +59,7 @@ data class CalculatorInput(val text: String = "") {
      * The value so far (a trailing operator is ignored), or `null` when empty or dividing by zero.
      * Rounded to cents, like Securo stores amounts.
      */
-    val result: BigDecimal? get() = (evaluate() as? Evaluation.Value)?.value?.setScale(2, RoundingMode.HALF_EVEN)
+    val result: BigDecimal? get() = (evaluate() as? Evaluation.Value)?.value?.setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
     val dividesByZero: Boolean get() = evaluate() == Evaluation.DivisionByZero
 
@@ -148,4 +149,4 @@ data class CalculatorInput(val text: String = "") {
 }
 
 /** The result as a form field expects it: `230`, `230.5`, `-12.25`. */
-fun BigDecimal.toFieldText(): String = setScale(2, RoundingMode.HALF_EVEN).stripTrailingZeros().toPlainString()
+fun BigDecimal.toFieldText(): String = setScale(Money.SCALE, RoundingMode.HALF_EVEN).stripTrailingZeros().toPlainString()

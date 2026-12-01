@@ -126,7 +126,7 @@ data class BudgetSummary(
 
 fun BudgetMonth.summary(): BudgetSummary {
     val budgeted = lines.filter { it.budget != null }
-    val zero = Money(BigDecimal.ZERO.setScale(2), currency)
+    val zero = Money(BigDecimal.ZERO.setScale(Money.SCALE), currency)
     val totalBudget = budgeted.fold(zero) { sum, line -> sum + line.budget!!.amount }
     val totalSpent = budgeted.fold(zero) { sum, line -> sum + line.spent }
     fun fraction(value: Money) =

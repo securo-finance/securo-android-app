@@ -270,7 +270,7 @@ data class AssetTrade(
         get() {
             val gross = quantity.multiply(price.amount)
             val net = if (kind == TradeKind.BUY) gross + fee.amount else gross - fee.amount
-            return Money(net.setScale(2, RoundingMode.HALF_EVEN), price.currency)
+            return Money(net.setScale(Money.SCALE, RoundingMode.HALF_EVEN), price.currency)
         }
 }
 

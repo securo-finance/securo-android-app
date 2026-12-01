@@ -115,7 +115,7 @@ private val EvolutionFallbackColors = mapOf(
 private fun evolutionModel(p: ReportPresentation): CartesianChartModel {
     val points = p.report.points
     fun money(value: BigDecimal) =
-        Money(value.setScale(2, RoundingMode.HALF_EVEN), p.report.currency)
+        Money(value.setScale(Money.SCALE, RoundingMode.HALF_EVEN), p.report.currency)
 
     val extras = MutableExtraStore().apply {
         this[LabelsKey] = p.labels

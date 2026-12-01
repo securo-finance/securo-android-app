@@ -1,5 +1,6 @@
 package com.usesecuro.feature.payees.repository
 
+import com.usesecuro.core.model.Money
 import kotlinx.coroutines.flow.first
 import com.usesecuro.core.syncapi.SyncStatus
 import com.usesecuro.core.network.TRANSACTION_TYPE_CREDIT
@@ -113,8 +114,8 @@ internal class OfflineFirstPayeesRepository @Inject constructor(
 
     override suspend fun summary(id: String): PayeesResult<PayeeSummary> = remote.summary(id).map {
         PayeeSummary(
-            totalSpent = it.totalSpent.abs().setScale(2, RoundingMode.HALF_EVEN),
-            totalReceived = it.totalReceived.abs().setScale(2, RoundingMode.HALF_EVEN),
+            totalSpent = it.totalSpent.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+            totalReceived = it.totalReceived.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
             transactionCount = it.transactionCount,
             mostCommonCategoryId = it.mostCommonCategory?.id,
             mostCommonCategoryName = it.mostCommonCategory?.name,
@@ -132,7 +133,7 @@ internal class OfflineFirstPayeesRepository @Inject constructor(
                 id = it.id,
                 date = LocalDate.parse(it.date.take(ISO_DATE_LENGTH)),
                 description = it.description,
-                amount = it.amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+                amount = it.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                 currency = it.currency,
                 isIncome = it.type == TRANSACTION_TYPE_CREDIT,
                 categoryId = it.categoryId,

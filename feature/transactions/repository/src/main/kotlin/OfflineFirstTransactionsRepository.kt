@@ -288,7 +288,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
     ): BigDecimal? {
         val toCurrency = accountsRepository.observeAccount(toAccountId).first()?.currency?.value
         return amount?.takeIf { toCurrency != null && toCurrency != debit.currency }?.abs()
-            ?.setScale(2, RoundingMode.HALF_EVEN)
+            ?.setScale(Money.SCALE, RoundingMode.HALF_EVEN)
     }
 
     override suspend fun update(id: String, draft: TransactionDraft, scope: SeriesScope) {
@@ -337,7 +337,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
             originalDescription = row.originalDescription
                 ?: row.description.takeIf { rename && description != it },
             amount = if (fullEdit) draft.amount.abs()
-                .setScale(2, RoundingMode.HALF_EVEN) else row.amount,
+                .setScale(Money.SCALE, RoundingMode.HALF_EVEN) else row.amount,
             date = date,
             // Moves to its bill's month right away, like Securo's lists.
             effectiveBillDate = billDate,
@@ -408,7 +408,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
         return when {
             typed -> copy(
                 currency = currency,
-                amountPrimary = draft.amountPrimary?.abs()?.setScale(2, RoundingMode.HALF_EVEN),
+                amountPrimary = draft.amountPrimary?.abs()?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                 fxRateUsed = draft.fxRate,
                 pendingConversion = true,
             )
@@ -919,7 +919,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
             accountId = accountId,
             categoryId = categoryId,
             description = description.trim(),
-            amount = amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+            amount = amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
             currency = currency.value,
             date = date.toString(),
             listDate = date.toString(),

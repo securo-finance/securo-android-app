@@ -67,8 +67,8 @@ internal fun buildUpcoming(
         month = first,
         marks = marks,
         items = if (day == null) occurrences else occurrences.filter { it.date == day },
-        bills = Money(bills.setScale(2), primary),
-        income = Money(income.setScale(2), primary),
+        bills = Money(bills.setScale(Money.SCALE), primary),
+        income = Money(income.setScale(Money.SCALE), primary),
         unconverted = unconverted,
     )
 }

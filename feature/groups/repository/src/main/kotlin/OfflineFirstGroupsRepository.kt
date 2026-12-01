@@ -191,7 +191,7 @@ internal class OfflineFirstGroupsRepository @Inject constructor(
     )
 }
 
-private fun BigDecimal.money(): BigDecimal = setScale(2, RoundingMode.HALF_EVEN)
+private fun BigDecimal.money(): BigDecimal = setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
 private inline fun <T, R> GroupsResult<T>.map(transform: (T) -> R): GroupsResult<R> = when (this) {
     is GroupsResult.Failure -> this

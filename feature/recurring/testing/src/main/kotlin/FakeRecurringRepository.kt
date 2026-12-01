@@ -94,10 +94,10 @@ class FakeRecurringRepository : RecurringRepository {
         ) = RecurringTransaction(
             id = id,
             description = description,
-            amount = Money(BigDecimal(amount).setScale(2), CurrencyCode(currency)),
+            amount = Money(BigDecimal(amount).setScale(Money.SCALE), CurrencyCode(currency)),
             amountInPrimaryCurrency = primary?.let {
                 Money(
-                    BigDecimal(it).setScale(2),
+                    BigDecimal(it).setScale(Money.SCALE),
                     CurrencyCode("BRL")
                 )
             },

@@ -296,7 +296,7 @@ internal val EvolutionKeys = listOf("accounts", "assets", "liabilities")
 
 /** [today] decides whether the cash flow balance is already negative. */
 internal fun Report.toPresentation(labels: List<String>, today: LocalDate): ReportPresentation {
-    fun money(value: BigDecimal) = Money(value.setScale(2, RoundingMode.HALF_EVEN), currency)
+    fun money(value: BigDecimal) = Money(value.setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency)
     val (firstKey, secondKey) = when (query.type) {
         ReportType.NET_WORTH -> "assets" to "liabilities"
         ReportType.INCOME_EXPENSES -> "income" to "expenses"

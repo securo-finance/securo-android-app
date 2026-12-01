@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.repository
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.feature.transactions.repositoryapi.CategoryLineDraft
 import com.usesecuro.feature.transactions.repositoryapi.CategoryLinesDraft
 import com.usesecuro.feature.transactions.data.remote.toCategoryLinesJson
@@ -2089,7 +2090,7 @@ class OfflineFirstTransactionsRepositoryTest {
                 request.method == "POST" && path == "/api/transactions/transfer" -> {
                     transfers += body!!
                     val pair = "pair-${nextId++}"
-                    val amount = BigDecimal(body["amount"]!!.jsonPrimitive.content).setScale(2)
+                    val amount = BigDecimal(body["amount"]!!.jsonPrimitive.content).setScale(Money.SCALE)
                         .toPlainString()
                     val date = body["date"]!!.jsonPrimitive.content
                     val from = body["from_account_id"]!!.jsonPrimitive.content
@@ -2105,7 +2106,7 @@ class OfflineFirstTransactionsRepositoryTest {
                         )
                     }
                     val received =
-                        destination?.let { BigDecimal(it).setScale(2).toPlainString() } ?: amount
+                        destination?.let { BigDecimal(it).setScale(Money.SCALE).toPlainString() } ?: amount
                     val debit = Row(
                         "srv-${nextId++}",
                         from,
@@ -2176,7 +2177,7 @@ class OfflineFirstTransactionsRepositoryTest {
                     var row = rows[index]
                     body["amount"]?.let {
                         row = row.copy(
-                            amount = BigDecimal(it.jsonPrimitive.content).setScale(2)
+                            amount = BigDecimal(it.jsonPrimitive.content).setScale(Money.SCALE)
                                 .toPlainString()
                         )
                     }
@@ -2217,7 +2218,7 @@ class OfflineFirstTransactionsRepositoryTest {
         private fun JsonObject.toRow(id: String) = Row(
             id = id,
             accountId = this["account_id"]!!.jsonPrimitive.content,
-            amount = BigDecimal(this["amount"]!!.jsonPrimitive.content).setScale(2).toPlainString(),
+            amount = BigDecimal(this["amount"]!!.jsonPrimitive.content).setScale(Money.SCALE).toPlainString(),
             date = this["date"]!!.jsonPrimitive.content,
             type = this["type"]!!.jsonPrimitive.content,
             categoryId = this["category_id"]?.jsonPrimitive?.contentOrNullSafe(),

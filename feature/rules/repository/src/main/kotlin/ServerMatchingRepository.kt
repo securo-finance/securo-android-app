@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.repository
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.TRANSACTION_TYPE_CREDIT
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.syncapi.SyncRequester
@@ -146,13 +147,13 @@ internal class ServerMatchingRepository @Inject constructor(
                     strategyId = dto.strategyId,
                     kind = dto.kind,
                     label = dto.label,
-                    amount = dto.amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+                    amount = dto.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                     evidence = MatchJson.evidence(dto.scores),
                     transaction = dto.transaction?.let {
                         SuggestionTransaction(
                             id = it.id,
                             description = it.description,
-                            amount = it.amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+                            amount = it.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                             currency = it.currency,
                             date = LocalDate.parse(it.date.take(ISO_DATE_LENGTH)),
                             isIncome = it.type == TRANSACTION_TYPE_CREDIT,
@@ -164,7 +165,7 @@ internal class ServerMatchingRepository @Inject constructor(
                             it.kind,
                             it.id,
                             it.label,
-                            it.amount.abs().setScale(2, RoundingMode.HALF_EVEN)
+                            it.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN)
                         )
                     },
                 )
@@ -186,7 +187,7 @@ internal class ServerMatchingRepository @Inject constructor(
                     action = it.action,
                     kind = it.kind,
                     label = it.label,
-                    amount = it.amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+                    amount = it.amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
                     currency = it.currency,
                     byUser = it.userId != null,
                     transactionDescription = it.transactionDescription,

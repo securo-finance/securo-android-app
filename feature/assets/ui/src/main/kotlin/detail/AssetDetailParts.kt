@@ -274,7 +274,7 @@ internal fun ValueChartCard(
         // Securo's trend when there is one (market-priced holdings rebuild it from their ledger).
         val history = trend?.takeIf { it.size >= 2 }?.map {
             it.first to Money(
-                it.second.setScale(2, java.math.RoundingMode.HALF_EVEN),
+                it.second.setScale(Money.SCALE, java.math.RoundingMode.HALF_EVEN),
                 asset.currency
             )
         }

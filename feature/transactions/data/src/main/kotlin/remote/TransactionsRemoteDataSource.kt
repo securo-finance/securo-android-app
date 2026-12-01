@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.data.remote
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.filePart
 import com.usesecuro.core.common.unit.BYTES_PER_MB
 import com.usesecuro.core.network.HttpStatus
@@ -298,7 +299,7 @@ internal fun TransactionDto.toEntity() = TransactionEntity(
     description = description,
     originalDescription = originalDescription.text,
     serverKeepsOriginal = originalDescription.isSent,
-    amount = amount.abs().setScale(2, RoundingMode.HALF_EVEN),
+    amount = amount.abs().setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     currency = currency,
     date = date.take(ISO_DATE_LENGTH),
     // Securo's period date: the reporting date, else the card bill, else the bank date.
@@ -313,7 +314,7 @@ internal fun TransactionDto.toEntity() = TransactionEntity(
     payeeId = payeeId,
     splitJson = splits.toSplitJson(),
     categoryLinesJson = categoryLines.toCategoryLinesJson(),
-    amountPrimary = amountPrimary?.abs()?.setScale(2, RoundingMode.HALF_EVEN),
+    amountPrimary = amountPrimary?.abs()?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     fxFallback = fxFallback,
     fxRateUsed = fxRateUsed,
     transferPairId = transferPairId,

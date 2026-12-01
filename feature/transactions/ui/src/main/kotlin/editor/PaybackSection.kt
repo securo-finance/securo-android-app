@@ -143,7 +143,7 @@ private fun PaybackSummary(uiState: TransactionEditorUiState) {
 
     fun money(value: BigDecimal): String =
         if (hidden || currency == null) MASKED_AMOUNT else Money(
-            value.setScale(2, RoundingMode.HALF_EVEN), currency
+            value.setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency
         ).format(locale)
 
     val total = form.paybackPayers.sumOf { parseAmount(form.paybackAmounts[it].orEmpty()) ?: BigDecimal.ZERO }

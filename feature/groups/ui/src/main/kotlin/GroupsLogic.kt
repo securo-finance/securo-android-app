@@ -67,9 +67,9 @@ internal fun totals(rows: List<BalanceRow>, currency: CurrencyCode): Pair<Money,
     fun sum(owesYou: Boolean) = rows.filter { it.owesYou == owesYou }
         .fold(BigDecimal.ZERO) { total, row -> total + row.line.amountInDefault.amount.abs() }
     return Money(
-        sum(true).setScale(2, RoundingMode.HALF_EVEN),
+        sum(true).setScale(Money.SCALE, RoundingMode.HALF_EVEN),
         currency
-    ) to Money(sum(false).setScale(2, RoundingMode.HALF_EVEN), currency)
+    ) to Money(sum(false).setScale(Money.SCALE, RoundingMode.HALF_EVEN), currency)
 }
 
 /** The payer and payee a "Settle up" on [row] starts with: whoever owes pays. */

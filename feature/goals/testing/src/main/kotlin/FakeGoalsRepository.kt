@@ -84,8 +84,8 @@ class FakeGoalsRepository : GoalsRepository {
             accountId: String? = null,
         ): Goal {
             val code = CurrencyCode(currency)
-            val targetAmount = BigDecimal(target).setScale(2)
-            val currentAmount = BigDecimal(current).setScale(2)
+            val targetAmount = BigDecimal(target).setScale(Money.SCALE)
+            val currentAmount = BigDecimal(current).setScale(Money.SCALE)
             return Goal(
                 id = id,
                 name = name,

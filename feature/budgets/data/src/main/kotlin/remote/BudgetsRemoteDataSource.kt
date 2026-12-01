@@ -1,5 +1,6 @@
 package com.usesecuro.feature.budgets.data.remote
 
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.ISO_MONTH_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
@@ -124,7 +125,7 @@ class BudgetsRemoteDataSource @Inject constructor(
 private fun BudgetDto.toEntity() = BudgetEntity(
     id = id,
     categoryId = categoryId,
-    amount = amount.setScale(2, java.math.RoundingMode.HALF_EVEN),
+    amount = amount.setScale(Money.SCALE, java.math.RoundingMode.HALF_EVEN),
     // The server stores the first day; normalize anyway so text order is month order.
     month = month.take(ISO_MONTH_LENGTH) + "-01",
     isRecurring = isRecurring,

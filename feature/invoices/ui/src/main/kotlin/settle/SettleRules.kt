@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.ui.settle
 
+import com.usesecuro.core.model.Money
 import androidx.compose.runtime.Immutable
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.feature.invoices.repositoryapi.DeductionInput
@@ -11,7 +12,7 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 /** Cents, as Securo stores money. */
-internal fun BigDecimal.cents(): BigDecimal = setScale(2, RoundingMode.HALF_EVEN)
+internal fun BigDecimal.cents(): BigDecimal = setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
 /**
  * The transactions that can pay [invoice], like the web: in its currency (Securo refuses another

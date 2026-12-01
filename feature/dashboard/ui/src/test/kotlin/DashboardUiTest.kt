@@ -338,7 +338,7 @@ class DashboardUiTest {
 
     // --- Fixtures ---
 
-    private fun money(value: String) = Money(BigDecimal(value).setScale(2), CurrencyCode("BRL"))
+    private fun money(value: String) = Money(BigDecimal(value).setScale(Money.SCALE), CurrencyCode("BRL"))
 
     private fun spending(name: String, total: String) =
         CategorySpending(name, name, "#123456", money(total), 0.0)
