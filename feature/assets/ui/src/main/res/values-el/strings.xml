@@ -235,4 +235,27 @@
     <string name="feature_assets_ui_refresh_all">Ανανέωση όλων των τιμών</string>
     <string name="feature_assets_ui_prices_refreshed">Τιμές που ανανεώθηκαν: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Τιμές που ανανεώθηκαν: %1$d (%2$d με όριο)</string>
+    <string name="feature_assets_ui_performance">Απόδοση</string>
+    <string name="feature_assets_ui_performance_description">Δείτε πώς απέδωσαν οι επενδύσεις σας με την πάροδο του χρόνου.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Μικτή απόδοση χαρτοφυλακίου</string>
+    <string name="feature_assets_ui_performance_compare">Σύγκριση</string>
+    <string name="feature_assets_ui_performance_search">Αναζήτηση δείκτη, ETF, μετοχής ή κρυπτονομίσματος με όνομα ή σύμβολο…</string>
+    <string name="feature_assets_ui_performance_search_hint">Συγκρίνετε το χαρτοφυλάκιό σας με δείκτες, ETF, αμοιβαία κεφάλαια, μετοχές ή κρυπτονομίσματα, όπως ο S&amp;P 500, ο Ibovespa ή το Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Δεν βρέθηκαν σημεία αναφοράς που να ταιριάζουν.</string>
+    <string name="feature_assets_ui_performance_no_data">Δεν υπάρχει αρκετό ιστορικό χαρτοφυλακίου για αυτήν την περίοδο.</string>
+    <string name="feature_assets_ui_performance_load_error">Δεν ήταν δυνατή η φόρτωση των δεδομένων απόδοσης.</string>
+    <string name="feature_assets_ui_performance_source_error">Σφάλμα στην πηγή δεδομένων. Δοκιμάστε ξανά.</string>
+    <string name="feature_assets_ui_performance_source_no_data">Η πηγή δεδομένων δεν επέστρεψε ιστορικό για αυτή την περίοδο.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Δεν έχει αποθηκευτεί ακόμη συναλλαγματική ισοτιμία για τη μετατροπή αυτού του δείκτη στο νόμισμα του χαρτοφυλακίου σας.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">Η πηγή δεδομένων περιορίζει τα αιτήματα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="feature_assets_ui_performance_remove">Αφαίρεση %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s π.μ.</string>
+    <string name="feature_assets_ui_performance_excess">Χαρτοφυλάκιο έναντι δείκτη αναφοράς</string>
+    <string name="feature_assets_ui_performance_limit">Μπορείτε να συγκρίνετε έως πέντε σημεία αναφοράς ταυτόχρονα.</string>
+    <string name="feature_assets_ui_performance_chart">Γράφημα απόδοσης χαρτοφυλακίου</string>
+    <string name="feature_assets_ui_performance_period">Χρονική περίοδος</string>
+    <string name="feature_assets_ui_performance_benchmarks">Δείκτες αναφοράς</string>
+    <string name="feature_assets_ui_performance_from">από %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Πώς υπολογίζονται οι αποδόσεις</string>
+    <string name="feature_assets_ui_performance_methodology_body">Χρονικά σταθμισμένη μικτή απόδοση: η μεταβολή κάθε περιόδου, χωρίς τις καταθέσεις και τις αναλήψεις, σύνθετα. Οι καταθέσεις και οι αναλήψεις δεν μετρούν ποτέ ως κέρδος ή ζημία.</string>
 </resources>

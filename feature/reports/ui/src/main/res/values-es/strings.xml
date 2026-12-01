@@ -112,4 +112,10 @@
     <string name="feature_reports_ui_filter_closed">Cuentas cerradas</string>
     <string name="feature_reports_ui_filter_net_worth_note">El patrimonio neto solo cuenta los activos que están en una cartera de la colección elegida. Si eliges cuentas una a una, los activos quedan fuera.</string>
     <string name="feature_reports_ui_filter_empty">Esta colección solo tiene carteras, así que solo Patrimonio neto tiene algo que mostrar.</string>
+    <string name="feature_reports_ui_plugin_reports">Informes de plugins</string>
+    <string name="feature_reports_ui_plugin_reports_body">Informes que añaden los plugins de tu servidor.</string>
+    <string name="feature_reports_ui_plugin_block_web">Esta parte del informe se muestra en Securo en la web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Ningún plugin de tu servidor añade informes.</string>
+    <string name="feature_reports_ui_plugin_empty">Este informe no tiene nada en este periodo.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

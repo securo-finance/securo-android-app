@@ -85,4 +85,8 @@
     <string name="feature_groups_ui_error_read_only">Ο ρόλος σας δεν επιτρέπει αλλαγές σε ομάδες.</string>
     <string name="feature_groups_ui_error_server">Ο διακομιστής σας δεν μπόρεσε να αποθηκεύσει την αλλαγή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="feature_groups_ui_settle_needs_self">Για να κάνετε διακανονισμό με κάποιον, πρώτα σημειώστε τον εαυτό σας στα Μέλη με «Αυτός/Αυτή είμαι εγώ».</string>
+    <string name="feature_groups_ui_link_existing">Σύνδεση υπάρχουσας συναλλαγής</string>
+    <string name="feature_groups_ui_link_transaction">Συναλλαγή</string>
+    <string name="feature_groups_ui_link_hint">Μόνο το μέρος μιας πίστωσης που δεν έχει επιστραφεί ακόμη μπορεί να συνδεθεί.</string>
+    <string name="feature_groups_ui_link_none">Δεν υπάρχουν αντίστοιχες συναλλαγές σε αυτό το νόμισμα σε αυτό το τηλέφωνο.</string>
 </resources>

@@ -16,6 +16,7 @@ import com.usesecuro.feature.workspaces.repositoryapi.avatarColor
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -92,6 +93,24 @@ class ProfileViewModel @Inject constructor(
      * Loaded when the user signs in or unlocks, and forgotten on sign-out so another user never
      * sees them. While the session is expired, or if loading fails (offline), the last initials stay.
      */
+    /** Securo 0.23: the address an administrator asked to move the account to, as of sign-in. */
+    private val pendingEmail = MutableStateFlow<String?>(null)
+
+    /** The request the user put off with "Later": not asked again until another one comes. */
+    private val putOff = MutableStateFlow<String?>(null)
+
+    /**
+     * A change of login address waiting for the user's answer, to ask about over the app (like the
+     * web app); `null` when there is none or the user put it off.
+     */
+    val emailChangePrompt: StateFlow<String?> = combine(pendingEmail, putOff) { pending, off -> pending?.takeIf { it != off } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** "Later", or "Review" (the answer is given on the Account security screen). */
+    fun putOffEmailChange() {
+        putOff.value = pendingEmail.value
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val initials: StateFlow<String?> = sessionManager.state
         .filter { it != SessionState.Loading }
@@ -99,10 +118,14 @@ class ProfileViewModel @Inject constructor(
         .distinctUntilChanged()
         .transformLatest { (signedOut, signedIn) ->
             when {
-                signedOut -> emit(null)
+                signedOut -> {
+                    pendingEmail.value = null
+                    emit(null)
+                }
                 signedIn -> {
                     workspacesRepository.refreshActive()
                     (settingsRepository.signedInUser() as? SettingsResult.Success)?.value?.let { user ->
+                        pendingEmail.value = user.pendingEmail
                         emit(initialsOf(user.name, user.email))
                     }
                 }

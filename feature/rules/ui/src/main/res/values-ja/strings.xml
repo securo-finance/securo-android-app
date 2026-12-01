@@ -358,4 +358,9 @@
     <string name="feature_rules_ui_error_too_large">サーバーから、アプリが受け付けるサイズを超えるファイルが送られました。</string>
     <string name="feature_rules_ui_export_plaintext_warning">このファイルは暗号化されずに保存されます。開くことができる人は誰でもあなたのルールを見ることができます。</string>
     <string name="feature_rules_ui_field_provider_category">銀行のカテゴリ</string>
+    <string name="feature_rules_ui_scan_transfers">振替を検索</string>
+    <string name="feature_rules_ui_scan_transfers_none">新しい振替ペアは見つかりませんでした</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="other">%1$d件の振替ペアを作成しました</item>
+    </plurals>
 </resources>

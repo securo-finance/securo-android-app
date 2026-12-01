@@ -394,4 +394,10 @@
     <string name="feature_rules_ui_error_too_large">Le serveur a envoyé un fichier plus volumineux que ce que l\'application accepte.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Ce fichier est enregistré sans chiffrement. Toute personne qui peut l\'ouvrir verra vos règles.</string>
     <string name="feature_rules_ui_field_provider_category">Catégorie de la banque</string>
+    <string name="feature_rules_ui_scan_transfers">Rechercher les virements</string>
+    <string name="feature_rules_ui_scan_transfers_none">Aucune nouvelle paire de virements trouvée</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d paire de virements créée</item>
+        <item quantity="other">%1$d paires de virements créées</item>
+    </plurals>
 </resources>

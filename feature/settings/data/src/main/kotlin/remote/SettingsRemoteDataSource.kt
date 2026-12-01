@@ -24,6 +24,7 @@ import com.usesecuro.core.datastore.ServerConfigDataSource
 import com.usesecuro.core.network.NetworkFailure
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.toNetworkFailure
+import com.usesecuro.feature.settings.repositoryapi.AccessLogPage
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.repositoryapi.TwoFactorSetup
@@ -45,6 +46,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import okhttp3.ResponseBody
 import retrofit2.HttpException
+import retrofit2.Response
+import retrofit2.http.DELETE
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.PATCH
@@ -127,6 +130,18 @@ internal interface SettingsApi {
         @Part("confirmation") confirmation: RequestBody?,
         @Part("password") password: RequestBody?,
     ): BackupRestoreResultDto
+
+    /** Securo 0.23 `account_email.py`: moves the account to the address an administrator asked for. */
+    @POST("api/users/me/email-change")
+    suspend fun confirmEmailChange(@Body body: EmailChangeDto): JsonElement
+
+    /** Keeps the current address; the request is dropped. */
+    @DELETE("api/users/me/email-change")
+    suspend fun declineEmailChange(): Response<Unit>
+
+    /** Securo 0.23 `access_log.py`: administrative actions on the account, newest first. */
+    @GET("api/access-log/mine")
+    suspend fun accessLog(@Query("page") page: Int, @Query("limit") limit: Int): AccessLogPageDto
 }
 
 @Serializable
@@ -135,7 +150,12 @@ internal data class UserMeDto(
     val name: String? = null,
     @SerialName("is_2fa_enabled") val isTwoFactorEnabled: Boolean = false,
     val preferences: JsonObject? = null,
+    /** Securo 0.23: an address an administrator asked to move the account to, until its owner answers. */
+    @SerialName("pending_email") val pendingEmail: String? = null,
 )
+
+@Serializable
+internal data class EmailChangeDto(val email: String)
 
 @Serializable
 internal data class PasswordDto(val password: String)
@@ -169,6 +189,7 @@ class SettingsRemoteDataSource @Inject constructor(
                 isTwoFactorEnabled = it.isTwoFactorEnabled,
                 name = it.name?.takeIf(String::isNotBlank),
                 primaryCurrency = (it.preferences?.get(CURRENCY_KEY) as? JsonPrimitive)?.contentOrNull,
+                pendingEmail = it.pendingEmail?.takeIf(String::isNotBlank),
             )
         }
     }
@@ -225,6 +246,24 @@ class SettingsRemoteDataSource @Inject constructor(
     suspend fun backupSchedule(): SettingsResult<BackupSchedule?> = call { api ->
         try {
             api.backupConfig().toModel()
+        } catch (exception: HttpException) {
+            if (exception.code() == HttpStatus.NOT_FOUND) null else throw exception
+        }
+    }
+
+    /** [email] is the address the user was shown: the server refuses it if the request changed since. */
+    suspend fun acceptEmailChange(email: String): SettingsResult<Unit> =
+        call { api -> api.confirmEmailChange(EmailChangeDto(email)) }.map { }
+
+    suspend fun declineEmailChange(): SettingsResult<Unit> = call { api ->
+        val response = api.declineEmailChange()
+        if (!response.isSuccessful) throw HttpException(response)
+    }
+
+    /** One page of the access log; `null` from a server older than Securo 0.23, which has none. */
+    suspend fun accessLog(page: Int): SettingsResult<AccessLogPage?> = call { api ->
+        try {
+            api.accessLog(page, ACCESS_LOG_PAGE_SIZE).toModel()
         } catch (exception: HttpException) {
             if (exception.code() == HttpStatus.NOT_FOUND) null else throw exception
         }
@@ -332,6 +371,9 @@ class SettingsRemoteDataSource @Inject constructor(
         const val CURRENCY_KEY = "currency_display"
         const val ZIP = "application/zip"
         val TEXT = "text/plain".toMediaType()
+
+        /** As the web app asks for them. */
+        const val ACCESS_LOG_PAGE_SIZE = 50
     }
 }
 

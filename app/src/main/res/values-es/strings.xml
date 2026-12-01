@@ -3,7 +3,7 @@
     <string name="app_name">Securo</string>
     <string name="app_nav_dashboard">Panel</string>
     <string name="app_nav_accounts">Cuentas</string>
-    <string name="app_nav_budgets">Presupuestos</string>
+    <string name="app_nav_budgets">Presup.</string>
     <string name="app_nav_setup">Gestión</string>
     <string name="app_nav_preferences">Preferencias</string>
     <string name="app_offline_banner">Estás sin conexión. Mostrando datos guardados.</string>
@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Facturas</string>
     <string name="app_hub_invoices_body">Factura a clientes, sigue lo que te deben y las facturas por pagar</string>
     <string name="app_accounts_hub_search">Buscar transacciones</string>
+    <string name="app_email_change_title">Cambio de correo electrónico</string>
+    <string name="app_email_change_body">Un administrador solicitó cambiar la dirección de su cuenta a %1$s. Hasta que confirme, su cuenta conserva su dirección actual.</string>
+    <string name="app_email_change_review">Revisar</string>
+    <string name="app_email_change_later">Más tarde</string>
 </resources>

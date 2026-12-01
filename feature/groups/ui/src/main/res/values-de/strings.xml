@@ -85,4 +85,8 @@
     <string name="feature_groups_ui_error_read_only">Mit deiner Rolle kannst du keine Gruppen ändern.</string>
     <string name="feature_groups_ui_error_server">Dein Server konnte die Änderung nicht speichern. Versuche es später erneut.</string>
     <string name="feature_groups_ui_settle_needs_self">Um mit jemandem abzurechnen, markiere dich zuerst unter Mitglieder mit „Das bin ich“.</string>
+    <string name="feature_groups_ui_link_existing">Eine bestehende Transaktion verknüpfen</string>
+    <string name="feature_groups_ui_link_transaction">Transaktion</string>
+    <string name="feature_groups_ui_link_hint">Nur der noch nicht zurückgezahlte Teil einer Gutschrift kann verknüpft werden.</string>
+    <string name="feature_groups_ui_link_none">Keine passenden Transaktionen in dieser Währung auf diesem Handy.</string>
 </resources>

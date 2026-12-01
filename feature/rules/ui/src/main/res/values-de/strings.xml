@@ -376,4 +376,10 @@
     <string name="feature_rules_ui_error_too_large">Der Server hat eine Datei gesendet, die größer ist, als die App akzeptiert.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Diese Datei wird ohne Verschlüsselung gespeichert. Jeder, der sie öffnen kann, sieht deine Regeln.</string>
     <string name="feature_rules_ui_field_provider_category">Bankkategorie</string>
+    <string name="feature_rules_ui_scan_transfers">Umbuchungen suchen</string>
+    <string name="feature_rules_ui_scan_transfers_none">Keine neuen Umbuchungspaare gefunden</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d Umbuchungspaar erstellt</item>
+        <item quantity="other">%1$d Umbuchungspaare erstellt</item>
+    </plurals>
 </resources>

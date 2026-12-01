@@ -115,4 +115,10 @@
     <string name="feature_reports_ui_filter_closed">Закриті рахунки</string>
     <string name="feature_reports_ui_filter_net_worth_note">Чистий капітал враховує лише активи з портфелів вибраної колекції. Якщо вибирати рахунки по одному, активи не враховуються.</string>
     <string name="feature_reports_ui_filter_empty">Ця колекція містить лише портфелі, тож дані є тільки для чистого капіталу.</string>
+    <string name="feature_reports_ui_plugin_reports">Звіти плагінів</string>
+    <string name="feature_reports_ui_plugin_reports_body">Звіти, які додають плагіни вашого сервера.</string>
+    <string name="feature_reports_ui_plugin_block_web">Ця частина звіту показана у вебверсії Securo.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Жоден плагін на вашому сервері не додає звіт.</string>
+    <string name="feature_reports_ui_plugin_empty">У цьому звіті немає даних за цей період.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

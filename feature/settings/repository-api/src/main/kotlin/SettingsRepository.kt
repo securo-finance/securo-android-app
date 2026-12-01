@@ -14,7 +14,40 @@ data class SignedInUser(
     val name: String? = null,
     /** The main currency totals and conversions use (`preferences.currency_display`). */
     val primaryCurrency: String? = null,
+    /**
+     * Securo 0.23: the address an administrator asked to move the account to. Nothing changes
+     * until the user accepts it ([SettingsRepository.acceptEmailChange]) or declines it.
+     */
+    val pendingEmail: String? = null,
 )
+
+/** One page of the account's access log, newest first; [total] counts every page. */
+data class AccessLogPage(val entries: List<AccessLogEntry>, val total: Int)
+
+/**
+ * An administrator's action on the user's account, or on a member of a workspace the user owns
+ * (`GET /api/access-log/mine`, Securo 0.23).
+ */
+data class AccessLogEntry(
+    val id: String,
+    /** The administrator who acted. */
+    val actorEmail: String,
+    /** The account acted on, as it was then. */
+    val targetEmail: String,
+    val action: AccessLogAction,
+    /** A change of login address, asked for ([EmailChangeRecord.pending]) or made. */
+    val emailChange: EmailChangeRecord?,
+    /** The other fields it changed, as the server names them (`is_active`, `preferences`). */
+    val otherChanges: List<String>,
+    /** Why, in the administrator's words. */
+    val reason: String,
+    val ip: String?,
+    val atEpochMillis: Long,
+)
+
+enum class AccessLogAction { UPDATE, DELETE, OTHER }
+
+data class EmailChangeRecord(val from: String, val to: String, val pending: Boolean)
 
 enum class SettingsError {
     OFFLINE,
@@ -166,6 +199,19 @@ interface SettingsRepository {
         mode: RestoreMode,
         password: CharArray?,
     ): SettingsResult<RestoreResult>
+
+    /**
+     * Accepts the change of login address an administrator asked for. [email] is the address the
+     * user was shown; the server refuses it ([SettingsError.REJECTED]) if the request was replaced
+     * or withdrawn meanwhile, or the address was taken.
+     */
+    suspend fun acceptEmailChange(email: String): SettingsResult<Unit>
+
+    /** Keeps the current login address; the administrator's request is dropped. */
+    suspend fun declineEmailChange(): SettingsResult<Unit>
+
+    /** A page (from 1) of the access log; `null` from servers older than Securo 0.23. */
+    suspend fun accessLog(page: Int): SettingsResult<AccessLogPage?>
 
     /**
      * Deletes locally cached data (spec section 8, PRIVACY-4) and syncs again. Changes that have

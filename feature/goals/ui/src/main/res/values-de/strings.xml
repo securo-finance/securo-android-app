@@ -89,4 +89,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartphone</string>
     <string name="feature_goals_ui_icon_dumbbell">Hantel</string>
     <string name="feature_goals_ui_icon_paw_print">Pfote</string>
+    <string name="feature_goals_ui_chart_title">Verlauf &amp; Prognose</string>
+    <string name="feature_goals_ui_chart_failed">Der Verlauf konnte nicht geladen werden. Die Prognose nutzt den aktuellen Betrag des Ziels.</string>
+    <string name="feature_goals_ui_chart_hidden">Diagramm im Privatsphäre-Modus ausgeblendet</string>
+    <string name="feature_goals_ui_chart_description">Verlauf und Prognose von %1$s in %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Bisheriger Betrag</string>
+    <string name="feature_goals_ui_chart_projected">Prognose</string>
+    <string name="feature_goals_ui_chart_current">Aktueller Betrag</string>
+    <string name="feature_goals_ui_chart_note_missing">Für diesen Zeitraum gibt es keinen verwertbaren Verlauf.</string>
+    <string name="feature_goals_ui_chart_note_currency">Kein Verlauf in der Währung dieses Ziels. Die Prognose nutzt den aktuellen Betrag des Ziels; es wird kein Wechselkurs angenommen.</string>
 </resources>

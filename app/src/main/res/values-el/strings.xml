@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Securo</string>
     <string name="app_nav_dashboard">Επισκόπηση</string>
-    <string name="app_nav_accounts">Λογαριασμοί</string>
-    <string name="app_nav_budgets">Προϋπολογισμοί</string>
+    <string name="app_nav_accounts">Λογ/σμοί</string>
+    <string name="app_nav_budgets">Προϋπ/σμοί</string>
     <string name="app_nav_setup">Διαχείριση</string>
     <string name="app_nav_preferences">Ρυθμίσεις</string>
     <string name="app_offline_banner">Είστε εκτός σύνδεσης. Εμφανίζονται αποθηκευμένα δεδομένα.</string>
@@ -37,4 +37,8 @@
     <string name="app_hub_invoices">Τιμολόγια</string>
     <string name="app_hub_invoices_body">Τιμολογήστε πελάτες, παρακολουθήστε οφειλές και λογαριασμούς προς πληρωμή</string>
     <string name="app_accounts_hub_search">Αναζήτηση συναλλαγών</string>
+    <string name="app_email_change_title">Αλλαγή διεύθυνσης email</string>
+    <string name="app_email_change_body">Ένας διαχειριστής ζήτησε να αλλάξει η διεύθυνση του λογαριασμού σας σε %1$s. Μέχρι να επιβεβαιώσετε, ο λογαριασμός διατηρεί την τρέχουσα διεύθυνση.</string>
+    <string name="app_email_change_review">Έλεγχος</string>
+    <string name="app_email_change_later">Αργότερα</string>
 </resources>

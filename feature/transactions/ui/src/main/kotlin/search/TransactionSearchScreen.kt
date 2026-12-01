@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -68,9 +69,12 @@ internal fun TransactionSearchRoute(
     onOpenTransaction: (String) -> Unit,
     onBack: () -> Unit,
     onCreateRule: ((RuleFromTransaction) -> Unit)? = null,
+    flaggedOnly: Boolean = false,
     viewModel: TransactionSearchViewModel = hiltViewModel(),
 ) {
+    viewModel.openFlaggedOnly(flaggedOnly)
     val query by viewModel.query.collectAsStateWithLifecycle()
+    val onlyFlagged by viewModel.flaggedOnly.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val selection by viewModel.selection.state.collectAsStateWithLifecycle()
     val categories by viewModel.categoryOptions.collectAsStateWithLifecycle()
@@ -113,6 +117,8 @@ internal fun TransactionSearchRoute(
         categories = categories,
         groups = groups,
         selectionActions = actions,
+        flaggedOnly = onlyFlagged,
+        onFlaggedOnlyChange = viewModel::setFlaggedOnly,
     )
 }
 
@@ -132,6 +138,8 @@ internal fun TransactionSearchScreen(
     categories: List<CategoryOption> = emptyList(),
     groups: List<SplitGroupOption> = emptyList(),
     selectionActions: SelectionActions = SelectionActions(),
+    flaggedOnly: Boolean = false,
+    onFlaggedOnlyChange: (Boolean) -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
     val focusManager = LocalFocusManager.current
@@ -168,7 +176,8 @@ internal fun TransactionSearchScreen(
                         val focusRequester = remember { FocusRequester() }
                         val transition = LocalNavAnimatedContentScope.current.transition
                         LaunchedEffect(transition) {
-                            if (focused) return@LaunchedEffect
+                            // Opened to show the flags, not to type: no keyboard over them.
+                            if (focused || flaggedOnly) return@LaunchedEffect
                             snapshotFlow { transition.isSettledOnScreen }.first { it }
                             focusRequester.requestFocus()
                             focused = true
@@ -225,6 +234,16 @@ internal fun TransactionSearchScreen(
                     contentPadding = PaddingValues(bottom = dims.spacing.l),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
+                    if (flaggedOnly) {
+                        // Opened for the flags: the chip shows it, and turns it off.
+                        item(key = "flagged", contentType = "flagged") {
+                            FilterChip(
+                                selected = true,
+                                onClick = { onFlaggedOnlyChange(false) },
+                                label = { Text(stringResource(R.string.feature_transactions_ui_flagged)) },
+                            )
+                        }
+                    }
                     item(key = TransactionSearchScreenItem.COUNT.key, contentType = "count") {
                         val text = when {
                             results.transactions.isNotEmpty() ->
