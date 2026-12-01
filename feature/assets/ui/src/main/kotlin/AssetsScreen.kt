@@ -59,12 +59,14 @@ import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.feature.assets.navigation.AssetEditorKey
 import com.usesecuro.feature.assets.navigation.AssetImportKey
 import com.usesecuro.feature.assets.navigation.AddTradeKey
+import com.usesecuro.feature.assets.navigation.BenchmarkSearchKey
 import com.usesecuro.feature.assets.navigation.TradeEditorKey
 import com.usesecuro.feature.assets.repositoryapi.TradeKind
 import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartCard
 import com.usesecuro.feature.assets.ui.shared.WalletDialog
 import com.usesecuro.feature.assets.ui.shared.WalletEdit
 import com.usesecuro.feature.assets.ui.trades.TradesPane
+import com.usesecuro.feature.assets.ui.performance.PerformanceRoute
 import com.usesecuro.feature.assets.ui.trades.TradesUiState
 import com.usesecuro.feature.assets.ui.trades.TradesViewModel
 import kotlinx.coroutines.launch
@@ -98,6 +100,7 @@ internal fun AssetsRoute(
         onNavigate = onNavigate,
         onBack = onBack,
         modifier = modifier,
+        performance = { PerformanceRoute(onCompare = { onNavigate(BenchmarkSearchKey) }) },
     )
 }
 
@@ -108,7 +111,11 @@ internal class TradeActions(
     val onDismissError: () -> Unit = {},
 )
 
-private enum class AssetsTab { HOLDINGS, TRANSACTIONS }
+private enum class AssetsTab(val labelRes: Int) {
+    HOLDINGS(R.string.feature_assets_ui_holdings),
+    TRANSACTIONS(R.string.feature_assets_ui_transactions),
+    PERFORMANCE(R.string.feature_assets_ui_performance),
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -127,6 +134,7 @@ internal fun AssetsScreen(
     onRefreshAllPrices: () -> Unit = {},
     onDismissPriceRefresh: () -> Unit = {},
     onBack: (() -> Unit)? = null,
+    performance: @Composable () -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -211,7 +219,7 @@ internal fun AssetsScreen(
                         onClick = { onNavigate(AssetEditorKey()) },
                         text = stringResource(R.string.feature_assets_ui_add),
                     )
-                } else {
+                } else if (tab == AssetsTab.TRANSACTIONS) {
                     SecuroExtendedFab(
                         onClick = { onNavigate(AddTradeKey) },
                         text = stringResource(R.string.feature_assets_ui_add_transaction),
@@ -229,7 +237,7 @@ internal fun AssetsScreen(
                         // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
                         unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         onClick = { scope.launch { pagerState.animateScrollToPage(option.ordinal) } },
-                        text = { Text(stringResource(if (option == AssetsTab.HOLDINGS) R.string.feature_assets_ui_holdings else R.string.feature_assets_ui_transactions)) },
+                        text = { Text(stringResource(option.labelRes)) },
                     )
                 }
             }
@@ -237,7 +245,9 @@ internal fun AssetsScreen(
                 state = pagerState,
                 modifier = Modifier.fillMaxSize().settleOnWholePage(pagerState),
                 key = { it }) { page ->
-                if (AssetsTab.entries[page] == AssetsTab.TRANSACTIONS) {
+                if (AssetsTab.entries[page] == AssetsTab.PERFORMANCE) {
+                    performance()
+                } else if (AssetsTab.entries[page] == AssetsTab.TRANSACTIONS) {
                     TradesPane(
                         uiState = tradesState,
                         onOpenTrade = { trade ->

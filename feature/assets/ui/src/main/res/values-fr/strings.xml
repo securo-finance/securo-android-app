@@ -243,4 +243,27 @@
     <string name="feature_assets_ui_refresh_all">Actualiser tous les prix</string>
     <string name="feature_assets_ui_prices_refreshed">Prix actualisés : %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Prix actualisés : %1$d (%2$d limités)</string>
+    <string name="feature_assets_ui_performance">Performance</string>
+    <string name="feature_assets_ui_performance_description">Consultez l’évolution de vos investissements au fil du temps.</string>
+    <string name="feature_assets_ui_performance_portfolio_return">Rendement brut du portefeuille</string>
+    <string name="feature_assets_ui_performance_compare">Comparer</string>
+    <string name="feature_assets_ui_performance_search">Rechercher un indice, un ETF, une action ou une crypto par nom ou symbole…</string>
+    <string name="feature_assets_ui_performance_search_hint">Comparez votre portefeuille à des indices, ETF, fonds, actions ou cryptos, comme le S&amp;P 500, l’Ibovespa ou le Bitcoin.</string>
+    <string name="feature_assets_ui_performance_no_results">Aucune référence correspondante trouvée.</string>
+    <string name="feature_assets_ui_performance_no_data">L’historique du portefeuille est insuffisant pour cette période.</string>
+    <string name="feature_assets_ui_performance_load_error">Impossible de charger les données de performance.</string>
+    <string name="feature_assets_ui_performance_source_error">Erreur de la source de données. Réessayez.</string>
+    <string name="feature_assets_ui_performance_source_no_data">La source de données n’a renvoyé aucun historique pour cette période.</string>
+    <string name="feature_assets_ui_performance_source_no_fx">Aucun taux de change n\'est encore enregistré pour convertir cet indice dans la devise de votre portefeuille.</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">La source de données limite les requêtes. Réessayez plus tard.</string>
+    <string name="feature_assets_ui_performance_remove">Retirer %1$s</string>
+    <string name="feature_assets_ui_performance_points">%1$s pt</string>
+    <string name="feature_assets_ui_performance_excess">Portefeuille par rapport à l’indice</string>
+    <string name="feature_assets_ui_performance_limit">Vous pouvez comparer jusqu’à cinq références à la fois.</string>
+    <string name="feature_assets_ui_performance_chart">Graphique de performance du portefeuille</string>
+    <string name="feature_assets_ui_performance_period">Période</string>
+    <string name="feature_assets_ui_performance_benchmarks">Indices de référence</string>
+    <string name="feature_assets_ui_performance_from">depuis le %1$s</string>
+    <string name="feature_assets_ui_performance_methodology">Comment les rendements sont calculés</string>
+    <string name="feature_assets_ui_performance_methodology_body">Rendement brut pondéré dans le temps : la variation de chaque période, hors apports et retraits, capitalisée. Les apports et retraits ne comptent jamais comme un gain ou une perte.</string>
 </resources>
