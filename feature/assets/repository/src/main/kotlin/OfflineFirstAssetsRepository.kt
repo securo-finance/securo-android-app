@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.repository
 
+import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
+import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
+import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.core.syncapi.SyncStatus
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.model.CurrencyCode
@@ -249,6 +252,11 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
             }
         }
     }
+
+    override suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?> =
+        remote.performance(period, benchmarks)
+
+    override suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>> = remote.searchBenchmarks(query)
 
     override suspend fun moveToGroup(assetId: String, groupId: String?) {
         val row = dao.getAsset(assetId) ?: return

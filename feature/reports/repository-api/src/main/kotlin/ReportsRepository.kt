@@ -165,6 +165,15 @@ interface ReportsRepository {
      * [months] − 1 before it, read online (nothing is kept on the device).
      */
     suspend fun categoryStatement(month: LocalDate, months: Int): StatementResult
+
+    /**
+     * Securo 0.21: the reports installed plugins add, named in [language] (online, not kept);
+     * empty when plugins are off, older servers, or offline.
+     */
+    suspend fun pluginReports(language: String): List<PluginReportInfo>
+
+    /** One plugin report over [period], read online. */
+    suspend fun pluginReport(info: PluginReportInfo, period: PluginReportPeriod): PluginReportResult
 }
 
 /** The income & expense statement; [months] newest first, every list of values follows them. */

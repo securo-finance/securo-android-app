@@ -89,4 +89,8 @@
     <string name="feature_groups_ui_error_read_only">Twoja rola nie pozwala zmieniać grup.</string>
     <string name="feature_groups_ui_error_server">Serwer nie mógł zapisać zmiany. Spróbuj ponownie później.</string>
     <string name="feature_groups_ui_settle_needs_self">Aby się z kimś rozliczyć, najpierw oznacz siebie w Członkach opcją „To ja”.</string>
+    <string name="feature_groups_ui_link_existing">Powiąż istniejącą transakcję</string>
+    <string name="feature_groups_ui_link_transaction">Transakcja</string>
+    <string name="feature_groups_ui_link_hint">Połączyć można tylko tę część wpłaty, która nie została jeszcze zwrócona.</string>
+    <string name="feature_groups_ui_link_none">Brak pasujących transakcji w tej walucie na tym telefonie.</string>
 </resources>

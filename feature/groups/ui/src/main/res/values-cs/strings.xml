@@ -89,4 +89,8 @@
     <string name="feature_groups_ui_error_read_only">Vaše role nemůže měnit skupiny.</string>
     <string name="feature_groups_ui_error_server">Server nemohl změnu uložit. Zkuste to později.</string>
     <string name="feature_groups_ui_settle_needs_self">Abyste se s někým vyrovnali, nejdřív se v Členech označte volbou „To jsem já“.</string>
+    <string name="feature_groups_ui_link_existing">Propojit existující transakci</string>
+    <string name="feature_groups_ui_link_transaction">Transakce</string>
+    <string name="feature_groups_ui_link_hint">Propojit lze jen tu část příchozí platby, která ještě nebyla vrácena.</string>
+    <string name="feature_groups_ui_link_none">V tomto telefonu nejsou žádné odpovídající transakce v této měně.</string>
 </resources>

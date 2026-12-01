@@ -36,3 +36,10 @@ data class TransactionEditorKey(
 /** Opens the search over every transaction on the device. */
 @Serializable
 data object TransactionSearchKey : NavKey
+
+/**
+ * Opens the search showing only flagged transactions, of every month on the device: a notification
+ * about flags past their reminder date, which can be in any month.
+ */
+@Serializable
+data object FlaggedTransactionsKey : NavKey

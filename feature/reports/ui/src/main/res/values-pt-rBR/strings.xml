@@ -112,4 +112,10 @@
     <string name="feature_reports_ui_filter_closed">Contas encerradas</string>
     <string name="feature_reports_ui_filter_net_worth_note">O patrimônio líquido só conta os ativos que estão em uma carteira da coleção escolhida. Escolher contas uma a uma deixa os ativos de fora.</string>
     <string name="feature_reports_ui_filter_empty">Esta coleção só tem carteiras, então só o Patrimônio líquido tem algo para mostrar.</string>
+    <string name="feature_reports_ui_plugin_reports">Relatórios de plugins</string>
+    <string name="feature_reports_ui_plugin_reports_body">Relatórios adicionados pelos plugins do seu servidor.</string>
+    <string name="feature_reports_ui_plugin_block_web">Esta parte do relatório aparece no Securo na web.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Nenhum plugin do seu servidor adiciona relatórios.</string>
+    <string name="feature_reports_ui_plugin_empty">Este relatório não tem nada neste período.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

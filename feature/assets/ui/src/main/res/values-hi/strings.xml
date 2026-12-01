@@ -235,4 +235,27 @@
     <string name="feature_assets_ui_refresh_all">सभी कीमतें रिफ़्रेश करें</string>
     <string name="feature_assets_ui_prices_refreshed">रिफ़्रेश की गई कीमतें: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">रिफ़्रेश की गई कीमतें: %1$d (%2$d दर-सीमित)</string>
+    <string name="feature_assets_ui_performance">प्रदर्शन</string>
+    <string name="feature_assets_ui_performance_description">देखें कि समय के साथ आपके निवेश का प्रदर्शन कैसा रहा।</string>
+    <string name="feature_assets_ui_performance_portfolio_return">सकल पोर्टफ़ोलियो रिटर्न</string>
+    <string name="feature_assets_ui_performance_compare">तुलना करें</string>
+    <string name="feature_assets_ui_performance_search">नाम या प्रतीक से सूचकांक, ETF, शेयर या क्रिप्टो खोजें…</string>
+    <string name="feature_assets_ui_performance_search_hint">अपने पोर्टफ़ोलियो की तुलना S&amp;P 500, Ibovespa या Bitcoin जैसे सूचकांकों, ETF, फ़ंड, शेयरों या क्रिप्टो से करें।</string>
+    <string name="feature_assets_ui_performance_no_results">कोई मिलता-जुलता बेंचमार्क नहीं मिला।</string>
+    <string name="feature_assets_ui_performance_no_data">इस अवधि के लिए पोर्टफ़ोलियो का पर्याप्त इतिहास नहीं है।</string>
+    <string name="feature_assets_ui_performance_load_error">प्रदर्शन डेटा लोड नहीं हो सका।</string>
+    <string name="feature_assets_ui_performance_source_error">डेटा स्रोत में त्रुटि। फिर से प्रयास करें।</string>
+    <string name="feature_assets_ui_performance_source_no_data">डेटा स्रोत ने इस अवधि के लिए कोई इतिहास नहीं लौटाया।</string>
+    <string name="feature_assets_ui_performance_source_no_fx">इस इंडेक्स को आपके पोर्टफोलियो की मुद्रा में बदलने के लिए अभी कोई विनिमय दर सहेजी नहीं गई है।</string>
+    <string name="feature_assets_ui_performance_source_rate_limited">डेटा स्रोत अनुरोधों को सीमित कर रहा है। बाद में फिर से प्रयास करें।</string>
+    <string name="feature_assets_ui_performance_remove">%1$s हटाएँ</string>
+    <string name="feature_assets_ui_performance_points">%1$s प्रतिशत अंक</string>
+    <string name="feature_assets_ui_performance_excess">पोर्टफ़ोलियो बनाम बेंचमार्क</string>
+    <string name="feature_assets_ui_performance_limit">एक समय में पाँच तक बेंचमार्क की तुलना की जा सकती है।</string>
+    <string name="feature_assets_ui_performance_chart">पोर्टफोलियो प्रदर्शन चार्ट</string>
+    <string name="feature_assets_ui_performance_period">समय अवधि</string>
+    <string name="feature_assets_ui_performance_benchmarks">बेंचमार्क</string>
+    <string name="feature_assets_ui_performance_from">%1$s से</string>
+    <string name="feature_assets_ui_performance_methodology">रिटर्न की गणना कैसे होती है</string>
+    <string name="feature_assets_ui_performance_methodology_body">समय-भारित सकल रिटर्न: हर अवधि का बदलाव, योगदान और निकासी को घटाकर, चक्रवृद्धि रूप में। योगदान और निकासी को कभी लाभ या हानि नहीं गिना जाता।</string>
 </resources>

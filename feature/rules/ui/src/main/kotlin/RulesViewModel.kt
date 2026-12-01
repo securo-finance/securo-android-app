@@ -176,6 +176,11 @@ internal class RulesViewModel @Inject constructor(
             .also { if (it is RulesResult.Success) say(RulesMessage.Applied(it.value)) }
     }
 
+    fun scanForTransfers() = work {
+        repository.scanForTransfers()
+            .also { if (it is RulesResult.Success) say(RulesMessage.TransfersLinked(it.value)) }
+    }
+
     /** Saves the rules export where the user chose ([uri], from the system picker). */
     fun export(uri: String) = work {
         repository.export().also { result ->

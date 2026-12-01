@@ -93,4 +93,13 @@
     <string name="feature_goals_ui_icon_smartphone">Смартфон</string>
     <string name="feature_goals_ui_icon_dumbbell">Гантель</string>
     <string name="feature_goals_ui_icon_paw_print">Слід лапи</string>
+    <string name="feature_goals_ui_chart_title">Історія та прогноз</string>
+    <string name="feature_goals_ui_chart_failed">Не вдалося завантажити історію. Прогноз ґрунтується на поточній сумі цілі.</string>
+    <string name="feature_goals_ui_chart_hidden">Графік приховано в режимі конфіденційності</string>
+    <string name="feature_goals_ui_chart_description">Історія та прогноз цілі %1$s у %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Сума в минулому</string>
+    <string name="feature_goals_ui_chart_projected">Прогноз</string>
+    <string name="feature_goals_ui_chart_current">Поточна сума</string>
+    <string name="feature_goals_ui_chart_note_missing">За цей період немає придатної історії.</string>
+    <string name="feature_goals_ui_chart_note_currency">Історія недоступна у валюті цієї цілі. Прогноз ґрунтується на поточній сумі цілі; курс обміну не припускається.</string>
 </resources>

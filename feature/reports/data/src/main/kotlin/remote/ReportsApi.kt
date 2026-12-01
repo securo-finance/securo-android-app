@@ -23,6 +23,20 @@ internal interface ReportsApi {
     ): ReportDto
 
     /** `backend/app/api/collections.py`. */
+    /** Securo 0.21: the plugins installed in the workspace, with the reports they add (404 while plugins are off). */
+    @GET("api/plugins")
+    suspend fun installedPlugins(): List<InstalledPluginDto>
+
+    @GET("api/reports/plugins/{owner}/{name}/{key}")
+    suspend fun pluginReport(
+        @Path("owner") owner: String,
+        @Path("name") name: String,
+        @Path("key") key: String,
+        @Query("start_date") start: String,
+        @Query("end_date") end: String,
+        @Query("account_ids") accountIds: List<String>?,
+    ): PluginReportDto
+
     @GET("api/collections")
     suspend fun collections(): List<CollectionDto>
 

@@ -115,4 +115,10 @@
     <string name="feature_reports_ui_filter_closed">Zatvorené účty</string>
     <string name="feature_reports_ui_filter_net_worth_note">Čisté imanie započíta len majetok, ktorý je v portfóliu vybranej kolekcie. Pri výbere jednotlivých účtov sa majetok nezapočíta.</string>
     <string name="feature_reports_ui_filter_empty">Táto kolekcia obsahuje len portfóliá, takže niečo zobrazí len Čisté imanie.</string>
+    <string name="feature_reports_ui_plugin_reports">Prehľady z doplnkov</string>
+    <string name="feature_reports_ui_plugin_reports_body">Prehľady, ktoré pridávajú doplnky vášho servera.</string>
+    <string name="feature_reports_ui_plugin_block_web">Táto časť prehľadu sa zobrazuje v Securo na webe.</string>
+    <string name="feature_reports_ui_plugin_none_installed">Žiadny doplnok na vašom serveri nepridáva prehľad.</string>
+    <string name="feature_reports_ui_plugin_empty">Tento prehľad nemá za toto obdobie žiadne údaje.</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
 </resources>

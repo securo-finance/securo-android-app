@@ -93,4 +93,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartfón</string>
     <string name="feature_goals_ui_icon_dumbbell">Činka</string>
     <string name="feature_goals_ui_icon_paw_print">Labka</string>
+    <string name="feature_goals_ui_chart_title">História a projekcia</string>
+    <string name="feature_goals_ui_chart_failed">Históriu sa nepodarilo načítať. Predpoveď vychádza z aktuálnej sumy cieľa.</string>
+    <string name="feature_goals_ui_chart_hidden">Graf je v režime súkromia skrytý</string>
+    <string name="feature_goals_ui_chart_description">História a projekcia cieľa %1$s v %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Historická suma</string>
+    <string name="feature_goals_ui_chart_projected">Projekcia</string>
+    <string name="feature_goals_ui_chart_current">Aktuálna suma</string>
+    <string name="feature_goals_ui_chart_note_missing">Pre toto obdobie nie je k dispozícii použiteľná história.</string>
+    <string name="feature_goals_ui_chart_note_currency">História nie je dostupná v mene tohto cieľa. Predpoveď vychádza z aktuálnej sumy cieľa; žiadny výmenný kurz sa nepredpokladá.</string>
 </resources>

@@ -394,4 +394,11 @@
     <string name="feature_rules_ui_error_too_large">השרת שלח קובץ גדול יותר ממה שהאפליקציה מקבלת.</string>
     <string name="feature_rules_ui_export_plaintext_warning">הקובץ הזה נשמר ללא הצפנה. כל מי שיכול לפתוח אותו יראה את הכללים שלך.</string>
     <string name="feature_rules_ui_field_provider_category">קטגוריית הבנק</string>
+    <string name="feature_rules_ui_scan_transfers">סריקת העברות</string>
+    <string name="feature_rules_ui_scan_transfers_none">לא נמצאו זוגות העברות חדשים</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">נוצר %1$d זוג העברות</item>
+        <item quantity="two">נוצרו %1$d זוגות העברות</item>
+        <item quantity="other">נוצרו %1$d זוגות העברות</item>
+    </plurals>
 </resources>

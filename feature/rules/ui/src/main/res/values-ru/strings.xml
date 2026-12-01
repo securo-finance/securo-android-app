@@ -412,4 +412,12 @@
     <string name="feature_rules_ui_error_too_large">Сервер прислал файл больше, чем принимает приложение.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Этот файл сохраняется без шифрования. Любой, кто сможет его открыть, увидит ваши правила.</string>
     <string name="feature_rules_ui_field_provider_category">Категория банка</string>
+    <string name="feature_rules_ui_scan_transfers">Найти переводы</string>
+    <string name="feature_rules_ui_scan_transfers_none">Новых пар переводов не найдено</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">Создана %1$d пара переводов</item>
+        <item quantity="few">Создано %1$d пары переводов</item>
+        <item quantity="many">Создано %1$d пар переводов</item>
+        <item quantity="other">Создано %1$d пары переводов</item>
+    </plurals>
 </resources>
