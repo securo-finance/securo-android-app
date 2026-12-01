@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -92,7 +91,8 @@ internal fun NotificationSettingsScreen(
                         modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
                     )
                 }
-                items(uiState.preferences, key = { it.kind.wireName }) { preference ->
+                items(count = uiState.preferences.size, key = { uiState.preferences[it].kind.wireName }) { index ->
+                    val preference = uiState.preferences[index]
                     PreferenceRow(preference, onToggle = { onToggle(preference.kind, it) })
                 }
             }
