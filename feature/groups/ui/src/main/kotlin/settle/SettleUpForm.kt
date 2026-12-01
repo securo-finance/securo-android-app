@@ -1,5 +1,6 @@
 package com.usesecuro.feature.groups.ui.settle
 
+import androidx.compose.runtime.LaunchedEffect
 import com.usesecuro.core.ui.form.SaveButton
 import com.usesecuro.core.ui.form.AmountInput
 import com.usesecuro.core.ui.form.SecuroTextField
@@ -62,17 +63,16 @@ internal fun SettleUpForm(
     saving: Boolean,
     onSave: (SettlementDraft) -> Unit,
     modifier: Modifier = Modifier,
+    /** Whether anything differs from how the form opened, for the screen's discard guard. */
+    onEditedChange: (Boolean) -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
     var from by rememberSaveable { mutableStateOf(start.fromMemberId) }
     var to by rememberSaveable { mutableStateOf(start.toMemberId) }
     var amount by rememberSaveable { mutableStateOf(start.amount?.toFieldText().orEmpty()) }
     var currency by rememberSaveable { mutableStateOf(start.currency) }
-    var date by rememberSaveable {
-        mutableStateOf(
-            java.time.LocalDate.now().toKotlinLocalDate().toString()
-        )
-    }
+    val today = rememberSaveable { java.time.LocalDate.now().toKotlinLocalDate().toString() }
+    var date by rememberSaveable { mutableStateOf(today) }
     var notes by rememberSaveable { mutableStateOf("") }
     var record by rememberSaveable { mutableStateOf(false) }
     var accountId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -89,6 +89,10 @@ internal fun SettleUpForm(
     val valid =
         from != null && to != null && from != to && value != null && (!record || !youPay || accountId != null) &&
             (!linking || linked != null)
+    val edited = from != start.fromMemberId || to != start.toMemberId ||
+        amount != start.amount?.toFieldText().orEmpty() || currency != start.currency || date != today ||
+        notes.isNotEmpty() || record || accountId != null || link || linkedId != null
+    LaunchedEffect(edited) { onEditedChange(edited) }
     val members = group.members.map { DropdownOption(it.id, it.name) }
 
     Column(

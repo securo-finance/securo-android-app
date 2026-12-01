@@ -1,5 +1,10 @@
 package com.usesecuro.feature.groups.ui.settle
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.usesecuro.core.ui.form.DiscardChangesGuard
+import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -180,12 +185,16 @@ internal fun SettleUpScreen(
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
+    // Back with something typed asks first, instead of losing it.
+    var edited by rememberSaveable { mutableStateOf(false) }
+    val discard = rememberDiscardChangesState()
+    DiscardChangesGuard(discard, edited, onDiscard = onBack)
     Scaffold(
         modifier = modifier,
         topBar = {
             SecuroTopAppBar(
                 title = stringResource(R.string.feature_groups_ui_settle_up),
-                onBack = onBack
+                onBack = { discard.leave(edited, onBack) }
             )
         },
     ) { padding ->
@@ -219,6 +228,7 @@ internal fun SettleUpScreen(
                         linkable = uiState.linkable,
                         saving = uiState.isSaving,
                         onSave = onSave,
+                        onEditedChange = { edited = it },
                     )
                 }
             }
