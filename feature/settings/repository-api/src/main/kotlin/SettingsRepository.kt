@@ -165,6 +165,41 @@ interface SettingsRepository {
      */
     suspend fun exportAccountant(start: LocalDate, end: LocalDate, destination: OutputStream): SettingsResult<Unit>
 
+    // --- Securo 0.21's managed backups (`/api/backups`); online only ---
+
+    /** The schedule; `null` from servers before 0.21. */
+    suspend fun backupSchedule(): SettingsResult<BackupSchedule?>
+
+    /** Owner only (the server refuses others). */
+    suspend fun saveBackupSchedule(schedule: BackupSchedule): SettingsResult<BackupSchedule>
+
+    /** Newest first. */
+    suspend fun storedBackups(): SettingsResult<List<StoredBackup>>
+
+    suspend fun runBackup(content: BackupContent): SettingsResult<StoredBackup>
+
+    suspend fun previewStoredBackup(id: String): SettingsResult<BackupPreview>
+
+    /** Streams the stored zip into [destination]. */
+    suspend fun downloadStoredBackup(id: String, destination: OutputStream): SettingsResult<Unit>
+
+    /**
+     * Restores [content] of a stored backup: to a new workspace, or over the current one (owner
+     * only; Securo asks for [RESTORE_CONFIRMATION]). The local cache follows.
+     */
+    suspend fun restoreStoredBackup(id: String, content: BackupContent, mode: RestoreMode): SettingsResult<RestoreResult>
+
+    /** Reads a backup zip picked on the phone; [password] opens an encrypted one and is cleared after use. */
+    suspend fun previewBackupFile(file: ByteArray, fileName: String, password: CharArray?): SettingsResult<BackupPreview>
+
+    suspend fun restoreBackupFile(
+        file: ByteArray,
+        fileName: String,
+        content: BackupContent,
+        mode: RestoreMode,
+        password: CharArray?,
+    ): SettingsResult<RestoreResult>
+
     /**
      * Accepts the change of login address an administrator asked for. [email] is the address the
      * user was shown; the server refuses it ([SettingsError.REJECTED]) if the request was replaced

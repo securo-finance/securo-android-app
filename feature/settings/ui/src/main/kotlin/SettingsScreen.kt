@@ -62,6 +62,7 @@ internal fun SettingsRoute(
     onBack: (() -> Unit)? = null,
     onOpenWorkspaces: () -> Unit = {},
     onOpenTwoFactor: () -> Unit = {},
+    onOpenBackups: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
@@ -84,6 +85,7 @@ internal fun SettingsRoute(
         onOpenWorkspaces,
         workspace?.workspace,
         onOpenTwoFactor,
+        onOpenBackups,
         onOpenNotifications,
         onOpenAccountSecurity,
     )
@@ -104,6 +106,7 @@ internal fun SettingsScreen(
     onOpenWorkspaces: () -> Unit = {},
     workspace: Workspace? = null,
     onOpenTwoFactor: () -> Unit = {},
+    onOpenBackups: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
 ) {
@@ -314,11 +317,11 @@ internal fun SettingsScreen(
                 }
 
                 item { SectionTitle(R.string.feature_settings_ui_section_data) }
+                item { KeepDataRow(uiState.preferences.cacheRetentionMonths) { onAction(SettingsAction.SetCacheRetention(it)) } }
+                // Securo 0.21's managed backups; restoring needs the identity check, like the export.
                 item {
-                    KeepDataRow(uiState.preferences.cacheRetentionMonths) {
-                        onAction(
-                            SettingsAction.SetCacheRetention(it)
-                        )
+                    ActionRow(R.string.feature_settings_ui_backups_title, stringResource(R.string.feature_settings_ui_backups_row_summary)) {
+                        afterIdentityCheck(onOpenBackups)
                     }
                 }
                 item {

@@ -1,5 +1,12 @@
 package com.usesecuro.feature.settings.testing
 
+import com.usesecuro.feature.settings.repositoryapi.SettingsError
+import com.usesecuro.feature.settings.repositoryapi.StoredBackup
+import com.usesecuro.feature.settings.repositoryapi.RestoreResult
+import com.usesecuro.feature.settings.repositoryapi.RestoreMode
+import com.usesecuro.feature.settings.repositoryapi.BackupSchedule
+import com.usesecuro.feature.settings.repositoryapi.BackupPreview
+import com.usesecuro.feature.settings.repositoryapi.BackupContent
 import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.feature.settings.repositoryapi.AccessLogPage
@@ -157,4 +164,54 @@ class FakeSettingsRepository : SettingsRepository {
     override suspend fun clearCachedData() {
         cacheCleared++
     }
+
+    var backupScheduleResult: SettingsResult<BackupSchedule?> =
+        SettingsResult.Success(BackupSchedule(enabled = false, weekly = false, content = BackupContent.BOTH, keepLatest = 10, maxAgeDays = null))
+    val savedSchedules = mutableListOf<BackupSchedule>()
+    var backups = mutableListOf<StoredBackup>()
+    var nextBackupError: SettingsError? = null
+    var preview = BackupPreview(valid = true, exportedAtEpochMillis = 0, workspaceName = "Home", content = BackupContent.BOTH, counts = mapOf("accounts" to 2), warnings = emptyList())
+    val restores = mutableListOf<Triple<String, BackupContent, RestoreMode>>()
+
+    override suspend fun backupSchedule() = backupScheduleResult
+
+    override suspend fun saveBackupSchedule(schedule: BackupSchedule): SettingsResult<BackupSchedule> = backupResult {
+        savedSchedules += schedule
+        schedule
+    }
+
+    override suspend fun storedBackups(): SettingsResult<List<StoredBackup>> = backupResult { backups.toList() }
+
+    override suspend fun runBackup(content: BackupContent): SettingsResult<StoredBackup> = backupResult {
+        StoredBackup("b${backups.size + 1}", "backup.zip", 1024, 0, "Home", content, emptyMap()).also { backups.add(0, it) }
+    }
+
+    override suspend fun previewStoredBackup(id: String): SettingsResult<BackupPreview> = backupResult { preview }
+
+    override suspend fun downloadStoredBackup(id: String, destination: OutputStream): SettingsResult<Unit> = backupResult {
+        destination.write(id.toByteArray())
+    }
+
+    override suspend fun restoreStoredBackup(id: String, content: BackupContent, mode: RestoreMode): SettingsResult<RestoreResult> =
+        backupResult {
+            restores += Triple(id, content, mode)
+            RestoreResult("Home (restored)", mode, mapOf("accounts" to 2), emptyList())
+        }
+
+    override suspend fun previewBackupFile(file: ByteArray, fileName: String, password: CharArray?): SettingsResult<BackupPreview> =
+        backupResult { preview }
+
+    override suspend fun restoreBackupFile(
+        file: ByteArray,
+        fileName: String,
+        content: BackupContent,
+        mode: RestoreMode,
+        password: CharArray?,
+    ): SettingsResult<RestoreResult> = backupResult {
+        restores += Triple(fileName, content, mode)
+        RestoreResult("Home (restored)", mode, mapOf("accounts" to 2), emptyList())
+    }
+
+    private inline fun <T> backupResult(block: () -> T): SettingsResult<T> =
+        nextBackupError?.let { error -> nextBackupError = null; SettingsResult.Failure(error) } ?: SettingsResult.Success(block())
 }
