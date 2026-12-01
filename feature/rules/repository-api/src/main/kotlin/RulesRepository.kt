@@ -192,6 +192,12 @@ interface RulesRepository {
     /** "Reset and reapply": runs every active rule over every transaction; the number changed. */
     suspend fun applyAll(): RulesResult<Int>
 
+    /**
+     * "Scan for transfers": links the transfer pairs the transfer rules are sure about across all
+     * existing transactions; the number of pairs linked.
+     */
+    suspend fun scanForTransfers(): RulesResult<Int>
+
     /** The web's export file (`securo-categorization-rules.json`). */
     suspend fun export(): RulesResult<ByteArray>
 

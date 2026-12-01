@@ -376,4 +376,10 @@
     <string name="feature_rules_ui_error_too_large">De server stuurde een bestand dat groter is dan de app accepteert.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Dit bestand wordt onversleuteld opgeslagen. Iedereen die het kan openen, ziet je regels.</string>
     <string name="feature_rules_ui_field_provider_category">Bankcategorie</string>
+    <string name="feature_rules_ui_scan_transfers">Overdrachten zoeken</string>
+    <string name="feature_rules_ui_scan_transfers_none">Geen nieuwe overdrachtsparen gevonden</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d overdrachtspaar aangemaakt</item>
+        <item quantity="other">%1$d overdrachtsparen aangemaakt</item>
+    </plurals>
 </resources>

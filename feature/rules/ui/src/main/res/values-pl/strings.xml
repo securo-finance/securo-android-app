@@ -412,4 +412,12 @@
     <string name="feature_rules_ui_error_too_large">Serwer przesłał plik większy, niż akceptuje aplikacja.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Ten plik jest zapisywany bez szyfrowania. Każdy, kto może go otworzyć, zobaczy Twoje reguły.</string>
     <string name="feature_rules_ui_field_provider_category">Kategoria banku</string>
+    <string name="feature_rules_ui_scan_transfers">Szukaj transferów</string>
+    <string name="feature_rules_ui_scan_transfers_none">Nie znaleziono nowych par transferów</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">Utworzono %1$d parę transferów</item>
+        <item quantity="few">Utworzono %1$d pary transferów</item>
+        <item quantity="many">Utworzono %1$d par transferów</item>
+        <item quantity="other">Utworzono %1$d pary transferów</item>
+    </plurals>
 </resources>
