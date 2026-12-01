@@ -186,7 +186,7 @@
     <string name="core_ui_discard_confirm">Απόρριψη</string>
     <string name="core_ui_discard_keep">Συνέχεια επεξεργασίας</string>
     <string name="core_ui_as_of_today">Έως σήμερα</string>
-    <string name="core_ui_vs_last_month">σε σχέση με τον προηγούμενο μήνα</string>
+    <string name="core_ui_vs_last_month">έναντι προηγ. μήνα</string>
     <string name="core_ui_icon_emoji">Emoji</string>
     <string name="core_ui_icon_mode_icons">Εικονίδια</string>
     <string name="core_ui_icon_search_emoji">Αναζήτηση emoji</string>

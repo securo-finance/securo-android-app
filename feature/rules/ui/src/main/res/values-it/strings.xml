@@ -394,4 +394,10 @@
     <string name="feature_rules_ui_error_too_large">Il server ha inviato un file più grande di quanto l\'app accetti.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Questo file viene salvato senza cifratura. Chiunque possa aprirlo vedrà le tue regole.</string>
     <string name="feature_rules_ui_field_provider_category">Categoria della banca</string>
+    <string name="feature_rules_ui_scan_transfers">Cerca trasferimenti</string>
+    <string name="feature_rules_ui_scan_transfers_none">Nessuna nuova coppia di trasferimenti trovata</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">%1$d coppia di trasferimenti creata</item>
+        <item quantity="other">%1$d coppie di trasferimenti create</item>
+    </plurals>
 </resources>

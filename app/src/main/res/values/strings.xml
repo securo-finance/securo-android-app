@@ -39,4 +39,8 @@
     <string name="app_hub_invoices">Invoices</string>
     <string name="app_hub_invoices_body">Bill clients, track what\'s owed and bills to pay</string>
     <string name="app_accounts_hub_search">Search transactions</string>
+    <string name="app_email_change_title">Change of email address</string>
+    <string name="app_email_change_body">An administrator asked to change the address on your account to %1$s. Until you confirm, your account keeps its current address.</string>
+    <string name="app_email_change_review">Review</string>
+    <string name="app_email_change_later">Later</string>
 </resources>

@@ -2,6 +2,7 @@ package com.usesecuro.feature.settings.testing
 
 import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
+import com.usesecuro.feature.settings.repositoryapi.AccessLogPage
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.repositoryapi.TwoFactorSetup
@@ -65,6 +66,31 @@ class FakeSettingsRepository : SettingsRepository {
         preferences.update { it.copy(budgetNotifications = enabled) }
 
     override suspend fun signedInUser() = nextUserResult
+
+    var nextAcceptResult: SettingsResult<Unit> = SettingsResult.Success(Unit)
+    var nextDeclineResult: SettingsResult<Unit> = SettingsResult.Success(Unit)
+    val acceptedEmails = mutableListOf<String>()
+    var declined = 0
+        private set
+
+    override suspend fun acceptEmailChange(email: String): SettingsResult<Unit> {
+        acceptedEmails += email
+        return nextAcceptResult
+    }
+
+    override suspend fun declineEmailChange(): SettingsResult<Unit> {
+        declined++
+        return nextDeclineResult
+    }
+
+    /** Pages by number (from 1); a missing page is an empty one. */
+    var accessLogPages: Map<Int, SettingsResult<AccessLogPage?>> = mapOf(1 to SettingsResult.Success(AccessLogPage(emptyList(), 0)))
+    val requestedLogPages = mutableListOf<Int>()
+
+    override suspend fun accessLog(page: Int): SettingsResult<AccessLogPage?> {
+        requestedLogPages += page
+        return accessLogPages[page] ?: SettingsResult.Success(AccessLogPage(emptyList(), 0))
+    }
 
     val primaryCurrencies = mutableListOf<String>()
     var nextCurrencyResult: SettingsResult<Unit> = SettingsResult.Success(Unit)

@@ -30,3 +30,7 @@ data object AddTradeKey : NavKey
 /** Opens a holding's buy or sell form: a new one when [tradeId] is `null`. */
 @Serializable
 data class TradeEditorKey(val assetId: String, val tradeId: String? = null) : NavKey
+
+/** Securo 0.23: find an index, ETF, stock or crypto to compare the portfolio with. */
+@Serializable
+data object BenchmarkSearchKey : NavKey

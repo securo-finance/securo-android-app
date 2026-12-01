@@ -254,6 +254,12 @@ internal fun messageText(message: RulesMessage): String = when (message) {
         message.count
     )
 
+    is RulesMessage.TransfersLinked -> if (message.pairs == 0) {
+        stringResource(R.string.feature_rules_ui_scan_transfers_none)
+    } else {
+        pluralStringResource(R.plurals.feature_rules_ui_scan_transfers_found, message.pairs, message.pairs)
+    }
+
     is RulesMessage.Applied -> pluralStringResource(
         R.plurals.feature_rules_ui_applied,
         message.count,

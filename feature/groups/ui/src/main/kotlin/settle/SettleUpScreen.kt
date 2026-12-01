@@ -30,6 +30,7 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.account.AccountOption
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
+import com.usesecuro.feature.transactions.repositoryapi.TransactionsRepository
 import com.usesecuro.feature.groups.navigation.SettleUpKey
 import com.usesecuro.feature.groups.repositoryapi.GroupsError
 import com.usesecuro.feature.groups.repositoryapi.GroupsRepository
@@ -55,6 +56,8 @@ internal data class SettleUpUiState(
     val currencies: List<String> = emptyList(),
     /** Your open accounts, to record a settlement you pay as a transaction. */
     val accounts: List<AccountOption> = emptyList(),
+    /** Transactions on the phone a settlement can be linked to, newest first. */
+    val linkable: List<LinkableTransaction> = emptyList(),
     val isSaving: Boolean = false,
     val isDone: Boolean = false,
     val error: GroupsError? = null,
@@ -68,6 +71,7 @@ internal class SettleUpViewModel @AssistedInject constructor(
     @Assisted private val groupId: String,
     private val repository: GroupsRepository,
     accountsRepository: AccountsRepository,
+    transactionsRepository: TransactionsRepository,
     private val events: GroupEvents,
 ) : ViewModel() {
 
@@ -81,11 +85,13 @@ internal class SettleUpViewModel @AssistedInject constructor(
     val uiState: StateFlow<SettleUpUiState> = combine(
         repository.observeGroup(groupId),
         accountsRepository.observeAccounts(),
+        transactionsRepository.observeAll(),
         status,
-    ) { group, accounts, status ->
+    ) { group, accounts, transactions, status ->
         status.copy(
             isLoading = false,
             group = group,
+            linkable = transactions.toLinkable(),
             currencies = (listOfNotNull(group?.defaultCurrency?.value) + status.currencies).distinct(),
             accounts = accounts.filter { !it.isClosed }.sortedBy { it.name.lowercase() }
                 .map {
@@ -210,6 +216,7 @@ internal fun SettleUpScreen(
                         start = start,
                         currencies = uiState.currencies,
                         accounts = uiState.accounts,
+                        linkable = uiState.linkable,
                         saving = uiState.isSaving,
                         onSave = onSave,
                     )

@@ -1,5 +1,8 @@
 package com.usesecuro.feature.reports.testing
 
+import com.usesecuro.feature.reports.repositoryapi.PluginReportResult
+import com.usesecuro.feature.reports.repositoryapi.PluginReportPeriod
+import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
 import kotlinx.datetime.LocalDate
 import com.usesecuro.feature.reports.repositoryapi.StatementResult
 import kotlinx.coroutines.CompletableDeferred
@@ -47,5 +50,17 @@ class FakeReportsRepository : ReportsRepository {
             reports.value = reports.value + (query to it)
         }
         return error
+    }
+
+    /** The installed plugins' reports, and each one's answer by key. */
+    var pluginReports: List<PluginReportInfo> = emptyList()
+    val pluginResults = mutableMapOf<String, PluginReportResult>()
+    val pluginPeriods = mutableListOf<PluginReportPeriod>()
+
+    override suspend fun pluginReports(language: String): List<PluginReportInfo> = pluginReports
+
+    override suspend fun pluginReport(info: PluginReportInfo, period: PluginReportPeriod): PluginReportResult {
+        pluginPeriods += period
+        return pluginResults[info.key] ?: PluginReportResult.Failure(ReportsError.NOT_AVAILABLE)
     }
 }

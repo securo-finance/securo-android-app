@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
 import com.usesecuro.feature.transactions.navigation.LoanPaymentKey
+import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.feature.transactions.ui.loan.LoanPaymentRoute
 import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
@@ -55,6 +56,14 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
                 )
             )
         }, onBack = back, onCreateRule = createRule)
+    }
+    entry<FlaggedTransactionsKey> {
+        TransactionSearchRoute(
+            onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
+            onBack = back,
+            onCreateRule = createRule,
+            flaggedOnly = true,
+        )
     }
     entry<TransactionEditorKey> { key ->
         TransactionEditorRoute(

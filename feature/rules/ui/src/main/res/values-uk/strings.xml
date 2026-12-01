@@ -412,4 +412,12 @@
     <string name="feature_rules_ui_error_too_large">Сервер надіслав файл, більший, ніж приймає застосунок.</string>
     <string name="feature_rules_ui_export_plaintext_warning">Цей файл зберігається без шифрування. Будь-хто, хто зможе його відкрити, побачить ваші правила.</string>
     <string name="feature_rules_ui_field_provider_category">Категорія банку</string>
+    <string name="feature_rules_ui_scan_transfers">Знайти перекази</string>
+    <string name="feature_rules_ui_scan_transfers_none">Нових пар переказів не знайдено</string>
+    <plurals name="feature_rules_ui_scan_transfers_found">
+        <item quantity="one">Створено %1$d пару переказів</item>
+        <item quantity="few">Створено %1$d пари переказів</item>
+        <item quantity="many">Створено %1$d пар переказів</item>
+        <item quantity="other">Створено %1$d пари переказів</item>
+    </plurals>
 </resources>

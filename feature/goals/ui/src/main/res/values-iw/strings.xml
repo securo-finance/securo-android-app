@@ -91,4 +91,13 @@
     <string name="feature_goals_ui_icon_smartphone">סמארטפון</string>
     <string name="feature_goals_ui_icon_dumbbell">משקולת</string>
     <string name="feature_goals_ui_icon_paw_print">טביעת כף רגל</string>
+    <string name="feature_goals_ui_chart_title">היסטוריה ותחזית</string>
+    <string name="feature_goals_ui_chart_failed">לא ניתן לטעון את ההיסטוריה. התחזית מבוססת על הסכום הנוכחי של היעד.</string>
+    <string name="feature_goals_ui_chart_hidden">התרשים מוסתר במצב פרטיות</string>
+    <string name="feature_goals_ui_chart_description">היסטוריה ותחזית של %1$s ב-%2$s</string>
+    <string name="feature_goals_ui_chart_actual">סכום היסטורי</string>
+    <string name="feature_goals_ui_chart_projected">תחזית</string>
+    <string name="feature_goals_ui_chart_current">סכום נוכחי</string>
+    <string name="feature_goals_ui_chart_note_missing">לא נמצאה היסטוריה שמישה לתקופה הזו.</string>
+    <string name="feature_goals_ui_chart_note_currency">אין היסטוריה במטבע של היעד הזה. התחזית מבוססת על הסכום הנוכחי של היעד; לא מניחים שער חליפין.</string>
 </resources>

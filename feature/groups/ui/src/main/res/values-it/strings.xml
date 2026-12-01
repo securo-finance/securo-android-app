@@ -87,4 +87,8 @@
     <string name="feature_groups_ui_error_read_only">Il tuo ruolo non può modificare i gruppi.</string>
     <string name="feature_groups_ui_error_server">Il tuo server non è riuscito a salvare la modifica. Riprova più tardi.</string>
     <string name="feature_groups_ui_settle_needs_self">Per saldare con qualcuno, prima indica chi sei in Membri con «Sono io».</string>
+    <string name="feature_groups_ui_link_existing">Collega una transazione esistente</string>
+    <string name="feature_groups_ui_link_transaction">Transazione</string>
+    <string name="feature_groups_ui_link_hint">Solo la parte di un accredito non ancora rimborsata può essere collegata.</string>
+    <string name="feature_groups_ui_link_none">Nessuna transazione corrispondente su questo telefono, in questa valuta.</string>
 </resources>

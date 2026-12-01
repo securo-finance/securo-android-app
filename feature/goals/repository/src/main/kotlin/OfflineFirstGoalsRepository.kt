@@ -1,5 +1,7 @@
 package com.usesecuro.feature.goals.repository
 
+import com.usesecuro.feature.goals.repositoryapi.GoalHistory
+import com.usesecuro.feature.goals.data.remote.HistorySource
 import com.usesecuro.core.syncapi.SyncStatus
 import com.usesecuro.core.common.unit.RATIO_SCALE
 import com.usesecuro.core.model.CurrencyCode
@@ -122,6 +124,12 @@ internal class OfflineFirstGoalsRepository @Inject constructor(
             syncRequester.requestSync()
         }
     }
+
+    override suspend fun history(goal: Goal, today: LocalDate): GoalsResult<GoalHistory> =
+        remote.history(
+            HistorySource(goal.id, goal.tracking, goal.accountId, goal.assetId, goal.assetGroupId, goal.target.currency.value),
+            today,
+        )
 
     override suspend fun discardLocalChanges(id: String) {
         val row = dao.get(id) ?: return

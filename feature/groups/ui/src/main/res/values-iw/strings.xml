@@ -87,4 +87,8 @@
     <string name="feature_groups_ui_error_read_only">התפקיד שלך לא מאפשר לשנות קבוצות.</string>
     <string name="feature_groups_ui_error_server">השרת לא הצליח לשמור את השינוי. נסו שוב מאוחר יותר.</string>
     <string name="feature_groups_ui_settle_needs_self">כדי לסגור חשבון עם מישהו, קודם סמנו את עצמכם בחברים עם „זה אני”.</string>
+    <string name="feature_groups_ui_link_existing">קישור תנועה קיימת</string>
+    <string name="feature_groups_ui_link_transaction">תנועה</string>
+    <string name="feature_groups_ui_link_hint">אפשר לקשר רק את החלק של הזכות שעוד לא הוחזר.</string>
+    <string name="feature_groups_ui_link_none">אין בטלפון הזה תנועות מתאימות במטבע הזה.</string>
 </resources>

@@ -89,4 +89,13 @@
     <string name="feature_goals_ui_icon_smartphone">Smartphone</string>
     <string name="feature_goals_ui_icon_dumbbell">Halter</string>
     <string name="feature_goals_ui_icon_paw_print">Pootafdruk</string>
+    <string name="feature_goals_ui_chart_title">Geschiedenis en prognose</string>
+    <string name="feature_goals_ui_chart_failed">De geschiedenis kon niet worden geladen. De prognose gebruikt het huidige bedrag van het doel.</string>
+    <string name="feature_goals_ui_chart_hidden">Grafiek verborgen in privacymodus</string>
+    <string name="feature_goals_ui_chart_description">Geschiedenis en prognose van %1$s in %2$s</string>
+    <string name="feature_goals_ui_chart_actual">Historisch bedrag</string>
+    <string name="feature_goals_ui_chart_projected">Prognose</string>
+    <string name="feature_goals_ui_chart_current">Huidig bedrag</string>
+    <string name="feature_goals_ui_chart_note_missing">Geen bruikbare geschiedenis voor deze periode.</string>
+    <string name="feature_goals_ui_chart_note_currency">Geen geschiedenis in de valuta van dit doel. De prognose gebruikt het huidige bedrag van het doel; er wordt geen wisselkoers aangenomen.</string>
 </resources>

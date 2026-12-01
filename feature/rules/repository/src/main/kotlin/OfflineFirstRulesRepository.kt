@@ -134,6 +134,11 @@ internal class OfflineFirstRulesRepository @Inject constructor(
         if (result is RulesResult.Success && result.value > 0) syncRequester.requestSync()
     }
 
+    override suspend fun scanForTransfers(): RulesResult<Int> = remote.scanForTransfers().also { result ->
+        // The linked transactions changed on the server.
+        if (result is RulesResult.Success && result.value > 0) syncRequester.requestSync()
+    }
+
     override suspend fun export(): RulesResult<ByteArray> = remote.export()
 
     override fun inspectImport(file: ByteArray): RulesResult<Int> =

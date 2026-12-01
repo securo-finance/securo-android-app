@@ -37,6 +37,10 @@ internal interface RulesApi {
     @POST("api/rules/apply-all")
     suspend fun applyAll(): AppliedDto
 
+    /** Links the transfer pairs the workspace's transfer rules are sure about, over all its history. */
+    @POST("api/connections/transfers/detect")
+    suspend fun detectTransfers(): TransferScanDto
+
     @GET("api/rules/export")
     suspend fun export(): ResponseBody
 
@@ -87,6 +91,9 @@ data class RulePreviewDto(
 
 @Serializable
 data class AppliedDto(val applied: Int = 0)
+
+@Serializable
+data class TransferScanDto(@SerialName("pairs_created") val pairsCreated: Int = 0)
 
 @Serializable
 data class ImportResultDto(val imported: Int = 0, val skipped: Int = 0, val overwritten: Int = 0)
