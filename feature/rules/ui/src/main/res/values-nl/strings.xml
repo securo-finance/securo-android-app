@@ -382,4 +382,9 @@
         <item quantity="one">%1$d overdrachtspaar aangemaakt</item>
         <item quantity="other">%1$d overdrachtsparen aangemaakt</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Begunstigden die al in andere regels worden gebruikt, zijn verborgen.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Alle begunstigden worden al in andere regels gebruikt.</string>
+    <string name="feature_rules_ui_payees_showing_all">Begunstigden die al in andere regels worden gebruikt, worden ook weergegeven.</string>
+    <string name="feature_rules_ui_payees_show_all">Alles tonen</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Toegewezen verbergen</string>
 </resources>

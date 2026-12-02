@@ -90,6 +90,7 @@ internal data class RuleEditorUiState(
     val form: RuleForm = RuleForm(),
     val categories: List<CategoryOption> = emptyList(),
     val payees: List<DropdownOption> = emptyList(),
+    val assignedPayeeIds: Set<String> = emptySet(), // Payees other rules' conditions use (Securo 0.24 hides them).
     val accounts: List<AccountOption> = emptyList(),
     val preview: PreviewState = PreviewState(),
     val isSaving: Boolean = false,
@@ -181,6 +182,7 @@ internal class RuleEditorViewModel @AssistedInject constructor(
                     alreadyMatches = alreadyMatches,
                     categories = categories,
                     payees = payees,
+                    assignedPayeeIds = assignedConditionPayeeIds(repository.observeRules().first(), rule),
                     accounts = accounts,
                 )
             }

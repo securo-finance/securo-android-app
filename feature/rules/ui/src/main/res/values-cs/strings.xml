@@ -420,4 +420,9 @@
         <item quantity="many">Vytvořeno %1$d páru převodů</item>
         <item quantity="other">Vytvořeno %1$d párů převodů</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Příjemci již použití v jiných pravidlech jsou skryti.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Všichni příjemci jsou již použiti v jiných pravidlech.</string>
+    <string name="feature_rules_ui_payees_showing_all">Zobrazují se i příjemci již použití v jiných pravidlech.</string>
+    <string name="feature_rules_ui_payees_show_all">Zobrazit vše</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Skrýt přiřazené</string>
 </resources>

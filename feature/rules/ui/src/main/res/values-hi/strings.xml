@@ -382,4 +382,9 @@
         <item quantity="one">%1$d ट्रांसफ़र जोड़ा बनाया गया</item>
         <item quantity="other">%1$d ट्रांसफ़र जोड़े बनाए गए</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">अन्य नियमों में पहले से उपयोग किए गए प्राप्तकर्ता छिपाए गए हैं।</string>
+    <string name="feature_rules_ui_payees_all_assigned">सभी प्राप्तकर्ता पहले से ही अन्य नियमों में उपयोग किए गए हैं।</string>
+    <string name="feature_rules_ui_payees_showing_all">अन्य नियमों में पहले से उपयोग किए गए प्राप्तकर्ता भी दिखाए जा रहे हैं।</string>
+    <string name="feature_rules_ui_payees_show_all">सभी दिखाएं</string>
+    <string name="feature_rules_ui_payees_hide_assigned">असाइन किए गए छिपाएं</string>
 </resources>
