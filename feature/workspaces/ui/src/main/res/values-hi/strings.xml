@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">सहेजा गया।</string>
     <string name="feature_workspaces_ui_document_ai_error">सहेजा नहीं जा सका। फिर प्रयास करें।</string>
     <string name="feature_workspaces_ui_document_ai_load_error">सेटिंग्स लोड नहीं हो सकीं।</string>
+    <string name="feature_workspaces_ui_invitation_hint">यह निमंत्रण केवल इसी पते के लिए है। व्यक्ति उसे स्वीकार करने के बाद जुड़ेगा।</string>
+    <string name="feature_workspaces_ui_send_invitation">निमंत्रण भेजें</string>
+    <string name="feature_workspaces_ui_invitation_sent">%1$s को निमंत्रण भेजा गया</string>
+    <string name="feature_workspaces_ui_invitation_link_title">निमंत्रण लिंक</string>
+    <string name="feature_workspaces_ui_invitation_link_body">यह सर्वर ईमेल नहीं भेज सकता। यह लिंक खुद %1$s को भेजें: यह एक बार काम करता है और 7 दिनों में समाप्त हो जाता है।</string>
+    <string name="feature_workspaces_ui_invitation_copy">लिंक कॉपी करें</string>
+    <string name="feature_workspaces_ui_invitation_share">हिस्सा</string>
+    <string name="feature_workspaces_ui_invitations_title">लंबित निमंत्रण</string>
+    <string name="feature_workspaces_ui_invitation_expires">%1$s को समाप्त</string>
+    <string name="feature_workspaces_ui_invitation_revoke">निमंत्रण रद्द करें</string>
+    <string name="feature_workspaces_ui_invitation_revoked">निमंत्रण रद्द किया गया</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">लिंक काम करना बंद कर देगा। आप %1$s को बाद में फिर से आमंत्रित कर सकते हैं।</string>
 </resources>

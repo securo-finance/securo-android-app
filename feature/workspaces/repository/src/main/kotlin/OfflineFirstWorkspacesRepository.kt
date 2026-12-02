@@ -21,7 +21,14 @@ import com.usesecuro.core.common.session.SessionDataCleaner
 import kotlinx.datetime.LocalDate
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.syncapi.SyncRequester
+import com.usesecuro.feature.workspaces.data.remote.InvitationDto
 import com.usesecuro.feature.workspaces.data.remote.MemberDto
+import com.usesecuro.feature.workspaces.repositoryapi.InviteResult
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceInvitation
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeParseException
 import com.usesecuro.feature.workspaces.data.remote.WorkspaceDto
 import com.usesecuro.feature.workspaces.data.remote.WorkspacesRemoteDataSource
 import com.usesecuro.feature.workspaces.repositoryapi.ActiveWorkspace
@@ -207,7 +214,13 @@ internal class OfflineFirstWorkspacesRepository @Inject constructor(
         return remote.members(id).map { list -> list.map { it.toModel(me) } }
     }
 
-    override suspend fun invite(id: String, email: String, role: WorkspaceRole) = remote.invite(id, email.trim(), role)
+    override suspend fun invite(id: String, email: String, role: WorkspaceRole): WorkspacesResult<InviteResult> =
+        remote.invite(id, email.trim(), role).map { sent -> sent?.let { InviteResult.Invited(it.toModel()) } ?: InviteResult.Added }
+
+    override suspend fun invitations(id: String): WorkspacesResult<List<WorkspaceInvitation>?> =
+        remote.invitations(id).map { list -> list?.map { it.toModel() }?.sortedBy { it.email.lowercase() } }
+
+    override suspend fun revokeInvitation(id: String, invitationId: String) = remote.revokeInvitation(id, invitationId)
 
     override suspend fun changeRole(id: String, userId: String, role: WorkspaceRole) = remote.changeRole(id, userId, role)
 
@@ -240,6 +253,25 @@ internal class OfflineFirstWorkspacesRepository @Inject constructor(
         cache.read()?.let { runCatching { json.decodeFromString(listSerializer, it) }.getOrNull() }
 
     private fun MemberDto.toModel(me: String?) = WorkspaceMember(userId, email, displayName, WorkspaceRole.from(role), userId == me)
+
+    private fun InvitationDto.toModel() = WorkspaceInvitation(
+        id = id,
+        email = email,
+        role = WorkspaceRole.from(role) ?: WorkspaceRole.EDITOR,
+        expiresAtEpochMillis = expiresAt?.toEpochMillis(),
+        link = link?.takeIf { it.isNotBlank() },
+    )
+}
+
+/** Securo's timestamps: with an offset, or naive UTC. */
+private fun String.toEpochMillis(): Long? = try {
+    OffsetDateTime.parse(this).toInstant().toEpochMilli()
+} catch (_: DateTimeParseException) {
+    try {
+        LocalDateTime.parse(this).toInstant(ZoneOffset.UTC).toEpochMilli()
+    } catch (_: DateTimeParseException) {
+        null
+    }
 }
 
 private inline fun <T, R> WorkspacesResult<T>.map(transform: (T) -> R): WorkspacesResult<R> = when (this) {

@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Αποθηκεύτηκε.</string>
     <string name="feature_workspaces_ui_document_ai_error">Η αποθήκευση απέτυχε. Δοκιμάστε ξανά.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Αδυναμία φόρτωσης των ρυθμίσεων.</string>
+    <string name="feature_workspaces_ui_invitation_hint">Η πρόσκληση ισχύει μόνο για αυτή τη διεύθυνση. Το άτομο μπαίνει μόλις την αποδεχτεί.</string>
+    <string name="feature_workspaces_ui_send_invitation">Αποστολή πρόσκλησης</string>
+    <string name="feature_workspaces_ui_invitation_sent">Η πρόσκληση στάλθηκε στο %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Σύνδεσμος πρόσκλησης</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Αυτός ο διακομιστής δεν μπορεί να στείλει email. Στείλτε εσείς αυτόν τον σύνδεσμο στο %1$s: λειτουργεί μία φορά και λήγει σε 7 ημέρες.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Αντιγραφή συνδέσμου</string>
+    <string name="feature_workspaces_ui_invitation_share">Μερίδιο</string>
+    <string name="feature_workspaces_ui_invitations_title">Εκκρεμείς προσκλήσεις</string>
+    <string name="feature_workspaces_ui_invitation_expires">Λήγει στις %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Ανάκληση πρόσκλησης</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Η πρόσκληση ανακλήθηκε</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">Ο σύνδεσμος θα σταματήσει να λειτουργεί. Μπορείτε να προσκαλέσετε ξανά τον/την %1$s αργότερα.</string>
 </resources>

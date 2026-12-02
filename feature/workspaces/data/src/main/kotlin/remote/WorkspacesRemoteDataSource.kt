@@ -44,9 +44,33 @@ class WorkspacesRemoteDataSource @Inject constructor(
 
     suspend fun members(id: String): WorkspacesResult<List<MemberDto>> = call { it.members(id) }
 
-    suspend fun invite(id: String, email: String, role: WorkspaceRole): WorkspacesResult<Unit> = call {
-        it.invite(id, InviteDto(email, role.wireName))
-        Unit
+    /**
+     * Invites [email] (Securo 0.24); `null` from an older server, which has no invitations and adds
+     * an existing account at once.
+     */
+    suspend fun invite(id: String, email: String, role: WorkspaceRole): WorkspacesResult<InvitationDto?> = call { api ->
+        val body = InviteDto(email, role.wireName)
+        try {
+            api.createInvitation(id, body)
+        } catch (exception: HttpException) {
+            if (!exception.isMissingRoute()) throw exception
+            api.invite(id, body)
+            null
+        }
+    }
+
+    /** Pending invitations; `null` from a server before 0.24, which has none. */
+    suspend fun invitations(id: String): WorkspacesResult<List<InvitationDto>?> = call { api ->
+        try {
+            api.invitations(id)
+        } catch (exception: HttpException) {
+            if (exception.isMissingRoute()) null else throw exception
+        }
+    }
+
+    suspend fun revokeInvitation(id: String, invitationId: String): WorkspacesResult<Unit> = call {
+        val response = it.revokeInvitation(id, invitationId)
+        if (!response.isSuccessful) throw HttpException(response)
     }
 
     suspend fun changeRole(id: String, userId: String, role: WorkspaceRole): WorkspacesResult<Unit> = call {
@@ -84,6 +108,22 @@ class WorkspacesRemoteDataSource @Inject constructor(
         }
     }
 
+    /**
+     * The server has no such route (a version before it): FastAPI's bare "Not Found", or a method the
+     * path doesn't take. Peeked, not read, so a real 404 ("Workspace not found") still says why.
+     */
+    private fun HttpException.isMissingRoute(): Boolean {
+        if (code() == HttpStatus.METHOD_NOT_ALLOWED) return true
+        if (code() != HttpStatus.NOT_FOUND) return false
+        val source = response()?.errorBody()?.source() ?: return false
+        return try {
+            source.request(MISSING_ROUTE_PEEK)
+            source.buffer.clone().readUtf8().contains(MISSING_ROUTE_DETAIL)
+        } catch (_: IOException) {
+            false
+        }
+    }
+
     private fun HttpException.toFailure(): WorkspacesResult.Failure {
         val detail = try {
             response()?.errorBody()?.string()?.let { json.decodeFromString(ErrorDto.serializer(), it).detail.sanitizedServerText() }
@@ -102,3 +142,9 @@ class WorkspacesRemoteDataSource @Inject constructor(
         return WorkspacesResult.Failure(error, message)
     }
 }
+
+/** FastAPI's `detail` for a path it has no route for. */
+private const val MISSING_ROUTE_DETAIL = "\"Not Found\""
+
+/** Enough of an error body to see its `detail`. */
+private const val MISSING_ROUTE_PEEK = 1_024L

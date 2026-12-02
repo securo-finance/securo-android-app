@@ -237,7 +237,9 @@ internal fun MembersHeader(
     count: Int,
     canManage: Boolean,
     onInvite: (String, WorkspaceRole) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The server sends invitations (Securo 0.24) instead of adding accounts at once. */
+    invites: Boolean = false,
 ) {
     var inviting by rememberSaveable { mutableStateOf(false) }
     Row(modifier.contentWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -255,6 +257,7 @@ internal fun MembersHeader(
     }
     if (inviting) {
         InviteDialog(
+            invites = invites,
             onInvite = { email, role ->
                 inviting = false
                 onInvite(email, role)
@@ -265,18 +268,25 @@ internal fun MembersHeader(
 }
 
 @Composable
-private fun InviteDialog(onInvite: (String, WorkspaceRole) -> Unit, onDismiss: () -> Unit) {
+private fun InviteDialog(invites: Boolean, onInvite: (String, WorkspaceRole) -> Unit, onDismiss: () -> Unit) {
     val dims = MaterialTheme.dims
     var email by rememberSaveable { mutableStateOf("") }
     var role by rememberSaveable { mutableStateOf(WorkspaceRole.EDITOR) }
     SecuroAlertDialog(
         title = stringResource(R.string.feature_workspaces_ui_add_member),
-        confirmText = stringResource(R.string.feature_workspaces_ui_invite),
+        confirmText = stringResource(if (invites) R.string.feature_workspaces_ui_send_invitation else R.string.feature_workspaces_ui_invite),
         confirmEnabled = email.contains('@'),
         onConfirm = { onInvite(email, role) },
         onDismiss = onDismiss,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+            if (invites) {
+                Text(
+                    stringResource(R.string.feature_workspaces_ui_invitation_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             SecuroTextField(
                 value = email,
                 onValueChange = { email = it },

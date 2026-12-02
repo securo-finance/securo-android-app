@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Salvato.</string>
     <string name="feature_workspaces_ui_document_ai_error">Salvataggio non riuscito. Riprova.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Impossibile caricare le impostazioni.</string>
+    <string name="feature_workspaces_ui_invitation_hint">L\'invito vale solo per questo indirizzo. La persona entra quando lo accetta.</string>
+    <string name="feature_workspaces_ui_send_invitation">Invia invito</string>
+    <string name="feature_workspaces_ui_invitation_sent">Invito inviato a %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Link di invito</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Questo server non può inviare email. Invia tu questo link a %1$s: funziona una volta e scade tra 7 giorni.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Copia link</string>
+    <string name="feature_workspaces_ui_invitation_share">Quota</string>
+    <string name="feature_workspaces_ui_invitations_title">Inviti in sospeso</string>
+    <string name="feature_workspaces_ui_invitation_expires">Scade il %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Revoca invito</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Invito revocato</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">Il link smetterà di funzionare. Potrai invitare di nuovo %1$s più tardi.</string>
 </resources>

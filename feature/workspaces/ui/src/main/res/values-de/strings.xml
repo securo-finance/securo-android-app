@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Gespeichert.</string>
     <string name="feature_workspaces_ui_document_ai_error">Speichern fehlgeschlagen. Versuche es erneut.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Einstellungen konnten nicht geladen werden.</string>
+    <string name="feature_workspaces_ui_invitation_hint">Die Einladung gilt nur für diese Adresse. Die Person tritt bei, sobald sie die Einladung annimmt.</string>
+    <string name="feature_workspaces_ui_send_invitation">Einladung senden</string>
+    <string name="feature_workspaces_ui_invitation_sent">Einladung an %1$s gesendet</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Einladungslink</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Dieser Server kann keine E-Mails senden. Schicke diesen Link selbst an %1$s: Er funktioniert einmal und läuft in 7 Tagen ab.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Link kopieren</string>
+    <string name="feature_workspaces_ui_invitation_share">Anteil</string>
+    <string name="feature_workspaces_ui_invitations_title">Offene Einladungen</string>
+    <string name="feature_workspaces_ui_invitation_expires">Läuft am %1$s ab</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Einladung zurückziehen</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Einladung zurückgezogen</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">Der Link funktioniert dann nicht mehr. Du kannst %1$s später erneut einladen.</string>
 </resources>

@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Uloženo.</string>
     <string name="feature_workspaces_ui_document_ai_error">Nepodařilo se uložit. Zkuste to znovu.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Nepodařilo se načíst nastavení.</string>
+    <string name="feature_workspaces_ui_invitation_hint">Pozvánka platí jen pro tuto adresu. Osoba se připojí, jakmile ji přijme.</string>
+    <string name="feature_workspaces_ui_send_invitation">Odeslat pozvánku</string>
+    <string name="feature_workspaces_ui_invitation_sent">Pozvánka odeslána na %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Odkaz na pozvánku</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Tento server neumí posílat e-maily. Pošlete tento odkaz na %1$s sami: funguje jednou a vyprší za 7 dní.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Kopírovat odkaz</string>
+    <string name="feature_workspaces_ui_invitation_share">Podíl</string>
+    <string name="feature_workspaces_ui_invitations_title">Čekající pozvánky</string>
+    <string name="feature_workspaces_ui_invitation_expires">Vyprší %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Zrušit pozvánku</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Pozvánka zrušena</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">Odkaz přestane fungovat. %1$s můžete později pozvat znovu.</string>
 </resources>

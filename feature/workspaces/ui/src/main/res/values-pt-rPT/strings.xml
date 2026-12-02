@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Guardado.</string>
     <string name="feature_workspaces_ui_document_ai_error">Não foi possível guardar. Tente novamente.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Não foi possível carregar as definições.</string>
+    <string name="feature_workspaces_ui_invitation_hint">O convite é válido apenas para este endereço. A pessoa entra depois de o aceitar.</string>
+    <string name="feature_workspaces_ui_send_invitation">Enviar convite</string>
+    <string name="feature_workspaces_ui_invitation_sent">Convite enviado para %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Ligação do convite</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Este servidor não envia e-mail. Envie esta ligação a %1$s: funciona uma vez e expira em 7 dias.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Copiar ligação</string>
+    <string name="feature_workspaces_ui_invitation_share">Parcela</string>
+    <string name="feature_workspaces_ui_invitations_title">Convites pendentes</string>
+    <string name="feature_workspaces_ui_invitation_expires">Expira a %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Cancelar convite</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Convite cancelado</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">A ligação deixa de funcionar. Pode convidar %1$s de novo mais tarde.</string>
 </resources>

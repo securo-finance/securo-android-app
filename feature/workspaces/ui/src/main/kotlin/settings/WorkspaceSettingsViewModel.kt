@@ -11,7 +11,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.usesecuro.feature.workspaces.repositoryapi.InviteResult
 import com.usesecuro.feature.workspaces.repositoryapi.Workspace
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceInvitation
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceDetails
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceMember
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceRole
@@ -24,6 +26,10 @@ internal data class WorkspaceSettingsUiState(
     val workspace: Workspace? = null,
     val stats: WorkspaceStats? = null,
     val members: List<WorkspaceMember> = emptyList(),
+    /** Pending invitations (Securo 0.24); `null` on an older server, which adds people at once. */
+    val invitations: List<WorkspaceInvitation>? = null,
+    /** An invitation whose link the owner passes on (the server can't send email): a dialog shows it. */
+    val linkToShare: WorkspaceInvitation? = null,
     /** The details being edited. */
     val form: WorkspaceDetails? = null,
     val isLoading: Boolean = true,
@@ -32,11 +38,22 @@ internal data class WorkspaceSettingsUiState(
     val message: WorkspacesError? = null,
     /** Details saved (snackbar). */
     val saved: Boolean = false,
+    /** A snackbar about an invitation: sent by email, or revoked. */
+    val invitationNotice: InvitationNotice? = null,
     /** Archived: the screen closes. */
     val archived: Boolean = false,
 ) {
     val canManage: Boolean get() = workspace?.role?.canManage == true
+
+    /** The server sends invitations (0.24+) instead of adding accounts at once. */
+    val invites: Boolean get() = invitations != null
     val hasChanges: Boolean get() = form != null && workspace != null && form != workspace.details()
+}
+
+internal sealed interface InvitationNotice {
+    data class Sent(val email: String) : InvitationNotice
+
+    data object Revoked : InvitationNotice
 }
 
 internal fun Workspace.details() = WorkspaceDetails(name, icon, color, defaultCurrency, locale)
@@ -64,8 +81,18 @@ internal class WorkspaceSettingsViewModel @AssistedInject constructor(
             }
             val stats = (repository.stats(workspaceId) as? WorkspacesResult.Success)?.value
             val members = (repository.members(workspaceId) as? WorkspacesResult.Success)?.value.orEmpty()
+            // Only those who manage the workspace see its invitations.
+            val invitations = if (workspace.role?.canManage == true) loadInvitations() else null
             _uiState.update {
-                it.copy(workspace = workspace, stats = stats, members = members, form = workspace.details(), isLoading = false, loadError = null)
+                it.copy(
+                    workspace = workspace,
+                    stats = stats,
+                    members = members,
+                    invitations = invitations,
+                    form = workspace.details(),
+                    isLoading = false,
+                    loadError = null,
+                )
             }
         }
     }
@@ -79,7 +106,28 @@ internal class WorkspaceSettingsViewModel @AssistedInject constructor(
         }
     }
 
-    fun invite(email: String, role: WorkspaceRole) = run({ repository.invite(workspaceId, email, role) }) { reloadMembers() }
+    fun invite(email: String, role: WorkspaceRole) = run({ repository.invite(workspaceId, email, role) }) { result ->
+        when (result) {
+            InviteResult.Added -> reloadMembers()
+            is InviteResult.Invited -> {
+                val invitation = result.invitation
+                _uiState.update {
+                    it.copy(
+                        invitations = loadInvitations() ?: it.invitations,
+                        // Without email, the owner passes the link on; otherwise the server sent it.
+                        linkToShare = invitation.takeIf { sent -> sent.link != null },
+                        invitationNotice = if (invitation.link == null) InvitationNotice.Sent(invitation.email) else null,
+                    )
+                }
+            }
+        }
+    }
+
+    fun revokeInvitation(invitationId: String) = run({ repository.revokeInvitation(workspaceId, invitationId) }) {
+        _uiState.update { it.copy(invitations = loadInvitations() ?: it.invitations, invitationNotice = InvitationNotice.Revoked) }
+    }
+
+    fun dismissLink() = _uiState.update { it.copy(linkToShare = null) }
 
     fun changeRole(userId: String, role: WorkspaceRole) = run({ repository.changeRole(workspaceId, userId, role) }) { reloadMembers() }
 
@@ -105,7 +153,11 @@ internal class WorkspaceSettingsViewModel @AssistedInject constructor(
         }
     }
 
-    fun dismissMessage() = _uiState.update { it.copy(message = null, saved = false) }
+    fun dismissMessage() = _uiState.update { it.copy(message = null, saved = false, invitationNotice = null) }
+
+    /** `null` from a server before 0.24, or when they can't be read now. */
+    private suspend fun loadInvitations(): List<WorkspaceInvitation>? =
+        (repository.invitations(workspaceId) as? WorkspacesResult.Success)?.value
 
     private suspend fun reloadMembers() {
         val members = (repository.members(workspaceId) as? WorkspacesResult.Success)?.value ?: return

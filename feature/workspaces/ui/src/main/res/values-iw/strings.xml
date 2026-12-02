@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">נשמר.</string>
     <string name="feature_workspaces_ui_document_ai_error">השמירה נכשלה. נסו שוב.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">לא ניתן לטעון את ההגדרות.</string>
+    <string name="feature_workspaces_ui_invitation_hint">ההזמנה מיועדת לכתובת הזו בלבד. האדם יצטרף אחרי שיאשר אותה.</string>
+    <string name="feature_workspaces_ui_send_invitation">שליחת הזמנה</string>
+    <string name="feature_workspaces_ui_invitation_sent">ההזמנה נשלחה אל %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">קישור ההזמנה</string>
+    <string name="feature_workspaces_ui_invitation_link_body">השרת הזה לא יכול לשלוח דוא\"ל. שלחו בעצמכם את הקישור אל %1$s: הוא עובד פעם אחת ותוקפו יפוג בעוד 7 ימים.</string>
+    <string name="feature_workspaces_ui_invitation_copy">העתקת קישור</string>
+    <string name="feature_workspaces_ui_invitation_share">חלק</string>
+    <string name="feature_workspaces_ui_invitations_title">הזמנות ממתינות</string>
+    <string name="feature_workspaces_ui_invitation_expires">יפוג ב-%1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">ביטול הזמנה</string>
+    <string name="feature_workspaces_ui_invitation_revoked">ההזמנה בוטלה</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">הקישור יפסיק לעבוד. אפשר להזמין שוב את %1$s מאוחר יותר.</string>
 </resources>

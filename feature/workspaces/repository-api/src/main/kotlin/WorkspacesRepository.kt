@@ -139,7 +139,14 @@ interface WorkspacesRepository {
 
     suspend fun members(id: String): WorkspacesResult<List<WorkspaceMember>>
 
-    suspend fun invite(id: String, email: String, role: WorkspaceRole): WorkspacesResult<Unit>
+    /** Securo 0.24 sends an invitation; an older server adds an existing account at once. */
+    suspend fun invite(id: String, email: String, role: WorkspaceRole): WorkspacesResult<InviteResult>
+
+    /** Pending invitations; `null` from a server before 0.24, which has none. */
+    suspend fun invitations(id: String): WorkspacesResult<List<WorkspaceInvitation>?>
+
+    /** The link stops working; the person can be invited again. */
+    suspend fun revokeInvitation(id: String, invitationId: String): WorkspacesResult<Unit>
 
     suspend fun changeRole(id: String, userId: String, role: WorkspaceRole): WorkspacesResult<Unit>
 
@@ -147,4 +154,23 @@ interface WorkspacesRepository {
 
     /** Hides it from the list and switcher; Securo keeps the data. */
     suspend fun archive(id: String): WorkspacesResult<Unit>
+}
+
+/** A pending invitation (Securo 0.24): the person joins the workspace when they accept it. */
+data class WorkspaceInvitation(
+    val id: String,
+    val email: String,
+    val role: WorkspaceRole,
+    val expiresAtEpochMillis: Long?,
+    /** Only when the server can't send email: the owner passes it on. Anyone holding it can join once. */
+    val link: String?,
+)
+
+/** What inviting someone did. */
+sealed interface InviteResult {
+    /** A server before 0.24 added the account at once. */
+    data object Added : InviteResult
+
+    /** Securo 0.24 invited them: emailed, or [WorkspaceInvitation.link] to pass on. */
+    data class Invited(val invitation: WorkspaceInvitation) : InviteResult
 }

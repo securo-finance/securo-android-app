@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Saved.</string>
     <string name="feature_workspaces_ui_document_ai_error">Couldn\'t save. Try again.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Couldn\'t load the settings.</string>
+    <string name="feature_workspaces_ui_invitation_hint">The invitation is for this address only. They join once they accept it.</string>
+    <string name="feature_workspaces_ui_send_invitation">Send invitation</string>
+    <string name="feature_workspaces_ui_invitation_sent">Invitation sent to %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Invitation link</string>
+    <string name="feature_workspaces_ui_invitation_link_body">This server can\'t send email. Send this link to %1$s yourself: it works once and expires in 7 days.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Copy link</string>
+    <string name="feature_workspaces_ui_invitation_share">Share</string>
+    <string name="feature_workspaces_ui_invitations_title">Pending invitations</string>
+    <string name="feature_workspaces_ui_invitation_expires">Expires %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Revoke invitation</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Invitation revoked</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">The link stops working. You can invite %1$s again later.</string>
 </resources>

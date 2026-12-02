@@ -64,6 +64,8 @@ internal fun WorkspaceSettingsRoute(
                 viewModel.save()
             },
             onInvite = viewModel::invite,
+            onRevokeInvitation = viewModel::revokeInvitation,
+            onDismissLink = viewModel::dismissLink,
             onChangeRole = viewModel::changeRole,
             onRemoveMember = viewModel::removeMember,
             onArchive = viewModel::archive,
@@ -80,6 +82,8 @@ internal data class WorkspaceSettingsActions(
     val onEdit: (WorkspaceDetails) -> Unit = {},
     val onSave: () -> Unit = {},
     val onInvite: (String, WorkspaceRole) -> Unit = { _, _ -> },
+    val onRevokeInvitation: (String) -> Unit = {},
+    val onDismissLink: () -> Unit = {},
     val onChangeRole: (String, WorkspaceRole) -> Unit = { _, _ -> },
     val onRemoveMember: (String) -> Unit = {},
     val onArchive: () -> Unit = {},
@@ -98,6 +102,12 @@ internal fun WorkspaceSettingsScreen(
     val dims = MaterialTheme.dims
     val snackbar = remember { SnackbarHostState() }
     val message = uiState.message?.let { stringResource(it.messageRes) }
+        ?: uiState.invitationNotice?.let { notice ->
+            when (notice) {
+                is InvitationNotice.Sent -> stringResource(R.string.feature_workspaces_ui_invitation_sent, notice.email)
+                InvitationNotice.Revoked -> stringResource(R.string.feature_workspaces_ui_invitation_revoked)
+            }
+        }
         ?: if (uiState.saved) stringResource(R.string.feature_workspaces_ui_saved) else null
     LaunchedEffect(message) {
         if (message != null) {
@@ -149,7 +159,8 @@ internal fun WorkspaceSettingsScreen(
                         MembersHeader(
                             count = uiState.members.size,
                             canManage = uiState.canManage,
-                            onInvite = actions.onInvite
+                            onInvite = actions.onInvite,
+                            invites = uiState.invites,
                         )
                     }
                     items(uiState.members, key = { it.userId }) { member ->
@@ -160,6 +171,13 @@ internal fun WorkspaceSettingsScreen(
                             onRemove = actions.onRemoveMember
                         )
                     }
+                    val invitations = uiState.invitations.orEmpty()
+                    if (invitations.isNotEmpty()) {
+                        item(key = "invitations") { InvitationsHeader() }
+                        items(invitations, key = { "invitation-${it.id}" }) { invitation ->
+                            InvitationRow(invitation, onRevoke = actions.onRevokeInvitation)
+                        }
+                    }
                     if (uiState.canManage) item {
                         DocumentAiCard(onOpen = actions.onOpenDocumentAi)
                     }
@@ -168,5 +186,6 @@ internal fun WorkspaceSettingsScreen(
             }
         }
     }
+    uiState.linkToShare?.let { InvitationLinkDialog(it, onDismiss = actions.onDismissLink) }
     if (uiState.isWorking) LoadingDialog()
 }

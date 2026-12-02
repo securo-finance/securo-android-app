@@ -73,4 +73,16 @@
     <string name="feature_workspaces_ui_document_ai_saved">Збережено.</string>
     <string name="feature_workspaces_ui_document_ai_error">Не вдалося зберегти. Спробуйте ще раз.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Не вдалося завантажити налаштування.</string>
+    <string name="feature_workspaces_ui_invitation_hint">Запрошення діє лише для цієї адреси. Людина приєднається, коли прийме його.</string>
+    <string name="feature_workspaces_ui_send_invitation">Надіслати запрошення</string>
+    <string name="feature_workspaces_ui_invitation_sent">Запрошення надіслано на %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Посилання-запрошення</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Цей сервер не може надсилати листи. Надішліть це посилання на %1$s самостійно: воно працює один раз і спливає через 7 днів.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Копіювати посилання</string>
+    <string name="feature_workspaces_ui_invitation_share">Частка</string>
+    <string name="feature_workspaces_ui_invitations_title">Очікувані запрошення</string>
+    <string name="feature_workspaces_ui_invitation_expires">Спливає %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Відкликати запрошення</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Запрошення відкликано</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">Посилання перестане працювати. Пізніше ви зможете запросити %1$s знову.</string>
 </resources>
