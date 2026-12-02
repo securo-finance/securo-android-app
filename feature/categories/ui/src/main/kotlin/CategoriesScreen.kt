@@ -1,6 +1,8 @@
 package com.usesecuro.feature.categories.ui
 
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.state.EmptyState
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import com.usesecuro.core.designsystem.component.filterRowArrangement
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -200,13 +202,8 @@ internal fun CategoriesScreen(
                             }
                         }
                         if (sections.all { it.categories.isEmpty() } && sections.none { it.group != null }) {
-                            fullLineItem(key = CategoriesScreenItem.EMPTY.key) {
-                                Text(
-                                    stringResource(R.string.feature_categories_ui_empty),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.fillMaxWidth().padding(dims.spacing.xxl),
-                                )
+                            emptyStateItem(key = CategoriesScreenItem.EMPTY.key, pageHeight = maxHeight) {
+                                EmptyState(stringResource(R.string.feature_categories_ui_empty), Modifier.fillMaxWidth().padding(dims.spacing.xxl))
                             }
                         }
                         sections.forEach { section ->

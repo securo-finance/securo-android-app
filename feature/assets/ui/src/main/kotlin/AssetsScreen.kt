@@ -1,6 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
 import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.lazy.LazyListScope
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -307,7 +308,7 @@ internal fun AssetsScreen(
                                 }
                                 item(key = AssetsScreenItem.CONTROLS.key) { controls(false) }
                                 if (holdings.isEmpty) {
-                                    item(key = AssetsScreenItem.EMPTY.key) {
+                                    emptyStateItem(key = AssetsScreenItem.EMPTY.key) {
                                         AssetsEmptyState(onAdd = {
                                             onNavigate(
                                                 AssetEditorKey()

@@ -1,6 +1,7 @@
 package com.usesecuro.feature.rules.ui
 
 import androidx.activity.compose.BackHandler
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -308,7 +309,7 @@ internal fun RulesScreen(
                                 }
                                 when {
                                     rules == null -> item(key = RulesScreenItem.LOADING.key) { ShimmerList() }
-                                    rules.isEmpty() -> item(key = RulesScreenItem.EMPTY.key) {
+                                    rules.isEmpty() -> emptyStateItem(key = RulesScreenItem.EMPTY.key) {
                                         Column(
                                             Modifier.contentWidth().padding(dims.spacing.xxl),
                                             horizontalAlignment = Alignment.CenterHorizontally,

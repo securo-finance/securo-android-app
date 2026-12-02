@@ -1,6 +1,8 @@
 package com.usesecuro.feature.payees.ui
 
 import com.usesecuro.core.ui.pager.settleOnWholePage
+import com.usesecuro.core.ui.state.EmptyState
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
@@ -37,7 +39,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -265,13 +266,10 @@ internal fun PayeesScreen(
                                 ) {
                                     when {
                                         payees == null -> fullLineItem(key = PayeesScreenItem.LOADING.key) { ShimmerList() }
-                                        payees.isEmpty() -> fullLineItem(key = PayeesScreenItem.EMPTY.key) {
-                                            Text(
+                                        payees.isEmpty() -> emptyStateItem(key = PayeesScreenItem.EMPTY.key, pageHeight = maxHeight) {
+                                            EmptyState(
                                                 stringResource(if (uiState.all.isEmpty()) R.string.feature_payees_ui_empty else R.string.feature_payees_ui_no_match),
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.contentWidth()
-                                                    .padding(dims.spacing.xxl),
+                                                Modifier.contentWidth().padding(dims.spacing.xxl),
                                             )
                                         }
 

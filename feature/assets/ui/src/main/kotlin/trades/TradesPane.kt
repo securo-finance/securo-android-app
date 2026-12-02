@@ -1,6 +1,7 @@
 package com.usesecuro.feature.assets.ui.trades
 
 import com.usesecuro.core.designsystem.component.fullLineItem
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.unit.dp
@@ -120,7 +121,7 @@ internal fun TradesPane(
             val trades = uiState.trades
             when {
                 trades == null -> fullLineItem(key = TradesPaneItem.LOADING.key) { ShimmerList() }
-                trades.isEmpty() -> fullLineItem(key = TradesPaneItem.EMPTY.key) {
+                trades.isEmpty() -> emptyStateItem(key = TradesPaneItem.EMPTY.key, pageHeight = maxHeight) {
                     Column(
                         Modifier.contentWidth().padding(
                             horizontal = dims.spacing.l,

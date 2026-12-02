@@ -1,6 +1,7 @@
 package com.usesecuro.feature.recurring.ui
 
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.lazy.LazyListScope
@@ -219,7 +220,7 @@ private fun RulesList(
                     ShimmerList()
                 }
 
-                presentation.active.isEmpty() && presentation.inactive.isEmpty() -> item(key = RulesListItem.EMPTY.key) {
+                presentation.active.isEmpty() && presentation.inactive.isEmpty() -> emptyStateItem(key = RulesListItem.EMPTY.key) {
                     RecurringEmptyState(onAdd = { onOpenEditor(RecurringEditorKey()) })
                 }
 

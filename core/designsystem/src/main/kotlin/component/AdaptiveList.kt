@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -154,3 +156,31 @@ const val SHORT_TILE_RATIO = 0.8f
 
 /** A tile with little more than a name (a category, a payee): shorter still, so it isn't half empty. */
 const val COMPACT_TILE_RATIO = 0.6f
+
+/**
+ * A list's empty or no-match message: on expanded windows (a tablet in landscape) centered in the
+ * page, both ways, instead of at the list's top; elsewhere where the list puts it.
+ */
+fun LazyListScope.emptyStateItem(key: Any, content: @Composable () -> Unit) {
+    item(key = key) {
+        if (isExpandedWindow()) {
+            Box(Modifier.fillParentMaxSize(), contentAlignment = Alignment.Center) { content() }
+        } else {
+            content()
+        }
+    }
+}
+
+/**
+ * A grid's empty or no-match message across every column: on expanded windows centered in the page
+ * ([pageHeight], the grid's own height), elsewhere at the top like a list's.
+ */
+fun LazyGridScope.emptyStateItem(key: Any, pageHeight: Dp, content: @Composable () -> Unit) {
+    item(key = key, span = FullLineSpan) {
+        val expanded = isExpandedWindow()
+        Box(
+            if (expanded) Modifier.fillMaxWidth().heightIn(min = pageHeight) else Modifier.fillMaxWidth(),
+            contentAlignment = if (expanded) Alignment.Center else Alignment.TopCenter,
+        ) { content() }
+    }
+}

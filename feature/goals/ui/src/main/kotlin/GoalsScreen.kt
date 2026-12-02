@@ -1,6 +1,7 @@
 package com.usesecuro.feature.goals.ui
 
 import com.usesecuro.core.ui.pager.settleOnWholePage
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
@@ -174,7 +175,7 @@ internal fun GoalsScreen(
                             ) {
                                 when {
                                     goals == null -> fullLineItem(key = GoalsScreenItem.LOADING.key) { ShimmerList() }
-                                    goals.isEmpty() -> fullLineItem(key = GoalsScreenItem.EMPTY.key) {
+                                    goals.isEmpty() -> emptyStateItem(key = GoalsScreenItem.EMPTY.key, pageHeight = maxHeight) {
                                         GoalsEmptyState(
                                             uiState.filter,
                                             onAdd = { onOpenEditor(GoalEditorKey()) })

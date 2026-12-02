@@ -1,6 +1,7 @@
 package com.usesecuro.feature.groups.ui
 
 import com.usesecuro.feature.groups.navigation.GroupSearchKey
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.material3.Tab
 import androidx.compose.material3.PrimaryTabRow
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -187,7 +188,7 @@ internal fun GroupsScreen(
                         ) {
                             when {
                                 groups == null -> item(key = GroupsScreenItem.LOADING.key) { ShimmerList() }
-                                groups.isEmpty() -> item(key = GroupsScreenItem.EMPTY.key) {
+                                groups.isEmpty() -> emptyStateItem(key = GroupsScreenItem.EMPTY.key) {
                                     Column(
                                         Modifier.contentWidth().padding(
                                             horizontal = dims.spacing.l,

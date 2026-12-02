@@ -1,6 +1,7 @@
 package com.usesecuro.feature.transactions.ui
 
 import androidx.compose.ui.state.ToggleableState
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
 import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
@@ -333,9 +334,7 @@ internal fun TransactionsScreen(
                                     ShimmerList()
                                 }
                                 // Nothing saved for this month and it could not be downloaded.
-                                uiState.fetchedAtEpochMillis == null && presentation.monthCount == 0 && uiState.error != null -> fullLineItem(
-                                    key = TransactionsScreenKeys.OFFLINE.key
-                                ) {
+                                uiState.fetchedAtEpochMillis == null && presentation.monthCount == 0 && uiState.error != null -> emptyStateItem(key = TransactionsScreenKeys.OFFLINE.key, pageHeight = maxHeight) {
                                     MessageState(
                                         title = R.string.feature_transactions_ui_not_cached_title,
                                         body = uiState.error.messageRes,
@@ -344,18 +343,14 @@ internal fun TransactionsScreen(
                                     )
                                 }
 
-                                presentation.monthCount == 0 && !uiState.isLoading -> fullLineItem(
-                                    key = TransactionsScreenKeys.EMPTY.key
-                                ) {
+                                presentation.monthCount == 0 && !uiState.isLoading -> emptyStateItem(key = TransactionsScreenKeys.EMPTY.key, pageHeight = maxHeight) {
                                     MessageState(
                                         R.string.feature_transactions_ui_empty_title,
                                         R.string.feature_transactions_ui_empty_body
                                     )
                                 }
 
-                                presentation.count == 0 && presentation.monthCount > 0 -> fullLineItem(
-                                    key = TransactionsScreenKeys.NO_MATCH.key
-                                ) {
+                                presentation.count == 0 && presentation.monthCount > 0 -> emptyStateItem(key = TransactionsScreenKeys.NO_MATCH.key, pageHeight = maxHeight) {
                                     MessageState(
                                         title = R.string.feature_transactions_ui_no_match_title,
                                         body = R.string.feature_transactions_ui_no_match_body,

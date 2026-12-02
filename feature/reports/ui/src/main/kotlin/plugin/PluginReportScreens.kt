@@ -20,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.component.isExpandedWindow
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,10 +48,13 @@ internal fun PluginReportsList(
     val dims = MaterialTheme.dims
     when {
         reports == null -> ShimmerList(modifier.padding(dims.spacing.l))
-        reports.isEmpty() -> EmptyState(
-            stringResource(R.string.feature_reports_ui_plugin_none_installed),
-            modifier.fillMaxSize().padding(dims.spacing.xl),
-        )
+        // Centered in the page on expanded windows (a tablet in landscape), at its top elsewhere.
+        reports.isEmpty() -> Box(
+            modifier.fillMaxSize(),
+            contentAlignment = if (isExpandedWindow()) Alignment.Center else Alignment.TopCenter,
+        ) {
+            EmptyState(stringResource(R.string.feature_reports_ui_plugin_none_installed), Modifier.padding(dims.spacing.xl))
+        }
         else -> BoxWithConstraints(modifier.fillMaxSize()) {
             // Wide windows (a tablet in landscape): square-like tiles, like the other lists there.
             if (maxWidth >= dims.layout.twoColumnMinWidth) {
