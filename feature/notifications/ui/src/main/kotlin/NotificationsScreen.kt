@@ -1,5 +1,7 @@
 package com.usesecuro.feature.notifications.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -81,9 +83,12 @@ internal fun NotificationsScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.error?.let { stringResource(it.messageRes) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_notifications_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onAction(NotificationsAction.DismissError)
         }
     }

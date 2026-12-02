@@ -1,5 +1,7 @@
 package com.usesecuro.feature.recurring.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import androidx.compose.foundation.verticalScroll
@@ -113,9 +115,12 @@ internal fun RecurringScreen(
         uiState.error != null -> stringResource(uiState.error.messageRes)
         else -> null
     }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_recurring_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
             onDismissMessage()
         }
     }

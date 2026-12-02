@@ -1,5 +1,7 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
@@ -183,9 +185,12 @@ internal fun TransactionsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.error?.takeIf { uiState.fetchedAtEpochMillis != null }
         ?.let { stringResource(it.messageRes) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_transactions_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }

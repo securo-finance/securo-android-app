@@ -7,6 +7,7 @@
     <string name="app_nav_setup">管理</string>
     <string name="app_nav_preferences">設定</string>
     <string name="app_offline_banner">オフラインです。保存済みのデータを表示しています。</string>
+    <string name="app_server_unreachable_banner">サーバーに接続できません。保存済みのデータを表示しています。</string>
     <string name="app_accounts_hub_accounts">口座</string>
     <string name="app_accounts_hub_transactions">取引</string>
     <string name="app_hub_coming_soon">近日公開</string>

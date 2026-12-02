@@ -1,5 +1,7 @@
 package com.usesecuro.feature.accounts.ui.detail
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.feature.accounts.ui.editor.cardBrandName
 import com.usesecuro.feature.accounts.repositoryapi.AccountType
@@ -113,9 +115,12 @@ internal fun AccountDetailScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val message = uiState.message?.let { stringResource(it.errorMessageRes()) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_accounts_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
             onAction(AccountDetailAction.MessageShown)
         }
     }

@@ -1,5 +1,8 @@
 package com.usesecuro.securoapp
 
+import com.usesecuro.core.network.ServerReachability
+import com.usesecuro.core.ui.network.LocalOfflineNotice
+import com.usesecuro.core.ui.network.OfflineNotice
 import com.usesecuro.core.designsystem.theme.CappedFontScale
 import com.usesecuro.core.ui.money.LocalShowTickerLogos
 import android.app.UiModeManager
@@ -140,6 +143,8 @@ class MainActivity : FragmentActivity() {
                     CompositionLocalProvider(
                         LocalHideAmounts provides prefs.hideAmounts,
                         LocalShowTickerLogos provides prefs.showTickerLogos,
+                        // A screen says it can't reach the server once per outage; the banner says the rest.
+                        LocalOfflineNotice provides OfflineNotice(ServerReachability::claimNotice),
                     ) {
                         SecuroRoot(
                             uiState,

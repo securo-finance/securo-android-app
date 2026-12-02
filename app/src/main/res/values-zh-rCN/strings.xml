@@ -7,6 +7,7 @@
     <string name="app_nav_setup">配置</string>
     <string name="app_nav_preferences">偏好设置</string>
     <string name="app_offline_banner">你已离线，正在显示已保存的数据。</string>
+    <string name="app_server_unreachable_banner">无法连接到你的服务器，正在显示已保存的数据。</string>
     <string name="app_accounts_hub_accounts">账户</string>
     <string name="app_accounts_hub_transactions">交易记录</string>
     <string name="app_hub_coming_soon">即将推出</string>

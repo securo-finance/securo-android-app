@@ -1,5 +1,7 @@
 package com.usesecuro.feature.categories.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import com.usesecuro.core.designsystem.component.filterRowArrangement
@@ -104,9 +106,12 @@ internal fun CategoriesScreen(
     val scope = rememberCoroutineScope()
     val lockedText = stringResource(R.string.feature_categories_ui_fee_locked)
     val errorText = uiState.errorDetail ?: uiState.error?.let { stringResource(it.messageRes) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_categories_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }

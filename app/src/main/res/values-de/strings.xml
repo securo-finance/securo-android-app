@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Verwalten</string>
     <string name="app_nav_preferences">Einstellungen</string>
     <string name="app_offline_banner">Du bist offline. Gespeicherte Daten werden angezeigt.</string>
+    <string name="app_server_unreachable_banner">Dein Server ist nicht erreichbar. Gespeicherte Daten werden angezeigt.</string>
     <string name="app_accounts_hub_accounts">Konten</string>
     <string name="app_accounts_hub_transactions">Buchungen</string>
     <string name="app_hub_coming_soon">Demnächst</string>

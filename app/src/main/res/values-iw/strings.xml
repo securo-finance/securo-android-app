@@ -7,6 +7,7 @@
     <string name="app_nav_setup">הגדרות</string>
     <string name="app_nav_preferences" tools:ignore="UnusedResources">העדפות</string>
     <string name="app_offline_banner">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
+    <string name="app_server_unreachable_banner">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
 
     <string name="app_accounts_hub_accounts">חשבונות</string>
     <string name="app_accounts_hub_transactions">תנועות</string>

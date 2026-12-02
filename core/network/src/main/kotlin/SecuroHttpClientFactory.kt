@@ -24,6 +24,8 @@ class SecuroHttpClientFactory @Inject constructor(
     private val tlsClient: OkHttpClient = baseClient.newBuilder()
         .sslSocketFactory(tls.sslSocketFactory, tls.trustManager)
         .apply { tls.hostnameVerifier?.let(::hostnameVerifier) }
+        // One banner says the server can't be reached, instead of every screen saying it.
+        .addInterceptor(ServerReachabilityDetector())
         // #6: notes whether the server is trusted only through a CA installed on the phone.
         .addNetworkInterceptor(UserCaDetector(tls.trustManager))
         // A hostile server can't run the phone out of memory with a huge response.

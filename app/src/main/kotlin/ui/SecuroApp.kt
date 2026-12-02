@@ -1,5 +1,6 @@
 package com.usesecuro.securoapp.ui
 
+import androidx.annotation.StringRes
 import com.usesecuro.securoapp.navigation.NavigationEntryPoint
 import dagger.hilt.android.EntryPointAccessors
 import androidx.compose.ui.platform.LocalContext
@@ -59,6 +60,7 @@ import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import com.usesecuro.core.connectivity.NetworkMonitor
+import com.usesecuro.core.network.ServerReachability
 import com.usesecuro.core.designsystem.component.FloatingNavItem
 import com.usesecuro.core.designsystem.component.FloatingNavBarHost
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
@@ -85,9 +87,16 @@ fun SecuroApp(
     sectionRequests: SectionRequests = SectionRequests(),
 ) {
     val isOnline by networkMonitor.isOnline.collectAsStateWithLifecycle(initialValue = true)
+    val serverUnreachable by ServerReachability.isUnreachable.collectAsStateWithLifecycle()
+    // No internet says so first; with internet, a server that doesn't answer has its own banner.
+    val banner = when {
+        !isOnline -> R.string.app_offline_banner
+        serverUnreachable -> R.string.app_server_unreachable_banner
+        else -> null
+    }
     if (TopLevelDestination.isMainStart(startKey)) {
         MainSections(
-            isOffline = !isOnline,
+            banner = banner,
             entryInstallers = entryInstallers,
             requests = sectionRequests,
             modifier = modifier,
@@ -95,7 +104,8 @@ fun SecuroApp(
     } else {
         SingleFlow(
             startKey = startKey,
-            isOffline = !isOnline,
+            // Onboarding and sign-in say themselves when the server doesn't answer.
+            banner = R.string.app_offline_banner.takeIf { !isOnline },
             entryInstallers = entryInstallers,
             modifier = modifier
         )
@@ -111,7 +121,7 @@ fun SecuroApp(
  */
 @Composable
 private fun MainSections(
-    isOffline: Boolean,
+    @StringRes banner: Int?,
     entryInstallers: Set<EntryProviderInstaller>,
     requests: SectionRequests,
     modifier: Modifier = Modifier,
@@ -234,7 +244,7 @@ private fun MainSections(
     }
     val screens: @Composable (Modifier) -> Unit = { screensModifier ->
         Column(screensModifier) {
-            if (isOffline) OfflineBanner()
+            if (banner != null) OfflineBanner(banner)
             // Each section keeps its own stack; switching shows the other stack at once.
             key(sectionIndex) {
                 AppNavDisplay(
@@ -250,7 +260,7 @@ private fun MainSections(
                     // The banner already sits below the status bar; without this the screens' own
                     // top bars would inset for it again, leaving a gap under the banner.
                     modifier = Modifier.weight(1f)
-                        .then(if (isOffline) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
+                        .then(if (banner != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
                 )
             }
         }
@@ -307,7 +317,7 @@ private fun MainSections(
 @Composable
 private fun SingleFlow(
     startKey: NavKey,
-    isOffline: Boolean,
+    @StringRes banner: Int?,
     entryInstallers: Set<EntryProviderInstaller>,
     modifier: Modifier = Modifier
 ) {
@@ -317,7 +327,7 @@ private fun SingleFlow(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        if (isOffline) OfflineBanner()
+        if (banner != null) OfflineBanner(banner)
         AppNavDisplay(
             stack,
             entryInstallers,
@@ -327,7 +337,7 @@ private fun SingleFlow(
                 rememberScreenEnteredDecorator()
             ),
             // The banner already clears the status bar; don't let the screens inset for it again.
-            modifier = if (isOffline) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier,
+            modifier = if (banner != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier,
         )
     }
 }
@@ -405,10 +415,10 @@ private const val SCREEN_SLIDE_MILLIS = 250
 private const val SCREEN_FADE_OUT_MILLIS = 150
 
 @Composable
-private fun OfflineBanner(modifier: Modifier = Modifier) {
+private fun OfflineBanner(@StringRes text: Int, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     Text(
-        text = stringResource(R.string.app_offline_banner),
+        text = stringResource(text),
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onErrorContainer,
         modifier = modifier

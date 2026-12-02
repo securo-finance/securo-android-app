@@ -112,6 +112,8 @@ dependencies {
     implementation(projects.core.common)
     implementation(projects.core.connectivity)
     implementation(projects.core.datastore)
+    // The banner when the server doesn't answer.
+    implementation(projects.core.network)
     implementation(projects.core.security)
     implementation(projects.core.session)
     implementation(projects.core.designsystem)
