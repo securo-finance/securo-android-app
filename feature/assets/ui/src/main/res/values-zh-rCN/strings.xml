@@ -260,4 +260,12 @@
     <string name="feature_assets_ui_period_1y">1 年</string>
     <string name="feature_assets_ui_period_3y">3 年</string>
     <string name="feature_assets_ui_period_5y">5 年</string>
+    <string name="feature_assets_ui_performance_method">收益计算方法</string>
+    <string name="feature_assets_ui_performance_twr">时间加权</string>
+    <string name="feature_assets_ui_performance_mwr">资金加权</string>
+    <string name="feature_assets_ui_performance_mwr_body">资金加权税前收益率（IRR）：使期初持有的价值，加上转入资金、减去转出资金，增长为当前持仓价值的单一收益率，按资金实际投资的时间复利计算。与时间加权收益率不同，时机会影响结果：在上涨前投入资金会提高收益率，在下跌前投入则会降低收益率。每个基准都按同样方式衡量，就像相同金额在相同日期转入或转出该基准一样。</string>
+    <string name="feature_assets_ui_chart_period">图表时间范围</string>
+    <string name="feature_assets_ui_range_all">全部</string>
+    <string name="feature_assets_ui_chart_invested">净投入</string>
+    <string name="feature_assets_ui_chart_invested_body">净投入资金：买入与手续费减去卖出所得，按当日汇率折算</string>
 </resources>
