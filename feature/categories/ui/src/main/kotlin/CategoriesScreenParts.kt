@@ -40,7 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
-import com.usesecuro.core.designsystem.component.SHORT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.focus.focusRequester
@@ -323,7 +323,7 @@ private fun CategoryBadges(category: Category) {
 
 /**
  * One category as a square-like card (wide windows): its icon (and the lock of the one the app keeps
- * for fees), its name and badges; a little shorter than square, with nothing at its bottom.
+ * for fees), its name and badges; shorter than square, with nothing at its bottom.
  */
 @Composable
 internal fun CategoryTile(category: Category, locked: Boolean, onClick: () -> Unit) {
@@ -332,7 +332,7 @@ internal fun CategoryTile(category: Category, locked: Boolean, onClick: () -> Un
         Column(
             Modifier
                 .fillMaxWidth()
-                .atLeastSquare(SHORT_TILE_RATIO)
+                .atLeastSquare(COMPACT_TILE_RATIO)
                 .clickable(onClick = onClick)
                 .padding(dims.spacing.l),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),

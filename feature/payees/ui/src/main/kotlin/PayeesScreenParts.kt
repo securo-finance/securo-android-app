@@ -54,6 +54,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Spacer
+import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.atLeastSquare
+import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
@@ -383,3 +387,80 @@ internal val PayeesError.messageRes: Int
 
 /** A merge keeps one payee and folds at least one other into it. */
 internal const val MIN_MERGE_PAYEES = 2
+
+/**
+ * One payee as a square-like card (wide windows): its icon (a checkbox while selecting) and the
+ * favorite star, its name, type and notes, and how many transactions it has at the bottom. A long
+ * press selects it, as on [PayeeRow]; viewers get no star button.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun PayeeTile(
+    payee: Payee,
+    onClick: () -> Unit,
+    selecting: Boolean,
+    selected: Boolean,
+    onLongClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
+) {
+    val dims = MaterialTheme.dims
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    TileCard(selected = selected) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .atLeastSquare(COMPACT_TILE_RATIO)
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick.takeIf { canWrite },
+                    onLongClickLabel = if (canWrite) stringResource(R.string.feature_payees_ui_select) else null,
+                )
+                .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.xs, bottom = dims.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (selecting) Checkbox(checked = selected, onCheckedChange = { onClick() }) else PayeeAvatar(payee.type)
+                Spacer(Modifier.weight(1f))
+                if (!selecting && canWrite) {
+                    IconButton(onClick = onToggleFavorite) {
+                        Icon(
+                            if (payee.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+                            contentDescription = stringResource(if (payee.isFavorite) R.string.feature_payees_ui_unfavorite else R.string.feature_payees_ui_favorite),
+                            tint = if (payee.isFavorite) FavoriteStar else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else if (payee.isFavorite) {
+                    Icon(
+                        Icons.Rounded.Star,
+                        stringResource(R.string.feature_payees_ui_favorites),
+                        tint = FavoriteStar,
+                        modifier = Modifier.padding(dims.spacing.m).size(dims.icon.medium),
+                    )
+                }
+            }
+            Column(Modifier.padding(end = dims.spacing.m), verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+                Text(payee.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val subtitle = listOfNotNull(
+                    payee.type?.let { stringResource(it.labelRes) },
+                    payee.notes?.takeIf { it.isNotBlank() },
+                ).joinToString(" · ")
+                if (subtitle.isNotEmpty()) {
+                    Text(
+                        subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            // The count sits at the bottom, however much text there is above it.
+            Spacer(Modifier.weight(1f))
+            Text(
+                pluralStringResource(R.plurals.feature_payees_ui_transactions_count, payee.transactionCount, payee.transactionCount),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}

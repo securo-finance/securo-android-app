@@ -9,7 +9,6 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.pager.HorizontalPager
 import com.usesecuro.core.designsystem.component.listSidePadding
 import com.usesecuro.core.designsystem.component.listColumns
-import com.usesecuro.core.designsystem.component.listColumnGap
 import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -48,6 +47,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -243,23 +246,22 @@ internal fun PayeesScreen(
                             modifier = Modifier.fillMaxSize()
                         ) {
                             val payees = uiState.payees
-                            // One column, or two on wide windows (a tablet in landscape).
+                            // Rows on phones; square-like cards in as many columns as fit on wide windows.
                             BoxWithConstraints(Modifier.fillMaxSize()) {
-                                val columns = dims.listColumns(maxWidth)
-                                val side = dims.listSidePadding(maxWidth, columns)
+                                val tiles = dims.listColumns(maxWidth) > 1
+                                val side = if (tiles) dims.spacing.l else dims.listSidePadding(maxWidth, columns = 1)
+                                val gap = if (tiles) dims.spacing.m else 0.dp
                                 LazyVerticalGrid(
-                                    columns = GridCells.Fixed(columns),
+                                    columns = if (tiles) GridCells.Adaptive(dims.layout.tileMinWidth) else GridCells.Fixed(1),
                                     modifier = Modifier.fillMaxSize(),
                                     contentPadding = PaddingValues(
                                         start = side,
+                                        top = if (tiles) dims.spacing.s else 0.dp,
                                         end = side,
                                         bottom = dims.layout.fabClearance
                                     ),
-                                    horizontalArrangement = Arrangement.spacedBy(
-                                        dims.listColumnGap(
-                                            columns
-                                        )
-                                    ),
+                                    horizontalArrangement = Arrangement.spacedBy(gap),
+                                    verticalArrangement = Arrangement.spacedBy(gap),
                                 ) {
                                     when {
                                         payees == null -> fullLineItem(key = PayeesScreenItem.LOADING.key) { ShimmerList() }
@@ -274,26 +276,36 @@ internal fun PayeesScreen(
                                         }
 
                                         else -> items(payees, key = { it.id }) { payee ->
-                                            PayeeRow(
-                                                payee = payee,
-                                                selecting = uiState.isSelecting,
-                                                selected = payee.id in uiState.selected,
-                                                onClick = {
-                                                    if (uiState.isSelecting) actions.onToggleSelection(
-                                                        payee.id
-                                                    ) else onNavigate(
-                                                        PayeeDetailKey(payee.id)
+                                            val onClick = {
+                                                if (uiState.isSelecting) {
+                                                    actions.onToggleSelection(payee.id)
+                                                } else {
+                                                    onNavigate(PayeeDetailKey(payee.id))
+                                                }
+                                            }
+                                            val onToggleFavorite = { actions.onToggleFavorite(payee.id, !payee.isFavorite) }
+                                            if (tiles) {
+                                                PayeeTile(
+                                                    payee = payee,
+                                                    onClick = onClick,
+                                                    selecting = uiState.isSelecting,
+                                                    selected = payee.id in uiState.selected,
+                                                    onLongClick = { actions.onToggleSelection(payee.id) },
+                                                    onToggleFavorite = onToggleFavorite,
+                                                )
+                                            } else {
+                                                // Centered at the content width, like the list it replaced.
+                                                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                                                    PayeeRow(
+                                                        payee = payee,
+                                                        selecting = uiState.isSelecting,
+                                                        selected = payee.id in uiState.selected,
+                                                        onClick = onClick,
+                                                        onLongClick = { actions.onToggleSelection(payee.id) },
+                                                        onToggleFavorite = onToggleFavorite,
                                                     )
-                                                },
-                                                onLongClick = { actions.onToggleSelection(payee.id) },
-                                                onToggleFavorite = {
-                                                    actions.onToggleFavorite(
-                                                        payee.id,
-                                                        !payee.isFavorite
-                                                    )
-                                                },
-                                                asCard = columns > 1,
-                                            )
+                                                }
+                                            }
                                         }
                                     }
                                 }

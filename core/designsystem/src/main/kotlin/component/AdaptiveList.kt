@@ -151,3 +151,6 @@ fun Modifier.atLeastSquare(heightRatio: Float = 1f): Modifier = layout { measura
 
 /** A tile with only text at its top (a hub's module, a plugin's report): a bit shorter than square. */
 const val SHORT_TILE_RATIO = 0.8f
+
+/** A tile with little more than a name (a category, a payee): shorter still, so it isn't half empty. */
+const val COMPACT_TILE_RATIO = 0.6f
