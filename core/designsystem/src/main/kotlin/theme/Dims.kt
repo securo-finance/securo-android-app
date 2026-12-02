@@ -215,7 +215,7 @@ data class LayoutSizes(
     /** From this content width (expanded: tablets in landscape) the Dashboard's cards sit in two columns. */
     val twoColumnMinWidth: Dp = 840.dp,
     /** The widest two columns of cards get. */
-    val twoColumnMaxWidth: Dp = 1200.dp,
+    val twoColumnMaxWidth: Dp = TwoColumnMaxWidth,
     /** Square-like tiles in a grid (Transactions on wide windows): as many columns as fit at this width. */
     val tileMinWidth: Dp = 200.dp,
     val tabEdgePadding: Dp = 8.dp,
@@ -301,8 +301,14 @@ fun Dims.contentSidePadding(available: Dp): Dp =
 /** The widest content gets ([LayoutSizes.contentMaxWidth]): lists and cards stay readable on tablets and foldables. */
 val ContentMaxWidth: Dp = 720.dp
 
+/** The widest two columns of cards get ([LayoutSizes.twoColumnMaxWidth]). */
+val TwoColumnMaxWidth: Dp = 1200.dp
+
 /** Fills the width up to [ContentMaxWidth], centred by the caller (`wrapContentWidth`, a centred column). */
 fun Modifier.contentWidth(): Modifier = widthIn(max = ContentMaxWidth).fillMaxWidth()
+
+/** Fills the width up to [TwoColumnMaxWidth]: a line over two columns of cards, lined up with them. */
+fun Modifier.wideContentWidth(): Modifier = widthIn(max = TwoColumnMaxWidth).fillMaxWidth()
 
 /**
  * Scrolls vertically from anywhere across the width it's given, with the content centered and at

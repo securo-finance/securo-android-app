@@ -40,6 +40,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
+import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -137,92 +145,119 @@ internal fun RuleRow(
     rule: Rule,
     names: RuleNames,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onToggle: (() -> Unit)? = null,
     selecting: Boolean = false,
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
+    /** A card in the two-column grid of wide windows, instead of a list row. */
+    card: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = SELECTED_ALPHA) else Color.Transparent)
-                .combinedClickable(
-                    onClick = onClick,
-                    onLongClick = onLongClick,
-                    onLongClickLabel = if (onLongClick != null) stringResource(R.string.feature_rules_ui_select) else null,
-                )
-                .padding(
-                    start = dims.spacing.l,
-                    end = dims.spacing.xs,
-                    top = dims.spacing.sPlus,
-                    bottom = dims.spacing.sPlus
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
-        ) {
-            Column(
-                Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(dims.spacing.xxsPlus)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus)
-                ) {
-                    Text(
-                        rule.name,
-                        style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (!rule.isActive) StatusBadge(
-                        stringResource(R.string.feature_rules_ui_inactive),
-                        MaterialTheme.colorScheme.onSurfaceVariant,
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                    )
-                    StatusBadge(
-                        stringResource(R.string.feature_rules_ui_priority_badge, rule.priority),
-                        MaterialTheme.colorScheme.onSurfaceVariant,
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                    )
-                }
-                Text(
-                    conditionSummary(rule, names),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    actionsSummary(rule, names),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SecuroTheme.extendedColors.income,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (selecting) {
-                Checkbox(checked = selected, onCheckedChange = { onClick() })
-            } else if (onToggle != null) {
-                // On / off is a Switch, as Material shows a setting that is on or off.
-                val toggleLabel =
-                    stringResource(if (rule.isActive) R.string.feature_rules_ui_turn_off else R.string.feature_rules_ui_turn_on)
-                SecuroSwitch(
-                    checked = rule.isActive,
-                    onCheckedChange = { onToggle() },
-                    enabled = enabled,
-                    modifier = Modifier.padding(end = dims.spacing.m)
-                        .semantics { contentDescription = toggleLabel },
-                )
-            }
+    if (card) {
+        TileCard(modifier, selected = selected) {
+            RuleRowContent(rule, names, onClick, enabled, onToggle, selecting, selected, onLongClick, card = true, modifier = Modifier.fillMaxHeight())
         }
+        return
+    }
+    Column(modifier.contentWidth()) {
+        RuleRowContent(rule, names, onClick, enabled, onToggle, selecting, selected, onLongClick, card = false)
         HorizontalDivider(
             Modifier.padding(start = dims.spacing.l),
             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         )
+    }
+}
+
+@Composable
+@Suppress("LongParameterList")
+private fun RuleRowContent(
+    rule: Rule,
+    names: RuleNames,
+    onClick: () -> Unit,
+    enabled: Boolean,
+    onToggle: (() -> Unit)?,
+    selecting: Boolean,
+    selected: Boolean,
+    onLongClick: (() -> Unit)?,
+    card: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val dims = MaterialTheme.dims
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(if (selected && !card) MaterialTheme.colorScheme.primary.copy(alpha = SELECTED_ALPHA) else Color.Transparent)
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick,
+                onLongClickLabel = if (onLongClick != null) stringResource(R.string.feature_rules_ui_select) else null,
+            )
+            .padding(
+                start = dims.spacing.l,
+                end = dims.spacing.xs,
+                top = dims.spacing.sPlus,
+                bottom = dims.spacing.sPlus
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.xxsPlus)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus)
+            ) {
+                Text(
+                    rule.name,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (!rule.isActive) StatusBadge(
+                    stringResource(R.string.feature_rules_ui_inactive),
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+                StatusBadge(
+                    stringResource(R.string.feature_rules_ui_priority_badge, rule.priority),
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+            }
+            Text(
+                conditionSummary(rule, names),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                actionsSummary(rule, names),
+                style = MaterialTheme.typography.bodySmall,
+                color = SecuroTheme.extendedColors.income,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (selecting) {
+            Checkbox(checked = selected, onCheckedChange = { onClick() })
+        } else if (onToggle != null) {
+            // On / off is a Switch, as Material shows a setting that is on or off.
+            val toggleLabel =
+                stringResource(if (rule.isActive) R.string.feature_rules_ui_turn_off else R.string.feature_rules_ui_turn_on)
+            SecuroSwitch(
+                checked = rule.isActive,
+                onCheckedChange = { onToggle() },
+                enabled = enabled,
+                modifier = Modifier.padding(end = dims.spacing.m)
+                    .semantics { contentDescription = toggleLabel },
+            )
+        }
     }
 }
 
@@ -491,4 +526,31 @@ internal fun RulesExportWarning(
         },
         onDismiss = onDismiss,
     )
+}
+
+/**
+ * The rules as list rows, or ([twoColumns], a tablet in landscape) as cards two to a line, each pair
+ * as tall as its taller rule and the lines at most two columns wide. [row] draws one rule with the
+ * modifier and card flag it's given.
+ */
+internal fun LazyListScope.ruleItems(
+    rules: List<Rule>,
+    twoColumns: Boolean,
+    row: @Composable (rule: Rule, modifier: Modifier, card: Boolean) -> Unit,
+) {
+    if (!twoColumns) {
+        items(rules, key = { it.id }) { rule -> row(rule, Modifier, false) }
+        return
+    }
+    items(rules.chunked(2), key = { pair -> "pair-" + pair.first().id }) { pair ->
+        val dims = MaterialTheme.dims
+        Row(
+            Modifier.widthIn(max = dims.layout.twoColumnMaxWidth).fillMaxWidth().height(IntrinsicSize.Min)
+                .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        ) {
+            pair.forEach { rule -> row(rule, Modifier.weight(1f).fillMaxHeight(), true) }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
 }

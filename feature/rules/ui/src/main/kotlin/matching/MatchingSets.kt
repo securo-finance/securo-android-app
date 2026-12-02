@@ -5,6 +5,7 @@ import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.ui.semantics.contentDescription
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.designsystem.theme.wideContentWidth
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.StatusBadge
@@ -72,14 +73,16 @@ internal fun LazyListScope.matchingSets(
     sets: List<MatchingSet>,
     names: RuleNames,
     working: Boolean,
-    actions: MatchingSetActions
+    actions: MatchingSetActions,
+    /** Over two columns of rule cards (a tablet in landscape): as wide as they are. */
+    wide: Boolean = false,
 ) {
     sets.filter { it.active }.forEach { set ->
-        item(key = "set-${set.node}") { SetHeader(set, actions) }
+        item(key = "set-${set.node}") { SetHeader(set, actions, wide) }
         itemsIndexed(
             set.rules,
             key = { _, rule -> "match-${set.node}-${rule.id}" }) { index, rule ->
-            MatchRuleRow(set, index, rule, names, working, actions)
+            MatchRuleRow(set, index, rule, names, working, actions, wide)
         }
         if (set.rules.isEmpty()) {
             item(key = "set-empty-${set.node}") {
@@ -87,7 +90,7 @@ internal fun LazyListScope.matchingSets(
                     stringResource(R.string.feature_rules_ui_match_none_left),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.contentWidth().padding(
+                    modifier = Modifier.listWidth(wide).padding(
                         horizontal = MaterialTheme.dims.spacing.l,
                         vertical = MaterialTheme.dims.spacing.s
                     ),
@@ -99,7 +102,8 @@ internal fun LazyListScope.matchingSets(
                 if (LocalWorkspaceAccess.current.canWrite) Discarded(
                     set,
                     working,
-                    actions
+                    actions,
+                    wide,
                 )
             }
         }
@@ -138,13 +142,13 @@ internal fun SectionTitle(
 }
 
 @Composable
-private fun SetHeader(set: MatchingSet, actions: MatchingSetActions) {
+private fun SetHeader(set: MatchingSet, actions: MatchingSetActions, wide: Boolean) {
     val canWrite = LocalWorkspaceAccess.current.canWrite
     var menu by remember { mutableStateOf(false) }
     SectionTitle(
         title = set.node.setTitleRes?.let { stringResource(it) } ?: set.node,
         hint = set.node.setHintRes?.let { stringResource(it) },
-        modifier = Modifier.contentWidth(),
+        modifier = Modifier.listWidth(wide),
     ) {
         if (canWrite) {
             IconButton(onClick = { actions.onOpen(set.node, null) }) {
@@ -197,12 +201,13 @@ private fun MatchRuleRow(
     rule: MatchRule,
     names: RuleNames,
     working: Boolean,
-    actions: MatchingSetActions
+    actions: MatchingSetActions,
+    wide: Boolean,
 ) {
     val dims = MaterialTheme.dims
     val canWrite = LocalWorkspaceAccess.current.canWrite
     var menu by remember { mutableStateOf(false) }
-    Column(Modifier.contentWidth()) {
+    Column(Modifier.listWidth(wide)) {
         Row(
             Modifier.fillMaxWidth().clickable { actions.onOpen(set.node, rule.id) }.padding(
                 start = dims.spacing.l,
@@ -341,10 +346,12 @@ internal fun OutcomeBadge(outcome: String) {
 }
 
 @Composable
-private fun Discarded(set: MatchingSet, working: Boolean, actions: MatchingSetActions) {
+private fun Discarded(set: MatchingSet, working: Boolean, actions: MatchingSetActions,
+    wide: Boolean,
+) {
     val dims = MaterialTheme.dims
     Column(
-        Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+        Modifier.listWidth(wide).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
     ) {
         Text(
@@ -370,3 +377,6 @@ private fun Discarded(set: MatchingSet, working: Boolean, actions: MatchingSetAc
         }
     }
 }
+
+/** A list's width, or the two columns' over rule cards ([wide]). */
+private fun Modifier.listWidth(wide: Boolean): Modifier = if (wide) wideContentWidth() else contentWidth()
