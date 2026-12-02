@@ -60,6 +60,7 @@ internal fun TransactionEditorRoute(
     onOpenTransaction: (transactionId: String) -> Unit = {},
     onOpenRuleEditor: (ruleId: String?, source: RuleFromTransaction) -> Unit = { _, _ -> },
     onOpenLoanPayment: (transactionId: String) -> Unit = {},
+    onOpenReimbursements: (transactionId: String, asReimbursement: Boolean) -> Unit = { _, _ -> },
     viewModel: TransactionEditorViewModel = hiltViewModel<TransactionEditorViewModel, TransactionEditorViewModel.Factory>(
         key = transactionId ?: duplicateOf?.let { "duplicate/$it" }
         ?: "new/${date.orEmpty()}/${accountId.orEmpty()}",
@@ -74,9 +75,13 @@ internal fun TransactionEditorRoute(
     ),
     addToRuleViewModel: AddToRuleViewModel = hiltViewModel(key = "add-to-rule/${transactionId.orEmpty()}"),
     receiptViewModel: ReceiptReaderViewModel = hiltViewModel(key = "receipt/${transactionId.orEmpty()}"),
+    liveViewModel: LiveTransactionViewModel = hiltViewModel<LiveTransactionViewModel, LiveTransactionViewModel.Factory>(
+        key = "live/${transactionId.orEmpty()}",
+    ) { it.create(transactionId) },
     collectionsViewModel: AccountCollectionsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val live by liveViewModel.transaction.collectAsStateWithLifecycle()
     val collectionsByAccount by collectionsViewModel.byAccount.collectAsStateWithLifecycle()
     val queued by viewModel.queuedAttachments.uiState.collectAsStateWithLifecycle()
     var pickingRule by rememberSaveable { mutableStateOf(false) }
@@ -156,6 +161,8 @@ internal fun TransactionEditorRoute(
         onAddToRule = { pickingRule = true },
         onMakeRecurring = viewModel::makeRecurring,
         onOpenLoanPayment = { uiState.transaction?.let { onOpenLoanPayment(it.id) } },
+        onOpenReimbursements = { side -> uiState.transaction?.let { onOpenReimbursements(it.id, side) } },
+        liveTransaction = live,
         canReadReceipt = receiptState.canUse && canWrite,
         onReadReceipt = {
             val images = if (receiptState.status.canReadImages) arrayOf("application/pdf", "image/*") else arrayOf("application/pdf")
@@ -236,6 +243,9 @@ internal fun TransactionEditorScreen(
     onReadReceipt: () -> Unit = {},
     attachments: @Composable () -> Unit = {},
     onOpenLoanPayment: () -> Unit = {},
+    onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
+    /** The row as the device has it now, for what Securo computes (its reimbursement summary). */
+    liveTransaction: Transaction? = null,
     /** The collections the saved transaction's account is in (Securo 0.24 shows them above the description). */
     accountCollections: List<CollectionTag> = emptyList(),
 ) {
@@ -316,6 +326,8 @@ internal fun TransactionEditorScreen(
                     onOpenOtherSide = onOpenOtherSide,
                     createActions = createActions,
                     onUnlinkRecurring = onUnlinkRecurring,
+                    onOpenReimbursements = onOpenReimbursements,
+                    liveTransaction = liveTransaction,
                     accountCollections = accountCollections,
                 )
             }

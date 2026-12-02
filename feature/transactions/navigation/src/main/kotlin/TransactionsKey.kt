@@ -42,6 +42,13 @@ data object TransactionSearchKey : NavKey
 data class LoanPaymentKey(val transactionId: String) : NavKey
 
 /**
+ * Securo 0.24: the reimbursement links of [transactionId]: what pays it back, or, with
+ * [asReimbursement], what it pays back.
+ */
+@Serializable
+data class ReimbursementsKey(val transactionId: String, val asReimbursement: Boolean = false) : NavKey
+
+/**
  * Opens the search showing only flagged transactions, of every month on the device: a notification
  * about flags past their reminder date, which can be in any month.
  */

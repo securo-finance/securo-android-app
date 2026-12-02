@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementRole
 import androidx.compose.runtime.Immutable
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.ui.category.CategoryOption
@@ -29,13 +30,24 @@ internal data class TransactionFilters(
     val flaggedOnly: Boolean = false,
     val unpaidOnly: Boolean = false,
     val unreadOnly: Boolean = false,
+    /** Securo 0.24: rows by their place in a reimbursement link; `null` for all. */
+    val reimbursement: ReimbursementFilter? = null,
 ) {
     val isActive: Boolean
-        get() = query.isNotBlank() || accountId != null || categoryId != null || type != TypeFilter.ALL || pendingOnly || hideIgnored || flaggedOnly || unpaidOnly || unreadOnly
+        get() = query.isNotBlank() || accountId != null || categoryId != null || type != TypeFilter.ALL || pendingOnly || hideIgnored || flaggedOnly ||
+            unpaidOnly || unreadOnly || reimbursement != null
 
     companion object {
         const val UNCATEGORIZED = "__uncategorized__"
     }
+}
+
+/** The web's reimbursement filter (`?reimbursement=`): linked either way, one side, or not linked. */
+internal enum class ReimbursementFilter(val labelRes: Int) {
+    LINKED(R.string.feature_transactions_ui_reimbursement_filter_linked),
+    ANCHOR(R.string.feature_transactions_ui_reimbursement_filter_anchor),
+    COUNTERPART(R.string.feature_transactions_ui_reimbursement_filter_counterpart),
+    UNLINKED(R.string.feature_transactions_ui_reimbursement_filter_unlinked),
 }
 
 @Immutable
@@ -78,6 +90,8 @@ internal data class TransactionsPresentation(
     val income: Money,
     val expense: Money,
     val net: Money,
+    /** The rows come from a server that links reimbursements (Securo 0.24): its filter is offered. */
+    val reimbursementsSupported: Boolean = false,
 )
 
 internal fun buildPresentation(
@@ -115,6 +129,7 @@ internal fun buildPresentation(
         income = money(income),
         expense = money(expense),
         net = money(income - expense),
+        reimbursementsSupported = all.any { it.reimbursementsSupported },
     )
 }
 
@@ -153,6 +168,14 @@ private fun Transaction.matches(filters: TransactionFilters, needle: String): Bo
     if (filters.flaggedOnly && !isFlagged) return false
     if (filters.unpaidOnly && isPaid) return false
     if (filters.unreadOnly && isRead) return false
+    val role = reimbursement?.role
+    when (filters.reimbursement) {
+        null -> Unit
+        ReimbursementFilter.LINKED -> if (role == null) return false
+        ReimbursementFilter.ANCHOR -> if (role != ReimbursementRole.ANCHOR) return false
+        ReimbursementFilter.COUNTERPART -> if (role != ReimbursementRole.COUNTERPART) return false
+        ReimbursementFilter.UNLINKED -> if (role != null) return false
+    }
     if (needle.isEmpty()) return true
     return listOfNotNull(description, notes, payeeName, categoryName, accountName, transfer?.counterpartAccountName)
         .any { it.normalizedForSearch().contains(needle) }

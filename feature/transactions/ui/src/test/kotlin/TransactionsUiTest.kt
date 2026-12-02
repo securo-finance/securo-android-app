@@ -8,6 +8,8 @@ import kotlinx.coroutines.Dispatchers
 import com.usesecuro.feature.settings.testing.FakeSettingsRepository
 import com.usesecuro.feature.groups.testing.FakeGroupsRepository
 import com.usesecuro.feature.groups.testing.FakeGroupsRepository.Companion.group
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementLink
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementRole
 import com.usesecuro.feature.transactions.repositoryapi.SplitMethod
 import com.usesecuro.feature.transactions.repositoryapi.SplitShare
 import com.usesecuro.feature.transactions.repositoryapi.TransactionSplit
@@ -117,6 +119,29 @@ class TransactionsUiTest {
         assertEquals(BigDecimal("1000.00"), p.expense.amount)
         assertEquals(BigDecimal("2000.00"), p.net.amount)
         assertEquals(5, p.count)
+    }
+
+    @Test
+    fun reimbursementFilterKeepsRowsByTheirSideOfALink() {
+        val anchor = transaction(id = "dinner").copy(
+            reimbursement = ReimbursementLink(ReimbursementRole.ANCHOR, net = BigDecimal("200.00")),
+            reimbursementsSupported = true,
+        )
+        val counterpart = transaction(id = "pix", type = TransactionType.CREDIT).copy(
+            reimbursement = ReimbursementLink(ReimbursementRole.COUNTERPART, unallocated = BigDecimal.ZERO),
+            reimbursementsSupported = true,
+        )
+        val plain = transaction(id = "coffee").copy(reimbursementsSupported = true)
+        val rows = listOf(anchor, counterpart, plain)
+        fun ids(filter: ReimbursementFilter) =
+            buildPresentation(rows, TransactionFilters(reimbursement = filter), brl).days.flatMap { it.transactions }.map { it.id }.toSet()
+
+        assertEquals(setOf("dinner", "pix"), ids(ReimbursementFilter.LINKED))
+        assertEquals(setOf("dinner"), ids(ReimbursementFilter.ANCHOR))
+        assertEquals(setOf("pix"), ids(ReimbursementFilter.COUNTERPART))
+        assertEquals(setOf("coffee"), ids(ReimbursementFilter.UNLINKED))
+        assertTrue(buildPresentation(rows, TransactionFilters(), brl).reimbursementsSupported)
+        assertTrue(counterpart.reimbursement!!.isFullyLinked)
     }
 
     @Test

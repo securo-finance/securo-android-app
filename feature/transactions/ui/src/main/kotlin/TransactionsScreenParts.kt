@@ -142,7 +142,8 @@ internal fun FilterBar(
         var moreOpen by rememberSaveable { mutableStateOf(false) }
         val moreLabel = stringResource(R.string.feature_transactions_ui_filters)
         FilterChip(
-            selected = filters.type != TypeFilter.ALL || filters.pendingOnly || filters.hideIgnored || filters.flaggedOnly || filters.unpaidOnly || filters.unreadOnly,
+            selected = filters.type != TypeFilter.ALL || filters.pendingOnly || filters.hideIgnored || filters.flaggedOnly || filters.unpaidOnly ||
+                filters.unreadOnly || filters.reimbursement != null,
             onClick = { moreOpen = true },
             label = {
                 Icon(
@@ -156,6 +157,7 @@ internal fun FilterBar(
         if (moreOpen) {
             MoreFiltersSheet(
                 filters = filters,
+                showReimbursements = uiState.presentation?.reimbursementsSupported == true || filters.reimbursement != null,
                 onFiltersChange = onFiltersChange,
                 onClear = onClear,
                 onMarkAllReviewed = onMarkAllReviewed,
@@ -216,6 +218,7 @@ internal fun FilterBar(
 @Composable
 private fun MoreFiltersSheet(
     filters: TransactionFilters,
+    showReimbursements: Boolean,
     onFiltersChange: (TransactionFilters) -> Unit,
     onClear: () -> Unit,
     onMarkAllReviewed: () -> Unit,
@@ -271,6 +274,18 @@ private fun MoreFiltersSheet(
                         onClick = { onFiltersChange(filters.copy(type = type)) },
                         label = { Text(stringResource(type.labelRes)) },
                     )
+                }
+            }
+            if (showReimbursements) {
+                SheetChipGroup(stringResource(R.string.feature_transactions_ui_reimbursement_filter)) {
+                    ReimbursementFilter.entries.forEach { option ->
+                        FilterChip(
+                            selected = filters.reimbursement == option,
+                            // One at a time; tapping the chosen one again shows every row.
+                            onClick = { onFiltersChange(filters.copy(reimbursement = option.takeIf { filters.reimbursement != it })) },
+                            label = { Text(stringResource(option.labelRes)) },
+                        )
+                    }
                 }
             }
             // When reviewing the queue, clear it all at once (Securo 0.22).
@@ -450,6 +465,7 @@ internal fun TransactionRow(
                         transaction.isFxEstimate
                     )
                 }
+                ReimbursementNote(transaction)
             }
         }
         SyncNote(transaction, onDiscard)
@@ -538,6 +554,10 @@ internal fun Badges(transaction: Transaction) {
         if (transaction.isFlagged) add(stringResource(R.string.feature_transactions_ui_flagged) to SecuroTheme.extendedColors.warning)
         if (!transaction.isPaid) add(stringResource(R.string.feature_transactions_ui_badge_unpaid) to SecuroTheme.extendedColors.warning)
         if (transaction.isRecurring) add(stringResource(R.string.feature_transactions_ui_badge_recurring) to MaterialTheme.colorScheme.primary)
+        // Securo 0.24: it only pays something back (a friend's share, a refund), so it isn't income.
+        if (transaction.reimbursement?.isFullyLinked == true) {
+            add(stringResource(R.string.feature_transactions_ui_reimbursement_badge) to MaterialTheme.colorScheme.primary)
+        }
         if (transaction.feeOfId != null) add(stringResource(R.string.feature_transactions_ui_badge_fee) to MaterialTheme.colorScheme.onSurfaceVariant)
         if (transaction.fee != null) add(stringResource(R.string.feature_transactions_ui_badge_has_fee) to MaterialTheme.colorScheme.onSurfaceVariant)
         if (transaction.isIgnored) add(stringResource(R.string.feature_transactions_ui_badge_ignored) to MaterialTheme.colorScheme.onSurfaceVariant)

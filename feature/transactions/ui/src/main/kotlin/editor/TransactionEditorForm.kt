@@ -94,6 +94,8 @@ internal fun EditorContent(
     onOpenOtherSide: (transactionId: String) -> Unit,
     createActions: PickerCreateActions = PickerCreateActions(),
     onUnlinkRecurring: () -> Unit = {},
+    onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
+    liveTransaction: Transaction? = null,
     accountCollections: List<CollectionTag> = emptyList(),
 ) {
     val dims = MaterialTheme.dims
@@ -156,6 +158,10 @@ internal fun EditorContent(
         if (uiState.canPayback) {
             PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
             if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+        }
+        // Securo's summary as it is now: it changes when the links screen saves and a sync runs.
+        (liveTransaction ?: uiState.transaction)?.takeIf { uiState.showsReimbursements }?.let { transaction ->
+            ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
         }
         attachments()
         Spacer(Modifier.height(dims.spacing.xl))

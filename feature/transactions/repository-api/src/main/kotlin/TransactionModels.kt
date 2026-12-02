@@ -135,6 +135,10 @@ data class Transaction(
     val isPaid: Boolean = true,
     /** Securo 0.22: whether it's been reviewed; false shows a "New" badge until seen. */
     val isRead: Boolean = true,
+    /** Securo 0.24: its place in a reimbursement link; `null` when not linked. */
+    val reimbursement: ReimbursementLink? = null,
+    /** The server links reimbursements (Securo 0.24+). */
+    val reimbursementsSupported: Boolean = false,
     /** The fee or tax charged on this transaction, recorded as its own expense ([feeId]). */
     val fee: FeeSpec? = null,
     val feeId: String? = null,
@@ -429,3 +433,30 @@ data class CategoryLineDraft(
     val amount: BigDecimal,
     val percent: BigDecimal?
 )
+
+/** Which side of a reimbursement link a transaction is on (Securo 0.24). */
+enum class ReimbursementRole(val wireName: String) {
+    /** Others pay it back (a dinner split with friends, a purchase refunded): only the net counts. */
+    ANCHOR("anchor"),
+
+    /** It pays others back, whole or in part. */
+    COUNTERPART("counterpart"),
+    ;
+
+    companion object {
+        fun fromWire(value: String?): ReimbursementRole? = entries.firstOrNull { it.wireName == value }
+    }
+}
+
+/** A transaction's reimbursement links, as Securo totals them. */
+data class ReimbursementLink(
+    val role: ReimbursementRole,
+    /** For an anchor: its amount less what is paid back, signed with its direction; `null` without a rate. */
+    val net: BigDecimal? = null,
+    /** For a counterpart: what is left of it once its links are taken off. */
+    val unallocated: BigDecimal? = null,
+) {
+    /** A counterpart with nothing left: it only pays others back. */
+    val isFullyLinked: Boolean
+        get() = role == ReimbursementRole.COUNTERPART && (unallocated?.signum() ?: 0) <= 0
+}
