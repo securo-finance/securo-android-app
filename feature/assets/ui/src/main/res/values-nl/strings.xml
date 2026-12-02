@@ -270,4 +270,14 @@
     <string name="feature_assets_ui_range_all">Alles</string>
     <string name="feature_assets_ui_chart_invested">Netto geïnvesteerd</string>
     <string name="feature_assets_ui_chart_invested_body">Netto ingelegd geld: aankopen en kosten minus de opbrengst van verkopen, tegen de wisselkoers van elke dag</string>
+    <string name="feature_assets_ui_risk_title">Risico</string>
+    <string name="feature_assets_ui_risk_hint">Waargenomen van %1$s tot %2$s (%3$s rendementen). De periode is beperkt door beschikbare waarderingen; Sharpe, Sortino en Calmar vereisen minstens 60 rendementen.</string>
+    <string name="feature_assets_ui_risk_portfolio">Portefeuille</string>
+    <string name="feature_assets_ui_risk_annualized_return">Geannualiseerd rendement</string>
+    <string name="feature_assets_ui_risk_volatility">Volatiliteit</string>
+    <string name="feature_assets_ui_risk_max_drawdown">Maximale daling</string>
+    <string name="feature_assets_ui_risk_sharpe">Sharpe</string>
+    <string name="feature_assets_ui_risk_sortino">Sortino</string>
+    <string name="feature_assets_ui_risk_calmar">Calmar</string>
+    <string name="feature_assets_ui_risk_observations">Rendementen</string>
 </resources>

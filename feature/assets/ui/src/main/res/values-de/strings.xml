@@ -271,4 +271,14 @@
     <string name="feature_assets_ui_range_all">Gesamt</string>
     <string name="feature_assets_ui_chart_invested">Netto investiert</string>
     <string name="feature_assets_ui_chart_invested_body">Netto eingesetztes Geld: Käufe und Gebühren abzüglich der Verkaufserlöse, zum Wechselkurs des jeweiligen Tages</string>
+    <string name="feature_assets_ui_risk_title">Risiko</string>
+    <string name="feature_assets_ui_risk_hint">Beobachtet vom %1$s bis %2$s (%3$s Renditen). Der Zeitraum ist durch verfügbare Bewertungen begrenzt; Sharpe, Sortino und Calmar benötigen mindestens 60 Renditen.</string>
+    <string name="feature_assets_ui_risk_portfolio">Portfolio</string>
+    <string name="feature_assets_ui_risk_annualized_return">Annualisierte Rendite</string>
+    <string name="feature_assets_ui_risk_volatility">Volatilität</string>
+    <string name="feature_assets_ui_risk_max_drawdown">Maximaler Rückgang</string>
+    <string name="feature_assets_ui_risk_sharpe">Sharpe</string>
+    <string name="feature_assets_ui_risk_sortino">Sortino</string>
+    <string name="feature_assets_ui_risk_calmar">Calmar</string>
+    <string name="feature_assets_ui_risk_observations">Renditen</string>
 </resources>

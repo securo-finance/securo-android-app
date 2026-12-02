@@ -190,6 +190,16 @@ private fun Results(uiState: PerformanceUiState, palette: List<Color>, actions: 
     } else {
         Note(R.string.feature_assets_ui_performance_limit)
     }
+    // Securo 0.24 sends risk statistics with the time-weighted return only.
+    result.risk?.let { portfolioRisk ->
+        val portfolio = RiskSeries(stringResource(R.string.feature_assets_ui_risk_portfolio), palette.first(), portfolioRisk)
+        val benchmarks = uiState.benchmarks.mapIndexedNotNull { index, benchmark ->
+            result.benchmarks.firstOrNull { it.key.equals(benchmark.key, ignoreCase = true) }?.risk?.let { risk ->
+                RiskSeries("${benchmark.name} · ${benchmark.symbol}", palette[(index + 1) % palette.size], risk)
+            }
+        }
+        RiskCard(listOf(portfolio) + benchmarks, end = result.end)
+    }
 }
 
 /** One benchmark: its return, how the portfolio did against it, or why its data is missing. */
