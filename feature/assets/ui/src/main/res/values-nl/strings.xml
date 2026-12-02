@@ -262,4 +262,12 @@
     <string name="feature_assets_ui_performance_from">vanaf %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Hoe rendementen worden berekend</string>
     <string name="feature_assets_ui_performance_methodology_body">Tijdgewogen brutorendement: de verandering per periode, gecorrigeerd voor stortingen en opnames, samengesteld. Stortingen en opnames tellen nooit als winst of verlies.</string>
+    <string name="feature_assets_ui_performance_method">Berekeningsmethode</string>
+    <string name="feature_assets_ui_performance_twr">Tijdgewogen</string>
+    <string name="feature_assets_ui_performance_mwr">Geldgewogen</string>
+    <string name="feature_assets_ui_performance_mwr_body">Geldgewogen brutorendement (IRR): het ene percentage waarmee wat u had, plus stortingen en min opnames, uitgroeit tot de huidige waarde van de beleggingen, samengesteld over de tijd dat uw geld belegd was. Anders dan bij het tijdgewogen rendement telt het moment: geld dat vóór een stijging wordt gestort verhoogt het, vóór een daling verlaagt het. Elke benchmark wordt op dezelfde manier gemeten, alsof dezelfde bedragen op dezelfde dagen erin of eruit waren gegaan.</string>
+    <string name="feature_assets_ui_chart_period">Grafiekperiode</string>
+    <string name="feature_assets_ui_range_all">Alles</string>
+    <string name="feature_assets_ui_chart_invested">Netto geïnvesteerd</string>
+    <string name="feature_assets_ui_chart_invested_body">Netto ingelegd geld: aankopen en kosten minus de opbrengst van verkopen, tegen de wisselkoers van elke dag</string>
 </resources>

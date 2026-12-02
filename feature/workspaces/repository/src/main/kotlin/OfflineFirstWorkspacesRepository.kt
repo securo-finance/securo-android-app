@@ -242,6 +242,7 @@ internal class OfflineFirstWorkspacesRepository @Inject constructor(
         createdOn = createdAt?.substringBefore('T')?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
         managedByMe = managedByUserId != null && managedByUserId == sessionManager.currentUserId(),
         enabledModules = enabledModules?.takeIf { it.isNotEmpty() }?.toSet(),
+        isSuspended = status == SUSPENDED,
     )
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -278,3 +279,6 @@ private inline fun <T, R> WorkspacesResult<T>.map(transform: (T) -> R): Workspac
     is WorkspacesResult.Success -> WorkspacesResult.Success(transform(value))
     is WorkspacesResult.Failure -> this
 }
+
+/** Securo's `WorkspaceStatus` for a workspace that can't be changed. */
+private const val SUSPENDED = "suspended"

@@ -79,10 +79,12 @@
     <string name="feature_workspaces_ui_invitation_link_title">Σύνδεσμος πρόσκλησης</string>
     <string name="feature_workspaces_ui_invitation_link_body">Αυτός ο διακομιστής δεν μπορεί να στείλει email. Στείλτε εσείς αυτόν τον σύνδεσμο στο %1$s: λειτουργεί μία φορά και λήγει σε 7 ημέρες.</string>
     <string name="feature_workspaces_ui_invitation_copy">Αντιγραφή συνδέσμου</string>
-    <string name="feature_workspaces_ui_invitation_share">Μερίδιο</string>
+    <string name="feature_workspaces_ui_invitation_share">Κοινοποίηση</string>
     <string name="feature_workspaces_ui_invitations_title">Εκκρεμείς προσκλήσεις</string>
     <string name="feature_workspaces_ui_invitation_expires">Λήγει στις %1$s</string>
     <string name="feature_workspaces_ui_invitation_revoke">Ανάκληση πρόσκλησης</string>
     <string name="feature_workspaces_ui_invitation_revoked">Η πρόσκληση ανακλήθηκε</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">Ο σύνδεσμος θα σταματήσει να λειτουργεί. Μπορείτε να προσκαλέσετε ξανά τον/την %1$s αργότερα.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Αυτός ο χώρος εργασίας είναι σε αναστολή. Μπορείτε να διαβάσετε και να εξαγάγετε τα πάντα, αλλά τίποτα δεν μπορεί να αλλάξει.</string>
+    <string name="feature_workspaces_ui_suspended">Σε αναστολή</string>
 </resources>

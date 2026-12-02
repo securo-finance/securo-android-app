@@ -85,4 +85,6 @@
     <string name="feature_workspaces_ui_invitation_revoke">Revoke invitation</string>
     <string name="feature_workspaces_ui_invitation_revoked">Invitation revoked</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">The link stops working. You can invite %1$s again later.</string>
+    <string name="feature_workspaces_ui_suspended_notice">This workspace is suspended. You can read and export everything in it, but nothing can be changed.</string>
+    <string name="feature_workspaces_ui_suspended">Suspended</string>
 </resources>

@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Au moins 8 caractères.</string>
     <string name="feature_settings_ui_password_mismatch">Les mots de passe ne correspondent pas.</string>
     <string name="feature_settings_ui_password_changed">Mot de passe modifié.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Mot de passe modifié. « Utiliser l\'empreinte digitale » a été désactivé : réactivez-le pour vous connecter avec le nouveau mot de passe.</string>
     <string name="feature_settings_ui_section_data">Données</string>
     <string name="feature_settings_ui_export">Exporter une sauvegarde</string>
     <string name="feature_settings_ui_export_body">Télécharger tout le contenu de cet espace de travail depuis votre serveur dans un fichier zip.</string>

@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Pelo menos 8 caracteres.</string>
     <string name="feature_settings_ui_password_mismatch">As senhas não coincidem.</string>
     <string name="feature_settings_ui_password_changed">Senha alterada.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Senha alterada. “Usar impressão digital” foi desativado: ative de novo para entrar com a nova senha.</string>
     <string name="feature_settings_ui_section_data">Dados</string>
     <string name="feature_settings_ui_export">Exportar um backup</string>
     <string name="feature_settings_ui_export_body">Baixe tudo deste espaço de trabalho do seu servidor como um arquivo zip.</string>

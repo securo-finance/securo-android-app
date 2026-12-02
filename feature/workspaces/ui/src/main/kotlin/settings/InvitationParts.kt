@@ -55,9 +55,17 @@ internal fun InvitationsHeader(modifier: Modifier = Modifier) {
     )
 }
 
-/** An invitation not accepted yet: who, as what, until when; revoking it asks first. */
+/**
+ * An invitation not accepted yet: who, as what, until when; revoking it asks first. A suspended
+ * workspace lists its invitations but can't revoke them.
+ */
 @Composable
-internal fun InvitationRow(invitation: WorkspaceInvitation, onRevoke: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun InvitationRow(
+    invitation: WorkspaceInvitation,
+    onRevoke: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    canRevoke: Boolean = true,
+) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     var confirmRevoke by rememberSaveable { mutableStateOf(false) }
@@ -78,11 +86,13 @@ internal fun InvitationRow(invitation: WorkspaceInvitation, onRevoke: (String) -
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        IconButton(onClick = { confirmRevoke = true }) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.feature_workspaces_ui_invitation_revoke))
+        if (canRevoke) {
+            IconButton(onClick = { confirmRevoke = true }) {
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.feature_workspaces_ui_invitation_revoke))
+            }
         }
     }
-    if (confirmRevoke) {
+    if (confirmRevoke && canRevoke) {
         SecuroAlertDialog(
             title = stringResource(R.string.feature_workspaces_ui_invitation_revoke),
             text = stringResource(R.string.feature_workspaces_ui_invitation_revoke_body, invitation.email),

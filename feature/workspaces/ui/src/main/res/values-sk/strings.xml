@@ -79,10 +79,12 @@
     <string name="feature_workspaces_ui_invitation_link_title">Odkaz na pozvánku</string>
     <string name="feature_workspaces_ui_invitation_link_body">Tento server nevie posielať e-maily. Pošlite tento odkaz na %1$s sami: funguje raz a vyprší o 7 dní.</string>
     <string name="feature_workspaces_ui_invitation_copy">Kopírovať odkaz</string>
-    <string name="feature_workspaces_ui_invitation_share">Podiel</string>
+    <string name="feature_workspaces_ui_invitation_share">Zdieľať</string>
     <string name="feature_workspaces_ui_invitations_title">Čakajúce pozvánky</string>
     <string name="feature_workspaces_ui_invitation_expires">Vyprší %1$s</string>
     <string name="feature_workspaces_ui_invitation_revoke">Zrušiť pozvánku</string>
     <string name="feature_workspaces_ui_invitation_revoked">Pozvánka zrušená</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">Odkaz prestane fungovať. %1$s môžete neskôr pozvať znova.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Tento pracovný priestor je pozastavený. Všetko môžete čítať a exportovať, ale nič sa nedá meniť.</string>
+    <string name="feature_workspaces_ui_suspended">Pozastavený</string>
 </resources>

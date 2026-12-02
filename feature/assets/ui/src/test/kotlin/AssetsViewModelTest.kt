@@ -1,5 +1,9 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.model.CurrencyCode
+import com.usesecuro.feature.assets.repositoryapi.ValuationMethod
+import com.usesecuro.feature.assets.repositoryapi.AssetType
+import com.usesecuro.feature.assets.repositoryapi.Asset
 import com.usesecuro.core.model.SyncState
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
@@ -60,5 +64,24 @@ class AssetsViewModelTest {
 
         assertEquals(listOf("a", "b", "c"), repository.groups.first().map { it.id })
         assertEquals(AssetsError.OFFLINE, viewModel.uiState.value.error)
+    }
+
+    private fun holding(id: String, groupId: String?) = Asset(
+        id = id, name = id, type = AssetType.REAL_ESTATE, currency = CurrencyCode("USD"), valuationMethod = ValuationMethod.MANUAL,
+        units = null, groupId = groupId, currentValue = null, currentValuePrimary = null, gainLoss = null, purchaseDate = null,
+        purchasePrice = null, sellDate = null, sellPrice = null, growth = null, isArchived = false, ticker = null, lastPrice = null,
+        isSynced = false, transactionCount = 0, syncState = SyncState.SYNCED, syncError = null,
+    )
+
+    @Test
+    fun aHoldingMovesWithinItsWallet() = runTest {
+        repository.assets.value = listOf(holding("x", "a"), holding("y", "a"), holding("z", "b"))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.moveHolding("y", up = true)
+        advanceUntilIdle()
+
+        assertEquals(listOf(listOf("y", "x")), repository.assetOrders)
     }
 }

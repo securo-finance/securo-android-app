@@ -401,4 +401,9 @@
         <item quantity="two">נוצרו %1$d זוגות העברות</item>
         <item quantity="other">נוצרו %1$d זוגות העברות</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">מוטבים שכבר נמצאים בשימוש בכללים אחרים מוסתרים.</string>
+    <string name="feature_rules_ui_payees_all_assigned">כל המוטבים כבר נמצאים בשימוש בכללים אחרים.</string>
+    <string name="feature_rules_ui_payees_showing_all">מוצגים גם מוטבים שכבר נמצאים בשימוש בכללים אחרים.</string>
+    <string name="feature_rules_ui_payees_show_all">הצג הכל</string>
+    <string name="feature_rules_ui_payees_hide_assigned">הסתר מוקצים</string>
 </resources>

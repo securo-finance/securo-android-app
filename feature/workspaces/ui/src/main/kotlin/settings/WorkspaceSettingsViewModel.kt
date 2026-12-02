@@ -47,6 +47,12 @@ internal data class WorkspaceSettingsUiState(
 
     /** The server sends invitations (0.24+) instead of adding accounts at once. */
     val invites: Boolean get() = invitations != null
+
+    /** Securo 0.24: suspended by the operator, so it reads but doesn't change. */
+    val isSuspended: Boolean get() = workspace?.isSuspended == true
+
+    /** Details, invitations, roles and document reading change only while it isn't suspended (removing and archiving still work). */
+    val canEdit: Boolean get() = canManage && !isSuspended
     val hasChanges: Boolean get() = form != null && workspace != null && form != workspace.details()
 }
 

@@ -159,6 +159,8 @@ internal fun DetailsCard(
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
     defaultIcon: String? = null,
+    /** "Only the owner can change…": not when the workspace is suspended, which its own notice says. */
+    explainReadOnly: Boolean = true,
 ) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
@@ -172,7 +174,7 @@ internal fun DetailsCard(
                 stringResource(R.string.feature_workspaces_ui_details),
                 style = MaterialTheme.typography.titleMedium
             )
-            if (!editable) Text(
+            if (!editable && explainReadOnly) Text(
                 stringResource(R.string.feature_workspaces_ui_read_only),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -312,6 +314,7 @@ internal fun MemberRow(
     onChangeRole: (String, WorkspaceRole) -> Unit,
     onRemove: (String) -> Unit,
     modifier: Modifier = Modifier,
+    canChangeRoles: Boolean = true,
 ) {
     val dims = MaterialTheme.dims
     var menu by remember { mutableStateOf(false) }
@@ -351,7 +354,8 @@ internal fun MemberRow(
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     // A window of its own: cap the text like the main window (MainActivity's CappedFontScale).
                     CappedFontScale {
-                        AssignableRoles.filter { it != member.role }.forEach { role ->
+                        // A suspended workspace keeps its roles; the member can still be removed.
+                        AssignableRoles.filter { it != member.role && canChangeRoles }.forEach { role ->
                             DropdownMenuItem(
                                 text = {
                                     Text(

@@ -94,6 +94,7 @@ internal fun EditorContent(
     onOpenOtherSide: (transactionId: String) -> Unit,
     createActions: PickerCreateActions = PickerCreateActions(),
     onUnlinkRecurring: () -> Unit = {},
+    accountCollections: List<CollectionTag> = emptyList(),
 ) {
     val dims = MaterialTheme.dims
     // The description hands the keyboard to the amount once a suggestion is picked.
@@ -116,6 +117,14 @@ internal fun EditorContent(
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {
         Notices(uiState, onDiscard, onOpenOtherSide, onUnlinkRecurring)
+        // A saved transaction: where it came from, as on the web (Securo 0.24).
+        uiState.transaction?.takeIf { !uiState.isNew }?.let { transaction ->
+            AccountOrigin(
+                account = transaction.accountName ?: stringResource(R.string.feature_transactions_ui_unknown_account),
+                institution = uiState.accounts.firstOrNull { it.id == transaction.accountId }?.institution,
+                collections = accountCollections,
+            )
+        }
         DescriptionSection(
             uiState,
             onFormChange,

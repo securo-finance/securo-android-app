@@ -79,10 +79,12 @@
     <string name="feature_workspaces_ui_invitation_link_title">निमंत्रण लिंक</string>
     <string name="feature_workspaces_ui_invitation_link_body">यह सर्वर ईमेल नहीं भेज सकता। यह लिंक खुद %1$s को भेजें: यह एक बार काम करता है और 7 दिनों में समाप्त हो जाता है।</string>
     <string name="feature_workspaces_ui_invitation_copy">लिंक कॉपी करें</string>
-    <string name="feature_workspaces_ui_invitation_share">हिस्सा</string>
+    <string name="feature_workspaces_ui_invitation_share">साझा करें</string>
     <string name="feature_workspaces_ui_invitations_title">लंबित निमंत्रण</string>
     <string name="feature_workspaces_ui_invitation_expires">%1$s को समाप्त</string>
     <string name="feature_workspaces_ui_invitation_revoke">निमंत्रण रद्द करें</string>
     <string name="feature_workspaces_ui_invitation_revoked">निमंत्रण रद्द किया गया</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">लिंक काम करना बंद कर देगा। आप %1$s को बाद में फिर से आमंत्रित कर सकते हैं।</string>
+    <string name="feature_workspaces_ui_suspended_notice">यह वर्कस्पेस निलंबित है। आप सब कुछ पढ़ और निर्यात कर सकते हैं, लेकिन कुछ भी बदला नहीं जा सकता।</string>
+    <string name="feature_workspaces_ui_suspended">निलंबित</string>
 </resources>

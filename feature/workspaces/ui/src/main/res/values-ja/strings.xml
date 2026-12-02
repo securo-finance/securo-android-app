@@ -79,10 +79,12 @@
     <string name="feature_workspaces_ui_invitation_link_title">招待リンク</string>
     <string name="feature_workspaces_ui_invitation_link_body">このサーバーはメールを送信できません。このリンクをご自身で %1$s に送ってください。1回だけ使え、7日後に期限切れになります。</string>
     <string name="feature_workspaces_ui_invitation_copy">リンクをコピー</string>
-    <string name="feature_workspaces_ui_invitation_share">割合</string>
+    <string name="feature_workspaces_ui_invitation_share">共有</string>
     <string name="feature_workspaces_ui_invitations_title">保留中の招待</string>
     <string name="feature_workspaces_ui_invitation_expires">%1$s に期限切れ</string>
     <string name="feature_workspaces_ui_invitation_revoke">招待を取り消す</string>
     <string name="feature_workspaces_ui_invitation_revoked">招待を取り消しました</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">リンクは使えなくなります。%1$s さんは後でもう一度招待できます。</string>
+    <string name="feature_workspaces_ui_suspended_notice">このワークスペースは停止中です。すべての閲覧とエクスポートはできますが、変更はできません。</string>
+    <string name="feature_workspaces_ui_suspended">停止中</string>
 </resources>

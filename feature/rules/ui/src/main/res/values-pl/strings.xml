@@ -420,4 +420,9 @@
         <item quantity="many">Utworzono %1$d par transferów</item>
         <item quantity="other">Utworzono %1$d pary transferów</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Odbiorcy używani już w innych regułach są ukryci.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Wszyscy odbiorcy są już używani w innych regułach.</string>
+    <string name="feature_rules_ui_payees_showing_all">Wyświetlani są również odbiorcy używani już w innych regułach.</string>
+    <string name="feature_rules_ui_payees_show_all">Pokaż wszystkich</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Ukryj przypisanych</string>
 </resources>

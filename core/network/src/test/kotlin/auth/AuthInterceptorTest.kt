@@ -60,6 +60,36 @@ class AuthInterceptorTest {
     }
 
     @Test
+    fun handsOverTheSessionTokenAPasswordChangeIssues() {
+        tokens.token = "jwt"
+        server.enqueue(MockResponse.Builder().addHeader("X-Session-Token", "new-jwt").body("{}").build())
+
+        get("/api/users/me")
+
+        assertEquals(listOf("jwt" to "new-jwt"), tokens.issued)
+    }
+
+    @Test
+    fun answersWithoutANewTokenHandOverNothing() {
+        tokens.token = "jwt"
+        server.enqueue(MockResponse(body = "[]"))
+
+        get()
+
+        assertTrue(tokens.issued.isEmpty())
+    }
+
+    @Test
+    fun aRefusedCallHandsOverNoToken() {
+        tokens.token = "jwt"
+        server.enqueue(MockResponse.Builder().code(401).addHeader("X-Session-Token", "new-jwt").build())
+
+        get()
+
+        assertTrue(tokens.issued.isEmpty())
+    }
+
+    @Test
     fun reportsTheRejectedTokenOn401() {
         tokens.token = "jwt"
         server.enqueue(MockResponse(code = 401))
@@ -126,8 +156,15 @@ class AuthInterceptorTest {
 
         override fun currentToken(): String? = token
 
+        /** Each new session token handed over: the token the request used, and the new one. */
+        val issued = mutableListOf<Pair<String, String>>()
+
         override fun onUnauthorized(token: String) {
             rejected += token
+        }
+
+        override fun onTokenIssued(issuedFor: String, newToken: String) {
+            issued += issuedFor to newToken
         }
 
         override fun awaitRenewedToken(

@@ -151,6 +151,17 @@ class OfflineFirstWorkspacesRepositoryTest {
     }
 
     @Test
+    fun aSuspendedWorkspaceIsReadOnly() = runTest {
+        signInTo("family")
+        securo.members = listOf("personal", "club")
+
+        val list = (repository.workspaces() as WorkspacesResult.Success).value.first
+
+        assertEquals(listOf(false, true), list.map { it.isSuspended })
+        assertEquals(listOf(true, false), list.map { it.canWrite })
+    }
+
+    @Test
     fun aWorkspaceTheUserWasRemovedFromLosesItsCache() = runTest {
         signInTo("family")
         caches.onDevice += setOf("family", "club")
@@ -350,7 +361,9 @@ class OfflineFirstWorkspacesRepositoryTest {
             }
         }
 
-        private fun workspace(id: String) = """{"id":"$id","name":"$id","default_currency":"USD","role":"owner"}"""
+        /** Securo 0.24 sends a status; "club" is suspended. */
+        private fun workspace(id: String) =
+            """{"id":"$id","name":"$id","default_currency":"USD","role":"owner","status":"${if (id == "club") "suspended" else "active"}"}"""
     }
 
     private class FakeCaches : WorkspaceCaches {

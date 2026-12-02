@@ -270,4 +270,12 @@
     <string name="feature_assets_ui_performance_from">dal %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Come vengono calcolati i rendimenti</string>
     <string name="feature_assets_ui_performance_methodology_body">Rendimento lordo ponderato nel tempo: la variazione di ogni periodo, al netto di versamenti e prelievi, composta. Versamenti e prelievi non contano mai come guadagno o perdita.</string>
+    <string name="feature_assets_ui_performance_method">Metodo di calcolo</string>
+    <string name="feature_assets_ui_performance_twr">Ponderato nel tempo</string>
+    <string name="feature_assets_ui_performance_mwr">Ponderato per il capitale</string>
+    <string name="feature_assets_ui_performance_mwr_body">Rendimento lordo ponderato per il capitale (TIR): l\'unico tasso al quale ciò che possedevi, più i versamenti e meno i prelievi, raggiunge il valore attuale degli investimenti, composto per il tempo in cui il denaro è rimasto investito. A differenza di quello ponderato nel tempo, il momento conta: versare prima di un rialzo lo aumenta, prima di un ribasso lo riduce. Ogni indice è misurato allo stesso modo, come se gli stessi importi vi fossero entrati o usciti negli stessi giorni.</string>
+    <string name="feature_assets_ui_chart_period">Periodo del grafico</string>
+    <string name="feature_assets_ui_range_all">Tutto</string>
+    <string name="feature_assets_ui_chart_invested">Investito netto</string>
+    <string name="feature_assets_ui_chart_invested_body">Denaro netto investito: acquisti e commissioni meno il ricavato delle vendite, al cambio di ogni giorno</string>
 </resources>

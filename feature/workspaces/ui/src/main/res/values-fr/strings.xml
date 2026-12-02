@@ -79,10 +79,12 @@
     <string name="feature_workspaces_ui_invitation_link_title">Lien d\'invitation</string>
     <string name="feature_workspaces_ui_invitation_link_body">Ce serveur ne peut pas envoyer d\'e-mails. Envoyez ce lien à %1$s vous-même : il fonctionne une fois et expire dans 7 jours.</string>
     <string name="feature_workspaces_ui_invitation_copy">Copier le lien</string>
-    <string name="feature_workspaces_ui_invitation_share">Part</string>
+    <string name="feature_workspaces_ui_invitation_share">Partager</string>
     <string name="feature_workspaces_ui_invitations_title">Invitations en attente</string>
     <string name="feature_workspaces_ui_invitation_expires">Expire le %1$s</string>
     <string name="feature_workspaces_ui_invitation_revoke">Révoquer l\'invitation</string>
     <string name="feature_workspaces_ui_invitation_revoked">Invitation révoquée</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">Le lien ne fonctionnera plus. Vous pourrez inviter %1$s de nouveau plus tard.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Cet espace de travail est suspendu. Vous pouvez tout lire et exporter, mais rien ne peut être modifié.</string>
+    <string name="feature_workspaces_ui_suspended">Suspendu</string>
 </resources>

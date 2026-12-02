@@ -1,5 +1,9 @@
 package com.usesecuro.feature.assets.data.remote
 
+import com.usesecuro.feature.assets.repositoryapi.ArchivedHoldings
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
+import kotlinx.datetime.LocalDate
 import com.usesecuro.core.model.Money
 import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
 import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
@@ -132,9 +136,15 @@ class AssetsRemoteDataSource @Inject constructor(
     // --- Market data and ledgers ---
 
     /** `null` from a server before 0.23 (no such route). */
-    suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?> = call { api ->
+    suspend fun performance(
+        period: PerformancePeriod,
+        benchmarks: List<Benchmark>,
+        method: PerformanceMethod,
+    ): AssetsResult<PortfolioPerformance?> = call { api ->
         try {
-            api.performance(period.wireName, benchmarks.map { it.provider }, benchmarks.map { it.symbol }).toModel()
+            // Time-weighted is the default: older servers then get the request they know.
+            val wireMethod = method.wireName.takeIf { method != PerformanceMethod.TIME_WEIGHTED }
+            api.performance(period.wireName, benchmarks.map { it.provider }, benchmarks.map { it.symbol }, wireMethod).toModel()
         } catch (exception: HttpException) {
             if (exception.code() == HttpStatus.NOT_FOUND) null else throw exception
         }
@@ -209,6 +219,31 @@ class AssetsRemoteDataSource @Inject constructor(
 
     suspend fun deleteImportLog(id: String): AssetsResult<Unit> =
         call { api -> api.deleteImportLog(id).orThrow() }
+
+    /** `null` from a server before 0.24, which has no such route. */
+    suspend fun portfolioInvested(): AssetsResult<List<InvestedPoint>?> = call { api ->
+        try {
+            api.portfolioInvested().map { InvestedPoint(LocalDate.parse(it.date.take(ISO_DATE_LENGTH)), it.amount) }.sortedBy { it.date }
+        } catch (exception: HttpException) {
+            if (exception.isMissingRoute()) null else throw exception
+        }
+    }
+
+    /** `null` from a server before 0.24: `archived-count` lands on the holding route there and is refused. */
+    suspend fun archivedHoldings(): AssetsResult<ArchivedHoldings?> = call { api ->
+        try {
+            api.archivedCount().let { ArchivedHoldings(it.count, it.byWallet, it.ungrouped) }
+        } catch (exception: HttpException) {
+            if (exception.isMissingRoute()) null else throw exception
+        }
+    }
+
+    suspend fun orderAssets(ids: List<String>): AssetsResult<Unit> =
+        call { api -> api.orderAssets(AssetOrderDto(ids)).orThrow() }
+
+    /** What an older server answers a route it doesn't have: not found, the wrong method, or an id it can't read. */
+    private fun HttpException.isMissingRoute(): Boolean =
+        code() == HttpStatus.NOT_FOUND || code() == HttpStatus.METHOD_NOT_ALLOWED || code() == HttpStatus.UNPROCESSABLE_ENTITY
 
     private fun retrofit2.Response<Unit>.orThrow() {
         if (!isSuccessful) throw HttpException(this)

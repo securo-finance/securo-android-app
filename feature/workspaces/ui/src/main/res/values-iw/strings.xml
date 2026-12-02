@@ -79,10 +79,12 @@
     <string name="feature_workspaces_ui_invitation_link_title">קישור ההזמנה</string>
     <string name="feature_workspaces_ui_invitation_link_body">השרת הזה לא יכול לשלוח דוא\"ל. שלחו בעצמכם את הקישור אל %1$s: הוא עובד פעם אחת ותוקפו יפוג בעוד 7 ימים.</string>
     <string name="feature_workspaces_ui_invitation_copy">העתקת קישור</string>
-    <string name="feature_workspaces_ui_invitation_share">חלק</string>
+    <string name="feature_workspaces_ui_invitation_share">שיתוף</string>
     <string name="feature_workspaces_ui_invitations_title">הזמנות ממתינות</string>
     <string name="feature_workspaces_ui_invitation_expires">יפוג ב-%1$s</string>
     <string name="feature_workspaces_ui_invitation_revoke">ביטול הזמנה</string>
     <string name="feature_workspaces_ui_invitation_revoked">ההזמנה בוטלה</string>
     <string name="feature_workspaces_ui_invitation_revoke_body">הקישור יפסיק לעבוד. אפשר להזמין שוב את %1$s מאוחר יותר.</string>
+    <string name="feature_workspaces_ui_suspended_notice">סביבת העבודה הזו מושעית. אפשר לקרוא ולייצא הכול, אבל אי אפשר לשנות דבר.</string>
+    <string name="feature_workspaces_ui_suspended">מושעית</string>
 </resources>

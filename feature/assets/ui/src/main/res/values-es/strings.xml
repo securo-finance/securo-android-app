@@ -270,4 +270,12 @@
     <string name="feature_assets_ui_performance_from">desde %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Cómo se calcula el rendimiento</string>
     <string name="feature_assets_ui_performance_methodology_body">Rentabilidad bruta ponderada en el tiempo: la variación de cada período, descontadas aportaciones y retiradas, acumulada de forma compuesta. Las aportaciones y retiradas nunca cuentan como ganancia o pérdida.</string>
+    <string name="feature_assets_ui_performance_method">Método de cálculo</string>
+    <string name="feature_assets_ui_performance_twr">Ponderado en el tiempo</string>
+    <string name="feature_assets_ui_performance_mwr">Ponderado por el dinero</string>
+    <string name="feature_assets_ui_performance_mwr_body">Rentabilidad bruta ponderada por el dinero (TIR): la tasa única a la que lo que tenías, más las aportaciones y menos las retiradas, llega al valor actual de las inversiones, compuesta durante el tiempo en que el dinero estuvo invertido. A diferencia de la ponderada en el tiempo, el momento cuenta: aportar antes de una subida la aumenta y antes de una caída la reduce. Cada índice se mide igual, como si las mismas cantidades hubieran entrado o salido de él los mismos días.</string>
+    <string name="feature_assets_ui_chart_period">Período del gráfico</string>
+    <string name="feature_assets_ui_range_all">Todo</string>
+    <string name="feature_assets_ui_chart_invested">Invertido neto</string>
+    <string name="feature_assets_ui_chart_invested_body">Dinero neto aportado: compras y comisiones menos lo cobrado en ventas, al cambio de cada día</string>
 </resources>

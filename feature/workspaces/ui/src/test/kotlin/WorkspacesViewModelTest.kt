@@ -60,6 +60,19 @@ class WorkspacesViewModelTest {
     }
 
     @Test
+    fun aSuspendedWorkspaceReadsButDoesntChange() = runTest {
+        repository.list[0] = repository.list[0].copy(isSuspended = true)
+        val state = WorkspaceSettingsViewModel("w1", repository).uiState.value
+
+        assertTrue(state.isSuspended)
+        assertTrue(state.canManage)
+        assertFalse(state.canEdit)
+        assertFalse(repository.list[0].canWrite)
+        assertTrue(repository.list[1].canWrite)
+        assertFalse(repository.list[1].copy(role = WorkspaceRole.VIEWER).canWrite)
+    }
+
+    @Test
     fun onlyOwnersAndManagersCanEditSettings() = runTest {
         assertTrue(WorkspaceSettingsViewModel("w1", repository).uiState.value.canManage)
         assertFalse(WorkspaceSettingsViewModel("w2", repository).uiState.value.canManage)

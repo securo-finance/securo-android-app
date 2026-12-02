@@ -70,6 +70,8 @@ data class WorkspaceDto(
     /** Resolved by Securo (`module_service.py`); older servers don't send it. */
     @SerialName("enabled_modules") val enabledModules: List<String>? = null,
     val role: String? = null,
+    /** Securo 0.24: `active` or `suspended` (read and exported, not changed); older servers don't send it. */
+    val status: String? = null,
 )
 
 @Serializable
