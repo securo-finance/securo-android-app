@@ -1,6 +1,7 @@
 package com.usesecuro.feature.rules.ui.matching
 
 import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.ErrorState
@@ -101,7 +102,7 @@ internal fun QueuePane(
                 }
 
                 suggestions == null -> item(key = QueuePaneItem.LOADING.key) { ShimmerList(rows = 4) }
-                suggestions.isEmpty() -> item(key = QueuePaneItem.EMPTY.key) {
+                suggestions.isEmpty() -> emptyStateItem(key = QueuePaneItem.EMPTY.key) {
                     Empty(
                         stringResource(
                             R.string.feature_rules_ui_queue_empty

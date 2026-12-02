@@ -40,10 +40,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.component.isExpandedWindow
+import com.usesecuro.core.designsystem.theme.wideContentWidth
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -76,7 +78,8 @@ internal fun FilterRow(uiState: RulesUiState, onOpen: (FilterSheet) -> Unit) {
     val dims = MaterialTheme.dims
     val filters = uiState.filters
     FlowRow(
-        modifier = Modifier.contentWidth()
+        // The whole width on expanded windows, so the chips center on the screen over the cards.
+        modifier = (if (isExpandedWindow()) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xs),
 
         horizontalArrangement = filterRowArrangement(dims.spacing.s),
@@ -543,14 +546,23 @@ internal fun LazyListScope.ruleItems(
         return
     }
     items(rules.chunked(2), key = { pair -> "pair-" + pair.first().id }) { pair ->
-        val dims = MaterialTheme.dims
-        Row(
-            Modifier.widthIn(max = dims.layout.twoColumnMaxWidth).fillMaxWidth().height(IntrinsicSize.Min)
-                .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
-        ) {
+        CardLine {
             pair.forEach { rule -> row(rule, Modifier.weight(1f).fillMaxHeight(), true) }
             if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
+}
+
+/**
+ * One line of rule cards, at most two columns wide: as tall as its tallest card, with room around
+ * the cards like the other grids of cards.
+ */
+@Composable
+internal fun CardLine(content: @Composable RowScope.() -> Unit) {
+    val dims = MaterialTheme.dims
+    Row(
+        Modifier.wideContentWidth().height(IntrinsicSize.Min).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
+        content = content,
+    )
 }

@@ -1,6 +1,7 @@
 package com.usesecuro.feature.rules.ui.matching
 
 import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +87,7 @@ internal fun HistoryPane(
                 }
 
                 events == null -> item(key = HistoryPaneItem.LOADING.key) { ShimmerList(rows = 6) }
-                events.isEmpty() -> item(key = HistoryPaneItem.EMPTY.key) {
+                events.isEmpty() -> emptyStateItem(key = HistoryPaneItem.EMPTY.key) {
                     Row(
                         Modifier.padding(
                             horizontal = dims.spacing.l
