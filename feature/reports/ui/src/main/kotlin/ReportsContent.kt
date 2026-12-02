@@ -49,8 +49,8 @@ internal class ReportListActions(
 
 /**
  * The selected tab's report: its controls, then its cards. On wide windows (a tablet in landscape)
- * the chart cards sit in two columns, each under the shorter one, like the Dashboard's; the
- * controls, messages, the money map and the "Updated" line span both.
+ * the cards sit in two columns, each under the shorter one, like the Dashboard's (the money map
+ * beside its net income); the controls, messages and the "Updated" line span both.
  */
 @Composable
 internal fun ReportList(uiState: ReportsUiState, actions: ReportListActions) {
@@ -141,11 +141,12 @@ private fun LazyStaggeredGridScope.reportItems(
             ) {
                 UpdatedLine(presentation.report.fetchedAtEpochMillis)
             }
-            centered(ReportsScreenItem.HERO, fullLine = true, alpha = alpha) {
-                // "Net income" like Income vs expenses: the map card below already says "Money map".
+            // "Net income" like Income vs expenses: the map card already says "Money map". On wide
+            // windows the two sit side by side, the net income first, the map beside it.
+            centered(ReportsScreenItem.HERO, alpha = alpha) {
                 HeroCard(presentation, uiState.type)
             }
-            centered(ReportsScreenItem.MONEY_MAP, fullLine = true, alpha = alpha) {
+            centered(ReportsScreenItem.MONEY_MAP, alpha = alpha) {
                 MoneyMapCard(
                     presentation
                 )

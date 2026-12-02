@@ -3,6 +3,7 @@ package com.usesecuro.feature.reports.ui.plugin
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,27 +50,41 @@ internal fun PluginReportsList(
             stringResource(R.string.feature_reports_ui_plugin_none_installed),
             modifier.fillMaxSize().padding(dims.spacing.xl),
         )
-        else -> LazyColumn(
-            modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            item(key = "intro") {
-                Text(
-                    stringResource(R.string.feature_reports_ui_plugin_reports_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
-                )
+        else -> BoxWithConstraints(modifier.fillMaxSize()) {
+            // Wide windows (a tablet in landscape): square-like tiles, like the other lists there.
+            if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                PluginReportTiles(reports, onOpen)
+            } else {
+                PluginReportsColumn(reports, onOpen)
             }
-            items(count = reports.size, key = { "${reports[it].pluginId}/${reports[it].key}" }) { index ->
-                val report = reports[index]
-                ListItem(
-                    modifier = Modifier.contentWidth().clickable { onOpen(report) },
-                    overlineContent = { Text(report.pluginName) },
-                    supportingContent = report.description?.let { { Text(it) } },
-                ) { Text(report.name) }
-                HorizontalDivider(Modifier.contentWidth(), color = MaterialTheme.colorScheme.outlineVariant)
-            }
+        }
+    }
+}
+
+/** The reports as a list, on phones and narrower windows. */
+@Composable
+private fun PluginReportsColumn(reports: List<PluginReportInfo>, onOpen: (PluginReportInfo) -> Unit) {
+    val dims = MaterialTheme.dims
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        item(key = "intro") {
+            Text(
+                stringResource(R.string.feature_reports_ui_plugin_reports_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+            )
+        }
+        items(count = reports.size, key = { "${reports[it].pluginId}/${reports[it].key}" }) { index ->
+            val report = reports[index]
+            ListItem(
+                modifier = Modifier.contentWidth().clickable { onOpen(report) },
+                overlineContent = { Text(report.pluginName) },
+                supportingContent = report.description?.let { { Text(it) } },
+            ) { Text(report.name) }
+            HorizontalDivider(Modifier.contentWidth(), color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }
