@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -33,11 +34,18 @@ import java.math.BigDecimal
  * gained or lost in total ([realized], one amount per currency).
  */
 @Composable
-internal fun SoldHeader(count: Int, realized: List<Money>, open: Boolean, onToggle: () -> Unit) {
+internal fun SoldHeader(
+    count: Int,
+    realized: List<Money>,
+    open: Boolean,
+    onToggle: () -> Unit,
+    // The whole width instead of the content width cap (the wide grid).
+    fillWidth: Boolean = false,
+) {
     val dims = MaterialTheme.dims
     val state = stringResource(if (open) R.string.feature_assets_ui_sold_open else R.string.feature_assets_ui_sold_closed)
     Row(
-        Modifier.contentWidth()
+        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .clickable(role = Role.Button, onClick = onToggle)
             .semantics { stateDescription = state }
             .padding(start = dims.spacing.l, top = dims.spacing.lPlus, end = dims.spacing.l, bottom = dims.spacing.xs),
@@ -72,7 +80,7 @@ internal fun SoldHeader(count: Int, realized: List<Money>, open: Boolean, onTogg
 private fun SoldHeaderPreview() {
     SecuroTheme {
         Surface {
-            SoldHeader(3, listOf(Money(BigDecimal("1250.40"), CurrencyCode("USD"))), open = false) {}
+            SoldHeader(3, listOf(Money(BigDecimal("1250.40"), CurrencyCode("USD"))), open = false, onToggle = {})
         }
     }
 }

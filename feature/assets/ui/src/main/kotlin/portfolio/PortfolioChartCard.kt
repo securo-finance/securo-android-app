@@ -84,6 +84,8 @@ internal fun PortfolioChartCard(
     total: Money = trend.total,
     /** Net money put in over time (Securo 0.24), drawn as a dashed line; `null` from an older server. */
     invested: List<InvestedPoint>? = null,
+    /** The whole width instead of the content width cap (the wide grid). */
+    fillWidth: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     var grouping by rememberSaveable { mutableStateOf(PortfolioGrouping.WALLET) }
@@ -105,7 +107,7 @@ internal fun PortfolioChartCard(
 
     // Filled, like every chart and summary card.
     SecuroCard(
-        modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth()
+        (if (fillWidth) modifier.fillMaxWidth() else modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth())
             .padding(horizontal = dims.spacing.l)
     ) {
         Column(

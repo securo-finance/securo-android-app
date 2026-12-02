@@ -1,6 +1,7 @@
 package com.usesecuro.securoapp
 
 import com.usesecuro.feature.accounts.navigation.AccountDetailKey
+import com.usesecuro.feature.assets.navigation.AssetDetailKey
 import com.usesecuro.feature.payees.navigation.PayeeDetailKey
 import com.usesecuro.feature.payees.navigation.PayeeEditorKey
 import com.usesecuro.feature.groups.navigation.GroupDetailKey
@@ -31,9 +32,10 @@ class AdaptivePanesTest {
     }
 
     @Test
-    fun anAccountOpensFullScreenLikeTheTilesItLeaves() {
+    fun anAccountOrAHoldingOpensFullScreenLikeTheTilesItLeaves() {
         assertFalse(isDetailPane(AccountDetailKey("a")))
         assertFalse(replacesOpenDetail(AccountDetailKey("a"), AccountDetailKey("b")))
+        assertFalse(isDetailPane(AssetDetailKey("h")))
     }
 
     @Test

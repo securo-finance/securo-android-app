@@ -55,6 +55,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.FilterChip
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -100,11 +101,12 @@ internal fun LazyListScope.assetRows(
     }
 }
 
+/** The holdings' total value and count; [fillWidth] drops the content width cap (the wide grid). */
 @Composable
-internal fun SummaryCard(holdings: Holdings) {
+internal fun SummaryCard(holdings: Holdings, fillWidth: Boolean = false) {
     val dims = MaterialTheme.dims
     SecuroCard(
-        Modifier.contentWidth()
+        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
     ) {
         Column(
@@ -135,14 +137,16 @@ internal fun WalletHeader(
     section: WalletSection,
     collapsed: Boolean,
     onToggle: () -> Unit,
-    onMore: () -> Unit
+    onMore: () -> Unit,
+    /** The whole width instead of the content width cap (the wide grid). */
+    fillWidth: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val color = parseCategoryColor(section.group.color) ?: MaterialTheme.colorScheme.primary
     val expandLabel =
         stringResource(if (collapsed) R.string.feature_assets_ui_expand else R.string.feature_assets_ui_collapse)
     Row(
-        modifier = Modifier.contentWidth()
+        modifier = (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .padding(top = dims.spacing.m)
             .clickable(onClickLabel = expandLabel, onClick = onToggle)
             .padding(start = dims.spacing.l, top = dims.spacing.xs, bottom = dims.spacing.xs)
@@ -241,24 +245,8 @@ internal fun AssetRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val units =
-                    asset.units?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
-                val position = units?.let { quantity ->
-                    (if (hide) MASKED_QUANTITY else quantity.stripTrailingZeros()
-                        .toPlainString()) + (asset.lastPrice?.let {
-                        " × " + if (hide) MASKED_AMOUNT else formatUnitPrice(
-                            it.amount,
-                            it.currency,
-                            locale
-                        )
-                    } ?: "")
-                }
                 Text(
-                    listOfNotNull(
-                        if (asset.isTesouroBond) TesouroDireto.LABEL else stringResource(asset.type.labelRes),
-                        position
-                            ?: asset.name.takeIf { asset.displayName != asset.name })
-                        .joinToString(" · "),
+                    assetDetails(asset),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -298,6 +286,25 @@ internal fun AssetRow(
             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         )
     }
+}
+
+/** What a holding is and how much of it: its type, then units × price (market prices) or its own name. */
+@Composable
+internal fun assetDetails(asset: Asset): String {
+    val locale = LocalLocale.current.platformLocale
+    val hide = LocalHideAmounts.current
+    val units = asset.units?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
+    val position = units?.let { quantity ->
+        (if (hide) MASKED_QUANTITY else quantity.stripTrailingZeros().toPlainString()) + (
+            asset.lastPrice?.let {
+                " × " + if (hide) MASKED_AMOUNT else formatUnitPrice(it.amount, it.currency, locale)
+            } ?: ""
+            )
+    }
+    return listOfNotNull(
+        if (asset.isTesouroBond) TesouroDireto.LABEL else stringResource(asset.type.labelRes),
+        position ?: asset.name.takeIf { asset.displayName != asset.name },
+    ).joinToString(" · ")
 }
 
 @Composable
@@ -473,4 +480,35 @@ internal fun HoldingsFabMenu(
             FabAction(Icons.Rounded.AddChart, stringResource(R.string.feature_assets_ui_add), onAddAsset),
         ),
     )
+}
+
+/** Above the wallets: "Show archived" (when there's anything archived) and "New wallet" (writers). */
+@Composable
+internal fun HoldingsControls(
+    showArchivedChip: Boolean,
+    showArchived: Boolean,
+    onShowArchived: (Boolean) -> Unit,
+    onNewWallet: (() -> Unit)?,
+) {
+    val dims = MaterialTheme.dims
+    Row(
+        Modifier.contentWidth().padding(horizontal = dims.spacing.l),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        if (showArchivedChip) {
+            FilterChip(
+                selected = showArchived,
+                onClick = { onShowArchived(!showArchived) },
+                label = { Text(stringResource(R.string.feature_assets_ui_show_archived)) },
+            )
+        }
+        Box(Modifier.weight(1f))
+        if (onNewWallet != null) {
+            TextButton(onClick = onNewWallet) {
+                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(dims.icon.medium))
+                Text(stringResource(R.string.feature_assets_ui_new_wallet), modifier = Modifier.padding(start = dims.spacing.xs))
+            }
+        }
+    }
 }

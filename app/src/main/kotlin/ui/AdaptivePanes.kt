@@ -17,8 +17,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
-import com.usesecuro.feature.assets.navigation.AssetDetailKey
-import com.usesecuro.feature.assets.navigation.AssetsKey
 import com.usesecuro.feature.groups.navigation.GroupDetailKey
 import com.usesecuro.feature.groups.navigation.GroupsKey
 import com.usesecuro.feature.payees.navigation.PayeeDetailKey
@@ -40,18 +38,16 @@ private val Panes: Map<KClass<out NavKey>, Map<String, Any>> = buildMap {
         DashboardKey::class,
         PayeesKey::class,
         GroupsKey::class,
-        AssetsKey::class,
         SettingsKey::class,
     ).forEach { put(it, list) }
     // Detail screens only: forms (transactions, budgets, categories, goals, recurring entries,
     // rules) open full screen, where they have room and the keyboard doesn't fight the panes. So
-    // does an account: its list is a grid of tiles across the width on wide windows, which a pane
-    // beside it would squeeze into a column.
+    // do an account and a holding: their lists are grids of tiles across the width on wide windows,
+    // which a pane beside them would squeeze into a column.
     listOf(
         DashboardChartKey::class,
         PayeeDetailKey::class,
         GroupDetailKey::class,
-        AssetDetailKey::class,
         PrivacyInfoKey::class,
         LicensesKey::class,
     ).forEach { put(it, detail) }
