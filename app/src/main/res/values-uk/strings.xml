@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Керування</string>
     <string name="app_nav_preferences">Налаштування</string>
     <string name="app_offline_banner">Ви офлайн. Показано збережені дані.</string>
+    <string name="app_server_unreachable_banner">Не вдається зв’язатися з сервером. Показано збережені дані.</string>
     <string name="app_accounts_hub_accounts">Рахунки</string>
     <string name="app_accounts_hub_transactions">Операції</string>
     <string name="app_hub_coming_soon">Незабаром</string>

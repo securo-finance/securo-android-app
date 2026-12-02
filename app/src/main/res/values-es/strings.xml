@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Gestión</string>
     <string name="app_nav_preferences">Preferencias</string>
     <string name="app_offline_banner">Estás sin conexión. Mostrando datos guardados.</string>
+    <string name="app_server_unreachable_banner">No se puede conectar con tu servidor. Mostrando datos guardados.</string>
     <string name="app_accounts_hub_accounts">Cuentas</string>
     <string name="app_accounts_hub_transactions">Transacciones</string>
     <string name="app_hub_coming_soon">Próximamente</string>

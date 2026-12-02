@@ -1,5 +1,7 @@
 package com.usesecuro.feature.payees.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.designsystem.component.emptyStateItem
@@ -137,9 +139,12 @@ internal fun PayeesScreen(
         uiState.error != null -> stringResource(uiState.error.messageRes)
         else -> null
     }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_payees_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
             actions.onDismissMessage()
         }
     }

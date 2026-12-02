@@ -7,6 +7,7 @@
     <!-- Kept for when Preferences returns to the bar (TopLevelDestination.PREFERENCES). -->
     <string name="app_nav_preferences" tools:ignore="UnusedResources">Preferences</string>
     <string name="app_offline_banner">You\'re offline. Showing saved data.</string>
+    <string name="app_server_unreachable_banner">Can\'t reach your server. Showing saved data.</string>
 
     <string name="app_accounts_hub_accounts">Accounts</string>
     <string name="app_accounts_hub_transactions">Transactions</string>

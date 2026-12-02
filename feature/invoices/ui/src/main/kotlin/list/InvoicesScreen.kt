@@ -1,5 +1,7 @@
 package com.usesecuro.feature.invoices.ui.list
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.layout.Arrangement
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -109,9 +111,12 @@ internal fun InvoicesScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val message = uiState.message?.let { invoicesErrorText(it) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_invoices_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
             actions.onDismissMessage()
         }
     }

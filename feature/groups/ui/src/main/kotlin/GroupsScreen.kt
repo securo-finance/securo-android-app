@@ -1,5 +1,7 @@
 package com.usesecuro.feature.groups.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.feature.groups.navigation.GroupSearchKey
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.material3.Tab
@@ -102,9 +104,12 @@ internal fun GroupsScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.error?.let { stringResource(it.messageRes) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_groups_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }

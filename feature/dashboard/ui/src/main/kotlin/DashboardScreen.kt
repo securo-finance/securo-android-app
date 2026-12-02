@@ -1,5 +1,7 @@
 package com.usesecuro.feature.dashboard.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.graphics.graphicsLayer
 import com.usesecuro.core.ui.transition.selectionDimmedAlpha
 import com.usesecuro.feature.dashboard.ui.selection.deletedMessage
@@ -140,9 +142,12 @@ internal fun DashboardScreen(
     val errorText = uiState.error?.takeIf { uiState.presentation != null }
         ?.let { stringResource(it.messageRes) }
 
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_dashboard_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }

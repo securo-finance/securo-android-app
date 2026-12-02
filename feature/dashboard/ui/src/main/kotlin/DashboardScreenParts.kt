@@ -251,6 +251,7 @@ enum class DashBoardItemsKeys(val key: String) {
 /**
  * When the copy shown was downloaded, counting up while the screen stays open. After a failed
  * refresh ([updateFailure]) the reason leads, in the error color: the figures may be out of date.
+ * Not when the server can't be reached: the banner above every screen already says so.
  */
 @Composable
 internal fun UpdatedLine(fetchedAt: Long, updateFailure: DashboardError? = null) {
@@ -269,7 +270,7 @@ internal fun UpdatedLine(fetchedAt: Long, updateFailure: DashboardError? = null)
         )
     }
     Column(Modifier.contentWidth()) {
-        if (updateFailure != null) {
+        if (updateFailure != null && updateFailure != DashboardError.OFFLINE) {
             Text(
                 stringResource(updateFailure.messageRes),
                 style = MaterialTheme.typography.labelMedium,

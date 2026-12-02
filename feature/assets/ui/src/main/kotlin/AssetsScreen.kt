@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.lazy.LazyListScope
@@ -143,9 +145,11 @@ internal fun AssetsScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.error?.let { stringResource(it.messageRes) }
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_assets_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }
@@ -153,7 +157,7 @@ internal fun AssetsScreen(
         tradesState.errorDetail ?: tradesState.error?.let { stringResource(it.messageRes) }
     LaunchedEffect(tradeError) {
         if (tradeError != null) {
-            snackbarHostState.showSnackbar(tradeError)
+            if (offlineNotice.shouldShow(tradeError, offlineText)) snackbarHostState.showSnackbar(tradeError)
             tradeActions.onDismissError()
         }
     }

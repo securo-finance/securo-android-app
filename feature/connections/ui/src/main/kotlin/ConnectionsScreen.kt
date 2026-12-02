@@ -1,5 +1,7 @@
 package com.usesecuro.feature.connections.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.Arrangement
@@ -106,9 +108,12 @@ internal fun ConnectionsScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val message = uiState.message?.let { messageText(it) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_connections_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
             onDismissMessage()
         }
     }

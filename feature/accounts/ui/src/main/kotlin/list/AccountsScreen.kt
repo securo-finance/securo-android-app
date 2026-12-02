@@ -1,5 +1,7 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -92,9 +94,12 @@ internal fun AccountsScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.refreshError?.let { stringResource(it.errorMessageRes()) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_accounts_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }

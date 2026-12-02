@@ -1,5 +1,7 @@
 package com.usesecuro.feature.payees.ui.detail
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.layout.SectionHeading
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -108,9 +110,12 @@ internal fun PayeeDetailScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.errorDetail ?: uiState.error?.let { stringResource(it.messageRes) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_payees_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             onDismissError()
         }
     }

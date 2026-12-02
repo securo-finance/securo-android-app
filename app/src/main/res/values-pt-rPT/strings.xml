@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Gestão</string>
     <string name="app_nav_preferences">Preferências</string>
     <string name="app_offline_banner">Está offline. A mostrar dados guardados.</string>
+    <string name="app_server_unreachable_banner">Não foi possível contactar o seu servidor. A mostrar dados guardados.</string>
     <string name="app_accounts_hub_accounts">Contas</string>
     <string name="app_accounts_hub_transactions">Transações</string>
     <string name="app_hub_coming_soon">Brevemente</string>

@@ -1,5 +1,7 @@
 package com.usesecuro.feature.rules.ui
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.activity.compose.BackHandler
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -219,9 +221,12 @@ internal fun RulesScreen(
     var deletingMatch by remember { mutableStateOf<MatchRule?>(null) }
     val text = uiState.message?.let { messageText(it) } ?: uiState.errorDetail
     ?: uiState.error?.let { stringResource(it.messageRes) }
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_rules_ui_error_offline)
     LaunchedEffect(text) {
         if (text != null) {
-            snackbarHostState.showSnackbar(text)
+            if (offlineNotice.shouldShow(text, offlineText)) snackbarHostState.showSnackbar(text)
             actions.onDismissMessage()
         }
     }

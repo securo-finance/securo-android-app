@@ -1,5 +1,7 @@
 package com.usesecuro.feature.groups.ui.detail
 
+import com.usesecuro.core.ui.network.shouldShow
+import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.dims
@@ -87,9 +89,12 @@ internal fun GroupDetailScreen(
     // A member dialog shows its own errors (a snackbar would sit behind its window).
     var editingMember by rememberSaveable { mutableStateOf<String?>(null) }
     val dialogOpen = editingMember != null
+    // The banner says the server can't be reached; this screen says it only once per outage.
+    val offlineNotice = LocalOfflineNotice.current
+    val offlineText = stringResource(R.string.feature_groups_ui_error_offline)
     LaunchedEffect(errorText, dialogOpen) {
         if (errorText != null && !dialogOpen) {
-            snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
             actions.onDismissError()
         }
     }

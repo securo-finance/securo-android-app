@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Управление</string>
     <string name="app_nav_preferences">Настройки</string>
     <string name="app_offline_banner">Нет подключения. Показаны сохранённые данные.</string>
+    <string name="app_server_unreachable_banner">Не удаётся связаться с сервером. Показаны сохранённые данные.</string>
     <string name="app_accounts_hub_accounts">Счета</string>
     <string name="app_accounts_hub_transactions">Операции</string>
     <string name="app_hub_coming_soon">Скоро</string>

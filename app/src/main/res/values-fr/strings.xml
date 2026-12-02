@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Gestion</string>
     <string name="app_nav_preferences">Préférences</string>
     <string name="app_offline_banner">Vous êtes hors ligne. Données enregistrées affichées.</string>
+    <string name="app_server_unreachable_banner">Impossible de joindre votre serveur. Données enregistrées affichées.</string>
     <string name="app_accounts_hub_accounts">Comptes</string>
     <string name="app_accounts_hub_transactions">Opérations</string>
     <string name="app_hub_coming_soon">Bientôt disponible</string>

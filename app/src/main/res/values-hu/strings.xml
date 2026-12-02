@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Kezelés</string>
     <string name="app_nav_preferences">Beállítások</string>
     <string name="app_offline_banner">Nincs kapcsolat. A mentett adatokat látod.</string>
+    <string name="app_server_unreachable_banner">A szerver nem érhető el. A mentett adatokat látod.</string>
     <string name="app_accounts_hub_accounts">Számlák</string>
     <string name="app_accounts_hub_transactions">Tranzakciók</string>
     <string name="app_hub_coming_soon">Hamarosan</string>

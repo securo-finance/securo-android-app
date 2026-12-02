@@ -7,6 +7,7 @@
     <string name="app_nav_setup">Beheer</string>
     <string name="app_nav_preferences">Voorkeuren</string>
     <string name="app_offline_banner">Je bent offline. Opgeslagen gegevens worden getoond.</string>
+    <string name="app_server_unreachable_banner">Kan je server niet bereiken. Opgeslagen gegevens worden getoond.</string>
     <string name="app_accounts_hub_accounts">Rekeningen</string>
     <string name="app_accounts_hub_transactions">Transacties</string>
     <string name="app_hub_coming_soon">Binnenkort</string>
