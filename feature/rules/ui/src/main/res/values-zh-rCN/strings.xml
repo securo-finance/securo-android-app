@@ -363,4 +363,9 @@
     <plurals name="feature_rules_ui_scan_transfers_found">
         <item quantity="other">已创建 %1$d 个转账配对</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">已在其他规则中使用的交易对象已隐藏。</string>
+    <string name="feature_rules_ui_payees_all_assigned">所有交易对象均已在其他规则中使用。</string>
+    <string name="feature_rules_ui_payees_showing_all">正在显示已在其他规则中使用的交易对象。</string>
+    <string name="feature_rules_ui_payees_show_all">显示全部</string>
+    <string name="feature_rules_ui_payees_hide_assigned">隐藏已分配</string>
 </resources>
