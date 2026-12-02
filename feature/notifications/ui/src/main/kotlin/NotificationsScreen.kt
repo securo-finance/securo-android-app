@@ -33,6 +33,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.component.isExpandedWindow
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -129,13 +134,20 @@ internal fun NotificationsScreen(
 @Composable
 private fun NoNotifications(modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    // Scrollable, so pulling down still refreshes an empty list.
-    Box(modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
-        EmptyState(
-            title = stringResource(R.string.feature_notifications_ui_empty_title),
-            message = stringResource(R.string.feature_notifications_ui_empty_body),
-            modifier = Modifier.contentWidth().padding(dims.spacing.xl).padding(top = dims.spacing.xxxl),
-        )
+    // Scrollable, so pulling down still refreshes an empty list; centered in the page on expanded
+    // windows (a tablet in landscape), near the top elsewhere.
+    val expanded = isExpandedWindow()
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        Box(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = if (expanded) maxHeight else 0.dp),
+            contentAlignment = if (expanded) Alignment.Center else Alignment.TopCenter,
+        ) {
+            EmptyState(
+                title = stringResource(R.string.feature_notifications_ui_empty_title),
+                message = stringResource(R.string.feature_notifications_ui_empty_body),
+                modifier = Modifier.contentWidth().padding(dims.spacing.xl).padding(top = if (expanded) 0.dp else dims.spacing.xxxl),
+            )
+        }
     }
 }
 

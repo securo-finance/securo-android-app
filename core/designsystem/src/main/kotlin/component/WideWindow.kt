@@ -23,6 +23,17 @@ fun isWideWindow(): Boolean {
 }
 
 /**
+ * Whether the window is expanded (a tablet in landscape): wide enough for the two-column and tile
+ * layouts, where an empty page's message centers in the page instead of sitting at its top.
+ */
+@Composable
+@ReadOnlyComposable
+fun isExpandedWindow(): Boolean {
+    val width = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+    return width >= MaterialTheme.dims.layout.twoColumnMinWidth
+}
+
+/**
  * A filter row's chips, [spacing] apart: centered on wide windows (they'd hug the start of a wide
  * column otherwise), from the start on phones. A row too long to fit scrolls either way.
  */

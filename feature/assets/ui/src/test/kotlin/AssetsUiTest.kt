@@ -433,4 +433,36 @@ class AssetsUiTest {
         assertEquals(listOf(LocalDate(2026, 9, 1), LocalDate(2026, 11, 30), LocalDate(2026, 12, 1)), shown.points.map { it.date })
         assertEquals(listOf("1900", "6500", "6500"), shown.points.map { it.total.toPlainString() })
     }
+
+    @Test
+    fun theAllocationSplitsTheTotalByWalletLargestFirst() {
+        val crypto = wallet.copy(id = "w2", name = "Crypto", color = "#F59E0B")
+        val empty = wallet.copy(id = "w3", name = "Property", color = "#22C55E")
+        val holdings = buildHoldings(
+            listOf(
+                asset("etf", "600", groupId = "w1"),
+                asset("btc", "100", groupId = "w2"),
+                asset("house", "300"),
+                asset("old car", "999", sold = true),
+            ),
+            listOf(wallet, crypto, empty),
+            brl,
+            showArchived = false,
+        )
+
+        val lines = holdings.allocation()
+
+        assertEquals(listOf("Brokerage", null, "Crypto"), lines.map { it.name })
+        assertEquals(listOf(0.6, 0.3, 0.1), lines.map { it.share })
+        // What's left after the wallets: the lines add up to the total, sold holdings aside.
+        assertEquals(BigDecimal("300.00"), lines[1].amount.amount)
+        assertEquals(holdings.total.amount, lines.fold(BigDecimal.ZERO) { sum, line -> sum + line.amount.amount })
+    }
+
+    @Test
+    fun nothingToSplitWithoutAValue() {
+        val holdings = buildHoldings(listOf(asset("etf", "0", groupId = "w1")), listOf(wallet), brl, showArchived = false)
+
+        assertTrue(holdings.allocation().isEmpty())
+    }
 }

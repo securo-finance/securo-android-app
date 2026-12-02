@@ -43,6 +43,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -166,6 +168,9 @@ internal fun BudgetsScreen(
                     } else {
                         dims.contentSidePadding(maxWidth).coerceAtLeast(dims.spacing.l)
                     }
+                    val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
+                    // The page left under the month strip, for an empty month's message to center in.
+                    val emptyHeight = (maxHeight - dims.spacing.s - bottom).coerceAtLeast(0.dp)
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(if (wide) 2 else 1),
                         modifier = Modifier.fillMaxSize(),
@@ -174,7 +179,7 @@ internal fun BudgetsScreen(
                             start = side,
                             top = dims.spacing.s,
                             end = side,
-                            bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
+                            bottom = bottom
                         ),
                         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
@@ -199,24 +204,21 @@ internal fun BudgetsScreen(
                                 key = BudgetsScreenKeys.EMPTY.key,
                                 span = FullLine,
                             ) {
-                                // The heading keeps the actions reachable (suggestions) in a month without budgets.
-                                Column {
-                                    SectionHeader(R.string.feature_budgets_ui_section_budgets) {
-                                        BudgetsMenu(
-                                            uiState,
-                                            menu,
-                                            asButton = wide,
-                                        )
-                                    }
-                                    BudgetsEmptyState(onAdd = { onOpenEditor(BudgetEditorKey(month)) })
-                                }
+                                // No "Budgets" heading over nothing: its options sit under the message,
+                                // which wide windows center in the whole page.
+                                BudgetsEmptyState(
+                                    onAdd = { onOpenEditor(BudgetEditorKey(month)) },
+                                    modifier = if (wide) Modifier.heightIn(min = emptyHeight) else Modifier,
+                                    options = { BudgetsMenu(uiState, menu, asButton = true) },
+                                )
                             }
 
                             else -> budgetItems(
                                 presentation,
                                 month,
                                 onOpenEditor,
-                                onDiscard
+                                onDiscard,
+                                options = { BudgetsMenu(uiState, menu, asButton = true) },
                             ) { BudgetsMenu(uiState, menu, asButton = wide) }
                         }
                     }
@@ -231,6 +233,8 @@ private fun LazyGridScope.budgetItems(
     month: String,
     onOpenEditor: (BudgetEditorKey) -> Unit,
     onDiscard: (String) -> Unit,
+    /** The budget options as a button, under the message when there are no budgets. */
+    options: @Composable () -> Unit,
     menu: @Composable () -> Unit,
 ) {
     // When the spending was fetched, above the summary (like the Dashboard), not after every row.
@@ -257,18 +261,9 @@ private fun LazyGridScope.budgetItems(
             )
         }
     } else {
-        item(key = BudgetsScreenKeys.BUDGETED_HEADER.key, span = FullLine) {
-            SectionHeader(
-                R.string.feature_budgets_ui_section_budgets,
-                action = menu
-            )
-        }
+        // Spending but no budgets: the message (with the options) instead of an empty "Budgets" heading.
         item(key = BudgetsScreenKeys.NO_BUDGETS.key, span = FullLine) {
-            BudgetsEmptyState(onAdd = {
-                onOpenEditor(
-                    BudgetEditorKey(month)
-                )
-            })
+            BudgetsEmptyState(onAdd = { onOpenEditor(BudgetEditorKey(month)) }, options = options)
         }
     }
     if (p.unbudgeted.isNotEmpty()) {

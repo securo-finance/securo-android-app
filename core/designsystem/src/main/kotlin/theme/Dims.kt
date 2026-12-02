@@ -3,6 +3,9 @@ package com.usesecuro.core.designsystem.theme
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.ScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -212,7 +215,9 @@ data class LayoutSizes(
     /** From this content width (expanded: tablets in landscape) the Dashboard's cards sit in two columns. */
     val twoColumnMinWidth: Dp = 840.dp,
     /** The widest two columns of cards get. */
-    val twoColumnMaxWidth: Dp = 1200.dp,
+    val twoColumnMaxWidth: Dp = TwoColumnMaxWidth,
+    /** Square-like tiles in a grid (Transactions on wide windows): as many columns as fit at this width. */
+    val tileMinWidth: Dp = 200.dp,
     val tabEdgePadding: Dp = 8.dp,
     /** A text filter in a top bar (Reports' accounts): long names ellipsize instead of crowding the title. */
     val topBarFilterMaxWidth: Dp = 180.dp,
@@ -244,6 +249,8 @@ data class SkeletonSizes(
     val chartLarge: Dp = 260.dp,
     val calendar: Dp = 320.dp,
     val chartFull: Dp = 360.dp,
+    /** A chart card with its title, chips, toggles and legend (the Assets portfolio chart). */
+    val chartCard: Dp = 460.dp,
 )
 
 /** Sizes that belong to one component. */
@@ -294,9 +301,38 @@ fun Dims.contentSidePadding(available: Dp): Dp =
 /** The widest content gets ([LayoutSizes.contentMaxWidth]): lists and cards stay readable on tablets and foldables. */
 val ContentMaxWidth: Dp = 720.dp
 
+/** The widest two columns of cards get ([LayoutSizes.twoColumnMaxWidth]). */
+val TwoColumnMaxWidth: Dp = 1200.dp
+
 /** Fills the width up to [ContentMaxWidth], centred by the caller (`wrapContentWidth`, a centred column). */
 fun Modifier.contentWidth(): Modifier = widthIn(max = ContentMaxWidth).fillMaxWidth()
 
-/** The sizes for content beside a navigation rail: no floating bar to clear at the bottom. */
-fun Dims.withoutFloatingNavBar(): Dims =
-    copy(layout = layout.copy(floatingNavBarHeight = 0.dp, floatingNavBarMargin = 0.dp))
+/** Fills the width up to [TwoColumnMaxWidth]: a line over two columns of cards, lined up with them. */
+fun Modifier.wideContentWidth(): Modifier = widthIn(max = TwoColumnMaxWidth).fillMaxWidth()
+
+/**
+ * Scrolls vertically from anywhere across the width it's given, with the content centered and at
+ * most [maxWidth] wide: on a tablet, a drag in the empty sides beside a form scrolls it too (a
+ * scroll inside the narrow column didn't). Put `fillMaxSize()` (and `imePadding()`) before it.
+ */
+fun Modifier.centeredScroll(state: ScrollState, maxWidth: Dp = ContentMaxWidth): Modifier =
+    verticalScroll(state).wrapContentWidth().widthIn(max = maxWidth).fillMaxWidth()
+
+/**
+ * The sizes for content beside a navigation rail (wide windows): no floating bar to clear at the
+ * bottom, and room for Material's medium FAB, 80 dp tall instead of 56, which the FABs switch to
+ * there (`SecuroExtendedFab`, `SecuroFab`, `ExpandableFab`): the same gap above it as on phones.
+ */
+fun Dims.forNavigationRail(): Dims =
+    copy(
+        layout = layout.copy(
+            floatingNavBarHeight = 0.dp,
+            floatingNavBarMargin = 0.dp,
+            fabClearance = layout.fabClearance + MediumFabGrowth,
+            fabClearanceCompact = layout.fabClearanceCompact + MediumFabGrowth,
+            calendarClearance = layout.calendarClearance + MediumFabGrowth,
+        ),
+    )
+
+/** How much taller Material's medium FAB is than the standard one (80 dp against 56). */
+private val MediumFabGrowth: Dp = 24.dp

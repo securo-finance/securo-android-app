@@ -104,9 +104,11 @@ internal fun CalendarPane(
         BoxWithConstraints(Modifier.fillMaxSize()) {
             if (maxWidth >= dims.layout.twoColumnMinWidth) {
                 Row(Modifier.fillMaxSize()) {
+                    // The filters start lower than the list beside them's header: right under the tabs, they
+                    // looked stuck to them.
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
-                        contentPadding = PaddingValues(bottom = bottom),
+                        contentPadding = PaddingValues(top = dims.spacing.l, bottom = bottom),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         calendarItems(uiState, actions, month, latestMonth)

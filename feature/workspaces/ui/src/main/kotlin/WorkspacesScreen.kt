@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -128,6 +129,8 @@ internal fun WorkspacesScreen(
 
                 else -> LazyColumn(
                     Modifier.fillMaxSize(),
+                    // The last workspace clears the "Add workspace" button.
+                    contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Securo's order (the default workspace first); the one in use is only highlighted.

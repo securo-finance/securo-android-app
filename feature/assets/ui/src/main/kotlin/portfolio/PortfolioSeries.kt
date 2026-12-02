@@ -89,6 +89,9 @@ internal val PortfolioPalette = listOf(
 /** Key of the band for holdings without a wallet; its [PortfolioSeries.name] is `null` (the UI names it). */
 internal const val UNGROUPED = "ungrouped"
 
+/** The holdings without a wallet, in the chart and the allocation. */
+internal const val UNGROUPED_COLOR = "#64748B"
+
 /**
  * The chart's series by wallet (in the wallets' order, then holdings without one) or by holding, over
  * at most [maxPoints] dates evenly spread in time (the first and last included).
@@ -158,7 +161,7 @@ internal fun buildPortfolioChart(
                 if (loose.isEmpty()) null else series(
                     UNGROUPED,
                     null,
-                    "#64748B",
+                    UNGROUPED_COLOR,
                     loose
                 )
             )

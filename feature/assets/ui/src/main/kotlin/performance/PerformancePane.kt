@@ -1,12 +1,15 @@
 package com.usesecuro.feature.assets.ui.performance
 
 import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import com.usesecuro.core.ui.form.SegmentedLabel
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -31,6 +34,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.theme.INACTIVE_ALPHA
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
@@ -38,6 +44,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerLines
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -88,50 +95,121 @@ internal fun PerformancePane(uiState: PerformanceUiState, actions: PerformanceAc
         // The portfolio in the first; benchmarks from the third, so the two first lines differ clearly.
         listOf(colors.first()) + colors.drop(2) + colors[1]
     }
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        // Wide windows (a tablet in landscape): like the Money map, the return and its chart on the
+        // left, the benchmarks and the risk beside them.
+        // Whatever is loading or failed, so the page doesn't switch layouts when results arrive.
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            WidePerformance(uiState, palette, actions)
+            return@BoxWithConstraints
+        }
         Column(
-            Modifier.contentWidth().verticalScroll(rememberScrollState()).padding(dims.spacing.l),
+            Modifier.fillMaxSize().centeredScroll(rememberScrollState()).padding(dims.spacing.l),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
         ) {
-            Text(
-                stringResource(R.string.feature_assets_ui_performance_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            // Short labels: side by side.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
-                PerformancePeriod.entries.forEach { period ->
-                    FilterChip(
-                        selected = uiState.period == period,
-                        onClick = { actions.onPeriod(period) },
-                        label = { Text(stringResource(period.labelRes)) },
-                    )
-                }
-            }
-            if (uiState.methodsSupported) MethodChoice(uiState.method, actions.onMethod)
+            PerformanceControls(uiState, actions)
             when {
                 uiState.isLoading -> ShimmerLines(Modifier.fillMaxWidth(), lines = 4)
                 uiState.error != null -> ErrorState(stringResource(uiState.error.messageRes), onRetry = actions.onRetry)
                 uiState.unsupported -> Note(R.string.feature_assets_ui_performance_load_error)
                 else -> Results(uiState, palette, actions)
             }
-            Text(stringResource(R.string.feature_assets_ui_performance_methodology), style = MaterialTheme.typography.titleSmall)
-            Note(
-                if (uiState.method == PerformanceMethod.MONEY_WEIGHTED) {
-                    R.string.feature_assets_ui_performance_mwr_body
-                } else {
-                    R.string.feature_assets_ui_performance_methodology_body
-                },
-            )
+            Methodology(uiState.method)
         }
+    }
+}
+
+@Composable
+private fun WidePerformance(uiState: PerformanceUiState, palette: List<Color>, actions: PerformanceActions) {
+    val dims = MaterialTheme.dims
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(dims.spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    ) {
+        // Centered over the two columns, at most the content width.
+        Box(Modifier.contentWidth()) { PerformanceControls(uiState, actions, centered = true) }
+        // The last results stay while new ones load (another period, method or benchmark), dimmed
+        // like Reports', instead of a shimmer that changes the page's height.
+        val reloading = uiState.isLoading && uiState.result != null
+        Row(
+            Modifier.widthIn(max = dims.layout.twoColumnMaxWidth).fillMaxWidth().alpha(if (reloading) INACTIVE_ALPHA else 1f),
+            horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+                when {
+                    // A refresh keeps the last results on screen; only a first load shimmers.
+                    uiState.result != null -> ReturnCard(uiState, palette)
+                    uiState.isLoading -> ShimmerCards(Modifier.fillMaxWidth(), heights = listOf(dims.skeleton.chartCard))
+                    uiState.error != null -> ErrorState(stringResource(uiState.error.messageRes), onRetry = actions.onRetry)
+                    uiState.unsupported -> Note(R.string.feature_assets_ui_performance_load_error)
+                }
+                Methodology(uiState.method)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+                if (uiState.result != null) {
+                    Benchmarks(uiState, palette, actions)
+                } else if (uiState.isLoading) {
+                    ShimmerCards(Modifier.fillMaxWidth(), heights = listOf(dims.skeleton.row, dims.skeleton.chart))
+                }
+            }
+        }
+    }
+}
+
+/** What the tab measures, its periods and (Securo 0.24) the method. */
+@Composable
+private fun PerformanceControls(uiState: PerformanceUiState, actions: PerformanceActions, centered: Boolean = false) {
+    val dims = MaterialTheme.dims
+    Column(
+        horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.m),
+    ) {
+        Text(
+            stringResource(R.string.feature_assets_ui_performance_description),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+        )
+        // Short labels: side by side.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s, if (centered) Alignment.CenterHorizontally else Alignment.Start),
+        ) {
+            PerformancePeriod.entries.forEach { period ->
+                FilterChip(
+                    selected = uiState.period == period,
+                    onClick = { actions.onPeriod(period) },
+                    label = { Text(stringResource(period.labelRes)) },
+                )
+            }
+        }
+        if (uiState.methodsSupported) MethodChoice(uiState.method, actions.onMethod, centered)
+    }
+}
+
+/** How the returns are worked out, for the method in use. */
+@Composable
+private fun Methodology(method: PerformanceMethod) {
+    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.m)) {
+        Text(stringResource(R.string.feature_assets_ui_performance_methodology), style = MaterialTheme.typography.titleSmall)
+        Note(
+            if (method == PerformanceMethod.MONEY_WEIGHTED) {
+                R.string.feature_assets_ui_performance_mwr_body
+            } else {
+                R.string.feature_assets_ui_performance_methodology_body
+            },
+        )
     }
 }
 
 /** Securo 0.24: time-weighted or money-weighted, as on the web. */
 @Composable
-private fun MethodChoice(method: PerformanceMethod, onMethod: (PerformanceMethod) -> Unit) {
+private fun MethodChoice(method: PerformanceMethod, onMethod: (PerformanceMethod) -> Unit, centered: Boolean = false) {
     val dims = MaterialTheme.dims
-    Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+    Column(
+        horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+    ) {
         Text(
             stringResource(R.string.feature_assets_ui_performance_method),
             style = MaterialTheme.typography.labelLarge,
@@ -158,6 +236,15 @@ private fun MethodChoice(method: PerformanceMethod, onMethod: (PerformanceMethod
 
 @Composable
 private fun Results(uiState: PerformanceUiState, palette: List<Color>, actions: PerformanceActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.m)) {
+        ReturnCard(uiState, palette)
+        Benchmarks(uiState, palette, actions)
+    }
+}
+
+/** The portfolio's return over the period and the chart of it against the benchmarks. */
+@Composable
+private fun ReturnCard(uiState: PerformanceUiState, palette: List<Color>) {
     val result = uiState.result ?: return
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
@@ -177,29 +264,38 @@ private fun Results(uiState: PerformanceUiState, palette: List<Color>, actions: 
             }
         }
     }
-    Text(stringResource(R.string.feature_assets_ui_performance_benchmarks), style = MaterialTheme.typography.titleSmall)
-    uiState.benchmarks.forEachIndexed { index, benchmark ->
-        val metrics = result.benchmarks.firstOrNull { it.key.equals(benchmark.key, ignoreCase = true) }
-        BenchmarkRow(benchmark, metrics, palette[(index + 1) % palette.size], onRemove = { actions.onRemove(benchmark.key) })
-    }
-    if (uiState.canAddBenchmark) {
-        OutlinedButton(onClick = actions.onCompare, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Rounded.Add, contentDescription = null)
-            Text(stringResource(R.string.feature_assets_ui_performance_compare), Modifier.padding(start = dims.spacing.s))
+}
+
+/** The benchmarks, how each did, adding one, then the risk statistics (Securo 0.24). */
+@Composable
+private fun Benchmarks(uiState: PerformanceUiState, palette: List<Color>, actions: PerformanceActions) {
+    val result = uiState.result ?: return
+    val dims = MaterialTheme.dims
+    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.m)) {
+        Text(stringResource(R.string.feature_assets_ui_performance_benchmarks), style = MaterialTheme.typography.titleSmall)
+        uiState.benchmarks.forEachIndexed { index, benchmark ->
+            val metrics = result.benchmarks.firstOrNull { it.key.equals(benchmark.key, ignoreCase = true) }
+            BenchmarkRow(benchmark, metrics, palette[(index + 1) % palette.size], onRemove = { actions.onRemove(benchmark.key) })
         }
-    } else {
-        Note(R.string.feature_assets_ui_performance_limit)
-    }
-    // Securo 0.24 sends risk statistics with the time-weighted return only.
-    result.risk?.let { portfolioRisk ->
-        val portfolio = RiskSeries(stringResource(R.string.feature_assets_ui_risk_portfolio), palette.first(), portfolioRisk)
-        val benchmarks = uiState.benchmarks.mapIndexedNotNull { index, benchmark ->
-            result.benchmarks.firstOrNull { it.key.equals(benchmark.key, ignoreCase = true) }?.risk?.let { risk ->
-                RiskSeries("${benchmark.name} · ${benchmark.symbol}", palette[(index + 1) % palette.size], risk)
+        if (uiState.canAddBenchmark) {
+            OutlinedButton(onClick = actions.onCompare, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Rounded.Add, contentDescription = null)
+                Text(stringResource(R.string.feature_assets_ui_performance_compare), Modifier.padding(start = dims.spacing.s))
             }
+        } else {
+            Note(R.string.feature_assets_ui_performance_limit)
         }
-        val requestedStart = (result.period ?: uiState.period).requestedStart(result.end)
-        RiskCard(listOf(portfolio) + benchmarks, end = result.end, limited = portfolioRisk.start > requestedStart)
+        // Securo 0.24 sends risk statistics with the time-weighted return only.
+        result.risk?.let { portfolioRisk ->
+            val portfolio = RiskSeries(stringResource(R.string.feature_assets_ui_risk_portfolio), palette.first(), portfolioRisk)
+            val benchmarks = uiState.benchmarks.mapIndexedNotNull { index, benchmark ->
+                result.benchmarks.firstOrNull { it.key.equals(benchmark.key, ignoreCase = true) }?.risk?.let { risk ->
+                    RiskSeries("${benchmark.name} · ${benchmark.symbol}", palette[(index + 1) % palette.size], risk)
+                }
+            }
+            val requestedStart = (result.period ?: uiState.period).requestedStart(result.end)
+            RiskCard(listOf(portfolio) + benchmarks, end = result.end, limited = portfolioRisk.start > requestedStart)
+        }
     }
 }
 

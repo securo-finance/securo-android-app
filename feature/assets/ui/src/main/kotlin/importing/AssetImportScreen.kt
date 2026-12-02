@@ -1,6 +1,7 @@
 package com.usesecuro.feature.assets.ui.importing
 
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -12,9 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.Button
@@ -148,8 +147,8 @@ internal fun AssetImportScreen(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             Column(
-                Modifier.widthIn(max = dims.layout.formMaxWidth).fillMaxSize()
-                    .verticalScroll(rememberScrollState()).padding(dims.spacing.l),
+                Modifier.fillMaxSize()
+                    .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth).padding(dims.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
             ) {
                 Text(

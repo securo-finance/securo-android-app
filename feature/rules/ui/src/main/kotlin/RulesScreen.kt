@@ -1,7 +1,9 @@
 package com.usesecuro.feature.rules.ui
 
 import androidx.activity.compose.BackHandler
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.designsystem.theme.wideContentWidth
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,6 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.component.isExpandedWindow
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -292,6 +294,7 @@ internal fun RulesScreen(
                             modifier = Modifier.fillMaxSize(),
                         ) {
                             val rules = uiState.rules
+                            val twoColumns = isExpandedWindow()
                             LazyColumn(
                                 modifier = Modifier.fillMaxSize(),
                                 contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
@@ -303,12 +306,12 @@ internal fun RulesScreen(
                                     SectionTitle(
                                         stringResource(R.string.feature_rules_ui_categorization),
                                         stringResource(R.string.feature_rules_ui_categorization_hint),
-                                        Modifier.contentWidth()
+                                        if (twoColumns) Modifier.wideContentWidth() else Modifier.contentWidth()
                                     )
                                 }
                                 when {
                                     rules == null -> item(key = RulesScreenItem.LOADING.key) { ShimmerList() }
-                                    rules.isEmpty() -> item(key = RulesScreenItem.EMPTY.key) {
+                                    rules.isEmpty() -> emptyStateItem(key = RulesScreenItem.EMPTY.key) {
                                         Column(
                                             Modifier.contentWidth().padding(dims.spacing.xxl),
                                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -328,9 +331,12 @@ internal fun RulesScreen(
                                         }
                                     }
 
-                                    else -> items(rules, key = { it.id }) { rule ->
+                                    // Rows, or cards two to a line on wide windows.
+                                    else -> ruleItems(rules, twoColumns) { rule, cardModifier, card ->
                                         RuleRow(
                                             rule = rule,
+                                            modifier = cardModifier,
+                                            card = card,
                                             names = uiState.names,
                                             enabled = !uiState.isWorking,
                                             onClick = {
@@ -338,18 +344,10 @@ internal fun RulesScreen(
                                                     rule.id
                                                 ) else onNavigate(RuleEditorKey(rule.id))
                                             },
-                                            onToggle = if (canWrite) {
-                                                { actions.onSetActive(rule, !rule.isActive) }
-                                            } else {
-                                                null
-                                            },
+                                            onToggle = { actions.onSetActive(rule, !rule.isActive) }.takeIf { canWrite },
                                             selecting = uiState.isSelecting,
                                             selected = rule.id in uiState.selected,
-                                            onLongClick = if (canWrite) {
-                                                { actions.onToggleSelection(rule.id) }
-                                            } else {
-                                                null
-                                            },
+                                            onLongClick = { actions.onToggleSelection(rule.id) }.takeIf { canWrite },
                                         )
                                     }
                                 }
@@ -367,6 +365,7 @@ internal fun RulesScreen(
                                             onExport = matchingActions.sets.onExport,
                                             onImport = matchingActions.sets.onImport,
                                         ),
+                                        wide = twoColumns,
                                     )
                                 }
                             }

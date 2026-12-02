@@ -2,6 +2,7 @@ package com.usesecuro.feature.recurring.ui.calendar
 
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.feature.recurring.ui.amountLabel
+import com.usesecuro.feature.recurring.ui.RULE_COLOR
 import com.usesecuro.core.ui.layout.SectionHeading
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.foundation.clickable
@@ -27,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -76,6 +78,13 @@ internal fun UpcomingPane(
         onRefresh = actions.onRefresh,
         modifier = modifier.fillMaxSize()
     ) {
+      BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Wide windows (a tablet in landscape): the month and its totals across the top, the calendar
+        // on the left, the month's (or day's) occurrences as square-like cards on the right.
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            UpcomingWide(uiState, actions)
+            return@BoxWithConstraints
+        }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
@@ -151,13 +160,14 @@ internal fun UpcomingPane(
             }
         }
     }
+      }
 }
 
 @Composable
-private fun MonthTotals(upcoming: UpcomingPresentation) {
+internal fun MonthTotals(upcoming: UpcomingPresentation, fillWidth: Boolean = false) {
     val dims = MaterialTheme.dims
     SecuroCard(
-        Modifier.contentWidth()
+        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
     ) {
         Column(
@@ -225,7 +235,7 @@ private fun MonthTotals(upcoming: UpcomingPresentation) {
 }
 
 @Composable
-private fun ListHeader(day: LocalDate?, onClearDay: (LocalDate) -> Unit) {
+internal fun ListHeader(day: LocalDate?, onClearDay: (LocalDate) -> Unit) {
     val dims = MaterialTheme.dims
     Row(
         Modifier.contentWidth()
@@ -250,7 +260,7 @@ private fun ListHeader(day: LocalDate?, onClearDay: (LocalDate) -> Unit) {
 
 /** "Income" or "Bills" over its rows, in its color, with how many there are. */
 @Composable
-private fun FlowHeader(title: Int, count: Int, income: Boolean, modifier: Modifier = Modifier) {
+internal fun FlowHeader(title: Int, count: Int, income: Boolean, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     Row(
         modifier
@@ -293,7 +303,7 @@ private fun OccurrenceRow(occurrence: Occurrence, onClick: () -> Unit) {
         ) {
             CategoryAvatar(
                 icon = rule.categoryIcon,
-                color = rule.categoryColor ?: NO_CATEGORY_COLOR
+                color = rule.categoryColor ?: RULE_COLOR
             )
             Column(Modifier.weight(1f)) {
                 Text(
@@ -340,7 +350,6 @@ private fun UpcomingPlaceholder() {
 
 
 /** The list's avatar color for a rule without a category (indigo, like the list view). */
-private const val NO_CATEGORY_COLOR = "#6366F1"
 
 /** The calendar view list's fixed rows, by key. */
 private enum class UpcomingItem(val key: String) {

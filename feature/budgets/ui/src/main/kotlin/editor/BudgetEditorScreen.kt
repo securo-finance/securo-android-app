@@ -1,6 +1,7 @@
 package com.usesecuro.feature.budgets.ui.editor
 
 import com.usesecuro.core.common.money.parseAmount
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import com.usesecuro.core.ui.calculator.toFieldText
 import com.usesecuro.core.ui.calculator.CalculatorSheet
 import com.usesecuro.core.ui.calculator.CalculatorButton
@@ -26,13 +27,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -177,10 +176,9 @@ private fun EditorContent(
 
     Column(
         modifier = Modifier
-            .widthIn(max = dims.layout.formMaxWidth)
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
             .padding(dims.spacing.l),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {

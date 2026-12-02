@@ -1,11 +1,8 @@
 package com.usesecuro.feature.recurring.ui
 
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.lazy.LazyListScope
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -216,21 +213,19 @@ private fun RulesList(
         modifier = modifier.fillMaxSize()
     ) {
         val presentation = uiState.presentation
-        // The list's rows; beside the card on wide windows (the card then leaves the list).
-        val listContent: LazyListScope.(withSummary: Boolean) -> Unit = { withSummary ->
+        // The list's rows, under the card.
+        val listContent: LazyListScope.() -> Unit = {
             when {
                 presentation == null -> item(key = RulesListItem.LOADING.key) {
                     ShimmerList()
                 }
 
-                presentation.active.isEmpty() && presentation.inactive.isEmpty() -> item(key = RulesListItem.EMPTY.key) {
+                presentation.active.isEmpty() && presentation.inactive.isEmpty() -> emptyStateItem(key = RulesListItem.EMPTY.key) {
                     RecurringEmptyState(onAdd = { onOpenEditor(RecurringEditorKey()) })
                 }
 
                 else -> {
-                    if (withSummary) {
-                        item(key = RulesListItem.SUMMARY.key) { SummaryCard(presentation) }
-                    }
+                    item(key = RulesListItem.SUMMARY.key) { SummaryCard(presentation) }
                     item(key = RulesListItem.TYPE_FILTER.key) {
                         TypeFilterChips(uiState.typeFilter, onSelectTypeFilter)
                     }
@@ -281,31 +276,17 @@ private fun RulesList(
             }
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val hasRules =
-                presentation != null && (presentation.active.isNotEmpty() || presentation.inactive.isNotEmpty())
-            if (hasRules && maxWidth >= dims.layout.twoColumnMinWidth) {
-                // Wide windows (a tablet in landscape): "About per month" beside the rules.
-                Row(Modifier.fillMaxSize()) {
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .verticalScroll(rememberScrollState())
-                            .padding(bottom = dims.layout.fabClearance),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) { presentation?.let { SummaryCard(it) } }
-                    LazyColumn(
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) { listContent(false) }
-                }
+            val noRules = presentation != null && presentation.active.isEmpty() && presentation.inactive.isEmpty()
+            if (!noRules && maxWidth >= dims.layout.twoColumnMinWidth) {
+                // Wide windows (a tablet in landscape): the expected amounts, the filter, then the rules
+                // as square-like cards; also while they load, so the page doesn't switch layouts.
+                RecurringGrid(uiState, onOpenEditor, onDiscard, onSelectTypeFilter)
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                ) { listContent(true) }
+                ) { listContent() }
             }
         }
     }

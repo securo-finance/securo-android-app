@@ -1,6 +1,7 @@
 package com.usesecuro.feature.assets.ui.importing
 
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -142,7 +143,7 @@ internal fun AssetImportHistoryScreen(
                         }
 
                         logs == null -> item(key = AssetImportHistoryScreenItem.LOADING.key) { ShimmerList() }
-                        logs.isEmpty() -> item(key = AssetImportHistoryScreenItem.EMPTY.key) {
+                        logs.isEmpty() -> emptyStateItem(key = AssetImportHistoryScreenItem.EMPTY.key) {
                             EmptyState(
                                 message = stringResource(R.string.feature_assets_ui_imports_empty),
                                 title = stringResource(R.string.feature_assets_ui_imports_empty_title),

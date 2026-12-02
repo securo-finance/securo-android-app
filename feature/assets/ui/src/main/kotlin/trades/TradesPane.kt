@@ -1,5 +1,19 @@
 package com.usesecuro.feature.assets.ui.trades
 
+import com.usesecuro.core.designsystem.component.fullLineItem
+import com.usesecuro.core.designsystem.component.emptyStateItem
+import com.usesecuro.core.designsystem.component.atLeastSquare
+import com.usesecuro.core.designsystem.component.TileCard
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.feature.assets.ui.shared.displaySymbol
 
 import androidx.compose.foundation.layout.FlowRow
@@ -19,8 +33,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -62,14 +74,21 @@ internal fun TradesPane(
         onRefresh = onRefresh,
         modifier = modifier.fillMaxSize()
     ) {
-        LazyColumn(
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Rows on phones; square-like tiles in as many columns as fit on wide windows.
+        val tiles = maxWidth >= dims.layout.twoColumnMinWidth
+        val side = if (tiles) dims.spacing.l else 0.dp
+        LazyVerticalGrid(
+            columns = if (tiles) GridCells.Adaptive(dims.layout.tileMinWidth) else GridCells.Fixed(1),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            contentPadding = PaddingValues(start = side, end = side, bottom = dims.layout.fabClearance),
+            horizontalArrangement = Arrangement.spacedBy(if (tiles) dims.spacing.m else 0.dp),
+            verticalArrangement = Arrangement.spacedBy(if (tiles) dims.spacing.m else 0.dp),
         ) {
-            item(key = TradesPaneItem.FILTERS.key) {
+            fullLineItem(key = TradesPaneItem.FILTERS.key) {
                 FlowRow(
-                    modifier = Modifier.contentWidth().padding(
+                    // The full width on wide windows, so the chips center on the screen.
+                    modifier = (if (tiles) Modifier.fillMaxWidth() else Modifier.contentWidth()).padding(
                         horizontal = dims.spacing.l,
                         vertical = dims.spacing.s
                     ),
@@ -101,8 +120,8 @@ internal fun TradesPane(
             }
             val trades = uiState.trades
             when {
-                trades == null -> item(key = TradesPaneItem.LOADING.key) { ShimmerList() }
-                trades.isEmpty() -> item(key = TradesPaneItem.EMPTY.key) {
+                trades == null -> fullLineItem(key = TradesPaneItem.LOADING.key) { ShimmerList() }
+                trades.isEmpty() -> emptyStateItem(key = TradesPaneItem.EMPTY.key, pageHeight = maxHeight) {
                     Column(
                         Modifier.contentWidth().padding(
                             horizontal = dims.spacing.l,
@@ -124,13 +143,72 @@ internal fun TradesPane(
                 }
 
                 else -> items(trades, key = { it.id }) { trade ->
-                    TradeRow(
-                        trade,
-                        showAsset = true,
-                        onClick = if (canWrite) {
-                            { onOpenTrade(trade) }
-                        } else null)
+                    val onClick = if (canWrite) {
+                        { onOpenTrade(trade) }
+                    } else null
+                    if (tiles) {
+                        TradeTile(trade, onClick)
+                    } else {
+                        // Centered at the content width, like the list it replaced.
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                            TradeRow(trade, showAsset = true, onClick = onClick)
+                        }
+                    }
                 }
+            }
+        }
+        }
+    }
+}
+
+/** What a trade did: "10 × $150.00", or a split's "1 → 100". */
+@Composable
+private fun tradeDetail(trade: AssetTrade): String {
+    val locale = LocalLocale.current.platformLocale
+    val hide = LocalHideAmounts.current
+    if (trade.kind == TradeKind.SPLIT) return "${trade.oldUnits ?: 1} ${forwardArrow()} ${trade.newUnits ?: 1}"
+    val quantity = if (hide) MASKED_QUANTITY else trade.quantity.stripTrailingZeros().toPlainString()
+    return "$quantity × " + if (hide) MASKED_AMOUNT else formatUnitPrice(trade.price.amount, trade.price.currency, locale)
+}
+
+private val TradeKind.color: Color
+    @Composable get() = when (this) {
+        TradeKind.BUY -> SecuroTheme.extendedColors.income
+        TradeKind.SELL -> SecuroTheme.extendedColors.expense
+        TradeKind.SPLIT -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+/**
+ * One buy, sell or split as a square-like card (wide windows): the logo, the symbol, its kind and
+ * what it did, the date, and the total at the bottom (a split has none); viewers can't tap it.
+ */
+@Composable
+private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
+    val dims = MaterialTheme.dims
+    TileCard {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .atLeastSquare()
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+                .padding(dims.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+        ) {
+            AssetLogo(trade.logoUrl, AssetType.STOCK, size = dims.avatar.medium)
+            Spacer(Modifier.size(dims.spacing.xs))
+            Text(
+                trade.ticker?.let { displaySymbol(it, trade.assetName) } ?: trade.assetName.orEmpty(),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            StatusBadge(stringResource(trade.kind.labelRes), trade.kind.color)
+            Text(tradeDetail(trade), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(formatDate(trade.date), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // The total sits at the bottom, however much text there is above it.
+            Spacer(Modifier.weight(1f))
+            if (trade.kind != TradeKind.SPLIT) {
+                MoneyText(trade.total, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold))
             }
         }
     }
@@ -145,8 +223,6 @@ internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Uni
     val isSplit = trade.kind == TradeKind.SPLIT
     val tap = onClick
     val dims = MaterialTheme.dims
-    val locale = LocalLocale.current.platformLocale
-    val hide = LocalHideAmounts.current
     Column(Modifier.contentWidth()) {
         Row(
             Modifier.fillMaxWidth()
@@ -176,25 +252,9 @@ internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Uni
                     horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val color = when (trade.kind) {
-                        TradeKind.BUY -> SecuroTheme.extendedColors.income
-                        TradeKind.SELL -> SecuroTheme.extendedColors.expense
-                        TradeKind.SPLIT -> MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                    StatusBadge(stringResource(trade.kind.labelRes), color)
-                    val quantity =
-                        if (hide) MASKED_QUANTITY else trade.quantity.stripTrailingZeros()
-                            .toPlainString()
+                    StatusBadge(stringResource(trade.kind.labelRes), trade.kind.color)
                     Text(
-                        if (isSplit) {
-                            "${trade.oldUnits ?: 1} ${forwardArrow()} ${trade.newUnits ?: 1}"
-                        } else {
-                            "$quantity × " + if (hide) MASKED_AMOUNT else formatUnitPrice(
-                                trade.price.amount,
-                                trade.price.currency,
-                                locale
-                            )
-                        },
+                        tradeDetail(trade),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
