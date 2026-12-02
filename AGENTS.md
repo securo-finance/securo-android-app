@@ -117,9 +117,11 @@ Feature-first, multi-module:
   stack and survives switching.
 - **Database** — all features' Room entities register in `:app-database`
   (`SecuroDatabase`). One database file per workspace. **While in development
-  there are no migrations:** after changing an entity, bump `version` by one;
+  there are no migrations:** `version` goes up only once per production release,
+  never for a change in development; after changing an entity, reinstall the debug
+  build (or clear its data). On an update with a higher version,
   `fallbackToDestructiveMigration` rebuilds the cache and the next sync refills
-  it. Schemas are still exported so migrations can return before release.
+  it. Schemas are still exported so migrations can return.
 - **Offline-first** — Room entities carry a `syncState`; repositories implement
   `Syncable`; `WorkManager` runs sync passes. A pass syncs the active workspace,
   then others on the device.

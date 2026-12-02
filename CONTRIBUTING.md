@@ -43,7 +43,8 @@ Run the full check locally — CI runs the same:
   newlines).
 - If you add or change a user-facing string, add **all translations** (the app
   ships 18 languages; `lint`'s `MissingTranslation` fails otherwise).
-- If you change a Room entity, bump the database version (see `AGENTS.md`).
+- If you change a Room entity, don't bump the database version: reinstall the debug build.
+  The version goes up once per production release (see `AGENTS.md`).
 - A pull request is merged only when every CI check (code quality, lint, tests, secret
   scan) is green.
 
