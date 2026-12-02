@@ -214,16 +214,32 @@ internal fun UnbudgetedRow(line: BudgetLine, onSetBudget: () -> Unit) {
     }
 }
 
+/**
+ * No budgets this month: the message centered across the width, with "Add budget" and, under it,
+ * [options] (the budget options: suggestions, copying a month, the outlook), which the "Budgets"
+ * heading carries when there are budgets.
+ */
 @Composable
-internal fun BudgetsEmptyState(onAdd: () -> Unit) {
+internal fun BudgetsEmptyState(
+    onAdd: () -> Unit,
+    modifier: Modifier = Modifier,
+    options: (@Composable () -> Unit)? = null,
+) {
     val dims = MaterialTheme.dims
-    EmptyState(
-        message = stringResource(R.string.feature_budgets_ui_empty_body),
-        title = stringResource(R.string.feature_budgets_ui_empty_title),
-        actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_budgets_ui_add) else null,
-        onAction = onAdd,
-        modifier = Modifier.contentWidth().padding(vertical = dims.spacing.xxxl),
-    )
+    Column(
+        modifier.fillMaxWidth().padding(vertical = dims.spacing.xxxl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s, Alignment.CenterVertically),
+    ) {
+        EmptyState(
+            message = stringResource(R.string.feature_budgets_ui_empty_body),
+            title = stringResource(R.string.feature_budgets_ui_empty_title),
+            actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_budgets_ui_add) else null,
+            onAction = onAdd,
+            modifier = Modifier.contentWidth(),
+        )
+        options?.invoke()
+    }
 }
 
 @Composable
