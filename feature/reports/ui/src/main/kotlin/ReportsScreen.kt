@@ -8,11 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Scaffold
@@ -37,6 +33,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.feature.reports.repositoryapi.ReportInterval
+import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
+import com.usesecuro.feature.reports.ui.plugin.PluginReportsList
 import com.usesecuro.feature.reports.ui.plugin.PluginReportsViewModel
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
@@ -51,7 +49,7 @@ internal fun ReportsRoute(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     onOpenStatement: () -> Unit = {},
-    onOpenPluginReports: () -> Unit = {},
+    onOpenPluginReport: (PluginReportInfo) -> Unit = {},
     viewModel: ReportsViewModel = hiltViewModel(),
     pluginReports: PluginReportsViewModel = hiltViewModel(),
 ) {
@@ -74,7 +72,8 @@ internal fun ReportsRoute(
         onRetry = { viewModel.refresh() },
         onDismissError = viewModel::dismissError,
         onBack = onBack,
-        onOpenPluginReports = onOpenPluginReports.takeIf { !plugins.isNullOrEmpty() },
+        pluginReports = plugins,
+        onOpenPluginReport = onOpenPluginReport,
         modifier = modifier,
     )
 }
@@ -99,8 +98,9 @@ internal fun ReportsScreen(
     onOpenStatement: () -> Unit = {},
     onRetry: () -> Unit = onRefresh,
     onBack: (() -> Unit)? = null,
-    /** Opens the reports the server's plugins add; `null` when none does. */
-    onOpenPluginReports: (() -> Unit)? = null,
+    /** The reports the server's plugins add (`null` while loading): a last tab when there are any. */
+    pluginReports: List<PluginReportInfo>? = null,
+    onOpenPluginReport: (PluginReportInfo) -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -114,6 +114,12 @@ internal fun ReportsScreen(
     }
     var pickRange by rememberSaveable { mutableStateOf(false) }
     var pickAccounts by rememberSaveable { mutableStateOf(false) }
+    // The plugins' reports get a tab after the built-in ones, only when the server has some.
+    val hasPlugins = !pluginReports.isNullOrEmpty()
+    val reportPages = ReportTab.entries.size
+    // The tabs are pages: swiping the content moves between them, like tapping a tab.
+    val pagerState = rememberPagerState(initialPage = uiState.tab.ordinal) { reportPages + if (hasPlugins) 1 else 0 }
+    val onPluginsTab = pagerState.currentPage >= reportPages
 
     Scaffold(
         modifier = modifier,
@@ -122,13 +128,9 @@ internal fun ReportsScreen(
                 title = stringResource(R.string.feature_reports_ui_title),
                 onBack = onBack,
                 actions = {
-                    if (onOpenPluginReports != null) {
-                        IconButton(onClick = onOpenPluginReports) {
-                            Icon(Icons.Rounded.Extension, contentDescription = stringResource(R.string.feature_reports_ui_plugin_reports))
-                        }
-                    }
-                    // Every report takes an account filter (Securo's account_ids), so it sits in the bar.
-                    AccountFilterButton(
+                    // Every built-in report takes an account filter (Securo's account_ids), so it sits
+                    // in the bar; the plugins' list doesn't, so it hides there.
+                    if (!onPluginsTab) AccountFilterButton(
                         filter = uiState.filter,
                         accounts = uiState.filterChoices.accounts,
                         onClick = {
@@ -146,22 +148,22 @@ internal fun ReportsScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            // The tabs are pages: swiping the content moves between them, like tapping a tab.
-            val pagerState =
-                rememberPagerState(initialPage = uiState.tab.ordinal) { ReportTab.entries.size }
             val scope = rememberCoroutineScope()
             val latestOnSelectTab by rememberUpdatedState(onSelectTab)
-            // A settled page selects its tab (which loads its report).
+            // A settled page selects its tab (which loads its report); the plugins' page keeps the last one.
             LaunchedEffect(pagerState) {
-                snapshotFlow { pagerState.settledPage }.collect { latestOnSelectTab(ReportTab.entries[it]) }
+                snapshotFlow { pagerState.settledPage }.collect { page ->
+                    ReportTab.entries.getOrNull(page)?.let { latestOnSelectTab(it) }
+                }
             }
-            // The tab changed elsewhere (restored state): the pager follows.
+            // The tab changed elsewhere (restored state): the pager follows, unless it shows the plugins.
             LaunchedEffect(uiState.tab) {
-                if (!pagerState.isScrollInProgress && pagerState.settledPage != uiState.tab.ordinal) {
+                val settled = pagerState.settledPage
+                if (!pagerState.isScrollInProgress && settled < reportPages && settled != uiState.tab.ordinal) {
                     pagerState.animateScrollToPage(uiState.tab.ordinal)
                 }
             }
-            // Four tabs don't fit a phone's width: they scroll.
+            // Four or five tabs don't fit a phone's width: they scroll.
             PrimaryScrollableTabRow(
                 selectedTabIndex = pagerState.currentPage,
                 edgePadding = dims.layout.tabEdgePadding
@@ -175,13 +177,23 @@ internal fun ReportsScreen(
                         text = { Text(stringResource(tab.labelRes), maxLines = 1) },
                     )
                 }
+                if (hasPlugins) {
+                    Tab(
+                        selected = onPluginsTab,
+                        unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        onClick = { scope.launch { pagerState.animateScrollToPage(reportPages) } },
+                        text = { Text(stringResource(R.string.feature_reports_ui_plugin_reports), maxLines = 1) },
+                    )
+                }
             }
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.fillMaxSize().settleOnWholePage(pagerState),
                 key = { it }) { page ->
                 // Only the selected tab has its report; the others shimmer until the swipe settles.
-                if (page != uiState.tab.ordinal) {
+                if (page >= reportPages) {
+                    PluginReportsList(pluginReports, onOpen = onOpenPluginReport)
+                } else if (page != uiState.tab.ordinal) {
                     ShimmerCards(
                         Modifier.fillMaxSize().padding(
                             start = dims.spacing.l,

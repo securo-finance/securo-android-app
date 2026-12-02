@@ -1,5 +1,6 @@
 package com.usesecuro.feature.reports.ui.plugin
 
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -19,13 +20,14 @@ private val PreviewInfo = PluginReportInfo("acme/fixed-costs", "Fixed costs", "f
 
 @PreviewLightDark
 @Composable
-private fun PluginReportsScreenPreview() {
+private fun PluginReportsListPreview() {
     SecuroTheme {
-        PluginReportsScreen(
-            reports = listOf(PreviewInfo, PluginReportInfo("acme/spend", "Spending", "top", "Top payees", null)),
-            onBack = {},
-            onOpen = {},
-        )
+        Surface {
+            PluginReportsList(
+                reports = listOf(PreviewInfo, PluginReportInfo("acme/spend", "Spending", "top", "Top payees", null)),
+                onOpen = {},
+            )
+        }
     }
 }
 
