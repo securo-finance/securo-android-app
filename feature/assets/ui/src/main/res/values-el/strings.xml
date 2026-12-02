@@ -262,4 +262,12 @@
     <string name="feature_assets_ui_performance_from">από %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Πώς υπολογίζονται οι αποδόσεις</string>
     <string name="feature_assets_ui_performance_methodology_body">Χρονικά σταθμισμένη μικτή απόδοση: η μεταβολή κάθε περιόδου, χωρίς τις καταθέσεις και τις αναλήψεις, σύνθετα. Οι καταθέσεις και οι αναλήψεις δεν μετρούν ποτέ ως κέρδος ή ζημία.</string>
+    <string name="feature_assets_ui_performance_method">Μέθοδος υπολογισμού</string>
+    <string name="feature_assets_ui_performance_twr">Χρονικά σταθμισμένη</string>
+    <string name="feature_assets_ui_performance_mwr">Σταθμισμένη με το κεφάλαιο</string>
+    <string name="feature_assets_ui_performance_mwr_body">Μικτή απόδοση σταθμισμένη με το κεφάλαιο (IRR): το ενιαίο επιτόκιο με το οποίο ό,τι είχατε, συν τις καταθέσεις και μείον τις αναλήψεις, φτάνει στην τρέχουσα αξία των επενδύσεων, ανατοκιζόμενο για όσο διάστημα τα χρήματα ήταν επενδεδυμένα. Σε αντίθεση με τη χρονικά σταθμισμένη, η χρονική στιγμή μετράει: μια κατάθεση πριν από άνοδο την αυξάνει, πριν από πτώση τη μειώνει. Κάθε δείκτης αναφοράς μετριέται με τον ίδιο τρόπο, σαν τα ίδια ποσά να μπήκαν ή να βγήκαν από αυτόν τις ίδιες ημέρες.</string>
+    <string name="feature_assets_ui_chart_period">Περίοδος γραφήματος</string>
+    <string name="feature_assets_ui_range_all">Όλα</string>
+    <string name="feature_assets_ui_chart_invested">Καθαρά επενδυμένα</string>
+    <string name="feature_assets_ui_chart_invested_body">Καθαρά χρήματα που μπήκαν: αγορές και προμήθειες μείον τα έσοδα από πωλήσεις, με τη συναλλαγματική ισοτιμία κάθε ημέρας</string>
 </resources>

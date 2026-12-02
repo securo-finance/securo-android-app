@@ -122,7 +122,21 @@ internal interface AssetsApi {
         @Query("period") period: String,
         @Query("provider") providers: List<String>,
         @Query("benchmark") symbols: List<String>,
+        /** Securo 0.24: `twr` or `mwr`; older servers ignore it. */
+        @Query("method") method: String?,
     ): PerformanceDto
+
+    /** Securo 0.24: net money put in, as of each day it changed. */
+    @GET("api/assets/portfolio-invested")
+    suspend fun portfolioInvested(): List<InvestedPointDto>
+
+    /** Securo 0.24: how many holdings are archived, by wallet. */
+    @GET("api/assets/archived-count")
+    suspend fun archivedCount(): ArchivedCountDto
+
+    /** Securo 0.24: one wallet's holdings (or the ungrouped ones) in this order. */
+    @PUT("api/assets/order")
+    suspend fun orderAssets(@Body body: AssetOrderDto): Response<Unit>
 
     @GET("api/assets/benchmarks/search")
     suspend fun searchBenchmarks(@Query("q") query: String): List<BenchmarkMatchDto>
@@ -143,6 +157,19 @@ internal interface AssetsApi {
 
 @Serializable
 data class AssetGroupOrderDto(@SerialName("group_ids") val groupIds: List<String>)
+
+@Serializable
+data class AssetOrderDto(@SerialName("asset_ids") val assetIds: List<String>)
+
+@Serializable
+internal data class InvestedPointDto(val date: String, @Serializable(with = BigDecimalSerializer::class) val amount: BigDecimal)
+
+@Serializable
+internal data class ArchivedCountDto(
+    val count: Int = 0,
+    @SerialName("by_wallet") val byWallet: Map<String, Int> = emptyMap(),
+    val ungrouped: Int = 0,
+)
 
 /** Securo 0.21's `AssetPriceRefreshResult`: how the bulk re-quote went. */
 @Serializable

@@ -268,4 +268,12 @@
     <string name="feature_assets_ui_period_1y" translatable="false">1Y</string>
     <string name="feature_assets_ui_period_3y" translatable="false">3Y</string>
     <string name="feature_assets_ui_period_5y" translatable="false">5Y</string>
+    <string name="feature_assets_ui_performance_method">Return method</string>
+    <string name="feature_assets_ui_performance_twr">Time-weighted</string>
+    <string name="feature_assets_ui_performance_mwr">Money-weighted</string>
+    <string name="feature_assets_ui_performance_mwr_body">Money-weighted gross return (IRR): the single rate at which what you held, plus what you put in and less what you took out, grows into what the holdings are worth, compounded over the time your money was invested. Unlike the time-weighted return, timing counts: money added before a rise raises it, and money added before a fall lowers it. Each benchmark is measured the same way, as if the same amounts had gone into or come out of it on the same days.</string>
+    <string name="feature_assets_ui_chart_period">Chart period</string>
+    <string name="feature_assets_ui_range_all">All</string>
+    <string name="feature_assets_ui_chart_invested">Net invested</string>
+    <string name="feature_assets_ui_chart_invested_body">Net money put in: buys and fees minus what sales brought in, at each day\'s exchange rate</string>
 </resources>

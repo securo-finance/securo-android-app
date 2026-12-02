@@ -270,4 +270,12 @@
     <string name="feature_assets_ui_performance_from">desde %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Como é calculada a rentabilidade</string>
     <string name="feature_assets_ui_performance_methodology_body">Rentabilidade bruta ponderada pelo tempo: a variação de cada período, descontados reforços e resgates, acumulada de forma composta. Reforços e resgates nunca contam como ganho ou perda.</string>
+    <string name="feature_assets_ui_performance_method">Método de cálculo</string>
+    <string name="feature_assets_ui_performance_twr">Ponderado pelo tempo</string>
+    <string name="feature_assets_ui_performance_mwr">Ponderado pelo dinheiro</string>
+    <string name="feature_assets_ui_performance_mwr_body">Rentabilidade bruta ponderada pelo dinheiro (TIR): a taxa única com que o que detinha, mais os reforços e menos os resgates, chega ao valor atual dos investimentos, composta pelo tempo em que o dinheiro esteve investido. Ao contrário da ponderada pelo tempo, o momento conta: reforçar antes de uma subida aumenta o resultado, e antes de uma descida reduz. Cada índice é medido da mesma forma, como se os mesmos montantes tivessem entrado ou saído dele nos mesmos dias.</string>
+    <string name="feature_assets_ui_chart_period">Período do gráfico</string>
+    <string name="feature_assets_ui_range_all">Tudo</string>
+    <string name="feature_assets_ui_chart_invested">Investido líquido</string>
+    <string name="feature_assets_ui_chart_invested_body">Dinheiro líquido aplicado: compras e comissões menos o que as vendas renderam, à taxa de câmbio de cada dia</string>
 </resources>

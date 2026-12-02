@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -33,6 +35,8 @@ internal data class HoldingActions(
     val onEdit: (Asset) -> Unit = {},
     val onRefreshPrice: (Asset) -> Unit = {},
     val onMove: (Asset, groupId: String?) -> Unit = { _, _ -> },
+    /** Securo 0.24: one place up ([up]) or down among the holdings listed with it. */
+    val onReorder: (Asset, up: Boolean) -> Unit = { _, _ -> },
     val onDelete: (Asset) -> Unit = {},
 )
 
@@ -41,7 +45,14 @@ internal data class HoldingActions(
  * move it to a wallet, or delete it (asked first). [onDone] closes it.
  */
 @Composable
-internal fun HoldingActionsSheet(asset: Asset, wallets: List<AssetGroup>, actions: HoldingActions, onDone: () -> Unit) {
+internal fun HoldingActionsSheet(
+    asset: Asset,
+    wallets: List<AssetGroup>,
+    actions: HoldingActions,
+    onDone: () -> Unit,
+    canMoveUp: Boolean = false,
+    canMoveDown: Boolean = false,
+) {
     val dims = MaterialTheme.dims
     var step by rememberSaveable(asset.id) { mutableStateOf(Step.MENU) }
     when (step) {
@@ -59,6 +70,18 @@ internal fun HoldingActionsSheet(asset: Asset, wallets: List<AssetGroup>, action
                     SheetAction(Icons.Rounded.Refresh, stringResource(R.string.feature_assets_ui_refresh_price), onClick = {
                         onDone()
                         actions.onRefreshPrice(asset)
+                    })
+                }
+                if (canMoveUp) {
+                    SheetAction(Icons.Rounded.ArrowUpward, stringResource(R.string.feature_assets_ui_wallet_move_up), onClick = {
+                        onDone()
+                        actions.onReorder(asset, true)
+                    })
+                }
+                if (canMoveDown) {
+                    SheetAction(Icons.Rounded.ArrowDownward, stringResource(R.string.feature_assets_ui_wallet_move_down), onClick = {
+                        onDone()
+                        actions.onReorder(asset, false)
                     })
                 }
                 SheetAction(Icons.Rounded.AccountBalanceWallet, stringResource(R.string.feature_assets_ui_move), onClick = { step = Step.MOVE })
@@ -96,6 +119,13 @@ private enum class Step { MENU, MOVE, DELETE }
 @Composable
 private fun HoldingActionsSheetPreview() {
     SecuroTheme {
-        HoldingActionsSheet(PreviewStock, emptyList(), HoldingActions()) {}
+        HoldingActionsSheet(PreviewStock, emptyList(), HoldingActions(), onDone = {}, canMoveUp = true, canMoveDown = true)
     }
+}
+
+/** Where a holding can go among those listed with it (Securo 0.24): up, down; neither for sold or archived ones. */
+internal fun Holdings.reorderOptions(asset: Asset): Pair<Boolean, Boolean> {
+    val siblings = siblingsOf(asset)
+    if (siblings.size < 2) return false to false
+    return (siblings.first().id != asset.id) to (siblings.last().id != asset.id)
 }

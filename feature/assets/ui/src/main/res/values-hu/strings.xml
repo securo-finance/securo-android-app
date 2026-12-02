@@ -262,4 +262,12 @@
     <string name="feature_assets_ui_performance_from">%1$s óta</string>
     <string name="feature_assets_ui_performance_methodology">Hogyan számoljuk a hozamot</string>
     <string name="feature_assets_ui_performance_methodology_body">Időarányos bruttó hozam: minden időszak változása a befizetések és kivonások nélkül, egymásra halmozva. A befizetések és kivonások soha nem számítanak nyereségnek vagy veszteségnek.</string>
+    <string name="feature_assets_ui_performance_method">Számítási módszer</string>
+    <string name="feature_assets_ui_performance_twr">Időarányos</string>
+    <string name="feature_assets_ui_performance_mwr">Pénzarányos</string>
+    <string name="feature_assets_ui_performance_mwr_body">Pénzarányos bruttó hozam (IRR): az az egyetlen ráta, amellyel a meglévő állomány a befizetésekkel együtt és a kivonások nélkül a befektetések mostani értékére nő, a befektetett idő alatt kamatos kamattal. Az időarányos hozammal szemben számít az időzítés: egy emelkedés előtti befizetés növeli, egy esés előtti csökkenti. Minden összehasonlító indexet ugyanígy mérünk, mintha ugyanazok az összegek ugyanazokon a napokon kerültek volna bele vagy ki belőle.</string>
+    <string name="feature_assets_ui_chart_period">Grafikon időszaka</string>
+    <string name="feature_assets_ui_range_all">Összes</string>
+    <string name="feature_assets_ui_chart_invested">Nettó befektetve</string>
+    <string name="feature_assets_ui_chart_invested_body">Nettó befektetett pénz: vásárlások és díjak mínusz az eladásokból befolyt összeg, az adott napi árfolyamon</string>
 </resources>

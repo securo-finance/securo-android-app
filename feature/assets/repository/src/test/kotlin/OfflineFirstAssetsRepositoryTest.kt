@@ -777,6 +777,10 @@ class OfflineFirstAssetsRepositoryTest {
             groups.value[id]?.let { groups.value = groups.value + (id to it.copy(position = position)) }
         }
 
+        override suspend fun setAssetPosition(id: String, position: Int) {
+            assets.value[id]?.let { assets.value = assets.value + (id to it.copy(position = position)) }
+        }
+
         override suspend fun groupIdsWithLocalChanges() =
             groups.value.values.filter { it.syncState != SyncState.SYNCED }.map { it.id }
 

@@ -262,4 +262,12 @@
     <string name="feature_assets_ui_performance_from">%1$s से</string>
     <string name="feature_assets_ui_performance_methodology">रिटर्न की गणना कैसे होती है</string>
     <string name="feature_assets_ui_performance_methodology_body">समय-भारित सकल रिटर्न: हर अवधि का बदलाव, योगदान और निकासी को घटाकर, चक्रवृद्धि रूप में। योगदान और निकासी को कभी लाभ या हानि नहीं गिना जाता।</string>
+    <string name="feature_assets_ui_performance_method">गणना विधि</string>
+    <string name="feature_assets_ui_performance_twr">समय-भारित</string>
+    <string name="feature_assets_ui_performance_mwr">धन-भारित</string>
+    <string name="feature_assets_ui_performance_mwr_body">धन-भारित सकल रिटर्न (IRR): वह एक दर जिस पर आपके पास जो था, उसमें योगदान जोड़कर और निकासी घटाकर, निवेश का मौजूदा मूल्य बनता है, उतने समय के लिए चक्रवृद्धि जितने समय आपका पैसा निवेशित रहा। समय-भारित रिटर्न के विपरीत, समय मायने रखता है: तेज़ी से पहले जोड़ा गया पैसा इसे बढ़ाता है और गिरावट से पहले जोड़ा गया पैसा इसे घटाता है। हर बेंचमार्क को इसी तरह मापा जाता है, मानो वही रकम उन्हीं दिनों उसमें डाली या उससे निकाली गई हो।</string>
+    <string name="feature_assets_ui_chart_period">चार्ट अवधि</string>
+    <string name="feature_assets_ui_range_all">सभी</string>
+    <string name="feature_assets_ui_chart_invested">शुद्ध निवेशित</string>
+    <string name="feature_assets_ui_chart_invested_body">शुद्ध लगाया गया पैसा: खरीद और शुल्क में से बिक्री से मिली राशि घटाकर, हर दिन की विनिमय दर पर</string>
 </resources>
