@@ -3,8 +3,8 @@ package com.usesecuro.securoapp
 import com.usesecuro.feature.accounts.navigation.AccountDetailKey
 import com.usesecuro.feature.assets.navigation.AssetDetailKey
 import com.usesecuro.feature.groups.navigation.GroupDetailKey
-import com.usesecuro.feature.groups.navigation.GroupEditorKey
-import com.usesecuro.feature.groups.navigation.GroupsKey
+import com.usesecuro.feature.dashboard.navigation.DashboardChartKey
+import com.usesecuro.feature.dashboard.navigation.DashboardKey
 import com.usesecuro.feature.payees.navigation.PayeeDetailKey
 import com.usesecuro.feature.settings.navigation.LicensesKey
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
@@ -17,7 +17,7 @@ import org.junit.Test
 class AdaptivePanesTest {
     @Test
     fun anotherItemOfTheSameKindReplacesTheOpenOne() {
-        assertTrue(replacesOpenDetail(GroupDetailKey("a"), GroupDetailKey("b")))
+        assertTrue(replacesOpenDetail(DashboardChartKey("2026-11-01"), DashboardChartKey("2026-12-01")))
     }
 
     @Test
@@ -29,24 +29,25 @@ class AdaptivePanesTest {
                 TransactionEditorKey(transactionId = "b")
             )
         )
-        assertTrue(isDetailPane(GroupDetailKey("a")))
+        assertTrue(isDetailPane(DashboardChartKey("2026-12-01")))
     }
 
     @Test
-    fun anAccountAHoldingOrAPayeeOpensFullScreenLikeTheTilesItLeaves() {
+    fun anAccountAHoldingAPayeeOrAGroupOpensFullScreenLikeTheTilesItLeaves() {
         assertFalse(isDetailPane(AccountDetailKey("a")))
         assertFalse(replacesOpenDetail(AccountDetailKey("a"), AccountDetailKey("b")))
         assertFalse(isDetailPane(AssetDetailKey("h")))
         assertFalse(isDetailPane(PayeeDetailKey("p")))
+        assertFalse(isDetailPane(GroupDetailKey("g")))
     }
 
     @Test
     fun otherScreensGoOverTheTopOne() {
         // Opening the first item, from the list.
-        assertFalse(replacesOpenDetail(GroupsKey, GroupDetailKey("a")))
-        // A screen that isn't a detail (the editor) and a detail of another kind.
-        assertFalse(replacesOpenDetail(GroupDetailKey("a"), GroupEditorKey("a")))
-        assertFalse(replacesOpenDetail(GroupDetailKey("a"), LicensesKey))
-        assertFalse(replacesOpenDetail(null, GroupDetailKey("a")))
+        assertFalse(replacesOpenDetail(DashboardKey, DashboardChartKey("2026-12-01")))
+        // A screen that isn't a detail (a form) and a detail of another kind.
+        assertFalse(replacesOpenDetail(DashboardChartKey("2026-12-01"), TransactionEditorKey(transactionId = "a")))
+        assertFalse(replacesOpenDetail(DashboardChartKey("2026-12-01"), LicensesKey))
+        assertFalse(replacesOpenDetail(null, DashboardChartKey("2026-12-01")))
     }
 }

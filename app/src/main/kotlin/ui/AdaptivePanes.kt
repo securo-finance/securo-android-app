@@ -17,8 +17,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
-import com.usesecuro.feature.groups.navigation.GroupDetailKey
-import com.usesecuro.feature.groups.navigation.GroupsKey
 import kotlin.reflect.KClass
 
 /**
@@ -34,16 +32,14 @@ private val Panes: Map<KClass<out NavKey>, Map<String, Any>> = buildMap {
     listOf(
         // The Dashboard's full-screen chart opens beside it.
         DashboardKey::class,
-        GroupsKey::class,
         SettingsKey::class,
     ).forEach { put(it, list) }
     // Detail screens only: forms (transactions, budgets, categories, goals, recurring entries,
     // rules) open full screen, where they have room and the keyboard doesn't fight the panes. So
-    // do an account, a holding and a payee: their lists are grids of tiles across the width on wide
-    // windows, which a pane beside them would squeeze into a column.
+    // do an account, a holding, a payee and a group: their lists are grids of tiles across the width
+    // on wide windows, which a pane beside them would squeeze into a column.
     listOf(
         DashboardChartKey::class,
-        GroupDetailKey::class,
         PrivacyInfoKey::class,
         LicensesKey::class,
     ).forEach { put(it, detail) }
