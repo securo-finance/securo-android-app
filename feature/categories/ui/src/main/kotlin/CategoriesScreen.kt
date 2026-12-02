@@ -6,7 +6,6 @@ import com.usesecuro.core.designsystem.component.filterRowArrangement
 import androidx.compose.foundation.layout.fillMaxWidth
 import com.usesecuro.core.designsystem.component.listSidePadding
 import com.usesecuro.core.designsystem.component.listColumns
-import com.usesecuro.core.designsystem.component.listColumnGap
 import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -42,6 +41,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
+import com.usesecuro.core.designsystem.component.edgeToEdgeItem
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -152,26 +155,34 @@ internal fun CategoriesScreen(
             modifier = Modifier.fillMaxSize().padding(padding)
         ) {
             val sections = uiState.sections
-            // Each group's heading across the width, its categories under it in one column, or two
-            // on wide windows.
+            // Each group's heading across the width, its categories under it: rows on phones,
+            // square-like cards in as many columns as fit on wide windows.
             BoxWithConstraints(Modifier.fillMaxSize()) {
-                val columns = dims.listColumns(maxWidth)
-                val side = dims.listSidePadding(maxWidth, columns)
+                val tiles = dims.listColumns(maxWidth) > 1
+                val side = if (tiles) dims.spacing.l else dims.listSidePadding(maxWidth, columns = 1)
+                val gap = if (tiles) dims.spacing.m else 0.dp
+                // A line across: on wide windows drawn over the grid's side padding, so the headings
+                // (which pad themselves like a list's) line up with the cards.
+                val line: LazyGridScope.(String, @Composable () -> Unit) -> Unit = { key, content ->
+                    if (tiles) edgeToEdgeItem(key, side, content) else fullLineItem(key = key, content = content)
+                }
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(columns),
+                    columns = if (tiles) GridCells.Adaptive(dims.layout.tileMinWidth) else GridCells.Fixed(1),
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
                         start = side,
+                        top = if (tiles) dims.spacing.s else 0.dp,
                         end = side,
                         bottom = dims.layout.fabClearance
                     ),
-                    horizontalArrangement = Arrangement.spacedBy(dims.listColumnGap(columns)),
+                    horizontalArrangement = Arrangement.spacedBy(gap),
+                    verticalArrangement = Arrangement.spacedBy(gap),
                 ) {
                     if (sections == null) {
                         fullLineItem(key = CategoriesScreenItem.LOADING.key) { ShimmerList() }
                     } else {
                         // Nothing hidden: the chip would do nothing, so it isn't offered.
-                        if (uiState.hasHidden || uiState.showHidden) fullLineItem(key = CategoriesScreenItem.CONTROLS.key) {
+                        if (uiState.hasHidden || uiState.showHidden) line(CategoriesScreenItem.CONTROLS.key) {
                             Row(
                                 Modifier.fillMaxWidth().padding(
                                     horizontal = dims.spacing.l,
@@ -201,7 +212,7 @@ internal fun CategoriesScreen(
                         sections.forEach { section ->
                             val key = section.group?.id ?: UNGROUPED
                             val isCollapsed = key in collapsed
-                            fullLineItem(key = "header-$key") {
+                            line("header-$key") {
                                 SectionHeader(
                                     section = section,
                                     collapsed = isCollapsed,
@@ -218,7 +229,7 @@ internal fun CategoriesScreen(
                             }
                             if (!isCollapsed) {
                                 if (section.categories.isEmpty()) {
-                                    fullLineItem(key = "empty-$key") {
+                                    line("empty-$key") {
                                         Text(
                                             stringResource(R.string.feature_categories_ui_group_empty),
                                             style = MaterialTheme.typography.bodySmall,
@@ -234,15 +245,21 @@ internal fun CategoriesScreen(
                                 items(section.categories, key = { it.id }) { category ->
                                     // "Taxes & Fees" holds the transaction fees the app records: it can't be changed here.
                                     val locked = category.isFeeCategory && uiState.lockFeeCategory
-                                    CategoryRow(category, locked = locked, onClick = {
-                                        if (locked) scope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                lockedText
-                                            )
-                                        } else onNavigate(
-                                            CategoryEditorKey(category.id)
-                                        )
-                                    }, asCard = columns > 1)
+                                    val onClick = {
+                                        if (locked) {
+                                            scope.launch { snackbarHostState.showSnackbar(lockedText) }
+                                        } else {
+                                            onNavigate(CategoryEditorKey(category.id))
+                                        }
+                                    }
+                                    if (tiles) {
+                                        CategoryTile(category, locked = locked, onClick = { onClick() })
+                                    } else {
+                                        // Centered at the content width, like the list it replaced.
+                                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                                            CategoryRow(category, locked = locked, onClick = { onClick() })
+                                        }
+                                    }
                                 }
                             }
                         }
