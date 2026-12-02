@@ -74,8 +74,10 @@ internal fun TransactionEditorRoute(
     ),
     addToRuleViewModel: AddToRuleViewModel = hiltViewModel(key = "add-to-rule/${transactionId.orEmpty()}"),
     receiptViewModel: ReceiptReaderViewModel = hiltViewModel(key = "receipt/${transactionId.orEmpty()}"),
+    collectionsViewModel: AccountCollectionsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val collectionsByAccount by collectionsViewModel.byAccount.collectAsStateWithLifecycle()
     val queued by viewModel.queuedAttachments.uiState.collectAsStateWithLifecycle()
     var pickingRule by rememberSaveable { mutableStateOf(false) }
     // Once the rule picked below is saved, the form shows the category it set (as the web does).
@@ -136,6 +138,7 @@ internal fun TransactionEditorRoute(
     val canWrite = LocalWorkspaceAccess.current.canWrite
     TransactionEditorScreen(
         uiState = if (canWrite) uiState else uiState.copy(workspaceReadOnly = true),
+        accountCollections = uiState.transaction?.accountId?.let { collectionsByAccount[it] }.orEmpty(),
         onFormChange = viewModel::onFormChange,
         onSave = { scope -> viewModel.save(scope, feeTexts) },
         onPickSuggestion = viewModel::pickSuggestion,
@@ -233,6 +236,8 @@ internal fun TransactionEditorScreen(
     onReadReceipt: () -> Unit = {},
     attachments: @Composable () -> Unit = {},
     onOpenLoanPayment: () -> Unit = {},
+    /** The collections the saved transaction's account is in (Securo 0.24 shows them above the description). */
+    accountCollections: List<CollectionTag> = emptyList(),
 ) {
     // A series asks which installments to change first; a delete always asks to confirm.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
@@ -311,6 +316,7 @@ internal fun TransactionEditorScreen(
                     onOpenOtherSide = onOpenOtherSide,
                     createActions = createActions,
                     onUnlinkRecurring = onUnlinkRecurring,
+                    accountCollections = accountCollections,
                 )
             }
         }
