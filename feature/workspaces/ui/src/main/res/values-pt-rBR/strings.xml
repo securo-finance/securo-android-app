@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Salvo.</string>
     <string name="feature_workspaces_ui_document_ai_error">Não foi possível salvar. Tente novamente.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Não foi possível carregar as configurações.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Este espaço de trabalho está suspenso. Você pode ler e exportar tudo, mas nada pode ser alterado.</string>
+    <string name="feature_workspaces_ui_suspended">Suspenso</string>
 </resources>

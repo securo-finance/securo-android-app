@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Uložené.</string>
     <string name="feature_workspaces_ui_document_ai_error">Nepodarilo sa uložiť. Skúste znova.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Nepodarilo sa načítať nastavenia.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Tento pracovný priestor je pozastavený. Všetko môžete čítať a exportovať, ale nič sa nedá meniť.</string>
+    <string name="feature_workspaces_ui_suspended">Pozastavený</string>
 </resources>

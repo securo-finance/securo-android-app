@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Enregistré.</string>
     <string name="feature_workspaces_ui_document_ai_error">Échec de l\'enregistrement. Réessayez.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Impossible de charger les paramètres.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Cet espace de travail est suspendu. Vous pouvez tout lire et exporter, mais rien ne peut être modifié.</string>
+    <string name="feature_workspaces_ui_suspended">Suspendu</string>
 </resources>

@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Mentve.</string>
     <string name="feature_workspaces_ui_document_ai_error">A mentés nem sikerült. Próbáld újra.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">A beállítások betöltése nem sikerült.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Ez a munkaterület fel van függesztve. Mindent olvashat és exportálhat, de semmi sem módosítható.</string>
+    <string name="feature_workspaces_ui_suspended">Felfüggesztve</string>
 </resources>

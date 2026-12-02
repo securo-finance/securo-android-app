@@ -1,5 +1,7 @@
 package com.usesecuro.feature.workspaces.ui.settings
 
+import androidx.compose.material3.Text
+import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.feature.workspaces.repositoryapi.avatarIcon
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -133,12 +135,23 @@ internal fun WorkspaceSettingsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     item { HeaderCard(workspace, uiState.stats) }
+                    if (uiState.isSuspended) {
+                        item(key = "suspended") {
+                            Text(
+                                stringResource(R.string.feature_workspaces_ui_suspended_notice),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.contentWidth(),
+                            )
+                        }
+                    }
                     uiState.form?.let { form ->
                         item {
                             DetailsCard(
                                 form,
                                 defaultIcon = workspace.copy(icon = null).avatarIcon,
-                                editable = uiState.canManage,
+                                editable = uiState.canEdit,
+                                explainReadOnly = !uiState.isSuspended,
                                 canSave = uiState.hasChanges && !uiState.isWorking,
                                 onEdit = actions.onEdit,
                                 onSave = actions.onSave
@@ -148,7 +161,7 @@ internal fun WorkspaceSettingsScreen(
                     item {
                         MembersHeader(
                             count = uiState.members.size,
-                            canManage = uiState.canManage,
+                            canManage = uiState.canEdit,
                             onInvite = actions.onInvite
                         )
                     }
@@ -157,10 +170,11 @@ internal fun WorkspaceSettingsScreen(
                             member,
                             canManage = uiState.canManage,
                             onChangeRole = actions.onChangeRole,
-                            onRemove = actions.onRemoveMember
+                            onRemove = actions.onRemoveMember,
+                            canChangeRoles = !uiState.isSuspended,
                         )
                     }
-                    if (uiState.canManage) item {
+                    if (uiState.canEdit) item {
                         DocumentAiCard(onOpen = actions.onOpenDocumentAi)
                     }
                     if (uiState.canManage) item { DangerZone(onArchive = actions.onArchive) }
