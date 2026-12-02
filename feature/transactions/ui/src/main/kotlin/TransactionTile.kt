@@ -54,8 +54,10 @@ internal fun TransactionTile(
             if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
         ),
     ) {
+        // The whole card is the touch target, with its ripple: not only where the text reaches.
         Column(
             Modifier
+                .fillMaxWidth()
                 .atLeastSquare()
                 .combinedClickable(
                     onClick = onClick,

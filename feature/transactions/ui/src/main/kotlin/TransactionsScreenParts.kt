@@ -126,7 +126,9 @@ internal fun FilterBar(
     FlowRow(
         // Close under the month strip: no top padding, and drawn up into the chips' own touch
         // margin (Material pads a 32 dp chip to 48 dp), so the touch targets keep their size.
-        modifier = Modifier.contentWidth()
+        // The full width: on wide windows the chips center on the screen, like the month strip
+        // above and the tiles below, not in a narrower column hugging the start.
+        modifier = Modifier.fillMaxWidth()
             .layout { measurable, constraints ->
                 val lift = (dims.spacing.s).roundToPx()
                 val placeable = measurable.measure(constraints)
