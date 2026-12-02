@@ -11,10 +11,6 @@ data object ReportsKey : NavKey
 @Serializable
 data object CategoryStatementKey : NavKey
 
-/** Securo 0.21: the reports installed plugins add. */
-@Serializable
-data object PluginReportsKey : NavKey
-
-/** One plugin's report ([pluginId] is `owner/name`). */
+/** One plugin's report ([pluginId] is `owner/name`), opened from the Reports screen's plugins tab (Securo 0.21). */
 @Serializable
 data class PluginReportKey(val pluginId: String, val key: String) : NavKey

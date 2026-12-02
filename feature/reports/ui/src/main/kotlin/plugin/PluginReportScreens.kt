@@ -32,57 +32,43 @@ import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
 import com.usesecuro.feature.reports.ui.R
 import com.usesecuro.feature.reports.ui.messageRes
 
+/**
+ * The Reports screen's last tab: the reports the server's plugins add (Securo 0.21), each opening
+ * on its own; `null` [reports] while loading.
+ */
 @Composable
-internal fun PluginReportsRoute(
-    onBack: () -> Unit,
-    onOpen: (PluginReportInfo) -> Unit,
-    modifier: Modifier = Modifier,
-    viewModel: PluginReportsViewModel = hiltViewModel(),
-) {
-    val reports by viewModel.reports.collectAsStateWithLifecycle()
-    PluginReportsScreen(reports, onBack, onOpen, modifier)
-}
-
-/** The reports the server's plugins add; `null` [reports] while loading. */
-@Composable
-internal fun PluginReportsScreen(
+internal fun PluginReportsList(
     reports: List<PluginReportInfo>?,
-    onBack: () -> Unit,
     onOpen: (PluginReportInfo) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
-    Scaffold(
-        modifier = modifier,
-        topBar = { SecuroTopAppBar(title = stringResource(R.string.feature_reports_ui_plugin_reports), onBack = onBack) },
-    ) { padding ->
-        when {
-            reports == null -> ShimmerList(Modifier.padding(padding).padding(dims.spacing.l))
-            reports.isEmpty() -> EmptyState(
-                stringResource(R.string.feature_reports_ui_plugin_none_installed),
-                Modifier.fillMaxSize().padding(padding).padding(dims.spacing.xl),
-            )
-            else -> LazyColumn(
-                Modifier.fillMaxSize().padding(padding),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                item(key = "intro") {
-                    Text(
-                        stringResource(R.string.feature_reports_ui_plugin_reports_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
-                    )
-                }
-                items(count = reports.size, key = { "${reports[it].pluginId}/${reports[it].key}" }) { index ->
-                    val report = reports[index]
-                    ListItem(
-                        modifier = Modifier.contentWidth().clickable { onOpen(report) },
-                        overlineContent = { Text(report.pluginName) },
-                        supportingContent = report.description?.let { { Text(it) } },
-                    ) { Text(report.name) }
-                    HorizontalDivider(Modifier.contentWidth(), color = MaterialTheme.colorScheme.outlineVariant)
-                }
+    when {
+        reports == null -> ShimmerList(modifier.padding(dims.spacing.l))
+        reports.isEmpty() -> EmptyState(
+            stringResource(R.string.feature_reports_ui_plugin_none_installed),
+            modifier.fillMaxSize().padding(dims.spacing.xl),
+        )
+        else -> LazyColumn(
+            modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            item(key = "intro") {
+                Text(
+                    stringResource(R.string.feature_reports_ui_plugin_reports_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+                )
+            }
+            items(count = reports.size, key = { "${reports[it].pluginId}/${reports[it].key}" }) { index ->
+                val report = reports[index]
+                ListItem(
+                    modifier = Modifier.contentWidth().clickable { onOpen(report) },
+                    overlineContent = { Text(report.pluginName) },
+                    supportingContent = report.description?.let { { Text(it) } },
+                ) { Text(report.name) }
+                HorizontalDivider(Modifier.contentWidth(), color = MaterialTheme.colorScheme.outlineVariant)
             }
         }
     }
