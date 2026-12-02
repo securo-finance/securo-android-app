@@ -1,5 +1,11 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.ui.fab.FabAction
+import com.usesecuro.core.ui.fab.ExpandableFabState
+import com.usesecuro.core.ui.fab.ExpandableFab
+import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.AddChart
 import com.usesecuro.feature.assets.ui.shared.TesouroDireto
 import com.usesecuro.feature.assets.ui.shared.displayName
 import com.usesecuro.feature.assets.ui.shared.isTesouroBond
@@ -444,3 +450,27 @@ internal val AssetsError.messageRes: Int
         AssetsError.TOO_LARGE -> R.string.feature_assets_ui_error_too_large
         AssetsError.RATE_LIMITED -> R.string.feature_assets_ui_error_rate_limited
     }
+
+/**
+ * The Holdings tab's FAB menu: import buys and sells, refresh every market price at once (Securo
+ * 0.21), or add an asset. Writers only; viewers reach the past imports from the top bar.
+ */
+@Composable
+internal fun HoldingsFabMenu(
+    state: ExpandableFabState,
+    onAddAsset: () -> Unit,
+    onRefreshAllPrices: () -> Unit,
+    onImport: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ExpandableFab(
+        state = state,
+        modifier = modifier,
+        actions = listOf(
+            // Top to bottom: the main action, Add asset, sits next to the button.
+            FabAction(Icons.Rounded.FileUpload, stringResource(R.string.feature_assets_ui_import), onImport),
+            FabAction(Icons.Rounded.Refresh, stringResource(R.string.feature_assets_ui_refresh_all), onRefreshAllPrices),
+            FabAction(Icons.Rounded.AddChart, stringResource(R.string.feature_assets_ui_add), onAddAsset),
+        ),
+    )
+}
