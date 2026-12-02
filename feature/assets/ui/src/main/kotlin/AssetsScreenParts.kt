@@ -55,6 +55,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.shape.CircleShape
+import com.usesecuro.core.ui.progress.ProgressBar
 import androidx.compose.material3.FilterChip
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
@@ -134,6 +138,8 @@ internal fun SummaryCard(holdings: Holdings, modifier: Modifier = Modifier, fill
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Beside the chart on wide windows: how the total splits across the wallets.
+            if (fillWidth) Allocation(holdings)
         }
     }
 }
@@ -516,6 +522,55 @@ internal fun HoldingsControls(
             TextButton(onClick = onNewWallet) {
                 Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(dims.icon.medium))
                 Text(stringResource(R.string.feature_assets_ui_new_wallet), modifier = Modifier.padding(start = dims.spacing.xs))
+            }
+        }
+    }
+}
+
+/** The total value split by wallet, largest first: a bar per wallet in its color, with its amount and share. */
+@Composable
+private fun Allocation(holdings: Holdings) {
+    val lines = remember(holdings) { holdings.allocation() }
+    if (lines.size < 2) return
+    val dims = MaterialTheme.dims
+    val locale = LocalLocale.current.platformLocale
+    val ungroupedName = stringResource(R.string.feature_assets_ui_ungrouped)
+    Column(
+        Modifier.padding(top = dims.spacing.m),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Text(
+            stringResource(R.string.feature_assets_ui_by_wallet),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = dims.spacing.xs),
+        )
+        lines.forEach { line ->
+            val color = parseCategoryColor(line.color) ?: MaterialTheme.colorScheme.primary
+            Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
+                    Box(Modifier.size(dims.chart.legendDot).background(color, CircleShape))
+                    Text(
+                        line.name ?: ungroupedName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    MoneyText(line.amount, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        formatPercent(line.share, locale),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                ProgressBar(
+                    fraction = line.share.toFloat(),
+                    color = color,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth().height(dims.bar.regular),
+                )
             }
         }
     }
