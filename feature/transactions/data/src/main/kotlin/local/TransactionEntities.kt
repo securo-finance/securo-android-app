@@ -83,6 +83,14 @@ data class TransactionEntity(
     val isPaid: Boolean = true,
     /** Securo 0.22: whether it's been reviewed; false until seen (set by sync/import). Defaults read. */
     val isRead: Boolean = true,
+    /** Securo 0.24: `anchor` (others pay it back), `counterpart` (pays others back), or `null`. Server-computed. */
+    val reimbursementRole: String? = null,
+    /** For an anchor: its amount less what is paid back, signed with its direction (negative once paid back in full and more). */
+    val reimbursementNet: BigDecimal? = null,
+    /** For a counterpart: what is left of it once its links are taken off. */
+    val reimbursementUnallocated: BigDecimal? = null,
+    /** The server sends [reimbursementRole] (Securo 0.24+), so the row's reimbursements can be linked. */
+    val serverLinksReimbursements: Boolean = false,
     val syncState: SyncState,
     val syncError: String? = null,
     /** Local only: the other account of a transfer created offline. */

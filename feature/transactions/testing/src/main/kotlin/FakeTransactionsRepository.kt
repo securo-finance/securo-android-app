@@ -1,5 +1,10 @@
 package com.usesecuro.feature.transactions.testing
 
+import com.usesecuro.feature.transactions.repositoryapi.LinkedTransaction
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementAllocation
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementDraft
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementSide
+import com.usesecuro.feature.transactions.repositoryapi.TransactionReimbursements
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SyncState
@@ -304,6 +309,46 @@ class FakeTransactionsRepository : TransactionsRepository {
     }
 
     override suspend fun removeLoanPayment(id: String): TransactionsResult<Unit> = loanResult { loanPayments.remove(id); Unit }
+
+    /** Rows a link can name (the candidates, and anything linked); [nextReimbursementError] fails the next call. */
+    var reimbursementRows = listOf<LinkedTransaction>()
+    var nextReimbursementError: TransactionsError? = null
+
+    /** Each anchor's saved counterparts. */
+    val reimbursementLinks = mutableMapOf<String, List<ReimbursementDraft>>()
+    val candidateQueries = mutableListOf<Pair<ReimbursementSide, String?>>()
+
+    override suspend fun reimbursements(id: String): TransactionsResult<TransactionReimbursements> =
+        reimbursementResult { reimbursementsOf(id) }
+
+    override suspend fun saveReimbursements(anchorId: String, allocations: List<ReimbursementDraft>) = reimbursementResult {
+        reimbursementLinks[anchorId] = allocations
+        reimbursementsOf(anchorId)
+    }
+
+    override suspend fun reimbursementCandidates(id: String, side: ReimbursementSide, query: String?) = reimbursementResult {
+        candidateQueries += side to query
+        reimbursementRows.filter { it.id != id && (query == null || it.description.contains(query, ignoreCase = true)) }
+    }
+
+    private fun reimbursementsOf(id: String): TransactionReimbursements {
+        fun row(rowId: String) = reimbursementRows.first { it.id == rowId }
+        val counterparts = reimbursementLinks[id].orEmpty().map { ReimbursementAllocation(id, it.counterpartId, it.amount, row(it.counterpartId)) }
+        val anchors = reimbursementLinks.flatMap { (anchor, drafts) ->
+            drafts.filter { it.counterpartId == id }.map { ReimbursementAllocation(anchor, id, it.amount, row(anchor)) }
+        }
+        val own = reimbursementRows.firstOrNull { it.id == id }?.amount?.amount ?: BigDecimal.ZERO
+        return TransactionReimbursements(
+            counterparts = counterparts,
+            anchors = anchors,
+            unallocated = own - anchors.sumOf { it.amount },
+            overAllocated = false,
+            net = if (counterparts.isEmpty()) null else own - counterparts.sumOf { it.amount },
+        )
+    }
+
+    private inline fun <T> reimbursementResult(block: () -> T): TransactionsResult<T> =
+        nextReimbursementError?.let { nextReimbursementError = null; TransactionsResult.Failure(it) } ?: TransactionsResult.Success(block())
 
     private inline fun <T> loanResult(block: () -> T): TransactionsResult<T> =
         nextLoanError?.let { nextLoanError = null; TransactionsResult.Failure(it) } ?: TransactionsResult.Success(block())

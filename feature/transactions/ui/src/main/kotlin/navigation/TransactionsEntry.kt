@@ -9,9 +9,11 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
 import com.usesecuro.feature.transactions.navigation.LoanPaymentKey
+import com.usesecuro.feature.transactions.navigation.ReimbursementsKey
 import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.feature.transactions.ui.loan.LoanPaymentRoute
+import com.usesecuro.feature.transactions.ui.reimbursements.ReimbursementsRoute
 import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
 import com.usesecuro.feature.transactions.navigation.TransactionsKey
 import com.usesecuro.feature.transactions.ui.TransactionFilters
@@ -87,9 +89,13 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
                 )
             },
             onOpenLoanPayment = { id -> navigate(LoanPaymentKey(id)) },
+            onOpenReimbursements = { id, asReimbursement -> navigate(ReimbursementsKey(id, asReimbursement)) },
         )
     }
     entry<LoanPaymentKey> { key -> LoanPaymentRoute(transactionId = key.transactionId, onBack = back) }
+    entry<ReimbursementsKey> { key ->
+        ReimbursementsRoute(transactionId = key.transactionId, asReimbursement = key.asReimbursement, onBack = back)
+    }
 }
 
 /**

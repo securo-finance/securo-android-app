@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
+import com.usesecuro.core.model.SyncState
 import com.usesecuro.feature.groups.repositoryapi.SplitGroup
 import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.ui.form.CreateStatus
@@ -354,6 +355,17 @@ internal data class TransactionEditorUiState(
                 t.transfer == null && !t.isSplitByCategory && t.amount.amount.signum() > 0 &&
                 accounts.none { it.id == t.accountId && it.isLoan } &&
                 accounts.any { it.isLoan && it.currency == t.amount.currency.value }
+        } == true
+
+    /**
+     * Securo 0.24's "Reimbursements & refunds": a saved row the server knows (synced) and could
+     * link, so not a transfer, nor left out of reports, nor in an ignored or transfer category (the
+     * server refuses those). A view-only workspace still sees the summary, without the buttons.
+     */
+    val showsReimbursements: Boolean
+        get() = transaction?.let { t ->
+            !isNew && !isLoading && t.reimbursementsSupported && t.syncState == SyncState.SYNCED && t.transfer == null &&
+                !t.isIgnored && !t.excludeFromReports && !t.categoryIsNeutral && t.amount.amount.signum() > 0
         } == true
 
     /**

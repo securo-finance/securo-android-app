@@ -109,6 +109,18 @@ interface TransactionsRepository {
     suspend fun saveLoanPayment(id: String, parts: List<LoanPartDraft>): TransactionsResult<LoanPayment>
 
     suspend fun removeLoanPayment(id: String): TransactionsResult<Unit>
+
+    /** Securo 0.24: [id]'s reimbursement links, online. */
+    suspend fun reimbursements(id: String): TransactionsResult<TransactionReimbursements>
+
+    /**
+     * Replaces every counterpart of the anchor [anchorId] (an empty list unlinks them all), then syncs:
+     * the rows' nets change, and with them the reports.
+     */
+    suspend fun saveReimbursements(anchorId: String, allocations: List<ReimbursementDraft>): TransactionsResult<TransactionReimbursements>
+
+    /** Rows that could pay [id] back, or that it could pay back ([side]); Securo suggests them, [query] searches. */
+    suspend fun reimbursementCandidates(id: String, side: ReimbursementSide, query: String?): TransactionsResult<List<LinkedTransaction>>
 }
 
 /** What a server search found: the ids stored on the device (newest first) out of [total] matches. */

@@ -94,6 +94,7 @@ internal fun EditorContent(
     onOpenOtherSide: (transactionId: String) -> Unit,
     createActions: PickerCreateActions = PickerCreateActions(),
     onUnlinkRecurring: () -> Unit = {},
+    onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
     // The description hands the keyboard to the amount once a suggestion is picked.
@@ -147,6 +148,9 @@ internal fun EditorContent(
         if (uiState.canPayback) {
             PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
             if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+        }
+        uiState.transaction?.takeIf { uiState.showsReimbursements }?.let { transaction ->
+            ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
         }
         attachments()
         Spacer(Modifier.height(dims.spacing.xl))

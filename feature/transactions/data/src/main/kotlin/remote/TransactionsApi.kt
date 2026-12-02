@@ -34,6 +34,23 @@ internal interface TransactionsApi {
     @DELETE("api/mortgage-payments/{id}")
     suspend fun removeLoanPayment(@Path("id") id: String): Response<Unit>
 
+    /** Securo 0.24 `reimbursements.py`: a row's reimbursement links, from its own side. */
+    @GET("api/transactions/{id}/reimbursements")
+    suspend fun reimbursements(@Path("id") id: String): TransactionReimbursementsDto
+
+    /** Replaces every counterpart of the anchor [id]; an empty list unlinks them all. */
+    @PUT("api/transactions/{id}/reimbursements")
+    suspend fun saveReimbursements(@Path("id") id: String, @Body body: ReimbursementAllocationsDto): TransactionReimbursementsDto
+
+    /** Rows that could pay [id] back (`counterparts`) or that it could pay back (`anchors`). */
+    @GET("api/transactions/{id}/reimbursement-candidates")
+    suspend fun reimbursementCandidates(
+        @Path("id") id: String,
+        @Query("looking_for") lookingFor: String,
+        @Query("q") query: String?,
+        @Query("limit") limit: Int,
+    ): List<LinkedTransactionDto>
+
     /** Filters on `coalesce(effective_bill_date, date)`; offset pages of up to 500 rows. */
     @GET("api/transactions")
     suspend fun list(
@@ -217,6 +234,14 @@ data class TransactionDto(
     @SerialName("is_paid") val isPaid: Boolean = true,
     /** Securo 0.22: whether it's been reviewed; false until seen. Defaults read on older servers. */
     @SerialName("is_read") val isRead: Boolean = true,
+    /** Securo 0.24: `anchor` (others pay it back), `counterpart` (pays others back), or `null`. */
+    @SerialName("reimbursement_role") val reimbursementRole: ReimbursementRoleField = ReimbursementRoleField.NotSent,
+    /** For an anchor: its amount less what is paid back, signed with its direction; `null` without a rate. */
+    @SerialName("reimbursement_net") @Serializable(with = BigDecimalSerializer::class)
+    val reimbursementNet: BigDecimal? = null,
+    /** For a counterpart: what is left of it once its links are taken off. */
+    @SerialName("reimbursement_unallocated") @Serializable(with = BigDecimalSerializer::class)
+    val reimbursementUnallocated: BigDecimal? = null,
     val splits: List<TransactionSplitDto> = emptyList(),
     /** Securo 0.18: the parts of a split across categories; `category_id` is then null. */
     @SerialName("category_lines") val categoryLines: List<CategoryLineDto> = emptyList(),

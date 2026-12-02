@@ -9,7 +9,11 @@ import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.sanitizedServerText
 import com.usesecuro.core.network.bytesAtMost
 import com.usesecuro.feature.transactions.repositoryapi.LoanPartDraft
+import com.usesecuro.feature.transactions.repositoryapi.LinkedTransaction
 import com.usesecuro.feature.transactions.repositoryapi.LoanPayment
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementDraft
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementSide
+import com.usesecuro.feature.transactions.repositoryapi.TransactionReimbursements
 import com.usesecuro.feature.transactions.repositoryapi.AttachmentRules
 import com.usesecuro.feature.transactions.repositoryapi.TransactionAttachment
 import com.usesecuro.core.common.network.Dispatcher
@@ -205,6 +209,15 @@ class TransactionsRemoteDataSource @Inject constructor(
         if (!response.isSuccessful) throw HttpException(response)
     }
 
+    suspend fun reimbursements(id: String): TransactionsResult<TransactionReimbursements> =
+        call { it.reimbursements(id).toModel() }
+
+    suspend fun saveReimbursements(anchorId: String, allocations: List<ReimbursementDraft>): TransactionsResult<TransactionReimbursements> =
+        call { it.saveReimbursements(anchorId, allocations.toWrite()).toModel() }
+
+    suspend fun reimbursementCandidates(id: String, side: ReimbursementSide, query: String?): TransactionsResult<List<LinkedTransaction>> =
+        call { api -> api.reimbursementCandidates(id, side.wireName, query?.trim()?.takeIf { it.isNotEmpty() }, CANDIDATES).map { it.toModel() } }
+
     private suspend fun <T> call(block: suspend (TransactionsApi) -> T): TransactionsResult<T> =
         withContext(ioDispatcher) {
             val config = serverConfigDataSource.serverConfig.first()
@@ -333,5 +346,12 @@ internal fun TransactionDto.toEntity() = TransactionEntity(
     cardMaskedNumber = cardMaskedNumber,
     isPaid = isPaid,
     isRead = isRead,
+    reimbursementRole = reimbursementRole.role,
+    serverLinksReimbursements = reimbursementRole.isSent,
+    reimbursementNet = reimbursementNet?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
+    reimbursementUnallocated = reimbursementUnallocated?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     syncState = SyncState.SYNCED,
 )
+
+/** How many reimbursement candidates to ask for: the web's page. */
+private const val CANDIDATES = 20

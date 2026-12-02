@@ -60,6 +60,7 @@ internal fun TransactionEditorRoute(
     onOpenTransaction: (transactionId: String) -> Unit = {},
     onOpenRuleEditor: (ruleId: String?, source: RuleFromTransaction) -> Unit = { _, _ -> },
     onOpenLoanPayment: (transactionId: String) -> Unit = {},
+    onOpenReimbursements: (transactionId: String, asReimbursement: Boolean) -> Unit = { _, _ -> },
     viewModel: TransactionEditorViewModel = hiltViewModel<TransactionEditorViewModel, TransactionEditorViewModel.Factory>(
         key = transactionId ?: duplicateOf?.let { "duplicate/$it" }
         ?: "new/${date.orEmpty()}/${accountId.orEmpty()}",
@@ -153,6 +154,7 @@ internal fun TransactionEditorRoute(
         onAddToRule = { pickingRule = true },
         onMakeRecurring = viewModel::makeRecurring,
         onOpenLoanPayment = { uiState.transaction?.let { onOpenLoanPayment(it.id) } },
+        onOpenReimbursements = { side -> uiState.transaction?.let { onOpenReimbursements(it.id, side) } },
         canReadReceipt = receiptState.canUse && canWrite,
         onReadReceipt = {
             val images = if (receiptState.status.canReadImages) arrayOf("application/pdf", "image/*") else arrayOf("application/pdf")
@@ -233,6 +235,7 @@ internal fun TransactionEditorScreen(
     onReadReceipt: () -> Unit = {},
     attachments: @Composable () -> Unit = {},
     onOpenLoanPayment: () -> Unit = {},
+    onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
 ) {
     // A series asks which installments to change first; a delete always asks to confirm.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
@@ -311,6 +314,7 @@ internal fun TransactionEditorScreen(
                     onOpenOtherSide = onOpenOtherSide,
                     createActions = createActions,
                     onUnlinkRecurring = onUnlinkRecurring,
+                    onOpenReimbursements = onOpenReimbursements,
                 )
             }
         }

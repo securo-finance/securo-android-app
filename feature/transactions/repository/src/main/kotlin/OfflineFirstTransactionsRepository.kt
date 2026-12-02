@@ -49,6 +49,11 @@ import com.usesecuro.feature.transactions.repositoryapi.TransactionSplit
 import com.usesecuro.feature.transactions.repositoryapi.TransactionStatus
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsError
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementDraft
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementLink
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementSide
+import com.usesecuro.feature.transactions.repositoryapi.TransactionReimbursements
+import com.usesecuro.feature.transactions.repositoryapi.ReimbursementRole
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsRepository
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsResult
 import com.usesecuro.feature.transactions.repositoryapi.TransferDraft
@@ -743,6 +748,17 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
     override suspend fun saveLoanPayment(id: String, parts: List<LoanPartDraft>): TransactionsResult<LoanPayment> =
         remote.saveLoanPayment(id, parts).also { if (it is TransactionsResult.Success) syncRequester.requestSync() }
 
+    override suspend fun reimbursements(id: String): TransactionsResult<TransactionReimbursements> = remote.reimbursements(id)
+
+    override suspend fun saveReimbursements(
+        anchorId: String,
+        allocations: List<ReimbursementDraft>,
+    ): TransactionsResult<TransactionReimbursements> =
+        remote.saveReimbursements(anchorId, allocations).also { if (it is TransactionsResult.Success) syncRequester.requestSync() }
+
+    override suspend fun reimbursementCandidates(id: String, side: ReimbursementSide, query: String?) =
+        remote.reimbursementCandidates(id, side, query)
+
     override suspend fun removeLoanPayment(id: String): TransactionsResult<Unit> =
         remote.removeLoanPayment(id).also { if (it is TransactionsResult.Success) syncRequester.requestSync() }
 
@@ -1135,6 +1151,10 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
             cardMaskedNumber = cardMaskedNumber,
             isPaid = isPaid,
             isRead = isRead,
+            reimbursement = ReimbursementRole.fromWire(reimbursementRole)?.let { role ->
+                ReimbursementLink(role, reimbursementNet, reimbursementUnallocated)
+            },
+            reimbursementsSupported = serverLinksReimbursements,
             fee = feeLink(context, counterpart)?.let {
                 FeeSpec(
                     FeeMode.fromWire(it.mode),
