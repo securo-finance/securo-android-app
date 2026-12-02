@@ -400,4 +400,9 @@
         <item quantity="one">%1$d par de transferência criado</item>
         <item quantity="other">%1$d pares de transferência criados</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Pessoas já usadas em outras regras ficam ocultas.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Todas as pessoas já estão em uso em outras regras.</string>
+    <string name="feature_rules_ui_payees_showing_all">Mostrando também pessoas já usadas em outras regras.</string>
+    <string name="feature_rules_ui_payees_show_all">Mostrar todas</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Ocultar atribuídas</string>
 </resources>

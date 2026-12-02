@@ -382,4 +382,9 @@
         <item quantity="one">Δημιουργήθηκε %1$d ζεύγος μεταφορών</item>
         <item quantity="other">Δημιουργήθηκαν %1$d ζεύγη μεταφορών</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Οι δικαιούχοι που χρησιμοποιούνται ήδη σε άλλους κανόνες είναι κρυμμένοι.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Όλοι οι δικαιούχοι χρησιμοποιούνται ήδη σε άλλους κανόνες.</string>
+    <string name="feature_rules_ui_payees_showing_all">Εμφανίζονται και οι δικαιούχοι που χρησιμοποιούνται ήδη σε άλλους κανόνες.</string>
+    <string name="feature_rules_ui_payees_show_all">Εμφάνιση όλων</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Απόκρυψη αντιστοιχισμένων</string>
 </resources>

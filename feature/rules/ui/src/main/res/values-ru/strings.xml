@@ -420,4 +420,9 @@
         <item quantity="many">Создано %1$d пар переводов</item>
         <item quantity="other">Создано %1$d пары переводов</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Получатели, уже используемые в других правилах, скрыты.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Все получатели уже используются в других правилах.</string>
+    <string name="feature_rules_ui_payees_showing_all">Отображаются также получатели, уже используемые в других правилах.</string>
+    <string name="feature_rules_ui_payees_show_all">Показать всех</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Скрыть назначенных</string>
 </resources>
