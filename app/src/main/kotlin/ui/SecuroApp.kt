@@ -4,7 +4,7 @@ import com.usesecuro.securoapp.navigation.NavigationEntryPoint
 import dagger.hilt.android.EntryPointAccessors
 import androidx.compose.ui.platform.LocalContext
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
-import com.usesecuro.core.designsystem.theme.withoutFloatingNavBar
+import com.usesecuro.core.designsystem.theme.forNavigationRail
 import com.usesecuro.core.designsystem.theme.LocalDims
 import com.usesecuro.core.designsystem.component.SecuroNavigationRail
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -62,6 +62,7 @@ import com.usesecuro.core.connectivity.NetworkMonitor
 import com.usesecuro.core.designsystem.component.FloatingNavItem
 import com.usesecuro.core.designsystem.component.FloatingNavBarHost
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
+import com.usesecuro.core.ui.profile.NotificationBellButton
 import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -269,19 +270,23 @@ private fun MainSections(
                 // Tablets, unfolded foldables and desktop windows: a rail on the start side, shown on
                 // every screen (a detail opened from a section keeps the sections in reach).
                 Row(Modifier.fillMaxSize()) {
-                    // The profile avatar heads the rail instead of every section's top bar.
+                    // The profile avatar and the notifications bell head the rail instead of every
+                    // section's top bar.
                     val railAvatar = remember(avatar) { avatar.copy(shownInRail = true) }
                     CompositionLocalProvider(LocalProfileAvatar provides railAvatar) {
                         SecuroNavigationRail(
                             items = navItems,
                             selectedIndex = shownSections.indexOf(sections[sectionIndex]),
                             onSelect = selectSection,
-                            header = { ProfileAvatarButton(inRail = true) },
+                            header = {
+                                ProfileAvatarButton(inRail = true)
+                                NotificationBellButton(inRail = true)
+                            },
                         )
                     }
-                    // No floating bar to clear: lists and buttons keep their usual bottom room.
+                    // No floating bar to clear, and a bigger FAB: lists leave room for it.
                     CompositionLocalProvider(
-                        LocalDims provides dims.withoutFloatingNavBar(),
+                        LocalDims provides dims.forNavigationRail(),
                         LocalProfileAvatar provides railAvatar,
                     ) {
                         screens(Modifier.weight(1f).fillMaxHeight())

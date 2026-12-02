@@ -41,7 +41,7 @@ data class ProfileAvatarState(
     val ring: Color? = null,
     /** The active workspace's name, under the section's title; `null` with a single workspace or until it's known. */
     val workspaceName: String? = null,
-    /** On wide windows the navigation rail shows the avatar, so the top bars leave it out. */
+    /** On wide windows the navigation rail shows the avatar and the bell, so the top bars leave them out. */
     val shownInRail: Boolean = false,
     /** The notifications bell beside the avatar; `null` when the server has no notifications (before 0.23). */
     val notificationBell: NotificationBellState? = null,

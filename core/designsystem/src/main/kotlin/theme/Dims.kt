@@ -297,6 +297,21 @@ val ContentMaxWidth: Dp = 720.dp
 /** Fills the width up to [ContentMaxWidth], centred by the caller (`wrapContentWidth`, a centred column). */
 fun Modifier.contentWidth(): Modifier = widthIn(max = ContentMaxWidth).fillMaxWidth()
 
-/** The sizes for content beside a navigation rail: no floating bar to clear at the bottom. */
-fun Dims.withoutFloatingNavBar(): Dims =
-    copy(layout = layout.copy(floatingNavBarHeight = 0.dp, floatingNavBarMargin = 0.dp))
+/**
+ * The sizes for content beside a navigation rail (wide windows): no floating bar to clear at the
+ * bottom, and room for Material's medium FAB, 80 dp tall instead of 56, which the FABs switch to
+ * there (`SecuroExtendedFab`, `SecuroFab`, `ExpandableFab`): the same gap above it as on phones.
+ */
+fun Dims.forNavigationRail(): Dims =
+    copy(
+        layout = layout.copy(
+            floatingNavBarHeight = 0.dp,
+            floatingNavBarMargin = 0.dp,
+            fabClearance = layout.fabClearance + MediumFabGrowth,
+            fabClearanceCompact = layout.fabClearanceCompact + MediumFabGrowth,
+            calendarClearance = layout.calendarClearance + MediumFabGrowth,
+        ),
+    )
+
+/** How much taller Material's medium FAB is than the standard one (80 dp against 56). */
+private val MediumFabGrowth: Dp = 24.dp
