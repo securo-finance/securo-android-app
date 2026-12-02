@@ -1,5 +1,13 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.designsystem.theme.dims
+import androidx.compose.ui.Modifier
+import androidx.compose.material3.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.usesecuro.core.designsystem.theme.LargeTextPreview
 import androidx.compose.runtime.Composable
@@ -229,4 +237,28 @@ private fun TransactionsScreenSelectingPreview() {
 @Composable
 private fun TransactionsTagsDialogPreview() {
     SecuroTheme { TagsDialog(adding = true, onConfirm = {}, onDismiss = {}) }
+}
+
+@PreviewLightDark
+@Composable
+private fun TransactionTilePreview() {
+    SecuroTheme {
+        Surface {
+            Row(
+                Modifier.padding(MaterialTheme.dims.spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.m),
+            ) {
+                PreviewTransactions.take(3).forEachIndexed { index, transaction ->
+                    TransactionTile(
+                        transaction = transaction,
+                        onClick = {},
+                        onDiscard = {},
+                        modifier = Modifier.width(MaterialTheme.dims.layout.tileMinWidth),
+                        selecting = index == 2,
+                        selected = index == 2,
+                    )
+                }
+            }
+        }
+    }
 }

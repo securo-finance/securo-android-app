@@ -3,9 +3,6 @@ package com.usesecuro.feature.accounts.ui.list
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.layout.SectionHeading
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.core.designsystem.theme.contentSidePadding
@@ -158,33 +155,10 @@ private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Un
     val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val netWorth = uiState.netWorth
-        if (netWorth != null && maxWidth >= dims.layout.twoColumnMinWidth) {
-            // Wide windows (a tablet in landscape): the net worth beside the accounts, like the
-            // Dashboard's calendar beside its list.
-            Row(Modifier.fillMaxSize()) {
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .verticalScroll(rememberScrollState())
-                        .padding(
-                            start = dims.spacing.l,
-                            top = dims.spacing.s,
-                            end = dims.spacing.l,
-                            bottom = bottom
-                        ),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) { NetWorthCard(netWorth) }
-                BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
-                    // Centered in its half like the list on its own (headings and rows in one band).
-                    val side = dims.contentSidePadding(maxWidth)
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(start = side, end = side, bottom = bottom),
-                        content = rows,
-                    )
-                }
-            }
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            // Wide windows (a tablet in landscape): the net worth across the width, then square-like
+            // tiles under each section's heading.
+            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom)
         } else {
             // Centered, at most the content width, on tablets; the whole width still scrolls.
             val side = dims.contentSidePadding(maxWidth)
@@ -305,7 +279,7 @@ private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit) {
                 Text(
                     text = details,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (row.dueInDays != null && row.dueInDays <= 3) {
+                    color = if (row.dueInDays != null && row.dueInDays <= DUE_SOON_DAYS) {
                         SecuroTheme.extendedColors.warning
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
@@ -373,10 +347,13 @@ private fun EmptyAccounts(onAddAccount: () -> Unit) {
     }
 }
 
-private fun AccountSection.key(): String = when (this) {
+internal fun AccountSection.key(): String = when (this) {
     is AccountSection.Manual -> "manual"
     is AccountSection.Institution -> "institution-${name.orEmpty()}"
 }
+
+/** A bill due within this many days shows its due date in the warning color. */
+internal const val DUE_SOON_DAYS = 3
 
 /** This file's fixed list rows, by key. */
 private enum class AccountsScreenItem(val key: String) {

@@ -271,7 +271,8 @@
     <string name="feature_assets_ui_chart_invested">Καθαρά επενδυμένα</string>
     <string name="feature_assets_ui_chart_invested_body">Καθαρά χρήματα που μπήκαν: αγορές και προμήθειες μείον τα έσοδα από πωλήσεις, με τη συναλλαγματική ισοτιμία κάθε ημέρας</string>
     <string name="feature_assets_ui_risk_title">Κίνδυνος</string>
-    <string name="feature_assets_ui_risk_hint">Παρατηρήσεις από %1$s έως %2$s (%3$s αποδόσεις). Η περίοδος περιορίζεται από τις διαθέσιμες αποτιμήσεις· τα Sharpe, Sortino και Calmar απαιτούν τουλάχιστον 60 αποδόσεις.</string>
+    <string name="feature_assets_ui_risk_hint">Παρατηρήσεις από %1$s έως %2$s (%3$s αποδόσεις). Τα Sharpe, Sortino και Calmar απαιτούν τουλάχιστον 60 αποδόσεις.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Παρατηρήσεις από %1$s έως %2$s (%3$s αποδόσεις). Η περίοδος περιορίζεται από τις διαθέσιμες αποτιμήσεις· τα Sharpe, Sortino και Calmar απαιτούν τουλάχιστον 60 αποδόσεις.</string>
     <string name="feature_assets_ui_risk_portfolio">Χαρτοφυλάκιο</string>
     <string name="feature_assets_ui_risk_annualized_return">Ετησιοποιημένη απόδοση</string>
     <string name="feature_assets_ui_risk_volatility">Μεταβλητότητα</string>

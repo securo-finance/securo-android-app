@@ -1,6 +1,7 @@
 package com.usesecuro.feature.invoices.ui.products
 
 import com.usesecuro.core.ui.form.SecuroTextField
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -182,7 +183,7 @@ private fun LazyListScope.productItems(
         }
 
         products == null -> item(key = ProductsScreenItem.LOADING.key) { ShimmerList(rows = LOADING_ROWS) }
-        products.isEmpty() -> item(key = ProductsScreenItem.EMPTY.key) {
+        products.isEmpty() -> emptyStateItem(key = ProductsScreenItem.EMPTY.key) {
             EmptyState(
                 message = stringResource(
                     when {

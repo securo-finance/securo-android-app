@@ -3,6 +3,7 @@ package com.usesecuro.feature.reports.ui.plugin
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.component.isExpandedWindow
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,31 +48,48 @@ internal fun PluginReportsList(
     val dims = MaterialTheme.dims
     when {
         reports == null -> ShimmerList(modifier.padding(dims.spacing.l))
-        reports.isEmpty() -> EmptyState(
-            stringResource(R.string.feature_reports_ui_plugin_none_installed),
-            modifier.fillMaxSize().padding(dims.spacing.xl),
-        )
-        else -> LazyColumn(
+        // Centered in the page on expanded windows (a tablet in landscape), at its top elsewhere.
+        reports.isEmpty() -> Box(
             modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            contentAlignment = if (isExpandedWindow()) Alignment.Center else Alignment.TopCenter,
         ) {
-            item(key = "intro") {
-                Text(
-                    stringResource(R.string.feature_reports_ui_plugin_reports_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
-                )
+            EmptyState(stringResource(R.string.feature_reports_ui_plugin_none_installed), Modifier.padding(dims.spacing.xl))
+        }
+        else -> BoxWithConstraints(modifier.fillMaxSize()) {
+            // Wide windows (a tablet in landscape): square-like tiles, like the other lists there.
+            if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                PluginReportTiles(reports, onOpen)
+            } else {
+                PluginReportsColumn(reports, onOpen)
             }
-            items(count = reports.size, key = { "${reports[it].pluginId}/${reports[it].key}" }) { index ->
-                val report = reports[index]
-                ListItem(
-                    modifier = Modifier.contentWidth().clickable { onOpen(report) },
-                    overlineContent = { Text(report.pluginName) },
-                    supportingContent = report.description?.let { { Text(it) } },
-                ) { Text(report.name) }
-                HorizontalDivider(Modifier.contentWidth(), color = MaterialTheme.colorScheme.outlineVariant)
-            }
+        }
+    }
+}
+
+/** The reports as a list, on phones and narrower windows. */
+@Composable
+private fun PluginReportsColumn(reports: List<PluginReportInfo>, onOpen: (PluginReportInfo) -> Unit) {
+    val dims = MaterialTheme.dims
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        item(key = "intro") {
+            Text(
+                stringResource(R.string.feature_reports_ui_plugin_reports_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+            )
+        }
+        items(count = reports.size, key = { "${reports[it].pluginId}/${reports[it].key}" }) { index ->
+            val report = reports[index]
+            ListItem(
+                modifier = Modifier.contentWidth().clickable { onOpen(report) },
+                overlineContent = { Text(report.pluginName) },
+                supportingContent = report.description?.let { { Text(it) } },
+            ) { Text(report.name) }
+            HorizontalDivider(Modifier.contentWidth(), color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }
@@ -108,42 +128,57 @@ internal fun PluginReportScreen(
         },
     ) { padding ->
         val report = uiState.report
-        LazyColumn(
-            Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(bottom = dims.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            if (uiState.info != null) {
-                item(key = "periods") { PeriodChips(uiState.period, onSelectPeriod) }
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            // Wide windows (a tablet in landscape): the figures two by two, the period centered.
+            if (maxWidth >= dims.layout.twoColumnMinWidth && report != null && !uiState.isLoading) {
+                PluginReportGrid(uiState, report, onSelectPeriod, maxWidth)
+                return@BoxWithConstraints
             }
-            when {
-                uiState.isLoading -> item(key = "loading") { ShimmerList(Modifier.contentWidth().padding(dims.spacing.l)) }
-                report == null -> item(key = "error") {
-                    ErrorState(
-                        message = uiState.errorDetail
-                            ?: stringResource(uiState.error?.messageRes ?: R.string.feature_reports_ui_retry),
-                        onRetry = onRetry,
-                        modifier = Modifier.contentWidth().padding(dims.spacing.xl),
-                    )
+            PluginReportColumn(uiState, onSelectPeriod, onRetry)
+        }
+    }
+}
+
+/** The report in one column, on phones and narrower windows (and while it loads or fails). */
+@Composable
+private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (PluginPeriod) -> Unit, onRetry: () -> Unit) {
+    val dims = MaterialTheme.dims
+    val report = uiState.report
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = dims.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (uiState.info != null) {
+            item(key = "periods") { PeriodChips(uiState.period, onSelectPeriod) }
+        }
+        when {
+            uiState.isLoading -> item(key = "loading") { ShimmerList(Modifier.contentWidth().padding(dims.spacing.l)) }
+            report == null -> item(key = "error") {
+                ErrorState(
+                    message = uiState.errorDetail
+                        ?: stringResource(uiState.error?.messageRes ?: R.string.feature_reports_ui_retry),
+                    onRetry = onRetry,
+                    modifier = Modifier.contentWidth().padding(dims.spacing.xl),
+                )
+            }
+            report.rows.isEmpty() && report.blocks.isEmpty() -> item(key = "empty") {
+                EmptyState(
+                    stringResource(R.string.feature_reports_ui_plugin_empty),
+                    Modifier.contentWidth().padding(dims.spacing.xl),
+                )
+            }
+            else -> {
+                if (report.rows.isNotEmpty()) {
+                    item(key = "rows") { PluginRowsCard(report, Modifier.contentWidth().padding(horizontal = dims.spacing.l)) }
                 }
-                report.rows.isEmpty() && report.blocks.isEmpty() -> item(key = "empty") {
-                    EmptyState(
-                        stringResource(R.string.feature_reports_ui_plugin_empty),
-                        Modifier.contentWidth().padding(dims.spacing.xl),
+                items(count = report.blocks.size, key = { "block-$it" }) { index ->
+                    PluginBlockCard(
+                        report.blocks[index],
+                        report.currency,
+                        Modifier.contentWidth().padding(horizontal = dims.spacing.l),
                     )
-                }
-                else -> {
-                    if (report.rows.isNotEmpty()) {
-                        item(key = "rows") { PluginRowsCard(report, Modifier.contentWidth().padding(horizontal = dims.spacing.l)) }
-                    }
-                    items(count = report.blocks.size, key = { "block-$it" }) { index ->
-                        PluginBlockCard(
-                            report.blocks[index],
-                            report.currency,
-                            Modifier.contentWidth().padding(horizontal = dims.spacing.l),
-                        )
-                    }
                 }
             }
         }
@@ -170,7 +205,7 @@ private fun PeriodChips(selected: PluginPeriod, onSelect: (PluginPeriod) -> Unit
     }
 }
 
-private val PluginPeriod.labelRes: Int
+internal val PluginPeriod.labelRes: Int
     get() = when (this) {
         PluginPeriod.THIS_MONTH -> R.string.feature_reports_ui_range_this_month
         PluginPeriod.LAST_MONTH -> R.string.feature_reports_ui_range_last_month

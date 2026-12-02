@@ -1,6 +1,6 @@
 package com.usesecuro.feature.settings.ui.twofactor
 
-import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -100,8 +99,8 @@ internal fun TwoFactorScreen(
                 )
 
                 else -> Column(
-                    modifier = Modifier.contentWidth()
-                        .verticalScroll(rememberScrollState())
+                    modifier = Modifier.fillMaxSize()
+                        .centeredScroll(rememberScrollState())
                         .padding(dims.spacing.l),
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
                 ) {

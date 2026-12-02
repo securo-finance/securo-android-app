@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
 @HiltViewModel
@@ -72,14 +73,24 @@ internal class AssetsViewModel @Inject constructor(
         if (refreshJob?.isActive == true) return
         status.update { it.copy(isRefreshing = showProgress, error = null) }
         refreshJob = viewModelScope.launch {
+            // The chart alongside the holdings, not after them: it used to appear seconds later and
+            // push the holdings down. A pull asks the server again.
+            val chart = async {
+                val trend = repository.portfolioTrend(refresh = showProgress || status.value.portfolio != null)
+                // Securo 0.24: the chart's net invested line, with it, so the chart draws once.
+                val invested = repository.portfolioInvested()
+                status.update { state ->
+                    state.copy(
+                        portfolio = (trend as? AssetsResult.Success)?.value ?: state.portfolio,
+                        invested = (invested as? AssetsResult.Success)?.value ?: state.invested,
+                        portfolioTried = true,
+                    )
+                }
+            }
             val result = repository.refresh()
             status.update { it.copy(isRefreshing = false, error = (result as? AssetsResult.Failure)?.error) }
-            // The chart after the holdings: a pull asks the server again.
-            (repository.portfolioTrend(refresh = showProgress || status.value.portfolio != null) as? AssetsResult.Success)?.let { trend ->
-                status.update { it.copy(portfolio = trend.value) }
-            }
-            // Securo 0.24: the chart's net invested line, and whether anything is archived.
-            (repository.portfolioInvested() as? AssetsResult.Success)?.let { invested -> status.update { it.copy(invested = invested.value) } }
+            chart.await()
+            // Securo 0.24: whether anything is archived.
             (repository.archivedHoldings() as? AssetsResult.Success)?.let { archived -> status.update { it.copy(archived = archived.value) } }
         }
     }

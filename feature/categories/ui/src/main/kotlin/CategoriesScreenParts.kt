@@ -38,6 +38,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.atLeastSquare
+import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -135,10 +140,9 @@ internal fun CategoryRow(
     category: Category,
     locked: Boolean,
     onClick: () -> Unit,
-    asCard: Boolean = false
 ) {
     val dims = MaterialTheme.dims
-    ListItemContainer(asCard) {
+    ListItemContainer(asCard = false) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -166,19 +170,7 @@ internal fun CategoryRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val badges = buildList {
-                    if (category.isHidden) add(stringResource(R.string.feature_categories_ui_badge_hidden) to MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (category.treatAsTransfer) add(stringResource(R.string.feature_categories_ui_badge_transfer) to BadgeSky)
-                    if (category.isIgnored) add(stringResource(R.string.feature_categories_ui_badge_ignored) to SecuroTheme.extendedColors.warning)
-                }
-                if (badges.isNotEmpty()) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
-                    ) {
-                        badges.forEach { (text, color) -> StatusBadge(text, color) }
-                    }
-                }
+                CategoryBadges(category)
             }
             if (locked) {
                 Icon(
@@ -188,14 +180,11 @@ internal fun CategoryRow(
                 )
             }
         }
-        // A card needs no divider.
-        if (!asCard) {
-            HorizontalDivider(
-                // Starts under the name, like every list's divider.
-                Modifier.padding(start = dims.layout.dividerInset),
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-            )
-        }
+        HorizontalDivider(
+            // Starts under the name, like every list's divider.
+            Modifier.padding(start = dims.layout.dividerInset),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        )
     }
 }
 
@@ -313,3 +302,61 @@ internal val CategoriesError.messageRes: Int
         CategoriesError.IN_USE -> R.string.feature_categories_ui_error_in_use
         CategoriesError.REJECTED, CategoriesError.NOT_FOUND, CategoriesError.SERVER_ERROR -> R.string.feature_categories_ui_error_server
     }
+
+/** Hidden, counted as a transfer, or left out of reports. */
+@Composable
+private fun CategoryBadges(category: Category) {
+    val dims = MaterialTheme.dims
+    val badges = buildList {
+        if (category.isHidden) add(stringResource(R.string.feature_categories_ui_badge_hidden) to MaterialTheme.colorScheme.onSurfaceVariant)
+        if (category.treatAsTransfer) add(stringResource(R.string.feature_categories_ui_badge_transfer) to BadgeSky)
+        if (category.isIgnored) add(stringResource(R.string.feature_categories_ui_badge_ignored) to SecuroTheme.extendedColors.warning)
+    }
+    if (badges.isEmpty()) return
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
+    ) {
+        badges.forEach { (text, color) -> StatusBadge(text, color) }
+    }
+}
+
+/**
+ * One category as a square-like card (wide windows): its icon (and the lock of the one the app keeps
+ * for fees), its name and badges; shorter than square, with nothing at its bottom.
+ */
+@Composable
+internal fun CategoryTile(category: Category, locked: Boolean, onClick: () -> Unit) {
+    val dims = MaterialTheme.dims
+    TileCard {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .atLeastSquare(COMPACT_TILE_RATIO)
+                .clickable(onClick = onClick)
+                .padding(dims.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CategoryAvatar(category.icon, category.color)
+                Spacer(Modifier.weight(1f))
+                if (locked) {
+                    Icon(
+                        Icons.Rounded.Lock,
+                        contentDescription = stringResource(R.string.feature_categories_ui_locked),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Spacer(Modifier.size(dims.spacing.xs))
+            Text(
+                category.name,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (category.isHidden) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            CategoryBadges(category)
+        }
+    }
+}

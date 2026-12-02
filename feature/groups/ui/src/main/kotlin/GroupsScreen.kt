@@ -3,6 +3,7 @@ package com.usesecuro.feature.groups.ui
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.feature.groups.navigation.GroupSearchKey
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.material3.Tab
 import androidx.compose.material3.PrimaryTabRow
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -53,6 +54,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -181,6 +183,39 @@ internal fun GroupsScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         val groups = uiState.groups
+                        // Nothing yet: the icon and what groups are for.
+                        val empty: @Composable () -> Unit = {
+                        Column(
+                            Modifier.contentWidth().padding(
+                                horizontal = dims.spacing.l,
+                                vertical = dims.spacing.xxxl
+                            ),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
+                        ) {
+                            Icon(
+                                Icons.Rounded.Groups,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(dims.avatar.large)
+                            )
+                            Text(
+                                stringResource(R.string.feature_groups_ui_empty_title),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                stringResource(R.string.feature_groups_ui_empty_body),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        }
+                        BoxWithConstraints(Modifier.fillMaxSize()) {
+                            // Wide windows (a tablet in landscape): square-like cards, the message centered.
+                            if (groups != null && maxWidth >= dims.layout.twoColumnMinWidth) {
+                                GroupsGrid(groups, maxHeight, onOpen = { onNavigate(GroupDetailKey(it.id)) }, empty = empty)
+                                return@BoxWithConstraints
+                            }
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             // Room between the tabs and the first group.
@@ -192,31 +227,8 @@ internal fun GroupsScreen(
                         ) {
                             when {
                                 groups == null -> item(key = GroupsScreenItem.LOADING.key) { ShimmerList() }
-                                groups.isEmpty() -> item(key = GroupsScreenItem.EMPTY.key) {
-                                    Column(
-                                        Modifier.contentWidth().padding(
-                                            horizontal = dims.spacing.l,
-                                            vertical = dims.spacing.xxxl
-                                        ),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
-                                    ) {
-                                        Icon(
-                                            Icons.Rounded.Groups,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(dims.avatar.large)
-                                        )
-                                        Text(
-                                            stringResource(R.string.feature_groups_ui_empty_title),
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
-                                        Text(
-                                            stringResource(R.string.feature_groups_ui_empty_body),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
+                                groups.isEmpty() -> emptyStateItem(key = GroupsScreenItem.EMPTY.key) {
+                                    empty()
                                 }
 
                                 else -> items(groups, key = { it.id }) { group ->
@@ -225,6 +237,7 @@ internal fun GroupsScreen(
                                         onClick = { onNavigate(GroupDetailKey(group.id)) })
                                 }
                             }
+                        }
                         }
                     }
                 }

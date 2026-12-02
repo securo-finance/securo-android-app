@@ -3,6 +3,7 @@ package com.usesecuro.feature.connections.ui
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.runtime.ReadOnlyComposable
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -182,7 +183,7 @@ internal fun ConnectionsScreen(
                             )
                         }
 
-                        connections.isEmpty() && uiState.noProviders -> item(key = ConnectionsScreenItem.EMPTY.key) {
+                        connections.isEmpty() && uiState.noProviders -> emptyStateItem(key = ConnectionsScreenItem.EMPTY.key) {
                             EmptyState(
                                 message = stringResource(R.string.feature_connections_ui_no_providers),
                                 title = stringResource(R.string.feature_connections_ui_no_providers_title),
@@ -191,7 +192,7 @@ internal fun ConnectionsScreen(
                             )
                         }
 
-                        connections.isEmpty() -> item(key = ConnectionsScreenItem.EMPTY.key) {
+                        connections.isEmpty() -> emptyStateItem(key = ConnectionsScreenItem.EMPTY.key) {
                             EmptyState(
                                 message = stringResource(R.string.feature_connections_ui_empty),
                                 title = stringResource(R.string.feature_connections_ui_empty_title),

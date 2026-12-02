@@ -28,10 +28,14 @@ data class NotificationBellState(
 /**
  * Top bar action beside the profile avatar: a bell with the unread count, opening the notifications.
  * Nothing when the app shell provides no bell (outside the main sections, or a server before 0.23).
+ * Like the avatar, it moves to the navigation rail on wide windows, under the avatar ([inRail] for
+ * the rail's own), and the top bars leave it out there.
  */
 @Composable
-fun NotificationBellButton(modifier: Modifier = Modifier) {
-    val state = LocalProfileAvatar.current?.notificationBell ?: return
+fun NotificationBellButton(modifier: Modifier = Modifier, inRail: Boolean = false) {
+    val avatar = LocalProfileAvatar.current ?: return
+    if (avatar.shownInRail != inRail) return
+    val state = avatar.notificationBell ?: return
     val count = state.unreadCount
     val description = if (count > 0) {
         stringResource(R.string.core_ui_notifications_unread, count)

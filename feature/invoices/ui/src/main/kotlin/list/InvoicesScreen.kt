@@ -3,6 +3,7 @@ package com.usesecuro.feature.invoices.ui.list
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.layout.Arrangement
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -231,7 +232,7 @@ private fun LazyListScope.invoiceItems(uiState: InvoicesUiState, actions: Invoic
         }
 
         invoices == null -> item(key = InvoicesScreenItem.LOADING.key) { ShimmerList(rows = LOADING_ROWS) }
-        invoices.isEmpty() && uiState.nextOffset == null -> item(key = InvoicesScreenItem.EMPTY.key) {
+        invoices.isEmpty() && uiState.nextOffset == null -> emptyStateItem(key = InvoicesScreenItem.EMPTY.key) {
             EmptyState(
                 message = stringResource(
                     when {

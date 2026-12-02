@@ -2,12 +2,9 @@ package com.usesecuro.feature.assets.ui
 
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.lazy.LazyListScope
-import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import androidx.compose.material3.MaterialTheme
@@ -15,11 +12,8 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.feature.assets.repositoryapi.Asset
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,13 +21,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,7 +35,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -67,6 +58,7 @@ import com.usesecuro.feature.assets.navigation.BenchmarkSearchKey
 import com.usesecuro.feature.assets.navigation.TradeEditorKey
 import com.usesecuro.feature.assets.repositoryapi.TradeKind
 import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartCard
+import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartPlaceholder
 import com.usesecuro.feature.assets.ui.shared.WalletDialog
 import com.usesecuro.feature.assets.ui.shared.WalletEdit
 import com.usesecuro.feature.assets.ui.trades.TradesPane
@@ -287,60 +279,40 @@ internal fun AssetsScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         val holdings = uiState.holdings
-                        // The list's rows; beside the cards on wide windows (they then leave the list).
-                        val listContent: LazyListScope.(withCards: Boolean) -> Unit = { withCards ->
+                        val controls: @Composable (fillWidth: Boolean) -> Unit = { fillWidth ->
+                            HoldingsControls(
+                                showArchivedChip = uiState.offersArchived,
+                                showArchived = uiState.showArchived,
+                                onShowArchived = onShowArchived,
+                                onNewWallet = { editingWallet = WalletEdit(null, "", WalletColors.first()) }.takeIf { canWrite },
+                                fillWidth = fillWidth,
+                            )
+                        }
+                        // The list's rows, under the cards.
+                        val listContent: LazyListScope.() -> Unit = {
                             if (holdings == null) {
                                 item(key = AssetsScreenItem.LOADING.key) { ShimmerList() }
                             } else {
-                                if (withCards) {
-                                    item(key = AssetsScreenItem.SUMMARY.key) { SummaryCard(holdings) }
-                                    uiState.portfolio?.let { trend ->
-                                        item(key = AssetsScreenItem.PORTFOLIO.key) {
-                                            PortfolioChartCard(
-                                                trend,
-                                                uiState.groups,
-                                                total = holdings.total,
-                                                modifier = Modifier.padding(bottom = dims.spacing.s),
-                                                invested = uiState.invested,
-                                            )
-                                        }
+                                item(key = AssetsScreenItem.SUMMARY.key) { SummaryCard(holdings) }
+                                val trend = uiState.portfolio
+                                if (trend != null) {
+                                    item(key = AssetsScreenItem.PORTFOLIO.key) {
+                                        PortfolioChartCard(
+                                            trend,
+                                            uiState.groups,
+                                            total = holdings.total,
+                                            modifier = Modifier.padding(bottom = dims.spacing.s),
+                                            invested = uiState.invested,
+                                        )
+                                    }
+                                } else if (!uiState.portfolioTried) {
+                                    item(key = AssetsScreenItem.PORTFOLIO.key) {
+                                        PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s))
                                     }
                                 }
-                                item(key = AssetsScreenItem.CONTROLS.key) {
-                                    Row(
-                                        Modifier.contentWidth()
-                                            .padding(horizontal = dims.spacing.l),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
-                                    ) {
-                                        if (uiState.offersArchived) {
-                                            FilterChip(
-                                                selected = uiState.showArchived,
-                                                onClick = { onShowArchived(!uiState.showArchived) },
-                                                label = { Text(stringResource(R.string.feature_assets_ui_show_archived)) },
-                                            )
-                                        }
-                                        Box(Modifier.weight(1f))
-                                        if (canWrite) {
-                                            TextButton(onClick = {
-                                                editingWallet =
-                                                    WalletEdit(null, "", WalletColors.first())
-                                            }) {
-                                                Icon(
-                                                    Icons.Rounded.Add,
-                                                    contentDescription = null,
-                                                    modifier = Modifier.size(dims.icon.medium)
-                                                )
-                                                Text(
-                                                    stringResource(R.string.feature_assets_ui_new_wallet),
-                                                    modifier = Modifier.padding(start = dims.spacing.xs)
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
+                                item(key = AssetsScreenItem.CONTROLS.key) { controls(false) }
                                 if (holdings.isEmpty) {
-                                    item(key = AssetsScreenItem.EMPTY.key) {
+                                    emptyStateItem(key = AssetsScreenItem.EMPTY.key) {
                                         AssetsEmptyState(onAdd = {
                                             onNavigate(
                                                 AssetEditorKey()
@@ -379,7 +351,7 @@ internal fun AssetsScreen(
                                     if (holdings.sold.isNotEmpty()) {
                                         // Closed at first, like the web: sold holdings are history.
                                         item(key = AssetsScreenItem.SOLD.key) {
-                                            SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen) { soldOpen = !soldOpen }
+                                            SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen, onToggle = { soldOpen = !soldOpen })
                                         }
                                         if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
                                     }
@@ -391,41 +363,31 @@ internal fun AssetsScreen(
                             }
                         }
                         BoxWithConstraints(Modifier.fillMaxSize()) {
-                            if (holdings != null && !holdings.isEmpty && maxWidth >= dims.layout.twoColumnMinWidth) {
-                                // Wide windows (a tablet in landscape): the totals and the portfolio
-                                // chart beside the wallets and their holdings.
-                                Row(Modifier.fillMaxSize()) {
-                                    Column(
-                                        Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                            .verticalScroll(rememberScrollState())
-                                            .padding(bottom = dims.layout.fabClearance),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                    ) {
-                                        SummaryCard(holdings)
-                                        uiState.portfolio?.let { trend ->
-                                            PortfolioChartCard(
-                                                trend,
-                                                uiState.groups,
-                                                total = holdings.total,
-                                                modifier = Modifier.padding(bottom = dims.spacing.s),
-                                                invested = uiState.invested,
-                                            )
-                                        }
-                                    }
-                                    LazyColumn(
-                                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                                        contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                    ) { listContent(false) }
-                                }
+                            // Also while the holdings load, so the page doesn't switch layouts when they arrive.
+                            if (holdings?.isEmpty != true && maxWidth >= dims.layout.twoColumnMinWidth) {
+                                // Wide windows (a tablet in landscape): the cards across the width, then
+                                // square-like tiles under each wallet.
+                                HoldingsGrid(
+                                    uiState,
+                                    holdings,
+                                    collapsed,
+                                    soldOpen,
+                                    HoldingsGridActions(
+                                        onNavigate = onNavigate,
+                                        onDiscard = onDiscard,
+                                        onToggleWallet = { id -> collapsed = if (id in collapsed) collapsed - id else collapsed + id },
+                                        onWalletMore = { walletActions = it },
+                                        onToggleSold = { soldOpen = !soldOpen },
+                                        onLongClick = openActions,
+                                    ),
+                                    controls,
+                                )
                             } else {
                                 LazyColumn(
                                     modifier = Modifier.fillMaxSize(),
                                     contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
                                     horizontalAlignment = Alignment.CenterHorizontally,
-                                ) { listContent(true) }
+                                ) { listContent() }
                             }
                         }
                     }

@@ -287,7 +287,8 @@
     <string name="feature_assets_ui_chart_invested">Чисті вкладення</string>
     <string name="feature_assets_ui_chart_invested_body">Чисті вкладення: купівлі та комісії за вирахуванням виручки від продажів, за курсом кожного дня</string>
     <string name="feature_assets_ui_risk_title">Ризик</string>
-    <string name="feature_assets_ui_risk_hint">Спостереження з %1$s до %2$s (%3$s дохідностей). Період обмежений доступними оцінками; Sharpe, Sortino і Calmar потребують щонайменше 60 дохідностей.</string>
+    <string name="feature_assets_ui_risk_hint">Спостереження з %1$s до %2$s (%3$s дохідностей). Sharpe, Sortino і Calmar потребують щонайменше 60 дохідностей.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Спостереження з %1$s до %2$s (%3$s дохідностей). Період обмежений доступними оцінками; Sharpe, Sortino і Calmar потребують щонайменше 60 дохідностей.</string>
     <string name="feature_assets_ui_risk_portfolio">Портфель</string>
     <string name="feature_assets_ui_risk_annualized_return">Річна дохідність</string>
     <string name="feature_assets_ui_risk_volatility">Волатильність</string>

@@ -55,6 +55,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.shape.CircleShape
+import com.usesecuro.core.ui.progress.ProgressBar
+import androidx.compose.material3.FilterChip
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -100,12 +105,19 @@ internal fun LazyListScope.assetRows(
     }
 }
 
+/**
+ * The holdings' total value and count. [fillWidth] (the wide grid) takes the width it's given, with
+ * no cap and no margins of its own: the grid spaces it.
+ */
 @Composable
-internal fun SummaryCard(holdings: Holdings) {
+internal fun SummaryCard(holdings: Holdings, modifier: Modifier = Modifier, fillWidth: Boolean = false) {
     val dims = MaterialTheme.dims
     SecuroCard(
-        Modifier.contentWidth()
-            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+        if (fillWidth) {
+            modifier.fillMaxWidth()
+        } else {
+            modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+        },
     ) {
         Column(
             Modifier.padding(dims.spacing.l),
@@ -126,6 +138,8 @@ internal fun SummaryCard(holdings: Holdings) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Beside the chart on wide windows: how the total splits across the wallets.
+            if (fillWidth) Allocation(holdings)
         }
     }
 }
@@ -135,14 +149,16 @@ internal fun WalletHeader(
     section: WalletSection,
     collapsed: Boolean,
     onToggle: () -> Unit,
-    onMore: () -> Unit
+    onMore: () -> Unit,
+    /** The whole width instead of the content width cap (the wide grid). */
+    fillWidth: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val color = parseCategoryColor(section.group.color) ?: MaterialTheme.colorScheme.primary
     val expandLabel =
         stringResource(if (collapsed) R.string.feature_assets_ui_expand else R.string.feature_assets_ui_collapse)
     Row(
-        modifier = Modifier.contentWidth()
+        modifier = (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .padding(top = dims.spacing.m)
             .clickable(onClickLabel = expandLabel, onClick = onToggle)
             .padding(start = dims.spacing.l, top = dims.spacing.xs, bottom = dims.spacing.xs)
@@ -241,24 +257,8 @@ internal fun AssetRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val units =
-                    asset.units?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
-                val position = units?.let { quantity ->
-                    (if (hide) MASKED_QUANTITY else quantity.stripTrailingZeros()
-                        .toPlainString()) + (asset.lastPrice?.let {
-                        " × " + if (hide) MASKED_AMOUNT else formatUnitPrice(
-                            it.amount,
-                            it.currency,
-                            locale
-                        )
-                    } ?: "")
-                }
                 Text(
-                    listOfNotNull(
-                        if (asset.isTesouroBond) TesouroDireto.LABEL else stringResource(asset.type.labelRes),
-                        position
-                            ?: asset.name.takeIf { asset.displayName != asset.name })
-                        .joinToString(" · "),
+                    assetDetails(asset),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -298,6 +298,25 @@ internal fun AssetRow(
             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         )
     }
+}
+
+/** What a holding is and how much of it: its type, then units × price (market prices) or its own name. */
+@Composable
+internal fun assetDetails(asset: Asset): String {
+    val locale = LocalLocale.current.platformLocale
+    val hide = LocalHideAmounts.current
+    val units = asset.units?.takeIf { asset.valuationMethod == ValuationMethod.MARKET_PRICE }
+    val position = units?.let { quantity ->
+        (if (hide) MASKED_QUANTITY else quantity.stripTrailingZeros().toPlainString()) + (
+            asset.lastPrice?.let {
+                " × " + if (hide) MASKED_AMOUNT else formatUnitPrice(it.amount, it.currency, locale)
+            } ?: ""
+            )
+    }
+    return listOfNotNull(
+        if (asset.isTesouroBond) TesouroDireto.LABEL else stringResource(asset.type.labelRes),
+        position ?: asset.name.takeIf { asset.displayName != asset.name },
+    ).joinToString(" · ")
 }
 
 @Composable
@@ -473,4 +492,86 @@ internal fun HoldingsFabMenu(
             FabAction(Icons.Rounded.AddChart, stringResource(R.string.feature_assets_ui_add), onAddAsset),
         ),
     )
+}
+
+/** Above the wallets: "Show archived" (when there's anything archived) and "New wallet" (writers). */
+@Composable
+internal fun HoldingsControls(
+    showArchivedChip: Boolean,
+    showArchived: Boolean,
+    onShowArchived: (Boolean) -> Unit,
+    onNewWallet: (() -> Unit)?,
+    /** The whole width (the wide grid), so "New wallet" lines up with the wallets' menus. */
+    fillWidth: Boolean = false,
+) {
+    val dims = MaterialTheme.dims
+    Row(
+        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth()).padding(horizontal = dims.spacing.l),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        if (showArchivedChip) {
+            FilterChip(
+                selected = showArchived,
+                onClick = { onShowArchived(!showArchived) },
+                label = { Text(stringResource(R.string.feature_assets_ui_show_archived)) },
+            )
+        }
+        Box(Modifier.weight(1f))
+        if (onNewWallet != null) {
+            TextButton(onClick = onNewWallet) {
+                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(dims.icon.medium))
+                Text(stringResource(R.string.feature_assets_ui_new_wallet), modifier = Modifier.padding(start = dims.spacing.xs))
+            }
+        }
+    }
+}
+
+/** The total value split by wallet, largest first: a bar per wallet in its color, with its amount and share. */
+@Composable
+private fun Allocation(holdings: Holdings) {
+    val lines = remember(holdings) { holdings.allocation() }
+    if (lines.size < 2) return
+    val dims = MaterialTheme.dims
+    val locale = LocalLocale.current.platformLocale
+    val ungroupedName = stringResource(R.string.feature_assets_ui_ungrouped)
+    Column(
+        Modifier.padding(top = dims.spacing.m),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Text(
+            stringResource(R.string.feature_assets_ui_by_wallet),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = dims.spacing.xs),
+        )
+        lines.forEach { line ->
+            val color = parseCategoryColor(line.color) ?: MaterialTheme.colorScheme.primary
+            Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
+                    Box(Modifier.size(dims.chart.legendDot).background(color, CircleShape))
+                    Text(
+                        line.name ?: ungroupedName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    MoneyText(line.amount, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        formatPercent(line.share, locale),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                ProgressBar(
+                    fraction = line.share.toFloat(),
+                    color = color,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth().height(dims.bar.regular),
+                )
+            }
+        }
+    }
 }

@@ -1,6 +1,7 @@
 package com.usesecuro.feature.invoices.ui.recurring
 
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -210,7 +211,7 @@ private fun LazyListScope.scheduleItems(
         }
 
         schedules == null -> item(key = SchedulesScreenItem.LOADING.key) { ShimmerList(rows = LOADING_ROWS) }
-        schedules.isEmpty() -> item(key = SchedulesScreenItem.EMPTY.key) {
+        schedules.isEmpty() -> emptyStateItem(key = SchedulesScreenItem.EMPTY.key) {
             EmptyState(
                 message = stringResource(if (uiState.status == null) R.string.feature_invoices_ui_schedules_empty else R.string.feature_invoices_ui_schedules_empty_filtered),
                 modifier = Modifier.fillMaxWidth()

@@ -1,6 +1,7 @@
 package com.usesecuro.feature.transactions.ui.loan
 
 import androidx.compose.foundation.layout.Arrangement
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -8,10 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -124,7 +123,7 @@ internal fun LoanPaymentScreen(
                 )
 
                 else -> Column(
-                    Modifier.widthIn(max = dims.layout.formMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
+                    Modifier.fillMaxSize().centeredScroll(rememberScrollState(), dims.layout.formMaxWidth).imePadding().padding(dims.spacing.l),
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 ) {
                     BreakdownForm(uiState, payment, actions)

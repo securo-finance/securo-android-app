@@ -1,6 +1,7 @@
 package com.usesecuro.feature.categories.ui.editor
 
 import androidx.compose.foundation.layout.height
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.foundation.layout.Spacer
 import com.usesecuro.core.ui.form.FormSectionTitle
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
@@ -19,11 +20,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -161,10 +160,9 @@ private fun EditorContent(
     val isSystem = uiState.category?.isSystem == true
     Column(
         modifier = Modifier
-            .widthIn(max = dims.layout.formMaxWidth)
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
             .padding(dims.spacing.l),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {

@@ -1,6 +1,7 @@
 package com.usesecuro.feature.settings.ui.backups
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -41,7 +41,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.ShimmerLines
 import com.usesecuro.core.designsystem.theme.SecuroTheme
-import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.file.fileProblemText
 import com.usesecuro.core.ui.form.DropdownField
@@ -117,7 +116,7 @@ internal fun RestoreScreen(uiState: RestoreUiState, actions: RestoreActions, onD
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             Column(
-                Modifier.contentWidth().verticalScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
+                Modifier.fillMaxSize().centeredScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
             ) {
                 if (!uiState.stored) FileSection(uiState, actions)

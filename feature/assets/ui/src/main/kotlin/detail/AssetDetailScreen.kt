@@ -2,6 +2,12 @@ package com.usesecuro.feature.assets.ui.detail
 
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material3.TextButton
 import com.usesecuro.core.ui.layout.SectionHeading
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -171,26 +177,8 @@ internal fun AssetDetailScreen(
                     heights = listOf(dims.skeleton.summary, dims.skeleton.chart, dims.skeleton.row)
                 )
             } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = dims.spacing.xxl),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-                ) {
-                    item(key = AssetDetailScreenItem.HERO.key) {
-                        HeroCard(
-                            asset,
-                            uiState.wallet?.name
-                        )
-                    }
-                    item(key = AssetDetailScreenItem.CHART.key) {
-                        ValueChartCard(
-                            asset,
-                            uiState.values,
-                            uiState.trend,
-                            uiState.trades
-                        )
-                    }
+                // The ledger (market prices) or the value history, under the cards or beside them.
+                val history: LazyListScope.() -> Unit = {
                     if (asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
                         item(key = AssetDetailScreenItem.TRADES_HEADER.key) {
                             Row(
@@ -304,6 +292,42 @@ internal fun AssetDetailScreen(
                                 canDelete = canWrite && !asset.isSynced,
                                 onDelete = { onDeleteValue(value.id) }
                             )
+                        }
+                    }
+                }
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                        // Wide windows (a tablet in landscape): the cards on the left, the history beside them.
+                        Row(Modifier.fillMaxSize()) {
+                            Column(
+                                Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
+                                    .padding(bottom = dims.spacing.xxl),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+                            ) {
+                                HeroCard(asset, uiState.wallet?.name)
+                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades)
+                            }
+                            LazyColumn(
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                contentPadding = PaddingValues(bottom = dims.spacing.xxl),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+                                content = history,
+                            )
+                        }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(bottom = dims.spacing.xxl),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+                        ) {
+                            item(key = AssetDetailScreenItem.HERO.key) { HeroCard(asset, uiState.wallet?.name) }
+                            item(key = AssetDetailScreenItem.CHART.key) {
+                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades)
+                            }
+                            history()
                         }
                     }
                 }
