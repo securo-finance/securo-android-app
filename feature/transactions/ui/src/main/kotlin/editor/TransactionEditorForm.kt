@@ -95,6 +95,7 @@ internal fun EditorContent(
     createActions: PickerCreateActions = PickerCreateActions(),
     onUnlinkRecurring: () -> Unit = {},
     onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
+    liveTransaction: Transaction? = null,
 ) {
     val dims = MaterialTheme.dims
     // The description hands the keyboard to the amount once a suggestion is picked.
@@ -149,7 +150,8 @@ internal fun EditorContent(
             PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
             if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
         }
-        uiState.transaction?.takeIf { uiState.showsReimbursements }?.let { transaction ->
+        // Securo's summary as it is now: it changes when the links screen saves and a sync runs.
+        (liveTransaction ?: uiState.transaction)?.takeIf { uiState.showsReimbursements }?.let { transaction ->
             ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
         }
         attachments()

@@ -75,8 +75,12 @@ internal fun TransactionEditorRoute(
     ),
     addToRuleViewModel: AddToRuleViewModel = hiltViewModel(key = "add-to-rule/${transactionId.orEmpty()}"),
     receiptViewModel: ReceiptReaderViewModel = hiltViewModel(key = "receipt/${transactionId.orEmpty()}"),
+    liveViewModel: LiveTransactionViewModel = hiltViewModel<LiveTransactionViewModel, LiveTransactionViewModel.Factory>(
+        key = "live/${transactionId.orEmpty()}",
+    ) { it.create(transactionId) },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val live by liveViewModel.transaction.collectAsStateWithLifecycle()
     val queued by viewModel.queuedAttachments.uiState.collectAsStateWithLifecycle()
     var pickingRule by rememberSaveable { mutableStateOf(false) }
     // Once the rule picked below is saved, the form shows the category it set (as the web does).
@@ -155,6 +159,7 @@ internal fun TransactionEditorRoute(
         onMakeRecurring = viewModel::makeRecurring,
         onOpenLoanPayment = { uiState.transaction?.let { onOpenLoanPayment(it.id) } },
         onOpenReimbursements = { side -> uiState.transaction?.let { onOpenReimbursements(it.id, side) } },
+        liveTransaction = live,
         canReadReceipt = receiptState.canUse && canWrite,
         onReadReceipt = {
             val images = if (receiptState.status.canReadImages) arrayOf("application/pdf", "image/*") else arrayOf("application/pdf")
@@ -236,6 +241,8 @@ internal fun TransactionEditorScreen(
     attachments: @Composable () -> Unit = {},
     onOpenLoanPayment: () -> Unit = {},
     onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
+    /** The row as the device has it now, for what Securo computes (its reimbursement summary). */
+    liveTransaction: Transaction? = null,
 ) {
     // A series asks which installments to change first; a delete always asks to confirm.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
@@ -315,6 +322,7 @@ internal fun TransactionEditorScreen(
                     createActions = createActions,
                     onUnlinkRecurring = onUnlinkRecurring,
                     onOpenReimbursements = onOpenReimbursements,
+                    liveTransaction = liveTransaction,
                 )
             }
         }
