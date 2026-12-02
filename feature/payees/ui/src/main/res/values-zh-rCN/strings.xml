@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_payees_ui_title">交易对象</string>
+    <string name="feature_payees_ui_add">添加交易对象</string>
+    <string name="feature_payees_ui_search">搜索交易对象</string>
+    <string name="feature_payees_ui_clear_search">清除搜索</string>
+    <string name="feature_payees_ui_filter_all">全部</string>
+    <string name="feature_payees_ui_favorites">收藏</string>
+    <string name="feature_payees_ui_people">交易对象</string>
+    <string name="feature_payees_ui_companies">公司</string>
+    <string name="feature_payees_ui_sort">排序方式</string>
+    <string name="feature_payees_ui_sort_name">名称</string>
+    <string name="feature_payees_ui_sort_transactions">交易最多</string>
+    <string name="feature_payees_ui_empty">暂无交易对象。为交易分类时会自动出现，你也可以手动添加。</string>
+    <string name="feature_payees_ui_no_match">没有匹配的交易对象。</string>
+    <string name="feature_payees_ui_search_no_match">没有与“%1$s”匹配的交易对象。</string>
+    <string name="feature_payees_ui_favorite">加入收藏</string>
+    <string name="feature_payees_ui_unfavorite">取消收藏</string>
+    <string name="feature_payees_ui_select">选择</string>
+    <plurals name="feature_payees_ui_selected">
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+    <plurals name="feature_payees_ui_transactions_count">
+        <item quantity="other">%1$d 笔交易</item>
+    </plurals>
+    <plurals name="feature_payees_ui_payees_count">
+        <item quantity="other">%1$d 个交易对象</item>
+    </plurals>
+    <string name="feature_payees_ui_merge">合并</string>
+    <plurals name="feature_payees_ui_merge_title">
+        <item quantity="other">合并 %1$d 个交易对象</item>
+    </plurals>
+    <string name="feature_payees_ui_merge_body">其他交易对象的所有交易都会转移到你保留的交易对象，其他交易对象将被删除。</string>
+    <string name="feature_payees_ui_merge_keep">保留</string>
+    <string name="feature_payees_ui_merge_into">合并至 %1$s</string>
+    <string name="feature_payees_ui_merged">已合并 %1$s · 已转移 %2$s</string>
+    <string name="feature_payees_ui_delete">删除</string>
+    <string name="feature_payees_ui_cancel">取消</string>
+    <plurals name="feature_payees_ui_delete_title">
+        <item quantity="other">删除 %1$d 个交易对象？</item>
+    </plurals>
+    <string name="feature_payees_ui_delete_body">其交易会保留，但不再关联交易对象。有发票的交易对象无法删除，请改为合并。</string>
+    <plurals name="feature_payees_ui_deleted">
+        <item quantity="other">已删除 %1$d 个交易对象</item>
+    </plurals>
+    <string name="feature_payees_ui_type_person">个人</string>
+    <string name="feature_payees_ui_type_company">公司</string>
+    <string name="feature_payees_ui_type_unknown">未指定</string>
+    <string name="feature_payees_ui_edit">编辑</string>
+    <string name="feature_payees_ui_from_sync">来自银行同步</string>
+    <string name="feature_payees_ui_from_import">来自导入</string>
+    <string name="feature_payees_ui_spent">已支出</string>
+    <string name="feature_payees_ui_received">已收金额</string>
+    <string name="feature_payees_ui_transactions">交易笔数</string>
+    <string name="feature_payees_ui_last">最近一笔交易</string>
+    <string name="feature_payees_ui_top_category">最常用分类</string>
+    <string name="feature_payees_ui_recent">近期交易</string>
+    <string name="feature_payees_ui_needs_connection">合计和近期交易需要连接到你的服务器。</string>
+    <string name="feature_payees_ui_loading">加载中…</string>
+    <string name="feature_payees_ui_no_transactions">尚无与此交易对象的交易。</string>
+    <string name="feature_payees_ui_notes">备注</string>
+    <string name="feature_payees_ui_new_title">新建交易对象</string>
+    <string name="feature_payees_ui_edit_title">编辑交易对象</string>
+    <string name="feature_payees_ui_name">名称</string>
+    <string name="feature_payees_ui_error_name">请输入名称</string>
+    <string name="feature_payees_ui_type">类型</string>
+    <string name="feature_payees_ui_save">保存</string>
+    <string name="feature_payees_ui_error_offline">无法连接到你的服务器。修改交易对象需要联网。</string>
+    <string name="feature_payees_ui_error_certificate">你的服务器证书不受信任。</string>
+    <string name="feature_payees_ui_error_read_only">你的角色无权修改交易对象。</string>
+    <string name="feature_payees_ui_error_invoices">该交易对象有发票，Securo 已将其保留。请改为将其合并到其他交易对象。</string>
+    <string name="feature_payees_ui_error_duplicate">已存在同名交易对象</string>
+    <string name="feature_payees_ui_error_server">你的服务器无法保存更改，请稍后重试。</string>
+</resources>

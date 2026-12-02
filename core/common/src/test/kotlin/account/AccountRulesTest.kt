@@ -38,5 +38,6 @@ class AccountRulesTest {
         assertEquals("pt-BR", AccountRules.securoLanguage(Locale.forLanguageTag("pt-PT")))
         assertEquals("de", AccountRules.securoLanguage(Locale.GERMANY))
         assertEquals("en", AccountRules.securoLanguage(Locale.JAPAN))
+        assertEquals("zh-CN", AccountRules.securoLanguage(Locale.SIMPLIFIED_CHINESE))
     }
 }

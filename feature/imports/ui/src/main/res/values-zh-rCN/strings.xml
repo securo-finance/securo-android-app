@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_imports_ui_title">导入对账单</string>
+    <string name="feature_imports_ui_intro">从银行提供的对账单导入交易：CSV、OFX、QFX、QIF 或 CAMT（XML）。Securo 会读取文件，你核对各行后，交易将添加到账户中。</string>
+    <string name="feature_imports_ui_pick">选择文件</string>
+    <string name="feature_imports_ui_pick_another">选择其他文件</string>
+    <string name="feature_imports_ui_template">下载 CSV 模板</string>
+    <string name="feature_imports_ui_template_saved">模板已保存</string>
+    <string name="feature_imports_ui_history">导入历史</string>
+    <string name="feature_imports_ui_not_allowed">请选择 CSV、OFX、QFX、QIF 或 CAMT（XML）文件</string>
+    <string name="feature_imports_ui_wrong_content">此文件看起来不像其文件名所示类型的对账单</string>
+    <string name="feature_imports_ui_reading">Securo 正在读取文件…</string>
+    <plurals name="feature_imports_ui_summary">
+        <item quantity="other">%1$d 笔交易 · %2$s</item>
+    </plurals>
+    <string name="feature_imports_ui_directions">流入：%1$d · 流出：%2$d</string>
+    <string name="feature_imports_ui_account">导入至</string>
+    <string name="feature_imports_ui_account_hint">选择这些交易所属的账户</string>
+    <string name="feature_imports_ui_options">文件读取方式</string>
+    <string name="feature_imports_ui_date_format">日期格式</string>
+    <string name="feature_imports_ui_auto_detect">自动检测</string>
+    <string name="feature_imports_ui_flip">金额取反</string>
+    <string name="feature_imports_ui_flip_body">适用于将支出列为正数的对账单</string>
+    <string name="feature_imports_ui_split">拆分流入/流出列</string>
+    <string name="feature_imports_ui_split_body">当文件中存款和取款分别位于不同列时使用</string>
+    <string name="feature_imports_ui_inflow">流入列</string>
+    <string name="feature_imports_ui_outflow">流出列</string>
+    <string name="feature_imports_ui_choose_column">选择列</string>
+    <string name="feature_imports_ui_duplicates">跳过重复交易</string>
+    <string name="feature_imports_ui_duplicates_body">排除账户中已有的交易</string>
+    <string name="feature_imports_ui_mapping">显示列</string>
+    <string name="feature_imports_ui_mapping_body">选择每个字段对应的列。自动检测依赖 Securo 能识别的表头。</string>
+    <string name="feature_imports_ui_mapping_show">映射列</string>
+    <string name="feature_imports_ui_mapping_hide">隐藏列</string>
+    <string name="feature_imports_ui_mapping_needed">Securo 无法匹配此文件的列。请在下方至少选择日期、描述和金额列。</string>
+    <string name="feature_imports_ui_field_date">日期</string>
+    <string name="feature_imports_ui_field_description">描述</string>
+    <string name="feature_imports_ui_field_amount">金额</string>
+    <string name="feature_imports_ui_field_type">类型（入账或出账）</string>
+    <string name="feature_imports_ui_field_category">分类</string>
+    <string name="feature_imports_ui_field_currency">币种</string>
+    <string name="feature_imports_ui_field_fx_rate">汇率</string>
+    <string name="feature_imports_ui_field_payee">交易对象</string>
+    <string name="feature_imports_ui_field_external_id">参考号</string>
+    <string name="feature_imports_ui_field_notes">备注</string>
+    <plurals name="feature_imports_ui_failed_rows">
+        <item quantity="other">%1$d 行无法读取，将被排除。</item>
+    </plurals>
+    <string name="feature_imports_ui_failed_details">查看行</string>
+    <string name="feature_imports_ui_failed_title">已排除的行</string>
+    <string name="feature_imports_ui_failed_line">第 %1$d 行</string>
+    <string name="feature_imports_ui_failed_value">值：%1$s</string>
+    <string name="feature_imports_ui_reason_invalid_date">日期格式无法被 Securo 识别</string>
+    <string name="feature_imports_ui_reason_invalid_amount">金额不是数字</string>
+    <string name="feature_imports_ui_reason_ambiguous_amount">流入和流出都有金额</string>
+    <string name="feature_imports_ui_reason_no_amount">流入和流出都没有金额</string>
+    <string name="feature_imports_ui_reason_invalid_fx_rate">汇率不是数字</string>
+    <string name="feature_imports_ui_reason_conflicting_amount">该条目的金额不一致</string>
+    <string name="feature_imports_ui_reason_invalid_direction">未注明资金是流入还是流出</string>
+    <string name="feature_imports_ui_reason_other">Securo 无法读取</string>
+    <string name="feature_imports_ui_no_rows">Securo 在此文件中未找到任何交易。</string>
+    <string name="feature_imports_ui_review">交易记录</string>
+    <string name="feature_imports_ui_included_count">待导入：%1$d / %2$d</string>
+    <string name="feature_imports_ui_search">搜索交易</string>
+    <string name="feature_imports_ui_filter_included">已包含</string>
+    <string name="feature_imports_ui_filter_excluded">已排除</string>
+    <string name="feature_imports_ui_filter_uncategorized">无分类</string>
+    <string name="feature_imports_ui_filter_category">分类</string>
+    <string name="feature_imports_ui_all_categories">全部分类</string>
+    <string name="feature_imports_ui_include_shown">包含所显示的</string>
+    <string name="feature_imports_ui_exclude_shown">排除所显示的</string>
+    <string name="feature_imports_ui_no_match">没有匹配的交易</string>
+    <string name="feature_imports_ui_no_category">无分类</string>
+    <string name="feature_imports_ui_category_title">分类</string>
+    <string name="feature_imports_ui_category_search">搜索分类</string>
+    <string name="feature_imports_ui_category_no_match">没有匹配的分类</string>
+    <string name="feature_imports_ui_include_row">导入 %1$s</string>
+    <plurals name="feature_imports_ui_import">
+        <item quantity="other">导入 %1$d 笔交易</item>
+    </plurals>
+    <string name="feature_imports_ui_importing">正在导入…</string>
+    <string name="feature_imports_ui_done_title">导入完成</string>
+    <plurals name="feature_imports_ui_imported">
+        <item quantity="other">已导入 %1$d 笔交易</item>
+    </plurals>
+    <plurals name="feature_imports_ui_skipped">
+        <item quantity="other">已跳过 %1$d 笔重复交易</item>
+    </plurals>
+    <plurals name="feature_imports_ui_excluded">
+        <item quantity="other">已排除 %1$d 笔</item>
+    </plurals>
+    <string name="feature_imports_ui_done_sync">下次同步后，它们将显示在你的交易记录中。</string>
+    <string name="feature_imports_ui_done">完成</string>
+    <string name="feature_imports_ui_view_history">查看历史</string>
+    <string name="feature_imports_ui_error_offline">无法连接到服务器。导入对账单需要网络连接。</string>
+    <string name="feature_imports_ui_error_certificate">服务器证书不受信任</string>
+    <string name="feature_imports_ui_error_server">服务器无法完成此操作，请重试。</string>
+    <string name="feature_imports_ui_error_read_only">你可以查看此工作区，但不能修改</string>
+    <string name="feature_imports_ui_error_not_found">此工作区已关闭导入功能，或者账户或导入记录已不存在</string>
+    <string name="feature_imports_ui_error_rejected">Securo 无法读取此文件</string>
+    <string name="feature_imports_ui_error_too_large">文件超过了服务器允许的大小</string>
+    <string name="feature_imports_ui_history_empty_title">暂无导入记录</string>
+    <string name="feature_imports_ui_history_empty">你导入的对账单会显示在这里，你可以在此撤销导入。</string>
+    <plurals name="feature_imports_ui_history_count">
+        <item quantity="other">%1$d 笔交易</item>
+    </plurals>
+    <string name="feature_imports_ui_history_no_account">账户已删除</string>
+    <string name="feature_imports_ui_undo">撤销</string>
+    <string name="feature_imports_ui_undo_title">撤销此次导入？</string>
+    <string name="feature_imports_ui_undo_body">从“%1$s”导入的所有交易及其附件都将从 Securo 中删除。此操作无法撤销。</string>
+    <string name="feature_imports_ui_undone">已撤销“%1$s”的导入</string>
+    <string name="feature_imports_ui_cancel">取消</string>
+    <string name="feature_imports_ui_read_ai">使用 AI 读取</string>
+</resources>

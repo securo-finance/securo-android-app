@@ -35,6 +35,8 @@ object AccountRules {
     fun securoLanguage(locale: Locale = Locale.getDefault()): String = when (locale.language) {
         SecuroLanguages.PORTUGUESE.language -> "pt-BR"
         SecuroLanguages.SPANISH.language, SecuroLanguages.FRENCH.language, SecuroLanguages.GERMAN.language -> locale.language
+        // Securo 0.24 speaks Simplified Chinese.
+        SecuroLanguages.CHINESE.language -> "zh-CN"
         else -> SecuroLanguages.ENGLISH.language
     }
 }
@@ -44,5 +46,6 @@ enum class SecuroLanguages(val language: String) {
     SPANISH("es"),
     FRENCH("fr"),
     GERMAN("de"),
+    CHINESE("zh"),
     ENGLISH("en")
 }

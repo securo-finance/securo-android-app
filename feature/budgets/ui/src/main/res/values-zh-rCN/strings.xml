@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_budgets_ui_title">预算</string>
+    <string name="feature_budgets_ui_add">添加预算</string>
+    <string name="feature_budgets_ui_more">更多选项</string>
+    <string name="feature_budgets_ui_options">预算选项</string>
+    <string name="feature_budgets_ui_suggest">预算建议</string>
+    <string name="feature_budgets_ui_copy_next">复制到下个月</string>
+    <string name="feature_budgets_ui_outlook">预测</string>
+    <string name="feature_budgets_ui_copy_title">复制到 %1$s</string>
+    <string name="feature_budgets_ui_copy_adjust">按比例调整金额（%）</string>
+    <string name="feature_budgets_ui_copy_overwrite">替换该月已有的预算</string>
+    <string name="feature_budgets_ui_copy_confirm">复制</string>
+    <string name="feature_budgets_ui_suggest_hint">过去几个月各分类的平均支出。</string>
+    <string name="feature_budgets_ui_suggest_has_budget">已有预算</string>
+    <string name="feature_budgets_ui_suggest_empty">没有可用于建议限额的支出。</string>
+    <string name="feature_budgets_ui_outlook_budgeted">预算金额</string>
+    <string name="feature_budgets_ui_outlook_spent">目前已支出</string>
+    <string name="feature_budgets_ui_outlook_projected">预计月末支出</string>
+    <string name="feature_budgets_ui_outlook_surplus">月末剩余</string>
+    <string name="feature_budgets_ui_outlook_by_category">各分类剩余</string>
+    <string name="feature_budgets_ui_outlook_forecast">未来几个月（预算减去预计支出）</string>
+    <string name="feature_budgets_ui_view_transactions">查看交易记录</string>
+    <plurals name="feature_budgets_ui_copied">
+        <item quantity="other">已复制 %1$d 个预算</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_suggest_add">
+        <item quantity="other">添加 %1$d 个预算</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_months">
+        <item quantity="other">%1$d 个月</item>
+    </plurals>
+    <string name="feature_budgets_ui_this_month">回到本月</string>
+    <string name="feature_budgets_ui_spent_this_month">预算分类中的支出</string>
+    <string name="feature_budgets_ui_of_amount">预算 %1$s</string>
+    <string name="feature_budgets_ui_left">剩余 %1$s</string>
+    <string name="feature_budgets_ui_over">超出 %1$s</string>
+    <string name="feature_budgets_ui_used">已用 %1$s</string>
+    <string name="feature_budgets_ui_includes_projected">包含待入账和预计支出</string>
+    <plurals name="feature_budgets_ui_over_count">
+        <item quantity="other">%d 个超出预算</item>
+    </plurals>
+    <plurals name="feature_budgets_ui_warning_count">
+        <item quantity="other">%d 个接近限额</item>
+    </plurals>
+    <string name="feature_budgets_ui_section_budgets">预算</string>
+    <string name="feature_budgets_ui_section_unbudgeted">无预算的支出</string>
+    <string name="feature_budgets_ui_set_budget">设置预算</string>
+    <string name="feature_budgets_ui_recurring">每月重复</string>
+    <string name="feature_budgets_ui_pending">等待同步</string>
+    <string name="feature_budgets_ui_conflict">服务器拒绝了此更改。</string>
+    <string name="feature_budgets_ui_conflict_duplicate">服务器上该分类本月已有预算。</string>
+    <string name="feature_budgets_ui_conflict_read_only">你在此工作区中的角色无法修改预算。</string>
+    <string name="feature_budgets_ui_discard">放弃</string>
+    <string name="feature_budgets_ui_empty_title">本月暂无预算</string>
+    <string name="feature_budgets_ui_empty_body">为分类设置每月限额，即可查看支出与预算的对比。</string>
+    <string name="feature_budgets_ui_updated_now">支出刚刚更新</string>
+    <plurals name="feature_budgets_ui_updated_minutes">
+        <item quantity="other">支出已于 %d 分钟前更新</item>
+    </plurals>
+    <string name="feature_budgets_ui_updated_at">支出更新于 %1$s</string>
+    <string name="feature_budgets_ui_error_offline">你处于离线状态。正在显示上次保存的数据。</string>
+    <string name="feature_budgets_ui_error_certificate">服务器证书不受信任。</string>
+    <string name="feature_budgets_ui_error_read_only">你在此工作区中的角色无法修改预算。</string>
+    <string name="feature_budgets_ui_error_server">服务器无法加载预算。</string>
+    <string name="feature_budgets_ui_new_title">新建预算</string>
+    <string name="feature_budgets_ui_edit_title">编辑预算</string>
+    <string name="feature_budgets_ui_cancel">取消</string>
+    <string name="feature_budgets_ui_save">保存</string>
+    <string name="feature_budgets_ui_for_month">适用月份：%1$s</string>
+    <string name="feature_budgets_ui_category">分类</string>
+    <string name="feature_budgets_ui_category_search">搜索分类</string>
+    <string name="feature_budgets_ui_category_none">本月没有未设置预算的分类</string>
+    <string name="feature_budgets_ui_error_category">请选择分类</string>
+    <string name="feature_budgets_ui_limit">每月限额</string>
+    <string name="feature_budgets_ui_limit_hint">达到 80% 时会提醒你，达到 100% 时会发出警报。</string>
+    <string name="feature_budgets_ui_error_amount">请输入大于零的金额</string>
+    <string name="feature_budgets_ui_context">本月目前已支出：%1$s</string>
+    <string name="feature_budgets_ui_context_with_previous">本月目前已支出：%1$s · 上月：%2$s</string>
+    <string name="feature_budgets_ui_repeat">每月重复</string>
+    <string name="feature_budgets_ui_repeat_on">适用于本月及之后的每个月，直到你更改为止。</string>
+    <string name="feature_budgets_ui_repeat_off">仅适用于本月。</string>
+    <string name="feature_budgets_ui_scope_title">新限额适用于</string>
+    <string name="feature_budgets_ui_scope_from">%1$s 及之后</string>
+    <string name="feature_budgets_ui_scope_from_body">之前的月份保留原限额。</string>
+    <string name="feature_budgets_ui_scope_only">仅 %1$s</string>
+    <string name="feature_budgets_ui_scope_only_body">之后的月份恢复为重复限额。</string>
+    <string name="feature_budgets_ui_scope_all">每个月</string>
+    <string name="feature_budgets_ui_scope_all_body">修改重复预算本身，包括之前的月份。</string>
+    <string name="feature_budgets_ui_delete">删除预算</string>
+    <string name="feature_budgets_ui_delete_title">删除预算？</string>
+    <string name="feature_budgets_ui_delete_body">“%1$s”的预算将被删除。现有交易不受影响。</string>
+    <string name="feature_budgets_ui_delete_recurring_body">“%1$s”的重复预算将被删除，并且不再适用于任何月份。现有交易不受影响。</string>
+    <string name="feature_budgets_ui_category_fixed">预算的分类无法更改。如需使用其他分类，请删除此预算并新建一个。</string>
+    <string name="feature_budgets_ui_category_taken">本月已有预算的分类不会列出。如需更改，请编辑其预算。</string>
+    <string name="feature_budgets_ui_copy_from">从之前的月份复制</string>
+    <string name="feature_budgets_ui_copy_from_title">从 %1$s 复制</string>
+    <string name="feature_budgets_ui_copy_none">该月没有可复制的预算</string>
+</resources>
