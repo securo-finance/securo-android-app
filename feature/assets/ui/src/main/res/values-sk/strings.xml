@@ -287,7 +287,8 @@
     <string name="feature_assets_ui_chart_invested">Čisto investované</string>
     <string name="feature_assets_ui_chart_invested_body">Čisto vložené peniaze: nákupy a poplatky mínus výnosy z predajov, podľa kurzu každého dňa</string>
     <string name="feature_assets_ui_risk_title">Riziko</string>
-    <string name="feature_assets_ui_risk_hint">Sledované od %1$s do %2$s (%3$s výnosov). Obdobie obmedzujú dostupné ocenenia; Sharpe, Sortino a Calmar vyžadujú aspoň 60 výnosov.</string>
+    <string name="feature_assets_ui_risk_hint">Sledované od %1$s do %2$s (%3$s výnosov). Sharpe, Sortino a Calmar vyžadujú aspoň 60 výnosov.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Sledované od %1$s do %2$s (%3$s výnosov). Obdobie obmedzujú dostupné ocenenia; Sharpe, Sortino a Calmar vyžadujú aspoň 60 výnosov.</string>
     <string name="feature_assets_ui_risk_portfolio">Portfólio</string>
     <string name="feature_assets_ui_risk_annualized_return">Ročný výnos</string>
     <string name="feature_assets_ui_risk_volatility">Volatilita</string>

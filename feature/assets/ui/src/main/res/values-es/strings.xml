@@ -279,7 +279,8 @@
     <string name="feature_assets_ui_chart_invested">Invertido neto</string>
     <string name="feature_assets_ui_chart_invested_body">Dinero neto aportado: compras y comisiones menos lo cobrado en ventas, al cambio de cada día</string>
     <string name="feature_assets_ui_risk_title">Riesgo</string>
-    <string name="feature_assets_ui_risk_hint">Observado de %1$s a %2$s (%3$s retornos). El período está limitado por las valoraciones disponibles; Sharpe, Sortino y Calmar requieren al menos 60 retornos.</string>
+    <string name="feature_assets_ui_risk_hint">Observado de %1$s a %2$s (%3$s retornos). Sharpe, Sortino y Calmar requieren al menos 60 retornos.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Observado de %1$s a %2$s (%3$s retornos). El período está limitado por las valoraciones disponibles; Sharpe, Sortino y Calmar requieren al menos 60 retornos.</string>
     <string name="feature_assets_ui_risk_portfolio">Cartera</string>
     <string name="feature_assets_ui_risk_annualized_return">Rentabilidad anualizada</string>
     <string name="feature_assets_ui_risk_volatility">Volatilidad</string>

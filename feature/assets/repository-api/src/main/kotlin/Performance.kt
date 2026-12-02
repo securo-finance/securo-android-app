@@ -1,16 +1,31 @@
 package com.usesecuro.feature.assets.repositoryapi
 
 import java.math.BigDecimal
+import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.Month
+import kotlinx.datetime.minus
 
-/** The Performance tab's periods (Securo 0.23 `GET /api/assets/performance`). */
-enum class PerformancePeriod(val wireName: String) {
-    MONTHS_3("3m"),
-    MONTHS_6("6m"),
-    YEAR_TO_DATE("ytd"),
-    YEAR_1("1y"),
-    YEARS_3("3y"),
-    YEARS_5("5y"),
+/** The Performance tab's periods (Securo 0.23 `GET /api/assets/performance`), [months] back from the end. */
+enum class PerformancePeriod(val wireName: String, private val months: Int) {
+    MONTHS_3("3m", 3),
+    MONTHS_6("6m", 6),
+    YEAR_TO_DATE("ytd", 0),
+    YEAR_1("1y", 12),
+    YEARS_3("3y", 36),
+    YEARS_5("5y", 60),
+    ;
+
+    /**
+     * The first day this period asks for, ending on [end], before the portfolio's own history cuts
+     * it short: like Securo's `period_start`, months back, on the last day of a shorter month.
+     */
+    fun requestedStart(end: LocalDate): LocalDate =
+        if (this == YEAR_TO_DATE) LocalDate(end.year, Month.JANUARY, 1) else end.minus(DatePeriod(months = months))
+
+    companion object {
+        fun fromWire(value: String?): PerformancePeriod? = entries.firstOrNull { it.wireName == value }
+    }
 }
 
 /** An index, ETF, stock or crypto to compare the portfolio with. */
@@ -48,6 +63,8 @@ data class PortfolioPerformance(
     val method: PerformanceMethod? = null,
     /** Securo 0.24, time-weighted only: the portfolio's risk statistics over the period. */
     val risk: PerformanceRisk? = null,
+    /** The period Securo measured; `null` when it sent one this app doesn't know. */
+    val period: PerformancePeriod? = null,
 )
 
 /**

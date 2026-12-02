@@ -277,7 +277,8 @@
     <string name="feature_assets_ui_chart_invested">Net invested</string>
     <string name="feature_assets_ui_chart_invested_body">Net money put in: buys and fees minus what sales brought in, at each day\'s exchange rate</string>
     <string name="feature_assets_ui_risk_title">Risk</string>
-    <string name="feature_assets_ui_risk_hint">Observed from %1$s to %2$s (%3$s returns). The period is limited by available valuations; Sharpe, Sortino and Calmar need at least 60 returns.</string>
+    <string name="feature_assets_ui_risk_hint">Observed from %1$s to %2$s (%3$s returns). Sharpe, Sortino and Calmar need at least 60 returns.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Observed from %1$s to %2$s (%3$s returns). The period is limited by available valuations; Sharpe, Sortino and Calmar need at least 60 returns.</string>
     <string name="feature_assets_ui_risk_portfolio">Portfolio</string>
     <string name="feature_assets_ui_risk_annualized_return">Annualized return</string>
     <string name="feature_assets_ui_risk_volatility">Volatility</string>

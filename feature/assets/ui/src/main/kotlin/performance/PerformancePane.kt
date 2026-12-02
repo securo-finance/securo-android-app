@@ -293,7 +293,8 @@ private fun Benchmarks(uiState: PerformanceUiState, palette: List<Color>, action
                     RiskSeries("${benchmark.name} · ${benchmark.symbol}", palette[(index + 1) % palette.size], risk)
                 }
             }
-            RiskCard(listOf(portfolio) + benchmarks, end = result.end)
+            val requestedStart = (result.period ?: uiState.period).requestedStart(result.end)
+            RiskCard(listOf(portfolio) + benchmarks, end = result.end, limited = portfolioRisk.start > requestedStart)
         }
     }
 }

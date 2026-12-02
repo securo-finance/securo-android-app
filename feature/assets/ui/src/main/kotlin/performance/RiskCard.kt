@@ -39,7 +39,13 @@ internal data class RiskSeries(val name: String, val color: Color, val risk: Per
  * Sortino and Calmar ratios. One block per series, one statistic per line, so it reads on a phone.
  */
 @Composable
-internal fun RiskCard(series: List<RiskSeries>, end: LocalDate, modifier: Modifier = Modifier) {
+internal fun RiskCard(
+    series: List<RiskSeries>,
+    end: LocalDate,
+    modifier: Modifier = Modifier,
+    /** The portfolio's valuations begin after the period asked for, which cut it short (Securo #2160). */
+    limited: Boolean = false,
+) {
     val portfolio = series.firstOrNull() ?: return
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
@@ -49,7 +55,7 @@ internal fun RiskCard(series: List<RiskSeries>, end: LocalDate, modifier: Modifi
             val dates = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
             Text(
                 stringResource(
-                    R.string.feature_assets_ui_risk_hint,
+                    if (limited) R.string.feature_assets_ui_risk_hint_limited else R.string.feature_assets_ui_risk_hint,
                     dates.format(portfolio.risk.start.toJavaLocalDate()),
                     dates.format(end.toJavaLocalDate()),
                     NumberFormat.getIntegerInstance(locale).format(portfolio.risk.observations),
