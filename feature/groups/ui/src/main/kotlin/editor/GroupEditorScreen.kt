@@ -1,6 +1,7 @@
 package com.usesecuro.feature.groups.ui.editor
 
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import com.usesecuro.core.ui.form.DiscardChangesGuard
 import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.ui.workspace.ReadOnlyNotice
@@ -16,11 +17,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -116,8 +115,8 @@ internal fun GroupEditorScreen(
             val form = uiState.form
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 Column(
-                    Modifier.widthIn(max = dims.layout.formMaxWidth).fillMaxSize().imePadding()
-                        .verticalScroll(rememberScrollState()).padding(dims.spacing.l),
+                    Modifier.fillMaxSize().imePadding()
+                        .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth).padding(dims.spacing.l),
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 ) {
                     val error =

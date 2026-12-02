@@ -3,6 +3,9 @@ package com.usesecuro.core.designsystem.theme
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.ScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -300,6 +303,14 @@ val ContentMaxWidth: Dp = 720.dp
 
 /** Fills the width up to [ContentMaxWidth], centred by the caller (`wrapContentWidth`, a centred column). */
 fun Modifier.contentWidth(): Modifier = widthIn(max = ContentMaxWidth).fillMaxWidth()
+
+/**
+ * Scrolls vertically from anywhere across the width it's given, with the content centered and at
+ * most [maxWidth] wide: on a tablet, a drag in the empty sides beside a form scrolls it too (a
+ * scroll inside the narrow column didn't). Put `fillMaxSize()` (and `imePadding()`) before it.
+ */
+fun Modifier.centeredScroll(state: ScrollState, maxWidth: Dp = ContentMaxWidth): Modifier =
+    verticalScroll(state).wrapContentWidth().widthIn(max = maxWidth).fillMaxWidth()
 
 /**
  * The sizes for content beside a navigation rail (wide windows): no floating bar to clear at the

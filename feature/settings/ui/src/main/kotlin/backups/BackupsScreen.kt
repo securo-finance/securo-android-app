@@ -1,6 +1,7 @@
 package com.usesecuro.feature.settings.ui.backups
 
 import android.text.format.Formatter
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.Button
@@ -50,7 +50,6 @@ import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import com.usesecuro.core.designsystem.component.ShimmerLines
-import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.file.fileProblemText
 import com.usesecuro.core.ui.form.DropdownField
@@ -144,7 +143,7 @@ internal fun BackupsScreen(uiState: BackupsUiState, actions: BackupsActions, onB
 
                 uiState.unsupported -> Note(stringResource(R.string.feature_settings_ui_backups_unsupported), Modifier.padding(dims.spacing.l))
                 else -> Column(
-                    Modifier.contentWidth().verticalScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
+                    Modifier.fillMaxSize().centeredScroll(rememberScrollState()).imePadding().padding(dims.spacing.l),
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 ) {
                     Note(stringResource(R.string.feature_settings_ui_backups_subtitle))

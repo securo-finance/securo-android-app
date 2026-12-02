@@ -1,6 +1,7 @@
 package com.usesecuro.feature.assets.ui.editor
 
 import com.usesecuro.feature.assets.ui.shared.TesouroDireto
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import com.usesecuro.feature.assets.ui.shared.displaySymbol
 
 import com.usesecuro.core.ui.form.SegmentedLabel
@@ -24,11 +25,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -100,10 +99,9 @@ internal fun EditorContent(
     val editable = !uiState.isMarketPriced && !uiState.isSynced && !newMarket
     Column(
         modifier = Modifier
-            .widthIn(max = dims.layout.formMaxWidth)
             .fillMaxSize()
             .imePadding()
-            .verticalScroll(rememberScrollState())
+            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
             .padding(dims.spacing.l),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {

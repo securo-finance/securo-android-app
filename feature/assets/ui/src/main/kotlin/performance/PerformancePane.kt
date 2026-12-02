@@ -1,6 +1,7 @@
 package com.usesecuro.feature.assets.ui.performance
 
 import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -103,7 +104,7 @@ internal fun PerformancePane(uiState: PerformanceUiState, actions: PerformanceAc
             return@BoxWithConstraints
         }
         Column(
-            Modifier.contentWidth().verticalScroll(rememberScrollState()).padding(dims.spacing.l),
+            Modifier.fillMaxSize().centeredScroll(rememberScrollState()).padding(dims.spacing.l),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
         ) {
             PerformanceControls(uiState, actions)

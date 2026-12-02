@@ -1,6 +1,7 @@
 package com.usesecuro.feature.rules.ui.editor
 
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.designsystem.theme.centeredScroll
 import com.usesecuro.core.ui.form.SaveButton
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
@@ -23,11 +24,9 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.ExpandLess
@@ -157,8 +156,8 @@ internal fun RuleEditorScreen(
             val onChange = actions.onFormChange
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
                 Column(
-                    Modifier.widthIn(max = dims.layout.formMaxWidth).fillMaxSize().imePadding()
-                        .verticalScroll(rememberScrollState()).padding(dims.spacing.l),
+                    Modifier.fillMaxSize().imePadding()
+                        .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth).padding(dims.spacing.l),
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 ) {
                     val error =
