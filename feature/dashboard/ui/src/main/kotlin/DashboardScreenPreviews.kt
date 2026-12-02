@@ -240,7 +240,7 @@ private fun DashboardStatsErrorPreview() {
     }
 }
 
-/** The saved copy, after a refresh that couldn't reach the server: the "Updated" line says so. */
+/** The saved copy, after a refresh the server failed: the "Updated" line says so. */
 @PreviewLightDark
 @Composable
 private fun DashboardStatsUpdateFailedPreview() {
@@ -249,7 +249,7 @@ private fun DashboardStatsUpdateFailedPreview() {
             uiState = DashboardUiState(
                 month = PreviewMonth,
                 presentation = PreviewDashboardPresentation,
-                updateFailure = DashboardError.OFFLINE,
+                updateFailure = DashboardError.SERVER_ERROR,
             ),
             onSelectMonth = {},
             onRefresh = {},
