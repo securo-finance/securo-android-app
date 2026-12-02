@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Сохранено.</string>
     <string name="feature_workspaces_ui_document_ai_error">Не удалось сохранить. Попробуйте снова.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Не удалось загрузить настройки.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Это рабочее пространство приостановлено. Всё можно читать и экспортировать, но ничего нельзя изменить.</string>
+    <string name="feature_workspaces_ui_suspended">Приостановлено</string>
 </resources>

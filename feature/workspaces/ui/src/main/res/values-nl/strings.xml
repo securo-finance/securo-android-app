@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Opgeslagen.</string>
     <string name="feature_workspaces_ui_document_ai_error">Opslaan mislukt. Probeer het opnieuw.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Kan de instellingen niet laden.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Deze werkruimte is opgeschort. Je kunt alles lezen en exporteren, maar niets wijzigen.</string>
+    <string name="feature_workspaces_ui_suspended">Opgeschort</string>
 </resources>

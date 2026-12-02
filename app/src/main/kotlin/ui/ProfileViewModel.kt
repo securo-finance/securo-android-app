@@ -10,7 +10,6 @@ import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.feature.workspaces.repositoryapi.DEFAULT_WORKSPACE_COLOR
-import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceRole
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspacesRepository
 import com.usesecuro.feature.workspaces.repositoryapi.avatarColor
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -41,7 +40,8 @@ class ProfileViewModel @Inject constructor(
     val workspaceAccess: StateFlow<WorkspaceAccess> = workspacesRepository.activeWorkspace
         .map { active ->
             val workspace = active?.workspace
-            WorkspaceAccess(canWrite = workspace?.role != WorkspaceRole.VIEWER, modules = workspace?.enabledModules)
+            // A viewer, or a suspended workspace (Securo 0.24): everything reads, nothing changes.
+            WorkspaceAccess(canWrite = workspace?.canWrite ?: true, modules = workspace?.enabledModules)
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, WorkspaceAccess())
 

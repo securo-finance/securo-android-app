@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Збережено.</string>
     <string name="feature_workspaces_ui_document_ai_error">Не вдалося зберегти. Спробуйте ще раз.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Не вдалося завантажити налаштування.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Цей робочий простір призупинено. Усе можна читати й експортувати, але нічого не можна змінити.</string>
+    <string name="feature_workspaces_ui_suspended">Призупинено</string>
 </resources>

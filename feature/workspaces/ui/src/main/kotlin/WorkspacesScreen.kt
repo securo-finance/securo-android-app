@@ -198,6 +198,11 @@ private fun WorkspaceRow(
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
+                // Securo 0.24: the operator suspended it; it reads, nothing changes.
+                if (workspace.isSuspended) StatusBadge(
+                    text = stringResource(R.string.feature_workspaces_ui_suspended),
+                    color = MaterialTheme.colorScheme.error
+                )
             }
         }
         IconButton(onClick = onOpenSettings) {

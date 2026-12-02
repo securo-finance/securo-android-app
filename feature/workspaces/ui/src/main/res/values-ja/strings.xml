@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">保存しました。</string>
     <string name="feature_workspaces_ui_document_ai_error">保存できませんでした。もう一度お試しください。</string>
     <string name="feature_workspaces_ui_document_ai_load_error">設定を読み込めませんでした。</string>
+    <string name="feature_workspaces_ui_suspended_notice">このワークスペースは停止中です。すべての閲覧とエクスポートはできますが、変更はできません。</string>
+    <string name="feature_workspaces_ui_suspended">停止中</string>
 </resources>

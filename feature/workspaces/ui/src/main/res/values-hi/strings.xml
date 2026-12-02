@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">सहेजा गया।</string>
     <string name="feature_workspaces_ui_document_ai_error">सहेजा नहीं जा सका। फिर प्रयास करें।</string>
     <string name="feature_workspaces_ui_document_ai_load_error">सेटिंग्स लोड नहीं हो सकीं।</string>
+    <string name="feature_workspaces_ui_suspended_notice">यह वर्कस्पेस निलंबित है। आप सब कुछ पढ़ और निर्यात कर सकते हैं, लेकिन कुछ भी बदला नहीं जा सकता।</string>
+    <string name="feature_workspaces_ui_suspended">निलंबित</string>
 </resources>

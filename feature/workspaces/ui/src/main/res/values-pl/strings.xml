@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Zapisano.</string>
     <string name="feature_workspaces_ui_document_ai_error">Nie udało się zapisać. Spróbuj ponownie.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Nie udało się wczytać ustawień.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Ta przestrzeń robocza jest zawieszona. Możesz wszystko czytać i eksportować, ale niczego nie można zmienić.</string>
+    <string name="feature_workspaces_ui_suspended">Zawieszona</string>
 </resources>
