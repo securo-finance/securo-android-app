@@ -278,4 +278,12 @@
     <string name="feature_assets_ui_performance_from">с %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Как рассчитывается доходность</string>
     <string name="feature_assets_ui_performance_methodology_body">Взвешенная по времени валовая доходность: изменение за каждый период без учёта пополнений и выводов, сложенное по периодам. Пополнения и выводы никогда не считаются прибылью или убытком.</string>
+    <string name="feature_assets_ui_performance_method">Метод расчёта</string>
+    <string name="feature_assets_ui_performance_twr">Взвешенная по времени</string>
+    <string name="feature_assets_ui_performance_mwr">Взвешенная по деньгам</string>
+    <string name="feature_assets_ui_performance_mwr_body">Взвешенная по деньгам валовая доходность (IRR): единая ставка, при которой то, что у вас было, плюс пополнения и минус выводы, вырастает до текущей стоимости вложений, с начислением за время, пока деньги были вложены. В отличие от взвешенной по времени, важен момент: пополнение перед ростом её повышает, перед падением — снижает. Каждый ориентир считается так же, как если бы те же суммы вносились в него или выводились из него в те же дни.</string>
+    <string name="feature_assets_ui_chart_period">Период графика</string>
+    <string name="feature_assets_ui_range_all">Всё</string>
+    <string name="feature_assets_ui_chart_invested">Чистые вложения</string>
+    <string name="feature_assets_ui_chart_invested_body">Чистые вложения: покупки и комиссии за вычетом выручки от продаж, по курсу каждого дня</string>
 </resources>

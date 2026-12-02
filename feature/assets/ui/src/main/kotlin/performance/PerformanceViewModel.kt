@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui.performance
 
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -21,6 +22,10 @@ import javax.inject.Inject
 @Immutable
 internal data class PerformanceUiState(
     val period: PerformancePeriod = PerformancePeriod.YEAR_1,
+    /** Time-weighted unless the user picks money-weighted (Securo 0.24). */
+    val method: PerformanceMethod = PerformanceMethod.TIME_WEIGHTED,
+    /** The server measured with a method (0.24+): the choice is offered. */
+    val methodsSupported: Boolean = false,
     /** What the portfolio is compared with, in the order added (five at most). */
     val benchmarks: List<Benchmark> = emptyList(),
     val isLoading: Boolean = true,
@@ -59,6 +64,12 @@ internal class PerformanceViewModel @Inject constructor(
         load()
     }
 
+    fun selectMethod(method: PerformanceMethod) {
+        if (method == _uiState.value.method) return
+        _uiState.update { it.copy(method = method) }
+        load()
+    }
+
     fun removeBenchmark(key: String) = selection.remove(key)
 
     fun load() {
@@ -66,9 +77,15 @@ internal class PerformanceViewModel @Inject constructor(
         _uiState.update { it.copy(isLoading = true, error = null) }
         loadJob = viewModelScope.launch {
             val state = _uiState.value
-            when (val result = repository.performance(state.period, state.benchmarks)) {
+            when (val result = repository.performance(state.period, state.benchmarks, state.method)) {
                 is AssetsResult.Success -> _uiState.update {
-                    it.copy(isLoading = false, result = result.value, unsupported = result.value == null)
+                    it.copy(
+                        isLoading = false,
+                        result = result.value,
+                        unsupported = result.value == null,
+                        // Once seen, kept: a later failure doesn't take the choice away.
+                        methodsSupported = it.methodsSupported || result.value?.method != null,
+                    )
                 }
 
                 is AssetsResult.Failure -> _uiState.update { it.copy(isLoading = false, error = result.error) }

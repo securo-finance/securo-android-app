@@ -466,7 +466,20 @@ interface AssetsRepository {
      * Securo 0.23's Performance tab (online only): the portfolio's return over [period] next to up
      * to five [benchmarks]; `null` from older servers.
      */
-    suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?>
+    suspend fun performance(
+        period: PerformancePeriod,
+        benchmarks: List<Benchmark>,
+        method: PerformanceMethod = PerformanceMethod.TIME_WEIGHTED,
+    ): AssetsResult<PortfolioPerformance?>
+
+    /** The portfolio's net invested amount over time (Securo 0.24); `null` from an older server. */
+    suspend fun portfolioInvested(): AssetsResult<List<InvestedPoint>?>
+
+    /** Archived holdings by wallet (Securo 0.24); `null` from an older server, which can't tell or reorder holdings. */
+    suspend fun archivedHoldings(): AssetsResult<ArchivedHoldings?>
+
+    /** The holdings of one wallet (or of none) in this order (Securo 0.24); online only, like the wallets. */
+    suspend fun orderAssets(ids: List<String>): AssetsResult<Unit>
 
     /** Indices, ETFs, stocks or crypto to compare with; empty when the server turned comparison off. */
     suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>>

@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.feature.assets.repositoryapi.ArchivedHoldings
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
 import com.usesecuro.core.common.unit.PERCENT_WHOLE
 import com.usesecuro.core.common.unit.RATIO_SCALE
 import androidx.compose.runtime.Immutable
@@ -32,7 +34,17 @@ internal data class AssetsUiState(
     val error: AssetsError? = null,
     /** Today, for flagging a synced holding whose provider stopped updating (Securo 0.22). */
     val today: LocalDate? = null,
-)
+    /** Net money put in over time, for the chart's dashed line (Securo 0.24); `null` from an older server. */
+    val invested: List<InvestedPoint>? = null,
+    /** Archived holdings (Securo 0.24); `null` from an older server, which can't count or reorder holdings. */
+    val archived: ArchivedHoldings? = null,
+) {
+    /** "Show archived" only when there is something archived, as on Securo 0.24 (always on older servers). */
+    val offersArchived: Boolean get() = showArchived || archived == null || archived.count > 0
+
+    /** Holdings can be put in order within their wallet (Securo 0.24). */
+    val canReorderHoldings: Boolean get() = archived != null
+}
 
 /** The web's holdings layout: wallets (with totals), then ungrouped, sold and archived holdings. */
 @Immutable
@@ -52,6 +64,12 @@ internal data class Holdings(
 ) {
     /** Every holding listed, wherever it shows. */
     val all: List<Asset> get() = wallets.flatMap { it.assets } + ungrouped + sold + archived
+
+    /** The active holdings listed with [asset] (its wallet's, or the ungrouped ones), in their order; empty for sold or archived ones. */
+    fun siblingsOf(asset: Asset): List<Asset> =
+        wallets.firstOrNull { section -> section.assets.any { it.id == asset.id } }?.assets
+            ?: ungrouped.takeIf { list -> list.any { it.id == asset.id } }
+            ?: emptyList()
 
     val isEmpty: Boolean get() = wallets.isEmpty() && ungrouped.isEmpty() && sold.isEmpty() && archived.isEmpty()
 }

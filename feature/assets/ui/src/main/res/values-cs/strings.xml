@@ -278,4 +278,12 @@
     <string name="feature_assets_ui_performance_from">od %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Jak se výnosy počítají</string>
     <string name="feature_assets_ui_performance_methodology_body">Časově vážený hrubý výnos: změna v každém období očištěná o vklady a výběry, složená dohromady. Vklady a výběry se nikdy nepočítají jako zisk ani ztráta.</string>
+    <string name="feature_assets_ui_performance_method">Metoda výpočtu</string>
+    <string name="feature_assets_ui_performance_twr">Časově vážený</string>
+    <string name="feature_assets_ui_performance_mwr">Peněžně vážený</string>
+    <string name="feature_assets_ui_performance_mwr_body">Peněžně vážený hrubý výnos (IRR): jediná sazba, při které to, co jste drželi, plus vklady a minus výběry, naroste na současnou hodnotu investic, složená za dobu, po kterou byly peníze investovány. Na rozdíl od časově váženého výnosu záleží na načasování: vklad před růstem ho zvyšuje, před poklesem ho snižuje. Každý srovnávací index se měří stejně, jako by do něj stejné částky vstoupily nebo z něj odešly ve stejné dny.</string>
+    <string name="feature_assets_ui_chart_period">Období grafu</string>
+    <string name="feature_assets_ui_range_all">Vše</string>
+    <string name="feature_assets_ui_chart_invested">Čistě investováno</string>
+    <string name="feature_assets_ui_chart_invested_body">Čistě vložené peníze: nákupy a poplatky minus výnosy z prodejů, podle kurzu každého dne</string>
 </resources>

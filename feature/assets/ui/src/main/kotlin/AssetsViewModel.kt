@@ -78,6 +78,9 @@ internal class AssetsViewModel @Inject constructor(
             (repository.portfolioTrend(refresh = showProgress || status.value.portfolio != null) as? AssetsResult.Success)?.let { trend ->
                 status.update { it.copy(portfolio = trend.value) }
             }
+            // Securo 0.24: the chart's net invested line, and whether anything is archived.
+            (repository.portfolioInvested() as? AssetsResult.Success)?.let { invested -> status.update { it.copy(invested = invested.value) } }
+            (repository.archivedHoldings() as? AssetsResult.Success)?.let { archived -> status.update { it.copy(archived = archived.value) } }
         }
     }
 
@@ -96,6 +99,20 @@ internal class AssetsViewModel @Inject constructor(
         ids.add(to, ids.removeAt(from))
         viewModelScope.launch {
             (repository.orderGroups(ids) as? AssetsResult.Failure)?.let { failure -> status.update { it.copy(error = failure.error) } }
+        }
+    }
+
+    /** One place up ([up]) or down among the holdings listed with it; online only, like the wallets. */
+    fun moveHolding(assetId: String, up: Boolean) {
+        val holdings = uiState.value.holdings ?: return
+        val asset = holdings.all.firstOrNull { it.id == assetId } ?: return
+        val ids = holdings.siblingsOf(asset).map { it.id }.toMutableList()
+        val from = ids.indexOf(assetId)
+        val to = if (up) from - 1 else from + 1
+        if (from < 0 || to !in ids.indices) return
+        ids.add(to, ids.removeAt(from))
+        viewModelScope.launch {
+            (repository.orderAssets(ids) as? AssetsResult.Failure)?.let { failure -> status.update { it.copy(error = failure.error) } }
         }
     }
 

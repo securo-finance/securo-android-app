@@ -1,6 +1,10 @@
 package com.usesecuro.feature.assets.ui.portfolio
 
 import kotlinx.datetime.plus
+import kotlinx.datetime.minus
+import kotlinx.datetime.DatePeriod
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
+import com.usesecuro.feature.assets.ui.R
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.DateTimeUnit
 import androidx.compose.runtime.Immutable
@@ -176,4 +180,57 @@ internal fun stack(series: List<PortfolioSeries>): List<FloatArray> {
         running = next
     }
     return result
+}
+
+/** The web's periods for the portfolio chart (Securo 0.24): the last months up to today, or all of it. */
+internal enum class PortfolioRange(val labelRes: Int, private val months: Int?) {
+    MONTHS_3(R.string.feature_assets_ui_period_3m, 3),
+    MONTHS_6(R.string.feature_assets_ui_period_6m, 6),
+    YEAR_TO_DATE(R.string.feature_assets_ui_period_ytd, null),
+    YEAR_1(R.string.feature_assets_ui_period_1y, 12),
+    YEARS_3(R.string.feature_assets_ui_period_3y, 36),
+    YEARS_5(R.string.feature_assets_ui_period_5y, 60),
+    ALL(R.string.feature_assets_ui_range_all, null),
+    ;
+
+    /** The first day shown; `null` for all of it. */
+    fun from(today: LocalDate): LocalDate? = when {
+        this == ALL -> null
+        this == YEAR_TO_DATE -> LocalDate(today.year, 1, 1)
+        else -> today.minus(DatePeriod(months = months ?: 0))
+    }
+}
+
+/**
+ * The trend from [from] to [to], as the web slices it: Securo sends only the days a value changed,
+ * so the last row before [from] is carried onto [from], and the last one in the window runs flat to
+ * [to]. All of it for a `null` [from].
+ */
+internal fun PortfolioTrend.window(from: LocalDate?, to: LocalDate): PortfolioTrend {
+    if (from == null || points.isEmpty()) return this
+    val sorted = points.sortedBy { it.date }
+    val before = sorted.lastOrNull { it.date < from }
+    val inside = sorted.filter { it.date in from..to }
+    val sliced = buildList {
+        if (before != null && (inside.isEmpty() || inside.first().date > from)) add(before.copy(date = from))
+        addAll(inside)
+        lastOrNull()?.takeIf { it.date < to }?.let { add(it.copy(date = to)) }
+    }
+    return copy(points = sliced)
+}
+
+/**
+ * The net invested amount on each of [dates], as the web merges it: the last point dated on or
+ * before the day, 0 before the first.
+ */
+internal fun investedOn(dates: List<LocalDate>, points: List<InvestedPoint>): FloatArray {
+    var next = 0
+    var current = 0f
+    return FloatArray(dates.size) { index ->
+        while (next < points.size && points[next].date <= dates[index]) {
+            current = points[next].amount.toFloat()
+            next++
+        }
+        current
+    }
 }

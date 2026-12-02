@@ -6,6 +6,9 @@ object HttpStatus {
     const val UNAUTHORIZED = 401
     const val FORBIDDEN = 403
     const val NOT_FOUND = 404
+
+    /** The path exists but not for this method: a route an older server doesn't have. */
+    const val METHOD_NOT_ALLOWED = 405
     const val CONFLICT = 409
 
     /** nginx in front of Securo refuses a larger upload (`client_max_body_size`), without JSON. */
