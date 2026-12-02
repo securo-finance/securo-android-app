@@ -42,6 +42,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.component.isExpandedWindow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
@@ -128,10 +130,12 @@ internal fun QueuePane(
 
 @Composable
 internal fun PaneHint(text: String) {
+    // Centered on expanded windows (a tablet in landscape), like the pages' other headings there.
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = if (isExpandedWindow()) TextAlign.Center else TextAlign.Start,
         modifier = Modifier.contentWidth()
     )
 }
