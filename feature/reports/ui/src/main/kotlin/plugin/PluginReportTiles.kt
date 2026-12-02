@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.component.FullLineSpan
 import com.usesecuro.core.designsystem.component.TileCard
+import com.usesecuro.core.designsystem.component.SHORT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.feature.reports.repositoryapi.PluginReport
@@ -76,7 +77,7 @@ private fun PluginReportTile(report: PluginReportInfo, onOpen: (PluginReportInfo
         Column(
             Modifier
                 .fillMaxWidth()
-                .atLeastSquare()
+                .atLeastSquare(SHORT_TILE_RATIO)
                 .clickable { onOpen(report) }
                 .padding(dims.spacing.l),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),

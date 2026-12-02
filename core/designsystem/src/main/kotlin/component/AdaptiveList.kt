@@ -119,11 +119,16 @@ fun TileCard(
 }
 
 /**
- * At least as tall as it is wide, and taller when the content needs it. In a lazy grid the height is
- * unbounded, so this minimum is what a `weight` inside fills up to: content after a weighted spacer
- * ends at the bottom of the square.
+ * At least [heightRatio] × its width tall (1, a square), and taller when the content needs it. In a
+ * lazy grid the height is unbounded, so this minimum is what a `weight` inside fills up to: content
+ * after a weighted spacer ends at the bottom of the tile. A tile with nothing at its bottom takes a
+ * lower ratio ([SHORT_TILE_RATIO]), so it isn't left half empty.
  */
-fun Modifier.atLeastSquare(): Modifier = layout { measurable, constraints ->
-    val placeable = measurable.measure(constraints.copy(minHeight = maxOf(constraints.minHeight, constraints.maxWidth)))
+fun Modifier.atLeastSquare(heightRatio: Float = 1f): Modifier = layout { measurable, constraints ->
+    val minHeight = (constraints.maxWidth * heightRatio).toInt()
+    val placeable = measurable.measure(constraints.copy(minHeight = maxOf(constraints.minHeight, minHeight)))
     layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
+
+/** A tile with only text at its top (a hub's module, a plugin's report): a bit shorter than square. */
+const val SHORT_TILE_RATIO = 0.8f

@@ -18,9 +18,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.height
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
@@ -89,7 +89,7 @@ internal fun HoldingsGrid(
             }
             return@LazyVerticalGrid
         }
-        // The portfolio chart on the left, the total value beside it at the chart's height.
+        // The portfolio chart on the left, the total value beside it at its own height.
         item(key = "cards", span = FullLineSpan) {
             ChartBesideTotal(
                 gap = dims.spacing.m,
@@ -107,7 +107,7 @@ internal fun HoldingsGrid(
                         !uiState.portfolioTried -> PortfolioChartPlaceholder(fillWidth = true)
                     }
                 },
-                total = { height -> SummaryCard(holdings, Modifier.height(height), fillWidth = true) },
+                total = { SummaryCard(holdings, fillWidth = true) },
             )
         }
         wide("controls", side) { controls(true) }
@@ -240,26 +240,11 @@ private fun HoldingTile(
     }
 }
 
-/**
- * Two equal columns: [chart] on the left, [total] on the right at the chart's height (or its own,
- * without a chart), [gap] apart.
- */
+/** Two equal columns, [chart] on the left and [total] on the right, each at its own height, [gap] apart. */
 @Composable
-private fun ChartBesideTotal(gap: Dp, chart: @Composable () -> Unit, total: @Composable (height: Dp) -> Unit) {
-    val density = LocalDensity.current
-    SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
-        val gapPx = gap.roundToPx()
-        val half = ((constraints.maxWidth - gapPx) / 2).coerceAtLeast(0)
-        val column = constraints.copy(minWidth = half, maxWidth = half, minHeight = 0)
-        val left = subcompose("chart", chart).map { it.measure(column) }
-        val leftHeight = left.maxOfOrNull { it.height } ?: 0
-        val right = subcompose("total") {
-            total(if (leftHeight > 0) with(density) { leftHeight.toDp() } else Dp.Unspecified)
-        }.map { it.measure(column) }
-        val height = maxOf(leftHeight, right.maxOfOrNull { it.height } ?: 0)
-        layout(constraints.maxWidth, height) {
-            left.forEach { it.place(0, 0) }
-            right.forEach { it.place(half + gapPx, 0) }
-        }
+private fun ChartBesideTotal(gap: Dp, chart: @Composable () -> Unit, total: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.Top) {
+        Box(Modifier.weight(1f)) { chart() }
+        Box(Modifier.weight(1f)) { total() }
     }
 }

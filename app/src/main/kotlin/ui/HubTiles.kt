@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.component.FullLineSpan
 import com.usesecuro.core.designsystem.component.TileCard
+import com.usesecuro.core.designsystem.component.SHORT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.BadgeSize
@@ -81,7 +82,7 @@ private fun HubTile(item: HubItem, onOpen: (NavKey) -> Unit) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .atLeastSquare()
+                .atLeastSquare(SHORT_TILE_RATIO)
                 .then(if (key != null) Modifier.clickable { onOpen(key) } else Modifier)
                 .padding(dims.spacing.l),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
