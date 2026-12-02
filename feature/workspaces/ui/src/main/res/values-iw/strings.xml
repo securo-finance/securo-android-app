@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">נשמר.</string>
     <string name="feature_workspaces_ui_document_ai_error">השמירה נכשלה. נסו שוב.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">לא ניתן לטעון את ההגדרות.</string>
+    <string name="feature_workspaces_ui_suspended_notice">סביבת העבודה הזו מושעית. אפשר לקרוא ולייצא הכול, אבל אי אפשר לשנות דבר.</string>
+    <string name="feature_workspaces_ui_suspended">מושעית</string>
 </resources>

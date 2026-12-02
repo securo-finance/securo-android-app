@@ -1,5 +1,6 @@
 package com.usesecuro.feature.settings.ui
 
+import com.usesecuro.feature.settings.repositoryapi.map
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.files.FileResult
 import androidx.lifecycle.ViewModel
@@ -53,6 +54,9 @@ internal data class SettingsUiState(
 
 internal sealed interface SettingsMessage {
     data object PasswordChanged : SettingsMessage
+
+    /** The password changed and "Use fingerprint" was turned off (it held the old one). */
+    data object PasswordChangedFingerprintOff : SettingsMessage
     data object BackupExported : SettingsMessage
     data object AccountantExported : SettingsMessage
     data object CacheCleared : SettingsMessage
@@ -235,8 +239,10 @@ internal class SettingsViewModel @Inject constructor(
                 }
             }
 
-            is SettingsAction.ChangePassword -> work(SettingsMessage.PasswordChanged) {
-                settingsRepository.changePassword(action.newPassword)
+            is SettingsAction.ChangePassword -> work {
+                settingsRepository.changePassword(action.newPassword).map { change ->
+                    if (change.fingerprintTurnedOff) SettingsMessage.PasswordChangedFingerprintOff else SettingsMessage.PasswordChanged
+                }
             }
 
             is SettingsAction.ExportBackup -> work(SettingsMessage.BackupExported) {
@@ -348,12 +354,16 @@ internal class SettingsViewModel @Inject constructor(
         }
     }
 
-    private fun work(success: SettingsMessage, block: suspend () -> SettingsResult<Unit>) {
+    private fun work(success: SettingsMessage, block: suspend () -> SettingsResult<Unit>) =
+        work { block().map { success } }
+
+    /** Like the other, when what to say depends on how it went. */
+    private fun work(block: suspend () -> SettingsResult<SettingsMessage>) {
         if (local.value.isWorking) return
         local.update { it.copy(isWorking = true, message = null) }
         launch {
             val message = when (val result = block()) {
-                is SettingsResult.Success -> success
+                is SettingsResult.Success -> result.value
                 is SettingsResult.Failure -> SettingsMessage.Failed(result.error, result.message)
             }
             local.update { it.copy(isWorking = false, message = message) }

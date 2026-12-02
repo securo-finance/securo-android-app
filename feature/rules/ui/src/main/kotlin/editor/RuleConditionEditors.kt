@@ -1,5 +1,9 @@
 package com.usesecuro.feature.rules.ui.editor
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import com.usesecuro.core.ui.form.SegmentedLabel
 import com.usesecuro.core.ui.form.NoLeadingZeros
 import com.usesecuro.core.ui.form.SecuroTextField
@@ -343,13 +347,7 @@ private fun ConditionValue(
             modifier = modifier,
         )
 
-        ConditionField.PAYEE -> DropdownField(
-            label = stringResource(R.string.feature_rules_ui_field_payee),
-            selectedId = condition.value.ifBlank { null },
-            options = uiState.payees,
-            onSelect = set,
-            modifier = modifier,
-        )
+        ConditionField.PAYEE -> PayeeConditionField(uiState, condition.value, set, modifier)
 
         ConditionField.DATE -> DatePickerField(
             label = label,
@@ -532,6 +530,37 @@ private fun ActionCard(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * A payee condition's picker. As on Securo 0.24, payees another rule's condition already uses are
+ * left out (each payee belongs to one rule), with a way to show them all again.
+ */
+@Composable
+private fun PayeeConditionField(uiState: RuleEditorUiState, value: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val available = availablePayees(uiState.payees, uiState.assignedPayeeIds, value)
+    val hidesSome = available.size < uiState.payees.size
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.xs)) {
+        DropdownField(
+            label = stringResource(R.string.feature_rules_ui_field_payee),
+            selectedId = value.ifBlank { null },
+            options = if (showAll) uiState.payees else available,
+            onSelect = onSelect,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (hidesSome || showAll) {
+            val hint = when {
+                showAll -> R.string.feature_rules_ui_payees_showing_all
+                available.isEmpty() -> R.string.feature_rules_ui_payees_all_assigned
+                else -> R.string.feature_rules_ui_payees_hidden
+            }
+            Text(stringResource(hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { showAll = !showAll }) {
+                Text(stringResource(if (showAll) R.string.feature_rules_ui_payees_hide_assigned else R.string.feature_rules_ui_payees_show_all))
             }
         }
     }

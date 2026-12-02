@@ -263,4 +263,12 @@
     <string name="feature_assets_ui_performance_from">ab %1$s</string>
     <string name="feature_assets_ui_performance_methodology">So werden Renditen berechnet</string>
     <string name="feature_assets_ui_performance_methodology_body">Zeitgewichtete Bruttorendite: die Veränderung jeder Periode, bereinigt um Ein- und Auszahlungen, verkettet. Ein- und Auszahlungen zählen nie als Gewinn oder Verlust.</string>
+    <string name="feature_assets_ui_performance_method">Berechnungsmethode</string>
+    <string name="feature_assets_ui_performance_twr">Zeitgewichtet</string>
+    <string name="feature_assets_ui_performance_mwr">Geldgewichtet</string>
+    <string name="feature_assets_ui_performance_mwr_body">Geldgewichtete Bruttorendite (IZF): der eine Zinssatz, zu dem Ihr Bestand plus Einzahlungen und abzüglich Auszahlungen zum heutigen Wert der Anlagen anwächst, verzinst über die Zeit, in der Ihr Geld investiert war. Anders als bei der zeitgewichteten Rendite zählt der Zeitpunkt: Geld, das vor einem Anstieg hinzukommt, erhöht sie, vor einem Rückgang senkt es sie. Jeder Vergleichsindex wird genauso gemessen, als wären dieselben Beträge an denselben Tagen in ihn geflossen oder aus ihm entnommen worden.</string>
+    <string name="feature_assets_ui_chart_period">Diagrammzeitraum</string>
+    <string name="feature_assets_ui_range_all">Gesamt</string>
+    <string name="feature_assets_ui_chart_invested">Netto investiert</string>
+    <string name="feature_assets_ui_chart_invested_body">Netto eingesetztes Geld: Käufe und Gebühren abzüglich der Verkaufserlöse, zum Wechselkurs des jeweiligen Tages</string>
 </resources>

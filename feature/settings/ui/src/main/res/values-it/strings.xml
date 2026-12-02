@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Almeno 8 caratteri.</string>
     <string name="feature_settings_ui_password_mismatch">Le password non corrispondono.</string>
     <string name="feature_settings_ui_password_changed">Password cambiata.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Password cambiata. «Usa l\'impronta» è stato disattivato: riattivalo per accedere con la nuova password.</string>
     <string name="feature_settings_ui_section_data">Dati</string>
     <string name="feature_settings_ui_export">Esporta un backup</string>
     <string name="feature_settings_ui_export_body">Scarica dal tuo server tutto il contenuto di questo spazio di lavoro come file zip.</string>

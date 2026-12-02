@@ -41,7 +41,12 @@ data class Workspace(
      * decided by the server; `null` when it doesn't say, which shows them all.
      */
     val enabledModules: Set<String>? = null,
-)
+    /** Securo 0.24: suspended by the operator; it can be read and exported, but not changed. */
+    val isSuspended: Boolean = false,
+) {
+    /** Whether this user may change its data: a role that writes, on a workspace that isn't suspended. */
+    val canWrite: Boolean get() = role != WorkspaceRole.VIEWER && !isSuspended
+}
 
 /** What workspace settings can change. */
 data class WorkspaceDetails(

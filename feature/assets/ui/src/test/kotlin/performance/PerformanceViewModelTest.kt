@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui.performance
 
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.assets.repositoryapi.AssetsError
 import com.usesecuro.feature.assets.repositoryapi.AssetsResult
@@ -82,6 +83,30 @@ class PerformanceViewModelTest {
         val viewModel = PerformanceViewModel(repository, selection)
         advanceUntilIdle()
         assertEquals(AssetsError.OFFLINE, viewModel.uiState.value.error)
+    }
+
+    @Test
+    fun securo024OffersTheMoneyWeightedReturn() = runTest {
+        repository.nextPerformance = AssetsResult.Success(
+            PortfolioPerformance(LocalDate(2025, 11, 30), LocalDate(2026, 11, 30), 12.5, emptyList(), emptyList(), PerformanceMethod.TIME_WEIGHTED),
+        )
+        val viewModel = PerformanceViewModel(repository, selection)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.methodsSupported)
+
+        viewModel.selectMethod(PerformanceMethod.MONEY_WEIGHTED)
+        advanceUntilIdle()
+
+        assertEquals(PerformanceMethod.MONEY_WEIGHTED, repository.performanceMethods.last())
+        assertEquals(PerformanceMethod.MONEY_WEIGHTED, viewModel.uiState.value.method)
+    }
+
+    @Test
+    fun anOlderServerOffersNoMethod() = runTest {
+        val viewModel = PerformanceViewModel(repository, selection)
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.methodsSupported)
     }
 }
 

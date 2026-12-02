@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Saved.</string>
     <string name="feature_workspaces_ui_document_ai_error">Couldn\'t save. Try again.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Couldn\'t load the settings.</string>
+    <string name="feature_workspaces_ui_suspended_notice">This workspace is suspended. You can read and export everything in it, but nothing can be changed.</string>
+    <string name="feature_workspaces_ui_suspended">Suspended</string>
 </resources>

@@ -382,4 +382,9 @@
         <item quantity="one">%1$d transfer pair created</item>
         <item quantity="other">%1$d transfer pairs created</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Payees already used in other rules are hidden.</string>
+    <string name="feature_rules_ui_payees_all_assigned">All payees are already used in other rules.</string>
+    <string name="feature_rules_ui_payees_showing_all">Showing payees already used in other rules.</string>
+    <string name="feature_rules_ui_payees_show_all">Show all</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Hide assigned</string>
 </resources>

@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Αποθηκεύτηκε.</string>
     <string name="feature_workspaces_ui_document_ai_error">Η αποθήκευση απέτυχε. Δοκιμάστε ξανά.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Αδυναμία φόρτωσης των ρυθμίσεων.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Αυτός ο χώρος εργασίας είναι σε αναστολή. Μπορείτε να διαβάσετε και να εξαγάγετε τα πάντα, αλλά τίποτα δεν μπορεί να αλλάξει.</string>
+    <string name="feature_workspaces_ui_suspended">Σε αναστολή</string>
 </resources>

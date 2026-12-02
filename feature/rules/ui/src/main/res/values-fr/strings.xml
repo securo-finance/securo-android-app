@@ -400,4 +400,9 @@
         <item quantity="one">%1$d paire de virements créée</item>
         <item quantity="other">%1$d paires de virements créées</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">Les bénéficiaires déjà utilisés dans d\'autres règles sont masqués.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Tous les bénéficiaires sont déjà utilisés dans d\'autres règles.</string>
+    <string name="feature_rules_ui_payees_showing_all">Affichage des bénéficiaires déjà utilisés dans d\'autres règles.</string>
+    <string name="feature_rules_ui_payees_show_all">Tout afficher</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Masquer ceux déjà utilisés</string>
 </resources>

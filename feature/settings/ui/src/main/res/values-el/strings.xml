@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Τουλάχιστον 8 χαρακτήρες.</string>
     <string name="feature_settings_ui_password_mismatch">Οι κωδικοί δεν ταιριάζουν.</string>
     <string name="feature_settings_ui_password_changed">Ο κωδικός άλλαξε.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Ο κωδικός άλλαξε. Η «Χρήση δακτυλικού αποτυπώματος» απενεργοποιήθηκε: ενεργοποιήστε την ξανά για σύνδεση με τον νέο κωδικό.</string>
     <string name="feature_settings_ui_section_data">Δεδομένα</string>
     <string name="feature_settings_ui_export">Εξαγωγή αντιγράφου ασφαλείας</string>
     <string name="feature_settings_ui_export_body">Λήψη όλων των δεδομένων αυτού του χώρου εργασίας από τον διακομιστή σας ως αρχείο zip.</string>

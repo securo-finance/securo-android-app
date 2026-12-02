@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.data.remote
 
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkError
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkResult
@@ -16,6 +17,8 @@ internal data class PerformanceDto(
     @SerialName("portfolio_return") val portfolioReturn: Double? = null,
     val benchmarks: List<BenchmarkPerformanceDto> = emptyList(),
     val points: List<PerformancePointDto> = emptyList(),
+    /** Securo 0.24; absent before. */
+    val method: String? = null,
 )
 
 @Serializable
@@ -35,6 +38,7 @@ internal data class PerformancePointDto(val date: String, val portfolio: Double,
 internal data class BenchmarkMatchDto(val symbol: String, val name: String, val exchange: String? = null, val provider: String)
 
 internal fun PerformanceDto.toModel() = PortfolioPerformance(
+    method = PerformanceMethod.fromWire(method),
     start = LocalDate.parse(startDate),
     end = LocalDate.parse(endDate),
     portfolioReturn = portfolioReturn,

@@ -101,6 +101,7 @@ internal fun AssetsRoute(
             onEdit = { onNavigate(AssetEditorKey(it.id)) },
             onRefreshPrice = { viewModel.refreshPrice(it.id) },
             onMove = { asset, group -> viewModel.moveToWallet(asset.id, group) },
+            onReorder = { asset, up -> viewModel.moveHolding(asset.id, up) },
             onDelete = { viewModel.deleteAsset(it.id) },
         ),
         onDiscard = viewModel::discardLocalChanges,
@@ -295,7 +296,8 @@ internal fun AssetsScreen(
                                                 trend,
                                                 uiState.groups,
                                                 total = holdings.total,
-                                                modifier = Modifier.padding(bottom = dims.spacing.s)
+                                                modifier = Modifier.padding(bottom = dims.spacing.s),
+                                                invested = uiState.invested,
                                             )
                                         }
                                     }
@@ -307,11 +309,13 @@ internal fun AssetsScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
                                     ) {
-                                        FilterChip(
-                                            selected = uiState.showArchived,
-                                            onClick = { onShowArchived(!uiState.showArchived) },
-                                            label = { Text(stringResource(R.string.feature_assets_ui_show_archived)) },
-                                        )
+                                        if (uiState.offersArchived) {
+                                            FilterChip(
+                                                selected = uiState.showArchived,
+                                                onClick = { onShowArchived(!uiState.showArchived) },
+                                                label = { Text(stringResource(R.string.feature_assets_ui_show_archived)) },
+                                            )
+                                        }
                                         Box(Modifier.weight(1f))
                                         if (canWrite) {
                                             TextButton(onClick = {
@@ -401,7 +405,8 @@ internal fun AssetsScreen(
                                                 trend,
                                                 uiState.groups,
                                                 total = holdings.total,
-                                                modifier = Modifier.padding(bottom = dims.spacing.s)
+                                                modifier = Modifier.padding(bottom = dims.spacing.s),
+                                                invested = uiState.invested,
                                             )
                                         }
                                     }
@@ -426,7 +431,8 @@ internal fun AssetsScreen(
     }
 
     uiState.holdings?.all?.firstOrNull { it.id == holdingActions }?.let { asset ->
-        HoldingActionsSheet(asset, uiState.groups, holdingActionHandlers) { holdingActions = null }
+        val (up, down) = if (uiState.canReorderHoldings && canWrite) uiState.holdings.reorderOptions(asset) else false to false
+        HoldingActionsSheet(asset, uiState.groups, holdingActionHandlers, { holdingActions = null }, canMoveUp = up, canMoveDown = down)
     }
     val wallets = uiState.holdings?.wallets.orEmpty()
     val actionsFor = wallets.firstOrNull { it.group.id == walletActions }?.group

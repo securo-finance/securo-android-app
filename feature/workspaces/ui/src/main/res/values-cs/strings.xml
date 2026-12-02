@@ -73,4 +73,6 @@
     <string name="feature_workspaces_ui_document_ai_saved">Uloženo.</string>
     <string name="feature_workspaces_ui_document_ai_error">Nepodařilo se uložit. Zkuste to znovu.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Nepodařilo se načíst nastavení.</string>
+    <string name="feature_workspaces_ui_suspended_notice">Tento pracovní prostor je pozastaven. Vše můžete číst a exportovat, ale nic nelze měnit.</string>
+    <string name="feature_workspaces_ui_suspended">Pozastaveno</string>
 </resources>

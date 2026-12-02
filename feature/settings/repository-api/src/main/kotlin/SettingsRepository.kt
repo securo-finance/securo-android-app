@@ -137,8 +137,12 @@ interface SettingsRepository {
      */
     suspend fun setPrimaryCurrency(code: String): SettingsResult<Unit>
 
-    /** Sets a new password (`PATCH /api/users/me`). The array is cleared after use. */
-    suspend fun changePassword(newPassword: CharArray): SettingsResult<Unit>
+    /**
+     * Sets a new password (`PATCH /api/users/me`). The array is cleared after use. On Securo 0.24+ the
+     * session goes on with the token the answer brings; "Use fingerprint" is turned off, since it
+     * holds the old password.
+     */
+    suspend fun changePassword(newPassword: CharArray): SettingsResult<PasswordChange>
 
     /**
      * Creates a new authenticator secret. Only while two-step verification is off: Securo replaces
@@ -218,4 +222,16 @@ interface SettingsRepository {
      * not synced yet are lost.
      */
     suspend fun clearCachedData()
+}
+
+/** What else a password change did. */
+data class PasswordChange(
+    /** "Use fingerprint" held the old password and was turned off; turning it on again stores the new one. */
+    val fingerprintTurnedOff: Boolean,
+)
+
+/** [transform]s a success; a failure stays as it is. */
+inline fun <T, R> SettingsResult<T>.map(transform: (T) -> R): SettingsResult<R> = when (this) {
+    is SettingsResult.Success -> SettingsResult.Success(transform(value))
+    is SettingsResult.Failure -> this
 }

@@ -400,4 +400,9 @@
         <item quantity="one">%1$d coppia di trasferimenti creata</item>
         <item quantity="other">%1$d coppie di trasferimenti create</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">I beneficiari già usati in altre regole sono nascosti.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Tutti i beneficiari sono già usati in altre regole.</string>
+    <string name="feature_rules_ui_payees_showing_all">Visualizzazione dei beneficiari già usati in altre regole.</string>
+    <string name="feature_rules_ui_payees_show_all">Mostra tutti</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Nascondi assegnati</string>
 </resources>

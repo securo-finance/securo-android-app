@@ -270,4 +270,12 @@
     <string name="feature_assets_ui_performance_from">מ-%1$s</string>
     <string name="feature_assets_ui_performance_methodology">כיצד מחושבות התשואות</string>
     <string name="feature_assets_ui_performance_methodology_body">תשואה ברוטו משוקללת זמן: השינוי בכל תקופה, בניכוי הפקדות ומשיכות, מצטבר. הפקדות ומשיכות לעולם אינן נחשבות לרווח או להפסד.</string>
+    <string name="feature_assets_ui_performance_method">שיטת חישוב התשואה</string>
+    <string name="feature_assets_ui_performance_twr">משוקללת זמן</string>
+    <string name="feature_assets_ui_performance_mwr">משוקללת כסף</string>
+    <string name="feature_assets_ui_performance_mwr_body">תשואה ברוטו משוקללת כסף (IRR): השיעור היחיד שבו מה שהחזקת, בתוספת מה שהפקדת ובניכוי מה שמשכת, צומח לשווי הנוכחי של ההחזקות, מצטבר לאורך הזמן שבו הכסף היה מושקע. בניגוד לתשואה משוקללת הזמן, התזמון משנה: כסף שהופקד לפני עלייה מגדיל אותה, וכסף שהופקד לפני ירידה מקטין אותה. כל מדד נמדד באותו אופן, כאילו אותם סכומים הופקדו בו או נמשכו ממנו באותם ימים.</string>
+    <string name="feature_assets_ui_chart_period">תקופת התרשים</string>
+    <string name="feature_assets_ui_range_all">הכל</string>
+    <string name="feature_assets_ui_chart_invested">הושקע נטו</string>
+    <string name="feature_assets_ui_chart_invested_body">כסף נקי שהושקע: קניות ועמלות פחות התקבולים ממכירות, לפי שער החליפין של כל יום</string>
 </resources>

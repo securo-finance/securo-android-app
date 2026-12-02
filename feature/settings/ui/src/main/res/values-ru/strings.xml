@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Не менее 8 символов.</string>
     <string name="feature_settings_ui_password_mismatch">Пароли не совпадают.</string>
     <string name="feature_settings_ui_password_changed">Пароль изменён.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Пароль изменён. «Вход по отпечатку» отключён: включите его снова, чтобы входить с новым паролем.</string>
     <string name="feature_settings_ui_section_data">Данные</string>
     <string name="feature_settings_ui_export">Экспорт резервной копии</string>
     <string name="feature_settings_ui_export_body">Загрузить все данные этого рабочего пространства с сервера в виде zip-файла.</string>

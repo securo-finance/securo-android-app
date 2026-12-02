@@ -278,4 +278,12 @@
     <string name="feature_assets_ui_performance_from">od %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Jak obliczana jest stopa zwrotu</string>
     <string name="feature_assets_ui_performance_methodology_body">Ważona czasem stopa zwrotu brutto: zmiana w każdym okresie, skorygowana o wpłaty i wypłaty, składana. Wpłaty i wypłaty nigdy nie są liczone jako zysk ani strata.</string>
+    <string name="feature_assets_ui_performance_method">Metoda obliczania</string>
+    <string name="feature_assets_ui_performance_twr">Ważona czasem</string>
+    <string name="feature_assets_ui_performance_mwr">Ważona kapitałem</string>
+    <string name="feature_assets_ui_performance_mwr_body">Ważona kapitałem stopa zwrotu brutto (IRR): jedna stopa, przy której to, co posiadałeś, plus wpłaty i minus wypłaty, rośnie do obecnej wartości inwestycji, składana przez czas, w którym pieniądze były zainwestowane. W przeciwieństwie do stopy ważonej czasem liczy się moment: wpłata przed wzrostem ją podnosi, a przed spadkiem obniża. Każdy benchmark jest mierzony tak samo, jakby te same kwoty trafiły do niego lub zostały z niego wypłacone w te same dni.</string>
+    <string name="feature_assets_ui_chart_period">Okres wykresu</string>
+    <string name="feature_assets_ui_range_all">Wszystko</string>
+    <string name="feature_assets_ui_chart_invested">Zainwestowane netto</string>
+    <string name="feature_assets_ui_chart_invested_body">Wpłacone netto: zakupy i opłaty minus wpływy ze sprzedaży, po kursie z każdego dnia</string>
 </resources>

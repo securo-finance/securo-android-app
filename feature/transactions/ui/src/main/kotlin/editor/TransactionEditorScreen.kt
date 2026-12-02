@@ -78,9 +78,11 @@ internal fun TransactionEditorRoute(
     liveViewModel: LiveTransactionViewModel = hiltViewModel<LiveTransactionViewModel, LiveTransactionViewModel.Factory>(
         key = "live/${transactionId.orEmpty()}",
     ) { it.create(transactionId) },
+    collectionsViewModel: AccountCollectionsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val live by liveViewModel.transaction.collectAsStateWithLifecycle()
+    val collectionsByAccount by collectionsViewModel.byAccount.collectAsStateWithLifecycle()
     val queued by viewModel.queuedAttachments.uiState.collectAsStateWithLifecycle()
     var pickingRule by rememberSaveable { mutableStateOf(false) }
     // Once the rule picked below is saved, the form shows the category it set (as the web does).
@@ -141,6 +143,7 @@ internal fun TransactionEditorRoute(
     val canWrite = LocalWorkspaceAccess.current.canWrite
     TransactionEditorScreen(
         uiState = if (canWrite) uiState else uiState.copy(workspaceReadOnly = true),
+        accountCollections = uiState.transaction?.accountId?.let { collectionsByAccount[it] }.orEmpty(),
         onFormChange = viewModel::onFormChange,
         onSave = { scope -> viewModel.save(scope, feeTexts) },
         onPickSuggestion = viewModel::pickSuggestion,
@@ -243,6 +246,8 @@ internal fun TransactionEditorScreen(
     onOpenReimbursements: (asReimbursement: Boolean) -> Unit = {},
     /** The row as the device has it now, for what Securo computes (its reimbursement summary). */
     liveTransaction: Transaction? = null,
+    /** The collections the saved transaction's account is in (Securo 0.24 shows them above the description). */
+    accountCollections: List<CollectionTag> = emptyList(),
 ) {
     // A series asks which installments to change first; a delete always asks to confirm.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
@@ -323,6 +328,7 @@ internal fun TransactionEditorScreen(
                     onUnlinkRecurring = onUnlinkRecurring,
                     onOpenReimbursements = onOpenReimbursements,
                     liveTransaction = liveTransaction,
+                    accountCollections = accountCollections,
                 )
             }
         }

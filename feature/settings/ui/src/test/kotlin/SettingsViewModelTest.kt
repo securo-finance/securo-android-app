@@ -8,6 +8,7 @@ import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
 import com.usesecuro.feature.auth.testing.FakeAuthRepository
 import com.usesecuro.feature.notifications.testing.FakeNotificationsRepository
+import com.usesecuro.feature.settings.repositoryapi.PasswordChange
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.testing.FakeSettingsRepository
@@ -132,6 +133,16 @@ class SettingsViewModelTest {
                 expectMostRecentItem().message,
             )
             assertEquals(listOf("new-password"), settings.changedPasswords)
+        }
+    }
+
+    @Test
+    fun aPasswordChangeSaysWhenFingerprintSignInWasTurnedOff() = runTest {
+        settings.nextPasswordResult = SettingsResult.Success(PasswordChange(fingerprintTurnedOff = true))
+        viewModel.uiState.test {
+            viewModel.onAction(SettingsAction.ChangePassword("new-password".toCharArray()))
+
+            assertEquals(SettingsMessage.PasswordChangedFingerprintOff, expectMostRecentItem().message)
         }
     }
 
