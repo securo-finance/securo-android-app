@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Securo</string>
+    <string name="app_nav_dashboard">仪表盘</string>
+    <string name="app_nav_accounts">账户</string>
+    <string name="app_nav_budgets">预算</string>
+    <string name="app_nav_setup">配置</string>
+    <string name="app_nav_preferences">偏好设置</string>
+    <string name="app_offline_banner">你已离线，正在显示已保存的数据。</string>
+    <string name="app_accounts_hub_accounts">账户</string>
+    <string name="app_accounts_hub_transactions">交易记录</string>
+    <string name="app_hub_coming_soon">即将推出</string>
+    <string name="app_hub_group_analysis">分析</string>
+    <string name="app_hub_group_planning">规划</string>
+    <string name="app_hub_group_organize">整理</string>
+    <string name="app_hub_group_business">商业</string>
+    <string name="app_hub_reports">报表</string>
+    <string name="app_hub_reports_body">净资产、收支对比与现金流</string>
+    <string name="app_hub_assets">资产</string>
+    <string name="app_hub_assets_body">房产、车辆和投资的价值变化</string>
+    <string name="app_hub_goals">目标</string>
+    <string name="app_hub_goals_body">储蓄目标与进度</string>
+    <string name="app_hub_recurring">周期性交易</string>
+    <string name="app_hub_recurring_body">定期重复的账单和收入</string>
+    <string name="app_hub_categories">分类</string>
+    <string name="app_hub_categories_body">支出分类的名称、颜色和分组</string>
+    <string name="app_hub_payees">交易对象</string>
+    <string name="app_hub_payees_body">你付款的个人和公司</string>
+    <string name="app_hub_groups">分账群组</string>
+    <string name="app_hub_groups_body">共同支出及谁欠谁多少</string>
+    <string name="app_hub_rules">规则</string>
+    <string name="app_hub_rules_body">自动设置分类和说明</string>
+    <string name="app_hub_import">导入</string>
+    <string name="app_hub_import_body">银行对账单：CSV、OFX、QIF、CAMT</string>
+    <string name="app_hub_connections">银行连接</string>
+    <string name="app_hub_connections_body">同步账户和交易的银行</string>
+    <string name="app_hub_invoices">发票</string>
+    <string name="app_hub_invoices_body">向客户开票，跟踪应收款和应付账单</string>
+    <string name="app_accounts_hub_search">搜索交易记录</string>
+    <string name="app_email_change_title">更改邮箱地址</string>
+    <string name="app_email_change_body">管理员申请将你的账号邮箱更改为 %1$s。在你确认之前，账号将继续使用当前邮箱。</string>
+    <string name="app_email_change_review">查看</string>
+    <string name="app_email_change_later">稍后</string>
+</resources>
