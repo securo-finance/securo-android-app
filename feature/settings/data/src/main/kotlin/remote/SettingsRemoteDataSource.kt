@@ -27,6 +27,7 @@ import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.settings.repositoryapi.AccessLogPage
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
+import com.usesecuro.feature.settings.repositoryapi.map
 import com.usesecuro.feature.settings.repositoryapi.TwoFactorSetup
 import com.usesecuro.feature.settings.repositoryapi.SignedInUser
 import java.io.IOException
@@ -59,7 +60,7 @@ internal interface SettingsApi {
     @GET("api/users/me")
     suspend fun me(): UserMeDto
 
-    /** fastapi-users: sets the password; the session token stays valid. */
+    /** fastapi-users: sets the password. Securo 0.24+ ends older sessions and answers with a new token in `X-Session-Token`, which the auth interceptor takes over. */
     @PATCH("api/users/me")
     suspend fun changePassword(@Body body: PasswordDto): JsonElement
 
@@ -375,11 +376,6 @@ class SettingsRemoteDataSource @Inject constructor(
         /** As the web app asks for them. */
         const val ACCESS_LOG_PAGE_SIZE = 50
     }
-}
-
-private inline fun <T, R> SettingsResult<T>.map(transform: (T) -> R): SettingsResult<R> = when (this) {
-    is SettingsResult.Success -> SettingsResult.Success(transform(value))
-    is SettingsResult.Failure -> this
 }
 
 /** Securo answers a wrong code or password with a 400 and these details (`two_factor.py`). */

@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Al menos 8 caracteres.</string>
     <string name="feature_settings_ui_password_mismatch">Las contraseñas no coinciden.</string>
     <string name="feature_settings_ui_password_changed">Contraseña cambiada.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Contraseña cambiada. Se desactivó «Usar huella»: actívalo de nuevo para iniciar sesión con la nueva contraseña.</string>
     <string name="feature_settings_ui_section_data">Datos</string>
     <string name="feature_settings_ui_export">Exportar una copia de seguridad</string>
     <string name="feature_settings_ui_export_body">Descarga todo lo de este espacio de trabajo desde tu servidor como un archivo zip.</string>

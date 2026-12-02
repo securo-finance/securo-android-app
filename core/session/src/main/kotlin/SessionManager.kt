@@ -260,6 +260,21 @@ class SessionManager @Inject constructor(
     /** The signed-in user (the JWT `sub`), or `null` when signed out. */
     fun currentUserId(): String? = dataOwner.userId
 
+    /**
+     * Securo replaced the session (a password change ends every older one): the new token takes over
+     * only while [issuedFor] is still the session's and it is the same user's, so a late answer can't
+     * revive a session that ended or swap in another account.
+     */
+    override fun onTokenIssued(issuedFor: String, newToken: String) = runBlocking {
+        mutex.withLock {
+            val sameUser = jwtSubject(newToken)?.let { it == dataOwner.userId } == true
+            if (token != issuedFor || _state.value != SessionState.SignedIn || !sameUser) return@withLock
+            // Kept in memory even if the vault can't take it: this run of the app stays signed in.
+            runCatching { vault.sealUnlocked(newToken) }
+            token = newToken
+        }
+    }
+
     override fun onUnauthorized(token: String) {
         appScope.launch {
             mutex.withLock {

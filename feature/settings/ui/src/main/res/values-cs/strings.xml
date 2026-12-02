@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Alespoň 8 znaků.</string>
     <string name="feature_settings_ui_password_mismatch">Hesla se neshodují.</string>
     <string name="feature_settings_ui_password_changed">Heslo bylo změněno.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Heslo bylo změněno. „Použít otisk prstu“ bylo vypnuto: zapněte ho znovu pro přihlašování novým heslem.</string>
     <string name="feature_settings_ui_section_data">Data</string>
     <string name="feature_settings_ui_export">Exportovat zálohu</string>
     <string name="feature_settings_ui_export_body">Stáhnout vše z tohoto pracovního prostoru z vašeho serveru jako soubor zip.</string>

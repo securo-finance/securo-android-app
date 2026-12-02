@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Aspoň 8 znakov.</string>
     <string name="feature_settings_ui_password_mismatch">Heslá sa nezhodujú.</string>
     <string name="feature_settings_ui_password_changed">Heslo bolo zmenené.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Heslo bolo zmenené. „Použiť odtlačok prsta“ sa vyplo: zapnite ho znova na prihlasovanie novým heslom.</string>
     <string name="feature_settings_ui_section_data">Údaje</string>
     <string name="feature_settings_ui_export">Exportovať zálohu</string>
     <string name="feature_settings_ui_export_body">Stiahnuť všetko z tohto pracovného priestoru zo servera ako súbor zip.</string>

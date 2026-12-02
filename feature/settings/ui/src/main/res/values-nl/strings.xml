@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Minstens 8 tekens.</string>
     <string name="feature_settings_ui_password_mismatch">Wachtwoorden komen niet overeen.</string>
     <string name="feature_settings_ui_password_changed">Wachtwoord gewijzigd.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Wachtwoord gewijzigd. ‘Vingerafdruk gebruiken’ is uitgezet: zet het weer aan om met het nieuwe wachtwoord in te loggen.</string>
     <string name="feature_settings_ui_section_data">Gegevens</string>
     <string name="feature_settings_ui_export">Back-up exporteren</string>
     <string name="feature_settings_ui_export_body">Download alles in deze werkruimte van je server als zip-bestand.</string>
