@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Co najmniej 8 znaków.</string>
     <string name="feature_settings_ui_password_mismatch">Hasła się nie zgadzają.</string>
     <string name="feature_settings_ui_password_changed">Hasło zostało zmienione.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Hasło zostało zmienione. „Używaj odcisku palca” zostało wyłączone: włącz je ponownie, aby logować się nowym hasłem.</string>
     <string name="feature_settings_ui_section_data">Dane</string>
     <string name="feature_settings_ui_export">Eksportuj kopię zapasową</string>
     <string name="feature_settings_ui_export_body">Pobierz wszystko z tego obszaru roboczego z serwera jako plik zip.</string>

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.settings.repository
 
+import com.usesecuro.feature.settings.repositoryapi.map
 import com.usesecuro.feature.settings.repositoryapi.StoredBackup
 import com.usesecuro.feature.settings.repositoryapi.RestoreResult
 import com.usesecuro.feature.settings.repositoryapi.RestoreMode
@@ -14,6 +15,7 @@ import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.syncapi.SyncRequester
 import com.usesecuro.feature.settings.data.remote.SettingsRemoteDataSource
+import com.usesecuro.feature.settings.repositoryapi.PasswordChange
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.feature.settings.repositoryapi.TwoFactorSetup
@@ -92,8 +94,13 @@ internal class DefaultSettingsRepository @Inject constructor(
 
     override suspend fun accessLog(page: Int): SettingsResult<AccessLogPage?> = remote.accessLog(page)
 
-    override suspend fun changePassword(newPassword: CharArray): SettingsResult<Unit> =
-        remote.changePassword(newPassword)
+    override suspend fun changePassword(newPassword: CharArray): SettingsResult<PasswordChange> =
+        remote.changePassword(newPassword).map {
+            // The stored sign-in details now hold a password the server refuses.
+            val fingerprintOn = sessionManager.biometricSignInEnabled.value
+            if (fingerprintOn) sessionManager.disableBiometricSignIn()
+            PasswordChange(fingerprintTurnedOff = fingerprintOn)
+        }
 
     override suspend fun startTwoFactorSetup(): SettingsResult<TwoFactorSetup> =
         remote.startTwoFactorSetup()

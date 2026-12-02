@@ -52,6 +52,7 @@
     <string name="feature_settings_ui_password_too_short">At least 8 characters.</string>
     <string name="feature_settings_ui_password_mismatch">Passwords don\'t match.</string>
     <string name="feature_settings_ui_password_changed">Password changed.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Password changed. “Use fingerprint” was turned off: turn it on again to sign in with the new password.</string>
 
     <!-- Data -->
     <string name="feature_settings_ui_section_data">Data</string>

@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Pelo menos 8 caracteres.</string>
     <string name="feature_settings_ui_password_mismatch">As palavras-passe não coincidem.</string>
     <string name="feature_settings_ui_password_changed">Palavra-passe alterada.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Palavra-passe alterada. “Usar impressão digital” foi desativado: ative-o de novo para iniciar sessão com a nova palavra-passe.</string>
     <string name="feature_settings_ui_section_data">Dados</string>
     <string name="feature_settings_ui_export">Exportar uma cópia de segurança</string>
     <string name="feature_settings_ui_export_body">Transferir tudo o que está neste espaço de trabalho no servidor como ficheiro zip.</string>

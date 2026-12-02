@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Legalább 8 karakter.</string>
     <string name="feature_settings_ui_password_mismatch">A jelszavak nem egyeznek.</string>
     <string name="feature_settings_ui_password_changed">Jelszó módosítva.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Jelszó módosítva. Az „Ujjlenyomat használata” kikapcsolt: kapcsold be újra, hogy az új jelszóval jelentkezz be.</string>
     <string name="feature_settings_ui_section_data">Adatok</string>
     <string name="feature_settings_ui_export">Biztonsági mentés exportálása</string>
     <string name="feature_settings_ui_export_body">A munkaterület minden adatának letöltése a szerverről zip-fájlként.</string>

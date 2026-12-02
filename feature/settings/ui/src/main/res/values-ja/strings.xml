@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">8 文字以上。</string>
     <string name="feature_settings_ui_password_mismatch">パスワードが一致しません。</string>
     <string name="feature_settings_ui_password_changed">パスワードを変更しました。</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">パスワードを変更しました。「指紋を使用」はオフになりました。新しいパスワードでサインインするには、もう一度オンにしてください。</string>
     <string name="feature_settings_ui_section_data">データ</string>
     <string name="feature_settings_ui_export">バックアップをエクスポート</string>
     <string name="feature_settings_ui_export_body">このワークスペースのすべてのデータをサーバーから zip ファイルでダウンロードします。</string>

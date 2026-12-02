@@ -48,6 +48,7 @@
     <string name="feature_settings_ui_password_too_short">8 תווים לפחות.</string>
     <string name="feature_settings_ui_password_mismatch">הסיסמאות לא תואמות.</string>
     <string name="feature_settings_ui_password_changed">הסיסמה שונתה.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">הסיסמה שונתה. „שימוש בטביעת אצבע” כובה: הפעילו אותו שוב כדי להתחבר עם הסיסמה החדשה.</string>
 
     <string name="feature_settings_ui_section_data">נתונים</string>
     <string name="feature_settings_ui_export">ייצוא גיבוי</string>

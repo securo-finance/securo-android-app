@@ -400,6 +400,40 @@ class SessionManagerTest {
     }
 
     @Test
+    fun aNewTokenFromTheServerReplacesTheSessionOne() = runTest {
+        val manager = newManager()
+        manager.signIn(validToken)
+
+        manager.onTokenIssued(issuedFor = validToken, newToken = renewedToken)
+        // A call that went out with the ended token is answered 401 afterwards: the session goes on.
+        manager.onUnauthorized(validToken)
+
+        assertEquals(renewedToken, manager.currentToken())
+        assertEquals(SessionState.SignedIn, manager.state.value)
+        // Kept for the next start too.
+        val restarted = newManager()
+        restarted.restore()
+        assertEquals(renewedToken, restarted.currentToken())
+    }
+
+    @Test
+    fun aTokenForAnotherUserOrAnEndedSessionIsIgnored() = runTest {
+        val manager = newManager()
+        manager.signIn(validToken)
+
+        manager.onTokenIssued(issuedFor = validToken, newToken = otherUserToken)
+        assertEquals(validToken, manager.currentToken())
+
+        // Answered to a request made with a token that is no longer the session's.
+        manager.onTokenIssued(issuedFor = "an-older-token", newToken = renewedToken)
+        assertEquals(validToken, manager.currentToken())
+
+        manager.signOut()
+        manager.onTokenIssued(issuedFor = validToken, newToken = renewedToken)
+        assertNull(manager.currentToken())
+    }
+
+    @Test
     fun readsJwtExpiry() {
         assertEquals(EXPIRY, jwtExpiryEpochSeconds(validToken))
         assertNull(jwtExpiryEpochSeconds("not-a-jwt"))
@@ -420,6 +454,14 @@ class SessionManagerTest {
         val renewedToken: String = listOf(
             """{"alg":"HS256","typ":"JWT"}""",
             """{"sub":"user-1","exp":${EXPIRY + 60}}""",
+        ).joinToString(".") {
+            Base64.getUrlEncoder().withoutPadding().encodeToString(it.toByteArray())
+        } + ".sig"
+
+        /** Another account. */
+        val otherUserToken: String = listOf(
+            """{"alg":"HS256","typ":"JWT"}""",
+            """{"sub":"user-2","exp":$EXPIRY}""",
         ).joinToString(".") {
             Base64.getUrlEncoder().withoutPadding().encodeToString(it.toByteArray())
         } + ".sig"

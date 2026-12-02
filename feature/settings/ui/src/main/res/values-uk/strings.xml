@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Щонайменше 8 символів.</string>
     <string name="feature_settings_ui_password_mismatch">Паролі не збігаються.</string>
     <string name="feature_settings_ui_password_changed">Пароль змінено.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Пароль змінено. «Використовувати відбиток пальця» вимкнено: увімкніть його знову, щоб входити з новим паролем.</string>
     <string name="feature_settings_ui_section_data">Дані</string>
     <string name="feature_settings_ui_export">Експортувати резервну копію</string>
     <string name="feature_settings_ui_export_body">Завантажити все з цього робочого простору з вашого сервера як zip-файл.</string>
