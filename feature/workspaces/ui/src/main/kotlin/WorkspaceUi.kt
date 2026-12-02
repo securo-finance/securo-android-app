@@ -81,5 +81,7 @@ internal val WorkspaceLanguages = listOf(
     "ru",
     "el",
     "ja",
-    "hi"
+    "hi",
+    // Securo 0.24.
+    "zh-CN",
 )

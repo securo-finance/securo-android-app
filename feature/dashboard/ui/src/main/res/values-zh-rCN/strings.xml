@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_dashboard_ui_title">仪表盘</string>
+    <string name="feature_dashboard_ui_updated_now">刚刚更新</string>
+    <plurals name="feature_dashboard_ui_updated_minutes">
+        <item quantity="other">%d 分钟前更新</item>
+    </plurals>
+    <string name="feature_dashboard_ui_updated_at">更新于 %1$s</string>
+    <string name="feature_dashboard_ui_income">收入</string>
+    <string name="feature_dashboard_ui_expenses">支出</string>
+    <string name="feature_dashboard_ui_vs_last_month">较上月 %1$s</string>
+    <string name="feature_dashboard_ui_no_last_month">上月无数据可供比较</string>
+    <string name="feature_dashboard_ui_spending_by_category">分类支出</string>
+    <string name="feature_dashboard_ui_no_spending">本月暂无支出。</string>
+    <string name="feature_dashboard_ui_other">其他</string>
+    <string name="feature_dashboard_ui_total">总计</string>
+    <string name="feature_dashboard_ui_trend">近 6 个月收支</string>
+    <string name="feature_dashboard_ui_trend_note">本月数据也包含待入账和未来日期的交易。</string>
+    <string name="feature_dashboard_ui_trend_chart_hidden">近 6 个月每月的收入和支出</string>
+    <string name="feature_dashboard_ui_upcoming">本月即将发生</string>
+    <plurals name="feature_dashboard_ui_uncategorized">
+        <item quantity="other">%d 笔交易未分类</item>
+    </plurals>
+    <string name="feature_dashboard_ui_error_offline">无法连接到你的服务器，正在显示已保存的数据。</string>
+    <string name="feature_dashboard_ui_error_certificate">服务器证书不受信任。</string>
+    <string name="feature_dashboard_ui_error_server">服务器无法加载仪表盘。</string>
+    <string name="feature_dashboard_ui_budgets_title">预算分类支出</string>
+    <string name="feature_dashboard_ui_budgets_of">预算 %1$s</string>
+    <string name="feature_dashboard_ui_budgets_left">剩余 %1$s</string>
+    <string name="feature_dashboard_ui_budgets_over">超支 %1$s</string>
+    <string name="feature_dashboard_ui_budgets_used">已用 %1$s</string>
+    <plurals name="feature_dashboard_ui_budgets_over_count">
+        <item quantity="other">%d 项超支</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_budgets_warning_count">
+        <item quantity="other">%d 项接近上限</item>
+    </plurals>
+    <string name="feature_dashboard_ui_add_transaction">添加交易</string>
+    <string name="feature_dashboard_ui_view_calendar">日历</string>
+    <string name="feature_dashboard_ui_calendar_all_categories">全部分类</string>
+    <string name="feature_dashboard_ui_calendar_filters">筛选</string>
+    <string name="feature_dashboard_ui_calendar_type">类型</string>
+    <string name="feature_dashboard_ui_calendar_all_types">全部类型</string>
+    <string name="feature_dashboard_ui_calendar_category">分类</string>
+    <string name="feature_dashboard_ui_calendar_legend_expense">支出</string>
+    <string name="feature_dashboard_ui_calendar_legend_income">收入</string>
+    <string name="feature_dashboard_ui_calendar_transfers_hidden">此处不列出你的账户之间的转账。</string>
+    <string name="feature_dashboard_ui_calendar_transactions">本月</string>
+    <string name="feature_dashboard_ui_calendar_whole_month">显示整月</string>
+    <string name="feature_dashboard_ui_calendar_empty">本月暂无内容。</string>
+    <plurals name="feature_dashboard_ui_calendar_count">
+        <item quantity="other">%1$d 笔交易</item>
+    </plurals>
+    <string name="feature_dashboard_ui_open_full_screen">全屏打开</string>
+    <string name="feature_dashboard_ui_chart_empty">本月暂无数据。</string>
+    <string name="feature_dashboard_ui_chart_pick_slice">点按扇区查看对应交易。</string>
+    <string name="feature_dashboard_ui_chart_slice_none">此设备上暂无其对应的交易。</string>
+    <plurals name="feature_dashboard_ui_chart_slice_count">
+        <item quantity="other">%1$d 笔交易</item>
+    </plurals>
+    <string name="feature_dashboard_ui_summary">汇总</string>
+    <string name="feature_dashboard_ui_total_balance">总余额</string>
+    <string name="feature_dashboard_ui_savings_rate">储蓄率</string>
+    <string name="feature_dashboard_ui_by_currency">按币种：%1$s</string>
+    <string name="feature_dashboard_ui_net_owed_to_you">含应收分账 %2$s 后净额 %1$s</string>
+    <string name="feature_dashboard_ui_net_you_owe">净额 %1$s，你欠他人 %2$s</string>
+    <string name="feature_dashboard_ui_assets">资产</string>
+    <string name="feature_dashboard_ui_spend_projection">按当前节奏，月底预计支出 %1$s</string>
+    <string name="feature_dashboard_ui_this_month">回到本月</string>
+    <string name="feature_dashboard_ui_select_all">全选</string>
+    <string name="feature_dashboard_ui_delete">删除</string>
+    <string name="feature_dashboard_ui_delete_body">转账会连同另一端一起删除，交易会连同其费用一起删除。同一系列的其他分期会保留。</string>
+    <plurals name="feature_dashboard_ui_selected">
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_delete_title">
+        <item quantity="other">删除 %1$d 笔交易？</item>
+    </plurals>
+    <plurals name="feature_dashboard_ui_deleted">
+        <item quantity="other">已删除 %1$d 笔交易</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cash">现金</string>
+    <string name="feature_dashboard_ui_investments">投资</string>
+    <string name="feature_dashboard_ui_set_category">设置分类</string>
+    <string name="feature_dashboard_ui_category_search">搜索分类</string>
+    <string name="feature_dashboard_ui_category_none">暂无分类</string>
+    <string name="feature_dashboard_ui_categorize_skipped">无法在此为该交易设置分类。</string>
+</resources>
