@@ -73,4 +73,18 @@
     <string name="feature_workspaces_ui_document_ai_saved">已保存。</string>
     <string name="feature_workspaces_ui_document_ai_error">无法保存，请重试。</string>
     <string name="feature_workspaces_ui_document_ai_load_error">无法加载设置。</string>
+    <string name="feature_workspaces_ui_suspended_notice">此工作区已被暂停。你可以查看和导出其中的所有内容，但无法进行任何更改。</string>
+    <string name="feature_workspaces_ui_suspended">已暂停</string>
+    <string name="feature_workspaces_ui_invitation_hint">此邀请仅限该地址使用。对方接受后即可加入。</string>
+    <string name="feature_workspaces_ui_send_invitation">发送邀请</string>
+    <string name="feature_workspaces_ui_invitation_sent">已向 %1$s 发送邀请</string>
+    <string name="feature_workspaces_ui_invitation_link_title">邀请链接</string>
+    <string name="feature_workspaces_ui_invitation_link_body">此服务器无法发送邮件。请自行将此链接发给 %1$s：链接只能使用一次，7 天后过期。</string>
+    <string name="feature_workspaces_ui_invitation_copy">复制链接</string>
+    <string name="feature_workspaces_ui_invitation_share">分享</string>
+    <string name="feature_workspaces_ui_invitations_title">待处理的邀请</string>
+    <string name="feature_workspaces_ui_invitation_expires">%1$s 过期</string>
+    <string name="feature_workspaces_ui_invitation_revoke">撤销邀请</string>
+    <string name="feature_workspaces_ui_invitation_revoked">邀请已撤销</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">链接将失效。你之后可以再次邀请 %1$s。</string>
 </resources>

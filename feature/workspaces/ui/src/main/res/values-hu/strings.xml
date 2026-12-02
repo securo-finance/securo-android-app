@@ -73,6 +73,18 @@
     <string name="feature_workspaces_ui_document_ai_saved">Mentve.</string>
     <string name="feature_workspaces_ui_document_ai_error">A mentés nem sikerült. Próbáld újra.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">A beállítások betöltése nem sikerült.</string>
+    <string name="feature_workspaces_ui_invitation_hint">A meghívó csak erre a címre szól. A személy akkor csatlakozik, amikor elfogadja.</string>
+    <string name="feature_workspaces_ui_send_invitation">Meghívó küldése</string>
+    <string name="feature_workspaces_ui_invitation_sent">Meghívó elküldve ide: %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Meghívó link</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Ez a szerver nem tud e-mailt küldeni. Küldd el ezt a linket te magad ide: %1$s. Egyszer használható, és 7 nap múlva lejár.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Link másolása</string>
+    <string name="feature_workspaces_ui_invitation_share">Megosztás</string>
+    <string name="feature_workspaces_ui_invitations_title">Függő meghívók</string>
+    <string name="feature_workspaces_ui_invitation_expires">Lejár: %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Meghívó visszavonása</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Meghívó visszavonva</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">A hivatkozás megszűnik működni. %1$s később újra meghívható.</string>
     <string name="feature_workspaces_ui_suspended_notice">Ez a munkaterület fel van függesztve. Mindent olvashat és exportálhat, de semmi sem módosítható.</string>
     <string name="feature_workspaces_ui_suspended">Felfüggesztve</string>
 </resources>

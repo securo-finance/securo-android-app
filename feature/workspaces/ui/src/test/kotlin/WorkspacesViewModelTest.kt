@@ -79,7 +79,9 @@ class WorkspacesViewModelTest {
     }
 
     @Test
-    fun invitingAMemberListsIt() = runTest {
+    fun onAnOlderServerInvitingAMemberListsIt() = runTest {
+        // Before Securo 0.24 an existing account is added at once; 0.24 sends an invitation.
+        repository.invitationsSupported = false
         val viewModel = WorkspaceSettingsViewModel("w1", repository)
         viewModel.invite("alex@example.com", WorkspaceRole.EDITOR)
         assertTrue(viewModel.uiState.value.members.any { it.email == "alex@example.com" })

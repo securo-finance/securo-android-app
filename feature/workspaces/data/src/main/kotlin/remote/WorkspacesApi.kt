@@ -31,8 +31,19 @@ internal interface WorkspacesApi {
     @GET("api/workspaces/{id}/members")
     suspend fun members(@Path("id") id: String): List<MemberDto>
 
+    /** Before Securo 0.24: adds an existing account at once. 0.24 replaced it with invitations. */
     @POST("api/workspaces/{id}/members")
     suspend fun invite(@Path("id") id: String, @Body body: InviteDto): MemberDto
+
+    /** Securo 0.24 `workspaces.py`: invites [InviteDto.email]; they join when they accept it. */
+    @POST("api/workspaces/{id}/invitations")
+    suspend fun createInvitation(@Path("id") id: String, @Body body: InviteDto): InvitationDto
+
+    @GET("api/workspaces/{id}/invitations")
+    suspend fun invitations(@Path("id") id: String): List<InvitationDto>
+
+    @DELETE("api/workspaces/{id}/invitations/{invitationId}")
+    suspend fun revokeInvitation(@Path("id") id: String, @Path("invitationId") invitationId: String): Response<Unit>
 
     @PATCH("api/workspaces/{id}/members/{userId}")
     suspend fun changeRole(@Path("id") id: String, @Path("userId") userId: String, @Body body: RoleDto): MemberDto
@@ -94,6 +105,17 @@ data class MemberDto(
 
 @Serializable
 internal data class InviteDto(val email: String, val role: String)
+
+/** `InvitationRead` (Securo 0.24): a pending invitation, as the workspace's owner sees it. */
+@Serializable
+data class InvitationDto(
+    val id: String,
+    val email: String,
+    val role: String,
+    @SerialName("expires_at") val expiresAt: String? = null,
+    /** Only when the server can't send email: the owner passes it on. */
+    val link: String? = null,
+)
 
 @Serializable
 internal data class RoleDto(val role: String)

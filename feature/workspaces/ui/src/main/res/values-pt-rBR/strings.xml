@@ -73,6 +73,18 @@
     <string name="feature_workspaces_ui_document_ai_saved">Salvo.</string>
     <string name="feature_workspaces_ui_document_ai_error">Não foi possível salvar. Tente novamente.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Não foi possível carregar as configurações.</string>
+    <string name="feature_workspaces_ui_invitation_hint">O convite vale só para este endereço. A pessoa entra depois de aceitar.</string>
+    <string name="feature_workspaces_ui_send_invitation">Enviar convite</string>
+    <string name="feature_workspaces_ui_invitation_sent">Convite enviado para %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Link do convite</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Este servidor não envia e-mail. Mande este link para %1$s: ele vale uma vez e expira em 7 dias.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Copiar link</string>
+    <string name="feature_workspaces_ui_invitation_share">Compartilhar</string>
+    <string name="feature_workspaces_ui_invitations_title">Convites pendentes</string>
+    <string name="feature_workspaces_ui_invitation_expires">Expira em %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Cancelar convite</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Convite cancelado</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">O link deixa de funcionar. Você pode convidar %1$s de novo depois.</string>
     <string name="feature_workspaces_ui_suspended_notice">Este espaço de trabalho está suspenso. Você pode ler e exportar tudo, mas nada pode ser alterado.</string>
     <string name="feature_workspaces_ui_suspended">Suspenso</string>
 </resources>

@@ -24,7 +24,9 @@ import com.usesecuro.core.testing.datastore.FakeServerConfigDataSource
 import com.usesecuro.core.testing.security.InMemoryVaultKeyProvider
 import com.usesecuro.core.testing.sync.FakeSyncStatus
 import com.usesecuro.feature.workspaces.data.remote.WorkspacesRemoteDataSource
+import com.usesecuro.feature.workspaces.repositoryapi.InviteResult
 import com.usesecuro.feature.workspaces.repositoryapi.Workspace
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceRole
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspacesError
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspacesResult
 import okhttp3.OkHttpClient
@@ -98,6 +100,54 @@ class OfflineFirstWorkspacesRepositoryTest {
         sessionManager.signIn(TOKEN)
         sessionManager.rememberDefaultWorkspace("personal")
         sessionManager.switchWorkspace(workspace)
+    }
+
+    @Test
+    fun securo024InvitesInsteadOfAdding() = runTest {
+        signInTo("family")
+        securo.invitationLink = "https://securo.example/invite/abc"
+
+        val result = repository.invite("family", " ana@example.com ", WorkspaceRole.EDITOR)
+
+        val invited = (result as WorkspacesResult.Success).value as InviteResult.Invited
+        assertEquals("ana@example.com", invited.invitation.email)
+        assertEquals("https://securo.example/invite/abc", invited.invitation.link)
+        assertEquals(1_796_724_000_000L, invited.invitation.expiresAtEpochMillis)
+        assertEquals("""{"email":"ana@example.com","role":"editor"}""", securo.requests.last().body?.utf8())
+        assertTrue(securo.requests.none { it.url.encodedPath.endsWith("/members") })
+    }
+
+    @Test
+    fun anOlderServerAddsTheMemberAsBefore() = runTest {
+        signInTo("family")
+        securo.hasInvitations = false
+
+        val result = repository.invite("family", "ana@example.com", WorkspaceRole.EDITOR)
+
+        assertEquals(WorkspacesResult.Success(InviteResult.Added), result)
+        assertEquals("/api/workspaces/family/members", securo.requests.last().url.encodedPath)
+        assertEquals(WorkspacesResult.Success(null), repository.invitations("family"))
+    }
+
+    @Test
+    fun aMissingWorkspaceIsNotTakenForAnOlderServer() = runTest {
+        signInTo("family")
+
+        val result = repository.invite("gone", "ana@example.com", WorkspaceRole.EDITOR)
+
+        assertEquals(WorkspacesError.NOT_FOUND, (result as WorkspacesResult.Failure).error)
+        assertEquals("Workspace not found", result.message)
+        assertTrue(securo.requests.none { it.url.encodedPath.endsWith("/members") })
+    }
+
+    @Test
+    fun pendingInvitationsAreListed() = runTest {
+        signInTo("family")
+
+        val invitations = (repository.invitations("family") as WorkspacesResult.Success).value
+
+        assertEquals(listOf("ana@example.com"), invitations?.map { it.email })
+        assertNull(invitations?.single()?.link)
     }
 
     @Test
@@ -275,11 +325,32 @@ class OfflineFirstWorkspacesRepositoryTest {
     private class FakeSecuro : Dispatcher() {
         var members = listOf("personal", "family")
         var listFails = false
+
+        /** Securo 0.24 has invitations; an older server adds members directly. */
+        var hasInvitations = true
+
+        /** `null`: the server emails invitations. */
+        var invitationLink: String? = null
         val requests = CopyOnWriteArrayList<RecordedRequest>()
 
         override fun dispatch(request: RecordedRequest): MockResponse {
             requests += request
-            return when (request.url.encodedPath) {
+            val path = request.url.encodedPath
+            if (path == "/api/workspaces/gone/invitations") return MockResponse(code = 404, body = """{"detail":"Workspace not found"}""")
+            if (path.endsWith("/invitations")) {
+                if (!hasInvitations) return MockResponse(code = 404, body = """{"detail":"Not Found"}""")
+                val link = invitationLink?.let { "\"$it\"" } ?: "null"
+                val invitation = """{"id":"inv-1","email":"ana@example.com","role":"editor","created_at":"2026-12-01T10:00:00Z","expires_at":"2026-12-08T10:00:00Z","link":$link}"""
+                return if (request.method == "POST") MockResponse(code = 201, body = invitation) else MockResponse(body = "[$invitation]")
+            }
+            if (path.endsWith("/members") && request.method == "POST") {
+                return if (hasInvitations) {
+                    MockResponse(code = 405, body = """{"detail":"Method Not Allowed"}""")
+                } else {
+                    MockResponse(code = 201, body = """{"user_id":"u2","email":"ana@example.com","role":"editor"}""")
+                }
+            }
+            return when (path) {
                 "/api/workspaces" -> if (listFails) {
                     MockResponse(code = 500)
                 } else {

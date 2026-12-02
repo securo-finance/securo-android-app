@@ -2,6 +2,8 @@ package com.usesecuro.feature.workspaces.testing
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import com.usesecuro.feature.workspaces.repositoryapi.InviteResult
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceInvitation
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceKind
 import com.usesecuro.feature.workspaces.repositoryapi.ActiveWorkspace
 import com.usesecuro.feature.workspaces.repositoryapi.Workspace
@@ -51,8 +53,30 @@ class FakeWorkspacesRepository(
 
     override suspend fun members(id: String) = answer { members.getOrPut(id) { mutableListOf(member("u1", "demo@securo.app", WorkspaceRole.OWNER, isMe = true)) }.toList() }
 
+    /** `false`: a server before Securo 0.24, which adds accounts at once. */
+    var invitationsSupported = true
+
+    /** The link an invitation comes back with; `null` when the server emails it. */
+    var invitationLink: String? = null
+    val invitations = mutableMapOf<String, MutableList<WorkspaceInvitation>>()
+
     override suspend fun invite(id: String, email: String, role: WorkspaceRole) = answer {
-        members.getOrPut(id) { mutableListOf() }.add(member("u${email.length}", email, role))
+        if (invitationsSupported) {
+            val invitation = WorkspaceInvitation("i${email.length}", email, role, expiresAtEpochMillis = null, link = invitationLink)
+            invitations.getOrPut(id) { mutableListOf() }.add(invitation)
+            InviteResult.Invited(invitation)
+        } else {
+            members.getOrPut(id) { mutableListOf() }.add(member("u${email.length}", email, role))
+            InviteResult.Added
+        }
+    }
+
+    override suspend fun invitations(id: String) = answer {
+        invitations.getOrPut(id) { mutableListOf() }.toList().takeIf { invitationsSupported }
+    }
+
+    override suspend fun revokeInvitation(id: String, invitationId: String) = answer {
+        invitations[id]?.removeAll { it.id == invitationId }
         Unit
     }
 

@@ -73,6 +73,18 @@
     <string name="feature_workspaces_ui_document_ai_saved">Zapisano.</string>
     <string name="feature_workspaces_ui_document_ai_error">Nie udało się zapisać. Spróbuj ponownie.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Nie udało się wczytać ustawień.</string>
+    <string name="feature_workspaces_ui_invitation_hint">Zaproszenie dotyczy tylko tego adresu. Osoba dołączy po jego zaakceptowaniu.</string>
+    <string name="feature_workspaces_ui_send_invitation">Wyślij zaproszenie</string>
+    <string name="feature_workspaces_ui_invitation_sent">Zaproszenie wysłane do %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Link z zaproszeniem</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Ten serwer nie może wysyłać e-maili. Przekaż ten link do %1$s samodzielnie: działa raz i wygasa za 7 dni.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Kopiuj link</string>
+    <string name="feature_workspaces_ui_invitation_share">Udostępnij</string>
+    <string name="feature_workspaces_ui_invitations_title">Oczekujące zaproszenia</string>
+    <string name="feature_workspaces_ui_invitation_expires">Wygasa %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Wycofaj zaproszenie</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Zaproszenie wycofane</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">Link przestanie działać. Możesz później ponownie zaprosić %1$s.</string>
     <string name="feature_workspaces_ui_suspended_notice">Ta przestrzeń robocza jest zawieszona. Możesz wszystko czytać i eksportować, ale niczego nie można zmienić.</string>
     <string name="feature_workspaces_ui_suspended">Zawieszona</string>
 </resources>

@@ -73,6 +73,18 @@
     <string name="feature_workspaces_ui_document_ai_saved">Opgeslagen.</string>
     <string name="feature_workspaces_ui_document_ai_error">Opslaan mislukt. Probeer het opnieuw.</string>
     <string name="feature_workspaces_ui_document_ai_load_error">Kan de instellingen niet laden.</string>
+    <string name="feature_workspaces_ui_invitation_hint">De uitnodiging geldt alleen voor dit adres. De persoon doet mee zodra die de uitnodiging accepteert.</string>
+    <string name="feature_workspaces_ui_send_invitation">Uitnodiging versturen</string>
+    <string name="feature_workspaces_ui_invitation_sent">Uitnodiging verstuurd naar %1$s</string>
+    <string name="feature_workspaces_ui_invitation_link_title">Uitnodigingslink</string>
+    <string name="feature_workspaces_ui_invitation_link_body">Deze server kan geen e-mail versturen. Stuur deze link zelf naar %1$s: hij werkt één keer en verloopt over 7 dagen.</string>
+    <string name="feature_workspaces_ui_invitation_copy">Link kopiëren</string>
+    <string name="feature_workspaces_ui_invitation_share">Delen</string>
+    <string name="feature_workspaces_ui_invitations_title">Openstaande uitnodigingen</string>
+    <string name="feature_workspaces_ui_invitation_expires">Verloopt op %1$s</string>
+    <string name="feature_workspaces_ui_invitation_revoke">Uitnodiging intrekken</string>
+    <string name="feature_workspaces_ui_invitation_revoked">Uitnodiging ingetrokken</string>
+    <string name="feature_workspaces_ui_invitation_revoke_body">De link werkt dan niet meer. Je kunt %1$s later opnieuw uitnodigen.</string>
     <string name="feature_workspaces_ui_suspended_notice">Deze werkruimte is opgeschort. Je kunt alles lezen en exporteren, maar niets wijzigen.</string>
     <string name="feature_workspaces_ui_suspended">Opgeschort</string>
 </resources>
