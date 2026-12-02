@@ -12,7 +12,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import com.usesecuro.core.designsystem.component.listSidePadding
 import com.usesecuro.core.designsystem.component.listColumns
-import com.usesecuro.core.designsystem.component.listColumnGap
 import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -44,6 +43,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -310,13 +310,14 @@ internal fun TransactionsScreen(
                         gridState,
                         presentation?.days?.firstOrNull()?.transactions?.firstOrNull()?.id
                     )
-                    // Each day's heading across the width, its transactions under it in one column,
-                    // or two on wide windows.
+                    // Each day's heading across the width, its transactions under it: rows in one
+                    // column on phones, square-like tiles in as many columns as fit on wide windows.
                     BoxWithConstraints(Modifier.fillMaxSize()) {
-                        val columns = dims.listColumns(maxWidth)
-                        val side = dims.listSidePadding(maxWidth, columns)
+                        val tiles = dims.listColumns(maxWidth) > 1
+                        val side = if (tiles) dims.spacing.l else dims.listSidePadding(maxWidth, columns = 1)
+                        val gap = if (tiles) dims.spacing.m else 0.dp
                         LazyVerticalGrid(
-                            columns = GridCells.Fixed(columns),
+                            columns = if (tiles) GridCells.Adaptive(dims.layout.tileMinWidth) else GridCells.Fixed(1),
                             modifier = Modifier.fillMaxSize(),
                             state = gridState,
                             contentPadding = PaddingValues(
@@ -324,7 +325,8 @@ internal fun TransactionsScreen(
                                 end = side,
                                 bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
                             ),
-                            horizontalArrangement = Arrangement.spacedBy(dims.listColumnGap(columns)),
+                            horizontalArrangement = Arrangement.spacedBy(gap),
+                            verticalArrangement = Arrangement.spacedBy(gap),
                         ) {
                             when {
                                 presentation == null -> fullLineItem(key = TransactionsScreenKeys.LOADING.key) {
@@ -368,26 +370,29 @@ internal fun TransactionsScreen(
                                         items(day.transactions, key = { it.id }) { transaction ->
                                             val selected =
                                                 selecting && transaction.id in uiState.selection.selected
-                                            TransactionRow(
+                                            val onClick = {
+                                                when {
+                                                    !selecting -> onOpenEditor(TransactionEditorKey(transactionId = transaction.id))
+                                                    !transaction.isShared -> selection.onToggle(transaction)
+                                                }
+                                            }
+                                            val onLongClick = { selection.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared }
+                                            if (tiles) {
+                                                TransactionTile(
+                                                    transaction = transaction,
+                                                    onClick = onClick,
+                                                    onDiscard = { onDiscard(transaction.id) },
+                                                    selecting = selecting,
+                                                    selected = selected,
+                                                    onLongClick = onLongClick,
+                                                )
+                                            } else TransactionRow(
                                                 transaction = transaction,
-                                                onClick = {
-                                                    when {
-                                                        !selecting -> onOpenEditor(
-                                                            TransactionEditorKey(
-                                                                transactionId = transaction.id
-                                                            )
-                                                        )
-
-                                                        !transaction.isShared -> selection.onToggle(
-                                                            transaction
-                                                        )
-                                                    }
-                                                },
+                                                onClick = onClick,
                                                 onDiscard = { onDiscard(transaction.id) },
                                                 selecting = selecting,
                                                 selected = selected,
-                                                onLongClick = { selection.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared },
-                                                asCard = columns > 1,
+                                                onLongClick = onLongClick,
                                             )
                                         }
                                     }

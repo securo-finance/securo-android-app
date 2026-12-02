@@ -57,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
@@ -398,11 +399,10 @@ internal fun TransactionRow(
     selecting: Boolean = false,
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
-    asCard: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
-    ListItemContainer(asCard) {
+    ListItemContainer(asCard = false) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -427,7 +427,7 @@ internal fun TransactionRow(
             } else {
                 CategoryAvatar(
                     icon = transaction.categoryIcon,
-                    color = transaction.categoryColor ?: "#94A3B8",
+                    color = transaction.categoryColor ?: UNCATEGORIZED_COLOR,
                 )
             }
             Column(
@@ -469,13 +469,10 @@ internal fun TransactionRow(
             }
         }
         SyncNote(transaction, onDiscard)
-        // A card needs no divider.
-        if (!asCard) {
-            HorizontalDivider(
-                Modifier.padding(start = dims.layout.dividerInset),
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-            )
-        }
+        HorizontalDivider(
+            Modifier.padding(start = dims.layout.dividerInset),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        )
     }
 }
 
@@ -585,19 +582,21 @@ internal fun Badges(transaction: Transaction) {
     }
 }
 
+/** Waiting to sync, or refused by Securo with Discard; [inset] lines it up with a row's text. */
 @Composable
-internal fun SyncNote(transaction: Transaction, onDiscard: () -> Unit) {
+internal fun SyncNote(transaction: Transaction, onDiscard: () -> Unit, inset: Boolean = true) {
     val dims = MaterialTheme.dims
+    val start = if (inset) dims.spacing.huge else 0.dp
     when (transaction.syncState) {
         SyncState.PENDING_CREATE, SyncState.PENDING_UPDATE -> Text(
             stringResource(R.string.feature_transactions_ui_waiting_sync),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = dims.spacing.huge, bottom = dims.spacing.xsPlus),
+            modifier = Modifier.padding(start = start, bottom = dims.spacing.xsPlus),
         )
 
         SyncState.CONFLICT -> Row(
-            Modifier.padding(start = dims.spacing.huge, end = dims.spacing.s),
+            Modifier.padding(start = start, end = if (inset) dims.spacing.s else 0.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -681,4 +680,4 @@ internal val TransactionsError.messageRes: Int
     }
 
 /** "Uncategorized" in the category filter: a neutral grey (slate 400), like an unknown category. */
-private const val UNCATEGORIZED_COLOR = "#94A3B8"
+internal const val UNCATEGORIZED_COLOR = "#94A3B8"

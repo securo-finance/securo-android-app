@@ -213,6 +213,8 @@ data class LayoutSizes(
     val twoColumnMinWidth: Dp = 840.dp,
     /** The widest two columns of cards get. */
     val twoColumnMaxWidth: Dp = 1200.dp,
+    /** Square-like tiles in a grid (Transactions on wide windows): as many columns as fit at this width. */
+    val tileMinWidth: Dp = 200.dp,
     val tabEdgePadding: Dp = 8.dp,
     /** A text filter in a top bar (Reports' accounts): long names ellipsize instead of crowding the title. */
     val topBarFilterMaxWidth: Dp = 180.dp,
