@@ -328,6 +328,7 @@ internal fun AccountantExport(
 @ReadOnlyComposable
 internal fun messageText(message: SettingsMessage): String = when (message) {
     SettingsMessage.PasswordChanged -> stringResource(R.string.feature_settings_ui_password_changed)
+    SettingsMessage.PasswordChangedFingerprintOff -> stringResource(R.string.feature_settings_ui_password_changed_fingerprint_off)
     SettingsMessage.BackupExported -> stringResource(R.string.feature_settings_ui_export_done)
     SettingsMessage.AccountantExported -> stringResource(R.string.feature_settings_ui_accountant_done)
     SettingsMessage.CacheCleared -> stringResource(R.string.feature_settings_ui_clear_cache_done)

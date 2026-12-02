@@ -1,5 +1,10 @@
 package com.usesecuro.feature.assets.ui.performance
 
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import com.usesecuro.core.ui.form.SegmentedLabel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,6 +63,7 @@ internal fun PerformanceRoute(onCompare: () -> Unit, modifier: Modifier = Modifi
         uiState = uiState,
         actions = PerformanceActions(
             onPeriod = viewModel::selectPeriod,
+            onMethod = viewModel::selectMethod,
             onRemove = viewModel::removeBenchmark,
             onCompare = onCompare,
             onRetry = viewModel::load,
@@ -68,6 +74,7 @@ internal fun PerformanceRoute(onCompare: () -> Unit, modifier: Modifier = Modifi
 
 internal data class PerformanceActions(
     val onPeriod: (PerformancePeriod) -> Unit = {},
+    val onMethod: (PerformanceMethod) -> Unit = {},
     val onRemove: (String) -> Unit = {},
     /** Opens the Compare screen. */
     val onCompare: () -> Unit = {},
@@ -101,6 +108,7 @@ internal fun PerformancePane(uiState: PerformanceUiState, actions: PerformanceAc
                     )
                 }
             }
+            if (uiState.methodsSupported) MethodChoice(uiState.method, actions.onMethod)
             when {
                 uiState.isLoading -> ShimmerLines(Modifier.fillMaxWidth(), lines = 4)
                 uiState.error != null -> ErrorState(stringResource(uiState.error.messageRes), onRetry = actions.onRetry)
@@ -108,7 +116,42 @@ internal fun PerformancePane(uiState: PerformanceUiState, actions: PerformanceAc
                 else -> Results(uiState, palette, actions)
             }
             Text(stringResource(R.string.feature_assets_ui_performance_methodology), style = MaterialTheme.typography.titleSmall)
-            Note(R.string.feature_assets_ui_performance_methodology_body)
+            Note(
+                if (uiState.method == PerformanceMethod.MONEY_WEIGHTED) {
+                    R.string.feature_assets_ui_performance_mwr_body
+                } else {
+                    R.string.feature_assets_ui_performance_methodology_body
+                },
+            )
+        }
+    }
+}
+
+/** Securo 0.24: time-weighted or money-weighted, as on the web. */
+@Composable
+private fun MethodChoice(method: PerformanceMethod, onMethod: (PerformanceMethod) -> Unit) {
+    val dims = MaterialTheme.dims
+    Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+        Text(
+            stringResource(R.string.feature_assets_ui_performance_method),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            PerformanceMethod.entries.forEachIndexed { index, option ->
+                SegmentedButton(
+                    selected = method == option,
+                    onClick = { onMethod(option) },
+                    shape = SegmentedButtonDefaults.itemShape(index, PerformanceMethod.entries.size),
+                    icon = {},
+                ) {
+                    SegmentedLabel(
+                        stringResource(
+                            if (option == PerformanceMethod.TIME_WEIGHTED) R.string.feature_assets_ui_performance_twr else R.string.feature_assets_ui_performance_mwr,
+                        ),
+                    )
+                }
+            }
         }
     }
 }

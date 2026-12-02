@@ -1,5 +1,6 @@
 package com.usesecuro.feature.settings.testing
 
+import com.usesecuro.feature.settings.repositoryapi.PasswordChange
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.StoredBackup
 import com.usesecuro.feature.settings.repositoryapi.RestoreResult
@@ -27,7 +28,7 @@ class FakeSettingsRepository : SettingsRepository {
 
     var nextUserResult: SettingsResult<SignedInUser> =
         SettingsResult.Success(SignedInUser("alex@example.com", false))
-    var nextPasswordResult: SettingsResult<Unit> = SettingsResult.Success(Unit)
+    var nextPasswordResult: SettingsResult<PasswordChange> = SettingsResult.Success(PasswordChange(fingerprintTurnedOff = false))
     var nextExportResult: SettingsResult<Unit> = SettingsResult.Success(Unit)
 
     val changedPasswords = mutableListOf<String>()
@@ -131,7 +132,7 @@ class FakeSettingsRepository : SettingsRepository {
         return nextTwoFactorResult
     }
 
-    override suspend fun changePassword(newPassword: CharArray): SettingsResult<Unit> {
+    override suspend fun changePassword(newPassword: CharArray): SettingsResult<PasswordChange> {
         changedPasswords += String(newPassword)
         return nextPasswordResult
     }

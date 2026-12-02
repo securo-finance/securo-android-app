@@ -270,4 +270,12 @@
     <string name="feature_assets_ui_performance_from">depuis le %1$s</string>
     <string name="feature_assets_ui_performance_methodology">Comment les rendements sont calculés</string>
     <string name="feature_assets_ui_performance_methodology_body">Rendement brut pondéré dans le temps : la variation de chaque période, hors apports et retraits, capitalisée. Les apports et retraits ne comptent jamais comme un gain ou une perte.</string>
+    <string name="feature_assets_ui_performance_method">Méthode de calcul</string>
+    <string name="feature_assets_ui_performance_twr">Pondéré dans le temps</string>
+    <string name="feature_assets_ui_performance_mwr">Pondéré par les capitaux</string>
+    <string name="feature_assets_ui_performance_mwr_body">Rendement brut pondéré par les capitaux (TRI) : le taux unique auquel ce que vous déteniez, plus vos apports et moins vos retraits, atteint la valeur actuelle des placements, capitalisé sur la durée où votre argent était investi. Contrairement au rendement pondéré dans le temps, le moment compte : un apport avant une hausse l\'augmente, un apport avant une baisse le réduit. Chaque indice est mesuré de la même façon, comme si les mêmes montants y étaient entrés ou en étaient sortis les mêmes jours.</string>
+    <string name="feature_assets_ui_chart_period">Période du graphique</string>
+    <string name="feature_assets_ui_range_all">Tout</string>
+    <string name="feature_assets_ui_chart_invested">Investi net</string>
+    <string name="feature_assets_ui_chart_invested_body">Argent net investi : achats et frais moins le produit des ventes, au taux de change de chaque jour</string>
 </resources>

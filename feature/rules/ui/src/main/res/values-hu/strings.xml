@@ -382,4 +382,9 @@
         <item quantity="one">%1$d átvezetés-pár létrehozva</item>
         <item quantity="other">%1$d átvezetés-pár létrehozva</item>
     </plurals>
+    <string name="feature_rules_ui_payees_hidden">A más szabályokban már használt partnerek rejtve vannak.</string>
+    <string name="feature_rules_ui_payees_all_assigned">Minden partner szerepel már más szabályokban.</string>
+    <string name="feature_rules_ui_payees_showing_all">A más szabályokban már használt partnerek is megjelennek.</string>
+    <string name="feature_rules_ui_payees_show_all">Összes megjelenítése</string>
+    <string name="feature_rules_ui_payees_hide_assigned">Hozzárendeltek elrejtése</string>
 </resources>

@@ -16,6 +16,8 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     // Account and category names for rows, filters and the form.
     implementation(projects.feature.accounts.repositoryApi)
+    // Securo collections, to show which ones a transaction's account is in (0.24).
+    implementation(projects.feature.reports.repositoryApi)
     implementation(projects.feature.categories.repositoryApi)
     // "Make recurring" and the linked-rule notice.
     implementation(projects.feature.recurring.repositoryApi)
@@ -42,6 +44,7 @@ dependencies {
     testImplementation(projects.feature.groups.testing)
     testImplementation(projects.feature.settings.testing)
     testImplementation(projects.feature.rules.testing)
+    testImplementation(projects.feature.reports.testing)
 
     screenshotTestImplementation(libs.screenshot.validation.api)
     screenshotTestImplementation(libs.androidx.compose.ui.tooling)

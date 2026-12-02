@@ -17,6 +17,12 @@ interface SessionTokenProvider {
     /** The server rejected [token]; the session ends unless a newer token replaced it already. */
     fun onUnauthorized(token: String)
 
+    /**
+     * The server answered a request made with [issuedFor] with a new session token (Securo 0.24 sends
+     * one in `X-Session-Token` when the password changes: it ends every older session, this one too).
+     */
+    fun onTokenIssued(issuedFor: String, newToken: String) = Unit
+
     /** The workspace data calls address (`X-Workspace-Id`); `null` lets the server use the default one. */
     fun currentWorkspaceId(): String? = null
 
@@ -57,7 +63,11 @@ internal class AuthInterceptor(
             ?: renewedToken(chain, rejected = null)
             ?: return chain.proceed(chain.request())
         val response = chain.proceed(chain.request().authorized(token))
-        if (response.code != HTTP_UNAUTHORIZED) return response
+        if (response.code != HTTP_UNAUTHORIZED) {
+            // Taken before anything else reads the response, so no later call goes out with the ended token.
+            response.header(SESSION_TOKEN_HEADER)?.takeIf { it.isNotBlank() }?.let { tokenProvider.onTokenIssued(token, it) }
+            return response
+        }
         tokenProvider.onUnauthorized(token)
         val renewed = renewedToken(chain, rejected = token) ?: return response
         response.close()
@@ -87,6 +97,7 @@ internal class AuthInterceptor(
     private companion object {
         const val HTTP_UNAUTHORIZED = 401
         const val WORKSPACE_HEADER = "X-Workspace-Id"
+        const val SESSION_TOKEN_HEADER = "X-Session-Token"
         val SIGN_IN_PATHS = listOf(
             "/api/auth/login",
             "/api/auth/2fa/verify",

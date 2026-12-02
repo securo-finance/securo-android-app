@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.testing
 
+import com.usesecuro.feature.assets.repositoryapi.ArchivedHoldings
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
 import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
 import com.usesecuro.feature.assets.repositoryapi.Benchmark
@@ -98,9 +101,30 @@ class FakeAssetsRepository : AssetsRepository {
     val performanceRequests = mutableListOf<Pair<PerformancePeriod, List<Benchmark>>>()
     var benchmarkMatches: List<Benchmark> = emptyList()
 
-    override suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?> {
+    /** The method of each performance request. */
+    val performanceMethods = mutableListOf<PerformanceMethod>()
+
+    override suspend fun performance(
+        period: PerformancePeriod,
+        benchmarks: List<Benchmark>,
+        method: PerformanceMethod,
+    ): AssetsResult<PortfolioPerformance?> {
         performanceRequests += period to benchmarks
+        performanceMethods += method
         return nextPerformance
+    }
+
+    /** `null`: a server before 0.24. */
+    var invested: List<InvestedPoint>? = emptyList()
+    var archived: ArchivedHoldings? = ArchivedHoldings(0, emptyMap(), 0)
+    val assetOrders = mutableListOf<List<String>>()
+
+    override suspend fun portfolioInvested(): AssetsResult<List<InvestedPoint>?> = AssetsResult.Success(invested)
+
+    override suspend fun archivedHoldings(): AssetsResult<ArchivedHoldings?> = AssetsResult.Success(archived)
+
+    override suspend fun orderAssets(ids: List<String>): AssetsResult<Unit> = nextOrderResult.also { result ->
+        if (result is AssetsResult.Success) assetOrders += ids
     }
 
     override suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>> =

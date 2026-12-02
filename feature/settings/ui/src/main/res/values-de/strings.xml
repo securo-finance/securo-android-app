@@ -44,6 +44,7 @@
     <string name="feature_settings_ui_password_too_short">Mindestens 8 Zeichen.</string>
     <string name="feature_settings_ui_password_mismatch">Die Passwörter stimmen nicht überein.</string>
     <string name="feature_settings_ui_password_changed">Passwort geändert.</string>
+    <string name="feature_settings_ui_password_changed_fingerprint_off">Passwort geändert. „Fingerabdruck verwenden“ wurde ausgeschaltet: Schalte es wieder ein, um dich mit dem neuen Passwort anzumelden.</string>
     <string name="feature_settings_ui_section_data">Daten</string>
     <string name="feature_settings_ui_export">Sicherung exportieren</string>
     <string name="feature_settings_ui_export_body">Alles aus diesem Arbeitsbereich als ZIP-Datei von deinem Server herunterladen.</string>

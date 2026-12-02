@@ -1,5 +1,11 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.feature.assets.ui.portfolio.window
+import com.usesecuro.feature.assets.repositoryapi.ArchivedHoldings
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
+import com.usesecuro.feature.assets.ui.portfolio.PortfolioRange
+import com.usesecuro.feature.assets.ui.portfolio.investedOn
+import org.junit.Assert.assertFalse
 import com.usesecuro.feature.assets.ui.detail.tradeMarkers
 import com.usesecuro.feature.assets.repositoryapi.UnitPrice
 import com.usesecuro.feature.assets.repositoryapi.TradeKind
@@ -369,5 +375,62 @@ class AssetsUiTest {
         )
 
         assertEquals(listOf("new-1", "new-2", "mid", "old"), trades.newestFirst().map { it.id })
+    }
+
+    @Test
+    fun holdingsMoveWithinTheirOwnList() {
+        val holdings = buildHoldings(
+            listOf(asset("a", "1", groupId = "w1"), asset("b", "1", groupId = "w1"), asset("c", "1"), asset("old", "1", groupId = "w1", sold = true)),
+            listOf(wallet),
+            brl,
+            showArchived = false,
+        )
+        val a = holdings.all.first { it.id == "a" }
+        val c = holdings.all.first { it.id == "c" }
+        val old = holdings.all.first { it.id == "old" }
+
+        assertEquals(listOf("a", "b"), holdings.siblingsOf(a).map { it.id })
+        assertEquals(false to true, holdings.reorderOptions(a))
+        // Alone in its list, or sold: nowhere to go.
+        assertEquals(false to false, holdings.reorderOptions(c))
+        assertEquals(false to false, holdings.reorderOptions(old))
+    }
+
+    @Test
+    fun showArchivedOnlyWhenSomethingIsArchived() {
+        assertTrue(AssetsUiState(archived = null).offersArchived)
+        assertFalse(AssetsUiState(archived = ArchivedHoldings(0, emptyMap(), 0)).offersArchived)
+        assertTrue(AssetsUiState(archived = ArchivedHoldings(2, mapOf("w1" to 2), 0)).offersArchived)
+        // Already showing them: the chip stays to turn it off.
+        assertTrue(AssetsUiState(archived = ArchivedHoldings(0, emptyMap(), 0), showArchived = true).offersArchived)
+    }
+
+    @Test
+    fun theInvestedLineCarriesTheLastAmountForward() {
+        val dates = listOf(LocalDate(2026, 1, 1), LocalDate(2026, 2, 1), LocalDate(2026, 3, 1), LocalDate(2026, 4, 1))
+        val points = listOf(InvestedPoint(LocalDate(2026, 1, 15), BigDecimal("100")), InvestedPoint(LocalDate(2026, 3, 1), BigDecimal("250")))
+
+        assertEquals(listOf(0f, 100f, 250f, 250f), investedOn(dates, points).toList())
+    }
+
+    @Test
+    fun chartPeriodsEndToday() {
+        val today = LocalDate(2026, 12, 1)
+
+        assertEquals(LocalDate(2026, 9, 1), PortfolioRange.MONTHS_3.from(today))
+        assertEquals(LocalDate(2026, 1, 1), PortfolioRange.YEAR_TO_DATE.from(today))
+        assertEquals(LocalDate(2021, 12, 1), PortfolioRange.YEARS_5.from(today))
+        assertEquals(null, PortfolioRange.ALL.from(today))
+    }
+
+    @Test
+    fun aShortPeriodCarriesTheLastValueIn() {
+        fun point(date: LocalDate, total: String) = PortfolioPoint(date, emptyMap(), BigDecimal(total))
+        val trend = PortfolioTrend(emptyList(), listOf(point(LocalDate(2025, 12, 15), "1900"), point(LocalDate(2026, 11, 30), "6500")), Money(BigDecimal("6500"), brl))
+
+        val shown = trend.window(LocalDate(2026, 9, 1), LocalDate(2026, 12, 1))
+
+        assertEquals(listOf(LocalDate(2026, 9, 1), LocalDate(2026, 11, 30), LocalDate(2026, 12, 1)), shown.points.map { it.date })
+        assertEquals(listOf("1900", "6500", "6500"), shown.points.map { it.total.toPlainString() })
     }
 }

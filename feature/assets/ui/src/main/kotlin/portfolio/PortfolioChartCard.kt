@@ -1,5 +1,9 @@
 package com.usesecuro.feature.assets.ui.portfolio
 
+import kotlinx.datetime.daysUntil
+import androidx.compose.material3.FilterChip
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
+import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.form.SegmentedLabel
 import com.usesecuro.core.ui.layout.BalancedRow
@@ -78,12 +82,19 @@ internal fun PortfolioChartCard(
     // The holdings' current total: the trend's own total can lag behind a price just refreshed,
     // which showed two different totals on the same screen.
     total: Money = trend.total,
+    /** Net money put in over time (Securo 0.24), drawn as a dashed line; `null` from an older server. */
+    invested: List<InvestedPoint>? = null,
 ) {
     val dims = MaterialTheme.dims
     var grouping by rememberSaveable { mutableStateOf(PortfolioGrouping.WALLET) }
     var style by rememberSaveable { mutableStateOf(PortfolioStyle.STACKED) }
-    val data = remember(trend, groups, grouping) { buildPortfolioChart(trend, groups, grouping) }
-    if (data.dates.size < 2 || data.series.isEmpty()) return
+    var range by rememberSaveable { mutableStateOf(PortfolioRange.ALL) }
+    // No history to chart at all: no card.
+    if (trend.points.size < 2) return
+    val today = remember { java.time.LocalDate.now().toKotlinLocalDate() }
+    val shown = remember(trend, range, today) { trend.window(range.from(today), today) }
+    val data = remember(shown, groups, grouping) { buildPortfolioChart(shown, groups, grouping) }
+    val investedLine = remember(data, invested) { invested?.takeIf { it.isNotEmpty() }?.let { investedOn(data.dates, it) } }
     val ungroupedName = stringResource(R.string.feature_assets_ui_ungrouped)
     val locale = LocalLocale.current.platformLocale
     val hideAmounts = LocalHideAmounts.current
@@ -106,6 +117,24 @@ internal fun PortfolioChartCard(
                 stringResource(R.string.feature_assets_ui_portfolio_value),
                 style = MaterialTheme.typography.titleMedium,
             )
+            // Securo 0.24's chart period; short labels side by side.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
+                PortfolioRange.entries.forEach { option ->
+                    FilterChip(
+                        selected = range == option,
+                        onClick = { range = option },
+                        label = { Text(stringResource(option.labelRes)) },
+                    )
+                }
+            }
+            if (data.dates.size < 2 || data.series.isEmpty()) {
+                Text(
+                    stringResource(R.string.feature_assets_ui_performance_no_data),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                return@Column
+            }
             // Side by side when both fit, else one under the other (large text, narrow phones).
             BalancedRow(
                 horizontalSpacing = dims.spacing.s,
@@ -151,7 +180,8 @@ internal fun PortfolioChartCard(
                 if (stacked) data.series.indices.reversed()
                     .toList() else data.series.indices.toList()
             }
-            val lines = remember(colors, stacked, surface, drawOrder) {
+            val investedColor = MaterialTheme.colorScheme.onSurface
+            val lines = remember(colors, stacked, surface, drawOrder, investedLine, investedColor) {
                 LineCartesianLayer.LineProvider.series(
                     drawOrder.map { index ->
                         val color = colors[index]
@@ -167,7 +197,16 @@ internal fun PortfolioChartCard(
                             ) else null,
                             interpolator = LineCartesianLayer.Interpolator.cubic(),
                         )
-                    },
+                    } + listOfNotNull(
+                        // Net invested on top, dashed and never stacked, as on the web.
+                        investedLine?.let {
+                            LineCartesianLayer.Line(
+                                fill = LineCartesianLayer.LineFill.single(Fill(investedColor)),
+                                stroke = LineCartesianLayer.LineStroke.Dashed(dims.chart.line),
+                                interpolator = LineCartesianLayer.Interpolator.cubic(),
+                            )
+                        },
+                    ),
                 )
             }
             val axisLabel = rememberAxisLabelComponent()
@@ -207,11 +246,18 @@ internal fun PortfolioChartCard(
                     },
                 ),
             )
-            val formatter = remember(locale) { DateTimeFormatter.ofPattern("MMM yy", locale) }
-            val model = remember(data, stacked, drawOrder, formatter) {
+            // Within about six months, month labels alone repeat: the day shows too, as on the web.
+            val shortSpan = data.dates.first().daysUntil(data.dates.last()) <= SHORT_SPAN_DAYS
+            val formatter = remember(locale, shortSpan) { DateTimeFormatter.ofPattern(if (shortSpan) "d MMM" else "MMM yy", locale) }
+            val model = remember(data, stacked, drawOrder, formatter, investedLine) {
                 val values = if (stacked) stack(data.series) else data.series.map { it.values }
                 CartesianChartModel(
-                    listOf(LineCartesianLayerModel.build { drawOrder.forEach { series(values[it]) } }),
+                    listOf(
+                        LineCartesianLayerModel.build {
+                            drawOrder.forEach { series(values[it]) }
+                            investedLine?.let { series(it) }
+                        },
+                    ),
                     MutableExtraStore().apply {
                         this[DatesKey] = data.dates.map { it.toJavaLocalDate().format(formatter) }
                         this[TotalsKey] = data.totals
@@ -231,6 +277,19 @@ internal fun PortfolioChartCard(
                 horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
             ) {
+                if (investedLine != null) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus),
+                    ) {
+                        Spacer(Modifier.size(dims.chart.legendDot).background(investedColor, CircleShape))
+                        Text(
+                            stringResource(R.string.feature_assets_ui_chart_invested),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 data.series.forEachIndexed { index, item ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -248,8 +307,18 @@ internal fun PortfolioChartCard(
                     }
                 }
             }
+            if (investedLine != null) {
+                Text(
+                    stringResource(R.string.feature_assets_ui_chart_invested_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
 
 private const val VALUE_AXIS_TICKS = 5
+
+/** Up to this span, month labels alone repeat (the web's `SHORT_SPAN_DAYS`). */
+private const val SHORT_SPAN_DAYS = 186

@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.repository
 
+import com.usesecuro.feature.assets.repositoryapi.ArchivedHoldings
+import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
+import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
 import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
 import com.usesecuro.feature.assets.repositoryapi.Benchmark
@@ -253,8 +256,20 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
         }
     }
 
-    override suspend fun performance(period: PerformancePeriod, benchmarks: List<Benchmark>): AssetsResult<PortfolioPerformance?> =
-        remote.performance(period, benchmarks)
+    override suspend fun performance(
+        period: PerformancePeriod,
+        benchmarks: List<Benchmark>,
+        method: PerformanceMethod,
+    ): AssetsResult<PortfolioPerformance?> = remote.performance(period, benchmarks, method)
+
+    override suspend fun portfolioInvested(): AssetsResult<List<InvestedPoint>?> = remote.portfolioInvested()
+
+    override suspend fun archivedHoldings(): AssetsResult<ArchivedHoldings?> = remote.archivedHoldings()
+
+    override suspend fun orderAssets(ids: List<String>): AssetsResult<Unit> {
+        val onServer = ids.filterNot { it.startsWith(LOCAL_ID_PREFIX) }
+        return remote.orderAssets(onServer).also { if (it is AssetsResult.Success) dao.orderAssets(ids) }
+    }
 
     override suspend fun searchBenchmarks(query: String): AssetsResult<List<Benchmark>> = remote.searchBenchmarks(query)
 
