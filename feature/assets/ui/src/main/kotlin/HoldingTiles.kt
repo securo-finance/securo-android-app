@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -29,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.component.FullLineSpan
+import com.usesecuro.core.designsystem.component.edgeToEdgeItem
 import com.usesecuro.core.designsystem.component.TileCard
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -143,20 +143,7 @@ internal fun HoldingsGrid(
 }
 
 /** A line across the grid, drawn out over its [side] padding on both sides. */
-private fun LazyGridScope.wide(key: String, side: Dp, content: @Composable () -> Unit) {
-    item(key = key, span = FullLineSpan) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .layout { measurable, constraints ->
-                    val bleed = side.roundToPx()
-                    val width = constraints.maxWidth + bleed * 2
-                    val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
-                    layout(constraints.maxWidth, placeable.height) { placeable.place(-bleed, 0) }
-                },
-        ) { content() }
-    }
-}
+private fun LazyGridScope.wide(key: String, side: Dp, content: @Composable () -> Unit) = edgeToEdgeItem(key, side, content)
 
 private fun LazyGridScope.holdingTiles(
     assets: List<Asset>,

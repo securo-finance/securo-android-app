@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -61,10 +62,14 @@ import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toKotlinLocalDate
 
 @Composable
-internal fun SummaryCard(p: RecurringPresentation) {
+internal fun SummaryCard(
+    p: RecurringPresentation,
+    // The whole width instead of the content width cap (the wide grid).
+    fillWidth: Boolean = false,
+) {
     val dims = MaterialTheme.dims
     SecuroCard(
-        Modifier.contentWidth()
+        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
     ) {
         Column(
@@ -139,7 +144,7 @@ internal fun RecurringRow(rule: RecurringTransaction, onClick: () -> Unit, onDis
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
         ) {
-            CategoryAvatar(icon = rule.categoryIcon, color = rule.categoryColor ?: "#6366F1")
+            CategoryAvatar(icon = rule.categoryIcon, color = rule.categoryColor ?: RULE_COLOR)
             Column(
                 Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.xxs)
@@ -243,18 +248,20 @@ internal fun Badges(rule: RecurringTransaction) {
 }
 
 @Composable
-internal fun SyncNote(rule: RecurringTransaction, onDiscard: () -> Unit) {
+internal fun SyncNote(rule: RecurringTransaction, onDiscard: () -> Unit, inset: Boolean = true) {
     val dims = MaterialTheme.dims
+    // Lined up with a row's text, or none in a tile.
+    val start = if (inset) dims.spacing.huge else 0.dp
     when (rule.syncState) {
         SyncState.PENDING_CREATE, SyncState.PENDING_UPDATE -> Text(
             stringResource(R.string.feature_recurring_ui_waiting_sync),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = dims.spacing.huge, bottom = dims.spacing.xsPlus),
+            modifier = Modifier.padding(start = start, bottom = dims.spacing.xsPlus),
         )
 
         SyncState.CONFLICT -> Row(
-            Modifier.padding(start = dims.spacing.huge, end = dims.spacing.s),
+            Modifier.padding(start = start, end = dims.spacing.s),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -398,3 +405,6 @@ internal fun TypeFilterChips(
 
 /** Income first, as asked: [Income | Expenses]. */
 private val TypeFilterChipOrder = listOf(RecurringType.INCOME, RecurringType.EXPENSE)
+
+/** A rule without a category's avatar color. */
+internal const val RULE_COLOR = "#6366F1"

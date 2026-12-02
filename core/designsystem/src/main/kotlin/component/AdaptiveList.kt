@@ -49,6 +49,25 @@ fun Dims.listColumnGap(columns: Int): Dp = if (columns > 1) spacing.l else 0.dp
 /** A grid item across every column. */
 val FullLineSpan: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
 
+/**
+ * A line across a grid of tiles whose content pads itself like a list's ([side] on each side):
+ * drawn out over the grid's own [side] padding, so the content's edges line up with the tiles'.
+ */
+fun LazyGridScope.edgeToEdgeItem(key: Any, side: Dp, content: @Composable () -> Unit) {
+    item(key = key, span = FullLineSpan) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .layout { measurable, constraints ->
+                    val bleed = side.roundToPx()
+                    val width = constraints.maxWidth + bleed * 2
+                    val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+                    layout(constraints.maxWidth, placeable.height) { placeable.place(-bleed, 0) }
+                },
+        ) { content() }
+    }
+}
+
 /** A heading, card or message across every column, centered in the line like a list's. */
 fun LazyGridScope.fullLineItem(
     key: Any,
