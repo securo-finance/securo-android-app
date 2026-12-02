@@ -29,6 +29,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -213,11 +214,22 @@ internal fun HubScreen(
         modifier = modifier,
         topBar = { SecuroTopAppBar(title = stringResource(title), showProfile = true) }
     ) { padding ->
-        Box(
+        val access = LocalWorkspaceAccess.current
+        // Only the modules the workspace shows; a group left empty disappears.
+        val shown = groups.mapNotNull { all ->
+            all.copy(items = all.items.filter { item -> item.module?.let(access::shows) ?: true })
+                .takeIf { it.items.isNotEmpty() }
+        }
+        BoxWithConstraints(
             Modifier
                 .fillMaxSize()
                 .padding(padding), contentAlignment = Alignment.TopCenter
         ) {
+            if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                // Wide windows (a tablet in landscape): square-like tiles under each section's heading.
+                HubTiles(shown, onOpen, bottom = dims.spacing.l + dims.layout.floatingNavBarClearance)
+                return@BoxWithConstraints
+            }
             Column(
                 // Centered, at most the content width, on tablets; the whole width still scrolls.
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).wrapContentWidth()
@@ -230,12 +242,7 @@ internal fun HubScreen(
                     ),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
             ) {
-                val access = LocalWorkspaceAccess.current
-                groups.forEach { all ->
-                    val group = all.copy(items = all.items.filter { item ->
-                        item.module?.let(access::shows) ?: true
-                    })
-                    if (group.items.isEmpty()) return@forEach
+                shown.forEach { group ->
                     group.title?.let {
                         Text(
                             stringResource(it),
@@ -277,7 +284,7 @@ private fun HubRow(item: HubItem, onOpen: (NavKey) -> Unit) {
         Box(
             Modifier
                 .size(dims.avatar.large)
-                .background(tint.copy(alpha = 0.12f), RoundedCornerShape(dims.corner.mediumLarge)),
+                .background(tint.copy(alpha = HUB_ICON_TINT_ALPHA), RoundedCornerShape(dims.corner.mediumLarge)),
             contentAlignment = Alignment.Center
         )
         {
