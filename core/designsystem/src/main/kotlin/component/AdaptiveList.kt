@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.usesecuro.core.designsystem.theme.Dims
@@ -89,4 +90,40 @@ fun ListItemContainer(
     } else {
         Column(modifier.contentWidth(), content = content)
     }
+}
+
+/**
+ * A square-like tile in a grid of tiles (Transactions and Accounts on wide windows): an outlined
+ * card like [ListItemContainer]'s, highlighted when [selected]. [content] fills the card, so a
+ * click on [content] covers all of it; put [atLeastSquare] on it to keep the tile square-like.
+ */
+@Composable
+fun TileCard(
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val dims = MaterialTheme.dims
+    OutlinedCard(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        border = BorderStroke(
+            if (selected) dims.border.selected else dims.border.thin,
+            if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+        ),
+        content = content,
+    )
+}
+
+/**
+ * At least as tall as it is wide, and taller when the content needs it. In a lazy grid the height is
+ * unbounded, so this minimum is what a `weight` inside fills up to: content after a weighted spacer
+ * ends at the bottom of the square.
+ */
+fun Modifier.atLeastSquare(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = maxOf(constraints.minHeight, constraints.maxWidth)))
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }

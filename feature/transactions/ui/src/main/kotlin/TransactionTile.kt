@@ -1,6 +1,5 @@
 package com.usesecuro.feature.transactions.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,17 +8,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import com.usesecuro.core.designsystem.component.TileCard
+import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.core.ui.category.TransferAvatar
@@ -43,17 +41,7 @@ internal fun TransactionTile(
     onLongClick: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
-    OutlinedCard(
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.outlinedCardColors(
-            containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        ),
-        border = BorderStroke(
-            if (selected) dims.border.selected else dims.border.thin,
-            if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-        ),
-    ) {
+    TileCard(modifier, selected = selected) {
         // The whole card is the touch target, with its ripple: not only where the text reaches.
         Column(
             Modifier
@@ -105,14 +93,4 @@ internal fun TransactionTile(
             SyncNote(transaction, onDiscard, inset = false)
         }
     }
-}
-
-/**
- * At least as tall as it is wide. In a lazy grid the height is unbounded, so the minimum is what a
- * `weight` fills up to: the content below it ends at the bottom of the square.
- */
-private fun Modifier.atLeastSquare(): Modifier = layout { measurable, constraints ->
-    val side = constraints.maxWidth
-    val placeable = measurable.measure(constraints.copy(minHeight = maxOf(constraints.minHeight, side)))
-    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
