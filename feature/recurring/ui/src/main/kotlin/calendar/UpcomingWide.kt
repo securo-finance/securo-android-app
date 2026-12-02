@@ -53,25 +53,24 @@ internal fun UpcomingWide(uiState: RecurringUiState, actions: UpcomingActions) {
     val dims = MaterialTheme.dims
     val upcoming = uiState.upcoming
     val side = dims.spacing.l
-    Column(Modifier.fillMaxSize()) {
-        MonthBar(
-            month = uiState.month,
-            firstMonth = uiState.firstMonth,
-            lastMonth = uiState.lastMonth,
-            homeMonth = uiState.thisMonth,
-            onSelectMonth = actions.onSelectMonth,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = dims.spacing.s),
-        )
-        if (upcoming == null) {
-            ShimmerCards(Modifier.padding(side), heights = listOf(dims.skeleton.summary, dims.skeleton.calendar))
-            return@Column
-        }
-        MonthTotals(upcoming, fillWidth = true)
-        Row(Modifier.fillMaxWidth().weight(1f)) {
-            Column(
-                Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
-                    .padding(start = side, top = dims.spacing.s, bottom = dims.layout.fabClearance),
-            ) {
+    Row(Modifier.fillMaxSize()) {
+        // The month, its totals and the calendar on the left, scrolling together.
+        Column(
+            Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
+                .padding(top = dims.spacing.s, bottom = dims.layout.fabClearance),
+        ) {
+            MonthBar(
+                month = uiState.month,
+                firstMonth = uiState.firstMonth,
+                lastMonth = uiState.lastMonth,
+                homeMonth = uiState.thisMonth,
+                onSelectMonth = actions.onSelectMonth,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = dims.spacing.s),
+            )
+            if (upcoming == null) {
+                ShimmerCards(Modifier.padding(side), heights = listOf(dims.skeleton.summary, dims.skeleton.calendar))
+            } else {
+                MonthTotals(upcoming, fillWidth = true)
                 MonthCalendar(
                     month = upcoming.month,
                     marks = upcoming.marks,
@@ -79,14 +78,20 @@ internal fun UpcomingWide(uiState: RecurringUiState, actions: UpcomingActions) {
                     onSelectDay = actions.onSelectDay,
                     expenseLabel = stringResource(R.string.feature_recurring_ui_bills),
                     incomeLabel = stringResource(R.string.feature_recurring_ui_income),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = side, vertical = dims.spacing.s),
                 )
             }
+        }
+        // "This month" (or the tapped day) on the right, the whole height.
+        if (upcoming == null) {
+            ShimmerCards(Modifier.weight(1f).padding(side), heights = listOf(dims.skeleton.header, dims.skeleton.cardTall))
+            return@Row
+        }
             val (income, bills) = upcoming.items.partition { it.rule.type == RecurringType.INCOME }
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(dims.layout.tileMinWidth),
                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                contentPadding = PaddingValues(start = side, end = side, bottom = dims.layout.fabClearance),
+                contentPadding = PaddingValues(end = side, bottom = dims.layout.fabClearance),
                 horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
             ) {
@@ -120,7 +125,6 @@ internal fun UpcomingWide(uiState: RecurringUiState, actions: UpcomingActions) {
                     }
                 }
             }
-        }
     }
 }
 
