@@ -46,6 +46,27 @@ data class PortfolioPerformance(
     val points: List<PerformancePoint>,
     /** How it was measured; `null` from a server before 0.24, which measures time-weighted only. */
     val method: PerformanceMethod? = null,
+    /** Securo 0.24, time-weighted only: the portfolio's risk statistics over the period. */
+    val risk: PerformanceRisk? = null,
+)
+
+/**
+ * Risk statistics of one series over the period (Securo 0.24). Returns, volatility and drawdowns
+ * are fractions (0.12 is 12%), not percentages like the returns above; the ratios are plain numbers.
+ * Any of them is `null` without enough returns (Sharpe, Sortino and Calmar need 60).
+ */
+data class PerformanceRisk(
+    /** The first day observed: the period can start later, where valuations begin. */
+    val start: LocalDate,
+    /** How many returns they're computed from. */
+    val observations: Int,
+    val annualizedReturn: Double? = null,
+    val annualizedVolatility: Double? = null,
+    /** The deepest fall from a running peak, negative. */
+    val maxDrawdown: Double? = null,
+    val sharpe: Double? = null,
+    val sortino: Double? = null,
+    val calmar: Double? = null,
 )
 
 /** Net money put into the holdings as of [date] (Securo 0.24): buys and fees less what sales brought in. */
@@ -63,6 +84,8 @@ data class BenchmarkResult(
     /** The portfolio's return minus this one's, in percentage points. */
     val excessReturn: Double?,
     val error: BenchmarkError?,
+    /** Securo 0.24, time-weighted only. */
+    val risk: PerformanceRisk? = null,
 )
 
 enum class BenchmarkError { UNAVAILABLE, RATE_LIMITED, NO_DATA, NO_FX_RATE }

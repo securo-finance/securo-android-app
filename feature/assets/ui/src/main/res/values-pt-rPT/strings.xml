@@ -278,4 +278,14 @@
     <string name="feature_assets_ui_range_all">Tudo</string>
     <string name="feature_assets_ui_chart_invested">Investido líquido</string>
     <string name="feature_assets_ui_chart_invested_body">Dinheiro líquido aplicado: compras e comissões menos o que as vendas renderam, à taxa de câmbio de cada dia</string>
+    <string name="feature_assets_ui_risk_title">Risco</string>
+    <string name="feature_assets_ui_risk_hint">Observado de %1$s a %2$s (%3$s retornos). O período é limitado pelas avaliações disponíveis; Sharpe, Sortino e Calmar exigem pelo menos 60 retornos.</string>
+    <string name="feature_assets_ui_risk_portfolio">Carteira</string>
+    <string name="feature_assets_ui_risk_annualized_return">Retorno anualizado</string>
+    <string name="feature_assets_ui_risk_volatility">Volatilidade</string>
+    <string name="feature_assets_ui_risk_max_drawdown">Queda máxima</string>
+    <string name="feature_assets_ui_risk_sharpe">Sharpe</string>
+    <string name="feature_assets_ui_risk_sortino">Sortino</string>
+    <string name="feature_assets_ui_risk_calmar">Calmar</string>
+    <string name="feature_assets_ui_risk_observations">Retornos</string>
 </resources>

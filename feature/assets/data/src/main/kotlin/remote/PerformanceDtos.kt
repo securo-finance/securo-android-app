@@ -5,6 +5,7 @@ import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkError
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkResult
 import com.usesecuro.feature.assets.repositoryapi.PerformancePoint
+import com.usesecuro.feature.assets.repositoryapi.PerformanceRisk
 import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.SerialName
@@ -19,6 +20,20 @@ internal data class PerformanceDto(
     val points: List<PerformancePointDto> = emptyList(),
     /** Securo 0.24; absent before. */
     val method: String? = null,
+    /** Securo 0.24, time-weighted only. */
+    val risk: RiskDto? = null,
+)
+
+@Serializable
+internal data class RiskDto(
+    @SerialName("start_date") val startDate: String,
+    val observations: Int,
+    @SerialName("annualized_return") val annualizedReturn: Double? = null,
+    @SerialName("annualized_volatility") val annualizedVolatility: Double? = null,
+    @SerialName("max_drawdown") val maxDrawdown: Double? = null,
+    val sharpe: Double? = null,
+    val sortino: Double? = null,
+    val calmar: Double? = null,
 )
 
 @Serializable
@@ -29,6 +44,7 @@ internal data class BenchmarkPerformanceDto(
     @SerialName("benchmark_return") val benchmarkReturn: Double? = null,
     @SerialName("excess_return") val excessReturn: Double? = null,
     @SerialName("source_error") val sourceError: String? = null,
+    val risk: RiskDto? = null,
 )
 
 @Serializable
@@ -39,6 +55,7 @@ internal data class BenchmarkMatchDto(val symbol: String, val name: String, val 
 
 internal fun PerformanceDto.toModel() = PortfolioPerformance(
     method = PerformanceMethod.fromWire(method),
+    risk = risk?.toModel(),
     start = LocalDate.parse(startDate),
     end = LocalDate.parse(endDate),
     portfolioReturn = portfolioReturn,
@@ -56,9 +73,21 @@ internal fun PerformanceDto.toModel() = PortfolioPerformance(
                 "no_fx_rate" -> BenchmarkError.NO_FX_RATE
                 else -> BenchmarkError.UNAVAILABLE
             },
+            risk = it.risk?.toModel(),
         )
     },
     points = points.map { PerformancePoint(LocalDate.parse(it.date), it.portfolio, it.benchmarks) },
+)
+
+internal fun RiskDto.toModel() = PerformanceRisk(
+    start = LocalDate.parse(startDate),
+    observations = observations,
+    annualizedReturn = annualizedReturn,
+    annualizedVolatility = annualizedVolatility,
+    maxDrawdown = maxDrawdown,
+    sharpe = sharpe,
+    sortino = sortino,
+    calmar = calmar,
 )
 
 internal fun BenchmarkMatchDto.toModel() = Benchmark(provider, symbol, name, exchange)

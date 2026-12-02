@@ -286,4 +286,14 @@
     <string name="feature_assets_ui_range_all">Всё</string>
     <string name="feature_assets_ui_chart_invested">Чистые вложения</string>
     <string name="feature_assets_ui_chart_invested_body">Чистые вложения: покупки и комиссии за вычетом выручки от продаж, по курсу каждого дня</string>
+    <string name="feature_assets_ui_risk_title">Риск</string>
+    <string name="feature_assets_ui_risk_hint">Наблюдения с %1$s по %2$s (%3$s доходностей). Период ограничен доступными оценками; для Sharpe, Sortino и Calmar нужно не менее 60 доходностей.</string>
+    <string name="feature_assets_ui_risk_portfolio">Портфель</string>
+    <string name="feature_assets_ui_risk_annualized_return">Годовая доходность</string>
+    <string name="feature_assets_ui_risk_volatility">Волатильность</string>
+    <string name="feature_assets_ui_risk_max_drawdown">Максимальная просадка</string>
+    <string name="feature_assets_ui_risk_sharpe">Sharpe</string>
+    <string name="feature_assets_ui_risk_sortino">Sortino</string>
+    <string name="feature_assets_ui_risk_calmar">Calmar</string>
+    <string name="feature_assets_ui_risk_observations">Доходности</string>
 </resources>

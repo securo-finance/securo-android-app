@@ -278,4 +278,14 @@
     <string name="feature_assets_ui_range_all">הכל</string>
     <string name="feature_assets_ui_chart_invested">הושקע נטו</string>
     <string name="feature_assets_ui_chart_invested_body">כסף נקי שהושקע: קניות ועמלות פחות התקבולים ממכירות, לפי שער החליפין של כל יום</string>
+    <string name="feature_assets_ui_risk_title">סיכון</string>
+    <string name="feature_assets_ui_risk_hint">נצפו %3$s תשואות בין %1$s ל־%2$s. התקופה מוגבלת להערכות הזמינות; Sharpe, Sortino ו־Calmar דורשים לפחות 60 תשואות.</string>
+    <string name="feature_assets_ui_risk_portfolio">תיק</string>
+    <string name="feature_assets_ui_risk_annualized_return">תשואה שנתית</string>
+    <string name="feature_assets_ui_risk_volatility">תנודתיות</string>
+    <string name="feature_assets_ui_risk_max_drawdown">ירידה מקסימלית</string>
+    <string name="feature_assets_ui_risk_sharpe">Sharpe</string>
+    <string name="feature_assets_ui_risk_sortino">Sortino</string>
+    <string name="feature_assets_ui_risk_calmar">Calmar</string>
+    <string name="feature_assets_ui_risk_observations">תשואות</string>
 </resources>

@@ -286,4 +286,14 @@
     <string name="feature_assets_ui_range_all">Wszystko</string>
     <string name="feature_assets_ui_chart_invested">Zainwestowane netto</string>
     <string name="feature_assets_ui_chart_invested_body">Wpłacone netto: zakupy i opłaty minus wpływy ze sprzedaży, po kursie z każdego dnia</string>
+    <string name="feature_assets_ui_risk_title">Ryzyko</string>
+    <string name="feature_assets_ui_risk_hint">Obserwowane od %1$s do %2$s (%3$s zwrotów). Okres ograniczają dostępne wyceny; Sharpe, Sortino i Calmar wymagają co najmniej 60 zwrotów.</string>
+    <string name="feature_assets_ui_risk_portfolio">Portfel</string>
+    <string name="feature_assets_ui_risk_annualized_return">Roczna stopa zwrotu</string>
+    <string name="feature_assets_ui_risk_volatility">Zmienność</string>
+    <string name="feature_assets_ui_risk_max_drawdown">Maksymalny spadek</string>
+    <string name="feature_assets_ui_risk_sharpe">Sharpe</string>
+    <string name="feature_assets_ui_risk_sortino">Sortino</string>
+    <string name="feature_assets_ui_risk_calmar">Calmar</string>
+    <string name="feature_assets_ui_risk_observations">Zwroty</string>
 </resources>
