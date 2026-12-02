@@ -4,6 +4,7 @@ import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkError
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkResult
+import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
 import com.usesecuro.feature.assets.repositoryapi.PerformancePoint
 import com.usesecuro.feature.assets.repositoryapi.PerformanceRisk
 import com.usesecuro.feature.assets.repositoryapi.PortfolioPerformance
@@ -15,6 +16,7 @@ import kotlinx.serialization.Serializable
 internal data class PerformanceDto(
     @SerialName("start_date") val startDate: String,
     @SerialName("end_date") val endDate: String,
+    val period: String? = null,
     @SerialName("portfolio_return") val portfolioReturn: Double? = null,
     val benchmarks: List<BenchmarkPerformanceDto> = emptyList(),
     val points: List<PerformancePointDto> = emptyList(),
@@ -56,6 +58,7 @@ internal data class BenchmarkMatchDto(val symbol: String, val name: String, val 
 internal fun PerformanceDto.toModel() = PortfolioPerformance(
     method = PerformanceMethod.fromWire(method),
     risk = risk?.toModel(),
+    period = PerformancePeriod.fromWire(period),
     start = LocalDate.parse(startDate),
     end = LocalDate.parse(endDate),
     portfolioReturn = portfolioReturn,

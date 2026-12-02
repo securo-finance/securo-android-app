@@ -29,6 +29,24 @@ class PayeeAssignmentTest {
     }
 
     @Test
+    fun payeeIsNotDoesNotTakeThePayee() {
+        val rules = listOf(
+            rule("r-not", RuleCondition("payee_id", "not_equals", "excluded"), RuleCondition("description", "contains", "qa")),
+            rule("r-grouped-not", RuleConditionGroup(JoinOp.OR, listOf(RuleCondition("payee_id", "not_equals", "grouped")))),
+            rule("r-is", payee("assigned")),
+        )
+
+        assertEquals(setOf("assigned"), assignedConditionPayeeIds(rules, editing = null))
+    }
+
+    @Test
+    fun anInactiveRuleStillTakesItsPayee() {
+        val off = Rule("r-off", "r-off", JoinOp.AND, listOf(payee("off")), emptyList(), priority = 0, isActive = false)
+
+        assertEquals(setOf("off"), assignedConditionPayeeIds(listOf(off), editing = null))
+    }
+
+    @Test
     fun theConditionsOwnPayeeStaysListed() {
         val payees = listOf(DropdownOption("uber", "Uber"), DropdownOption("ifood", "iFood"), DropdownOption("store", "Store"))
 

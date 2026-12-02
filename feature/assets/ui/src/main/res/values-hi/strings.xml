@@ -271,7 +271,8 @@
     <string name="feature_assets_ui_chart_invested">शुद्ध निवेशित</string>
     <string name="feature_assets_ui_chart_invested_body">शुद्ध लगाया गया पैसा: खरीद और शुल्क में से बिक्री से मिली राशि घटाकर, हर दिन की विनिमय दर पर</string>
     <string name="feature_assets_ui_risk_title">जोखिम</string>
-    <string name="feature_assets_ui_risk_hint">%1$s से %2$s तक %3$s रिटर्न देखे गए। अवधि उपलब्ध मूल्यांकनों तक सीमित है; Sharpe, Sortino और Calmar के लिए कम से कम 60 रिटर्न चाहिए।</string>
+    <string name="feature_assets_ui_risk_hint">%1$s से %2$s तक %3$s रिटर्न देखे गए। Sharpe, Sortino और Calmar के लिए कम से कम 60 रिटर्न चाहिए।</string>
+    <string name="feature_assets_ui_risk_hint_limited">%1$s से %2$s तक %3$s रिटर्न देखे गए। अवधि उपलब्ध मूल्यांकनों तक सीमित है; Sharpe, Sortino और Calmar के लिए कम से कम 60 रिटर्न चाहिए।</string>
     <string name="feature_assets_ui_risk_portfolio">पोर्टफोलियो</string>
     <string name="feature_assets_ui_risk_annualized_return">वार्षिक प्रतिफल</string>
     <string name="feature_assets_ui_risk_volatility">अस्थिरता</string>

@@ -271,7 +271,8 @@
     <string name="feature_assets_ui_chart_invested">Nettó befektetve</string>
     <string name="feature_assets_ui_chart_invested_body">Nettó befektetett pénz: vásárlások és díjak mínusz az eladásokból befolyt összeg, az adott napi árfolyamon</string>
     <string name="feature_assets_ui_risk_title">Kockázat</string>
-    <string name="feature_assets_ui_risk_hint">Megfigyelve %1$s és %2$s között (%3$s hozam). Az időszakot az elérhető értékelések korlátozzák; a Sharpe, Sortino és Calmar mutatóhoz legalább 60 hozam kell.</string>
+    <string name="feature_assets_ui_risk_hint">Megfigyelve %1$s és %2$s között (%3$s hozam). A Sharpe, Sortino és Calmar mutatóhoz legalább 60 hozam kell.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Megfigyelve %1$s és %2$s között (%3$s hozam). Az időszakot az elérhető értékelések korlátozzák; a Sharpe, Sortino és Calmar mutatóhoz legalább 60 hozam kell.</string>
     <string name="feature_assets_ui_risk_portfolio">Portfólió</string>
     <string name="feature_assets_ui_risk_annualized_return">Évesített hozam</string>
     <string name="feature_assets_ui_risk_volatility">Volatilitás</string>
