@@ -34,6 +34,8 @@ import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.assets.navigation.AssetDetailKey
 import com.usesecuro.feature.assets.repositoryapi.Asset
 import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartCard
+import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartPlaceholder
+import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.feature.assets.ui.shared.displayName
 import com.usesecuro.core.ui.format.formatChange
 import com.usesecuro.core.ui.format.formatPercent
@@ -59,7 +61,8 @@ internal class HoldingsGridActions(
 @Composable
 internal fun HoldingsGrid(
     uiState: AssetsUiState,
-    holdings: Holdings,
+    /** `null` while they load: their place shimmers. */
+    holdings: Holdings?,
     collapsed: List<String>,
     soldOpen: Boolean,
     actions: HoldingsGridActions,
@@ -70,17 +73,28 @@ internal fun HoldingsGrid(
     LazyVerticalGrid(
         columns = GridCells.Adaptive(dims.layout.tileMinWidth),
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = side, end = side, bottom = dims.layout.fabClearance),
+        // Room above the total value, under the tabs.
+        contentPadding = PaddingValues(start = side, top = dims.spacing.l, end = side, bottom = dims.layout.fabClearance),
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {
         // The cards and headings pad themselves like the list's: drawn out over the grid's own side
         // padding, their edges line up with the tiles'.
+        if (holdings == null) {
+            wide("loading", side) {
+                ShimmerCards(Modifier.padding(horizontal = side), heights = listOf(dims.skeleton.summary, dims.skeleton.chartCard))
+            }
+            return@LazyVerticalGrid
+        }
         wide("summary", side) { SummaryCard(holdings, fillWidth = true) }
-        uiState.portfolio?.let { trend ->
+        val trend = uiState.portfolio
+        if (trend != null) {
             wide("portfolio", side) {
                 PortfolioChartCard(trend, uiState.groups, total = holdings.total, invested = uiState.invested, fillWidth = true)
             }
+        } else if (!uiState.portfolioTried) {
+            // Its place held until the first download is tried, so the tiles don't jump down.
+            wide("portfolio", side) { PortfolioChartPlaceholder(fillWidth = true) }
         }
         wide("controls", side) { controls() }
         holdings.wallets.forEach { section ->

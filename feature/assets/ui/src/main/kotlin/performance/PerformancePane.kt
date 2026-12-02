@@ -33,6 +33,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.theme.INACTIVE_ALPHA
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
@@ -41,6 +43,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerLines
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -94,7 +97,8 @@ internal fun PerformancePane(uiState: PerformanceUiState, actions: PerformanceAc
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // Wide windows (a tablet in landscape): like the Money map, the return and its chart on the
         // left, the benchmarks and the risk beside them.
-        if (maxWidth >= dims.layout.twoColumnMinWidth && uiState.result != null && !uiState.isLoading && uiState.error == null) {
+        // Whatever is loading or failed, so the page doesn't switch layouts when results arrive.
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
             WidePerformance(uiState, palette, actions)
             return@BoxWithConstraints
         }
@@ -124,16 +128,29 @@ private fun WidePerformance(uiState: PerformanceUiState, palette: List<Color>, a
     ) {
         // Centered over the two columns, at most the content width.
         Box(Modifier.contentWidth()) { PerformanceControls(uiState, actions, centered = true) }
+        // The last results stay while new ones load (another period, method or benchmark), dimmed
+        // like Reports', instead of a shimmer that changes the page's height.
+        val reloading = uiState.isLoading && uiState.result != null
         Row(
-            Modifier.widthIn(max = dims.layout.twoColumnMaxWidth).fillMaxWidth(),
+            Modifier.widthIn(max = dims.layout.twoColumnMaxWidth).fillMaxWidth().alpha(if (reloading) INACTIVE_ALPHA else 1f),
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
-                ReturnCard(uiState, palette)
+                when {
+                    // A refresh keeps the last results on screen; only a first load shimmers.
+                    uiState.result != null -> ReturnCard(uiState, palette)
+                    uiState.isLoading -> ShimmerCards(Modifier.fillMaxWidth(), heights = listOf(dims.skeleton.chartCard))
+                    uiState.error != null -> ErrorState(stringResource(uiState.error.messageRes), onRetry = actions.onRetry)
+                    uiState.unsupported -> Note(R.string.feature_assets_ui_performance_load_error)
+                }
                 Methodology(uiState.method)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
-                Benchmarks(uiState, palette, actions)
+                if (uiState.result != null) {
+                    Benchmarks(uiState, palette, actions)
+                } else if (uiState.isLoading) {
+                    ShimmerCards(Modifier.fillMaxWidth(), heights = listOf(dims.skeleton.row, dims.skeleton.chart))
+                }
             }
         }
     }

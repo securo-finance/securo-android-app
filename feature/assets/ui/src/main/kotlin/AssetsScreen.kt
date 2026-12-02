@@ -55,6 +55,7 @@ import com.usesecuro.feature.assets.navigation.BenchmarkSearchKey
 import com.usesecuro.feature.assets.navigation.TradeEditorKey
 import com.usesecuro.feature.assets.repositoryapi.TradeKind
 import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartCard
+import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartPlaceholder
 import com.usesecuro.feature.assets.ui.shared.WalletDialog
 import com.usesecuro.feature.assets.ui.shared.WalletEdit
 import com.usesecuro.feature.assets.ui.trades.TradesPane
@@ -287,7 +288,8 @@ internal fun AssetsScreen(
                                 item(key = AssetsScreenItem.LOADING.key) { ShimmerList() }
                             } else {
                                 item(key = AssetsScreenItem.SUMMARY.key) { SummaryCard(holdings) }
-                                uiState.portfolio?.let { trend ->
+                                val trend = uiState.portfolio
+                                if (trend != null) {
                                     item(key = AssetsScreenItem.PORTFOLIO.key) {
                                         PortfolioChartCard(
                                             trend,
@@ -296,6 +298,10 @@ internal fun AssetsScreen(
                                             modifier = Modifier.padding(bottom = dims.spacing.s),
                                             invested = uiState.invested,
                                         )
+                                    }
+                                } else if (!uiState.portfolioTried) {
+                                    item(key = AssetsScreenItem.PORTFOLIO.key) {
+                                        PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s))
                                     }
                                 }
                                 item(key = AssetsScreenItem.CONTROLS.key) { controls() }
@@ -351,7 +357,8 @@ internal fun AssetsScreen(
                             }
                         }
                         BoxWithConstraints(Modifier.fillMaxSize()) {
-                            if (holdings != null && !holdings.isEmpty && maxWidth >= dims.layout.twoColumnMinWidth) {
+                            // Also while the holdings load, so the page doesn't switch layouts when they arrive.
+                            if (holdings?.isEmpty != true && maxWidth >= dims.layout.twoColumnMinWidth) {
                                 // Wide windows (a tablet in landscape): the cards across the width, then
                                 // square-like tiles under each wallet.
                                 HoldingsGrid(

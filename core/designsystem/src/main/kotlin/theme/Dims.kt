@@ -246,6 +246,8 @@ data class SkeletonSizes(
     val chartLarge: Dp = 260.dp,
     val calendar: Dp = 320.dp,
     val chartFull: Dp = 360.dp,
+    /** A chart card with its title, chips, toggles and legend (the Assets portfolio chart). */
+    val chartCard: Dp = 460.dp,
 )
 
 /** Sizes that belong to one component. */

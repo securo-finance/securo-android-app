@@ -24,6 +24,11 @@ internal data class AssetsUiState(
     val holdings: Holdings? = null,
     /** The portfolio chart's data, once downloaded (online). */
     val portfolio: com.usesecuro.feature.assets.repositoryapi.PortfolioTrend? = null,
+    /**
+     * The chart's first download has been tried. Until then its place is held (a shimmer), so the
+     * holdings below don't jump down when it arrives.
+     */
+    val portfolioTried: Boolean = false,
     val groups: List<AssetGroup> = emptyList(),
     val showArchived: Boolean = false,
     val isRefreshing: Boolean = false,

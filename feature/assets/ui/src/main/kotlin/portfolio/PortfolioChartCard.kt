@@ -5,6 +5,7 @@ import androidx.compose.material3.FilterChip
 import com.usesecuro.feature.assets.repositoryapi.InvestedPoint
 import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.ui.form.SegmentedLabel
 import com.usesecuro.core.ui.layout.BalancedRow
 import com.usesecuro.core.designsystem.theme.dims
@@ -324,3 +325,17 @@ private const val VALUE_AXIS_TICKS = 5
 
 /** Up to this span, month labels alone repeat (the web's `SHORT_SPAN_DAYS`). */
 private const val SHORT_SPAN_DAYS = 186
+
+/**
+ * Where the portfolio chart will be, while its first download is on its way: about its height, so
+ * the holdings below don't jump down when it arrives. [fillWidth] as on [PortfolioChartCard].
+ */
+@Composable
+internal fun PortfolioChartPlaceholder(modifier: Modifier = Modifier, fillWidth: Boolean = false) {
+    val dims = MaterialTheme.dims
+    ShimmerCards(
+        (if (fillWidth) modifier.fillMaxWidth() else modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth())
+            .padding(horizontal = dims.spacing.l),
+        heights = listOf(dims.skeleton.chartCard),
+    )
+}
