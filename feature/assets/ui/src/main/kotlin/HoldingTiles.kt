@@ -18,6 +18,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
@@ -66,7 +69,7 @@ internal fun HoldingsGrid(
     collapsed: List<String>,
     soldOpen: Boolean,
     actions: HoldingsGridActions,
-    controls: @Composable () -> Unit,
+    controls: @Composable (fillWidth: Boolean) -> Unit,
 ) {
     val dims = MaterialTheme.dims
     val side = dims.spacing.l
@@ -86,17 +89,28 @@ internal fun HoldingsGrid(
             }
             return@LazyVerticalGrid
         }
-        wide("summary", side) { SummaryCard(holdings, fillWidth = true) }
-        val trend = uiState.portfolio
-        if (trend != null) {
-            wide("portfolio", side) {
-                PortfolioChartCard(trend, uiState.groups, total = holdings.total, invested = uiState.invested, fillWidth = true)
-            }
-        } else if (!uiState.portfolioTried) {
-            // Its place held until the first download is tried, so the tiles don't jump down.
-            wide("portfolio", side) { PortfolioChartPlaceholder(fillWidth = true) }
+        // The portfolio chart on the left, the total value beside it at the chart's height.
+        item(key = "cards", span = FullLineSpan) {
+            ChartBesideTotal(
+                gap = dims.spacing.m,
+                chart = {
+                    val trend = uiState.portfolio
+                    when {
+                        trend != null -> PortfolioChartCard(
+                            trend,
+                            uiState.groups,
+                            total = holdings.total,
+                            invested = uiState.invested,
+                            fillWidth = true,
+                        )
+                        // Its place held until the first download is tried, so nothing jumps.
+                        !uiState.portfolioTried -> PortfolioChartPlaceholder(fillWidth = true)
+                    }
+                },
+                total = { height -> SummaryCard(holdings, Modifier.height(height), fillWidth = true) },
+            )
         }
-        wide("controls", side) { controls() }
+        wide("controls", side) { controls(true) }
         holdings.wallets.forEach { section ->
             val isCollapsed = section.group.id in collapsed
             wide("wallet-${section.group.id}", side) {
@@ -222,6 +236,30 @@ private fun HoldingTile(
                 )
             }
             SyncNote(asset, onDiscard)
+        }
+    }
+}
+
+/**
+ * Two equal columns: [chart] on the left, [total] on the right at the chart's height (or its own,
+ * without a chart), [gap] apart.
+ */
+@Composable
+private fun ChartBesideTotal(gap: Dp, chart: @Composable () -> Unit, total: @Composable (height: Dp) -> Unit) {
+    val density = LocalDensity.current
+    SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
+        val gapPx = gap.roundToPx()
+        val half = ((constraints.maxWidth - gapPx) / 2).coerceAtLeast(0)
+        val column = constraints.copy(minWidth = half, maxWidth = half, minHeight = 0)
+        val left = subcompose("chart", chart).map { it.measure(column) }
+        val leftHeight = left.maxOfOrNull { it.height } ?: 0
+        val right = subcompose("total") {
+            total(if (leftHeight > 0) with(density) { leftHeight.toDp() } else Dp.Unspecified)
+        }.map { it.measure(column) }
+        val height = maxOf(leftHeight, right.maxOfOrNull { it.height } ?: 0)
+        layout(constraints.maxWidth, height) {
+            left.forEach { it.place(0, 0) }
+            right.forEach { it.place(half + gapPx, 0) }
         }
     }
 }

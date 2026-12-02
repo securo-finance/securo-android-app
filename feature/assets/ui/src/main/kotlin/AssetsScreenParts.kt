@@ -101,13 +101,19 @@ internal fun LazyListScope.assetRows(
     }
 }
 
-/** The holdings' total value and count; [fillWidth] drops the content width cap (the wide grid). */
+/**
+ * The holdings' total value and count. [fillWidth] (the wide grid) takes the width it's given, with
+ * no cap and no margins of its own: the grid spaces it.
+ */
 @Composable
-internal fun SummaryCard(holdings: Holdings, fillWidth: Boolean = false) {
+internal fun SummaryCard(holdings: Holdings, modifier: Modifier = Modifier, fillWidth: Boolean = false) {
     val dims = MaterialTheme.dims
     SecuroCard(
-        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth())
-            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+        if (fillWidth) {
+            modifier.fillMaxWidth()
+        } else {
+            modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+        },
     ) {
         Column(
             Modifier.padding(dims.spacing.l),
@@ -489,10 +495,12 @@ internal fun HoldingsControls(
     showArchived: Boolean,
     onShowArchived: (Boolean) -> Unit,
     onNewWallet: (() -> Unit)?,
+    /** The whole width (the wide grid), so "New wallet" lines up with the wallets' menus. */
+    fillWidth: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     Row(
-        Modifier.contentWidth().padding(horizontal = dims.spacing.l),
+        (if (fillWidth) Modifier.fillMaxWidth() else Modifier.contentWidth()).padding(horizontal = dims.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {

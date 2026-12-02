@@ -274,12 +274,13 @@ internal fun AssetsScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         val holdings = uiState.holdings
-                        val controls: @Composable () -> Unit = {
+                        val controls: @Composable (fillWidth: Boolean) -> Unit = { fillWidth ->
                             HoldingsControls(
                                 showArchivedChip = uiState.offersArchived,
                                 showArchived = uiState.showArchived,
                                 onShowArchived = onShowArchived,
                                 onNewWallet = { editingWallet = WalletEdit(null, "", WalletColors.first()) }.takeIf { canWrite },
+                                fillWidth = fillWidth,
                             )
                         }
                         // The list's rows, under the cards.
@@ -304,7 +305,7 @@ internal fun AssetsScreen(
                                         PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s))
                                     }
                                 }
-                                item(key = AssetsScreenItem.CONTROLS.key) { controls() }
+                                item(key = AssetsScreenItem.CONTROLS.key) { controls(false) }
                                 if (holdings.isEmpty) {
                                     item(key = AssetsScreenItem.EMPTY.key) {
                                         AssetsEmptyState(onAdd = {

@@ -85,7 +85,7 @@ internal fun PortfolioChartCard(
     total: Money = trend.total,
     /** Net money put in over time (Securo 0.24), drawn as a dashed line; `null` from an older server. */
     invested: List<InvestedPoint>? = null,
-    /** The whole width instead of the content width cap (the wide grid). */
+    /** The width it's given, with no cap or margins of its own (the wide grid, which spaces it). */
     fillWidth: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
@@ -108,8 +108,12 @@ internal fun PortfolioChartCard(
 
     // Filled, like every chart and summary card.
     SecuroCard(
-        (if (fillWidth) modifier.fillMaxWidth() else modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth())
-            .padding(horizontal = dims.spacing.l)
+        // The wide grid spaces it: the width it's given, with no margins of its own.
+        if (fillWidth) {
+            modifier.fillMaxWidth()
+        } else {
+            modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth().padding(horizontal = dims.spacing.l)
+        },
     ) {
         Column(
             Modifier.padding(dims.spacing.l),
@@ -334,8 +338,11 @@ private const val SHORT_SPAN_DAYS = 186
 internal fun PortfolioChartPlaceholder(modifier: Modifier = Modifier, fillWidth: Boolean = false) {
     val dims = MaterialTheme.dims
     ShimmerCards(
-        (if (fillWidth) modifier.fillMaxWidth() else modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth())
-            .padding(horizontal = dims.spacing.l),
+        if (fillWidth) {
+            modifier.fillMaxWidth()
+        } else {
+            modifier.widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth().padding(horizontal = dims.spacing.l)
+        },
         heights = listOf(dims.skeleton.chartCard),
     )
 }
