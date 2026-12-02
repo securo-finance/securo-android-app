@@ -279,7 +279,8 @@
     <string name="feature_assets_ui_chart_invested">Investito netto</string>
     <string name="feature_assets_ui_chart_invested_body">Denaro netto investito: acquisti e commissioni meno il ricavato delle vendite, al cambio di ogni giorno</string>
     <string name="feature_assets_ui_risk_title">Rischio</string>
-    <string name="feature_assets_ui_risk_hint">Osservato dal %1$s al %2$s (%3$s rendimenti). Il periodo è limitato dalle valutazioni disponibili; Sharpe, Sortino e Calmar richiedono almeno 60 rendimenti.</string>
+    <string name="feature_assets_ui_risk_hint">Osservato dal %1$s al %2$s (%3$s rendimenti). Sharpe, Sortino e Calmar richiedono almeno 60 rendimenti.</string>
+    <string name="feature_assets_ui_risk_hint_limited">Osservato dal %1$s al %2$s (%3$s rendimenti). Il periodo è limitato dalle valutazioni disponibili; Sharpe, Sortino e Calmar richiedono almeno 60 rendimenti.</string>
     <string name="feature_assets_ui_risk_portfolio">Portafoglio</string>
     <string name="feature_assets_ui_risk_annualized_return">Rendimento annualizzato</string>
     <string name="feature_assets_ui_risk_volatility">Volatilità</string>

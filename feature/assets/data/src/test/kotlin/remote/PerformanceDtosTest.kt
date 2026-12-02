@@ -2,6 +2,7 @@ package com.usesecuro.feature.assets.data.remote
 
 import com.usesecuro.feature.assets.repositoryapi.PerformanceMethod
 import com.usesecuro.feature.assets.repositoryapi.BenchmarkError
+import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -69,5 +70,27 @@ class PerformanceDtosTest {
 
         assertNull(dto.toModel().risk)
         assertNull(dto.toModel().benchmarks.single().risk)
+    }
+
+    @Test
+    fun readsThePeriodSecuroMeasured() {
+        val json = Json { ignoreUnknownKeys = true }
+        fun read(period: String) = json.decodeFromString(
+            PerformanceDto.serializer(),
+            """{"period":"$period","start_date":"2025-11-30","end_date":"2026-11-30"}""",
+        ).toModel()
+
+        assertEquals(PerformancePeriod.YEARS_3, read("3y").period)
+        assertNull(read("10y").period)
+    }
+
+    @Test
+    fun theRequestedStartIsMonthsBackLikeSecuros() {
+        val end = LocalDate(2026, 5, 31)
+
+        assertEquals(LocalDate(2026, 2, 28), PerformancePeriod.MONTHS_3.requestedStart(end))
+        assertEquals(LocalDate(2025, 5, 31), PerformancePeriod.YEAR_1.requestedStart(end))
+        assertEquals(LocalDate(2021, 5, 31), PerformancePeriod.YEARS_5.requestedStart(end))
+        assertEquals(LocalDate(2026, 1, 1), PerformancePeriod.YEAR_TO_DATE.requestedStart(end))
     }
 }
