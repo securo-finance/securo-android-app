@@ -1,5 +1,15 @@
 package com.usesecuro.feature.reports.ui.plugin
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.lazy.LazyColumn
+import com.usesecuro.feature.reports.repositoryapi.ReportBlock
+import com.usesecuro.core.ui.state.EmptyState
+import androidx.compose.ui.unit.Dp
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +39,7 @@ import com.usesecuro.core.designsystem.component.FullLineSpan
 import com.usesecuro.core.designsystem.component.TileCard
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.feature.reports.repositoryapi.PluginReport
 import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
 import com.usesecuro.feature.reports.ui.R
 
@@ -91,4 +102,89 @@ private fun PluginReportTile(report: PluginReportInfo, onOpen: (PluginReportInfo
             }
         }
     }
+}
+
+/**
+ * A plugin's report on wide windows: the period chips centered across the width, then its figures
+ * (KPI blocks) two to a row, as tall as each other; tables, charts, progress and a query's rows take
+ * the whole width.
+ */
+@Composable
+internal fun PluginReportGrid(
+    uiState: PluginReportUiState,
+    report: PluginReport,
+    onSelectPeriod: (PluginPeriod) -> Unit,
+    width: Dp,
+) {
+    val dims = MaterialTheme.dims
+    // At most two columns' width, centered, like the Reports tabs.
+    val side = ((width - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = side, top = dims.spacing.s, end = side, bottom = dims.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    ) {
+        if (uiState.info != null) {
+            item(key = "periods") {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(dims.spacing.s, Alignment.CenterHorizontally),
+                ) {
+                    PluginPeriod.entries.forEach { period ->
+                        FilterChip(
+                            selected = period == uiState.period,
+                            onClick = { onSelectPeriod(period) },
+                            label = { Text(stringResource(period.labelRes)) },
+                        )
+                    }
+                }
+            }
+        }
+        if (report.rows.isEmpty() && report.blocks.isEmpty()) {
+            item(key = "empty") {
+                EmptyState(stringResource(R.string.feature_reports_ui_plugin_empty), Modifier.fillMaxWidth().padding(dims.spacing.xl))
+            }
+            return@LazyColumn
+        }
+        if (report.rows.isNotEmpty()) item(key = "rows") { PluginRowsCard(report) }
+        pairedBlocks(report.blocks).forEachIndexed { index, line ->
+            item(key = "line-$index") {
+                if (line.size == 1 && line.single() !is ReportBlock.Kpi) {
+                    PluginBlockCard(line.single(), report.currency, Modifier.fillMaxWidth())
+                } else {
+                    // Two figures side by side, as tall as the taller one, in the report's order.
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+                        line.forEach { block -> PluginBlockCard(block, report.currency, Modifier.weight(1f).fillMaxHeight()) }
+                        if (line.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The report's blocks as lines: consecutive figures (KPIs) two to a line, everything else on a line
+ * of its own, in the report's order.
+ */
+internal fun pairedBlocks(blocks: List<ReportBlock>): List<List<ReportBlock>> {
+    val lines = mutableListOf<List<ReportBlock>>()
+    var pending: ReportBlock? = null
+    blocks.forEach { block ->
+        if (block is ReportBlock.Kpi) {
+            val first = pending
+            if (first == null) {
+                pending = block
+            } else {
+                lines += listOf(first, block)
+                pending = null
+            }
+        } else {
+            pending?.let { lines += listOf(it) }
+            pending = null
+            lines += listOf(block)
+        }
+    }
+    pending?.let { lines += listOf(it) }
+    return lines
 }

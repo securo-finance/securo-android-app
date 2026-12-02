@@ -123,42 +123,57 @@ internal fun PluginReportScreen(
         },
     ) { padding ->
         val report = uiState.report
-        LazyColumn(
-            Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(bottom = dims.spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            if (uiState.info != null) {
-                item(key = "periods") { PeriodChips(uiState.period, onSelectPeriod) }
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            // Wide windows (a tablet in landscape): the figures two by two, the period centered.
+            if (maxWidth >= dims.layout.twoColumnMinWidth && report != null && !uiState.isLoading) {
+                PluginReportGrid(uiState, report, onSelectPeriod, maxWidth)
+                return@BoxWithConstraints
             }
-            when {
-                uiState.isLoading -> item(key = "loading") { ShimmerList(Modifier.contentWidth().padding(dims.spacing.l)) }
-                report == null -> item(key = "error") {
-                    ErrorState(
-                        message = uiState.errorDetail
-                            ?: stringResource(uiState.error?.messageRes ?: R.string.feature_reports_ui_retry),
-                        onRetry = onRetry,
-                        modifier = Modifier.contentWidth().padding(dims.spacing.xl),
-                    )
+            PluginReportColumn(uiState, onSelectPeriod, onRetry)
+        }
+    }
+}
+
+/** The report in one column, on phones and narrower windows (and while it loads or fails). */
+@Composable
+private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (PluginPeriod) -> Unit, onRetry: () -> Unit) {
+    val dims = MaterialTheme.dims
+    val report = uiState.report
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = dims.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (uiState.info != null) {
+            item(key = "periods") { PeriodChips(uiState.period, onSelectPeriod) }
+        }
+        when {
+            uiState.isLoading -> item(key = "loading") { ShimmerList(Modifier.contentWidth().padding(dims.spacing.l)) }
+            report == null -> item(key = "error") {
+                ErrorState(
+                    message = uiState.errorDetail
+                        ?: stringResource(uiState.error?.messageRes ?: R.string.feature_reports_ui_retry),
+                    onRetry = onRetry,
+                    modifier = Modifier.contentWidth().padding(dims.spacing.xl),
+                )
+            }
+            report.rows.isEmpty() && report.blocks.isEmpty() -> item(key = "empty") {
+                EmptyState(
+                    stringResource(R.string.feature_reports_ui_plugin_empty),
+                    Modifier.contentWidth().padding(dims.spacing.xl),
+                )
+            }
+            else -> {
+                if (report.rows.isNotEmpty()) {
+                    item(key = "rows") { PluginRowsCard(report, Modifier.contentWidth().padding(horizontal = dims.spacing.l)) }
                 }
-                report.rows.isEmpty() && report.blocks.isEmpty() -> item(key = "empty") {
-                    EmptyState(
-                        stringResource(R.string.feature_reports_ui_plugin_empty),
-                        Modifier.contentWidth().padding(dims.spacing.xl),
+                items(count = report.blocks.size, key = { "block-$it" }) { index ->
+                    PluginBlockCard(
+                        report.blocks[index],
+                        report.currency,
+                        Modifier.contentWidth().padding(horizontal = dims.spacing.l),
                     )
-                }
-                else -> {
-                    if (report.rows.isNotEmpty()) {
-                        item(key = "rows") { PluginRowsCard(report, Modifier.contentWidth().padding(horizontal = dims.spacing.l)) }
-                    }
-                    items(count = report.blocks.size, key = { "block-$it" }) { index ->
-                        PluginBlockCard(
-                            report.blocks[index],
-                            report.currency,
-                            Modifier.contentWidth().padding(horizontal = dims.spacing.l),
-                        )
-                    }
                 }
             }
         }
@@ -185,7 +200,7 @@ private fun PeriodChips(selected: PluginPeriod, onSelect: (PluginPeriod) -> Unit
     }
 }
 
-private val PluginPeriod.labelRes: Int
+internal val PluginPeriod.labelRes: Int
     get() = when (this) {
         PluginPeriod.THIS_MONTH -> R.string.feature_reports_ui_range_this_month
         PluginPeriod.LAST_MONTH -> R.string.feature_reports_ui_range_last_month
