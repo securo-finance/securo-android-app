@@ -26,8 +26,9 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import androidx.compose.material.icons.rounded.FileUpload
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.FilterChip
@@ -195,44 +196,43 @@ internal fun AssetsScreen(
     val canWrite = LocalWorkspaceAccess.current.canWrite
     val openActions: ((Asset) -> Unit)? = { asset: Asset -> holdingActions = asset.id }.takeIf { canWrite }
 
+    // A tap outside the open FAB menu closes it, and so does leaving the Holdings tab.
+    val fabState = rememberExpandableFabState()
+    LaunchedEffect(tab) { fabState.expanded = false }
+
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.closesFabMenuOnOutsideTap(fabState),
         topBar = {
             SecuroTopAppBar(
                 title = stringResource(R.string.feature_assets_ui_title),
                 onBack = onBack,
                 actions = {
-                    // Securo 0.21: re-quote every market holding at once (writers, on the Holdings tab).
-                    if (canWrite && tab == AssetsTab.HOLDINGS) {
-                        if (uiState.refreshingAllPrices) {
-                            CircularProgressIndicator(
-                                Modifier.size(dims.icon.medium).padding(end = dims.spacing.m),
-                            )
-                        } else {
-                            IconButton(onClick = onRefreshAllPrices) {
-                                Icon(
-                                    Icons.Rounded.Refresh,
-                                    stringResource(R.string.feature_assets_ui_refresh_all)
-                                )
-                            }
-                        }
-                    }
-                    // Viewers too: the import screen shows them the past imports, read only.
-                    IconButton(onClick = { onNavigate(AssetImportKey) }) {
-                        Icon(
-                            Icons.Rounded.FileUpload,
-                            stringResource(R.string.feature_assets_ui_import)
+                    // "Refresh all prices" runs from the FAB menu; its progress shows here.
+                    if (uiState.refreshingAllPrices) {
+                        CircularProgressIndicator(
+                            Modifier.size(dims.icon.medium).padding(end = dims.spacing.m),
                         )
+                    }
+                    // Viewers have no FAB menu: the import screen shows them the past imports, read only.
+                    if (!canWrite) {
+                        IconButton(onClick = { onNavigate(AssetImportKey) }) {
+                            Icon(
+                                Icons.Rounded.FileUpload,
+                                stringResource(R.string.feature_assets_ui_import)
+                            )
+                        }
                     }
                 },
             )
         },
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            if (canWrite) {
                 if (tab == AssetsTab.HOLDINGS) {
-                    SecuroExtendedFab(
-                        onClick = { onNavigate(AssetEditorKey()) },
-                        text = stringResource(R.string.feature_assets_ui_add),
+                    HoldingsFabMenu(
+                        state = fabState,
+                        onAddAsset = { onNavigate(AssetEditorKey()) },
+                        onRefreshAllPrices = { if (!uiState.refreshingAllPrices) onRefreshAllPrices() },
+                        onImport = { onNavigate(AssetImportKey) },
                     )
                 } else if (tab == AssetsTab.TRANSACTIONS) {
                     SecuroExtendedFab(
