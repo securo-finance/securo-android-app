@@ -1,5 +1,7 @@
 package com.usesecuro.feature.rules.ui
 
+import com.usesecuro.core.designsystem.component.ShimmerList
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.compose.ui.graphics.graphicsLayer
@@ -566,3 +568,18 @@ internal fun CardLine(content: @Composable RowScope.() -> Unit) {
         content = content,
     )
 }
+
+/** The rules loading: rows, or on expanded windows ([twoColumns]) cards two to a line, like [ruleItems]. */
+@Composable
+internal fun RulesLoading(twoColumns: Boolean) {
+    val dims = MaterialTheme.dims
+    if (twoColumns) {
+        val cards = List(RULE_SKELETON_CARDS) { dims.skeleton.cardTall }
+        ShimmerColumns(listOf(cards, cards), Modifier.wideContentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s))
+    } else {
+        ShimmerList()
+    }
+}
+
+/** Rule cards that shimmer in each column while the rules load. */
+private const val RULE_SKELETON_CARDS = 3

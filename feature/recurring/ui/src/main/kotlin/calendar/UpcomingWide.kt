@@ -1,5 +1,6 @@
 package com.usesecuro.feature.recurring.ui.calendar
 
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -84,7 +85,7 @@ internal fun UpcomingWide(uiState: RecurringUiState, actions: UpcomingActions) {
         }
         // "This month" (or the tapped day) on the right, the whole height.
         if (upcoming == null) {
-            ShimmerCards(Modifier.weight(1f).padding(side), heights = listOf(dims.skeleton.header, dims.skeleton.cardTall))
+            ShimmerTiles(Modifier.weight(1f).padding(top = dims.spacing.s, end = side), sections = 2, rows = 1)
             return@Row
         }
             val (income, bills) = upcoming.items.partition { it.rule.type == RecurringType.INCOME }

@@ -1,5 +1,9 @@
 package com.usesecuro.feature.reports.ui.plugin
 
+import com.usesecuro.core.designsystem.theme.wideContentWidth
+import com.usesecuro.core.designsystem.component.SHORT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -47,7 +51,7 @@ internal fun PluginReportsList(
 ) {
     val dims = MaterialTheme.dims
     when {
-        reports == null -> ShimmerList(modifier.padding(dims.spacing.l))
+        reports == null -> ShimmerListOrTiles(modifier, heightRatio = SHORT_TILE_RATIO, headings = false)
         // Centered in the page on expanded windows (a tablet in landscape), at its top elsewhere.
         reports.isEmpty() -> Box(
             modifier.fillMaxSize(),
@@ -134,14 +138,14 @@ internal fun PluginReportScreen(
                 PluginReportGrid(uiState, report, onSelectPeriod, maxWidth)
                 return@BoxWithConstraints
             }
-            PluginReportColumn(uiState, onSelectPeriod, onRetry)
+            PluginReportColumn(uiState, onSelectPeriod, onRetry, wide = maxWidth >= dims.layout.twoColumnMinWidth)
         }
     }
 }
 
 /** The report in one column, on phones and narrower windows (and while it loads or fails). */
 @Composable
-private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (PluginPeriod) -> Unit, onRetry: () -> Unit) {
+private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (PluginPeriod) -> Unit, onRetry: () -> Unit, wide: Boolean = false) {
     val dims = MaterialTheme.dims
     val report = uiState.report
     LazyColumn(
@@ -154,7 +158,15 @@ private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (Pl
             item(key = "periods") { PeriodChips(uiState.period, onSelectPeriod) }
         }
         when {
-            uiState.isLoading -> item(key = "loading") { ShimmerList(Modifier.contentWidth().padding(dims.spacing.l)) }
+            uiState.isLoading -> item(key = "loading") {
+                // On wide windows the figures load two by two, like [PluginReportGrid].
+                if (wide) {
+                    val cards = listOf(dims.skeleton.cardTall, dims.skeleton.cardTall)
+                    ShimmerColumns(listOf(cards, cards), Modifier.wideContentWidth().padding(dims.spacing.l))
+                } else {
+                    ShimmerList(Modifier.contentWidth().padding(dims.spacing.l))
+                }
+            }
             report == null -> item(key = "error") {
                 ErrorState(
                     message = uiState.errorDetail

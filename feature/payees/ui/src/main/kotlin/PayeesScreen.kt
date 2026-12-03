@@ -1,5 +1,8 @@
 package com.usesecuro.feature.payees.ui
 
+import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -244,7 +247,7 @@ internal fun PayeesScreen(
                     // the others shimmer until the swipe settles.
                     SortRow(uiState.filters.sort, onSort = { sorting = true })
                     if (page != tab.ordinal) {
-                        ShimmerList()
+                        ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO, headings = false)
                     } else {
                         PullToRefreshBox(
                             isRefreshing = uiState.isRefreshing,
@@ -270,7 +273,9 @@ internal fun PayeesScreen(
                                     verticalArrangement = Arrangement.spacedBy(gap),
                                 ) {
                                     when {
-                                        payees == null -> fullLineItem(key = PayeesScreenItem.LOADING.key) { ShimmerList() }
+                                        payees == null -> fullLineItem(key = PayeesScreenItem.LOADING.key) {
+                                            if (tiles) ShimmerTiles(Modifier.padding(top = dims.spacing.s), heightRatio = COMPACT_TILE_RATIO, headings = false) else ShimmerList()
+                                        }
                                         payees.isEmpty() -> emptyStateItem(key = PayeesScreenItem.EMPTY.key, pageHeight = maxHeight) {
                                             EmptyState(
                                                 stringResource(if (uiState.all.isEmpty()) R.string.feature_payees_ui_empty else R.string.feature_payees_ui_no_match),

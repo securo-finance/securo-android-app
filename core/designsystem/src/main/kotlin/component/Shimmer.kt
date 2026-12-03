@@ -226,7 +226,7 @@ private class ShimmerBandNode(private var theme: ShimmerTheme) : Modifier.Node()
 /** Announced once as "Loading" instead of as empty shapes. */
 @Composable
 @ReadOnlyComposable
-private fun Modifier.loadingSemantics(): Modifier {
+internal fun Modifier.loadingSemantics(): Modifier {
     val description = stringResource(R.string.core_designsystem_loading)
     return clearAndSetSemantics { contentDescription = description }
 }

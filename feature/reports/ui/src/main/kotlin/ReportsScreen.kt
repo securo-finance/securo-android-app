@@ -1,5 +1,7 @@
 package com.usesecuro.feature.reports.ui
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -199,19 +201,31 @@ internal fun ReportsScreen(
                 if (page >= reportPages) {
                     PluginReportsList(pluginReports, onOpen = onOpenPluginReport)
                 } else if (page != uiState.tab.ordinal) {
-                    ShimmerCards(
-                        Modifier.fillMaxSize().padding(
-                            start = dims.spacing.l,
-                            top = dims.spacing.m,
-                            end = dims.spacing.l
-                        ),
-                        heights = listOf(
-                            dims.skeleton.header,
-                            dims.skeleton.chartTall,
-                            dims.skeleton.row,
-                            dims.skeleton.row
-                        ),
-                    )
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                            // Like [ReportList] on wide windows: the controls, then two columns of cards.
+                            val side = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l)
+                            ShimmerColumns(
+                                reportWideSkeleton(),
+                                Modifier.fillMaxSize().padding(start = side, top = dims.spacing.m, end = side),
+                                headers = listOf(dims.skeleton.header),
+                            )
+                        } else {
+                            ShimmerCards(
+                                Modifier.fillMaxSize().padding(
+                                    start = dims.spacing.l,
+                                    top = dims.spacing.m,
+                                    end = dims.spacing.l
+                                ),
+                                heights = listOf(
+                                    dims.skeleton.header,
+                                    dims.skeleton.chartTall,
+                                    dims.skeleton.row,
+                                    dims.skeleton.row
+                                ),
+                            )
+                        }
+                    }
                 } else {
                     PullToRefreshBox(
                         isRefreshing = uiState.isRefreshing,

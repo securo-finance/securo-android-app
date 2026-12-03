@@ -147,7 +147,10 @@ fun TileCard(
  */
 fun Modifier.atLeastSquare(heightRatio: Float = 1f): Modifier = layout { measurable, constraints ->
     val minHeight = (constraints.maxWidth * heightRatio).toInt()
-    val placeable = measurable.measure(constraints.copy(minHeight = maxOf(constraints.minHeight, minHeight)))
+    // Never above the height it may take: a bounded parent with less room left would throw.
+    val placeable = measurable.measure(
+        constraints.copy(minHeight = maxOf(constraints.minHeight, minHeight).coerceAtMost(constraints.maxHeight)),
+    )
     layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 

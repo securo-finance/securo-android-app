@@ -71,3 +71,36 @@ private fun ShimmerLinesPreview() {
         }
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun ShimmerTilesPreview() {
+    SecuroTheme {
+        Surface {
+            val dims = MaterialTheme.dims
+            ShimmerTiles(Modifier.padding(dims.spacing.l), headers = listOf(dims.skeleton.summary), sections = 1, rows = 1)
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ShimmerColumnsPreview() {
+    SecuroTheme {
+        Surface {
+            val dims = MaterialTheme.dims
+            ShimmerColumns(
+                listOf(listOf(dims.skeleton.chart, dims.skeleton.cardSmall), listOf(dims.skeleton.cardTall)),
+                Modifier.padding(dims.spacing.l),
+            )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun ShimmerListOrTilesPreview() {
+    SecuroTheme {
+        Surface { ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO) }
+    }
+}
