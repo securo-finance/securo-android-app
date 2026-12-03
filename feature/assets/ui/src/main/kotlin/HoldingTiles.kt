@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.designsystem.component.ShimmerTiles
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,7 +40,6 @@ import com.usesecuro.feature.assets.navigation.AssetDetailKey
 import com.usesecuro.feature.assets.repositoryapi.Asset
 import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartCard
 import com.usesecuro.feature.assets.ui.portfolio.PortfolioChartPlaceholder
-import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.feature.assets.ui.shared.displayName
 import com.usesecuro.core.ui.format.formatChange
 import com.usesecuro.core.ui.format.formatPercent
@@ -84,8 +85,12 @@ internal fun HoldingsGrid(
         // The cards and headings pad themselves like the list's: drawn out over the grid's own side
         // padding, their edges line up with the tiles'.
         if (holdings == null) {
+            // The chart beside the total, then a wallet's tiles, like the page once it loads.
             wide("loading", side) {
-                ShimmerCards(Modifier.padding(horizontal = side), heights = listOf(dims.skeleton.summary, dims.skeleton.chartCard))
+                Column(Modifier.padding(horizontal = side), verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+                    ShimmerColumns(listOf(listOf(dims.skeleton.chartCard), listOf(dims.skeleton.chartFull)))
+                    ShimmerTiles(sections = 2, rows = 1)
+                }
             }
             return@LazyVerticalGrid
         }

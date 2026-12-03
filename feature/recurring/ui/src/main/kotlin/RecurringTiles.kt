@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import com.usesecuro.core.designsystem.component.ShimmerCards
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.designsystem.component.TileCard
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.component.edgeToEdgeItem
@@ -56,7 +56,7 @@ internal fun RecurringGrid(
         if (presentation == null) {
             // Its place shimmers while the rules load, so the page doesn't switch layouts.
             edgeToEdgeItem("loading", side) {
-                ShimmerCards(Modifier.padding(horizontal = side), heights = listOf(dims.skeleton.summary, dims.skeleton.cardTall))
+                ShimmerTiles(Modifier.padding(horizontal = side), headers = listOf(dims.skeleton.summary))
             }
             return@LazyVerticalGrid
         }

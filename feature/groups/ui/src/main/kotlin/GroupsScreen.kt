@@ -1,5 +1,7 @@
 package com.usesecuro.feature.groups.ui
 
+import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.feature.groups.navigation.GroupSearchKey
@@ -175,7 +177,7 @@ internal fun GroupsScreen(
             ) { page ->
                 // Only the selected tab's page has its groups; the others shimmer until the swipe settles.
                 if (page != uiState.filter.ordinal) {
-                    ShimmerList()
+                    ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO, headings = false)
                 } else {
                     PullToRefreshBox(
                         isRefreshing = uiState.isRefreshing,
@@ -212,8 +214,12 @@ internal fun GroupsScreen(
                         }
                         BoxWithConstraints(Modifier.fillMaxSize()) {
                             // Wide windows (a tablet in landscape): square-like cards, the message centered.
-                            if (groups != null && maxWidth >= dims.layout.twoColumnMinWidth) {
-                                GroupsGrid(groups, maxHeight, onOpen = { onNavigate(GroupDetailKey(it.id)) }, empty = empty)
+                            if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                                if (groups == null) {
+                                    ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO, headings = false)
+                                } else {
+                                    GroupsGrid(groups, maxHeight, onOpen = { onNavigate(GroupDetailKey(it.id)) }, empty = empty)
+                                }
                                 return@BoxWithConstraints
                             }
                         LazyColumn(

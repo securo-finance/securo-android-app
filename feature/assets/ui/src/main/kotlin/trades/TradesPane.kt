@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui.trades
 
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.designsystem.component.fullLineItem
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.designsystem.component.atLeastSquare
@@ -120,7 +121,9 @@ internal fun TradesPane(
             }
             val trades = uiState.trades
             when {
-                trades == null -> fullLineItem(key = TradesPaneItem.LOADING.key) { ShimmerList() }
+                trades == null -> fullLineItem(key = TradesPaneItem.LOADING.key) {
+                    if (tiles) ShimmerTiles(Modifier.padding(top = dims.spacing.s), headings = false) else ShimmerList()
+                }
                 trades.isEmpty() -> emptyStateItem(key = TradesPaneItem.EMPTY.key, pageHeight = maxHeight) {
                     Column(
                         Modifier.contentWidth().padding(

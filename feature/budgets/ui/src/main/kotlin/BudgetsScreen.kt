@@ -1,5 +1,6 @@
 package com.usesecuro.feature.budgets.ui
 
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.designsystem.component.SecuroCard
@@ -194,15 +195,13 @@ internal fun BudgetsScreen(
                                 key = BudgetsScreenKeys.LOADING.key,
                                 span = FullLine
                             ) {
-                                ShimmerCards(
-                                    heights = listOf(
-                                        dims.skeleton.summary,
-                                        dims.skeleton.row,
-                                        dims.skeleton.row,
-                                        dims.skeleton.row,
-                                        dims.skeleton.row
-                                    )
-                                )
+                                val rows = List(BUDGET_SKELETON_ROWS) { dims.skeleton.row }
+                                if (wide) {
+                                    // The summary over the budgets' two columns.
+                                    ShimmerColumns(listOf(rows, rows), headers = listOf(dims.skeleton.summary))
+                                } else {
+                                    ShimmerCards(heights = listOf(dims.skeleton.summary) + rows)
+                                }
                             }
 
                             presentation.budgeted.isEmpty() && presentation.unbudgeted.isEmpty() -> item(
@@ -428,3 +427,6 @@ private fun SummaryCard(p: BudgetsPresentation) {
 
 /** A row across every column of the grid (headings, the summary, messages). */
 private val FullLine: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+
+/** Budget rows that shimmer while a month loads (per column on wide windows). */
+private const val BUDGET_SKELETON_ROWS = 4

@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.component.ShimmerCards
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
@@ -72,7 +73,11 @@ internal fun MonthContent(
     val dims = MaterialTheme.dims
     val presentation = uiState.presentation
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (presentation != null && maxWidth >= dims.layout.twoColumnMinWidth) {
+        val wide = maxWidth >= dims.layout.twoColumnMinWidth
+        if (wide && presentation == null && uiState.error == null) {
+            // The two columns' shape while the month loads, not the phone's single column.
+            DashboardColumnsPlaceholder(sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l))
+        } else if (presentation != null && wide) {
             DashboardColumns(
                 presentation,
                 uiState.budgets,
@@ -165,10 +170,27 @@ internal fun dashboardCardHeights(): List<Dp> =
 @Composable
 internal fun MonthPlaceholder() {
     val dims = MaterialTheme.dims
-    ShimmerCards(
-        Modifier.fillMaxSize()
-            .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l),
-        heights = dashboardCardHeights()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            DashboardColumnsPlaceholder(sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l))
+        } else {
+            ShimmerCards(
+                Modifier.fillMaxSize()
+                    .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l),
+                heights = dashboardCardHeights()
+            )
+        }
+    }
+}
+
+/** [DashboardColumns]' shape while a month loads: the summary and spending on the left, the rest on the right. */
+@Composable
+private fun DashboardColumnsPlaceholder(sidePadding: Dp) {
+    val dims = MaterialTheme.dims
+    val skeleton = dims.skeleton
+    ShimmerColumns(
+        listOf(listOf(skeleton.cardTall, skeleton.chartLarge), listOf(skeleton.cardCompact, skeleton.chartTall)),
+        Modifier.fillMaxSize().padding(start = sidePadding, top = dims.spacing.s, end = sidePadding),
     )
 }
 

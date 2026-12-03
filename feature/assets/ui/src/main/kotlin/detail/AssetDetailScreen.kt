@@ -51,7 +51,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.feature.assets.repositoryapi.ValuationMethod
 import com.usesecuro.feature.assets.ui.R
 import com.usesecuro.feature.assets.ui.messageRes
@@ -172,10 +171,7 @@ internal fun AssetDetailScreen(
             modifier = Modifier.fillMaxSize().padding(padding)
         ) {
             if (asset == null) {
-                ShimmerCards(
-                    Modifier.padding(dims.spacing.l),
-                    heights = listOf(dims.skeleton.summary, dims.skeleton.chart, dims.skeleton.row)
-                )
+                AssetDetailLoading()
             } else {
                 // The ledger (market prices) or the value history, under the cards or beside them.
                 val history: LazyListScope.() -> Unit = {

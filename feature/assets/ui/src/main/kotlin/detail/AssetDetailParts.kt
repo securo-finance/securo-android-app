@@ -1,5 +1,9 @@
 package com.usesecuro.feature.assets.ui.detail
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.usesecuro.core.designsystem.component.ShimmerCards
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.feature.assets.ui.shared.visibleTicker
 
 import androidx.compose.ui.semantics.heading
@@ -623,3 +627,20 @@ private const val VALUE_AXIS_TICKS = 4
 
 /** A value chart spanning less than this shows days on its axis instead of months. */
 private const val DAY_LABEL_MONTHS = 3L
+
+/** The cards and the history while the holding loads: stacked on phones, side by side on wide windows. */
+@Composable
+internal fun AssetDetailLoading() {
+    val dims = MaterialTheme.dims
+    val skeleton = dims.skeleton
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            ShimmerColumns(
+                listOf(listOf(skeleton.summary, skeleton.chart), listOf(skeleton.row, skeleton.row, skeleton.row, skeleton.row)),
+                Modifier.padding(dims.spacing.l),
+            )
+        } else {
+            ShimmerCards(Modifier.padding(dims.spacing.l), heights = listOf(skeleton.summary, skeleton.chart, skeleton.row))
+        }
+    }
+}

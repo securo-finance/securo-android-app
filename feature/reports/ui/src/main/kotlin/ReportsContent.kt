@@ -1,5 +1,8 @@
 package com.usesecuro.feature.reports.ui
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.runtime.ReadOnlyComposable
+import com.usesecuro.core.designsystem.component.ShimmerColumns
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -69,14 +72,15 @@ internal fun ReportList(uiState: ReportsUiState, actions: ReportListActions) {
             ),
             verticalItemSpacing = dims.spacing.m,
         ) {
-            reportItems(uiState, actions)
+            reportItems(uiState, actions, wide)
         }
     }
 }
 
 private fun LazyStaggeredGridScope.reportItems(
     uiState: ReportsUiState,
-    actions: ReportListActions
+    actions: ReportListActions,
+    wide: Boolean,
 ) {
     centered(ReportsScreenItem.CONTROLS, fullLine = true) {
         Controls(
@@ -116,15 +120,20 @@ private fun LazyStaggeredGridScope.reportItems(
 
         presentation == null -> centered(ReportsScreenItem.LOADING, fullLine = true) {
             val dims = MaterialTheme.dims
-            ShimmerCards(
-                Modifier.padding(horizontal = dims.spacing.l),
-                heights = listOf(
-                    dims.skeleton.chartTall,
-                    dims.skeleton.row,
-                    dims.skeleton.row,
-                    dims.skeleton.row
+            if (wide) {
+                // The cards' two columns (the grid already pads the sides).
+                ShimmerColumns(reportWideSkeleton())
+            } else {
+                ShimmerCards(
+                    Modifier.padding(horizontal = dims.spacing.l),
+                    heights = listOf(
+                        dims.skeleton.chartTall,
+                        dims.skeleton.row,
+                        dims.skeleton.row,
+                        dims.skeleton.row
+                    )
                 )
-            )
+            }
         }
 
         presentation.report.points.isEmpty() -> centered(ReportsScreenItem.EMPTY, fullLine = true) {
@@ -288,3 +297,9 @@ private enum class ReportsScreenItem(val key: String) {
     CATEGORY_TRENDS("category_trends"),
     COMPOSITION("composition"),
 }
+
+/** A report's cards two to a line, as they load on wide windows: a chart and rows in each column. */
+@Composable
+@ReadOnlyComposable
+internal fun reportWideSkeleton(): List<List<Dp>> =
+    MaterialTheme.dims.skeleton.let { listOf(listOf(it.chartTall, it.row), listOf(it.chartTall, it.row)) }

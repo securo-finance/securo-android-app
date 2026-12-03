@@ -53,6 +53,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 import kotlinx.datetime.toJavaLocalDate
 import com.usesecuro.core.designsystem.component.ShimmerCards
+import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.calendar.MonthBar
 import com.usesecuro.core.ui.calendar.MonthCalendar
@@ -111,14 +112,14 @@ internal fun CalendarPane(
                         contentPadding = PaddingValues(top = dims.spacing.l, bottom = bottom),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        calendarItems(uiState, actions, month, latestMonth)
+                        calendarItems(uiState, actions, month, latestMonth, wide = true)
                     }
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                         contentPadding = PaddingValues(top = dims.spacing.s, bottom = bottom),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        dayListItems(uiState, actions, selected)
+                        dayListItems(uiState, actions, selected, wide = true)
                     }
                 }
             } else {
@@ -141,6 +142,7 @@ private fun LazyListScope.calendarItems(
     actions: CalendarActions,
     month: LocalDate,
     latestMonth: LocalDate,
+    wide: Boolean = false,
 ) {
     item(key = CalendarItem.FILTERS.key) {
         Filters(
@@ -170,13 +172,14 @@ private fun LazyListScope.calendarItems(
     if (presentation == null) {
         item(key = CalendarItem.LOADING.key) {
             val dims = MaterialTheme.dims
+            // On wide windows the day's transactions load beside the calendar, not under it.
             ShimmerCards(
                 Modifier.padding(dims.spacing.l),
-                heights = listOf(
-                    dims.skeleton.calendar,
-                    dims.skeleton.row,
-                    dims.skeleton.row
-                )
+                heights = if (wide) {
+                    listOf(dims.skeleton.calendar)
+                } else {
+                    listOf(dims.skeleton.calendar, dims.skeleton.row, dims.skeleton.row)
+                },
             )
         }
     } else {
@@ -195,8 +198,13 @@ private fun LazyListScope.dayListItems(
     uiState: CalendarUiState,
     actions: CalendarActions,
     selected: Set<String>,
+    wide: Boolean = false,
 ) {
-    val presentation = uiState.presentation ?: return
+    val presentation = uiState.presentation ?: run {
+        // Beside the calendar, the list's place shimmers too.
+        if (wide) item(key = CalendarItem.LIST_LOADING.key) { ShimmerList(rows = CALENDAR_LIST_ROWS) }
+        return
+    }
     item(key = CalendarItem.LIST_HEADER.key) {
         ListHeader(
             uiState.filters.day,
@@ -522,6 +530,7 @@ private enum class CalendarItem(val key: String) {
     FILTERS("filters"),
     MONTH("month"),
     LOADING("loading"),
+    LIST_LOADING("list-loading"),
     CALENDAR("calendar"),
     LIST_HEADER("list-header"),
     EMPTY("empty"),
@@ -530,3 +539,6 @@ private enum class CalendarItem(val key: String) {
     EXPENSES_HEADER("expenses-header"),
     TRANSFERS_NOTE("transfers-note"),
 }
+
+/** Rows that shimmer beside the calendar while a month loads. */
+private const val CALENDAR_LIST_ROWS = 5

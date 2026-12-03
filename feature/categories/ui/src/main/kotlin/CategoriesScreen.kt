@@ -1,5 +1,7 @@
 package com.usesecuro.feature.categories.ui
 
+import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
@@ -186,7 +188,9 @@ internal fun CategoriesScreen(
                     verticalArrangement = Arrangement.spacedBy(gap),
                 ) {
                     if (sections == null) {
-                        fullLineItem(key = CategoriesScreenItem.LOADING.key) { ShimmerList() }
+                        fullLineItem(key = CategoriesScreenItem.LOADING.key) {
+                            if (tiles) ShimmerTiles(Modifier.padding(top = dims.spacing.s), sections = 2, rows = 1, heightRatio = COMPACT_TILE_RATIO) else ShimmerList()
+                        }
                     } else {
                         // Nothing hidden: the chip would do nothing, so it isn't offered.
                         if (uiState.hasHidden || uiState.showHidden) line(CategoriesScreenItem.CONTROLS.key) {

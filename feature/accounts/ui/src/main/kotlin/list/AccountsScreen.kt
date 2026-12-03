@@ -1,5 +1,6 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.layout.SectionHeading
@@ -137,10 +138,26 @@ internal fun AccountsScreen(
                 .padding(padding),
         ) {
             when {
-                uiState.isLoading -> ShimmerList(Modifier.fillMaxSize())
+                uiState.isLoading -> AccountsLoading()
                 uiState.isEmpty -> EmptyAccounts(onAddAccount)
                 else -> AccountsList(uiState, onOpenAccount)
             }
+        }
+    }
+}
+
+/** Rows on phones; on wide windows the net worth across the width over square-like tiles, like [AccountsGrid]. */
+@Composable
+private fun AccountsLoading() {
+    val dims = MaterialTheme.dims
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            ShimmerTiles(
+                Modifier.padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l),
+                headers = listOf(dims.skeleton.summary),
+            )
+        } else {
+            ShimmerList(Modifier.fillMaxSize())
         }
     }
 }

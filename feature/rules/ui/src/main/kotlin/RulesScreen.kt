@@ -44,7 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
-import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.feature.rules.navigation.MatchRuleEditorKey
 import com.usesecuro.feature.rules.navigation.RuleEditorKey
@@ -315,7 +314,7 @@ internal fun RulesScreen(
                                     )
                                 }
                                 when {
-                                    rules == null -> item(key = RulesScreenItem.LOADING.key) { ShimmerList() }
+                                    rules == null -> item(key = RulesScreenItem.LOADING.key) { RulesLoading(twoColumns) }
                                     rules.isEmpty() -> emptyStateItem(key = RulesScreenItem.EMPTY.key) {
                                         Column(
                                             Modifier.contentWidth().padding(dims.spacing.xxl),

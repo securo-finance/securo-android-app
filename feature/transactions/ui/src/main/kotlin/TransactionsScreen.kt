@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.state.ToggleableState
@@ -336,7 +337,7 @@ internal fun TransactionsScreen(
                         ) {
                             when {
                                 presentation == null -> fullLineItem(key = TransactionsScreenKeys.LOADING.key) {
-                                    ShimmerList()
+                                    if (tiles) ShimmerTiles(Modifier.padding(top = dims.spacing.s), sections = 2, rows = 1) else ShimmerList()
                                 }
                                 // Nothing saved for this month and it could not be downloaded.
                                 uiState.fetchedAtEpochMillis == null && presentation.monthCount == 0 && uiState.error != null -> emptyStateItem(key = TransactionsScreenKeys.OFFLINE.key, pageHeight = maxHeight) {
