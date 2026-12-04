@@ -76,7 +76,7 @@
     <string name="feature_transactions_ui_clear_category">Remover categoria</string>
     <string name="feature_transactions_ui_date">Data</string>
     <string name="feature_transactions_ui_pending">Pendente</string>
-    <string name="feature_transactions_ui_pending_body">Ainda não liquidada; as transações pendentes nunca contam para os orçamentos.</string>
+    <string name="feature_transactions_ui_pending_body">Ainda não liquidada. Já conta para os orçamentos; os alertas de orçamento esperam pela liquidação.</string>
     <string name="feature_transactions_ui_installments">Pagar em prestações</string>
     <string name="feature_transactions_ui_installments_body">Uma transação deste valor por mês; as seguintes começam como pendentes.</string>
     <string name="feature_transactions_ui_installment_count">Número de prestações</string>
@@ -165,7 +165,7 @@
     <string name="feature_transactions_ui_fee_note_both">Comissão de %2$s + %3$s sobre “%1$s”.</string>
     <string name="feature_transactions_ui_payee">Beneficiário</string>
     <string name="feature_transactions_ui_no_payee">Sem beneficiário</string>
-    <string name="feature_transactions_ui_split_title">Dividir esta transação</string>
+    <string name="feature_transactions_ui_split_title">Partilhar com um grupo</string>
     <string name="feature_transactions_ui_split_body">Partilhe-a com os membros de um dos seus grupos.</string>
     <string name="feature_transactions_ui_split_group">Grupo</string>
     <string name="feature_transactions_ui_split_add_group">+ Adicionar grupo</string>

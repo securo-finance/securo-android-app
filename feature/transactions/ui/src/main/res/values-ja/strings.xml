@@ -74,7 +74,7 @@
     <string name="feature_transactions_ui_clear_category">カテゴリを削除</string>
     <string name="feature_transactions_ui_date">日付</string>
     <string name="feature_transactions_ui_pending">保留中</string>
-    <string name="feature_transactions_ui_pending_body">まだ確定していません。保留中の取引は予算に計上されません。</string>
+    <string name="feature_transactions_ui_pending_body">まだ確定していません。予算にはすでに計上され、予算アラートは確定後に反映されます。</string>
     <string name="feature_transactions_ui_installments">分割払い</string>
     <string name="feature_transactions_ui_installments_body">毎月この金額の取引を 1 件記録します。2 回目以降は保留中として始まります。</string>
     <string name="feature_transactions_ui_installment_count">分割回数</string>
@@ -161,7 +161,7 @@
     <string name="feature_transactions_ui_fee_note_both">「%1$s」に対する %2$s + %3$s の手数料。</string>
     <string name="feature_transactions_ui_payee">支払先</string>
     <string name="feature_transactions_ui_no_payee">支払先なし</string>
-    <string name="feature_transactions_ui_split_title">この取引を割り勘にする</string>
+    <string name="feature_transactions_ui_split_title">グループで分担する</string>
     <string name="feature_transactions_ui_split_body">グループのメンバーと分担します。</string>
     <string name="feature_transactions_ui_split_group">グループ</string>
     <string name="feature_transactions_ui_split_add_group">+ グループを追加</string>

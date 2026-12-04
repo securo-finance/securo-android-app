@@ -27,7 +27,7 @@ internal data class StoredUserPreferences(
     val theme: String = ThemeMode.SYSTEM.name,
     val dynamicColor: Boolean = false,
     val hideAmounts: Boolean = false,
-    val allowScreenshots: Boolean = true,
+    val allowScreenshots: Boolean = false,
     val attachmentsEnabled: Boolean = true,
     val attachmentMaxSizeMb: Int = DEFAULT_ATTACHMENT_SIZE_MB,
     val showTickerLogos: Boolean = true,

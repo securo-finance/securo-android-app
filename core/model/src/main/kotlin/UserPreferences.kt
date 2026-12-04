@@ -8,11 +8,11 @@ data class UserPreferences(
     /** Privacy mode: amounts are masked everywhere (spec section 7). */
     val hideAmounts: Boolean = false,
     /**
-     * Allows screen capture (screenshots, screen-share, recents preview). Default on by product
-     * choice; turning it off applies `FLAG_SECURE` (spec section 8, PLATFORM-3, which is otherwise
-     * secure-by-default). Turning protection off (allowing capture) needs `confirmIdentity()`.
+     * Allows screen capture (screenshots, screen-share, recents preview). Off by default, so
+     * `FLAG_SECURE` applies (spec section 8, PLATFORM-3, secure-by-default), as Preferences says.
+     * Turning protection off (allowing capture) needs `confirmIdentity()`.
      */
-    val allowScreenshots: Boolean = true,
+    val allowScreenshots: Boolean = false,
     /** Transactions can have attachments (receipts, documents); on by default. */
     val attachmentsEnabled: Boolean = true,
     /** The largest file the app uploads, one of [ATTACHMENT_SIZE_CHOICES_MB]; Securo's own limit still applies. */

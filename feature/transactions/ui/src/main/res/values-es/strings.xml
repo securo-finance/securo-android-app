@@ -76,7 +76,7 @@
     <string name="feature_transactions_ui_clear_category">Quitar categoría</string>
     <string name="feature_transactions_ui_date">Fecha</string>
     <string name="feature_transactions_ui_pending">Pendiente</string>
-    <string name="feature_transactions_ui_pending_body">Aún no se ha liquidado; las transacciones pendientes nunca cuentan para los presupuestos.</string>
+    <string name="feature_transactions_ui_pending_body">Aún no se ha liquidado. Ya cuenta en los presupuestos; los avisos de presupuesto esperan a que se liquide.</string>
     <string name="feature_transactions_ui_installments">Pagar a plazos</string>
     <string name="feature_transactions_ui_installments_body">Una transacción de este importe cada mes; las siguientes empiezan como pendientes.</string>
     <string name="feature_transactions_ui_installment_count">Número de plazos</string>
@@ -165,7 +165,7 @@
     <string name="feature_transactions_ui_fee_note_both">Comisión de %2$s + %3$s sobre “%1$s”.</string>
     <string name="feature_transactions_ui_payee">Beneficiario</string>
     <string name="feature_transactions_ui_no_payee">Sin beneficiario</string>
-    <string name="feature_transactions_ui_split_title">Dividir esta transacción</string>
+    <string name="feature_transactions_ui_split_title">Compartir con un grupo</string>
     <string name="feature_transactions_ui_split_body">Compártela con los miembros de uno de tus grupos.</string>
     <string name="feature_transactions_ui_split_group">Grupo</string>
     <string name="feature_transactions_ui_split_add_group">+ Añadir grupo</string>

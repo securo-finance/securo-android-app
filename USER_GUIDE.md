@@ -147,7 +147,8 @@ Open from the profile avatar. Highlights:
     for screenshots or screen-sharing); the sign-in screen still shows it.
   - **Show ticker logos** — off stops loading asset logos from the market data
     provider (which would reveal what you hold).
-  - **Allow screenshots** — toggles screen-capture protection (`FLAG_SECURE`).
+  - **Allow screenshots** — off by default: screen-capture protection (`FLAG_SECURE`)
+    keeps balances out of screenshots, recordings and the recent apps list.
 - **Security** — fingerprint sign-in, change password, two-step verification.
   Sensitive changes ask you to confirm your identity (biometric or device PIN).
 - **Attachments** — enable/disable and set a maximum upload size.

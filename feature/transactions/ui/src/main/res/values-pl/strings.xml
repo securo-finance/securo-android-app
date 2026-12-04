@@ -77,7 +77,7 @@
     <string name="feature_transactions_ui_clear_category">Usuń kategorię</string>
     <string name="feature_transactions_ui_date">Data</string>
     <string name="feature_transactions_ui_pending">Oczekująca</string>
-    <string name="feature_transactions_ui_pending_body">Jeszcze nierozliczona; oczekujące transakcje nigdy nie liczą się do budżetów.</string>
+    <string name="feature_transactions_ui_pending_body">Jeszcze nierozliczona. Już liczy się do budżetów; alerty budżetowe czekają na rozliczenie.</string>
     <string name="feature_transactions_ui_installments">Płać w ratach</string>
     <string name="feature_transactions_ui_installments_body">Jedna transakcja na tę kwotę co miesiąc; kolejne zaczynają jako oczekujące.</string>
     <string name="feature_transactions_ui_installment_count">Liczba rat</string>
@@ -167,7 +167,7 @@
     <string name="feature_transactions_ui_fee_note_both">Opłata %2$s + %3$s od „%1$s”.</string>
     <string name="feature_transactions_ui_payee">Odbiorca</string>
     <string name="feature_transactions_ui_no_payee">Brak odbiorcy</string>
-    <string name="feature_transactions_ui_split_title">Podziel tę transakcję</string>
+    <string name="feature_transactions_ui_split_title">Udostępnij grupie</string>
     <string name="feature_transactions_ui_split_body">Podziel się nią z członkami jednej ze swoich grup.</string>
     <string name="feature_transactions_ui_split_group">Grupa</string>
     <string name="feature_transactions_ui_split_add_group">+ Dodaj grupę</string>
