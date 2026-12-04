@@ -22,7 +22,8 @@ internal fun EntryProviderScope<NavKey>.budgetsEntry(
     back: () -> Unit,
 ) {
     entry<BudgetsKey> {
-        BudgetsRoute(onOpenEditor = navigate, onNavigate = navigate)
+        // Opened from the Plan section's first screen: back returns there.
+        BudgetsRoute(onOpenEditor = navigate, onNavigate = navigate, onBack = back)
     }
     entry<BudgetSuggestionsKey> { key ->
         BudgetSuggestionsRoute(

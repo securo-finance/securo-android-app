@@ -20,7 +20,7 @@ import com.usesecuro.feature.accounts.ui.list.AccountsScreenSample
 @ScreenshotPreviews
 @Composable
 fun Accounts() {
-    ScreenshotSectionBar(ScreenshotSection.ACCOUNTS) { contentModifier ->
+    ScreenshotSectionBar(ScreenshotSection.WEALTH) { contentModifier ->
         Box(contentModifier) { AccountsScreenSample() }
     }
 }

@@ -129,7 +129,8 @@ internal fun BudgetsScreen(
             SecuroTopAppBar(
                 title = stringResource(R.string.feature_budgets_ui_title),
                 onBack = onBack,
-                showProfile = true,
+                // A section's first screen shows the avatar; opened from a hub, the back arrow.
+                showProfile = onBack == null,
             )
         },
         floatingActionButton = {

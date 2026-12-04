@@ -246,4 +246,15 @@
     <string name="feature_settings_ui_access_log_email_pending">čaká na potvrdenie majiteľa účtu</string>
     <string name="feature_settings_ui_access_log_other_changes">Zmenené aj: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Váš server zatiaľ nevedie denník prístupov. Vyžaduje Securo 0.23 alebo novšie.</string>
+    <string name="feature_settings_ui_section_organize">Usporiadanie</string>
+    <string name="feature_settings_ui_organize_categories">Kategórie</string>
+    <string name="feature_settings_ui_organize_categories_body">Názvy, farby a skupiny pre vaše výdavky</string>
+    <string name="feature_settings_ui_organize_payees">Príjemcovia</string>
+    <string name="feature_settings_ui_organize_payees_body">Osoby a firmy, ktorým platíte</string>
+    <string name="feature_settings_ui_organize_rules">Pravidlá</string>
+    <string name="feature_settings_ui_organize_rules_body">Automatické kategórie a popisy</string>
+    <string name="feature_settings_ui_organize_import">Import</string>
+    <string name="feature_settings_ui_organize_import_body">Bankové výpisy: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Bankové pripojenia</string>
+    <string name="feature_settings_ui_organize_connections_body">Banky, ktoré synchronizujú účty a transakcie</string>
 </resources>

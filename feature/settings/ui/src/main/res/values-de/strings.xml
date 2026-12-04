@@ -242,4 +242,15 @@
     <string name="feature_settings_ui_access_log_email_pending">wartet auf die Bestätigung durch den Kontoinhaber</string>
     <string name="feature_settings_ui_access_log_other_changes">Ebenfalls geändert: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Dein Server führt noch kein Zugriffsprotokoll. Dafür ist Securo 0.23 oder neuer nötig.</string>
+    <string name="feature_settings_ui_section_organize">Organisieren</string>
+    <string name="feature_settings_ui_organize_categories">Kategorien</string>
+    <string name="feature_settings_ui_organize_categories_body">Namen, Farben und Gruppen für deine Ausgaben</string>
+    <string name="feature_settings_ui_organize_payees">Empfänger</string>
+    <string name="feature_settings_ui_organize_payees_body">Personen und Unternehmen, die du bezahlst</string>
+    <string name="feature_settings_ui_organize_rules">Regeln</string>
+    <string name="feature_settings_ui_organize_rules_body">Automatische Kategorien und Beschreibungen</string>
+    <string name="feature_settings_ui_organize_import">Import</string>
+    <string name="feature_settings_ui_organize_import_body">Kontoauszüge: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Bankverbindungen</string>
+    <string name="feature_settings_ui_organize_connections_body">Banken, die Konten und Buchungen synchronisieren</string>
 </resources>

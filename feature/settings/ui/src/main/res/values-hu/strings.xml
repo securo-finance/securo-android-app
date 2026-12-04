@@ -242,4 +242,15 @@
     <string name="feature_settings_ui_access_log_email_pending">a fiók tulajdonosának megerősítésére vár</string>
     <string name="feature_settings_ui_access_log_other_changes">Ezt is módosították: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">A szervered még nem vezet hozzáférési naplót. Ehhez Securo 0.23 vagy újabb kell.</string>
+    <string name="feature_settings_ui_section_organize">Rendszerezés</string>
+    <string name="feature_settings_ui_organize_categories">Kategóriák</string>
+    <string name="feature_settings_ui_organize_categories_body">Nevek, színek és csoportok a kiadásaidhoz</string>
+    <string name="feature_settings_ui_organize_payees">Partnerek</string>
+    <string name="feature_settings_ui_organize_payees_body">Személyek és cégek, akiknek fizetsz</string>
+    <string name="feature_settings_ui_organize_rules">Szabályok</string>
+    <string name="feature_settings_ui_organize_rules_body">Automatikus kategóriák és leírások</string>
+    <string name="feature_settings_ui_organize_import">Importálás</string>
+    <string name="feature_settings_ui_organize_import_body">Bankszámlakivonatok: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Bankkapcsolatok</string>
+    <string name="feature_settings_ui_organize_connections_body">Bankok, amelyek szinkronizálják a számlákat és tranzakciókat</string>
 </resources>

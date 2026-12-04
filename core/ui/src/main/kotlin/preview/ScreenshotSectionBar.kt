@@ -17,10 +17,10 @@ import com.usesecuro.core.designsystem.theme.dims
  * come from its strings (`TopLevelDestination`).
  */
 enum class ScreenshotSection(@DrawableRes val icon: Int, val label: String) {
-    DASHBOARD(SecuroIcons.Dashboard, "Dashboard"),
-    ACCOUNTS(SecuroIcons.Accounts, "Accounts"),
-    BUDGETS(SecuroIcons.Budgets, "Budgets"),
-    SETUP(SecuroIcons.More, "Setup"),
+    HOME(SecuroIcons.Dashboard, "Home"),
+    TRANSACTIONS(SecuroIcons.Transactions, "Transactions"),
+    PLAN(SecuroIcons.Budgets, "Plan"),
+    WEALTH(SecuroIcons.Accounts, "Wealth"),
 }
 
 /**

@@ -20,7 +20,7 @@ import com.usesecuro.feature.budgets.ui.BudgetsScreenSample
 @ScreenshotPreviews
 @Composable
 fun Budgets() {
-    ScreenshotSectionBar(ScreenshotSection.BUDGETS) { contentModifier ->
+    ScreenshotSectionBar(ScreenshotSection.PLAN) { contentModifier ->
         Box(contentModifier) { BudgetsScreenSample() }
     }
 }

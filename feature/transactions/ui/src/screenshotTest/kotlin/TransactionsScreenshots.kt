@@ -20,7 +20,7 @@ import com.usesecuro.feature.transactions.ui.TransactionsScreenSample
 @ScreenshotPreviews
 @Composable
 fun Transactions() {
-    ScreenshotSectionBar(ScreenshotSection.ACCOUNTS) { contentModifier ->
+    ScreenshotSectionBar(ScreenshotSection.TRANSACTIONS) { contentModifier ->
         Box(contentModifier) { TransactionsScreenSample() }
     }
 }

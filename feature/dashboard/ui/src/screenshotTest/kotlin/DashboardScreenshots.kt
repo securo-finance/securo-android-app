@@ -20,7 +20,7 @@ import com.usesecuro.feature.dashboard.ui.DashboardScreenSample
 @ScreenshotPreviews
 @Composable
 fun Dashboard() {
-    ScreenshotSectionBar(ScreenshotSection.DASHBOARD) { contentModifier ->
+    ScreenshotSectionBar(ScreenshotSection.HOME) { contentModifier ->
         Box(contentModifier) { DashboardScreenSample() }
     }
 }
