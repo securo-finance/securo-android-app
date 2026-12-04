@@ -120,5 +120,6 @@ fun TransactionsPane(
         hostShowsSelectionBar = true,
         modifier = modifier,
         onCreateRule = { navigate(RuleEditorKey(fromTransaction = it)) },
+        onOpenSearch = { navigate(TransactionSearchKey) },
     )
 }

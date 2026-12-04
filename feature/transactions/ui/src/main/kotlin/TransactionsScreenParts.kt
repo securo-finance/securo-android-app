@@ -15,7 +15,10 @@ import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.core.ui.category.CategoryListScreen
 import com.usesecuro.core.designsystem.component.ListItemContainer
-import com.usesecuro.core.designsystem.component.filterRowArrangement
+import com.usesecuro.core.designsystem.component.isWideWindow
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollState
 import com.usesecuro.core.ui.format.forwardArrow
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.runtime.ReadOnlyComposable
@@ -123,12 +126,13 @@ internal fun FilterBar(
     val allAccounts = stringResource(R.string.feature_transactions_ui_filter_account)
     val allCategories = stringResource(R.string.feature_transactions_ui_filter_category)
     val uncategorized = stringResource(R.string.feature_transactions_ui_uncategorized)
-    FlowRow(
-        // Close under the month strip: no top padding, and drawn up into the chips' own touch
-        // margin (Material pads a 32 dp chip to 48 dp), so the touch targets keep their size.
-        // The full width: on wide windows the chips center on the screen, like the month strip
-        // above and the tiles below, not in a narrower column hugging the start.
-        modifier = Modifier.fillMaxWidth()
+    // One line that scrolls sideways when the chips don't fit, never a second row: the list keeps
+    // its height and the chips stay in one place. On wide windows the row centers on the screen,
+    // like the month strip above and the tiles below.
+    Box(
+        // Close under the month strip: drawn up into the chips' own touch margin (Material pads a
+        // 32 dp chip to 48 dp), so the touch targets keep their size.
+        Modifier.fillMaxWidth()
             .layout { measurable, constraints ->
                 val lift = (dims.spacing.s).roundToPx()
                 val placeable = measurable.measure(constraints)
@@ -136,17 +140,23 @@ internal fun FilterBar(
                     placeable.place(0, -lift)
                 }
             }
-            .padding(start = dims.spacing.l, end = dims.spacing.l, bottom = dims.spacing.xs),
-
-        horizontalArrangement = filterRowArrangement(dims.spacing.s),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.xs),
+            .padding(bottom = dims.spacing.xs),
+        contentAlignment = if (isWideWindow()) Alignment.Center else Alignment.CenterStart,
     ) {
-        // First: the rest (status and type) behind one filter chip, so the row keeps three chips.
+    Row(
+        Modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = dims.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // First: the rest (status and type) behind one filter chip, so the row stays short.
         var moreOpen by rememberSaveable { mutableStateOf(false) }
         val moreLabel = stringResource(R.string.feature_transactions_ui_filters)
         FilterChip(
+            // "Unreviewed" has its own chip in the row, so it doesn't light this one too.
             selected = filters.type != TypeFilter.ALL || filters.pendingOnly || filters.hideIgnored || filters.flaggedOnly || filters.unpaidOnly ||
-                filters.unreadOnly || filters.reimbursement != null,
+                filters.reimbursement != null,
             onClick = { moreOpen = true },
             label = {
                 Icon(
@@ -167,6 +177,13 @@ internal fun FilterBar(
                 onDismiss = { moreOpen = false },
             )
         }
+        // The daily triage (what came in from sync or import and wasn't looked at yet) one tap away,
+        // not two levels down in the sheet; the sheet keeps the same switch and "Mark all reviewed".
+        FilterChip(
+            selected = filters.unreadOnly,
+            onClick = { onFiltersChange(filters.copy(unreadOnly = !filters.unreadOnly)) },
+            label = { Text(stringResource(R.string.feature_transactions_ui_filter_unreviewed), maxLines = 1) },
+        )
         MenuChip(
             label = uiState.accounts.firstOrNull { it.id == filters.accountId }?.name
                 ?: allAccounts,
@@ -210,6 +227,7 @@ internal fun FilterBar(
                 allLabel = allCategories,
             )
         }
+    }
     }
 }
 

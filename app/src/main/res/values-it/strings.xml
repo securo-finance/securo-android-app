@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Spese condivise e chi deve cosa</string>
     <string name="app_hub_invoices">Fatture</string>
     <string name="app_hub_invoices_body">Fattura ai clienti, segui crediti e fatture da pagare</string>
-    <string name="app_accounts_hub_search">Cerca transazioni</string>
     <string name="app_transactions_import">Importa un estratto conto</string>
     <string name="app_email_change_title">Modifica dell\'indirizzo email</string>
     <string name="app_email_change_body">Un amministratore ha chiesto di cambiare l\'indirizzo del tuo account in %1$s. Finché non confermi, il tuo account mantiene l\'indirizzo attuale.</string>

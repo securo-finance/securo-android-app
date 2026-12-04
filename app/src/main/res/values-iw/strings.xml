@@ -20,7 +20,6 @@
     <string name="app_hub_groups_body">הוצאות משותפות ומי חייב למי</string>
     <string name="app_hub_invoices">חשבוניות</string>
     <string name="app_hub_invoices_body">חיוב לקוחות, מעקב אחר חובות וחשבונות לתשלום</string>
-    <string name="app_accounts_hub_search">חיפוש תנועות</string>
     <string name="app_transactions_import">ייבוא דף חשבון</string>
     <string name="app_email_change_title">שינוי כתובת דוא״ל</string>
     <string name="app_email_change_body">מנהל ביקש לשנות את כתובת החשבון שלך ל-%1$s. עד שתאשר, החשבון שומר על הכתובת הנוכחית.</string>

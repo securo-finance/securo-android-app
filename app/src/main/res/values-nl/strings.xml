@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Gedeelde uitgaven en wie wat schuldig is</string>
     <string name="app_hub_invoices">Facturen</string>
     <string name="app_hub_invoices_body">Klanten factureren, openstaande bedragen en te betalen rekeningen volgen</string>
-    <string name="app_accounts_hub_search">Transacties zoeken</string>
     <string name="app_transactions_import">Afschrift importeren</string>
     <string name="app_email_change_title">Wijziging van e-mailadres</string>
     <string name="app_email_change_body">Een beheerder heeft gevraagd om het adres van je account te wijzigen in %1$s. Tot je bevestigt, behoudt je account het huidige adres.</string>

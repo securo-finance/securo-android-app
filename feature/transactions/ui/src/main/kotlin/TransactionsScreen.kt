@@ -72,6 +72,8 @@ internal fun TransactionsRoute(
     onSelectingChange: (Boolean) -> Unit = {},
     onSelectionBar: ((@Composable () -> Unit)?) -> Unit = {},
     hostShowsSelectionBar: Boolean = false,
+    // Search in view above the month strip; the section root passes it, other hosts keep their own.
+    onOpenSearch: (() -> Unit)? = null,
     viewModel: TransactionsViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(viewModel) {
@@ -151,6 +153,7 @@ internal fun TransactionsRoute(
         selection = selection,
         modifier = modifier,
         hostShowsSelectionBar = hostShowsSelectionBar,
+        onOpenSearch = onOpenSearch,
     )
     if (confirmExport) {
         CsvExportWarningDialog(
@@ -182,6 +185,7 @@ internal fun TransactionsScreen(
     parentPagerMoving: Boolean = false,
     selection: SelectionActions = SelectionActions(),
     hostShowsSelectionBar: Boolean = false,
+    onOpenSearch: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -300,6 +304,7 @@ internal fun TransactionsScreen(
                             if (allState == ToggleableState.On) selection.onClear() else selection.onSelectAll()
                         },
                     ) {
+                        onOpenSearch?.let { TransactionsSearchEntry(onClick = it) }
                         MonthHeader(months, shown, uiState.month, uiState.currentMonth, show)
                         FilterBar(uiState, onFiltersChange, onClearFilters, onMarkAllReviewed)
                     }

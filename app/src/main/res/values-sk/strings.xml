@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Spoločné výdavky a kto komu koľko dlhuje</string>
     <string name="app_hub_invoices">Faktúry</string>
     <string name="app_hub_invoices_body">Fakturujte klientom, sledujte pohľadávky a faktúry na úhradu</string>
-    <string name="app_accounts_hub_search">Hľadať transakcie</string>
     <string name="app_transactions_import">Importovať výpis</string>
     <string name="app_email_change_title">Zmena e-mailovej adresy</string>
     <string name="app_email_change_body">Správca požiadal o zmenu adresy vášho účtu na %1$s. Kým nepotvrdíte, účet si ponechá aktuálnu adresu.</string>

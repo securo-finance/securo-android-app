@@ -35,7 +35,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -63,7 +62,6 @@ import com.usesecuro.feature.invoices.navigation.InvoicesKey
 import com.usesecuro.feature.groups.navigation.GroupsKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
-import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.feature.transactions.ui.navigation.TransactionsPane
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.securoapp.R
@@ -334,12 +332,7 @@ internal fun TransactionsSectionScreen(
                                 )
                             }
                         }
-                        IconButton(onClick = { navigate(TransactionSearchKey) }) {
-                            Icon(
-                                Icons.Rounded.Search,
-                                contentDescription = stringResource(R.string.app_accounts_hub_search)
-                            )
-                        }
+                        // Search sits in view at the top of the list (the pane's own field), not here.
                     },
                 )
             }

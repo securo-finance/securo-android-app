@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Despesas partilhadas e quem deve o quê</string>
     <string name="app_hub_invoices">Faturas</string>
     <string name="app_hub_invoices_body">Fature clientes, acompanhe o que lhe devem e as contas a pagar</string>
-    <string name="app_accounts_hub_search">Pesquisar transações</string>
     <string name="app_transactions_import">Importar extrato</string>
     <string name="app_email_change_title">Alteração de e-mail</string>
     <string name="app_email_change_body">Um administrador pediu para alterar o endereço da sua conta para %1$s. Até confirmar, a conta mantém o endereço atual.</string>

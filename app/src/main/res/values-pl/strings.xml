@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Wspólne wydatki i kto ile jest winien</string>
     <string name="app_hub_invoices">Faktury</string>
     <string name="app_hub_invoices_body">Faktury dla klientów, należności i rachunki do zapłaty</string>
-    <string name="app_accounts_hub_search">Szukaj transakcji</string>
     <string name="app_transactions_import">Importuj wyciąg</string>
     <string name="app_email_change_title">Zmiana adresu e-mail</string>
     <string name="app_email_change_body">Administrator poprosił o zmianę adresu Twojego konta na %1$s. Dopóki nie potwierdzisz, konto zachowuje obecny adres.</string>
