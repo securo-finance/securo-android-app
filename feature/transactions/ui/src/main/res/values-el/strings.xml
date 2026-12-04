@@ -75,7 +75,7 @@
     <string name="feature_transactions_ui_clear_category">Αφαίρεση κατηγορίας</string>
     <string name="feature_transactions_ui_date">Ημερομηνία</string>
     <string name="feature_transactions_ui_pending">Σε εκκρεμότητα</string>
-    <string name="feature_transactions_ui_pending_body">Δεν έχει διεκπεραιωθεί ακόμα· οι συναλλαγές σε εκκρεμότητα δεν μετρούν ποτέ στους προϋπολογισμούς.</string>
+    <string name="feature_transactions_ui_pending_body">Δεν έχει διεκπεραιωθεί ακόμα. Μετράει ήδη στους προϋπολογισμούς· οι ειδοποιήσεις προϋπολογισμού περιμένουν τη διεκπεραίωση.</string>
     <string name="feature_transactions_ui_installments">Πληρωμή σε δόσεις</string>
     <string name="feature_transactions_ui_installments_body">Μία συναλλαγή αυτού του ποσού κάθε μήνα· οι επόμενες ξεκινούν ως εκκρεμείς.</string>
     <string name="feature_transactions_ui_installment_count">Αριθμός δόσεων</string>
@@ -163,7 +163,7 @@
     <string name="feature_transactions_ui_fee_note_both">Χρέωση %2$s + %3$s για «%1$s».</string>
     <string name="feature_transactions_ui_payee">Δικαιούχος</string>
     <string name="feature_transactions_ui_no_payee">Χωρίς δικαιούχο</string>
-    <string name="feature_transactions_ui_split_title">Διαχωρισμός συναλλαγής</string>
+    <string name="feature_transactions_ui_split_title">Κοινή χρήση με ομάδα</string>
     <string name="feature_transactions_ui_split_body">Μοιραστείτε την με τα μέλη μιας από τις ομάδες σας.</string>
     <string name="feature_transactions_ui_split_group">Ομάδα</string>
     <string name="feature_transactions_ui_split_add_group">+ Προσθήκη ομάδας</string>

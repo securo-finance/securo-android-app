@@ -77,7 +77,7 @@
     <string name="feature_transactions_ui_clear_category">Odstrániť kategóriu</string>
     <string name="feature_transactions_ui_date">Dátum</string>
     <string name="feature_transactions_ui_pending">Čakajúca</string>
-    <string name="feature_transactions_ui_pending_body">Ešte nezúčtovaná; čakajúce transakcie sa nikdy nezapočítavajú do rozpočtov.</string>
+    <string name="feature_transactions_ui_pending_body">Ešte nezúčtovaná. Do rozpočtov sa už započítava; upozornenia na rozpočet čakajú na zúčtovanie.</string>
     <string name="feature_transactions_ui_installments">Platiť v splátkach</string>
     <string name="feature_transactions_ui_installments_body">Každý mesiac jedna transakcia v tejto sume; ďalšie začínajú ako čakajúce.</string>
     <string name="feature_transactions_ui_installment_count">Počet splátok</string>
@@ -167,7 +167,7 @@
     <string name="feature_transactions_ui_fee_note_both">Poplatok %2$s + %3$s za „%1$s“.</string>
     <string name="feature_transactions_ui_payee">Príjemca</string>
     <string name="feature_transactions_ui_no_payee">Bez príjemcu</string>
-    <string name="feature_transactions_ui_split_title">Rozdeliť túto transakciu</string>
+    <string name="feature_transactions_ui_split_title">Zdieľať so skupinou</string>
     <string name="feature_transactions_ui_split_body">Rozdeľte ju s členmi jednej z vašich skupín.</string>
     <string name="feature_transactions_ui_split_group">Skupina</string>
     <string name="feature_transactions_ui_split_add_group">+ Pridať skupinu</string>

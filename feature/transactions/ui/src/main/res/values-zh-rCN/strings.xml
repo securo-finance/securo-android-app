@@ -74,7 +74,7 @@
     <string name="feature_transactions_ui_clear_category">移除分类</string>
     <string name="feature_transactions_ui_date">日期</string>
     <string name="feature_transactions_ui_pending">待入账</string>
-    <string name="feature_transactions_ui_pending_body">尚未入账；待入账交易不计入预算。</string>
+    <string name="feature_transactions_ui_pending_body">尚未入账。已计入预算；预算提醒会等到入账后再计算。</string>
     <string name="feature_transactions_ui_installments">分期付款</string>
     <string name="feature_transactions_ui_installments_body">每月一笔相同金额的交易；后续各期初始为待入账。</string>
     <string name="feature_transactions_ui_installment_count">分期期数</string>
@@ -161,7 +161,7 @@
     <string name="feature_transactions_ui_fee_note_both">“%1$s”的 %2$s + %3$s 手续费。</string>
     <string name="feature_transactions_ui_payee">交易对象</string>
     <string name="feature_transactions_ui_no_payee">无交易对象</string>
-    <string name="feature_transactions_ui_split_title">拆分此交易</string>
+    <string name="feature_transactions_ui_split_title">与群组分摊</string>
     <string name="feature_transactions_ui_split_body">与你某个分账群组的成员分摊。</string>
     <string name="feature_transactions_ui_split_group">分账群组</string>
     <string name="feature_transactions_ui_split_add_group">+ 添加群组</string>

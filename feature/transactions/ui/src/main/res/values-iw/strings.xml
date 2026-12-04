@@ -82,7 +82,7 @@
     <string name="feature_transactions_ui_clear_category">הסרת הקטגוריה</string>
     <string name="feature_transactions_ui_date">תאריך</string>
     <string name="feature_transactions_ui_pending">ממתינה</string>
-    <string name="feature_transactions_ui_pending_body">עדיין לא נרשמה; תנועות ממתינות אף פעם לא נספרות בתקציבים.</string>
+    <string name="feature_transactions_ui_pending_body">עדיין לא נרשמה. היא כבר נספרת בתקציבים; התראות התקציב ממתינות עד שתירשם.</string>
     <string name="feature_transactions_ui_installments">תשלום בתשלומים</string>
     <string name="feature_transactions_ui_installments_body">תנועה אחת בסכום הזה בכל חודש; הבאות מתחילות כממתינות.</string>
     <string name="feature_transactions_ui_installment_count">מספר תשלומים</string>
@@ -171,7 +171,7 @@
     <string name="feature_transactions_ui_fee_note_both">עמלה של %2$s + %3$s על “%1$s”.</string>
     <string name="feature_transactions_ui_payee">מוטב</string>
     <string name="feature_transactions_ui_no_payee">ללא מוטב</string>
-    <string name="feature_transactions_ui_split_title">פיצול התנועה</string>
+    <string name="feature_transactions_ui_split_title">שיתוף עם קבוצה</string>
     <string name="feature_transactions_ui_split_body">חלוקה עם החברים באחת מהקבוצות שלך.</string>
     <string name="feature_transactions_ui_split_group">קבוצה</string>
     <string name="feature_transactions_ui_split_add_group">+ הוספת קבוצה</string>

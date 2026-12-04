@@ -77,7 +77,7 @@
     <string name="feature_transactions_ui_clear_category">Убрать категорию</string>
     <string name="feature_transactions_ui_date">Дата</string>
     <string name="feature_transactions_ui_pending">В ожидании</string>
-    <string name="feature_transactions_ui_pending_body">Ещё не проведена; операции в ожидании не учитываются в бюджетах.</string>
+    <string name="feature_transactions_ui_pending_body">Ещё не проведена. Уже учитывается в бюджетах; уведомления о бюджете ждут проведения.</string>
     <string name="feature_transactions_ui_installments">Оплата в рассрочку</string>
     <string name="feature_transactions_ui_installments_body">Каждый месяц одна операция на эту сумму; следующие создаются в ожидании.</string>
     <string name="feature_transactions_ui_installment_count">Количество платежей</string>
@@ -167,7 +167,7 @@
     <string name="feature_transactions_ui_fee_note_both">Комиссия %2$s + %3$s за «%1$s».</string>
     <string name="feature_transactions_ui_payee">Получатель</string>
     <string name="feature_transactions_ui_no_payee">Без получателя</string>
-    <string name="feature_transactions_ui_split_title">Разделить операцию</string>
+    <string name="feature_transactions_ui_split_title">Разделить с группой</string>
     <string name="feature_transactions_ui_split_body">Разделите её с участниками одной из ваших групп.</string>
     <string name="feature_transactions_ui_split_group">Группа</string>
     <string name="feature_transactions_ui_split_add_group">+ Добавить группу</string>

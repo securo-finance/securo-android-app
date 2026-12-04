@@ -77,7 +77,7 @@
     <string name="feature_transactions_ui_clear_category">Прибрати категорію</string>
     <string name="feature_transactions_ui_date">Дата</string>
     <string name="feature_transactions_ui_pending">Очікує</string>
-    <string name="feature_transactions_ui_pending_body">Ще не проведена; операції, що очікують, ніколи не враховуються в бюджетах.</string>
+    <string name="feature_transactions_ui_pending_body">Ще не проведена. Уже враховується в бюджетах; сповіщення про бюджет чекають на проведення.</string>
     <string name="feature_transactions_ui_installments">Оплата частинами</string>
     <string name="feature_transactions_ui_installments_body">Одна операція на цю суму щомісяця; наступні спершу очікують.</string>
     <string name="feature_transactions_ui_installment_count">Кількість платежів</string>
@@ -167,7 +167,7 @@
     <string name="feature_transactions_ui_fee_note_both">Комісія %2$s + %3$s за «%1$s».</string>
     <string name="feature_transactions_ui_payee">Отримувач</string>
     <string name="feature_transactions_ui_no_payee">Без отримувача</string>
-    <string name="feature_transactions_ui_split_title">Розділити цю операцію</string>
+    <string name="feature_transactions_ui_split_title">Поділити з групою</string>
     <string name="feature_transactions_ui_split_body">Поділіть її з учасниками однієї з ваших груп.</string>
     <string name="feature_transactions_ui_split_group">Група</string>
     <string name="feature_transactions_ui_split_add_group">+ Додати групу</string>

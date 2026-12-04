@@ -75,7 +75,7 @@
     <string name="feature_transactions_ui_clear_category">Kategorie entfernen</string>
     <string name="feature_transactions_ui_date">Datum</string>
     <string name="feature_transactions_ui_pending">Ausstehend</string>
-    <string name="feature_transactions_ui_pending_body">Noch nicht verbucht; ausstehende Buchungen zählen nie für Budgets.</string>
+    <string name="feature_transactions_ui_pending_body">Noch nicht verbucht. Zählt schon für Budgets; Budget-Warnungen warten, bis es verbucht ist.</string>
     <string name="feature_transactions_ui_installments">In Raten zahlen</string>
     <string name="feature_transactions_ui_installments_body">Jeden Monat eine Buchung über diesen Betrag; die folgenden beginnen als ausstehend.</string>
     <string name="feature_transactions_ui_installment_count">Anzahl der Raten</string>
@@ -163,7 +163,7 @@
     <string name="feature_transactions_ui_fee_note_both">%2$s + %3$s Gebühr auf „%1$s“.</string>
     <string name="feature_transactions_ui_payee">Empfänger</string>
     <string name="feature_transactions_ui_no_payee">Kein Empfänger</string>
-    <string name="feature_transactions_ui_split_title">Diese Buchung aufteilen</string>
+    <string name="feature_transactions_ui_split_title">Mit einer Gruppe teilen</string>
     <string name="feature_transactions_ui_split_body">Teile sie mit den Mitgliedern einer deiner Gruppen.</string>
     <string name="feature_transactions_ui_split_group">Gruppe</string>
     <string name="feature_transactions_ui_split_add_group">+ Gruppe hinzufügen</string>

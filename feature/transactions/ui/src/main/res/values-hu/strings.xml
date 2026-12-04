@@ -75,7 +75,7 @@
     <string name="feature_transactions_ui_clear_category">Kategória eltávolítása</string>
     <string name="feature_transactions_ui_date">Dátum</string>
     <string name="feature_transactions_ui_pending">Függőben</string>
-    <string name="feature_transactions_ui_pending_body">Még nincs teljesítve; a függő tranzakciók sosem számítanak bele a költségkeretekbe.</string>
+    <string name="feature_transactions_ui_pending_body">Még nincs teljesítve. Már beleszámít a költségkeretekbe; a költségkeret-értesítések a teljesítésig várnak.</string>
     <string name="feature_transactions_ui_installments">Fizetés részletekben</string>
     <string name="feature_transactions_ui_installments_body">Havonta egy ekkora tranzakció; a továbbiak függőben indulnak.</string>
     <string name="feature_transactions_ui_installment_count">Részletek száma</string>
@@ -163,7 +163,7 @@
     <string name="feature_transactions_ui_fee_note_both">%2$s + %3$s díj erre: „%1$s”.</string>
     <string name="feature_transactions_ui_payee">Partner</string>
     <string name="feature_transactions_ui_no_payee">Nincs partner</string>
-    <string name="feature_transactions_ui_split_title">Tranzakció megosztása</string>
+    <string name="feature_transactions_ui_split_title">Megosztás egy csoporttal</string>
     <string name="feature_transactions_ui_split_body">Oszd meg az egyik csoportod tagjaival.</string>
     <string name="feature_transactions_ui_split_group">Csoport</string>
     <string name="feature_transactions_ui_split_add_group">+ Csoport hozzáadása</string>

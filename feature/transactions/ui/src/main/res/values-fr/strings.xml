@@ -76,7 +76,7 @@
     <string name="feature_transactions_ui_clear_category">Retirer la catégorie</string>
     <string name="feature_transactions_ui_date">Date</string>
     <string name="feature_transactions_ui_pending">En attente</string>
-    <string name="feature_transactions_ui_pending_body">Pas encore réglée ; les opérations en attente ne comptent jamais dans les budgets.</string>
+    <string name="feature_transactions_ui_pending_body">Pas encore réglée. Elle compte déjà dans les budgets ; les alertes de budget attendent son règlement.</string>
     <string name="feature_transactions_ui_installments">Payer en plusieurs fois</string>
     <string name="feature_transactions_ui_installments_body">Une opération de ce montant chaque mois ; les suivantes commencent en attente.</string>
     <string name="feature_transactions_ui_installment_count">Nombre d\'échéances</string>
@@ -165,7 +165,7 @@
     <string name="feature_transactions_ui_fee_note_both">Frais de %2$s + %3$s sur « %1$s ».</string>
     <string name="feature_transactions_ui_payee">Bénéficiaire</string>
     <string name="feature_transactions_ui_no_payee">Aucun bénéficiaire</string>
-    <string name="feature_transactions_ui_split_title">Partager cette opération</string>
+    <string name="feature_transactions_ui_split_title">Partager avec un groupe</string>
     <string name="feature_transactions_ui_split_body">Partagez-la avec les membres d\'un de vos groupes.</string>
     <string name="feature_transactions_ui_split_group">Groupe</string>
     <string name="feature_transactions_ui_split_add_group">+ Ajouter un groupe</string>

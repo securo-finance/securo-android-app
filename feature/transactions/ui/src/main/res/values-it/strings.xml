@@ -76,7 +76,7 @@
     <string name="feature_transactions_ui_clear_category">Rimuovi categoria</string>
     <string name="feature_transactions_ui_date">Data</string>
     <string name="feature_transactions_ui_pending">In sospeso</string>
-    <string name="feature_transactions_ui_pending_body">Non ancora regolata; le transazioni in sospeso non contano mai nei budget.</string>
+    <string name="feature_transactions_ui_pending_body">Non ancora regolata. Conta già nei budget; gli avvisi di budget aspettano che sia regolata.</string>
     <string name="feature_transactions_ui_installments">Paga a rate</string>
     <string name="feature_transactions_ui_installments_body">Una transazione di questo importo ogni mese; le successive iniziano in sospeso.</string>
     <string name="feature_transactions_ui_installment_count">Numero di rate</string>
@@ -165,7 +165,7 @@
     <string name="feature_transactions_ui_fee_note_both">Commissione del %2$s + %3$s su “%1$s”.</string>
     <string name="feature_transactions_ui_payee">Beneficiario</string>
     <string name="feature_transactions_ui_no_payee">Nessun beneficiario</string>
-    <string name="feature_transactions_ui_split_title">Dividi questa transazione</string>
+    <string name="feature_transactions_ui_split_title">Condividi con un gruppo</string>
     <string name="feature_transactions_ui_split_body">Condividila con i membri di uno dei tuoi gruppi.</string>
     <string name="feature_transactions_ui_split_group">Gruppo</string>
     <string name="feature_transactions_ui_split_add_group">+ Aggiungi gruppo</string>

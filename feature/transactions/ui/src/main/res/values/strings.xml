@@ -81,7 +81,7 @@
     <string name="feature_transactions_ui_clear_category">Remove category</string>
     <string name="feature_transactions_ui_date">Date</string>
     <string name="feature_transactions_ui_pending">Pending</string>
-    <string name="feature_transactions_ui_pending_body">Not settled yet; pending transactions never count toward budgets.</string>
+    <string name="feature_transactions_ui_pending_body">Not settled yet. It already counts in budgets; budget alerts wait until it settles.</string>
     <string name="feature_transactions_ui_installments">Pay in installments</string>
     <string name="feature_transactions_ui_installments_body">One transaction of this amount each month; the next ones start as pending.</string>
     <string name="feature_transactions_ui_installment_count">Number of installments</string>
@@ -135,7 +135,7 @@
         <item quantity="other">%1$d transactions</item>
     </plurals>
     <string name="feature_transactions_ui_fee">Include fee or tax</string>
-    <string name="feature_transactions_ui_fee_body">Recorded as its own expense in “Taxes &amp; Fees” (on the account money leaves), tied to this transaction.</string>
+    <string name="feature_transactions_ui_fee_body">Recorded as a separate expense in “Taxes &amp; Fees”, on the account the money leaves from, and linked to this transaction.</string>
     <string name="feature_transactions_ui_fee_percentage">Percentage</string>
     <string name="feature_transactions_ui_fee_fixed">Fixed</string>
     <string name="feature_transactions_ui_fee_amount">Fee amount</string>
@@ -169,7 +169,7 @@
     <string name="feature_transactions_ui_fee_note_both">%2$s + %3$s fee on “%1$s”.</string>
     <string name="feature_transactions_ui_payee">Payee</string>
     <string name="feature_transactions_ui_no_payee">No payee</string>
-    <string name="feature_transactions_ui_split_title">Split this transaction</string>
+    <string name="feature_transactions_ui_split_title">Share with a group</string>
     <string name="feature_transactions_ui_split_body">Share it with the members of one of your groups.</string>
     <string name="feature_transactions_ui_split_group">Group</string>
     <string name="feature_transactions_ui_split_add_group">+ Add group</string>

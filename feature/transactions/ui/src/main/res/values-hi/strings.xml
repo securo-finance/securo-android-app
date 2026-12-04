@@ -75,7 +75,7 @@
     <string name="feature_transactions_ui_clear_category">श्रेणी हटाएँ</string>
     <string name="feature_transactions_ui_date">तारीख</string>
     <string name="feature_transactions_ui_pending">लंबित</string>
-    <string name="feature_transactions_ui_pending_body">अभी निपटा नहीं है; लंबित लेन-देन कभी बजट में नहीं गिने जाते।</string>
+    <string name="feature_transactions_ui_pending_body">अभी निपटा नहीं है। यह बजट में पहले से गिना जाता है; बजट अलर्ट इसके निपटने तक रुकते हैं।</string>
     <string name="feature_transactions_ui_installments">किस्तों में भुगतान</string>
     <string name="feature_transactions_ui_installments_body">हर महीने इसी राशि का एक लेन-देन; अगले वाले लंबित के रूप में शुरू होते हैं।</string>
     <string name="feature_transactions_ui_installment_count">किस्तों की संख्या</string>
@@ -163,7 +163,7 @@
     <string name="feature_transactions_ui_fee_note_both">“%1$s” पर %2$s + %3$s शुल्क।</string>
     <string name="feature_transactions_ui_payee">प्राप्तकर्ता</string>
     <string name="feature_transactions_ui_no_payee">कोई प्राप्तकर्ता नहीं</string>
-    <string name="feature_transactions_ui_split_title">यह लेन-देन बाँटें</string>
+    <string name="feature_transactions_ui_split_title">किसी समूह के साथ साझा करें</string>
     <string name="feature_transactions_ui_split_body">इसे अपने किसी समूह के सदस्यों के साथ बाँटें।</string>
     <string name="feature_transactions_ui_split_group">समूह</string>
     <string name="feature_transactions_ui_split_add_group">+ समूह जोड़ें</string>

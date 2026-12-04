@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import com.usesecuro.core.model.BudgetAlertsSent
 import com.usesecuro.core.model.KEEP_FOREVER
+import com.usesecuro.core.model.UserPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -42,6 +43,16 @@ class UserPreferencesDataSourceTest {
         assertTrue(read.budgetNotifications)
         assertEquals(BudgetAlertsSent("2026-10-01", setOf("food:OVER")), read.budgetAlertsSent)
         assertNull(PreferencesCacheRetention(preferences).keepMonths())
+    }
+
+    @Test
+    fun screenCaptureIsBlockedUntilTheUserAllowsIt() = runTest {
+        val unset = EncryptedUserPreferencesDataSource(JsonDataStore()).preferences.first()
+        val allowed = EncryptedUserPreferencesDataSource(JsonDataStore("""{"allowScreenshots":true}""")).preferences.first()
+
+        assertFalse(unset.allowScreenshots)
+        assertFalse(UserPreferences().allowScreenshots)
+        assertTrue(allowed.allowScreenshots)
     }
 
     @Test

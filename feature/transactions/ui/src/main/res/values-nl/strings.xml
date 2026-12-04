@@ -75,7 +75,7 @@
     <string name="feature_transactions_ui_clear_category">Categorie verwijderen</string>
     <string name="feature_transactions_ui_date">Datum</string>
     <string name="feature_transactions_ui_pending">In behandeling</string>
-    <string name="feature_transactions_ui_pending_body">Nog niet verwerkt; transacties in behandeling tellen nooit mee voor budgetten.</string>
+    <string name="feature_transactions_ui_pending_body">Nog niet verwerkt. Telt al mee voor budgetten; budgetmeldingen wachten tot het verwerkt is.</string>
     <string name="feature_transactions_ui_installments">In termijnen betalen</string>
     <string name="feature_transactions_ui_installments_body">Elke maand een transactie van dit bedrag; de volgende beginnen als in behandeling.</string>
     <string name="feature_transactions_ui_installment_count">Aantal termijnen</string>
@@ -163,7 +163,7 @@
     <string name="feature_transactions_ui_fee_note_both">%2$s + %3$s kosten op “%1$s”.</string>
     <string name="feature_transactions_ui_payee">Begunstigde</string>
     <string name="feature_transactions_ui_no_payee">Geen begunstigde</string>
-    <string name="feature_transactions_ui_split_title">Deze transactie splitsen</string>
+    <string name="feature_transactions_ui_split_title">Delen met een groep</string>
     <string name="feature_transactions_ui_split_body">Deel hem met de leden van een van je groepen.</string>
     <string name="feature_transactions_ui_split_group">Groep</string>
     <string name="feature_transactions_ui_split_add_group">+ Groep toevoegen</string>
