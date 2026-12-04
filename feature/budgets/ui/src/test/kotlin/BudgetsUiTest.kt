@@ -24,6 +24,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -100,6 +101,22 @@ class BudgetsUiTest {
         assertEquals(BigDecimal("450.00"), presentation.totalSpent.amount)
         assertEquals(BigDecimal("150.00"), presentation.remaining.amount)
         assertEquals(0.75, presentation.usedFraction!!, 1e-9)
+    }
+
+    @Test
+    fun theSummaryNeedsTwoBudgets() {
+        // One budget: the summary would repeat its row, even beside spending without a budget.
+        val single = month(
+            line("food", budget = budget(id = "1", categoryId = "food", amount = "500"), spent = "300"),
+            line("rent", budget = null, spent = "1500"),
+        ).toPresentation()
+        assertFalse(single.showsSummary)
+
+        val two = month(
+            line("food", budget = budget(id = "1", categoryId = "food", amount = "500"), spent = "300"),
+            line("fun", budget = budget(id = "2", categoryId = "fun", amount = "100"), spent = "50"),
+        ).toPresentation()
+        assertTrue(two.showsSummary)
     }
 
     @Test

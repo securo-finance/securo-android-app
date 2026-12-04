@@ -37,7 +37,10 @@ internal data class BudgetsPresentation(
     val overCount: Int,
     val warningCount: Int,
     val spendingFetchedAtEpochMillis: Long?,
-)
+) {
+    /** With a single budget the month's summary would only repeat its row, so it needs two or more. */
+    val showsSummary: Boolean get() = budgeted.size > 1
+}
 
 internal fun BudgetMonth.toPresentation(): BudgetsPresentation {
     val (withBudget, without) = lines.partition { it.budget != null }

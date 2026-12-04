@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.component.SecuroSwitch
@@ -248,7 +249,8 @@ internal fun SwitchRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled, role = Role.Switch) { onCheckedChange(!checked) }
+            // toggleable (not clickable) so screen readers also announce "on" / "off".
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
