@@ -20,7 +20,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -49,7 +53,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -102,70 +108,77 @@ internal fun EditorContent(
     // The description hands the keyboard to the amount once a suggestion is picked.
     val amountFocus = remember { FocusRequester() }
     val scroll = rememberScrollState()
-    // Save is at the bottom: a mistake in the form's first fields is scrolled into view, so the
-    // tap shows why nothing was saved (the others sit right above Save).
+    // Save is pinned under the form: a mistake in the form's first fields is scrolled into view,
+    // so the tap shows why nothing was saved.
     LaunchedEffect(uiState.errors) {
         if (uiState.errors.any { it in TopFormErrors }) scroll.animateScrollTo(0)
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .verticalScroll(scroll)
-            // Centered, at most the content width, on tablets; the whole width still scrolls.
-            .wrapContentWidth()
-            .contentWidth()
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-    ) {
-        Notices(uiState, onDiscard, onOpenOtherSide, onUnlinkRecurring)
-        // A saved transaction: where it came from, as on the web (Securo 0.24).
-        uiState.transaction?.takeIf { !uiState.isNew }?.let { transaction ->
-            AccountOrigin(
-                account = transaction.accountName ?: stringResource(R.string.feature_transactions_ui_unknown_account),
-                institution = uiState.accounts.firstOrNull { it.id == transaction.accountId }?.institution,
-                collections = accountCollections,
-            )
-        }
-        DescriptionSection(
-            uiState,
-            onFormChange,
-            onPickSuggestion,
-            onDismissSuggestions,
-            amountFocus
-        )
-        KindSection(uiState, onFormChange)
-        AmountSection(uiState, onFormChange, amountFocus)
-        CurrencySection(uiState, onFormChange)
-        if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
-        AccountsSection(uiState, onFormChange, createActions)
-        DateAndNotesSection(uiState, onFormChange)
-        // Room between the fields and the switches below.
-        Spacer(Modifier.height(dims.spacing.m))
-        OptionsSection(uiState, onFormChange)
-
-        // Split and attachments last, after the switches, with room before Save.
-        if (uiState.canSplit) {
-            SplitSection(
+    // Save stays in reach above the keyboard: a quick expense is description, amount, Save, with
+    // no closing the keyboard and scrolling past the options first.
+    // The screen's padding already holds the navigation bar, which the keyboard's inset includes too.
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.ime.exclude(WindowInsets.navigationBars))) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scroll)
+                // Centered, at most the content width, on tablets; the whole width still scrolls.
+                .wrapContentWidth()
+                .contentWidth()
+                .padding(dims.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        ) {
+            Notices(uiState, onDiscard, onOpenOtherSide, onUnlinkRecurring)
+            // A saved transaction: where it came from, as on the web (Securo 0.24).
+            uiState.transaction?.takeIf { !uiState.isNew }?.let { transaction ->
+                AccountOrigin(
+                    account = transaction.accountName ?: stringResource(R.string.feature_transactions_ui_unknown_account),
+                    institution = uiState.accounts.firstOrNull { it.id == transaction.accountId }?.institution,
+                    collections = accountCollections,
+                )
+            }
+            DescriptionSection(
                 uiState,
                 onFormChange,
-                onAddGroup = onAddGroup,
-                onAddMember = onAddSplitMember
+                onPickSuggestion,
+                onDismissSuggestions,
+                amountFocus
             )
-            // Room between the split and the attachments under it.
-            if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+            KindSection(uiState, onFormChange)
+            AmountSection(uiState, onFormChange, amountFocus)
+            CurrencySection(uiState, onFormChange)
+            if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
+            AccountsSection(uiState, onFormChange, createActions)
+            DateAndNotesSection(uiState, onFormChange)
+            // Room between the fields and the switches below.
+            Spacer(Modifier.height(dims.spacing.m))
+            OptionsSection(uiState, onFormChange)
+
+            // Split and attachments last, after the switches.
+            if (uiState.canSplit) {
+                SplitSection(
+                    uiState,
+                    onFormChange,
+                    onAddGroup = onAddGroup,
+                    onAddMember = onAddSplitMember
+                )
+                // Room between the split and the attachments under it.
+                if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+            }
+            if (uiState.canPayback) {
+                PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
+                if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+            }
+            // Securo's summary as it is now: it changes when the links screen saves and a sync runs.
+            (liveTransaction ?: uiState.transaction)?.takeIf { uiState.showsReimbursements }?.let { transaction ->
+                ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
+            }
+            attachments()
+            EndActions(uiState, onDelete)
         }
-        if (uiState.canPayback) {
-            PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
-            if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+        if (!uiState.workspaceReadOnly) {
+            SaveBar(save, enabled = !uiState.isLoading, divided = scroll.canScrollForward)
         }
-        // Securo's summary as it is now: it changes when the links screen saves and a sync runs.
-        (liveTransaction ?: uiState.transaction)?.takeIf { uiState.showsReimbursements }?.let { transaction ->
-            ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
-        }
-        attachments()
-        Spacer(Modifier.height(dims.spacing.xl))
-        ActionsSection(uiState, save, onDelete)
     }
 }
 
@@ -743,26 +756,40 @@ private fun OptionsSwitches(
     }
 }
 
-/** Save (last when adding, right above Delete when editing), then Delete. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Save, pinned under the form and above the keyboard, in the thumb's reach. A line over it once
+ * the form scrolls under it, so the fields don't seem cut off.
+ */
 @Composable
-internal fun ActionsSection(
+internal fun SaveBar(save: () -> Unit, enabled: Boolean, divided: Boolean) {
+    val dims = MaterialTheme.dims
+    Column(Modifier.fillMaxWidth()) {
+        val lineAlpha by animateFloatAsState(if (divided) 1f else 0f, label = "saveBarLine")
+        HorizontalDivider(Modifier.alpha(lineAlpha))
+        Button(
+            onClick = save,
+            // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
+            enabled = enabled,
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentWidth()
+                .contentWidth()
+                .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m)
+        ) {
+            Text(stringResource(R.string.feature_transactions_ui_save))
+        }
+    }
+}
+
+/** At the end of the form: why nothing can be saved here, or Delete for a saved transaction. */
+@Composable
+internal fun EndActions(
     uiState: TransactionEditorUiState,
-    save: () -> Unit,
     onDelete: () -> Unit
 ) {
     if (uiState.workspaceReadOnly) return ReadOnlyNotice()
-    // Last when adding, right above Delete when editing.
-    Button(
-        onClick = save,
-        // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
-        enabled = !uiState.isLoading,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text(stringResource(R.string.feature_transactions_ui_save))
-    }
-
     if (!uiState.isNew && !uiState.isReadOnly) {
+        Spacer(Modifier.height(MaterialTheme.dims.spacing.m))
         OutlinedButton(
             onClick = onDelete,
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
