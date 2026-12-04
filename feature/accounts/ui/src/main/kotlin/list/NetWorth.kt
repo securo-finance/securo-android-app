@@ -39,12 +39,15 @@ internal fun netWorthOf(snapshot: DashboardSnapshot?): NetWorthFigures? = snapsh
  * How the account balance changed since last month, from the daily balance history: today's balance
  * against last month's last day. The server often sends only the current month, so the baseline
  * falls back to the start of this month (its day-1 balance is roughly last month's close). `null`
- * when there's nothing to compare against or the baseline was zero.
+ * when there's nothing to compare against, the baseline was zero, or the fallback would compare
+ * today's balance with itself (only one day known yet, which would always read "+0%").
  */
 private fun accountsChange(history: BalanceHistory): Double? {
-    val now = history.currentMonth.lastOrNull { it != null }?.amount ?: return null
+    val nowIndex = history.currentMonth.indexOfLast { it != null }
+    val now = history.currentMonth.getOrNull(nowIndex)?.amount ?: return null
+    val firstIndex = history.currentMonth.indexOfFirst { it != null }
     val baseline = history.previousMonth.lastOrNull { it != null }?.amount
-        ?: history.currentMonth.firstOrNull { it != null }?.amount
+        ?: history.currentMonth[firstIndex]?.amount?.takeIf { firstIndex < nowIndex }
     if (baseline == null || baseline.signum() == 0) return null
     return (now - baseline).divide(baseline.abs(), MathContext.DECIMAL64).toDouble()
 }

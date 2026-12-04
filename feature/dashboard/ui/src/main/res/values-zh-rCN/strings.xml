@@ -19,7 +19,7 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">近 6 个月每月的收入和支出</string>
     <string name="feature_dashboard_ui_upcoming">本月即将发生</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="other">%d 笔交易未分类</item>
+        <item quantity="other">%,d 笔交易未分类</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">无法连接到你的服务器，正在显示已保存的数据。</string>
     <string name="feature_dashboard_ui_error_certificate">服务器证书不受信任。</string>

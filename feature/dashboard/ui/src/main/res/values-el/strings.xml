@@ -20,8 +20,8 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Έσοδα και έξοδα ανά μήνα για τους τελευταίους 6 μήνες</string>
     <string name="feature_dashboard_ui_upcoming">Επερχόμενα αυτόν τον μήνα</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d συναλλαγή δεν έχει κατηγορία</item>
-        <item quantity="other">%d συναλλαγές δεν έχουν κατηγορία</item>
+        <item quantity="one">%,d συναλλαγή δεν έχει κατηγορία</item>
+        <item quantity="other">%,d συναλλαγές δεν έχουν κατηγορία</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">Δεν είναι δυνατή η σύνδεση με τον διακομιστή σας. Εμφανίζονται τα αποθηκευμένα δεδομένα.</string>
     <string name="feature_dashboard_ui_error_certificate">Το πιστοποιητικό του διακομιστή δεν είναι αξιόπιστο.</string>

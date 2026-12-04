@@ -22,10 +22,10 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Příjmy a výdaje po měsících za posledních 6 měsíců</string>
     <string name="feature_dashboard_ui_upcoming">Čeká vás tento měsíc</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d transakce nemá kategorii</item>
-        <item quantity="few">%d transakce nemají kategorii</item>
-        <item quantity="many">%d transakcí nemá kategorii</item>
-        <item quantity="other">%d transakcí nemá kategorii</item>
+        <item quantity="one">%,d transakce nemá kategorii</item>
+        <item quantity="few">%,d transakce nemají kategorii</item>
+        <item quantity="many">%,d transakcí nemá kategorii</item>
+        <item quantity="other">%,d transakcí nemá kategorii</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">Nelze se spojit se serverem. Zobrazují se uložená data.</string>
     <string name="feature_dashboard_ui_error_certificate">Certifikát serveru není důvěryhodný.</string>

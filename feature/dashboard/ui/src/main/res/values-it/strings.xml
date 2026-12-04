@@ -21,9 +21,9 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Entrate e spese mensili degli ultimi 6 mesi</string>
     <string name="feature_dashboard_ui_upcoming">In arrivo questo mese</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d transazione senza categoria</item>
-        <item quantity="many">%d transazioni senza categoria</item>
-        <item quantity="other">%d transazioni senza categoria</item>
+        <item quantity="one">%,d transazione senza categoria</item>
+        <item quantity="many">%,d transazioni senza categoria</item>
+        <item quantity="other">%,d transazioni senza categoria</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">Impossibile raggiungere il tuo server. Mostro i dati salvati.</string>
     <string name="feature_dashboard_ui_error_certificate">Il certificato del server non è attendibile.</string>

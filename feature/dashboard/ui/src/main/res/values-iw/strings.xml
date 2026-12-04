@@ -21,9 +21,9 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">הכנסות והוצאות לפי חודש ב-6 החודשים האחרונים</string>
     <string name="feature_dashboard_ui_upcoming">צפוי החודש</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d תנועה בלי קטגוריה</item>
-        <item quantity="two">%d תנועות בלי קטגוריה</item>
-        <item quantity="other">%d תנועות בלי קטגוריה</item>
+        <item quantity="one">%,d תנועה בלי קטגוריה</item>
+        <item quantity="two">%,d תנועות בלי קטגוריה</item>
+        <item quantity="other">%,d תנועות בלי קטגוריה</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
     <string name="feature_dashboard_ui_error_certificate">אישור האבטחה של השרת אינו מהימן.</string>
