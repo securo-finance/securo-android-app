@@ -1,16 +1,15 @@
 package com.usesecuro.feature.notifications.ui.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usesecuro.core.designsystem.component.SecuroSwitch
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
@@ -110,7 +110,8 @@ private fun PreferenceRow(
     Row(
         modifier
             .contentWidth()
-            .clickable(role = Role.Switch) { onToggle(!preference.enabled) }
+            // toggleable (not clickable) so screen readers also announce "on" / "off".
+            .toggleable(value = preference.enabled, role = Role.Switch, onValueChange = onToggle)
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -118,7 +119,7 @@ private fun PreferenceRow(
             Text(stringResource(preference.kind.labelRes), style = MaterialTheme.typography.bodyLarge)
         }
         // The row handles the tap; the switch only shows the state.
-        Switch(checked = preference.enabled, onCheckedChange = null)
+        SecuroSwitch(checked = preference.enabled, onCheckedChange = null)
     }
 }
 

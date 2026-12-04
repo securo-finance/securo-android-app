@@ -250,7 +250,9 @@ private fun LazyGridScope.budgetItems(
         }
     }
     if (p.budgeted.isNotEmpty()) {
-        item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { SummaryCard(p) }
+        if (p.showsSummary) {
+            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { SummaryCard(p) }
+        }
         item(key = BudgetsScreenKeys.BUDGETED_HEADER.key, span = FullLine) {
             SectionHeader(
                 R.string.feature_budgets_ui_section_budgets,
@@ -263,6 +265,12 @@ private fun LazyGridScope.budgetItems(
                 onClick = { onOpenEditor(BudgetEditorKey(month, budgetId = line.budget!!.id)) },
                 onDiscard = { onDiscard(line.budget!!.id) },
             )
+        }
+        // Without the summary, its note on what the spending counts goes under the only budget.
+        if (!p.showsSummary) {
+            item(key = BudgetsScreenKeys.PROJECTED_NOTE.key, span = FullLine) {
+                ProjectedNote(Modifier.contentWidth())
+            }
         }
     } else {
         // Spending but no budgets: the message (with the options) instead of an empty "Budgets" heading.
@@ -296,6 +304,7 @@ enum class BudgetsScreenKeys(val key: String) {
     LOADING("loading"),
     EMPTY("empty"),
     SUMMARY("summary"),
+    PROJECTED_NOTE("projected-note"),
     BUDGETED_HEADER("budgeted-header"),
     BUDGET("budget"),
     NO_BUDGETS("no-budgets"),
@@ -394,11 +403,7 @@ private fun SummaryCard(p: BudgetsPresentation) {
                     )
                 }
             }
-            Text(
-                stringResource(R.string.feature_budgets_ui_includes_projected),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            ProjectedNote()
             if (p.overCount > 0 || p.warningCount > 0) {
                 Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                     if (p.overCount > 0) {
@@ -423,6 +428,17 @@ private fun SummaryCard(p: BudgetsPresentation) {
             }
         }
     }
+}
+
+/** What the spent amounts count: pending and projected transactions too. */
+@Composable
+private fun ProjectedNote(modifier: Modifier = Modifier) {
+    Text(
+        stringResource(R.string.feature_budgets_ui_includes_projected),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier,
+    )
 }
 
 /** A row across every column of the grid (headings, the summary, messages). */
