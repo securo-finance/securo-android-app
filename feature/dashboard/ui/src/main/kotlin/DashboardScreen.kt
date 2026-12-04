@@ -23,6 +23,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroFab
+import com.usesecuro.core.designsystem.component.rememberFabScrollVisibility
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -152,8 +154,10 @@ internal fun DashboardScreen(
         }
     }
 
+    // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
+    val fab = rememberFabScrollVisibility()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.nestedScroll(fab.connection),
         topBar = {
             if (selecting) {
                 DeleteSelectionBar(
@@ -172,6 +176,7 @@ internal fun DashboardScreen(
             // A view-only workspace can't add transactions.
             if (canWrite && !selecting) {
                 SecuroFab(
+                    visible = fab.visible,
                     onClick = onAddTransaction,
                     modifier = Modifier.floatingNavBarPadding()
                 ) { iconModifier ->

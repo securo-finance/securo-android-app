@@ -13,7 +13,9 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.MediumExtendedFloatingActionButton
 import androidx.compose.material3.MediumFloatingActionButton
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 /**
@@ -30,8 +32,11 @@ fun SecuroExtendedFab(
     onClick: () -> Unit,
     text: String,
     modifier: Modifier = Modifier,
+    visible: Boolean = true,
     icon: (@Composable () -> Unit)? = null,
 ) {
+    // Shrinks into its corner when [visible] turns false (see FabScrollVisibility).
+    val fabModifier = modifier.animateFloatingActionButton(visible, Alignment.BottomEnd)
     val content: @Composable RowScope.() -> Unit = {
         if (icon != null) {
             icon()
@@ -42,30 +47,32 @@ fun SecuroExtendedFab(
     if (isWideWindow()) {
         MediumExtendedFloatingActionButton(
             onClick = onClick,
-            modifier = modifier,
+            modifier = fabModifier,
             content = content
         )
     } else {
-        ExtendedFloatingActionButton(onClick = onClick, modifier = modifier, content = content)
+        ExtendedFloatingActionButton(onClick = onClick, modifier = fabModifier, content = content)
     }
 }
 
 /**
  * An icon-only FAB; Material's medium one on wide windows. [content] gets the icon's size as a
- * modifier, so it grows with the button.
+ * modifier, so it grows with the button. Shrinks into its corner when [visible] turns false.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SecuroFab(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    visible: Boolean = true,
     content: @Composable (iconModifier: Modifier) -> Unit,
 ) {
+    val fabModifier = modifier.animateFloatingActionButton(visible, Alignment.BottomEnd)
     if (isWideWindow()) {
-        MediumFloatingActionButton(onClick = onClick, modifier = modifier) {
+        MediumFloatingActionButton(onClick = onClick, modifier = fabModifier) {
             content(Modifier.size(FloatingActionButtonDefaults.MediumIconSize))
         }
     } else {
-        FloatingActionButton(onClick = onClick, modifier = modifier) { content(Modifier) }
+        FloatingActionButton(onClick = onClick, modifier = fabModifier) { content(Modifier) }
     }
 }
