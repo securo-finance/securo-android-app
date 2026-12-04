@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import androidx.compose.material3.MaterialTheme
+import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.activity.compose.BackHandler
@@ -378,11 +379,16 @@ internal fun TransactionsScreen(
                                                 }
                                             }
                                             val onLongClick = { selection.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared }
+                                            // Rows that a filter, a review or a sync adds or removes
+                                            // fade in or out and the others glide to their new place,
+                                            // so the eye can follow what changed instead of a jump.
+                                            val placement = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
                                             if (tiles) {
                                                 TransactionTile(
                                                     transaction = transaction,
                                                     onClick = onClick,
                                                     onDiscard = { onDiscard(transaction.id) },
+                                                    modifier = placement,
                                                     selecting = selecting,
                                                     selected = selected,
                                                     onLongClick = onLongClick,
@@ -391,6 +397,7 @@ internal fun TransactionsScreen(
                                                 transaction = transaction,
                                                 onClick = onClick,
                                                 onDiscard = { onDiscard(transaction.id) },
+                                                modifier = placement,
                                                 selecting = selecting,
                                                 selected = selected,
                                                 onLongClick = onLongClick,

@@ -397,6 +397,7 @@ internal fun TransactionRow(
     transaction: Transaction,
     onClick: () -> Unit,
     onDiscard: () -> Unit,
+    modifier: Modifier = Modifier,
     showDate: Boolean = false,
     selecting: Boolean = false,
     selected: Boolean = false,
@@ -404,7 +405,7 @@ internal fun TransactionRow(
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
-    ListItemContainer(asCard = false) {
+    ListItemContainer(asCard = false, modifier = modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
