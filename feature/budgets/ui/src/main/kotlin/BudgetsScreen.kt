@@ -33,6 +33,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
+import com.usesecuro.core.designsystem.component.rememberFabScrollVisibility
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -119,8 +121,10 @@ internal fun BudgetsScreen(
     }
     val month = uiState.month.toString()
 
+    // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
+    val fab = rememberFabScrollVisibility()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.nestedScroll(fab.connection),
         topBar = {
             SecuroTopAppBar(
                 title = stringResource(R.string.feature_budgets_ui_title),
@@ -131,6 +135,7 @@ internal fun BudgetsScreen(
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite) {
                 SecuroExtendedFab(
+                    visible = fab.visible,
                     modifier = Modifier.floatingNavBarPadding(),
                     onClick = { onOpenEditor(BudgetEditorKey(month)) },
                     text = stringResource(R.string.feature_budgets_ui_add),

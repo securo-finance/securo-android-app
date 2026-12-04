@@ -24,6 +24,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
+import com.usesecuro.core.designsystem.component.rememberFabScrollVisibility
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -105,8 +107,10 @@ internal fun AccountsScreen(
         }
     }
 
+    // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
+    val fab = rememberFabScrollVisibility()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.nestedScroll(fab.connection),
         topBar = {
             if (showTopBar) {
                 SecuroTopAppBar(
@@ -122,6 +126,7 @@ internal fun AccountsScreen(
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite) {
                 SecuroExtendedFab(
+                    visible = fab.visible,
                     onClick = onAddAccount,
                     text = stringResource(R.string.feature_accounts_ui_add),
                     modifier = Modifier.floatingNavBarPadding(),

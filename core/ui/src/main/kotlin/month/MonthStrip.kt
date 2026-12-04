@@ -23,6 +23,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -66,6 +76,7 @@ fun MonthStrip(
         contentPadding = PaddingValues(horizontal = dims.spacing.m),
         modifier = modifier
             .fillMaxWidth()
+            .fadeScrollableEdges(listState, dims.spacing.xxl)
             .selectableGroup(),
     ) {
         itemsIndexed(months, key = { _, month -> month.toEpochDays() }) { _, month ->
@@ -83,6 +94,40 @@ fun MonthStrip(
         }
     }
 }
+
+/**
+ * Fades the row's edges where more months are hidden, so a month cut at the border ("Septem…")
+ * reads as "there's more this way" rather than as a clipped label. The start edge follows the
+ * layout direction, so right-to-left layouts fade their right side for earlier months.
+ */
+private fun Modifier.fadeScrollableEdges(state: LazyListState, width: Dp): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val fade = width.toPx().coerceAtMost(size.width / 2)
+            val rtl = layoutDirection == LayoutDirection.Rtl
+            val leftHidden = if (rtl) state.canScrollForward else state.canScrollBackward
+            val rightHidden = if (rtl) state.canScrollBackward else state.canScrollForward
+            if (leftHidden) {
+                drawRect(
+                    brush = Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), endX = fade),
+                    size = Size(fade, size.height),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+            if (rightHidden) {
+                drawRect(
+                    brush = Brush.horizontalGradient(
+                        listOf(Color.Black, Color.Transparent),
+                        startX = size.width - fade,
+                        endX = size.width,
+                    ),
+                    topLeft = Offset(size.width - fade, 0f),
+                    size = Size(fade, size.height),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+        }
 
 /** Scrolls so the item at [index] sits in the middle of the list. */
 private suspend fun LazyListState.center(index: Int, animate: Boolean) {
