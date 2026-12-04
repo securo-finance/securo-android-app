@@ -5,35 +5,36 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.icon.SecuroIcons
+import com.usesecuro.feature.accounts.navigation.AccountsKey
 import com.usesecuro.feature.assets.navigation.AssetsKey
 import com.usesecuro.feature.budgets.navigation.BudgetsKey
-import com.usesecuro.feature.categories.navigation.CategoriesKey
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
 import com.usesecuro.feature.goals.navigation.GoalsKey
 import com.usesecuro.feature.groups.navigation.GroupsKey
-import com.usesecuro.feature.imports.navigation.StatementImportKey
-import com.usesecuro.feature.connections.navigation.ConnectionsKey
 import com.usesecuro.feature.invoices.navigation.InvoicesKey
-import com.usesecuro.feature.payees.navigation.PayeesKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
-import com.usesecuro.feature.rules.navigation.RulesKey
 import com.usesecuro.securoapp.R
 import kotlinx.serialization.Serializable
 
-/** Accounts and transactions together, switched with a toggle (spec section 2). */
+/** The month's transactions, with search, as a section of its own. */
 @Serializable
-data object AccountsHubKey : NavKey
+data object TransactionsSectionKey : NavKey
 
-/** Reports and assets; goals and recurring; categories, payees, groups, rules and statement import. */
+/** Budgets, the agenda of recurring bills and goals: the weekly review. */
 @Serializable
-data object SetupKey : NavKey
+data object PlanKey : NavKey
+
+/** Accounts, assets, reports and split groups: what you have and where it is. */
+@Serializable
+data object WealthKey : NavKey
 
 /**
- * The five main sections in the floating bar (spec section 2), each with its own back stack.
- * [sectionKeys] are the modules opened from the section's first screen (e.g. Reports under
- * Analysis): they keep their state while the user is in other sections, but, like every screen
- * outside the five main ones, they hide the bar.
+ * The four main sections in the floating bar, each named after a task and with its own back stack.
+ * Rare configuration (categories, payees, rules, import, connections) lives behind the profile
+ * avatar instead of taking a section. [sectionKeys] are the modules opened from the section's first
+ * screen (e.g. Reports under Wealth): they keep their state while the user is in other sections,
+ * but, like every screen outside the main ones, they hide the bar.
  */
 enum class TopLevelDestination(
     val key: NavKey,
@@ -43,16 +44,33 @@ enum class TopLevelDestination(
     /** Securo's module ids behind the section: it shows while the workspace has any of them (none: always). */
     val modules: Set<String> = emptySet(),
 ) {
-    DASHBOARD(DashboardKey, SecuroIcons.Dashboard, R.string.app_nav_dashboard),
-    ACCOUNTS(AccountsHubKey, SecuroIcons.Accounts, R.string.app_nav_accounts, modules = setOf(WorkspaceModules.TRANSACTIONS, WorkspaceModules.ACCOUNTS)),
-    BUDGETS(BudgetsKey, SecuroIcons.Budgets, R.string.app_nav_budgets, modules = setOf(WorkspaceModules.BUDGETS)),
-    SETUP(
-        SetupKey,
-        SecuroIcons.More,
-        R.string.app_nav_setup,
-        sectionKeys = setOf(ReportsKey, AssetsKey, GoalsKey, RecurringKey, CategoriesKey, PayeesKey, GroupsKey, RulesKey, StatementImportKey(), InvoicesKey, ConnectionsKey)
+    HOME(DashboardKey, SecuroIcons.Dashboard, R.string.app_nav_home),
+    TRANSACTIONS(
+        TransactionsSectionKey,
+        SecuroIcons.Transactions,
+        R.string.app_nav_transactions,
+        modules = setOf(WorkspaceModules.TRANSACTIONS),
     ),
-    //PREFERENCES(SettingsKey, SecuroIcons.Preferences, R.string.app_nav_preferences),
+    PLAN(
+        PlanKey,
+        SecuroIcons.Budgets,
+        R.string.app_nav_plan,
+        sectionKeys = setOf(BudgetsKey, RecurringKey, GoalsKey, GroupsKey, InvoicesKey),
+        modules = setOf(
+            WorkspaceModules.BUDGETS,
+            WorkspaceModules.RECURRING,
+            WorkspaceModules.GOALS,
+            WorkspaceModules.SPLIT_GROUPS,
+            WorkspaceModules.INVOICES,
+        ),
+    ),
+    WEALTH(
+        WealthKey,
+        SecuroIcons.Accounts,
+        R.string.app_nav_wealth,
+        sectionKeys = setOf(AccountsKey, AssetsKey, ReportsKey),
+        modules = setOf(WorkspaceModules.ACCOUNTS, WorkspaceModules.ASSETS, WorkspaceModules.REPORTS),
+    ),
     ;
 
     /** Whether the bar offers this section in a workspace showing [shows] modules. */
@@ -64,5 +82,16 @@ enum class TopLevelDestination(
     companion object {
         /** Whether [key] starts the main app (as opposed to onboarding or sign-in). */
         fun isMainStart(key: NavKey): Boolean = entries.any { it.key == key }
+
+        /**
+         * The section and the screen to open for a request from outside the app, by name. Budget
+         * alerts still ask for "BUDGETS" (`SECTION_BUDGETS`), which now sits under Plan.
+         */
+        fun forRequest(name: String?): Pair<TopLevelDestination, NavKey?>? = when (name) {
+            LEGACY_BUDGETS -> PLAN to BudgetsKey
+            else -> entries.firstOrNull { it.name == name }?.let { it to null }
+        }
+
+        private const val LEGACY_BUDGETS = "BUDGETS"
     }
 }

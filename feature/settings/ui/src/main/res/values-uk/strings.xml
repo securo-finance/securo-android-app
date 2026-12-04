@@ -246,4 +246,15 @@
     <string name="feature_settings_ui_access_log_email_pending">очікує підтвердження власника облікового запису</string>
     <string name="feature_settings_ui_access_log_other_changes">Також змінено: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Ваш сервер ще не веде журнал доступу. Потрібна версія Securo 0.23 або новіша.</string>
+    <string name="feature_settings_ui_section_organize">Упорядкування</string>
+    <string name="feature_settings_ui_organize_categories">Категорії</string>
+    <string name="feature_settings_ui_organize_categories_body">Назви, кольори та групи ваших витрат</string>
+    <string name="feature_settings_ui_organize_payees">Отримувачі</string>
+    <string name="feature_settings_ui_organize_payees_body">Люди та компанії, яким ви платите</string>
+    <string name="feature_settings_ui_organize_rules">Правила</string>
+    <string name="feature_settings_ui_organize_rules_body">Автоматичні категорії та описи</string>
+    <string name="feature_settings_ui_organize_import">Імпорт</string>
+    <string name="feature_settings_ui_organize_import_body">Банківські виписки: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Підключення банків</string>
+    <string name="feature_settings_ui_organize_connections_body">Банки, що синхронізують рахунки та операції</string>
 </resources>

@@ -53,6 +53,8 @@ import java.time.LocalDate
 import com.usesecuro.feature.workspaces.repositoryapi.Workspace
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceKind
 import kotlinx.coroutines.launch
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 
 @Composable
 internal fun SettingsRoute(
@@ -65,6 +67,7 @@ internal fun SettingsRoute(
     onOpenBackups: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
+    onOpen: (NavKey) -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     workspaceViewModel: CurrentWorkspaceViewModel = hiltViewModel(),
 ) {
@@ -88,6 +91,7 @@ internal fun SettingsRoute(
         onOpenBackups,
         onOpenNotifications,
         onOpenAccountSecurity,
+        onOpen,
     )
 }
 
@@ -109,8 +113,11 @@ internal fun SettingsScreen(
     onOpenBackups: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
+    /** Opens a screen of the Organize section (categories, rules, ...). */
+    onOpen: (NavKey) -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
+    val access = LocalWorkspaceAccess.current
     val activity = LocalActivity.current as? FragmentActivity
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -268,6 +275,8 @@ internal fun SettingsScreen(
                         destructive = true,
                     ) { dialog = Dialog.DELETE_ACCOUNT }
                 }
+
+                organizeSection(shows = access::shows, onOpen = onOpen)
 
                 appearanceSection(
                     uiState.preferences,

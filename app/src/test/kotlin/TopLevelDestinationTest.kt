@@ -1,54 +1,83 @@
 package com.usesecuro.securoapp
 
 import com.usesecuro.feature.accounts.navigation.AccountEditorKey
+import com.usesecuro.feature.accounts.navigation.AccountsKey
 import com.usesecuro.feature.auth.navigation.AuthKey
 import com.usesecuro.feature.budgets.navigation.BudgetEditorKey
 import com.usesecuro.feature.budgets.navigation.BudgetsKey
+import com.usesecuro.feature.categories.navigation.CategoriesKey
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
+import com.usesecuro.feature.groups.navigation.GroupsKey
 import com.usesecuro.feature.onboarding.navigation.OnboardingKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
-import com.usesecuro.securoapp.navigation.AccountsHubKey
+import com.usesecuro.securoapp.navigation.PlanKey
 import com.usesecuro.securoapp.navigation.TopLevelDestination
-import com.usesecuro.securoapp.navigation.TopLevelDestination.ACCOUNTS
-import com.usesecuro.securoapp.navigation.TopLevelDestination.BUDGETS
-import com.usesecuro.securoapp.navigation.TopLevelDestination.SETUP
+import com.usesecuro.securoapp.navigation.TopLevelDestination.HOME
+import com.usesecuro.securoapp.navigation.TopLevelDestination.PLAN
+import com.usesecuro.securoapp.navigation.TopLevelDestination.TRANSACTIONS
+import com.usesecuro.securoapp.navigation.TopLevelDestination.WEALTH
+import com.usesecuro.securoapp.navigation.TransactionsSectionKey
+import com.usesecuro.securoapp.navigation.WealthKey
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TopLevelDestinationTest {
 
     @Test
-    fun sectionsFollowTheSpec() {
-        assertEquals(listOf("DASHBOARD", "ACCOUNTS", "BUDGETS", "SETUP"), TopLevelDestination.entries.map { it.name })
-        assertEquals(DashboardKey, TopLevelDestination.DASHBOARD.key)
-        assertEquals(AccountsHubKey, ACCOUNTS.key)
+    fun fourTaskNamedSections() {
+        assertEquals(listOf("HOME", "TRANSACTIONS", "PLAN", "WEALTH"), TopLevelDestination.entries.map { it.name })
+        assertEquals(DashboardKey, HOME.key)
+        assertEquals(TransactionsSectionKey, TRANSACTIONS.key)
+        assertEquals(PlanKey, PLAN.key)
+        assertEquals(WealthKey, WEALTH.key)
+    }
+
+    @Test
+    fun weeklyPlanningAndWealthModulesLiveInTheirSections() {
+        assertTrue(BudgetsKey in PLAN.sectionKeys)
+        assertTrue(RecurringKey in PLAN.sectionKeys)
+        // Splitting bills is planned money between people, not wealth.
+        assertTrue(GroupsKey in PLAN.sectionKeys)
+        assertFalse(GroupsKey in WEALTH.sectionKeys)
+        assertTrue(AccountsKey in WEALTH.sectionKeys)
+        assertTrue(ReportsKey in WEALTH.sectionKeys)
+        // Rare configuration sits behind the profile avatar, not in a section.
+        assertTrue(TopLevelDestination.entries.none { CategoriesKey in it.sectionKeys })
     }
 
     @Test
     fun barShowsOnlyOnTheMainScreens() {
-        assertTrue(ACCOUNTS.showsBarOver(AccountsHubKey))
-        assertTrue(BUDGETS.showsBarOver(BudgetsKey))
+        assertTrue(TRANSACTIONS.showsBarOver(TransactionsSectionKey))
+        assertTrue(PLAN.showsBarOver(PlanKey))
         // Modules opened from a hub hide it, though they stay part of their section.
-        assertFalse(SETUP.showsBarOver(ReportsKey))
-        assertFalse(SETUP.showsBarOver(RecurringKey))
-        assertTrue(ReportsKey in SETUP.sectionKeys)
+        assertFalse(PLAN.showsBarOver(BudgetsKey))
+        assertFalse(WEALTH.showsBarOver(ReportsKey))
     }
 
     @Test
     fun formsAreFullScreen() {
-        assertFalse(SETUP.showsBarOver(BudgetEditorKey(month = "2026-09-01")))
-        assertFalse(ACCOUNTS.showsBarOver(AccountEditorKey()))
-        assertFalse(ACCOUNTS.showsBarOver(null))
+        assertFalse(PLAN.showsBarOver(BudgetEditorKey(month = "2026-09-01")))
+        assertFalse(WEALTH.showsBarOver(AccountEditorKey()))
+        assertFalse(TRANSACTIONS.showsBarOver(null))
     }
 
     @Test
-    fun onlyTheDashboardStartsTheMainApp() {
+    fun budgetAlertsStillOpenBudgets() {
+        assertEquals(PLAN to BudgetsKey, TopLevelDestination.forRequest("BUDGETS"))
+        assertEquals(WEALTH to null, TopLevelDestination.forRequest("WEALTH"))
+        assertNull(TopLevelDestination.forRequest("SETUP"))
+        assertNull(TopLevelDestination.forRequest(null))
+    }
+
+    @Test
+    fun onlyHomeStartsTheMainApp() {
         assertTrue(TopLevelDestination.isMainStart(DashboardKey))
         assertFalse(TopLevelDestination.isMainStart(AuthKey))
         assertFalse(TopLevelDestination.isMainStart(OnboardingKey))
@@ -67,10 +96,10 @@ class TopLevelDestinationTest {
     @Test
     fun sectionsFollowTheWorkspaceModules() {
         val access = WorkspaceAccess(modules = setOf("transactions", "reports"))
-        assertTrue(TopLevelDestination.DASHBOARD.isShown(access::shows))
-        assertTrue(ACCOUNTS.isShown(access::shows))
-        assertFalse(BUDGETS.isShown(access::shows))
-        assertTrue(SETUP.isShown(access::shows))
+        assertTrue(HOME.isShown(access::shows))
+        assertTrue(TRANSACTIONS.isShown(access::shows))
+        assertFalse(PLAN.isShown(access::shows))
+        assertTrue(WEALTH.isShown(access::shows))
     }
 
     @Test

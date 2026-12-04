@@ -36,6 +36,7 @@ internal fun EntryProviderScope<NavKey>.settingsEntry(
             onOpenBackups = { navigate(BackupsKey) },
             onOpenNotifications = { navigate(NotificationSettingsKey) },
             onOpenAccountSecurity = { navigate(AccountSecurityKey) },
+            onOpen = navigate,
         )
     }
     entry<PrivacyInfoKey> { PrivacyInfoScreen(onBack = back) }

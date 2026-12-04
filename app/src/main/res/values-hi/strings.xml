@@ -1,19 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Securo</string>
-    <string name="app_nav_dashboard">डैशबोर्ड</string>
-    <string name="app_nav_accounts">खाते</string>
-    <string name="app_nav_budgets">बजट</string>
-    <string name="app_nav_setup">प्रबंधन</string>
     <string name="app_nav_preferences">प्राथमिकताएँ</string>
     <string name="app_offline_banner">आप ऑफ़लाइन हैं। सहेजा गया डेटा दिखाया जा रहा है।</string>
     <string name="app_server_unreachable_banner">आपके सर्वर तक नहीं पहुँच पा रहे। सहेजा गया डेटा दिखा रहे हैं।</string>
-    <string name="app_accounts_hub_accounts">खाते</string>
-    <string name="app_accounts_hub_transactions">लेन-देन</string>
     <string name="app_hub_coming_soon">जल्द आ रहा है</string>
-    <string name="app_hub_group_analysis">विश्लेषण</string>
-    <string name="app_hub_group_planning">योजना</string>
-    <string name="app_hub_group_organize">व्यवस्थित करें</string>
     <string name="app_hub_group_business">व्यवसाय</string>
     <string name="app_hub_reports">रिपोर्ट</string>
     <string name="app_hub_reports_body">नेट वर्थ, आय बनाम खर्च और नकदी प्रवाह</string>
@@ -23,23 +14,22 @@
     <string name="app_hub_goals_body">बचत के लक्ष्य और प्रगति</string>
     <string name="app_hub_recurring">आवर्ती</string>
     <string name="app_hub_recurring_body">बार-बार आने वाले बिल और आय</string>
-    <string name="app_hub_categories">श्रेणियाँ</string>
-    <string name="app_hub_categories_body">आपके खर्च के लिए नाम, रंग और समूह</string>
-    <string name="app_hub_payees">प्राप्तकर्ता</string>
-    <string name="app_hub_payees_body">वे लोग और कंपनियाँ जिन्हें आप भुगतान करते हैं</string>
     <string name="app_hub_groups">समूह</string>
     <string name="app_hub_groups_body">साझा खर्च और किस पर कितना बाकी है</string>
-    <string name="app_hub_rules">नियम</string>
-    <string name="app_hub_rules_body">अपने-आप श्रेणियाँ और विवरण</string>
-    <string name="app_hub_import">इम्पोर्ट</string>
-    <string name="app_hub_import_body">बैंक स्टेटमेंट: CSV, OFX, QIF, CAMT</string>
-    <string name="app_hub_connections">बैंक कनेक्शन</string>
-    <string name="app_hub_connections_body">खाते और लेन-देन सिंक करने वाले बैंक</string>
     <string name="app_hub_invoices">चालान</string>
     <string name="app_hub_invoices_body">ग्राहकों को बिल भेजें, बकाया और देय बिलों पर नज़र रखें</string>
     <string name="app_accounts_hub_search">लेन-देन खोजें</string>
+    <string name="app_transactions_import">स्टेटमेंट आयात करें</string>
     <string name="app_email_change_title">ईमेल पता बदलें</string>
     <string name="app_email_change_body">किसी व्यवस्थापक ने आपके खाते का पता %1$s करने का अनुरोध किया है। जब तक आप पुष्टि नहीं करते, खाता अपना वर्तमान पता बनाए रखता है।</string>
     <string name="app_email_change_review">देखें</string>
     <string name="app_email_change_later">बाद में</string>
+    <string name="app_nav_home">होम</string>
+    <string name="app_nav_plan">योजना</string>
+    <string name="app_nav_wealth">संपत्ति</string>
+    <string name="app_hub_budgets_body">इस महीने श्रेणी के अनुसार ख़र्च की सीमाएँ</string>
+    <string name="app_hub_accounts_body">आपके बैंक, कार्ड और ऋण की शेष राशि</string>
+    <string name="app_nav_transactions">लेन-देन</string>
+    <string name="app_hub_budgets">बजट</string>
+    <string name="app_hub_accounts">खाते</string>
 </resources>

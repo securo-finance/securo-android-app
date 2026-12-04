@@ -118,7 +118,7 @@ fun SecuroApp(
  *
  * - Sections change only from the bar; horizontal swipes belong to the screens.
  * - Tapping the open section in the bar returns to its first screen.
- * - Back from a section's first screen goes to the Dashboard before leaving the app.
+ * - Back from a section's first screen goes to Home before leaving the app.
  */
 @Composable
 private fun MainSections(
@@ -136,7 +136,7 @@ private fun MainSections(
     val viewModelDecorators = sections.map { rememberViewModelStoreNavEntryDecorator<NavKey>() }
     val entered = rememberScreenEnteredDecorator()
     val retention = rememberSectionRetention(RetainedKeys)
-    var sectionIndex by rememberSaveable { mutableIntStateOf(TopLevelDestination.DASHBOARD.ordinal) }
+    var sectionIndex by rememberSaveable { mutableIntStateOf(TopLevelDestination.HOME.ordinal) }
     val stack = stacks[sectionIndex]
     // Hidden as well while a section root is selecting (its selection bar holds the actions).
     val context = LocalContext.current
@@ -194,12 +194,13 @@ private fun MainSections(
         )
     }
 
-    BackHandler(enabled = stack.size == 1 && sectionIndex != TopLevelDestination.DASHBOARD.ordinal) {
-        sectionIndex = TopLevelDestination.DASHBOARD.ordinal
+    BackHandler(enabled = stack.size == 1 && sectionIndex != TopLevelDestination.HOME.ordinal) {
+        sectionIndex = TopLevelDestination.HOME.ordinal
     }
 
-    // A notification asked for a section (a budget alert opens Budgets): its first screen. The
-    // server's notifications open their list over the current section, like the bell.
+    // A notification asked for a section: its first screen, or a screen in it (a budget alert opens
+    // Budgets under Plan). The server's notifications open their list over the current section,
+    // like the bell.
     val requested = requests.pending
     LaunchedEffect(requested) {
         if (requested == SECTION_NOTIFICATIONS) {
@@ -207,18 +208,19 @@ private fun MainSections(
             openNotifications()
             return@LaunchedEffect
         }
-        val target = sections.firstOrNull { it.name == requested } ?: return@LaunchedEffect
+        val (target, screen) = TopLevelDestination.forRequest(requested) ?: return@LaunchedEffect
         requests.done()
         if (target !in shownSections) return@LaunchedEffect
         val targetStack = stacks[target.ordinal]
         while (targetStack.size > 1) targetStack.removeAt(targetStack.lastIndex)
+        if (screen != null) targetStack.add(screen)
         sectionIndex = target.ordinal
     }
 
-    // A workspace switch can hide the section on screen: go to the Dashboard.
+    // A workspace switch can hide the section on screen: go to Home.
     val sectionShown = sections[sectionIndex] in shownSections
     LaunchedEffect(sectionShown) {
-        if (!sectionShown) sectionIndex = TopLevelDestination.DASHBOARD.ordinal
+        if (!sectionShown) sectionIndex = TopLevelDestination.HOME.ordinal
     }
 
     val selectSection: (Int) -> Unit = { shownIndex ->

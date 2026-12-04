@@ -244,4 +244,15 @@
     <string name="feature_settings_ui_access_log_email_pending">in attesa della conferma del titolare dell\'account</string>
     <string name="feature_settings_ui_access_log_other_changes">Modificato anche: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Il tuo server non tiene ancora un registro degli accessi. Serve Securo 0.23 o successivo.</string>
+    <string name="feature_settings_ui_section_organize">Organizza</string>
+    <string name="feature_settings_ui_organize_categories">Categorie</string>
+    <string name="feature_settings_ui_organize_categories_body">Nomi, colori e gruppi per le tue spese</string>
+    <string name="feature_settings_ui_organize_payees">Beneficiari</string>
+    <string name="feature_settings_ui_organize_payees_body">Persone e aziende che paghi</string>
+    <string name="feature_settings_ui_organize_rules">Regole</string>
+    <string name="feature_settings_ui_organize_rules_body">Categorie e descrizioni automatiche</string>
+    <string name="feature_settings_ui_organize_import">Importa</string>
+    <string name="feature_settings_ui_organize_import_body">Estratti conto: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Connessioni bancarie</string>
+    <string name="feature_settings_ui_organize_connections_body">Banche che sincronizzano conti e transazioni</string>
 </resources>

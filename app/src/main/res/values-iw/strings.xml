@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Securo</string>
-    <string name="app_nav_dashboard">לוח בקרה</string>
-    <string name="app_nav_accounts">חשבונות</string>
-    <string name="app_nav_budgets">תקציבים</string>
-    <string name="app_nav_setup">הגדרות</string>
     <string name="app_nav_preferences" tools:ignore="UnusedResources">העדפות</string>
     <string name="app_offline_banner">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
     <string name="app_server_unreachable_banner">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
 
-    <string name="app_accounts_hub_accounts">חשבונות</string>
-    <string name="app_accounts_hub_transactions">תנועות</string>
 
     <string name="app_hub_coming_soon">בקרוב</string>
-    <string name="app_hub_group_analysis">ניתוח</string>
-    <string name="app_hub_group_planning">תכנון</string>
-    <string name="app_hub_group_organize">ארגון</string>
     <string name="app_hub_group_business">עסקים</string>
     <string name="app_hub_reports">דוחות</string>
     <string name="app_hub_reports_body">שווי נקי, הכנסות מול הוצאות ותזרים מזומנים</string>
@@ -25,23 +16,22 @@
     <string name="app_hub_goals_body">יעדי חיסכון והתקדמות</string>
     <string name="app_hub_recurring">תנועות חוזרות</string>
     <string name="app_hub_recurring_body">חיובים והכנסות שחוזרים על עצמם</string>
-    <string name="app_hub_categories">קטגוריות</string>
-    <string name="app_hub_categories_body">שמות, צבעים וקבוצות להוצאות שלכם</string>
-    <string name="app_hub_payees">מוטבים</string>
-    <string name="app_hub_payees_body">אנשים וחברות שאתם משלמים להם</string>
     <string name="app_hub_groups">קבוצות</string>
     <string name="app_hub_groups_body">הוצאות משותפות ומי חייב למי</string>
-    <string name="app_hub_rules">כללים</string>
-    <string name="app_hub_rules_body">קטגוריות ותיאורים אוטומטיים</string>
-    <string name="app_hub_import">ייבוא</string>
-    <string name="app_hub_import_body">דפי חשבון: CSV, OFX, QIF, CAMT</string>
-    <string name="app_hub_connections">חיבורי בנק</string>
-    <string name="app_hub_connections_body">בנקים שמסנכרנים חשבונות ותנועות</string>
     <string name="app_hub_invoices">חשבוניות</string>
     <string name="app_hub_invoices_body">חיוב לקוחות, מעקב אחר חובות וחשבונות לתשלום</string>
     <string name="app_accounts_hub_search">חיפוש תנועות</string>
+    <string name="app_transactions_import">ייבוא דף חשבון</string>
     <string name="app_email_change_title">שינוי כתובת דוא״ל</string>
     <string name="app_email_change_body">מנהל ביקש לשנות את כתובת החשבון שלך ל-%1$s. עד שתאשר, החשבון שומר על הכתובת הנוכחית.</string>
     <string name="app_email_change_review">לבדיקה</string>
     <string name="app_email_change_later">אחר כך</string>
+    <string name="app_nav_home">בית</string>
+    <string name="app_nav_plan">תכנון</string>
+    <string name="app_nav_wealth">הון</string>
+    <string name="app_hub_budgets_body">מגבלות הוצאה לפי קטגוריה החודש</string>
+    <string name="app_hub_accounts_body">יתרות הבנקים, הכרטיסים וההלוואות שלך</string>
+    <string name="app_nav_transactions">תנועות</string>
+    <string name="app_hub_budgets">תקציבים</string>
+    <string name="app_hub_accounts">חשבונות</string>
 </resources>

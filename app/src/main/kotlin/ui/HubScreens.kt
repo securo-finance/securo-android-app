@@ -1,7 +1,5 @@
 package com.usesecuro.securoapp.ui
 
-import com.usesecuro.core.ui.transition.selectionDimmedAlpha
-import androidx.compose.ui.graphics.graphicsLayer
 import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.Crossfade
@@ -14,9 +12,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.derivedStateOf
-import com.usesecuro.core.ui.pager.settleOnWholePage
-import com.usesecuro.core.ui.pager.isBetweenPages
 import com.usesecuro.core.ui.workspace.WorkspaceModules
 import androidx.compose.foundation.layout.wrapContentWidth
 import com.usesecuro.core.designsystem.theme.dims
@@ -51,14 +46,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.material3.Tab
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PagerDefaults
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -67,18 +54,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.icon.SecuroIcons
-import com.usesecuro.feature.accounts.ui.navigation.AccountsPane
+import com.usesecuro.feature.accounts.navigation.AccountsKey
 import com.usesecuro.feature.assets.navigation.AssetsKey
-import com.usesecuro.feature.categories.navigation.CategoriesKey
+import com.usesecuro.feature.budgets.navigation.BudgetsKey
 import com.usesecuro.feature.goals.navigation.GoalsKey
 import com.usesecuro.feature.imports.navigation.StatementImportKey
-import com.usesecuro.feature.connections.navigation.ConnectionsKey
 import com.usesecuro.feature.invoices.navigation.InvoicesKey
 import com.usesecuro.feature.groups.navigation.GroupsKey
-import com.usesecuro.feature.payees.navigation.PayeesKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
-import com.usesecuro.feature.rules.navigation.RulesKey
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.feature.transactions.ui.navigation.TransactionsPane
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -98,35 +82,17 @@ internal data class HubItem(
 
 internal data class HubGroup(@StringRes val title: Int?, val items: List<HubItem>)
 
-internal val SetupGroups = listOf(
+/** Plan: the weekly review. Budgets first: the question asked most often ("am I on track?"). */
+internal val PlanGroups = listOf(
     HubGroup(
-        title = R.string.app_hub_group_analysis,
+        title = null,
         items = listOf(
             HubItem(
-                ReportsKey,
-                SecuroIcons.Reports,
-                R.string.app_hub_reports,
-                R.string.app_hub_reports_body,
-                module = WorkspaceModules.REPORTS
-            ),
-            HubItem(
-                AssetsKey,
-                SecuroIcons.Assets,
-                R.string.app_hub_assets,
-                R.string.app_hub_assets_body,
-                module = WorkspaceModules.ASSETS
-            ),
-        ),
-    ),
-    HubGroup(
-        title = R.string.app_hub_group_planning,
-        items = listOf(
-            HubItem(
-                GoalsKey,
-                SecuroIcons.Goals,
-                R.string.app_hub_goals,
-                R.string.app_hub_goals_body,
-                module = WorkspaceModules.GOALS
+                BudgetsKey,
+                SecuroIcons.Budgets,
+                R.string.app_hub_budgets,
+                R.string.app_hub_budgets_body,
+                module = WorkspaceModules.BUDGETS
             ),
             HubItem(
                 RecurringKey,
@@ -135,53 +101,20 @@ internal val SetupGroups = listOf(
                 R.string.app_hub_recurring_body,
                 module = WorkspaceModules.RECURRING
             ),
-        ),
-    ),
-    HubGroup(
-        title = R.string.app_hub_group_organize,
-        items = listOf(
             HubItem(
-                CategoriesKey,
-                SecuroIcons.Categories,
-                R.string.app_hub_categories,
-                R.string.app_hub_categories_body,
-                module = WorkspaceModules.CATEGORIES
+                GoalsKey,
+                SecuroIcons.Goals,
+                R.string.app_hub_goals,
+                R.string.app_hub_goals_body,
+                module = WorkspaceModules.GOALS
             ),
-            HubItem(
-                PayeesKey,
-                SecuroIcons.Payees,
-                R.string.app_hub_payees,
-                R.string.app_hub_payees_body,
-                module = WorkspaceModules.PAYEES
-            ),
+            // Splitting a bill and settling up is planned money between people, as on the web.
             HubItem(
                 GroupsKey,
                 SecuroIcons.Groups,
                 R.string.app_hub_groups,
                 R.string.app_hub_groups_body,
                 module = WorkspaceModules.SPLIT_GROUPS
-            ),
-            HubItem(
-                RulesKey,
-                SecuroIcons.Rules,
-                R.string.app_hub_rules,
-                R.string.app_hub_rules_body,
-                module = WorkspaceModules.RULES
-            ),
-            HubItem(
-                StatementImportKey(),
-                SecuroIcons.Import,
-                R.string.app_hub_import,
-                R.string.app_hub_import_body,
-                module = WorkspaceModules.IMPORT
-            ),
-            // Securo lists bank connections on its Accounts page, behind the same module.
-            HubItem(
-                ConnectionsKey,
-                SecuroIcons.Bank,
-                R.string.app_hub_connections,
-                R.string.app_hub_connections_body,
-                module = WorkspaceModules.ACCOUNTS
             ),
         ),
     ),
@@ -200,7 +133,37 @@ internal val SetupGroups = listOf(
     ),
 )
 
-/** The first screen of a section that gathers several modules (Setup). */
+/** Wealth: what you have and where it is, then how it moved over time. */
+internal val WealthGroups = listOf(
+    HubGroup(
+        title = null,
+        items = listOf(
+            HubItem(
+                AccountsKey,
+                SecuroIcons.Accounts,
+                R.string.app_hub_accounts,
+                R.string.app_hub_accounts_body,
+                module = WorkspaceModules.ACCOUNTS
+            ),
+            HubItem(
+                AssetsKey,
+                SecuroIcons.Assets,
+                R.string.app_hub_assets,
+                R.string.app_hub_assets_body,
+                module = WorkspaceModules.ASSETS
+            ),
+            HubItem(
+                ReportsKey,
+                SecuroIcons.Reports,
+                R.string.app_hub_reports,
+                R.string.app_hub_reports_body,
+                module = WorkspaceModules.REPORTS
+            ),
+        ),
+    ),
+)
+
+/** The first screen of a section that gathers several modules (Plan, Wealth). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HubScreen(
@@ -321,132 +284,69 @@ private fun HubRow(item: HubItem, onOpen: (NavKey) -> Unit) {
     }
 }
 
-/** The two views of the Accounts section, picked with tabs; [module] is Securo's module id. */
-private enum class AccountsView(@StringRes val label: Int, val module: String) {
-    TRANSACTIONS(R.string.app_accounts_hub_transactions, WorkspaceModules.TRANSACTIONS),
-    ACCOUNTS(R.string.app_accounts_hub_accounts, WorkspaceModules.ACCOUNTS),
-}
-
 /**
- * The Accounts section: a [Transactions | Accounts] tab bar over a pager of the two views, like
- * Reports. Swiping moves between them; on Transactions the month pager takes horizontal swipes
- * first, and once it's on the latest month a further swipe left reaches its parent, this pager,
- * so it opens Accounts (and a swipe right from Accounts comes back). Each view keeps its scroll.
- * Searching transactions opens a full-screen search from the top app bar.
+ * The Transactions section: the month's transactions under the section's bar, with search in it.
+ * While transactions are selected, their selection bar takes this bar's place (the two cross-fade,
+ * nothing below moves) and the shell hides the section bar.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun AccountsHubScreen(
+internal fun TransactionsSectionScreen(
     navigate: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
     transactionsPane: @Composable (
-        tabsMoving: Boolean,
         onSelectingChange: (Boolean) -> Unit,
         onSelectionBar: ((@Composable () -> Unit)?) -> Unit,
-    ) -> Unit = { moving, onSelectingChange, onSelectionBar ->
+    ) -> Unit = { onSelectingChange, onSelectionBar ->
         TransactionsPane(
             navigate,
-            parentPagerMoving = moving,
             onSelectingChange = onSelectingChange,
             onSelectionBar = onSelectionBar,
         )
     },
-    accountsPane: @Composable () -> Unit = { AccountsPane(navigate) },
     onSelectingChange: (Boolean) -> Unit = {},
 ) {
-    // The section only shows when the workspace has at least one of the two.
-    val access = LocalWorkspaceAccess.current
-    val shown =
-        AccountsView.entries.filter { access.shows(it.module) }.ifEmpty { AccountsView.entries }
-    val pagerState = rememberPagerState { shown.size }
-    val view = shown.getOrElse(pagerState.currentPage) { shown.first() }
-    val views = rememberSaveableStateHolder()
-    val scope = rememberCoroutineScope()
-    // While the tabs slide (or stop between them), the months take no new touches.
-    val tabsMoving by remember(pagerState) { derivedStateOf { pagerState.isBetweenPages() } }
-    // While transactions are selected, their selection bar takes the place of this bar and the tabs.
-    var transactionsSelecting by remember { mutableStateOf(false) }
-    // Transactions' selection bar, shown in this bar's place (the two cross-fade, nothing moves).
+    var selecting by remember { mutableStateOf(false) }
     var selectionBar by remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
-    val selecting = transactionsSelecting && view == AccountsView.TRANSACTIONS
-    // The shell hides the section bar too, and shows it again when this screen goes away.
     val reportSelecting by rememberUpdatedState(onSelectingChange)
     LaunchedEffect(selecting) { reportSelecting(selecting) }
     DisposableEffect(Unit) { onDispose { reportSelecting(false) } }
     Scaffold(
         modifier = modifier,
         topBar = {
-            // While transactions are selected, their selection bar takes this bar's place: the two
-            // have the same height and cross-fade, so the screen below doesn't move.
             val bar = selectionBar
             Crossfade(
                 targetState = selecting && bar != null,
                 animationSpec = tween(SELECTION_TRANSITION_MILLIS),
-                label = "accountsTopBar",
+                label = "transactionsTopBar",
             ) { showSelection ->
                 if (showSelection && bar != null) bar() else SecuroTopAppBar(
-                    title = stringResource(R.string.app_nav_accounts),
+                    title = stringResource(R.string.app_nav_transactions),
                     showProfile = true,
                     actions = {
-                        if (view == AccountsView.TRANSACTIONS) {
-                            IconButton(onClick = { navigate(TransactionSearchKey) }) {
+                        // Getting a statement in is a recurring step next to the list it fills,
+                        // as on the web, not a setting.
+                        if (LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT)) {
+                            IconButton(onClick = { navigate(StatementImportKey()) }) {
                                 Icon(
-                                    Icons.Rounded.Search,
-                                    contentDescription = stringResource(R.string.app_accounts_hub_search)
+                                    painterResource(SecuroIcons.Import),
+                                    contentDescription = stringResource(R.string.app_transactions_import)
                                 )
                             }
+                        }
+                        IconButton(onClick = { navigate(TransactionSearchKey) }) {
+                            Icon(
+                                Icons.Rounded.Search,
+                                contentDescription = stringResource(R.string.app_accounts_hub_search)
+                            )
                         }
                     },
                 )
             }
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            if (shown.size > 1) {
-                // While selecting, the tabs stay where they are (so nothing below moves), dimmed
-                // and inactive like the swipe between them.
-                val tabsAlpha = selectionDimmedAlpha(dimmed = selecting)
-                PrimaryTabRow(
-                    selectedTabIndex = pagerState.currentPage,
-                    modifier = Modifier.graphicsLayer { alpha = tabsAlpha },
-                ) {
-                    shown.forEachIndexed { index, option ->
-                        Tab(
-                            selected = pagerState.currentPage == index,
-                            enabled = !selecting,
-                            // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
-                            unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                            text = { Text(stringResource(option.label)) },
-                        )
-                    }
-                }
-            }
-            // The other view is built ahead, so a swipe doesn't build it mid-slide (a 31 ms frame on a Pixel 10 Pro).
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.weight(1f).fillMaxWidth().settleOnWholePage(pagerState),
-                beyondViewportPageCount = 1,
-                userScrollEnabled = !selecting,
-                flingBehavior = PagerDefaults.flingBehavior(
-                    state = pagerState,
-                    snapPositionalThreshold = 0.1f // fastest swipe to avoid gesture collision
-                ),
-                key = { shown[it].name }
-            ) { page ->
-                val option = shown[page]
-                views.SaveableStateProvider(option.name) {
-                    when (option) {
-                        AccountsView.TRANSACTIONS -> transactionsPane(
-                            tabsMoving,
-                            { transactionsSelecting = it },
-                            { selectionBar = it },
-                        )
-
-                        AccountsView.ACCOUNTS -> accountsPane()
-                    }
-                }
-            }
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            transactionsPane({ selecting = it }, { selectionBar = it })
         }
     }
 }

@@ -7,7 +7,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 @PreviewLightDark
 @Composable
 private fun ScreenshotSectionBarPreview() {
-    ScreenshotSectionBar(selected = ScreenshotSection.BUDGETS) { contentModifier ->
+    ScreenshotSectionBar(selected = ScreenshotSection.PLAN) { contentModifier ->
         Surface(contentModifier) {}
     }
 }

@@ -242,4 +242,15 @@
     <string name="feature_settings_ui_access_log_email_pending">αναμονή επιβεβαίωσης από τον κάτοχο του λογαριασμού</string>
     <string name="feature_settings_ui_access_log_other_changes">Άλλαξε επίσης: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Ο διακομιστής σας δεν τηρεί ακόμη αρχείο πρόσβασης. Χρειάζεται Securo 0.23 ή νεότερο.</string>
+    <string name="feature_settings_ui_section_organize">Οργάνωση</string>
+    <string name="feature_settings_ui_organize_categories">Κατηγορίες</string>
+    <string name="feature_settings_ui_organize_categories_body">Ονόματα, χρώματα και ομάδες για τα έξοδά σας</string>
+    <string name="feature_settings_ui_organize_payees">Δικαιούχοι</string>
+    <string name="feature_settings_ui_organize_payees_body">Άτομα και εταιρείες που πληρώνετε</string>
+    <string name="feature_settings_ui_organize_rules">Κανόνες</string>
+    <string name="feature_settings_ui_organize_rules_body">Αυτόματες κατηγορίες και περιγραφές</string>
+    <string name="feature_settings_ui_organize_import">Εισαγωγή</string>
+    <string name="feature_settings_ui_organize_import_body">Αντίγραφα κίνησης: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Συνδέσεις τραπεζών</string>
+    <string name="feature_settings_ui_organize_connections_body">Τράπεζες που συγχρονίζουν λογαριασμούς και συναλλαγές</string>
 </resources>
