@@ -20,8 +20,8 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Havi bevételek és kiadások az utolsó 6 hónapban</string>
     <string name="feature_dashboard_ui_upcoming">Még ebben a hónapban</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d tranzakciónak nincs kategóriája</item>
-        <item quantity="other">%d tranzakciónak nincs kategóriája</item>
+        <item quantity="one">%,d tranzakciónak nincs kategóriája</item>
+        <item quantity="other">%,d tranzakciónak nincs kategóriája</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">A szerver nem érhető el. A mentett adatokat látod.</string>
     <string name="feature_dashboard_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>

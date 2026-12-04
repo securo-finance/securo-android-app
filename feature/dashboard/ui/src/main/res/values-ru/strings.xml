@@ -22,10 +22,10 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Доходы и расходы по месяцам за последние 6 месяцев</string>
     <string name="feature_dashboard_ui_upcoming">Предстоит в этом месяце</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d операция без категории</item>
-        <item quantity="few">%d операции без категории</item>
-        <item quantity="many">%d операций без категории</item>
-        <item quantity="other">%d операции без категории</item>
+        <item quantity="one">%,d операция без категории</item>
+        <item quantity="few">%,d операции без категории</item>
+        <item quantity="many">%,d операций без категории</item>
+        <item quantity="other">%,d операции без категории</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">Не удаётся связаться с сервером. Показаны сохранённые данные.</string>
     <string name="feature_dashboard_ui_error_certificate">Сертификат сервера не является доверенным.</string>

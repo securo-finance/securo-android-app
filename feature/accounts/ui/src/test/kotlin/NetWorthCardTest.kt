@@ -68,6 +68,15 @@ class NetWorthCardTest {
         )
         assertEquals(0.05, netWorthOf(currentOnly)!!.vsLastMonth!!, 1e-9)
 
+        // Only this month's first day is known: today against itself would always read "+0%".
+        val firstDayOnly = snapshot(september).copy(
+            balanceHistory = BalanceHistory(
+                currentMonth = listOf(money("1000"), null, null),
+                previousMonth = emptyList(),
+            )
+        )
+        assertNull(netWorthOf(firstDayOnly)!!.vsLastMonth)
+
         // Nothing to compare against: no change.
         assertNull(netWorthOf(snapshot(september))!!.vsLastMonth)
     }

@@ -20,8 +20,8 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">पिछले 6 महीनों की हर महीने की आय और खर्च</string>
     <string name="feature_dashboard_ui_upcoming">इस महीने आने वाले</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d लेन-देन की कोई श्रेणी नहीं है</item>
-        <item quantity="other">%d लेन-देन की कोई श्रेणी नहीं है</item>
+        <item quantity="one">%,d लेन-देन की कोई श्रेणी नहीं है</item>
+        <item quantity="other">%,d लेन-देन की कोई श्रेणी नहीं है</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">आपके सर्वर तक नहीं पहुँच पा रहे। सहेजा गया डेटा दिखा रहे हैं।</string>
     <string name="feature_dashboard_ui_error_certificate">सर्वर सर्टिफ़िकेट भरोसेमंद नहीं है।</string>

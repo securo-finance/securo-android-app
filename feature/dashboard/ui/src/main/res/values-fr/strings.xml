@@ -21,9 +21,9 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Revenus et dépenses par mois sur les 6 derniers mois</string>
     <string name="feature_dashboard_ui_upcoming">À venir ce mois-ci</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d opération sans catégorie</item>
-        <item quantity="many">%d d\'opérations sans catégorie</item>
-        <item quantity="other">%d opérations sans catégorie</item>
+        <item quantity="one">%,d opération sans catégorie</item>
+        <item quantity="many">%,d d\'opérations sans catégorie</item>
+        <item quantity="other">%,d opérations sans catégorie</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">Impossible de joindre votre serveur. Données enregistrées affichées.</string>
     <string name="feature_dashboard_ui_error_certificate">Le certificat du serveur n\'est pas approuvé.</string>

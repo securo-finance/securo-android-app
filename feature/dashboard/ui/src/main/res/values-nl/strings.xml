@@ -20,8 +20,8 @@
     <string name="feature_dashboard_ui_trend_chart_hidden">Inkomsten en uitgaven per maand over de laatste 6 maanden</string>
     <string name="feature_dashboard_ui_upcoming">Komt nog deze maand</string>
     <plurals name="feature_dashboard_ui_uncategorized">
-        <item quantity="one">%d transactie heeft geen categorie</item>
-        <item quantity="other">%d transacties hebben geen categorie</item>
+        <item quantity="one">%,d transactie heeft geen categorie</item>
+        <item quantity="other">%,d transacties hebben geen categorie</item>
     </plurals>
     <string name="feature_dashboard_ui_error_offline">Kan je server niet bereiken. Opgeslagen gegevens worden getoond.</string>
     <string name="feature_dashboard_ui_error_certificate">Het servercertificaat wordt niet vertrouwd.</string>
