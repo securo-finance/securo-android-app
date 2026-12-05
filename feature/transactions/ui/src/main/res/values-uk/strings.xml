@@ -392,7 +392,8 @@
     <string name="feature_transactions_ui_paid">Оплачено</string>
     <string name="feature_transactions_ui_paid_body">Гроші вже переведені. Вимкніть для рахунка, який ще не оплачено.</string>
     <string name="feature_transactions_ui_badge_unpaid">Не оплачено</string>
-    <string name="feature_transactions_ui_extra_options">Додаткові параметри</string>
+    <string name="feature_transactions_ui_more_details">Більше деталей</string>
+    <string name="feature_transactions_ui_more_details_hint">Валюта, комісія, нотатки та інше</string>
     <string name="feature_transactions_ui_badge_new">Нове</string>
     <string name="feature_transactions_ui_filter_unreviewed">Неперевірені</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Позначити всі як переглянуті</string>

@@ -376,7 +376,8 @@
     <string name="feature_transactions_ui_paid">Pagado</string>
     <string name="feature_transactions_ui_paid_body">El dinero ya se movió. Desactívalo para una factura que aún no has pagado.</string>
     <string name="feature_transactions_ui_badge_unpaid">Sin pagar</string>
-    <string name="feature_transactions_ui_extra_options">Opciones adicionales</string>
+    <string name="feature_transactions_ui_more_details">Más detalles</string>
+    <string name="feature_transactions_ui_more_details_hint">Moneda, comisión, notas y más</string>
     <string name="feature_transactions_ui_badge_new">Nuevo</string>
     <string name="feature_transactions_ui_filter_unreviewed">Sin revisar</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Marcar todo como revisado</string>

@@ -370,7 +370,8 @@
     <string name="feature_transactions_ui_paid">Paid</string>
     <string name="feature_transactions_ui_paid_body">The money has moved. Turn off for a bill you haven\'t paid yet.</string>
     <string name="feature_transactions_ui_badge_unpaid">Unpaid</string>
-    <string name="feature_transactions_ui_extra_options">Extra options</string>
+    <string name="feature_transactions_ui_more_details">More details</string>
+    <string name="feature_transactions_ui_more_details_hint">Currency, fee, notes and more</string>
     <string name="feature_transactions_ui_badge_new">New</string>
     <string name="feature_transactions_ui_filter_unreviewed">Unreviewed</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Mark all reviewed</string>

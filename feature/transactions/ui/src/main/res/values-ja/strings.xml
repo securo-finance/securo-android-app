@@ -344,7 +344,8 @@
     <string name="feature_transactions_ui_paid">支払い済み</string>
     <string name="feature_transactions_ui_paid_body">お金はすでに動いています。まだ支払っていない請求はオフにします。</string>
     <string name="feature_transactions_ui_badge_unpaid">未払い</string>
-    <string name="feature_transactions_ui_extra_options">追加オプション</string>
+    <string name="feature_transactions_ui_more_details">その他の詳細</string>
+    <string name="feature_transactions_ui_more_details_hint">通貨、手数料、メモなど</string>
     <string name="feature_transactions_ui_badge_new">新規</string>
     <string name="feature_transactions_ui_filter_unreviewed">未確認</string>
     <string name="feature_transactions_ui_mark_all_reviewed">すべて確認済みにする</string>

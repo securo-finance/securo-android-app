@@ -392,7 +392,8 @@
     <string name="feature_transactions_ui_paid">Zaplatené</string>
     <string name="feature_transactions_ui_paid_body">Peniaze už boli prevedené. Vypnite pri účte, ktorý ste ešte nezaplatili.</string>
     <string name="feature_transactions_ui_badge_unpaid">Nezaplatené</string>
-    <string name="feature_transactions_ui_extra_options">Ďalšie možnosti</string>
+    <string name="feature_transactions_ui_more_details">Ďalšie podrobnosti</string>
+    <string name="feature_transactions_ui_more_details_hint">Mena, poplatok, poznámky a ďalšie</string>
     <string name="feature_transactions_ui_badge_new">Nové</string>
     <string name="feature_transactions_ui_filter_unreviewed">Neskontrolované</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Označiť všetko ako skontrolované</string>

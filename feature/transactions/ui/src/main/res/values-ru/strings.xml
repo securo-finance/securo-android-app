@@ -392,7 +392,8 @@
     <string name="feature_transactions_ui_paid">Оплачено</string>
     <string name="feature_transactions_ui_paid_body">Деньги уже переведены. Отключите для счёта, который ещё не оплачен.</string>
     <string name="feature_transactions_ui_badge_unpaid">Не оплачено</string>
-    <string name="feature_transactions_ui_extra_options">Дополнительные параметры</string>
+    <string name="feature_transactions_ui_more_details">Подробнее</string>
+    <string name="feature_transactions_ui_more_details_hint">Валюта, комиссия, заметки и другое</string>
     <string name="feature_transactions_ui_badge_new">Новое</string>
     <string name="feature_transactions_ui_filter_unreviewed">Непросмотренные</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Отметить все как просмотренные</string>
