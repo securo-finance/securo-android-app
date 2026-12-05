@@ -1,7 +1,7 @@
 package com.usesecuro.feature.recurring.ui.editor
 
 import com.usesecuro.core.common.money.parseAmount
-import com.usesecuro.core.designsystem.theme.centeredScroll
+import com.usesecuro.core.ui.form.PinnedSaveForm
 import com.usesecuro.core.ui.calculator.toFieldText
 import com.usesecuro.core.ui.calculator.CalculatorSheet
 import com.usesecuro.core.ui.calculator.CalculatorButton
@@ -25,12 +25,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -164,13 +162,18 @@ private fun EditorContent(
     val dims = MaterialTheme.dims
     val form = uiState.form
     val errors = uiState.errors
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val scroll = rememberScrollState()
+    // Save is pinned under the form: a mistake in the first fields is scrolled into view, so the
+    // tap shows why nothing was saved.
+    LaunchedEffect(errors) {
+        if (errors.any { it in TopFormErrors }) scroll.animateScrollTo(0)
+    }
+    PinnedSaveForm(
+        saveText = if (canWrite) stringResource(R.string.feature_recurring_ui_save) else null,
+        onSave = onSave,
+        saveEnabled = !uiState.isLoading,
+        scrollState = scroll,
     ) {
         uiState.rule?.let { rule ->
             val next = rule.nextOccurrence
@@ -386,27 +389,24 @@ private fun EditorContent(
             }
         }
         uiState.priceHistory?.let { PriceHistoryCard(it) }
-        if (LocalWorkspaceAccess.current.canWrite) {
-            Button(
-                onClick = onSave,
-                // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
-                enabled = !uiState.isLoading,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.feature_recurring_ui_save))
-            }
-            if (!uiState.isNew) {
-                OutlinedButton(
-                    onClick = onDelete,
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(stringResource(R.string.feature_recurring_ui_delete)) }
-            }
-        } else {
+        if (!canWrite) {
             ReadOnlyNotice()
+        } else if (!uiState.isNew) {
+            OutlinedButton(
+                onClick = onDelete,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.feature_recurring_ui_delete)) }
         }
     }
 }
+
+/** Errors on the fields at the top of the form, far from Save. */
+private val TopFormErrors = setOf(
+    RecurringFormError.DUPLICATE,
+    RecurringFormError.DESCRIPTION_REQUIRED,
+    RecurringFormError.INVALID_AMOUNT,
+)
 
 @Composable
 private fun SwitchRow(title: Int, body: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
