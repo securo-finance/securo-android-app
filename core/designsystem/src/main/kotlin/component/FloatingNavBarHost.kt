@@ -1,7 +1,6 @@
 package com.usesecuro.core.designsystem.component
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
@@ -12,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import com.usesecuro.core.designsystem.theme.dims
 
 /**
@@ -40,8 +40,8 @@ fun FloatingNavBarHost(
         // Only the main screens show the bar; it fades out for everything opened from them.
         AnimatedVisibility(
             visible = showBar,
-            enter = fadeIn(tween(BAR_FADE_MILLIS)),
-            exit = fadeOut(tween(BAR_FADE_MILLIS)),
+            enter = fadeIn(EffectsMotion.fade),
+            exit = fadeOut(EffectsMotion.fadeOut),
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             SecuroFloatingNavBar(
@@ -56,5 +56,3 @@ fun FloatingNavBarHost(
         }
     }
 }
-
-private const val BAR_FADE_MILLIS = 200

@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.animateFloatAsState
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DrawModifierNode
@@ -134,7 +135,7 @@ fun ShimmerContainer(
     }
     val alpha by animateFloatAsState(
         if (shown || inPreview || !isLoading) 1f else 0f,
-        tween(SKELETON_FADE_MILLIS),
+        EffectsMotion.fade,
         label = "skeleton"
     )
     Box(
@@ -147,7 +148,6 @@ fun ShimmerContainer(
 
 /** How long loading must take before a skeleton appears. */
 private val SKELETON_DELAY = 300.milliseconds
-private const val SKELETON_FADE_MILLIS = 150
 
 /** A single shape that shimmers on its own (for one-off placeholders), in [theme]'s colors. */
 fun Modifier.shimmer(theme: ShimmerTheme, shape: Shape): Modifier =

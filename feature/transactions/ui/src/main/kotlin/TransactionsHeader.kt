@@ -4,7 +4,6 @@ import com.usesecuro.core.designsystem.component.listColumns
 import com.usesecuro.core.designsystem.component.listSidePadding
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +26,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.state.ToggleableState
 import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
+import com.usesecuro.core.ui.transition.selectionFade
 
 /**
  * The list's header: [content] (the month strip over the filter chips). While [selecting], a
@@ -44,7 +43,7 @@ internal fun TransactionsHeader(
 ) {
     val selectAllShown by animateFloatAsState(
         targetValue = if (selecting) 1f else 0f,
-        animationSpec = tween(SELECTION_TRANSITION_MILLIS),
+        animationSpec = selectionFade,
         label = "selectAll",
     )
     Box(modifier) {
