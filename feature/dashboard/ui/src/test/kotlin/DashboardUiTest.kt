@@ -108,7 +108,7 @@ class DashboardUiTest {
     }
 
     @Test
-    fun theSummaryLeadsThenUncategorizedThenSpending() {
+    fun theSummaryLeadsThenShortcutsThenUncategorizedThenSpending() {
         val all =
             dashboardCards(snapshot(uncategorized = 2).toPresentation(), budgets = budgetSummary())
 
@@ -116,6 +116,7 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
+                DashBoardItemsKeys.SHORTCUTS,
                 DashBoardItemsKeys.NO_CATEGORY,
                 DashBoardItemsKeys.CATEGORIES,
                 DashBoardItemsKeys.BUDGETS,
@@ -128,9 +129,10 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
+                DashBoardItemsKeys.SHORTCUTS,
                 DashBoardItemsKeys.CATEGORIES
             ),
-            plain.take(3),
+            plain.take(4),
         )
         assertFalse(DashBoardItemsKeys.BUDGETS in plain)
     }

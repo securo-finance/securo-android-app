@@ -19,6 +19,7 @@ import com.usesecuro.feature.recurring.repositoryapi.RecurringDraft
 import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
 import com.usesecuro.feature.recurring.repositoryapi.RecurringRepository
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.transactions.repositoryapi.AttachmentQueue
@@ -70,6 +71,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     attachmentsRepository: TransactionAttachmentsRepository,
     documentFiles: DocumentFiles,
     private val messages: TransactionMessages = TransactionMessages(),
+    @Assisted("kind") presetKind: TransactionEditorKind? = null,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -79,6 +81,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
             @Assisted("date") date: String?,
             @Assisted("accountId") accountId: String?,
             @Assisted("duplicateOf") duplicateOf: String?,
+            @Assisted("kind") kind: TransactionEditorKind?,
         ): TransactionEditorViewModel
     }
 
@@ -86,8 +89,8 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         TransactionEditorUiState(
             isNew = transactionId == null,
             form = TransactionForm(
-                date = presetDate?.let(LocalDate::parse) ?: java.time.LocalDate.now()
-                    .toKotlinLocalDate()
+                kind = formKindFor(presetKind, transactionId, duplicateOf),
+                date = presetDate?.let(LocalDate::parse) ?: java.time.LocalDate.now().toKotlinLocalDate()
             ),
         ),
     )

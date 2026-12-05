@@ -113,4 +113,8 @@
     <string name="feature_dashboard_ui_category_search">Szukaj kategorii</string>
     <string name="feature_dashboard_ui_category_none">Brak kategorii</string>
     <string name="feature_dashboard_ui_categorize_skipped">Tej transakcji nie można tu skategoryzować.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Wydatek</string>
+    <string name="feature_dashboard_ui_shortcut_income">Przychód</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Przelew</string>
+    <string name="feature_dashboard_ui_shortcut_search">Szukaj</string>
 </resources>

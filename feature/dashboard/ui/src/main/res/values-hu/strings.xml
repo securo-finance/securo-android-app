@@ -95,4 +95,8 @@
     <string name="feature_dashboard_ui_category_search">Kategóriák keresése</string>
     <string name="feature_dashboard_ui_category_none">Még nincsenek kategóriák</string>
     <string name="feature_dashboard_ui_categorize_skipped">Ez a tranzakció itt nem kategorizálható.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Kiadás</string>
+    <string name="feature_dashboard_ui_shortcut_income">Bevétel</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Átvezetés</string>
+    <string name="feature_dashboard_ui_shortcut_search">Keresés</string>
 </resources>

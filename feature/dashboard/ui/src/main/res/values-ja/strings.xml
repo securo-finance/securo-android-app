@@ -86,4 +86,8 @@
     <string name="feature_dashboard_ui_category_search">カテゴリを検索</string>
     <string name="feature_dashboard_ui_category_none">カテゴリはまだありません</string>
     <string name="feature_dashboard_ui_categorize_skipped">この取引はここでは分類できません。</string>
+    <string name="feature_dashboard_ui_shortcut_expense">支出</string>
+    <string name="feature_dashboard_ui_shortcut_income">収入</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">振替</string>
+    <string name="feature_dashboard_ui_shortcut_search">検索</string>
 </resources>

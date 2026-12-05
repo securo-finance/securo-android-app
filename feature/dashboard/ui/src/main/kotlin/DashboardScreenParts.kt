@@ -69,6 +69,7 @@ internal fun MonthContent(
     uiState: DashboardUiState,
     onRetry: () -> Unit,
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit,
+    shortcuts: HomeShortcutActions = HomeShortcutActions(),
 ) {
     val dims = MaterialTheme.dims
     val presentation = uiState.presentation
@@ -85,6 +86,7 @@ internal fun MonthContent(
                 onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                 showTrend = showsTrend(uiState.month, uiState.latestMonth),
                 sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l),
+                shortcuts = shortcuts,
             )
         } else {
             LazyColumn(
@@ -105,6 +107,7 @@ internal fun MonthContent(
                         updateFailure = uiState.updateFailure,
                         onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                         showTrend = showsTrend(uiState.month, uiState.latestMonth),
+                        shortcuts = shortcuts,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -135,6 +138,7 @@ private fun DashboardColumns(
     onOpenChart: (slice: Int?) -> Unit,
     showTrend: Boolean,
     sidePadding: Dp,
+    shortcuts: HomeShortcutActions,
 ) {
     val dims = MaterialTheme.dims
     LazyVerticalStaggeredGrid(
@@ -154,7 +158,7 @@ private fun DashboardColumns(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts)
             }
         }
     }
@@ -200,9 +204,10 @@ internal fun LazyListScope.dashboardItems(
     onOpenChart: (slice: Int?) -> Unit,
     showTrend: Boolean = true,
     updateFailure: DashboardError? = null,
+    shortcuts: HomeShortcutActions = HomeShortcutActions(),
 ) {
     dashboardCards(p, budgets, showTrend = showTrend).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart) }
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts) }
     }
 }
 
@@ -214,6 +219,7 @@ private fun DashboardCardFor(
     budgets: BudgetSummary?,
     updateFailure: DashboardError?,
     onOpenChart: (slice: Int?) -> Unit,
+    shortcuts: HomeShortcutActions,
 ) {
     when (card) {
         DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
@@ -224,6 +230,8 @@ private fun DashboardCardFor(
             incomeChange = p.incomeChange,
             expensesChange = p.expensesChange
         )
+
+        DashBoardItemsKeys.SHORTCUTS -> HomeShortcuts(shortcuts)
 
         // Opens the spending chart full screen on the slice with the uncategorized spending, whose
         // transactions it lists (no slice when it's only income).
@@ -243,8 +251,8 @@ private fun DashboardCardFor(
 
 /**
  * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
- * uncategorized banner, spending by category and income and expenses; the others show only when
- * they have something to say.
+ * shortcuts (on every month: they act now), the uncategorized banner, spending by category and
+ * income and expenses; the others show only when they have something to say.
  */
 internal fun dashboardCards(
     p: DashboardPresentation,
@@ -253,6 +261,7 @@ internal fun dashboardCards(
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
+    add(DashBoardItemsKeys.SHORTCUTS)
     if (p.uncategorizedCount > 0) add(DashBoardItemsKeys.NO_CATEGORY)
     add(DashBoardItemsKeys.CATEGORIES)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)
@@ -263,6 +272,7 @@ internal fun dashboardCards(
 enum class DashBoardItemsKeys(val key: String) {
     UPDATED("updated"),
     SUMMARY("summary"),
+    SHORTCUTS("shortcuts"),
     NO_CATEGORY("uncategorized"),
     CATEGORIES("categories"),
     BUDGETS("budgets"),

@@ -68,6 +68,7 @@ internal fun DashboardRoute(
     onOpenTransaction: (String) -> Unit,
     modifier: Modifier = Modifier,
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit = { _, _ -> },
+    shortcuts: HomeShortcutActions = HomeShortcutActions(),
     viewModel: DashboardViewModel = hiltViewModel(),
     calendarViewModel: CalendarViewModel = hiltViewModel(),
 ) {
@@ -81,6 +82,7 @@ internal fun DashboardRoute(
         uiState = uiState,
         onAddTransaction = onAddTransaction,
         onOpenChart = onOpenChart,
+        shortcuts = shortcuts,
         view = view,
         onViewChange = viewModel::selectView,
         calendar = calendar,
@@ -121,6 +123,7 @@ internal fun DashboardScreen(
     onRetry: () -> Unit = onRefresh,
     onAddTransaction: () -> Unit = {},
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit = { _, _ -> },
+    shortcuts: HomeShortcutActions = HomeShortcutActions(),
     view: DashboardView = DashboardView.STATS,
     onViewChange: (DashboardView) -> Unit = {},
     calendar: CalendarUiState = CalendarUiState(),
@@ -276,7 +279,7 @@ internal fun DashboardScreen(
                                 onRefresh = onRefresh,
                                 modifier = Modifier.fillMaxSize()
                             ) {
-                                MonthContent(uiState, onRetry, onOpenChart)
+                                MonthContent(uiState, onRetry, onOpenChart, shortcuts)
                             }
                         }
                     }

@@ -15,11 +15,23 @@ import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
 import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
 import com.usesecuro.feature.transactions.repositoryapi.FeeMode
 import com.usesecuro.feature.transactions.repositoryapi.FeeSpec
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import java.math.BigDecimal
 import kotlinx.datetime.LocalDate
 
 internal enum class TransactionKind { EXPENSE, INCOME, TRANSFER }
+
+/**
+ * The kind the form opens in: the [preset] one (e.g. from a Home shortcut) only for a blank new
+ * transaction, an expense without one. An edit or a duplicate takes its transaction's kind on load.
+ */
+internal fun formKindFor(preset: TransactionEditorKind?, transactionId: String?, duplicateOf: String?): TransactionKind =
+    when (preset?.takeIf { transactionId == null && duplicateOf == null }) {
+        TransactionEditorKind.INCOME -> TransactionKind.INCOME
+        TransactionEditorKind.TRANSFER -> TransactionKind.TRANSFER
+        TransactionEditorKind.EXPENSE, null -> TransactionKind.EXPENSE
+    }
 
 /** Text as typed; parsed on save. */
 internal data class TransactionForm(

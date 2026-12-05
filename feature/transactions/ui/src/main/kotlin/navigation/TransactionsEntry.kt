@@ -72,6 +72,7 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
             transactionId = key.transactionId,
             date = key.date,
             accountId = key.accountId,
+            kind = key.kind,
             onDone = back,
             onBack = back,
             onAddGroup = { navigate(GroupEditorKey()) },

@@ -113,4 +113,8 @@
     <string name="feature_dashboard_ui_category_search">Пошук категорій</string>
     <string name="feature_dashboard_ui_category_none">Категорій поки немає</string>
     <string name="feature_dashboard_ui_categorize_skipped">Цю транзакцію тут не можна віднести до категорії.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Витрата</string>
+    <string name="feature_dashboard_ui_shortcut_income">Дохід</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Переказ</string>
+    <string name="feature_dashboard_ui_shortcut_search">Пошук</string>
 </resources>

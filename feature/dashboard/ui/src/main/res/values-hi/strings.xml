@@ -95,4 +95,8 @@
     <string name="feature_dashboard_ui_category_search">श्रेणियाँ खोजें</string>
     <string name="feature_dashboard_ui_category_none">अभी तक कोई श्रेणी नहीं</string>
     <string name="feature_dashboard_ui_categorize_skipped">इस लेन-देन को यहाँ श्रेणीबद्ध नहीं किया जा सकता।</string>
+    <string name="feature_dashboard_ui_shortcut_expense">खर्च</string>
+    <string name="feature_dashboard_ui_shortcut_income">आय</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">स्थानांतरण</string>
+    <string name="feature_dashboard_ui_shortcut_search">खोजें</string>
 </resources>

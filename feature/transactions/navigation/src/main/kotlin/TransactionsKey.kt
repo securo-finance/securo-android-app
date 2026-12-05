@@ -23,7 +23,8 @@ data class TransactionsFilterKey(
 /**
  * Opens the transaction form: a new one when [transactionId] is `null`, optionally dated [date]
  * (`YYYY-MM-DD`) and on [accountId]. With [duplicateOf], a new one filled from that transaction
- * (amount included, dated today).
+ * (amount included, dated today). A new one starts as [kind] (an expense when `null`); editing and
+ * duplicating keep the transaction's own kind.
  */
 @Serializable
 data class TransactionEditorKey(
@@ -31,7 +32,12 @@ data class TransactionEditorKey(
     val date: String? = null,
     val accountId: String? = null,
     val duplicateOf: String? = null,
+    val kind: TransactionEditorKind? = null,
 ) : NavKey
+
+/** The kind a new transaction's form starts in, e.g. from a shortcut on Home. */
+@Serializable
+enum class TransactionEditorKind { EXPENSE, INCOME, TRANSFER }
 
 /** Opens the search over every transaction on the device. */
 @Serializable

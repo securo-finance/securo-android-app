@@ -113,4 +113,8 @@
     <string name="feature_dashboard_ui_category_search">Hledat kategorie</string>
     <string name="feature_dashboard_ui_category_none">Zatím žádné kategorie</string>
     <string name="feature_dashboard_ui_categorize_skipped">Tuto transakci zde nelze zařadit do kategorie.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Výdaj</string>
+    <string name="feature_dashboard_ui_shortcut_income">Příjem</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Převod</string>
+    <string name="feature_dashboard_ui_shortcut_search">Hledat</string>
 </resources>

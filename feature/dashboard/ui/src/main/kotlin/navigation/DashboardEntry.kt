@@ -5,8 +5,10 @@ import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.dashboard.navigation.DashboardChartKey
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
 import com.usesecuro.feature.dashboard.ui.DashboardRoute
+import com.usesecuro.feature.dashboard.ui.HomeShortcutActions
 import com.usesecuro.feature.dashboard.ui.chart.DashboardChartRoute
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
+import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import kotlinx.datetime.LocalDate
 
 /**
@@ -22,6 +24,11 @@ internal fun EntryProviderScope<NavKey>.dashboardEntry(
             onAddTransaction = { navigate(TransactionEditorKey()) },
             onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
             onOpenChart = { month, slice -> navigate(DashboardChartKey(month.toString(), slice)) },
+            // The row under the summary: the form already in that kind, or the search.
+            shortcuts = HomeShortcutActions(
+                onNewTransaction = { kind -> navigate(TransactionEditorKey(kind = kind)) },
+                onSearch = { navigate(TransactionSearchKey) },
+            ),
         )
     }
     entry<DashboardChartKey> { key ->
