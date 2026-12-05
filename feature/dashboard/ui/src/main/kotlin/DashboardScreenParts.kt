@@ -2,7 +2,6 @@ package com.usesecuro.feature.dashboard.ui
 
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.usesecuro.core.designsystem.theme.contentWidth
 import kotlinx.datetime.minus
 import kotlinx.datetime.DatePeriod
@@ -54,7 +53,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.designsystem.theme.SecuroTheme
-import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
@@ -90,6 +88,7 @@ internal fun MonthContent(
                 sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l),
                 shortcuts = shortcuts,
                 recent = recent,
+                overdueFlags = uiState.overdueFlags,
             )
         } else {
             LazyColumn(
@@ -112,6 +111,7 @@ internal fun MonthContent(
                         showTrend = showsTrend(uiState.month, uiState.latestMonth),
                         shortcuts = shortcuts,
                         recent = recent,
+                        overdueFlags = uiState.overdueFlags,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -144,6 +144,7 @@ private fun DashboardColumns(
     sidePadding: Dp,
     shortcuts: HomeShortcutActions,
     recent: List<Transaction>,
+    overdueFlags: Int,
 ) {
     val dims = MaterialTheme.dims
     LazyVerticalStaggeredGrid(
@@ -158,12 +159,12 @@ private fun DashboardColumns(
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty()).forEach { card ->
+        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), overdueFlags = overdueFlags).forEach { card ->
             item(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, overdueFlags)
             }
         }
     }
@@ -211,9 +212,10 @@ internal fun LazyListScope.dashboardItems(
     updateFailure: DashboardError? = null,
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
     recent: List<Transaction> = emptyList(),
+    overdueFlags: Int = 0,
 ) {
-    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty()).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent) }
+    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), overdueFlags = overdueFlags).forEach { card ->
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, overdueFlags) }
     }
 }
 
@@ -227,6 +229,7 @@ private fun DashboardCardFor(
     onOpenChart: (slice: Int?) -> Unit,
     shortcuts: HomeShortcutActions,
     recent: List<Transaction>,
+    overdueFlags: Int,
 ) {
     when (card) {
         DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
@@ -242,9 +245,12 @@ private fun DashboardCardFor(
 
         // Opens the spending chart full screen on the slice with the uncategorized spending, whose
         // transactions it lists (no slice when it's only income).
-        DashBoardItemsKeys.NO_CATEGORY -> UncategorizedCard(
-            p,
-            onClick = {
+        DashBoardItemsKeys.ATTENTION -> NeedsAttentionCard(
+            overdueFlags = overdueFlags,
+            uncategorizedCount = p.uncategorizedCount,
+            uncategorizedAmount = p.uncategorizedAmount,
+            onOpenFlagged = shortcuts.onOpenFlagged,
+            onOpenUncategorized = {
                 onOpenChart(p.categories.indexOfFirst { null in it.categoryIds }.takeIf { it >= 0 })
             },
         )
@@ -264,7 +270,8 @@ private fun DashboardCardFor(
 
 /**
  * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
- * shortcuts (on every month: they act now), the uncategorized banner, spending by category and
+ * shortcuts (on every month: they act now), what needs attention ([overdueFlags] and the month's
+ * transactions without a category; left out when there are none), spending by category and
  * income and expenses; the others show only when they have something to say. The month's latest
  * transactions ([hasRecent]) come before what's coming up, in the web's default order.
  */
@@ -273,11 +280,12 @@ internal fun dashboardCards(
     budgets: BudgetSummary?,
     showTrend: Boolean = true,
     hasRecent: Boolean = false,
+    overdueFlags: Int = 0,
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
     add(DashBoardItemsKeys.SHORTCUTS)
-    if (p.uncategorizedCount > 0) add(DashBoardItemsKeys.NO_CATEGORY)
+    if (p.uncategorizedCount > 0 || overdueFlags > 0) add(DashBoardItemsKeys.ATTENTION)
     add(DashBoardItemsKeys.CATEGORIES)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)
     if (showTrend && p.trend.isNotEmpty()) add(DashBoardItemsKeys.TREND)
@@ -289,7 +297,7 @@ enum class DashBoardItemsKeys(val key: String) {
     UPDATED("updated"),
     SUMMARY("summary"),
     SHORTCUTS("shortcuts"),
-    NO_CATEGORY("uncategorized"),
+    ATTENTION("attention"),
     CATEGORIES("categories"),
     BUDGETS("budgets"),
     TREND("trend"),
@@ -374,47 +382,6 @@ internal fun UpcomingCard(p: DashboardPresentation, onViewAll: () -> Unit = {}) 
                     color = if (item.isIncome) SecuroTheme.extendedColors.income else SecuroTheme.extendedColors.expense,
                 )
             }
-        }
-    }
-}
-
-@Composable
-internal fun UncategorizedCard(
-    p: DashboardPresentation,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val dims = MaterialTheme.dims
-    Card(
-        onClick = onClick,
-        modifier = modifier.contentWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-    ) {
-        Row(
-            Modifier.padding(dims.spacing.l),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
-        ) {
-            Text(
-                pluralStringResource(
-                    R.plurals.feature_dashboard_ui_uncategorized,
-                    p.uncategorizedCount,
-                    p.uncategorizedCount
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.weight(1f),
-            )
-            MoneyText(
-                p.uncategorizedAmount,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            Icon(
-                Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
         }
     }
 }

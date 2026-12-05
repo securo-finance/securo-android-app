@@ -53,6 +53,8 @@ internal data class DashboardUiState(
     val budgets: BudgetSummary? = null,
     /** The month's latest transactions that already happened, newest first (from the device's copy). */
     val recent: List<Transaction> = emptyList(),
+    /** Flagged transactions past their reminder date; counted only on the current month (it's about now). */
+    val overdueFlags: Int = 0,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -83,11 +85,15 @@ internal class DashboardViewModel @Inject constructor(
                 budgetMonth.month to budgetMonth.summary().takeIf { it.budgetCount > 0 }
             }
             .flowOn(defaultDispatcher),
-        month.flatMapLatest { target ->
-            transactionsRepository.observeMonth(target)
-                .map { target to recentTransactions(it, today = dayClock.today()) }
-        }.flowOn(defaultDispatcher),
-    ) { month, presentation, refresh, (budgetMonth, budgets), (recentMonth, recent) ->
+        combine(
+            month.flatMapLatest { target ->
+                transactionsRepository.observeMonth(target)
+                    .map { target to recentTransactions(it, today = dayClock.today()) }
+            },
+            transactionsRepository.observeAll().map { overdueFlagCount(it, today = dayClock.today()) },
+        ) { recent, overdue -> HomeLists(recent.first, recent.second, overdue) }
+            .flowOn(defaultDispatcher),
+    ) { month, presentation, refresh, (budgetMonth, budgets), lists ->
         DashboardUiState(
             month = month,
             isCurrentMonth = month >= currentMonth(),
@@ -97,7 +103,8 @@ internal class DashboardViewModel @Inject constructor(
             error = refresh.error,
             updateFailure = refresh.updateFailure,
             budgets = budgets.takeIf { budgetMonth == month },
-            recent = recent.takeIf { recentMonth == month }.orEmpty(),
+            recent = lists.recent.takeIf { lists.month == month }.orEmpty(),
+            overdueFlags = lists.overdueFlags.takeIf { month >= currentMonth() } ?: 0,
         )
     }.stateIn(
         viewModelScope,
@@ -158,6 +165,9 @@ internal class DashboardViewModel @Inject constructor(
     fun selectView(view: DashboardView) {
         _view.value = view
     }
+
+    /** Home's lists from the device's copy: [recent] belongs to [month]; [overdueFlags] to every month. */
+    private data class HomeLists(val month: LocalDate, val recent: List<Transaction>, val overdueFlags: Int)
 
     private data class RefreshState(
         val isRefreshing: Boolean = false,

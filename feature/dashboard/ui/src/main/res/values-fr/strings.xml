@@ -110,4 +110,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Rechercher</string>
     <string name="feature_dashboard_ui_recent">Transactions de la période</string>
     <string name="feature_dashboard_ui_view_all">Tout voir</string>
+    <string name="feature_dashboard_ui_attention">Action requise</string>
+    <string name="feature_dashboard_ui_flagged">Transactions signalées</string>
+    <string name="feature_dashboard_ui_flagged_overdue">En retard : %1$d</string>
 </resources>

@@ -119,4 +119,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Hľadať</string>
     <string name="feature_dashboard_ui_recent">Transakcie za obdobie</string>
     <string name="feature_dashboard_ui_view_all">Zobraziť všetko</string>
+    <string name="feature_dashboard_ui_attention">Vyžaduje pozornosť</string>
+    <string name="feature_dashboard_ui_flagged">Označené transakcie</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Po termíne: %1$d</string>
 </resources>

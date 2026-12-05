@@ -50,6 +50,8 @@ internal class HomeShortcutActions(
     val onViewAllTransactions: (LocalDate) -> Unit = {},
     /** Every recurring transaction, past the next few. */
     val onViewAllUpcoming: () -> Unit = {},
+    /** Flagged transactions, from "Needs attention". */
+    val onOpenFlagged: () -> Unit = {},
 )
 
 /**

@@ -103,4 +103,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Search</string>
     <string name="feature_dashboard_ui_recent">Period Transactions</string>
     <string name="feature_dashboard_ui_view_all">View all</string>
+    <string name="feature_dashboard_ui_attention">Needs attention</string>
+    <string name="feature_dashboard_ui_flagged">Flagged transactions</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Overdue: %1$d</string>
 </resources>

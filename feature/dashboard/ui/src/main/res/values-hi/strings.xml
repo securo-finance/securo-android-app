@@ -101,4 +101,7 @@
     <string name="feature_dashboard_ui_shortcut_search">खोजें</string>
     <string name="feature_dashboard_ui_recent">अवधि के लेन-देन</string>
     <string name="feature_dashboard_ui_view_all">सभी देखें</string>
+    <string name="feature_dashboard_ui_attention">ध्यान देने की ज़रूरत है</string>
+    <string name="feature_dashboard_ui_flagged">चिह्नित लेनदेन</string>
+    <string name="feature_dashboard_ui_flagged_overdue">समय निकला: %1$d</string>
 </resources>

@@ -108,7 +108,7 @@ class DashboardUiTest {
     }
 
     @Test
-    fun theSummaryLeadsThenShortcutsThenUncategorizedThenSpending() {
+    fun theSummaryLeadsThenShortcutsThenWhatNeedsAttentionThenSpending() {
         val all =
             dashboardCards(snapshot(uncategorized = 2).toPresentation(), budgets = budgetSummary())
 
@@ -117,7 +117,7 @@ class DashboardUiTest {
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
                 DashBoardItemsKeys.SHORTCUTS,
-                DashBoardItemsKeys.NO_CATEGORY,
+                DashBoardItemsKeys.ATTENTION,
                 DashBoardItemsKeys.CATEGORIES,
                 DashBoardItemsKeys.BUDGETS,
                 DashBoardItemsKeys.TREND,
@@ -477,6 +477,47 @@ class DashboardUiTest {
         viewModel.previousMonth()
         advanceUntilIdle()
         assertEquals(listOf("august"), viewModel.uiState.value.recent.map { it.id })
+    }
+
+    @Test
+    fun onlyFlagsPastTheirReminderDateAreOverdue() {
+        val today = LocalDate(2026, 9, 15)
+        fun flagged(id: String, due: LocalDate?) =
+            FakeTransactionsRepository.transaction(id = id, isFlagged = true).copy(flagDueDate = due)
+        val all = listOf(
+            flagged("late", LocalDate(2026, 9, 14)),
+            flagged("lastYear", LocalDate(2025, 12, 1)),
+            flagged("today", today),
+            flagged("noDate", null),
+            FakeTransactionsRepository.transaction(id = "unflagged").copy(flagDueDate = LocalDate(2026, 9, 1)),
+        )
+
+        assertEquals(2, overdueFlagCount(all, today))
+    }
+
+    @Test
+    fun needsAttentionShowsForOverdueFlagsAndIsLeftOutWhenNothingWaits() {
+        val nothing = dashboardCards(snapshot().toPresentation(), budgets = null)
+        assertFalse(DashBoardItemsKeys.ATTENTION in nothing)
+
+        val flags = dashboardCards(snapshot().toPresentation(), budgets = null, overdueFlags = 1)
+        assertEquals(DashBoardItemsKeys.SHORTCUTS, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
+    }
+
+    @Test
+    fun overdueFlagsCountOnTheCurrentMonthOnly() = runTest {
+        transactions.transactions.value = listOf(
+            FakeTransactionsRepository.transaction(id = "late", date = LocalDate(2026, 3, 2), isFlagged = true)
+                .copy(flagDueDate = LocalDate(2026, 4, 1)),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.overdueFlags)
+
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertEquals(0, viewModel.uiState.value.overdueFlags)
     }
 
     @Test

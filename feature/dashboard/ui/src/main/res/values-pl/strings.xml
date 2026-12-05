@@ -119,4 +119,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Szukaj</string>
     <string name="feature_dashboard_ui_recent">Transakcje z okresu</string>
     <string name="feature_dashboard_ui_view_all">Zobacz wszystko</string>
+    <string name="feature_dashboard_ui_attention">Wymaga uwagi</string>
+    <string name="feature_dashboard_ui_flagged">Oznaczone transakcje</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Zaległe: %1$d</string>
 </resources>
