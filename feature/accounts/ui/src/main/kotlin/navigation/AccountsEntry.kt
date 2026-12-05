@@ -54,13 +54,21 @@ internal fun EntryProviderScope<NavKey>.accountsEntry(
     }
 }
 
-/** The accounts list without its own top bar, for a host screen that has one (the Accounts section). */
+/**
+ * The accounts list without its own top bar, for a host screen that has one (the Wealth section).
+ * [header] shows under the net worth, before the accounts.
+ */
 @Composable
-fun AccountsPane(navigate: (NavKey) -> Unit, modifier: Modifier = Modifier) {
+fun AccountsPane(
+    navigate: (NavKey) -> Unit,
+    modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null,
+) {
     AccountsRoute(
         onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
         onAddAccount = { navigate(AccountEditorKey()) },
         showTopBar = false,
+        header = header,
         modifier = modifier,
     )
 }

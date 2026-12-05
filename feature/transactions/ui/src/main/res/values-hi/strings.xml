@@ -295,7 +295,7 @@
         <item quantity="other">%1$d लेन-देन बाँटें</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">हर लेन-देन इन सदस्यों के साथ बाँटा जाता है। सटीक राशि के लिए, उन्हें उनके फ़ॉर्म में एक-एक करके बाँटें।</string>
-    <string name="feature_transactions_ui_bulk_group_none">आपके पास बाँटने के लिए अभी कोई समूह नहीं है। योजना › समूह में एक बनाएँ।</string>
+    <string name="feature_transactions_ui_bulk_group_none">आपके पास बाँटने के लिए अभी कोई समूह नहीं है। संपत्ति › समूह में एक बनाएँ।</string>
     <string name="feature_transactions_ui_bulk_group_skips">स्थानांतरण, शुल्क, किस्तों की शृंखला और पहले से बँटे लेन-देन जैसे हैं वैसे रहते हैं।</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d लेन-देन समूह के साथ बाँटा गया</item>

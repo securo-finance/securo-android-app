@@ -313,7 +313,7 @@
         <item quantity="other">פיצול %1$d תנועות</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">כל תנועה מתחלקת עם החברים האלה. לסכומים מדויקים, פצלו כל תנועה בטופס שלה.</string>
-    <string name="feature_transactions_ui_bulk_group_none">עדיין אין לך קבוצה לפיצול. אפשר ליצור אחת בתכנון › קבוצות.</string>
+    <string name="feature_transactions_ui_bulk_group_none">עדיין אין לך קבוצה לפיצול. אפשר ליצור אחת בהון › קבוצות.</string>
     <string name="feature_transactions_ui_bulk_group_skips">העברות, עמלות, סדרות תשלומים ותנועות שכבר פוצלו נשארות כמו שהן.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d תנועה פוצלה עם הקבוצה</item>

@@ -5,6 +5,7 @@ import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -68,6 +69,7 @@ internal fun AccountsRoute(
     modifier: Modifier = Modifier,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
+    header: (@Composable () -> Unit)? = null,
     viewModel: AccountsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -79,6 +81,7 @@ internal fun AccountsRoute(
         onAddAccount = onAddAccount,
         showTopBar = showTopBar,
         onBack = onBack,
+        header = header,
         modifier = modifier,
     )
 }
@@ -94,6 +97,8 @@ internal fun AccountsScreen(
     modifier: Modifier = Modifier,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
+    /** Shown under the net worth (or alone, when there are no accounts yet): a host's own entries. */
+    header: (@Composable () -> Unit)? = null,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.refreshError?.let { stringResource(it.errorMessageRes()) }
@@ -144,8 +149,8 @@ internal fun AccountsScreen(
         ) {
             when {
                 uiState.isLoading -> AccountsLoading()
-                uiState.isEmpty -> EmptyAccounts(onAddAccount)
-                else -> AccountsList(uiState, onOpenAccount)
+                uiState.isEmpty -> EmptyAccounts(onAddAccount, header)
+                else -> AccountsList(uiState, onOpenAccount, header)
             }
         }
     }
@@ -168,7 +173,11 @@ private fun AccountsLoading() {
 }
 
 @Composable
-private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Unit) {
+private fun AccountsList(
+    uiState: AccountsUiState,
+    onOpenAccount: (String) -> Unit,
+    header: (@Composable () -> Unit)?,
+) {
     val dims = MaterialTheme.dims
     var showClosed by rememberSaveable { mutableStateOf(false) }
     val rows: LazyListScope.() -> Unit = {
@@ -180,7 +189,7 @@ private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Un
         if (maxWidth >= dims.layout.twoColumnMinWidth) {
             // Wide windows (a tablet in landscape): the net worth across the width, then square-like
             // tiles under each section's heading.
-            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom)
+            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom, header)
         } else {
             // Centered, at most the content width, on tablets; the whole width still scrolls.
             val side = dims.contentSidePadding(maxWidth)
@@ -198,6 +207,11 @@ private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Un
                                 end = dims.spacing.l
                             )
                         )
+                    }
+                }
+                header?.let { content ->
+                    item(key = AccountsScreenItem.HEADER.key) {
+                        Box(Modifier.padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) { content() }
                     }
                 }
                 rows()
@@ -349,14 +363,20 @@ private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit) {
 }
 
 @Composable
-private fun EmptyAccounts(onAddAccount: () -> Unit) {
+private fun EmptyAccounts(onAddAccount: () -> Unit, header: (@Composable () -> Unit)?) {
     val dims = MaterialTheme.dims
     // Scrollable so pull-to-refresh still works on an empty list.
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = if (header == null) Arrangement.Center else Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // A host's entries stay on top: a workspace with no account yet may still track assets.
+        header?.let { content ->
+            item(key = AccountsScreenItem.HEADER.key) {
+                Box(Modifier.padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) { content() }
+            }
+        }
         item {
             EmptyState(
                 message = stringResource(R.string.feature_accounts_ui_empty_body),
@@ -380,5 +400,6 @@ internal const val DUE_SOON_DAYS = 3
 /** This file's fixed list rows, by key. */
 private enum class AccountsScreenItem(val key: String) {
     NET_WORTH("net-worth"),
+    HEADER("header"),
     CLOSED_HEADER("closed-header"),
 }

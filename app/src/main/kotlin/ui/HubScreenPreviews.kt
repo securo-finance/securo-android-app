@@ -3,6 +3,7 @@ package com.usesecuro.securoapp.ui
 import com.usesecuro.core.designsystem.theme.LargeTextPreview
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.Text
@@ -58,6 +59,26 @@ private fun PlanSectionScreenMorePreview() {
     }
 }
 
+/** The section with a stand-in for its accounts list, which gets its ViewModel from Hilt in the app. */
+@PreviewLightDark
+@LargeTextPreview
+@Composable
+private fun WealthSectionScreenPreview() {
+    SecuroTheme {
+        WealthSectionScreen(
+            navigate = {},
+            accountsPane = { header ->
+                Column(Modifier.padding(MaterialTheme.dims.spacing.l)) {
+                    Text("Net worth")
+                    header()
+                    Text("Accounts")
+                }
+            },
+        )
+    }
+}
+
+/** Wealth in a workspace without accounts: the list of its other entries. */
 @PreviewLightDark
 @Composable
 private fun HubScreenWealthPreview() {

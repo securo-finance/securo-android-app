@@ -307,7 +307,7 @@
         <item quantity="other">Partager %1$d opérations</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Chaque opération est partagée avec ces membres. Pour des montants exacts, partagez-les une par une dans leur formulaire.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Vous n\'avez encore aucun groupe avec qui partager. Créez-en un dans Planifier › Groupes.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Vous n\'avez encore aucun groupe avec qui partager. Créez-en un dans Patrimoine › Groupes.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Les virements, frais, paiements en plusieurs fois et opérations déjà partagées restent tels quels.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d opération partagée avec le groupe</item>

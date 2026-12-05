@@ -55,12 +55,11 @@ enum class TopLevelDestination(
         PlanKey,
         SecuroIcons.Budgets,
         R.string.app_nav_plan,
-        sectionKeys = setOf(BudgetsKey, RecurringKey, GoalsKey, GroupsKey, InvoicesKey),
+        sectionKeys = setOf(BudgetsKey, RecurringKey, GoalsKey, InvoicesKey),
         modules = setOf(
             WorkspaceModules.BUDGETS,
             WorkspaceModules.RECURRING,
             WorkspaceModules.GOALS,
-            WorkspaceModules.SPLIT_GROUPS,
             WorkspaceModules.INVOICES,
         ),
     ),
@@ -68,8 +67,13 @@ enum class TopLevelDestination(
         WealthKey,
         SecuroIcons.Accounts,
         R.string.app_nav_wealth,
-        sectionKeys = setOf(AccountsKey, AssetsKey, ReportsKey),
-        modules = setOf(WorkspaceModules.ACCOUNTS, WorkspaceModules.ASSETS, WorkspaceModules.REPORTS),
+        sectionKeys = setOf(AccountsKey, AssetsKey, ReportsKey, GroupsKey),
+        modules = setOf(
+            WorkspaceModules.ACCOUNTS,
+            WorkspaceModules.ASSETS,
+            WorkspaceModules.REPORTS,
+            WorkspaceModules.SPLIT_GROUPS,
+        ),
     ),
     ;
 

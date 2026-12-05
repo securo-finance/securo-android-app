@@ -24,8 +24,10 @@ class PlanPaneTest {
     }
 
     @Test
-    fun moreShowsWithEitherGroupsOrInvoices() {
-        assertEquals(listOf(MORE), PlanPane.shown(WorkspaceAccess(modules = setOf("split_groups"))::shows))
+    fun moreShowsOnlyWithInvoices() {
+        // Split groups moved to Wealth.
+        assertEquals(emptyList<PlanPane>(), PlanPane.shown(WorkspaceAccess(modules = setOf("split_groups"))::shows))
+        assertEquals(listOf(MORE), PlanPane.shown(WorkspaceAccess(modules = setOf("invoices"))::shows))
         assertEquals(listOf(BUDGETS), PlanPane.shown(WorkspaceAccess(modules = setOf("budgets"))::shows))
     }
 

@@ -295,7 +295,7 @@
         <item quantity="other">%1$d Buchungen aufteilen</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Jede Buchung wird mit diesen Mitgliedern geteilt. Für genaue Beträge teile sie einzeln in ihrem Formular auf.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Du hast noch keine Gruppe zum Aufteilen. Erstelle eine unter Planen › Gruppen.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Du hast noch keine Gruppe zum Aufteilen. Erstelle eine unter Vermögen › Gruppen.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Umbuchungen, Gebühren, Ratenserien und bereits aufgeteilte Buchungen bleiben unverändert.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d Buchung mit der Gruppe aufgeteilt</item>

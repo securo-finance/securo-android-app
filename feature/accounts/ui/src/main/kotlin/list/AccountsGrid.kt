@@ -50,6 +50,7 @@ internal fun AccountsGrid(
     onToggleClosed: () -> Unit,
     onOpenAccount: (String) -> Unit,
     bottom: Dp,
+    header: (@Composable () -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     LazyVerticalGrid(
@@ -62,6 +63,7 @@ internal fun AccountsGrid(
         uiState.netWorth?.let { figures ->
             item(key = "net-worth", span = FullLineSpan) { NetWorthCard(figures) }
         }
+        header?.let { content -> item(key = "header", span = FullLineSpan) { content() } }
         uiState.sections.forEach { section ->
             heading(section.key()) {
                 when (section) {
