@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.animation.ContentTransform
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
+import com.usesecuro.core.designsystem.theme.ScreenMotion
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -395,31 +397,47 @@ private fun AppNavDisplay(
         modifier = modifier,
         sceneStrategies = sceneStrategies,
         onBack = { stack.removeLastOrNull() },
-        entryDecorators = decorators + guard.decorator,
-        transitionSpec = {
-            (slideInHorizontally(tween(SCREEN_SLIDE_MILLIS)) { it / SLIDE_OFFSET_DIVISOR } + fadeIn(
-                tween(SCREEN_SLIDE_MILLIS)
-            )) togetherWith fadeOut(tween(SCREEN_FADE_OUT_MILLIS))
-        },
+        entryDecorators = decorators + guard.decorator + rememberScreenSurfaceDecorator(),
+        transitionSpec = { forwardTransition() },
         popTransitionSpec = { popTransition() },
-        predictivePopTransitionSpec = { _ -> popTransition() },
+        predictivePopTransitionSpec = { _ -> predictivePopTransition() },
         entryProvider = entries,
     )
 }
 
-/** Back, by button or by gesture: the screen underneath fades in as the top one slides away. */
+/** Forward: the new screen slides in from the end and fades in; the old one fades out quicker. */
+private fun forwardTransition(): ContentTransform =
+    (slideInHorizontally(ScreenMotion.slide) { it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+        fadeIn(ScreenMotion.fadeIn)) togetherWith fadeOut(ScreenMotion.fadeOut)
+
+/** Back by button: the screen underneath fades in as the top one slides away. */
 private fun popTransition(): ContentTransform =
-    fadeIn(tween(SCREEN_SLIDE_MILLIS)) togetherWith
-            (slideOutHorizontally(tween(SCREEN_SLIDE_MILLIS)) { it / SLIDE_OFFSET_DIVISOR } + fadeOut(
-                tween(SCREEN_FADE_OUT_MILLIS)
-            ))
+    fadeIn(ScreenMotion.fadeIn) togetherWith
+        (slideOutHorizontally(ScreenMotion.slide) { it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+            fadeOut(ScreenMotion.fadeOut))
+
+/**
+ * Back by gesture: the top screen shrinks into a solid card and follows the finger off the edge,
+ * over the screen underneath already in place, so the user sees where the gesture leads before
+ * letting go and can still cancel. Nothing fades: two half-transparent screens on top of each other
+ * read as one jumbled screen. The leaving screen stays on top (z-index below for the arriving one).
+ * The finger's progress drives it linearly, so the screen stays under the finger.
+ */
+private fun predictivePopTransition(): ContentTransform =
+    ContentTransform(
+        targetContentEnter = EnterTransition.None,
+        initialContentExit =
+            scaleOut(ScreenMotion.gestureScale, targetScale = ScreenMotion.PREDICTIVE_BACK_SCALE) +
+                slideOutHorizontally(ScreenMotion.gestureSlide) { it },
+        targetContentZIndex = BELOW_LEAVING_SCREEN,
+    )
+
+/** The z-index that puts the screen being returned to under the one a back gesture pulls away. */
+private const val BELOW_LEAVING_SCREEN = -1f
 
 /** Section roots and the modules opened from hubs: kept alive while their section is off screen. */
 private val RetainedKeys: Set<NavKey> =
     TopLevelDestination.entries.flatMap { listOf(it.key) + it.sectionKeys }.toSet()
-
-private const val SCREEN_SLIDE_MILLIS = 250
-private const val SCREEN_FADE_OUT_MILLIS = 150
 
 @Composable
 private fun OfflineBanner(@StringRes text: Int, modifier: Modifier = Modifier) {
@@ -435,6 +453,3 @@ private fun OfflineBanner(@StringRes text: Int, modifier: Modifier = Modifier) {
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
     )
 }
-
-/** Screens slide in from a fifth of the width (with a fade), not the full width. */
-private const val SLIDE_OFFSET_DIVISOR = 5
