@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">Операции</string>
     <string name="app_hub_budgets">Бюджеты</string>
     <string name="app_hub_accounts">Счета</string>
+    <string name="app_plan_more">Ещё</string>
 </resources>

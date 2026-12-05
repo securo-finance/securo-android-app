@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -30,12 +31,30 @@ private val GroupsWithComingSoon = listOf(
     ),
 )
 
+/** The section with stand-ins for its panes, which get their ViewModels from Hilt in the app. */
 @PreviewLightDark
 @LargeTextPreview
 @Composable
-private fun HubScreenPlanPreview() {
+private fun PlanSectionScreenPreview() {
     SecuroTheme {
-        HubScreen(title = R.string.app_nav_plan, groups = PlanGroups, onOpen = {})
+        PlanSectionScreen(
+            navigate = {},
+            pane = { pane ->
+                if (pane == PlanPane.MORE) {
+                    HubList(PlanMoreGroups, onOpen = {})
+                } else {
+                    Text(stringResource(pane.label), Modifier.padding(MaterialTheme.dims.spacing.l))
+                }
+            },
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun PlanSectionScreenMorePreview() {
+    SecuroTheme {
+        HubList(PlanMoreGroups, onOpen = {})
     }
 }
 

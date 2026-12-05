@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">Συναλλαγές</string>
     <string name="app_hub_budgets">Προϋπ/σμοί</string>
     <string name="app_hub_accounts">Λογ/σμοί</string>
+    <string name="app_plan_more">Περισσότερα</string>
 </resources>

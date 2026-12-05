@@ -33,4 +33,5 @@
     <string name="app_nav_transactions">תנועות</string>
     <string name="app_hub_budgets">תקציבים</string>
     <string name="app_hub_accounts">חשבונות</string>
+    <string name="app_plan_more">עוד</string>
 </resources>
