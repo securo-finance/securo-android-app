@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Απόρριψη</string>
     <string name="feature_transactions_ui_empty_title">Καμία συναλλαγή αυτόν τον μήνα</string>
     <string name="feature_transactions_ui_empty_body">Προσθέστε μία με το κουμπί παρακάτω ή σύρετε προς τα κάτω για ανανέωση.</string>
+    <string name="feature_transactions_ui_empty_body_import">Φέρτε όλο τον μήνα μαζί από ένα αντίγραφο κίνησης ή προσθέστε συναλλαγές μία-μία.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Οι συναλλαγές που καταγράφονται αυτόν τον μήνα θα εμφανίζονται εδώ.</string>
+    <string name="feature_transactions_ui_empty_import">Εισαγωγή αντίγραφου κίνησης</string>
     <string name="feature_transactions_ui_no_match_title">Καμία συναλλαγή δεν ταιριάζει</string>
     <string name="feature_transactions_ui_no_match_body">Δοκιμάστε άλλη αναζήτηση ή καθαρίστε τα φίλτρα.</string>
     <string name="feature_transactions_ui_not_cached_title">Αυτός ο μήνας δεν υπάρχει ακόμα σε αυτή τη συσκευή</string>

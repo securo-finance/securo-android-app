@@ -170,6 +170,7 @@ private fun TransactionsPreviewContent(uiState: TransactionsUiState) {
         onDismissError = {},
         onDiscard = {},
         onOpenEditor = {},
+        onImport = {},
     )
 }
 

@@ -35,6 +35,9 @@
     <string name="feature_transactions_ui_discard">Відхилити</string>
     <string name="feature_transactions_ui_empty_title">Цього місяця операцій немає</string>
     <string name="feature_transactions_ui_empty_body">Додайте операцію кнопкою нижче або потягніть униз, щоб оновити.</string>
+    <string name="feature_transactions_ui_empty_body_import">Завантажте весь місяць одразу з банківської виписки або додавайте операції по одній.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Тут з’являться операції, записані цього місяця.</string>
+    <string name="feature_transactions_ui_empty_import">Імпортувати виписку</string>
     <string name="feature_transactions_ui_no_match_title">Немає відповідних операцій</string>
     <string name="feature_transactions_ui_no_match_body">Спробуйте інший пошук або скиньте фільтри.</string>
     <string name="feature_transactions_ui_not_cached_title">Цього місяця ще немає на пристрої</string>

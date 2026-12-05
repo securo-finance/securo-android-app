@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.ui.workspace.WorkspaceModules
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
@@ -73,6 +74,7 @@ internal fun TransactionsRoute(
     onSelectingChange: (Boolean) -> Unit = {},
     onSelectionBar: ((@Composable () -> Unit)?) -> Unit = {},
     hostShowsSelectionBar: Boolean = false,
+    onImport: (() -> Unit)? = null,
     viewModel: TransactionsViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(viewModel) {
@@ -152,6 +154,7 @@ internal fun TransactionsRoute(
         selection = selection,
         modifier = modifier,
         hostShowsSelectionBar = hostShowsSelectionBar,
+        onImport = onImport,
     )
     if (confirmExport) {
         CsvExportWarningDialog(
@@ -183,6 +186,7 @@ internal fun TransactionsScreen(
     parentPagerMoving: Boolean = false,
     selection: SelectionActions = SelectionActions(),
     hostShowsSelectionBar: Boolean = false,
+    onImport: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -350,10 +354,20 @@ internal fun TransactionsScreen(
                                     )
                                 }
 
+                                // An empty month offers the fastest way to fill it (a statement brings
+                                // in the whole month); adding one by hand stays on the FAB below.
                                 presentation.monthCount == 0 && !uiState.isLoading -> emptyStateItem(key = TransactionsScreenKeys.EMPTY.key, pageHeight = maxHeight) {
+                                    val canImport = canWrite && onImport != null &&
+                                        LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT)
                                     MessageState(
-                                        R.string.feature_transactions_ui_empty_title,
-                                        R.string.feature_transactions_ui_empty_body
+                                        title = R.string.feature_transactions_ui_empty_title,
+                                        body = when {
+                                            canImport -> R.string.feature_transactions_ui_empty_body_import
+                                            canWrite -> R.string.feature_transactions_ui_empty_body
+                                            else -> R.string.feature_transactions_ui_empty_body_viewer
+                                        },
+                                        action = R.string.feature_transactions_ui_empty_import.takeIf { canImport },
+                                        onAction = { onImport?.invoke() },
                                     )
                                 }
 

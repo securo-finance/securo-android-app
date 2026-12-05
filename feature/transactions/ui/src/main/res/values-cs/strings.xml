@@ -35,6 +35,9 @@
     <string name="feature_transactions_ui_discard">Zahodit</string>
     <string name="feature_transactions_ui_empty_title">Tento měsíc žádné transakce</string>
     <string name="feature_transactions_ui_empty_body">Přidejte nějakou tlačítkem dole, nebo stáhněte dolů pro obnovení.</string>
+    <string name="feature_transactions_ui_empty_body_import">Načtěte celý měsíc najednou z bankovního výpisu, nebo přidávejte transakce jednu po druhé.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Zde se zobrazí transakce zaznamenané tento měsíc.</string>
+    <string name="feature_transactions_ui_empty_import">Importovat výpis</string>
     <string name="feature_transactions_ui_no_match_title">Žádné transakce neodpovídají</string>
     <string name="feature_transactions_ui_no_match_body">Zkuste jiné hledání nebo zrušte filtry.</string>
     <string name="feature_transactions_ui_not_cached_title">Tento měsíc zatím v zařízení není</string>

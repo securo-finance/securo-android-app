@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Verwerfen</string>
     <string name="feature_transactions_ui_empty_title">Keine Buchungen in diesem Monat</string>
     <string name="feature_transactions_ui_empty_body">Füge eine mit der Schaltfläche unten hinzu oder ziehe nach unten zum Aktualisieren.</string>
+    <string name="feature_transactions_ui_empty_body_import">Hol dir den ganzen Monat auf einmal aus einem Kontoauszug oder füge Buchungen einzeln hinzu.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Buchungen aus diesem Monat erscheinen hier.</string>
+    <string name="feature_transactions_ui_empty_import">Kontoauszug importieren</string>
     <string name="feature_transactions_ui_no_match_title">Keine passenden Buchungen</string>
     <string name="feature_transactions_ui_no_match_body">Versuche eine andere Suche oder setze die Filter zurück.</string>
     <string name="feature_transactions_ui_not_cached_title">Dieser Monat ist noch nicht auf diesem Gerät</string>
