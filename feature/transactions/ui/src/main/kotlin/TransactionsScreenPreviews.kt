@@ -88,6 +88,18 @@ private val PreviewTransactions = listOf(
         listDate = LocalDate(2026, 9, 12),
         isRecurring = true,
     ),
+    // Not categorized yet: the row says so in words, next to the "?" avatar.
+    PreviewBase.copy(
+        id = "t6",
+        description = "Pharmacy",
+        categoryId = null,
+        categoryName = null,
+        categoryColor = null,
+        categoryIcon = null,
+        amount = Money(BigDecimal("42.10"), PreviewUsd),
+        date = LocalDate(2026, 9, 12),
+        listDate = LocalDate(2026, 9, 12),
+    ),
     PreviewBase.copy(
         id = "t4",
         description = "Move to savings",
@@ -111,7 +123,7 @@ private val PreviewTransactions = listOf(
         categoryId = "cat-dining",
         categoryName = "Dining out",
         categoryColor = "#F43F5E",
-        categoryIcon = "utensils",
+        categoryIcon = "utensils-crossed",
         amount = Money(BigDecimal("62.00"), CurrencyCode("EUR")),
         amountInPrimaryCurrency = Money(BigDecimal("68.95"), PreviewUsd),
         date = LocalDate(2026, 9, 8),

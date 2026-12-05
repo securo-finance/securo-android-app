@@ -562,7 +562,9 @@ internal fun subtitle(transaction: Transaction): String {
         }
 
         transaction.categoryName != null -> "${transaction.categoryName} · $account$card"
-        else -> "$account$card"
+        // Said in words, not only by the "?" avatar: TalkBack can't read the icon, and the word is
+        // the same filter chip people tap to find these rows.
+        else -> "${stringResource(R.string.feature_transactions_ui_uncategorized)} · $account$card"
     }
 }
 
