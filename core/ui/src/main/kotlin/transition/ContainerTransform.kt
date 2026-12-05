@@ -1,0 +1,118 @@
+package com.usesecuro.core.ui.transition
+
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.BoundsTransform
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Shape
+import com.usesecuro.core.designsystem.component.isWideWindow
+import com.usesecuro.core.designsystem.theme.EffectsMotion
+import com.usesecuro.core.designsystem.theme.dims
+
+/**
+ * Material's container transform: a button grows into the screen it opens, and the screen shrinks
+ * back into it on the way out, so the user sees where the new screen came from and where it goes.
+ *
+ * The source (the button) and the target (the screen) share a key. A screen opts in through its
+ * navigation entry's metadata ([target]); the app lays the screen's surface out with
+ * [containerTransformTarget]. When the screen opens from anywhere else (no source on the screen
+ * underneath), nothing matches and the screen enters the usual way.
+ */
+object ContainerTransform {
+    /** The navigation entry metadata that names the key a screen grows from. */
+    const val METADATA_KEY: String = "securo.containerTransform"
+
+    /** The key of the "add transaction" buttons, which grow into a new transaction's form. */
+    const val NEW_TRANSACTION: String = "securo.containerTransform.newTransaction"
+
+    /** Entry metadata for a screen that grows out of the source sharing [key]. */
+    fun target(key: String): Map<String, Any> = mapOf(METADATA_KEY to key)
+}
+
+/**
+ * The layout that draws the moving container ([shared]) and the transition of the screen it's on
+ * ([screen]); provided by the app around every screen.
+ */
+@Immutable
+class ContainerTransformScope(
+    val shared: SharedTransitionScope,
+    val screen: AnimatedVisibilityScope,
+)
+
+/** The [ContainerTransformScope] of the current screen; `null` outside the app's navigation (previews). */
+val LocalContainerTransformScope = compositionLocalOf<ContainerTransformScope?> { null }
+
+/**
+ * The bounds move on the default spatial spring of the standard scheme, like every other screen
+ * transition: this is a full-screen surface, and an overshoot would push it past the screen edges.
+ */
+private val containerBounds = BoundsTransform { _, _ ->
+    spring(SPATIAL_DAMPING, SPATIAL_DEFAULT_STIFFNESS, Rect.VisibilityThreshold)
+}
+
+/**
+ * The modifier for a button that grows into the screen marked with the same [key]. Put it on the
+ * button itself (its outermost modifier). Off while [enabled] is false (a button hidden by a scroll
+ * must not be where a screen grows from) and on wide windows, where the screen opens beside the list.
+ */
+@Composable
+fun containerTransformSource(key: String, enabled: Boolean = true): Modifier {
+    val scope = LocalContainerTransformScope.current
+    if (scope == null || !enabled || isWideWindow()) return Modifier
+    val shape = MaterialTheme.shapes.large
+    return with(scope.shared) {
+        Modifier.sharedBounds(
+            sharedContentState = rememberSharedContentState(key),
+            animatedVisibilityScope = scope.screen,
+            enter = fadeIn(EffectsMotion.fade),
+            exit = fadeOut(EffectsMotion.fadeOut),
+            boundsTransform = containerBounds,
+            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            clipInOverlayDuringTransition = OverlayClip(shape),
+        )
+    }
+}
+
+/**
+ * The modifier for the surface of a screen that grows out of the source sharing [key]: while it
+ * grows, its corners go from the button's to square, so the button visibly becomes the screen.
+ */
+@Composable
+fun containerTransformTarget(key: String): Modifier {
+    val scope = LocalContainerTransformScope.current ?: return Modifier
+    val buttonCorner = MaterialTheme.dims.corner.large
+    // 0 while the screen is still the button, 1 once it fills its place.
+    val grown by scope.screen.transition.animateFloat(
+        transitionSpec = { EffectsMotion.fade },
+        label = "containerCorner",
+    ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
+    val shape: Shape = RoundedCornerShape(buttonCorner * (1f - grown))
+    return with(scope.shared) {
+        Modifier.sharedBounds(
+            sharedContentState = rememberSharedContentState(key),
+            animatedVisibilityScope = scope.screen,
+            enter = fadeIn(EffectsMotion.fade),
+            exit = fadeOut(EffectsMotion.fadeOut),
+            boundsTransform = containerBounds,
+            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            clipInOverlayDuringTransition = OverlayClip(shape),
+        )
+    }
+}
+
+// Material 3 standard motion scheme (androidx StandardMotionTokens).
+private const val SPATIAL_DAMPING = 0.9f
+private const val SPATIAL_DEFAULT_STIFFNESS = 700f
