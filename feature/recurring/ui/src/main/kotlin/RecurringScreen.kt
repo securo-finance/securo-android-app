@@ -38,6 +38,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -62,10 +64,12 @@ internal fun RecurringRoute(
     onOpenEditor: (RecurringEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    embedded: Boolean = false,
     viewModel: RecurringViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     RecurringScreen(
+        embedded = embedded,
         uiState = uiState,
         onRefresh = { viewModel.refresh(showProgress = true) },
         onGenerate = viewModel::generateNow,
@@ -99,6 +103,8 @@ internal fun RecurringScreen(
     onSelectView: (RecurringView) -> Unit = {},
     onSelectTypeFilter: (RecurringType) -> Unit = {},
     upcomingActions: UpcomingActions = UpcomingActions(),
+    /** Shown as a pane under a section's own bar (Plan), over the floating section bar. */
+    embedded: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -126,21 +132,30 @@ internal fun RecurringScreen(
     val fabState = rememberExpandableFabState()
     Scaffold(
         modifier = modifier.closesFabMenuOnOutsideTap(fabState),
+        // Embedded under the host's bar, which handles the system bars; the content and the button
+        // stop above the floating section bar.
+        contentWindowInsets = if (embedded) {
+            WindowInsets(bottom = dims.layout.floatingNavBarClearance)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
+        },
         topBar = {
-            SecuroTopAppBar(
-                title = stringResource(R.string.feature_recurring_ui_title),
-                onBack = onBack,
-                actions = {
-                    // "Generate now" lives in the FAB menu; this shows it working.
-                    if (uiState.isGenerating) {
-                        CircularProgressIndicator(
-                            Modifier
-                                .size(dims.icon.large)
-                                .padding(end = dims.spacing.xs), strokeWidth = dims.progress.stroke
-                        )
-                    }
-                },
-            )
+            if (!embedded) {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_recurring_ui_title),
+                    onBack = onBack,
+                    actions = {
+                        // "Generate now" lives in the FAB menu; this shows it working.
+                        if (uiState.isGenerating) {
+                            CircularProgressIndicator(
+                                Modifier
+                                    .size(dims.icon.large)
+                                    .padding(end = dims.spacing.xs), strokeWidth = dims.progress.stroke
+                            )
+                        }
+                    },
+                )
+            }
         },
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite) {

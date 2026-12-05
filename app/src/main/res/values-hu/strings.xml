@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">Tranzakciók</string>
     <string name="app_hub_budgets">Keretek</string>
     <string name="app_hub_accounts">Számlák</string>
+    <string name="app_plan_more">Továbbiak</string>
 </resources>

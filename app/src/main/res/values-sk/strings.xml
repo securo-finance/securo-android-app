@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">Transakcie</string>
     <string name="app_hub_budgets">Rozpočty</string>
     <string name="app_hub_accounts">Účty</string>
+    <string name="app_plan_more">Ďalšie</string>
 </resources>

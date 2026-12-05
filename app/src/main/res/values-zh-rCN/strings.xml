@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">交易记录</string>
     <string name="app_hub_budgets">预算</string>
     <string name="app_hub_accounts">账户</string>
+    <string name="app_plan_more">更多</string>
 </resources>
