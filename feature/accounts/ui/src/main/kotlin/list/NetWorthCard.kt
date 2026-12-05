@@ -58,7 +58,8 @@ internal fun NetWorthCard(figures: NetWorthFigures, modifier: Modifier = Modifie
                     MoneyText(
                         figures.inAccounts,
                         style = MaterialTheme.typography.headlineMedium,
-                        color = signColor(figures.inAccounts)
+                        color = signColor(figures.inAccounts),
+                        rollOnChange = true,
                     )
                 }
                 figures.vsLastMonth?.let { VsLastMonth(it) }
