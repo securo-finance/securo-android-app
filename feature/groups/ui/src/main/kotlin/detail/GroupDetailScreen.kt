@@ -19,7 +19,9 @@ import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -94,7 +96,7 @@ internal fun GroupDetailScreen(
     val offlineText = stringResource(R.string.feature_groups_ui_error_offline)
     LaunchedEffect(errorText, dialogOpen) {
         if (errorText != null && !dialogOpen) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             actions.onDismissError()
         }
     }
@@ -143,7 +145,7 @@ internal fun GroupDetailScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         if (group == null) {
             ShimmerCards(

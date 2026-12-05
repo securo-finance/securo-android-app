@@ -11,7 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.activity.compose.BackHandler
 import com.usesecuro.feature.dashboard.ui.NO_SLICE
 import com.usesecuro.core.designsystem.theme.dims
@@ -147,7 +147,7 @@ internal fun DashboardChartScreen(
         }
     }
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
         topBar = {
             if (selecting) {
                 DeleteSelectionBar(

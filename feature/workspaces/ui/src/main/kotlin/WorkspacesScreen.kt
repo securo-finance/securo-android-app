@@ -22,7 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -108,7 +108,7 @@ internal fun WorkspacesScreen(
                 onBack = onBack
             )
         },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { SecuroSnackbarHost(snackbar) },
         floatingActionButton = {
             if (!uiState.isLoading && uiState.loadError == null) {
                 SecuroExtendedFab(

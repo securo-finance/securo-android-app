@@ -286,6 +286,12 @@ data class ComponentSizes(
     val splitPartWidth: Dp = 140.dp,
     val segmentedFieldWidth: Dp = 144.dp,
     val positionColumnWidth: Dp = 20.dp,
+    /** The snackbar's lift off the screen it floats over. */
+    val snackbarShadowElevation: Dp = 6.dp,
+    /** How far a snackbar rises as it comes in. */
+    val snackbarEnterOffset: Dp = 24.dp,
+    /** The dialog's lift off the dimmed screen. */
+    val dialogShadowElevation: Dp = 8.dp,
 )
 
 /** The app's sizes; [SecuroTheme] provides them. */

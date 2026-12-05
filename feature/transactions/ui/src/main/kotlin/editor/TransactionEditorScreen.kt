@@ -33,10 +33,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.usesecuro.core.ui.form.holdSaveConfirmation
-import android.widget.Toast
+import com.usesecuro.core.ui.snackbar.LocalAppMessages
+import com.usesecuro.core.ui.snackbar.SnackbarTone
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -100,7 +100,7 @@ internal fun TransactionEditorRoute(
         }
     }
     val currentOnDone by rememberUpdatedState(onDone)
-    val context = LocalContext.current
+    val appMessages = LocalAppMessages.current
     val haptics = LocalHapticFeedback.current
     val duplicatedText = stringResource(R.string.feature_transactions_ui_duplicated)
     LaunchedEffect(uiState.isDone) {
@@ -111,14 +111,14 @@ internal fun TransactionEditorRoute(
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             holdSaveConfirmation()
         }
-        // A toast, not a snackbar: it stays on screen over the transaction this form returns to.
-        if (duplicateOf != null) Toast.makeText(context, duplicatedText, Toast.LENGTH_SHORT).show()
+        // The app's message, not this screen's: it stays on screen over the one this form returns to.
+        if (duplicateOf != null) appMessages?.show(duplicatedText, SnackbarTone.Success)
         currentOnDone()
     }
     val recurringCreatedText = stringResource(R.string.feature_transactions_ui_recurring_created)
     LaunchedEffect(uiState.recurringCreated) {
         if (uiState.recurringCreated) {
-            Toast.makeText(context, recurringCreatedText, Toast.LENGTH_SHORT).show()
+            appMessages?.show(recurringCreatedText, SnackbarTone.Success)
             viewModel.dismissRecurringCreated()
         }
     }
@@ -136,14 +136,14 @@ internal fun TransactionEditorRoute(
     receiptState.errorRes?.let { res ->
         val text = stringResource(res)
         LaunchedEffect(res) {
-            Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
+            appMessages?.show(text, SnackbarTone.Error)
             receiptViewModel.clearMessage()
         }
     }
     receiptState.doneRes?.let { res ->
         val text = stringResource(res)
         LaunchedEffect(res) {
-            Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
+            appMessages?.show(text, SnackbarTone.Success)
             receiptViewModel.clearMessage()
         }
     }
