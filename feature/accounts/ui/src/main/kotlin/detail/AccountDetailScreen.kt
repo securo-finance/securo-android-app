@@ -34,7 +34,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -120,7 +122,7 @@ internal fun AccountDetailScreen(
     val offlineText = stringResource(R.string.feature_accounts_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, SnackbarTone.Error)
             onAction(AccountDetailAction.MessageShown)
         }
     }
@@ -145,7 +147,7 @@ internal fun AccountDetailScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         val account = uiState.account
         if (account == null) {

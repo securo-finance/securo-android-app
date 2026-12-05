@@ -31,7 +31,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -149,7 +151,7 @@ internal fun AssetsScreen(
     val offlineText = stringResource(R.string.feature_assets_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
@@ -157,7 +159,7 @@ internal fun AssetsScreen(
         tradesState.errorDetail ?: tradesState.error?.let { stringResource(it.messageRes) }
     LaunchedEffect(tradeError) {
         if (tradeError != null) {
-            if (offlineNotice.shouldShow(tradeError, offlineText)) snackbarHostState.showSnackbar(tradeError)
+            if (offlineNotice.shouldShow(tradeError, offlineText)) snackbarHostState.showSnackbar(tradeError, SnackbarTone.Error)
             tradeActions.onDismissError()
         }
     }
@@ -238,7 +240,7 @@ internal fun AssetsScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             PrimaryTabRow(selectedTabIndex = tab.ordinal) {

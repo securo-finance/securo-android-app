@@ -20,7 +20,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -116,7 +118,7 @@ internal fun InvoicesScreen(
     val offlineText = stringResource(R.string.feature_invoices_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, SnackbarTone.Error)
             actions.onDismissMessage()
         }
     }
@@ -150,7 +152,7 @@ internal fun InvoicesScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
         floatingActionButton = {
             if (canCreate) {
                 SecuroExtendedFab(

@@ -83,6 +83,9 @@ import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.securoapp.R
 import com.usesecuro.securoapp.navigation.TopLevelDestination
 import com.usesecuro.feature.transactions.ui.TransactionUndoHost
+import com.usesecuro.core.ui.snackbar.LocalAppMessages
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.rememberAppMessages
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.ui.Alignment
 
@@ -284,9 +287,11 @@ private fun MainSections(
         }
     }
 
+    val appMessages = rememberAppMessages()
     CompositionLocalProvider(
         LocalProfileAvatar provides avatar,
-        LocalWorkspaceAccess provides access
+        LocalWorkspaceAccess provides access,
+        LocalAppMessages provides appMessages,
     ) {
         BoxWithConstraints(
             modifier
@@ -339,12 +344,13 @@ private fun MainSections(
             } else {
                 dims.layout.fabClearanceCompact
             }
-            TransactionUndoHost(
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(bottom = lift),
-            )
+            val messagesModifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = lift)
+            TransactionUndoHost(messagesModifier)
+            // Messages sent by a screen as it closes ("Transaction duplicated"), in the same place.
+            SecuroSnackbarHost(appMessages.hostState, messagesModifier)
         }
     }
 }

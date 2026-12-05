@@ -24,7 +24,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -225,7 +227,7 @@ internal fun RulesScreen(
     val offlineText = stringResource(R.string.feature_rules_ui_error_offline)
     LaunchedEffect(text) {
         if (text != null) {
-            if (offlineNotice.shouldShow(text, offlineText)) snackbarHostState.showSnackbar(text)
+            if (offlineNotice.shouldShow(text, offlineText)) snackbarHostState.showSnackbar(text, SnackbarTone.Error)
             actions.onDismissMessage()
         }
     }
@@ -259,7 +261,7 @@ internal fun RulesScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             RulesTabs(

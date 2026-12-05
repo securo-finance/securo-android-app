@@ -1,13 +1,14 @@
 package com.usesecuro.feature.transactions.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.material3.Snackbar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarVisuals
+import com.usesecuro.core.ui.snackbar.SnackbarCard
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -79,10 +80,12 @@ internal fun TransactionUndoSnackbar(
     LaunchedEffect(pending) {
         val delete = pending ?: return@LaunchedEffect
         // Long: the time the accessibility settings ask for, so nobody loses the way back.
-        val result = host.showSnackbar(message, actionLabel = undo, duration = SnackbarDuration.Long)
+        val result = host.showSnackbar(
+            SecuroSnackbarVisuals(message, actionLabel = undo, duration = SnackbarDuration.Long, icon = Icons.Rounded.DeleteOutline),
+        )
         if (result == SnackbarResult.ActionPerformed) currentOnUndo(delete) else currentOnGone(delete)
     }
-    SnackbarHost(host, modifier)
+    SecuroSnackbarHost(host, modifier)
 }
 
 @StringRes
@@ -93,10 +96,10 @@ private fun deletedMessage(isTransfer: Boolean): Int =
 @Composable
 private fun TransactionUndoSnackbarPreview() {
     SecuroTheme {
-        Snackbar(
-            action = {
-                TextButton(onClick = {}) { Text(stringResource(R.string.feature_transactions_ui_undo)) }
-            },
-        ) { Text(stringResource(deletedMessage(isTransfer = false))) }
+        SnackbarCard(
+            message = stringResource(deletedMessage(isTransfer = false)),
+            icon = Icons.Rounded.DeleteOutline,
+            actionLabel = stringResource(R.string.feature_transactions_ui_undo),
+        )
     }
 }
