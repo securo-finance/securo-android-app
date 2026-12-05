@@ -151,7 +151,7 @@ internal fun GoalsScreen(
                     pagerState.animateScrollToPage(uiState.filter.ordinal)
                 }
             }
-            FilterTabs(
+            FilterChips(
                 selected = pagerState.currentPage,
                 onSelect = { scope.launch { pagerState.animateScrollToPage(it.ordinal) } },
             )
