@@ -19,7 +19,11 @@ import java.io.IOException
 import javax.inject.Inject
 
 sealed interface DashboardFetch {
-    data class Success(val bundle: DashboardBundleDto) : DashboardFetch
+    /**
+     * [layoutKnown] is `false` when the arrangement couldn't be read (an older server, a network
+     * blip): the bundle's layout is then not the answer, and the last known one should stay.
+     */
+    data class Success(val bundle: DashboardBundleDto, val layoutKnown: Boolean = true) : DashboardFetch
     data class Failure(val error: DashboardError) : DashboardFetch
 }
 
@@ -28,7 +32,10 @@ class DashboardRemoteDataSource @Inject constructor(
     private val clientFactory: SecuroHttpClientFactory,
     @Dispatcher(IO) private val ioDispatcher: CoroutineDispatcher,
 ) {
-    /** Fetches the five dashboard endpoints in parallel; all must succeed. */
+    /**
+     * Fetches the five dashboard endpoints in parallel; all must succeed. The web's arrangement comes
+     * alongside, but a failure there only leaves it unknown: the figures still arrive.
+     */
     suspend fun fetch(month: LocalDate): DashboardFetch = withContext(ioDispatcher) {
         val config = serverConfigDataSource.serverConfig.first()
             ?: return@withContext DashboardFetch.Failure(DashboardError.OFFLINE)
@@ -41,6 +48,7 @@ class DashboardRemoteDataSource @Inject constructor(
                 val trend = async { api.monthlyTrend() }
                 val history = async { api.balanceHistory(monthParam) }
                 val upcoming = async { api.projectedTransactions(monthParam) }
+                val layout = async { layoutOrUnknown(api) }
                 DashboardFetch.Success(
                     DashboardBundleDto(
                         month = monthParam,
@@ -49,7 +57,9 @@ class DashboardRemoteDataSource @Inject constructor(
                         trend = trend.await(),
                         balanceHistory = history.await(),
                         upcoming = upcoming.await(),
+                        layout = (layout.await() as? LayoutRead.Known)?.items,
                     ),
+                    layoutKnown = layout.await() is LayoutRead.Known,
                 )
             }
         } catch (_: HttpException) {
@@ -64,5 +74,21 @@ class DashboardRemoteDataSource @Inject constructor(
                 },
             )
         }
+    }
+
+    private suspend fun layoutOrUnknown(api: DashboardApi): LayoutRead = try {
+        LayoutRead.Known(api.layouts().dashboard)
+    } catch (_: HttpException) {
+        // Servers before saved arrangements answer 404; a viewer's token might not reach it.
+        LayoutRead.Unknown
+    } catch (_: SerializationException) {
+        LayoutRead.Unknown
+    } catch (_: IOException) {
+        LayoutRead.Unknown
+    }
+
+    private sealed interface LayoutRead {
+        data class Known(val items: List<LayoutItemDto>?) : LayoutRead
+        data object Unknown : LayoutRead
     }
 }

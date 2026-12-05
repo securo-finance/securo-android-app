@@ -41,6 +41,8 @@ internal data class DashboardPresentation(
         cashBalance = Money(BigDecimal.ZERO, netWorth.currency),
         investmentAccounts = Money(BigDecimal.ZERO, netWorth.currency),
     ),
+    /** The web dashboard's widget ids as this person arranged them; `null` is Securo's default. */
+    val layout: List<String>? = null,
 ) {
     /**
      * What the spending donut adds up to: its slices, which count pending and projected spending
@@ -109,6 +111,7 @@ internal fun DashboardSnapshot.toPresentation(today: LocalDate? = null): Dashboa
         uncategorizedCount = summary.uncategorizedCount,
         uncategorizedAmount = summary.uncategorizedAmount,
         fetchedAtEpochMillis = fetchedAtEpochMillis,
+        layout = layout,
         summary = SummaryFigures(
             totalBalance = summary.totalBalance,
             assetsValue = summary.assetsValue,

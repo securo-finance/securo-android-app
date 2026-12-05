@@ -21,6 +21,12 @@ data class DashboardSnapshot(
     val upcoming: List<UpcomingTransaction>,
     /** When this copy was downloaded (epoch millis); older copies are shown while offline. */
     val fetchedAtEpochMillis: Long,
+    /**
+     * The widget ids of the web dashboard as this person arranged it in the workspace, in order
+     * (`overview`, `spending-by-category`, …; ids unknown to the app included). A widget left out
+     * is hidden. `null` is Securo's default arrangement.
+     */
+    val layout: List<String>? = null,
 )
 
 data class DashboardSummary(
