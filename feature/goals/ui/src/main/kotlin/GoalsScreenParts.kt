@@ -1,7 +1,15 @@
 package com.usesecuro.feature.goals.ui
 
 import com.usesecuro.core.ui.format.percentColumnWidth
-import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.text.style.TextAlign
 import com.usesecuro.core.ui.category.TintedAvatar
@@ -35,7 +43,6 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Tab
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -71,22 +78,31 @@ import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.ui.sheet.SheetTitle
 
 /**
- * The status filter as tabs; five don't fit a phone's width at a readable size (equal tabs shrank
- * "Completed" to half), so they scroll, as Material 3 does for many tabs.
+ * The status filter as one row of chips, like the web's status pills. Not tabs: under Plan's own
+ * Budgets · Recurring · Goals switch a second tab row read as a second level of navigation, when
+ * it only narrows this list. The row scrolls sideways when the chips don't fit and keeps the
+ * selected one in view (a swipe between pages can select one off screen).
  */
 @Composable
-internal fun FilterTabs(selected: Int, onSelect: (GoalFilter) -> Unit) {
-    PrimaryScrollableTabRow(
-        selectedTabIndex = selected,
-        edgePadding = MaterialTheme.dims.layout.tabEdgePadding,
+internal fun FilterChips(selected: Int, onSelect: (GoalFilter) -> Unit) {
+    val dims = MaterialTheme.dims
+    val listState = rememberLazyListState()
+    LaunchedEffect(selected) { listState.animateScrollToItem(selected) }
+    LazyRow(
+        state = listState,
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = dims.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        GoalFilter.entries.forEach { option ->
-            Tab(
-                selected = selected == option.ordinal,
-                // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
-                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        items(GoalFilter.entries, key = { it.name }) { option ->
+            val isSelected = selected == option.ordinal
+            FilterChip(
+                selected = isSelected,
                 onClick = { onSelect(option) },
-                text = { Text(stringResource(option.labelRes), maxLines = 1) },
+                label = { Text(stringResource(option.labelRes), maxLines = 1) },
+                // One choice at a time: announced as a tab in a set, not a toggle.
+                modifier = Modifier.semantics { role = Role.Tab },
             )
         }
     }
