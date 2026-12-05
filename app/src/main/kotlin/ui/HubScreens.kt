@@ -55,12 +55,9 @@ import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.feature.accounts.navigation.AccountsKey
 import com.usesecuro.feature.assets.navigation.AssetsKey
-import com.usesecuro.feature.budgets.navigation.BudgetsKey
-import com.usesecuro.feature.goals.navigation.GoalsKey
 import com.usesecuro.feature.imports.navigation.StatementImportKey
 import com.usesecuro.feature.invoices.navigation.InvoicesKey
 import com.usesecuro.feature.groups.navigation.GroupsKey
-import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
 import com.usesecuro.feature.transactions.ui.navigation.TransactionsPane
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -80,32 +77,14 @@ internal data class HubItem(
 
 internal data class HubGroup(@StringRes val title: Int?, val items: List<HubItem>)
 
-/** Plan: the weekly review. Budgets first: the question asked most often ("am I on track?"). */
-internal val PlanGroups = listOf(
+/**
+ * Plan's "More" pane: the planned money used now and then, after the weekly review's three panes
+ * (budgets, recurring, goals) that the section's switch shows in place.
+ */
+internal val PlanMoreGroups = listOf(
     HubGroup(
         title = null,
         items = listOf(
-            HubItem(
-                BudgetsKey,
-                SecuroIcons.Budgets,
-                R.string.app_hub_budgets,
-                R.string.app_hub_budgets_body,
-                module = WorkspaceModules.BUDGETS
-            ),
-            HubItem(
-                RecurringKey,
-                SecuroIcons.Repeat,
-                R.string.app_hub_recurring,
-                R.string.app_hub_recurring_body,
-                module = WorkspaceModules.RECURRING
-            ),
-            HubItem(
-                GoalsKey,
-                SecuroIcons.Goals,
-                R.string.app_hub_goals,
-                R.string.app_hub_goals_body,
-                module = WorkspaceModules.GOALS
-            ),
             // Splitting a bill and settling up is planned money between people, as on the web.
             HubItem(
                 GroupsKey,
@@ -170,56 +149,58 @@ internal fun HubScreen(
     onOpen: (NavKey) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val dims = MaterialTheme.dims
     Scaffold(
         modifier = modifier,
         topBar = { SecuroTopAppBar(title = stringResource(title), showProfile = true) }
     ) { padding ->
-        val access = LocalWorkspaceAccess.current
-        // Only the modules the workspace shows; a group left empty disappears.
-        val shown = groups.mapNotNull { all ->
-            all.copy(items = all.items.filter { item -> item.module?.let(access::shows) ?: true })
-                .takeIf { it.items.isNotEmpty() }
+        HubList(groups, onOpen, Modifier.padding(padding))
+    }
+}
+
+/** A hub's entries as rows (or tiles on wide windows), without a bar: also Plan's "More" pane. */
+@Composable
+internal fun HubList(groups: List<HubGroup>, onOpen: (NavKey) -> Unit, modifier: Modifier = Modifier) {
+    val dims = MaterialTheme.dims
+    val access = LocalWorkspaceAccess.current
+    // Only the modules the workspace shows; a group left empty disappears.
+    val shown = groups.mapNotNull { all ->
+        all.copy(items = all.items.filter { item -> item.module?.let(access::shows) ?: true })
+            .takeIf { it.items.isNotEmpty() }
+    }
+    BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+            // Wide windows (a tablet in landscape): square-like tiles under each section's heading.
+            HubTiles(shown, onOpen, bottom = dims.spacing.l + dims.layout.floatingNavBarClearance)
+            return@BoxWithConstraints
         }
-        BoxWithConstraints(
-            Modifier
-                .fillMaxSize()
-                .padding(padding), contentAlignment = Alignment.TopCenter
+        Column(
+            // Centered, at most the content width, on tablets; the whole width still scrolls.
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).wrapContentWidth()
+                .contentWidth()
+                .padding(
+                    start = dims.spacing.l,
+                    top = dims.spacing.l,
+                    end = dims.spacing.l,
+                    bottom = dims.spacing.l + dims.layout.floatingNavBarClearance
+                ),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
         ) {
-            if (maxWidth >= dims.layout.twoColumnMinWidth) {
-                // Wide windows (a tablet in landscape): square-like tiles under each section's heading.
-                HubTiles(shown, onOpen, bottom = dims.spacing.l + dims.layout.floatingNavBarClearance)
-                return@BoxWithConstraints
-            }
-            Column(
-                // Centered, at most the content width, on tablets; the whole width still scrolls.
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).wrapContentWidth()
-                    .contentWidth()
-                    .padding(
-                        start = dims.spacing.l,
-                        top = dims.spacing.l,
-                        end = dims.spacing.l,
-                        bottom = dims.spacing.l + dims.layout.floatingNavBarClearance
-                    ),
-                verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
-            ) {
-                shown.forEach { group ->
-                    group.title?.let {
-                        Text(
-                            stringResource(it),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(
-                                start = dims.spacing.s,
-                                top = dims.spacing.s
-                            ).semantics { heading() },
-                        )
-                    }
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-                        group.items.forEachIndexed { index, item ->
-                            if (index > 0) HorizontalDivider(Modifier.padding(start = dims.layout.dividerInsetWide))
-                            HubRow(item, onOpen)
-                        }
+            shown.forEach { group ->
+                group.title?.let {
+                    Text(
+                        stringResource(it),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(
+                            start = dims.spacing.s,
+                            top = dims.spacing.s
+                        ).semantics { heading() },
+                    )
+                }
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+                    group.items.forEachIndexed { index, item ->
+                        if (index > 0) HorizontalDivider(Modifier.padding(start = dims.layout.dividerInsetWide))
+                        HubRow(item, onOpen)
                     }
                 }
             }

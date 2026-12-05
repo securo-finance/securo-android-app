@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">Transacciones</string>
     <string name="app_hub_budgets">Presup.</string>
     <string name="app_hub_accounts">Cuentas</string>
+    <string name="app_plan_more">Más</string>
 </resources>

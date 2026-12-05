@@ -6,7 +6,7 @@ import com.usesecuro.feature.settings.ui.LicensesScreen
 import com.usesecuro.securoapp.R
 import com.usesecuro.securoapp.ui.HubScreen
 import com.usesecuro.securoapp.ui.OpenSourceLicenses
-import com.usesecuro.securoapp.ui.PlanGroups
+import com.usesecuro.securoapp.ui.PlanSectionScreen
 import com.usesecuro.securoapp.ui.TransactionsSectionScreen
 import com.usesecuro.securoapp.ui.WealthGroups
 import dagger.Module
@@ -16,7 +16,7 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 
 /**
- * The app's own screens: the Transactions section, the Plan and Wealth hubs, and the licenses list
+ * The app's own screens: the Transactions and Plan sections, the Wealth hub, and the licenses list
  * (generated into this module at build time, shown in the settings feature's `LicensesScreen`).
  */
 @Module
@@ -32,7 +32,7 @@ internal object AppNavigationModule {
             )
         }
         entry<PlanKey> {
-            HubScreen(R.string.app_nav_plan, PlanGroups, onOpen = navigator::navigate)
+            PlanSectionScreen(navigator::navigate)
         }
         entry<WealthKey> {
             HubScreen(R.string.app_nav_wealth, WealthGroups, onOpen = navigator::navigate)

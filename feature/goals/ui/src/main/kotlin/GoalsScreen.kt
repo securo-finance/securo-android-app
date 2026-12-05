@@ -30,6 +30,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.ui.unit.dp
+import com.usesecuro.core.designsystem.component.floatingNavBarPadding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -53,10 +57,12 @@ internal fun GoalsRoute(
     onOpenEditor: (GoalEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    embedded: Boolean = false,
     viewModel: GoalsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     GoalsScreen(
+        embedded = embedded,
         uiState = uiState,
         onSelectFilter = viewModel::selectFilter,
         onRefresh = { viewModel.refresh(showProgress = true) },
@@ -83,6 +89,8 @@ internal fun GoalsScreen(
     onOpenEditor: (GoalEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    /** Shown as a pane under a section's own bar (Plan), over the floating section bar. */
+    embedded: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -101,15 +109,21 @@ internal fun GoalsScreen(
 
     Scaffold(
         modifier = modifier,
+        // Embedded under the host's bar, which already handles the system bars.
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
-            SecuroTopAppBar(
-                title = stringResource(R.string.feature_goals_ui_title),
-                onBack = onBack
-            )
+            if (!embedded) {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_goals_ui_title),
+                    onBack = onBack
+                )
+            }
         },
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite) {
                 SecuroExtendedFab(
+                    // Over the floating section bar when embedded in Plan.
+                    modifier = if (embedded) Modifier.floatingNavBarPadding() else Modifier,
                     onClick = { onOpenEditor(GoalEditorKey()) },
                     text = stringResource(R.string.feature_goals_ui_add),
                 )
@@ -170,7 +184,9 @@ internal fun GoalsScreen(
                                     start = side,
                                     top = dims.spacing.l,
                                     end = side,
-                                    bottom = dims.layout.fabClearance
+                                    // The last goal scrolls clear of the button (and the section bar).
+                                    bottom = dims.layout.fabClearance +
+                                        if (embedded) dims.layout.floatingNavBarClearance else 0.dp,
                                 ),
                                 horizontalArrangement = Arrangement.spacedBy(
                                     dims.listColumnGap(

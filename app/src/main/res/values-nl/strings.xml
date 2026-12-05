@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">Transacties</string>
     <string name="app_hub_budgets">Budgetten</string>
     <string name="app_hub_accounts">Rekeningen</string>
+    <string name="app_plan_more">Meer</string>
 </resources>

@@ -37,6 +37,8 @@ import com.usesecuro.core.designsystem.component.rememberFabScrollVisibility
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -72,10 +74,12 @@ internal fun BudgetsRoute(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     onNavigate: (NavKey) -> Unit = {},
+    embedded: Boolean = false,
     viewModel: BudgetsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BudgetsScreen(
+        embedded = embedded,
         uiState = uiState,
         onSelectMonth = viewModel::selectMonth,
         onRefresh = { viewModel.refresh(showProgress = true) },
@@ -105,6 +109,8 @@ internal fun BudgetsScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     menu: BudgetsMenuActions = BudgetsMenuActions(),
+    /** Shown as a pane under a section's own bar (Plan): no title bar of its own. */
+    embedded: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -125,13 +131,17 @@ internal fun BudgetsScreen(
     val fab = rememberFabScrollVisibility()
     Scaffold(
         modifier = modifier.nestedScroll(fab.connection),
+        // Embedded under the host's bar, which already handles the system bars.
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
-            SecuroTopAppBar(
-                title = stringResource(R.string.feature_budgets_ui_title),
-                onBack = onBack,
-                // A section's first screen shows the avatar; opened from a hub, the back arrow.
-                showProfile = onBack == null,
-            )
+            if (!embedded) {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_budgets_ui_title),
+                    onBack = onBack,
+                    // A section's first screen shows the avatar; opened from elsewhere, the back arrow.
+                    showProfile = onBack == null,
+                )
+            }
         },
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite) {

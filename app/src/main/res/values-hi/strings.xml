@@ -31,4 +31,5 @@
     <string name="app_nav_transactions">लेन-देन</string>
     <string name="app_hub_budgets">बजट</string>
     <string name="app_hub_accounts">खाते</string>
+    <string name="app_plan_more">और</string>
 </resources>
