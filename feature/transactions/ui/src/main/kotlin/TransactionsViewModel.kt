@@ -1,7 +1,5 @@
 package com.usesecuro.feature.transactions.ui
 
-import com.usesecuro.feature.transactions.repositoryapi.BulkResult
-import kotlinx.coroutines.flow.filter
 import com.usesecuro.core.common.time.MonthClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -48,7 +46,6 @@ internal class TransactionsViewModel @Inject constructor(
     groupsRepository: GroupsRepository,
     documentFiles: DocumentFiles,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
-    messages: TransactionMessages = TransactionMessages(),
     private val clock: MonthClock,
 ) : ViewModel() {
 
@@ -76,16 +73,6 @@ internal class TransactionsViewModel @Inject constructor(
     /** Multi-select and the bulk actions (category, tags, group, transfer link, delete). */
     private val selection =
         TransactionSelection(repository, viewModelScope, documentFiles, accountsRepository)
-
-    init {
-        // A transaction deleted from its form: the list says so, like a bulk delete.
-        viewModelScope.launch {
-            messages.deleted.filter { it }.collect {
-                messages.consumeDeleted()
-                selection.show(BulkOutcome(BulkAction.DELETE, BulkResult(changed = 1)))
-            }
-        }
-    }
 
     private val options = combine(
         accountsRepository.observeAccounts(),

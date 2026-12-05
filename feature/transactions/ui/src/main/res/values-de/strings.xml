@@ -91,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Aus Berichten ausschließen</string>
     <string name="feature_transactions_ui_exclude_body">Zählt für Salden, aber nicht für Einnahmen- und Ausgabenberichte.</string>
     <string name="feature_transactions_ui_delete">Löschen</string>
-    <string name="feature_transactions_ui_delete_title">Buchung löschen?</string>
-    <string name="feature_transactions_ui_delete_body">Diese Buchung und ihre Anhänge werden gelöscht.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Beide Seiten dieser Umbuchung werden gelöscht.</string>
     <string name="feature_transactions_ui_notice_shared">Von einem anderen Mitglied einer Gruppe geteilt: nur ansehen möglich.</string>
     <string name="feature_transactions_ui_notice_synced">Von der Bank synchronisierte Buchung: nur Kategorie, Notizen und Markierungen lassen sich ändern.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Von der Bank synchronisierte Buchung: Betrag, Datum und Konto kommen von deiner Bank. Du kannst sie umbenennen; der Text der Bank bleibt erhalten.</string>
@@ -452,4 +449,7 @@
     <string name="feature_transactions_ui_caught_up_title">Alles erledigt!</string>
     <string name="feature_transactions_ui_caught_up_body">Nichts zu prüfen</string>
     <string name="feature_transactions_ui_show_all">Alle anzeigen</string>
+    <string name="feature_transactions_ui_deleted_undo">Buchung gelöscht</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Umbuchung gelöscht</string>
+    <string name="feature_transactions_ui_undo">Rückgängig</string>
 </resources>

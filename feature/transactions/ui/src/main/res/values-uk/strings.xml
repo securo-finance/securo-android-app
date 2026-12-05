@@ -93,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Виключити зі звітів</string>
     <string name="feature_transactions_ui_exclude_body">Враховується в балансах, але не у звітах про доходи та витрати.</string>
     <string name="feature_transactions_ui_delete">Видалити</string>
-    <string name="feature_transactions_ui_delete_title">Видалити операцію?</string>
-    <string name="feature_transactions_ui_delete_body">Цю операцію та її вкладення буде видалено.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Обидві сторони цього переказу буде видалено.</string>
     <string name="feature_transactions_ui_notice_shared">Поділився інший учасник групи: можна лише переглядати.</string>
     <string name="feature_transactions_ui_notice_synced">Операція, синхронізована з банком: змінювати можна лише категорію, нотатки та позначки.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Операція, синхронізована з банком: сума, дата й рахунок надходять із вашого банку. Її можна перейменувати; текст банку зберігається.</string>
@@ -484,4 +481,7 @@
     <string name="feature_transactions_ui_caught_up_title">Усе гаразд!</string>
     <string name="feature_transactions_ui_caught_up_body">Нічого перевіряти</string>
     <string name="feature_transactions_ui_show_all">Показати всі</string>
+    <string name="feature_transactions_ui_deleted_undo">Операцію видалено</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Переказ видалено</string>
+    <string name="feature_transactions_ui_undo">Скасувати</string>
 </resources>

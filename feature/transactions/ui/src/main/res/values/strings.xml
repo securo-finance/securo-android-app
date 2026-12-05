@@ -97,9 +97,6 @@
     <string name="feature_transactions_ui_exclude">Exclude from reports</string>
     <string name="feature_transactions_ui_exclude_body">Counts in balances but not in income and expense reports.</string>
     <string name="feature_transactions_ui_delete">Delete</string>
-    <string name="feature_transactions_ui_delete_title">Delete transaction?</string>
-    <string name="feature_transactions_ui_delete_body">This transaction and its attachments will be deleted.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Both sides of this transfer will be deleted.</string>
     <string name="feature_transactions_ui_notice_shared">Shared by another member of a group: it can only be viewed.</string>
     <string name="feature_transactions_ui_notice_synced">Bank-synced transaction: only category, notes and flags can be changed.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Bank-synced transaction: the amount, date and account come from your bank. You can rename it; the bank\'s text is kept.</string>
@@ -462,4 +459,7 @@
     <string name="feature_transactions_ui_caught_up_title">All caught up!</string>
     <string name="feature_transactions_ui_caught_up_body">Nothing left to review</string>
     <string name="feature_transactions_ui_show_all">Show all</string>
+    <string name="feature_transactions_ui_deleted_undo">Transaction deleted</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Transfer deleted</string>
+    <string name="feature_transactions_ui_undo">Undo</string>
 </resources>

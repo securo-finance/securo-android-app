@@ -91,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Uitsluiten van rapporten</string>
     <string name="feature_transactions_ui_exclude_body">Telt mee in saldi, maar niet in rapporten over inkomsten en uitgaven.</string>
     <string name="feature_transactions_ui_delete">Verwijderen</string>
-    <string name="feature_transactions_ui_delete_title">Transactie verwijderen?</string>
-    <string name="feature_transactions_ui_delete_body">Deze transactie en de bijlagen worden verwijderd.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Beide kanten van deze overboeking worden verwijderd.</string>
     <string name="feature_transactions_ui_notice_shared">Gedeeld door een ander groepslid: je kunt hem alleen bekijken.</string>
     <string name="feature_transactions_ui_notice_synced">Transactie uit banksynchronisatie: alleen categorie, notities en markeringen kunnen worden gewijzigd.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transactie uit banksynchronisatie: bedrag, datum en rekening komen van je bank. Je kunt hem hernoemen; de tekst van de bank blijft bewaard.</string>
@@ -452,4 +449,7 @@
     <string name="feature_transactions_ui_caught_up_title">Alles in orde!</string>
     <string name="feature_transactions_ui_caught_up_body">Niets om te controleren</string>
     <string name="feature_transactions_ui_show_all">Alles tonen</string>
+    <string name="feature_transactions_ui_deleted_undo">Transactie verwijderd</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Overboeking verwijderd</string>
+    <string name="feature_transactions_ui_undo">Ongedaan maken</string>
 </resources>

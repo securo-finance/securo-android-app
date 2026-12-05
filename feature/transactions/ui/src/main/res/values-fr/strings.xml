@@ -92,9 +92,6 @@
     <string name="feature_transactions_ui_exclude">Exclure des rapports</string>
     <string name="feature_transactions_ui_exclude_body">Compte dans les soldes mais pas dans les rapports de revenus et dépenses.</string>
     <string name="feature_transactions_ui_delete">Supprimer</string>
-    <string name="feature_transactions_ui_delete_title">Supprimer l\'opération ?</string>
-    <string name="feature_transactions_ui_delete_body">Cette opération et ses pièces jointes seront supprimées.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Les deux côtés de ce virement seront supprimés.</string>
     <string name="feature_transactions_ui_notice_shared">Partagée par un autre membre d\'un groupe : elle est en lecture seule.</string>
     <string name="feature_transactions_ui_notice_synced">Opération synchronisée depuis la banque : seuls la catégorie, les notes et les options peuvent être modifiés.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Opération synchronisée depuis la banque : le montant, la date et le compte viennent de votre banque. Vous pouvez la renommer ; le texte de la banque est conservé.</string>
@@ -468,4 +465,7 @@
     <string name="feature_transactions_ui_caught_up_title">Tout est à jour !</string>
     <string name="feature_transactions_ui_caught_up_body">Rien à vérifier</string>
     <string name="feature_transactions_ui_show_all">Tout afficher</string>
+    <string name="feature_transactions_ui_deleted_undo">Opération supprimée</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Virement supprimé</string>
+    <string name="feature_transactions_ui_undo">Annuler</string>
 </resources>

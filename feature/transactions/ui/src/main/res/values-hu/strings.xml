@@ -91,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Kizárás a jelentésekből</string>
     <string name="feature_transactions_ui_exclude_body">Az egyenlegekbe beleszámít, a bevételi és kiadási jelentésekbe nem.</string>
     <string name="feature_transactions_ui_delete">Törlés</string>
-    <string name="feature_transactions_ui_delete_title">Törlöd a tranzakciót?</string>
-    <string name="feature_transactions_ui_delete_body">Ez a tranzakció és a mellékletei törlődnek.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Az átvezetés mindkét oldala törlődik.</string>
     <string name="feature_transactions_ui_notice_shared">Egy csoport másik tagja osztotta meg: csak megtekinthető.</string>
     <string name="feature_transactions_ui_notice_synced">Bankból szinkronizált tranzakció: csak a kategória, a megjegyzések és a jelölők módosíthatók.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Bankból szinkronizált tranzakció: az összeg, a dátum és a számla a bankodtól származik. Átnevezheted; a bank szövege megmarad.</string>
@@ -452,4 +449,7 @@
     <string name="feature_transactions_ui_caught_up_title">Minden rendben!</string>
     <string name="feature_transactions_ui_caught_up_body">Nincs mit átnézni</string>
     <string name="feature_transactions_ui_show_all">Összes megjelenítése</string>
+    <string name="feature_transactions_ui_deleted_undo">Tranzakció törölve</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Átvezetés törölve</string>
+    <string name="feature_transactions_ui_undo">Visszavonás</string>
 </resources>

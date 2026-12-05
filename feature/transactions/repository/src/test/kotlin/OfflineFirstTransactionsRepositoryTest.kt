@@ -662,6 +662,31 @@ class OfflineFirstTransactionsRepositoryTest {
     }
 
     @Test
+    fun aHeldTransferIsHiddenUntilUndoneAndDeletedOnlyWhenCommitted() = runTest {
+        securo.add(Row("d", "wallet", "20.00", "2026-09-04", type = "debit", pairId = "p1"))
+        securo.add(Row("c", "bank", "20.00", "2026-09-04", type = "credit", pairId = "p1"))
+        securo.add(Row("m", "wallet", "10.00", "2026-09-05"))
+        repository.refresh(september)
+
+        repository.holdForDelete("d")
+        // Both sides go from the lists at once; nothing changed on the device or in Securo.
+        assertEquals(listOf("m"), repository.observeMonth(september).first().map { it.id })
+        assertEquals(SyncState.SYNCED, dao.get("d")!!.syncState)
+
+        repository.releaseHeld("d")
+        assertEquals(3, repository.observeMonth(september).first().size)
+
+        repository.holdForDelete("d")
+        repository.deleteHeld("d")
+        assertEquals(listOf("m"), repository.observeMonth(september).first().map { it.id })
+        repository.refresh(september)
+        assertEquals(listOf("m"), securo.rows.map { it.id })
+        // Released after the delete, it can't come back.
+        repository.releaseHeld("d")
+        assertEquals(listOf("m"), repository.observeMonth(september).first().map { it.id })
+    }
+
+    @Test
     fun bulkCategorySkipsSharedRowsTransfersAndFeesAndSyncsTheRestAsEdits() = runTest {
         categories.categories.value += category("fees", "Taxes & Fees")
         securo.add(Row("m", "wallet", "10.00", "2026-09-02", categoryId = "food"))

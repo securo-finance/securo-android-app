@@ -93,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Wyklucz z raportów</string>
     <string name="feature_transactions_ui_exclude_body">Liczy się do sald, ale nie do raportów przychodów i wydatków.</string>
     <string name="feature_transactions_ui_delete">Usuń</string>
-    <string name="feature_transactions_ui_delete_title">Usunąć transakcję?</string>
-    <string name="feature_transactions_ui_delete_body">Ta transakcja i jej załączniki zostaną usunięte.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Obie strony tego przelewu zostaną usunięte.</string>
     <string name="feature_transactions_ui_notice_shared">Udostępniona przez innego członka grupy: można ją tylko przeglądać.</string>
     <string name="feature_transactions_ui_notice_synced">Transakcja z synchronizacji z bankiem: można zmienić tylko kategorię, notatki i flagi.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transakcja z synchronizacji z bankiem: kwota, data i konto pochodzą z banku. Możesz zmienić jej nazwę; tekst z banku zostanie zachowany.</string>
@@ -484,4 +481,7 @@
     <string name="feature_transactions_ui_caught_up_title">Wszystko ogarnięte!</string>
     <string name="feature_transactions_ui_caught_up_body">Nic do przejrzenia</string>
     <string name="feature_transactions_ui_show_all">Pokaż wszystkie</string>
+    <string name="feature_transactions_ui_deleted_undo">Transakcja usunięta</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Przelew usunięty</string>
+    <string name="feature_transactions_ui_undo">Cofnij</string>
 </resources>

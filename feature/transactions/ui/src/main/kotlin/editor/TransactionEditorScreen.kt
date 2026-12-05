@@ -262,9 +262,9 @@ internal fun TransactionEditorScreen(
     /** The collections the saved transaction's account is in (Securo 0.24 shows them above the description). */
     accountCollections: List<CollectionTag> = emptyList(),
 ) {
-    // A series asks which installments to change first; a delete always asks to confirm.
+    // A series asks which installments to change first. One transaction is deleted at once: the
+    // snackbar that follows offers Undo, which a confirmation can't after a slip.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
-    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmDuplicate by rememberSaveable { mutableStateOf(false) }
     var makingRecurring by rememberSaveable { mutableStateOf(false) }
     val save =
@@ -327,7 +327,7 @@ internal fun TransactionEditorScreen(
                     onFormChange = onFormChange,
                     onDelete = {
                         if (uiState.isSeries) askScopeFor =
-                            PendingAction.DELETE else confirmDelete = true
+                            PendingAction.DELETE else onDelete(SeriesScope.THIS)
                     },
                     onDiscard = onDiscard,
                     save = save,
@@ -376,22 +376,6 @@ internal fun TransactionEditorScreen(
                 onMakeRecurring(frequency, endDate)
             },
             onDismiss = { makingRecurring = false },
-        )
-    }
-    if (confirmDelete) {
-        SecuroAlertDialog(
-            title = stringResource(R.string.feature_transactions_ui_delete_title),
-            confirmText = stringResource(R.string.feature_transactions_ui_delete),
-            onConfirm = {
-                confirmDelete = false
-                onDelete(SeriesScope.THIS)
-            },
-            onDismiss = { confirmDelete = false },
-            text = stringResource(
-                if (uiState.isTransfer) R.string.feature_transactions_ui_delete_transfer_body else R.string.feature_transactions_ui_delete_body,
-            ),
-            dismissText = stringResource(R.string.feature_transactions_ui_cancel),
-            destructive = true,
         )
     }
 }

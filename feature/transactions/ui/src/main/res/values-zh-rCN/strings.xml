@@ -90,9 +90,6 @@
     <string name="feature_transactions_ui_exclude">不计入报表</string>
     <string name="feature_transactions_ui_exclude_body">计入余额，但不计入收支报表。</string>
     <string name="feature_transactions_ui_delete">删除</string>
-    <string name="feature_transactions_ui_delete_title">删除交易？</string>
-    <string name="feature_transactions_ui_delete_body">这笔交易及其附件将被删除。</string>
-    <string name="feature_transactions_ui_delete_transfer_body">此转账的两侧都将被删除。</string>
     <string name="feature_transactions_ui_notice_shared">由分账群组的其他成员共享：仅可查看。</string>
     <string name="feature_transactions_ui_notice_synced">银行同步的交易：仅可修改分类、备注和标记。</string>
     <string name="feature_transactions_ui_notice_synced_rename">银行同步的交易：金额、日期和账户来自你的银行。你可以重命名它，银行原始文本会被保留。</string>
@@ -436,4 +433,7 @@
     <string name="feature_transactions_ui_caught_up_title">全部处理完毕!</string>
     <string name="feature_transactions_ui_caught_up_body">没有需要审核的交易</string>
     <string name="feature_transactions_ui_show_all">显示全部</string>
+    <string name="feature_transactions_ui_deleted_undo">已删除交易</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">已删除转账</string>
+    <string name="feature_transactions_ui_undo">撤销</string>
 </resources>
