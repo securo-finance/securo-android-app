@@ -68,13 +68,15 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
             flaggedOnly = true,
         )
     }
-    // A new transaction's form grows out of the "add" button that opened it.
+    // A new transaction's form grows out of the "add" button that opened it, and a saved
+    // transaction's form out of its row in the list.
     entry<TransactionEditorKey>(
         metadata = { key ->
-            if (key.transactionId == null && key.duplicateOf == null) {
-                ContainerTransform.target(ContainerTransform.NEW_TRANSACTION)
-            } else {
-                emptyMap()
+            val id = key.transactionId
+            when {
+                key.duplicateOf != null -> emptyMap()
+                id == null -> ContainerTransform.target(ContainerTransform.NEW_TRANSACTION)
+                else -> ContainerTransform.target(ContainerTransform.transaction(id))
             }
         },
     ) { key ->
