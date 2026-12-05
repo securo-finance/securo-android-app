@@ -75,7 +75,6 @@ fun DashboardBundleDto.toSnapshot(fetchedAtEpochMillis: Long): DashboardSnapshot
             }
             .sortedBy { it.date },
         fetchedAtEpochMillis = fetchedAtEpochMillis,
-        layout = layout?.map { it.id },
     )
 }
 

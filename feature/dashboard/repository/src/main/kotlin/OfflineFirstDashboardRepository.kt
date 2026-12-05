@@ -10,12 +10,10 @@ import com.usesecuro.feature.dashboard.data.mapper.toSnapshot
 import com.usesecuro.feature.dashboard.data.remote.DashboardBundleDto
 import com.usesecuro.feature.dashboard.data.remote.DashboardFetch
 import com.usesecuro.feature.dashboard.data.remote.DashboardRemoteDataSource
-import com.usesecuro.feature.dashboard.data.remote.LayoutItemDto
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardRepository
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.SerializationException
@@ -63,12 +61,10 @@ internal class OfflineFirstDashboardRepository @Inject constructor(
         when (val result = remote.fetch(month)) {
             is DashboardFetch.Failure -> result.error
             is DashboardFetch.Success -> {
-                // The arrangement couldn't be read this time: the one saved with this month stays.
-                val bundle = if (result.layoutKnown) result.bundle else result.bundle.copy(layout = savedLayout(month))
                 dao.upsert(
                     DashboardCacheEntity(
                         month = month.toString(),
-                        json = json.encodeToString(DashboardBundleDto.serializer(), bundle),
+                        json = json.encodeToString(DashboardBundleDto.serializer(), result.bundle),
                         fetchedAtEpochMillis = clock.nowMillis(),
                     ),
                 )
@@ -77,17 +73,6 @@ internal class OfflineFirstDashboardRepository @Inject constructor(
             }
         }
     }
-
-    private suspend fun savedLayout(month: LocalDate): List<LayoutItemDto>? =
-        dao.observe(month.toString()).first()?.let { entry ->
-            try {
-                json.decodeFromString(DashboardBundleDto.serializer(), entry.json).layout
-            } catch (_: SerializationException) {
-                null
-            } catch (_: IllegalArgumentException) {
-                null
-            }
-        }
 
     override suspend fun sync(): Boolean {
         if (sessionManager.state.value != SessionState.SignedIn) return true

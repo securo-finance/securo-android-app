@@ -108,24 +108,6 @@ class DashboardUiTest {
     }
 
     @Test
-    fun homeFollowsTheWebArrangementAndStillLeavesOutCardsWithNothingToSay() {
-        val presentation = snapshot().toPresentation()
-            .copy(layout = listOf("balance-flow", "uncategorized", "overview", "spending-by-category"))
-
-        // Nothing uncategorized or flagged and no budgets: those stay out even though they're placed.
-        assertEquals(
-            listOf(
-                DashBoardItemsKeys.UPDATED,
-                DashBoardItemsKeys.TREND,
-                DashBoardItemsKeys.SUMMARY,
-                DashBoardItemsKeys.SHORTCUTS,
-                DashBoardItemsKeys.CATEGORIES,
-            ),
-            dashboardCards(presentation, budgets = null),
-        )
-    }
-
-    @Test
     fun theSummaryLeadsThenShortcutsThenWhatNeedsAttentionThenSpending() {
         val all =
             dashboardCards(snapshot(uncategorized = 2).toPresentation(), budgets = budgetSummary())
