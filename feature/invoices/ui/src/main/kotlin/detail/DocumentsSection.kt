@@ -55,6 +55,7 @@ import com.usesecuro.core.ui.file.fileProblemText
 import com.usesecuro.core.ui.form.DatePickerField
 import com.usesecuro.core.ui.form.rememberAutoFocus
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.feature.invoices.repositoryapi.AttachmentDetails
 import com.usesecuro.feature.invoices.repositoryapi.InvoiceAttachment
 import com.usesecuro.feature.invoices.repositoryapi.InvoiceAttachmentKind
@@ -313,7 +314,7 @@ private fun DocumentActionsSheet(
 ) {
     SecuroBottomSheet(onDismiss = onDismiss, modifier = modifier) {
         SheetTitle(displayName(attachment))
-        Column(Modifier.padding(bottom = MaterialTheme.dims.spacing.l)) {
+        SheetItems {
             SheetAction(
                 Icons.Rounded.Visibility,
                 stringResource(R.string.feature_invoices_ui_document_show),

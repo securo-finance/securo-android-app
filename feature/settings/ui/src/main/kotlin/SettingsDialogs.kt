@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toKotlinLocalDate
@@ -39,6 +38,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.usesecuro.core.common.account.AccountRules
 import com.usesecuro.core.ui.form.PasswordVisibilityButton
 import com.usesecuro.core.ui.form.rememberAutoFocus
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.sheet.SheetTitle
 
 /** A single choice in a bottom sheet, like the app's other pickers; choosing closes it. */
@@ -57,9 +57,7 @@ internal fun <T> ChoiceSheet(
     // Full height only: dragged open from half height, Material 3 (1.5 alpha) stopped taking taps.
     SecuroBottomSheet(onDismiss = onDismiss, expandedOnly = true) {
         SheetTitle(title, supportingText = description)
-        Column(
-            Modifier.selectableGroup().navigationBarsPadding().padding(bottom = dims.spacing.l)
-        ) {
+        SheetItems(Modifier.selectableGroup().navigationBarsPadding()) {
             options.forEach { (value, label) ->
                 SheetChoice(
                     label,

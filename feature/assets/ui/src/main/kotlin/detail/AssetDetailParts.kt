@@ -26,6 +26,7 @@ import com.usesecuro.core.charts.common.component.ShapeComponent
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
 import com.usesecuro.core.common.unit.RATIO_SCALE
 import androidx.compose.foundation.layout.Arrangement
@@ -615,7 +616,7 @@ internal fun MoveSheet(
     // A list of wallets: full height only (see SecuroBottomSheet).
     SecuroBottomSheet(onDismiss = onDismiss, expandedOnly = true) {
         SheetTitle(stringResource(R.string.feature_assets_ui_move))
-        Column(Modifier.selectableGroup().padding(bottom = dims.spacing.l)) {
+        SheetItems(Modifier.selectableGroup()) {
             (listOf<Pair<String?, String>>(null to stringResource(R.string.feature_assets_ui_no_wallet)) + wallets).forEach { (id, name) ->
                 SheetChoice(name, selected = id == selected, onClick = { onPick(id) })
             }

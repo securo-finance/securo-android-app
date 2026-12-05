@@ -5,6 +5,7 @@ import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.ui.file.pickProblemText
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import androidx.compose.foundation.layout.ColumnScope
 import com.usesecuro.core.common.unit.BYTES_PER_MB
@@ -448,7 +449,7 @@ private fun ActionsSheet(
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss, expandedOnly = true) {
         SheetTitle(attachment.filename)
-        Column(Modifier.navigationBarsPadding().padding(bottom = dims.spacing.l)) {
+        SheetItems(Modifier.navigationBarsPadding()) {
             if (attachment.isImage || attachment.isPdf) SheetAction(
                 Icons.Rounded.Visibility,
                 stringResource(R.string.feature_transactions_ui_attachments_preview),

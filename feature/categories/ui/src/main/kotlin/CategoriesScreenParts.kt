@@ -6,6 +6,7 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.designsystem.theme.BadgeSky
 import androidx.compose.foundation.clickable
@@ -201,7 +202,7 @@ internal fun GroupActionsSheet(
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(group.name)
-        Column(Modifier.padding(bottom = dims.spacing.l)) {
+        SheetItems {
             SheetAction(
                 Icons.Rounded.Add,
                 stringResource(R.string.feature_categories_ui_add_to_group),

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -77,7 +79,9 @@ fun SheetTitle(
 
 /**
  * A sheet's body that isn't a list (filter chips, a small form): the side margin, room at the
- * bottom, and spacing.m between its parts, like a form.
+ * bottom, and spacing.m between its parts, like a form. It scrolls when it's taller than the sheet
+ * can open (landscape, a small phone, the keyboard up): a sheet stops at the screen's height, and
+ * whatever didn't fit was cut off with no way to reach it.
  */
 @Composable
 fun SheetBody(
@@ -88,9 +92,29 @@ fun SheetBody(
     Column(
         modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = dims.spacing.xl)
             .padding(bottom = dims.spacing.xl),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        content = content,
+    )
+}
+
+/**
+ * The rows of a menu or single-choice sheet ([SheetAction]s, [SheetChoice]s): room at the bottom,
+ * and scrolling when there are more than the sheet can show (see [SheetBody]). A long list, or one
+ * with a search, is a `LazyColumn` instead.
+ */
+@Composable
+fun SheetItems(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = MaterialTheme.dims.spacing.l),
         content = content,
     )
 }

@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -73,7 +75,9 @@ internal fun GoalIconField(
         SecuroBottomSheet(onDismiss = { open = false }) {
             SheetTitle(stringResource(R.string.feature_goals_ui_icon))
             Column(
-                Modifier.padding(horizontal = dims.spacing.xl).padding(bottom = dims.spacing.xl)
+                // Scrolls when the icons don't fit (landscape): the rest was cut off.
+                Modifier.verticalScroll(rememberScrollState())
+                    .padding(horizontal = dims.spacing.xl).padding(bottom = dims.spacing.xl)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
             ) {
