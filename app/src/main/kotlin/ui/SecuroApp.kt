@@ -19,6 +19,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import com.usesecuro.core.designsystem.theme.ScreenMotion
+import com.usesecuro.core.designsystem.theme.SectionMotion
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -37,7 +39,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -250,22 +251,28 @@ private fun MainSections(
     val screens: @Composable (Modifier) -> Unit = { screensModifier ->
         Column(screensModifier) {
             if (banner != null) OfflineBanner(banner)
-            // Each section keeps its own stack; switching shows the other stack at once.
-            key(sectionIndex) {
+            // Each section keeps its own stack; switching fades through to the other stack (sections
+            // are siblings, so nothing slides). Each side keeps its own section's decorators.
+            AnimatedContent(
+                targetState = sectionIndex,
+                transitionSpec = { SectionMotion.transition() },
+                label = "section",
+                // The banner already sits below the status bar; without this the screens' own
+                // top bars would inset for it again, leaving a gap under the banner.
+                modifier = Modifier.weight(1f)
+                    .then(if (banner != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
+            ) { index ->
                 AppNavDisplay(
-                    stack,
+                    stacks[index],
                     entryInstallers,
                     openSection = openSection,
                     decorators = listOf(
-                        stateDecorators[sectionIndex],
-                        viewModelDecorators[sectionIndex],
+                        stateDecorators[index],
+                        viewModelDecorators[index],
                         retention,
                         entered
                     ),
-                    // The banner already sits below the status bar; without this the screens' own
-                    // top bars would inset for it again, leaving a gap under the banner.
-                    modifier = Modifier.weight(1f)
-                        .then(if (banner != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }

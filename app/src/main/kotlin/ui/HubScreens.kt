@@ -1,7 +1,6 @@
 package com.usesecuro.securoapp.ui
 
-import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
-import androidx.compose.animation.core.tween
+import com.usesecuro.core.ui.transition.selectionFade
 import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
@@ -299,7 +298,7 @@ internal fun TransactionsSectionScreen(
             val bar = selectionBar
             Crossfade(
                 targetState = selecting && bar != null,
-                animationSpec = tween(SELECTION_TRANSITION_MILLIS),
+                animationSpec = selectionFade,
                 label = "transactionsTopBar",
             ) { showSelection ->
                 if (showSelection && bar != null) bar() else SecuroTopAppBar(

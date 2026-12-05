@@ -2,12 +2,6 @@ package com.usesecuro.securoapp.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation3.runtime.NavKey
-import com.usesecuro.core.designsystem.theme.ListMotion
+import com.usesecuro.core.designsystem.theme.SectionMotion
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -95,7 +89,8 @@ internal fun PlanSectionScreen(
             if (offered.size > 1) PlanSwitch(offered, selected, onSelect = { chosen = it })
             AnimatedContent(
                 targetState = selected,
-                transitionSpec = { fadeThrough() },
+                // Panes are siblings too: the same fade through as switching sections.
+                transitionSpec = { SectionMotion.transition() },
                 contentAlignment = Alignment.TopCenter,
                 label = "planPane",
                 modifier = Modifier.weight(1f),
@@ -170,21 +165,3 @@ private fun DefaultPlanPane(pane: PlanPane, navigate: (NavKey) -> Unit) {
         PlanPane.MORE -> HubList(PlanMoreGroups, navigate)
     }
 }
-
-/**
- * Material's fade through, for siblings that aren't a sequence: the old pane fades out quickly, the
- * new one fades in while growing slightly into place. Springs from the standard motion scheme;
- * "Remove animations" turns it into a cut.
- */
-private fun fadeThrough(): ContentTransform =
-    (fadeIn(ListMotion.fadeIn) + scaleIn(spring(SPATIAL_DAMPING, SPATIAL_DEFAULT_STIFFNESS), FADE_THROUGH_SCALE))
-        .togetherWith(fadeOut(spring(EFFECTS_DAMPING, EFFECTS_FAST_STIFFNESS)))
-
-/** Where the incoming pane starts growing from (Material's fade through uses 92%). */
-private const val FADE_THROUGH_SCALE = 0.92f
-
-// Material 3 standard motion scheme (androidx StandardMotionTokens).
-private const val SPATIAL_DAMPING = 0.9f
-private const val SPATIAL_DEFAULT_STIFFNESS = 700f
-private const val EFFECTS_DAMPING = 1f
-private const val EFFECTS_FAST_STIFFNESS = 3800f

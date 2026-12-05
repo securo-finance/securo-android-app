@@ -9,8 +9,7 @@ import androidx.compose.ui.state.ToggleableState
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
-import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
-import androidx.compose.animation.core.tween
+import com.usesecuro.core.ui.transition.selectionFade
 import androidx.compose.animation.Crossfade
 import com.usesecuro.core.ui.transition.selectionExit
 import com.usesecuro.core.ui.transition.selectionEnter
@@ -244,7 +243,7 @@ internal fun TransactionsScreen(
                 // place, so nothing below moves.
                 showTopBar -> Crossfade(
                     targetState = selecting,
-                    animationSpec = tween(SELECTION_TRANSITION_MILLIS),
+                    animationSpec = selectionFade,
                     label = "transactionsTopBar",
                 ) { showSelection ->
                     if (showSelection) {
