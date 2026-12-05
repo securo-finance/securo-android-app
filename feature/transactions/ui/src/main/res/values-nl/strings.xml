@@ -449,4 +449,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Heeft terugbetalingen</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Is een terugbetaling</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Niet gekoppeld</string>
+    <string name="feature_transactions_ui_caught_up_title">Alles in orde!</string>
+    <string name="feature_transactions_ui_caught_up_body">Niets om te controleren</string>
+    <string name="feature_transactions_ui_show_all">Alles tonen</string>
 </resources>

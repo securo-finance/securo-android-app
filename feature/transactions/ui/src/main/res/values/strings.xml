@@ -459,4 +459,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Has reimbursements</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Is a reimbursement</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Not linked</string>
+    <string name="feature_transactions_ui_caught_up_title">All caught up!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nothing left to review</string>
+    <string name="feature_transactions_ui_show_all">Show all</string>
 </resources>

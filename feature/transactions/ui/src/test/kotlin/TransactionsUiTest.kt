@@ -89,6 +89,16 @@ class TransactionsUiTest {
     // --- Presentation ---
 
     @Test
+    fun onlyTheUnreviewedFilterCountsAsTheTriage() {
+        assertTrue(TransactionFilters(unreadOnly = true).isOnlyUnreviewed)
+        // With anything else on, an empty list may just be the other filters hiding rows.
+        assertFalse(TransactionFilters(unreadOnly = true, query = "rent").isOnlyUnreviewed)
+        assertFalse(TransactionFilters(unreadOnly = true, accountId = "bank").isOnlyUnreviewed)
+        assertFalse(TransactionFilters(unreadOnly = true, flaggedOnly = true).isOnlyUnreviewed)
+        assertFalse(TransactionFilters().isOnlyUnreviewed)
+    }
+
+    @Test
     fun transfersShowOnceFromTheFilteredAccountsSide() {
         assertEquals(
             listOf("out"),

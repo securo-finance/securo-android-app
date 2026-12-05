@@ -481,4 +481,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Má náhrady</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Je náhradou</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Neprepojené</string>
+    <string name="feature_transactions_ui_caught_up_title">Všetko hotové!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nič na kontrolu</string>
+    <string name="feature_transactions_ui_show_all">Zobraziť všetky</string>
 </resources>

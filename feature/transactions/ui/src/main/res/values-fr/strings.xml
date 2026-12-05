@@ -465,4 +465,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">A des remboursements</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Est un remboursement</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Non liées</string>
+    <string name="feature_transactions_ui_caught_up_title">Tout est à jour !</string>
+    <string name="feature_transactions_ui_caught_up_body">Rien à vérifier</string>
+    <string name="feature_transactions_ui_show_all">Tout afficher</string>
 </resources>

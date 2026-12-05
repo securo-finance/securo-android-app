@@ -449,4 +449,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">प्रतिपूर्ति वाले</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">स्वयं प्रतिपूर्ति</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">जुड़े नहीं</string>
+    <string name="feature_transactions_ui_caught_up_title">सब हो गया!</string>
+    <string name="feature_transactions_ui_caught_up_body">समीक्षा के लिए कुछ नहीं</string>
+    <string name="feature_transactions_ui_show_all">सभी दिखाएं</string>
 </resources>

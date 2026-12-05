@@ -471,4 +471,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">יש לה החזרים</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">היא החזר</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">לא מקושרות</string>
+    <string name="feature_transactions_ui_caught_up_title">הכול מעודכן!</string>
+    <string name="feature_transactions_ui_caught_up_body">אין מה לבדוק</string>
+    <string name="feature_transactions_ui_show_all">הצג הכל</string>
 </resources>

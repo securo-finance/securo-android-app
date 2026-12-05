@@ -481,4 +481,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Есть возмещения</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Является возмещением</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Не связаны</string>
+    <string name="feature_transactions_ui_caught_up_title">Всё в порядке!</string>
+    <string name="feature_transactions_ui_caught_up_body">Нечего проверять</string>
+    <string name="feature_transactions_ui_show_all">Показать все</string>
 </resources>

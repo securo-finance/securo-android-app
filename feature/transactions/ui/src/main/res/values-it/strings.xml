@@ -465,4 +465,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Ha rimborsi</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">È un rimborso</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Non collegate</string>
+    <string name="feature_transactions_ui_caught_up_title">Tutto in ordine!</string>
+    <string name="feature_transactions_ui_caught_up_body">Niente da rivedere</string>
+    <string name="feature_transactions_ui_show_all">Mostra tutte</string>
 </resources>
