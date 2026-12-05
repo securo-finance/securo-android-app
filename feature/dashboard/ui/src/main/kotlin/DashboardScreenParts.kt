@@ -6,7 +6,6 @@ import com.usesecuro.core.designsystem.theme.contentWidth
 import kotlinx.datetime.minus
 import kotlinx.datetime.DatePeriod
 import androidx.compose.ui.unit.Dp
-import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.ErrorState
 import com.usesecuro.core.ui.time.UpdatedAgo
@@ -50,7 +49,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
@@ -122,7 +120,7 @@ internal fun MonthContent(
                     }
 
                     else -> item(key = DashboardScreenPartsItem.LOADING.key) {
-                        ShimmerCards(heights = dashboardCardHeights())
+                        HomeSkeleton()
                     }
                 }
             }
@@ -170,12 +168,6 @@ private fun DashboardColumns(
     }
 }
 
-/** The shape of a month's cards (summary, spending, income and expenses): the Dashboard's loading state. */
-@Composable
-@ReadOnlyComposable
-internal fun dashboardCardHeights(): List<Dp> =
-    MaterialTheme.dims.skeleton.let { listOf(it.chartTall, it.chartLarge, it.cardCompact) }
-
 /** A month's cards while pages slide, shimmering; cheap to draw (the sweep only redraws). */
 @Composable
 internal fun MonthPlaceholder() {
@@ -184,10 +176,9 @@ internal fun MonthPlaceholder() {
         if (maxWidth >= dims.layout.twoColumnMinWidth) {
             DashboardColumnsPlaceholder(sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l))
         } else {
-            ShimmerCards(
+            HomeSkeleton(
                 Modifier.fillMaxSize()
-                    .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l),
-                heights = dashboardCardHeights()
+                    .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l)
             )
         }
     }
