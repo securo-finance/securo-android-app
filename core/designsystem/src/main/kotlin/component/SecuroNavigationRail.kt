@@ -16,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -63,13 +62,18 @@ fun SecuroNavigationRail(
                             badge = {
                                 item.badge?.takeIf { it > 0 }?.let { Badge { Text(it.toString()) } }
                             },
-                        ) { Icon(painterResource(item.icon), contentDescription = null) }
+                        ) {
+                            Icon(
+                                painterResource(if (index == selectedIndex) item.selectedIcon else item.icon),
+                                contentDescription = null,
+                            )
+                        }
                     },
                     label = { Text(item.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     colors = NavigationRailItemDefaults.colors(
                         selectedIconColor = MaterialTheme.colorScheme.primary,
                         selectedTextColor = MaterialTheme.colorScheme.primary,
-                        indicatorColor = Color.Transparent,
+                        indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = NAV_INDICATOR_ALPHA),
                         unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),

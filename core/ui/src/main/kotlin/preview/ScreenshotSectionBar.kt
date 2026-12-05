@@ -16,11 +16,11 @@ import com.usesecuro.core.designsystem.theme.dims
  * the English ones (screenshots render in US English), sample data like a preview's; the app's own
  * come from its strings (`TopLevelDestination`).
  */
-enum class ScreenshotSection(@DrawableRes val icon: Int, val label: String) {
-    HOME(SecuroIcons.Dashboard, "Home"),
-    TRANSACTIONS(SecuroIcons.Transactions, "Transactions"),
-    PLAN(SecuroIcons.Budgets, "Plan"),
-    WEALTH(SecuroIcons.Accounts, "Wealth"),
+enum class ScreenshotSection(@DrawableRes val icon: Int, @DrawableRes val selectedIcon: Int, val label: String) {
+    HOME(SecuroIcons.DashboardOutlined, SecuroIcons.Dashboard, "Home"),
+    TRANSACTIONS(SecuroIcons.Transactions, SecuroIcons.Transactions, "Transactions"),
+    PLAN(SecuroIcons.BudgetsOutlined, SecuroIcons.Budgets, "Plan"),
+    WEALTH(SecuroIcons.AccountsOutlined, SecuroIcons.Accounts, "Wealth"),
 }
 
 /**
@@ -39,7 +39,7 @@ fun ScreenshotSectionBar(
                 content(Modifier)
             } else {
                 FloatingNavBarHost(
-                    items = ScreenshotSection.entries.map { FloatingNavItem(it.icon, it.label) },
+                    items = ScreenshotSection.entries.map { FloatingNavItem(it.icon, it.label, selectedIcon = it.selectedIcon) },
                     selectedIndex = selected.ordinal,
                     onSelect = {},
                 ) { contentModifier ->

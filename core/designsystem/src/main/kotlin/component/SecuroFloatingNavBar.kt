@@ -6,6 +6,16 @@ import com.usesecuro.core.designsystem.theme.AtDefaultSize
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import com.usesecuro.core.designsystem.theme.IndicatorMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,7 +31,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Badge
@@ -46,15 +55,19 @@ import androidx.compose.ui.unit.sp
 
 @Immutable
 data class FloatingNavItem(
+    /** The icon while another item is selected: an outline, where the glyph has one. */
     @DrawableRes val icon: Int,
     val label: String,
     /** A count shown on the icon, e.g. changes waiting to sync; `null` or 0 hides it. */
     val badge: Int? = null,
+    /** The icon while this item is selected: the filled glyph. */
+    @DrawableRes val selectedIcon: Int = icon,
 )
 
 /**
  * A floating, pill-shaped navigation bar (Telegram-style): a rounded capsule over the content,
- * which scrolls behind it. The selected item is shown by its color alone (icon and label).
+ * which scrolls behind it. The selected item fills its icon, sits on a tinted pill and takes the
+ * primary color, so the selection never rests on color alone (WCAG 1.4.1).
  *
  * With a [backdrop] (the content marked with [glassBackdropSource]) the capsule is frosted glass:
  * the content behind it shows through, blurred and tinted with the surface color (Android 12+;
@@ -132,31 +145,64 @@ private fun NavItem(
         if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         label = "navItemColor",
     )
+    val indicatorWidth by animateFloatAsState(
+        if (selected) 1f else IndicatorMotion.INITIAL_WIDTH,
+        IndicatorMotion.width,
+        label = "navIndicatorWidth",
+    )
+    val indicatorAlpha by animateFloatAsState(
+        if (selected) 1f else 0f,
+        IndicatorMotion.fade,
+        label = "navIndicatorAlpha",
+    )
+    val indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = NAV_INDICATOR_ALPHA)
+    // The whole item takes the tap (a wide target), but the ripple shows on the pill, where the
+    // selection lands, instead of a grey capsule across the item.
+    val interactions = remember { MutableInteractionSource() }
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(percent = 50))
             .selectable(
                 selected = selected,
                 role = Role.Tab,
-                interactionSource = null,
-                indication = ripple(bounded = true),
+                interactionSource = interactions,
+                indication = null,
                 onClick = onClick,
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        BadgedBox(
-            badge = {
-                val count = item.badge ?: 0
-                if (count > 0) Badge { Text(if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else count.toString()) }
-            },
+        Box(
+            Modifier
+                .size(dims.layout.navIndicatorWidth, dims.layout.navIndicatorHeight)
+                .clip(CircleShape)
+                .indication(interactions, ripple())
+                .drawBehind {
+                    if (indicatorAlpha > 0f) {
+                        val width = size.width * indicatorWidth
+                        drawRoundRect(
+                            color = indicatorColor,
+                            topLeft = Offset((size.width - width) / 2, 0f),
+                            size = Size(width, size.height),
+                            cornerRadius = CornerRadius(size.height / 2),
+                            alpha = indicatorAlpha,
+                        )
+                    }
+                },
+            contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                painterResource(item.icon),
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.size(dims.icon.large)
-            )
+            BadgedBox(
+                badge = {
+                    val count = item.badge ?: 0
+                    if (count > 0) Badge { Text(if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else count.toString()) }
+                },
+            ) {
+                Icon(
+                    painterResource(if (selected) item.selectedIcon else item.icon),
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.size(dims.icon.large)
+                )
+            }
         }
         // Long labels shrink to fit instead of wrapping or cutting off.
         BasicText(
@@ -175,6 +221,9 @@ private fun NavItem(
         )
     }
 }
+
+/** The selected item's pill: the workspace color, light enough that the icon on it keeps its contrast. */
+internal const val NAV_INDICATOR_ALPHA = 0.14f
 
 /** Larger counts show as "99+". */
 private const val MAX_BADGE_COUNT = 99

@@ -9,6 +9,14 @@ object SecuroIcons {
     @DrawableRes val Transactions = R.drawable.core_designsystem_ic_transactions
     @DrawableRes val Accounts = R.drawable.core_designsystem_ic_accounts
     @DrawableRes val Budgets = R.drawable.core_designsystem_ic_budgets
+
+    /**
+     * Outlined twins of the section icons: a section in the bar shows its outline while another is
+     * selected and fills in when it's picked (Transactions' arrows have no fill, so they stay).
+     */
+    @DrawableRes val DashboardOutlined = R.drawable.core_designsystem_ic_dashboard_outlined
+    @DrawableRes val AccountsOutlined = R.drawable.core_designsystem_ic_accounts_outlined
+    @DrawableRes val BudgetsOutlined = R.drawable.core_designsystem_ic_budgets_outlined
     @DrawableRes val Settings = R.drawable.core_designsystem_ic_settings
     @DrawableRes val Add = R.drawable.core_designsystem_ic_add
     @DrawableRes val Repeat = R.drawable.core_designsystem_ic_repeat

@@ -16,9 +16,9 @@ private fun SecuroNavigationRailPreview() {
         Surface {
             SecuroNavigationRail(
                 items = listOf(
-                    FloatingNavItem(SecuroIcons.Dashboard, "Dashboard"),
-                    FloatingNavItem(SecuroIcons.Accounts, "Accounts", badge = 3),
-                    FloatingNavItem(SecuroIcons.Budgets, "Budgets"),
+                    FloatingNavItem(SecuroIcons.DashboardOutlined, "Dashboard", selectedIcon = SecuroIcons.Dashboard),
+                    FloatingNavItem(SecuroIcons.AccountsOutlined, "Accounts", selectedIcon = SecuroIcons.Accounts, badge = 3),
+                    FloatingNavItem(SecuroIcons.BudgetsOutlined, "Budgets", selectedIcon = SecuroIcons.Budgets),
                     FloatingNavItem(SecuroIcons.Setup, "Setup"),
                 ),
                 selectedIndex = 1,

@@ -42,6 +42,19 @@ object EffectsMotion {
     val fadeOut: FiniteAnimationSpec<Float> = spring(EFFECTS_DAMPING, EFFECTS_FAST_STIFFNESS)
 }
 
+/**
+ * The pill behind the selected section's icon (bar and rail): it widens from its center on the
+ * default spatial spring and fades in on the default effects spring, so the eye follows the
+ * selection to the item just tapped. The one leaving narrows and fades the same way.
+ */
+object IndicatorMotion {
+    val width: FiniteAnimationSpec<Float> = spring(SPATIAL_DAMPING, SPATIAL_DEFAULT_STIFFNESS)
+    val fade: FiniteAnimationSpec<Float> = spring(EFFECTS_DAMPING, EFFECTS_DEFAULT_STIFFNESS)
+
+    /** The width the indicator starts from, as a fraction of its full width. */
+    const val INITIAL_WIDTH = 0.5f
+}
+
 // Material 3 standard motion scheme (androidx StandardMotionTokens).
 private const val SPATIAL_DAMPING = 0.9f
 private const val SPATIAL_DEFAULT_STIFFNESS = 700f
