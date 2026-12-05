@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.foundation.clickable
@@ -201,7 +202,7 @@ private fun AccountsList(
                     item(key = AccountsScreenItem.NET_WORTH.key) {
                         NetWorthCard(
                             figures,
-                            Modifier.padding(
+                            listItemMotion().padding(
                                 start = dims.spacing.l,
                                 top = dims.spacing.s,
                                 end = dims.spacing.l
@@ -211,7 +212,9 @@ private fun AccountsList(
                 }
                 header?.let { content ->
                     item(key = AccountsScreenItem.HEADER.key) {
-                        Box(Modifier.padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) { content() }
+                        Box(listItemMotion().padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) {
+                            content()
+                        }
                     }
                 }
                 rows()
@@ -220,7 +223,11 @@ private fun AccountsList(
     }
 }
 
-/** The accounts under their headings, then the closed ones behind a toggle. */
+/**
+ * The accounts under their headings, then the closed ones behind a toggle. Every row moves with
+ * [ListMotion][com.usesecuro.core.designsystem.theme.ListMotion]: the closed accounts fade in under
+ * their toggle and an account a sync adds, closes or moves to another section glides there.
+ */
 private fun LazyListScope.accountRows(
     uiState: AccountsUiState,
     showClosed: Boolean,
@@ -236,20 +243,18 @@ private fun LazyListScope.accountRows(
                         section.name
                             ?: stringResource(R.string.feature_accounts_ui_connected_accounts)
                 },
+                listItemMotion(),
             )
         }
         items(section.rows, key = { it.account.id }) { row ->
-            AccountRowItem(
-                row,
-                onOpenAccount
-            )
+            AccountRowItem(row, onOpenAccount, listItemMotion())
         }
     }
     if (uiState.closed.isNotEmpty()) {
         item(key = AccountsScreenItem.CLOSED_HEADER.key) {
             TextButton(
                 onClick = onToggleClosed,
-                modifier = Modifier.padding(horizontal = MaterialTheme.dims.spacing.s)
+                modifier = listItemMotion().padding(horizontal = MaterialTheme.dims.spacing.s)
             ) {
                 Text(
                     stringResource(
@@ -261,21 +266,18 @@ private fun LazyListScope.accountRows(
         }
         if (showClosed) {
             items(uiState.closed, key = { it.account.id }) { row ->
-                AccountRowItem(
-                    row,
-                    onOpenAccount
-                )
+                AccountRowItem(row, onOpenAccount, listItemMotion())
             }
         }
     }
 }
 
 @Composable
-private fun SectionHeader(title: String) {
+private fun SectionHeader(title: String, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     SectionHeading(
         title,
-        modifier = Modifier
+        modifier = modifier
             .padding(
                 start = dims.spacing.l,
                 end = dims.spacing.l,
@@ -286,10 +288,10 @@ private fun SectionHeader(title: String) {
 }
 
 @Composable
-private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit) {
+private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     val account = row.account
-    Column {
+    Column(modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

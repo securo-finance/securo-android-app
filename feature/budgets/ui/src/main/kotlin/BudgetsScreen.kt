@@ -18,6 +18,7 @@ import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.ui.badge.BadgeSize
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -259,59 +260,47 @@ private fun LazyGridScope.budgetItems(
 ) {
     // When the spending was fetched, above the summary (like the Dashboard), not after every row.
     p.spendingFetchedAtEpochMillis?.let { fetchedAt ->
-        item(key = BudgetsScreenKeys.UPDATED.key, span = FullLine) {
-            UpdatedLine(
-                fetchedAt
-            )
-        }
+        item(key = BudgetsScreenKeys.UPDATED.key, span = FullLine) { MovingCell { UpdatedLine(fetchedAt) } }
     }
     if (p.budgeted.isNotEmpty()) {
         if (p.showsSummary) {
-            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { SummaryCard(p) }
+            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { MovingCell { SummaryCard(p) } }
         }
         item(key = BudgetsScreenKeys.BUDGETED_HEADER.key, span = FullLine) {
-            SectionHeader(
-                R.string.feature_budgets_ui_section_budgets,
-                action = menu
-            )
+            MovingCell { SectionHeader(R.string.feature_budgets_ui_section_budgets, action = menu) }
         }
         items(p.budgeted, key = { "${BudgetsScreenKeys.BUDGET.key}-${it.categoryId}" }) { line ->
-            BudgetRow(
-                line = line,
-                onClick = { onOpenEditor(BudgetEditorKey(month, budgetId = line.budget!!.id)) },
-                onDiscard = { onDiscard(line.budget!!.id) },
-            )
+            MovingCell {
+                BudgetRow(
+                    line = line,
+                    onClick = { onOpenEditor(BudgetEditorKey(month, budgetId = line.budget!!.id)) },
+                    onDiscard = { onDiscard(line.budget!!.id) },
+                )
+            }
         }
         // Without the summary, its note on what the spending counts goes under the only budget.
         if (!p.showsSummary) {
             item(key = BudgetsScreenKeys.PROJECTED_NOTE.key, span = FullLine) {
-                ProjectedNote(Modifier.contentWidth())
+                MovingCell { ProjectedNote(Modifier.contentWidth()) }
             }
         }
     } else {
         // Spending but no budgets: the message (with the options) instead of an empty "Budgets" heading.
         item(key = BudgetsScreenKeys.NO_BUDGETS.key, span = FullLine) {
-            BudgetsEmptyState(onAdd = { onOpenEditor(BudgetEditorKey(month)) }, options = options)
+            MovingCell { BudgetsEmptyState(onAdd = { onOpenEditor(BudgetEditorKey(month)) }, options = options) }
         }
     }
     if (p.unbudgeted.isNotEmpty()) {
         item(
             key = BudgetsScreenKeys.UNBUDGETED_HEADER.key,
             span = FullLine
-        ) { SectionHeader(R.string.feature_budgets_ui_section_unbudgeted) }
+        ) { MovingCell { SectionHeader(R.string.feature_budgets_ui_section_unbudgeted) } }
         items(
             p.unbudgeted,
             key = { "${BudgetsScreenKeys.SPENDING.key}-${it.categoryId}" }) { line ->
-            UnbudgetedRow(
-                line,
-                onSetBudget = {
-                    onOpenEditor(
-                        BudgetEditorKey(
-                            month,
-                            categoryId = line.categoryId
-                        )
-                    )
-                })
+            MovingCell {
+                UnbudgetedRow(line, onSetBudget = { onOpenEditor(BudgetEditorKey(month, categoryId = line.categoryId)) })
+            }
         }
     }
 }
