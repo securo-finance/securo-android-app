@@ -118,6 +118,10 @@ class MainActivity : FragmentActivity() {
         // Spec section 8, PLATFORM-3: no screenshots, screen recordings or Recents previews,
         // from the first frame, unless the user allows them in Settings.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        // Recents keeps a picture of the last screen, which anyone holding the phone sees with one
+        // swipe. Allowing screenshots (to share one on purpose) shouldn't also leave balances
+        // there, so from Android 13 the Recents preview stays blank either way (MASTG-BEST-0015).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
         // Tapjacking: a touch that reaches the app through another app's window drawn on top is
         // ignored, so an overlay can't trick a tap on Delete or Sign out.
         window.decorView.filterTouchesWhenObscured = true
