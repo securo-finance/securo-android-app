@@ -1,6 +1,11 @@
 package com.usesecuro.feature.dashboard.ui
 
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import com.usesecuro.core.designsystem.theme.tabularNumbers
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.runtime.CompositionLocalProvider
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -87,31 +92,7 @@ internal fun SummaryCard(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)
-            ) {
-                Column(
-                    Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
-                ) {
-                    Label(R.string.feature_dashboard_ui_total_balance)
-                    val balanceColor =
-                        if (figures.totalBalance.amount.signum() < 0) colors.expense else MaterialTheme.colorScheme.onSurface
-                    // The exact amount, like the Accounts tab and Reports: one line, shrinking to fit.
-                    MoneyText(
-                        figures.totalBalance,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = balanceColor,
-                    )
-                    Text(
-                        stringResource(CoreR.string.core_ui_as_of_today),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                SavingsRateColumn(figures.savingsRate)
-            }
+            BalanceAndSavingsRate(figures)
             if (expanded) {
             BalanceNotes(figures)
             HorizontalDivider()
@@ -182,22 +163,83 @@ internal fun SummaryCard(
     }
 }
 
+/**
+ * The balance with the savings rate beside it. When the balance at its full size and the rate no
+ * longer fit side by side (a large font, a long balance), the rate moves under the balance: the
+ * balance keeps the card's whole width and its size, so it is never cut and rarely shrinks. The
+ * hidden-amounts mask is shorter than any amount, so the choice is made on the amount itself and
+ * the card doesn't jump when amounts are hidden or shown.
+ */
 @Composable
-private fun SavingsRateColumn(rate: SavingsRate) {
+private fun BalanceAndSavingsRate(figures: SummaryFigures) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
-    val text =
+    val rate = figures.savingsRate
+    val rateText =
         remember(rate.percent, locale) { rate.percent?.let { wholePercent(it, locale) } ?: NO_RATE }
-    val color = when (rate.tone) {
+    val balanceText = remember(figures.totalBalance, locale) { figures.totalBalance.format(locale) }
+    val rateLabel = stringResource(R.string.feature_dashboard_ui_savings_rate)
+    val amountStyle = MaterialTheme.typography.headlineSmall
+    val labelStyle = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = LocalDensity.current
+        val gap = dims.spacing.m
+        val sideBySide = remember(balanceText, rateText, rateLabel, maxWidth, density, amountStyle, labelStyle) {
+            fun width(text: String, style: TextStyle) =
+                measurer.measure(text, style.tabularNumbers, softWrap = false, maxLines = 1, density = density).size.width
+            val rateWidth = maxOf(width(rateText, amountStyle), width(rateLabel, labelStyle))
+            width(balanceText, amountStyle) + rateWidth + with(density) { gap.roundToPx() } <=
+                with(density) { maxWidth.roundToPx() }
+        }
+        if (sideBySide) {
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                BalanceColumn(figures.totalBalance, Modifier.weight(1f))
+                SavingsRateColumn(rateLabel, rateText, rate.tone, Alignment.End)
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                BalanceColumn(figures.totalBalance)
+                SavingsRateColumn(rateLabel, rateText, rate.tone, Alignment.Start)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BalanceColumn(balance: Money, modifier: Modifier = Modifier) {
+    val dims = MaterialTheme.dims
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+        Label(R.string.feature_dashboard_ui_total_balance)
+        val balanceColor =
+            if (balance.amount.signum() < 0) SecuroTheme.extendedColors.expense else MaterialTheme.colorScheme.onSurface
+        // The exact amount, like the Accounts tab and Reports: one line, shrinking only as a last resort.
+        MoneyText(
+            balance,
+            style = MaterialTheme.typography.headlineSmall,
+            color = balanceColor,
+        )
+        Text(
+            stringResource(CoreR.string.core_ui_as_of_today),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SavingsRateColumn(label: String, text: String, tone: Tone, alignment: Alignment.Horizontal) {
+    val dims = MaterialTheme.dims
+    val color = when (tone) {
         Tone.GOOD -> SecuroTheme.extendedColors.income
         Tone.BAD -> SecuroTheme.extendedColors.expense
         Tone.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     Column(
-        horizontalAlignment = Alignment.End,
+        horizontalAlignment = alignment,
         verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
     ) {
-        Label(R.string.feature_dashboard_ui_savings_rate)
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(text, style = MaterialTheme.typography.headlineSmall, color = color)
     }
 }
