@@ -1,7 +1,7 @@
 package com.usesecuro.feature.goals.ui.editor
 
 import androidx.compose.foundation.layout.height
-import com.usesecuro.core.designsystem.theme.centeredScroll
+import com.usesecuro.core.ui.form.PinnedSaveForm
 import androidx.compose.foundation.layout.Spacer
 import com.usesecuro.core.ui.form.FormSectionTitle
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
@@ -12,16 +12,12 @@ import com.usesecuro.core.ui.workspace.ReadOnlyNotice
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -146,13 +142,18 @@ private fun EditorContent(
     val dims = MaterialTheme.dims
     val form = uiState.form
     val errors = uiState.errors
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val scroll = rememberScrollState()
+    // Save is pinned under the form: a mistake in the first fields is scrolled into view, so the
+    // tap shows why nothing was saved.
+    LaunchedEffect(errors) {
+        if (errors.any { it in TopFormErrors }) scroll.animateScrollTo(0)
+    }
+    PinnedSaveForm(
+        saveText = if (canWrite) stringResource(R.string.feature_goals_ui_save) else null,
+        onSave = onSave,
+        saveEnabled = !uiState.isLoading,
+        scrollState = scroll,
     ) {
         // A saved goal: where it has been and where it's heading, above its settings.
         uiState.goal?.let { GoalChartCard(it, uiState.chart, onRetryChart) }
@@ -266,27 +267,20 @@ private fun EditorContent(
             swatchSize = dims.component.swatchLarge
         )
 
-        if (LocalWorkspaceAccess.current.canWrite) {
-            Button(
-                onClick = onSave,
-                // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
-                enabled = !uiState.isLoading,
-                modifier = Modifier.fillMaxWidth().padding(top = dims.spacing.s)
-            ) {
-                Text(stringResource(R.string.feature_goals_ui_save))
-            }
-            if (!uiState.isNew) {
-                OutlinedButton(
-                    onClick = onDelete,
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(stringResource(R.string.feature_goals_ui_delete)) }
-            }
-        } else {
+        if (!canWrite) {
             ReadOnlyNotice()
+        } else if (!uiState.isNew) {
+            OutlinedButton(
+                onClick = onDelete,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.fillMaxWidth().padding(top = dims.spacing.s),
+            ) { Text(stringResource(R.string.feature_goals_ui_delete)) }
         }
     }
 }
+
+/** Errors on the fields at the top of the form, far from Save. */
+private val TopFormErrors = setOf(GoalFormError.NAME_REQUIRED, GoalFormError.INVALID_TARGET)
 
 /** An amount with the calculator, like the transaction form. */
 @Composable
