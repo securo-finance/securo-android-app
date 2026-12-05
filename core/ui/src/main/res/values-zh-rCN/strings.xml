@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">运动</string>
     <string name="core_ui_emoji_section_travel">旅行</string>
     <string name="core_ui_notifications">通知</string>
+    <string name="core_ui_hide_amounts">隐藏金额</string>
+    <string name="core_ui_show_amounts">显示金额</string>
     <string name="core_ui_notifications_unread">通知，%1$d 条未读</string>
 </resources>

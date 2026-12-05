@@ -25,10 +25,12 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.R
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
+import com.usesecuro.core.ui.money.HideAmountsButton
 
 /**
  * The app's top bar, used by every screen instead of Material's `TopAppBar`:
- * - a section root: [title], [actions] and the profile avatar ([showProfile]);
+ * - a section root: [title], [actions], then the hide-amounts eye, the bell and the profile avatar
+ *   ([showProfile]);
  * - a pushed screen: the back arrow ([onBack]), [title] and [actions].
  *
  * The title is one line, cut with an ellipsis.
@@ -74,6 +76,8 @@ fun SecuroTopAppBar(
     }
     val allActions: @Composable RowScope.() -> Unit = {
         actions()
+        // The eye stays in the bar on wide windows too: it isn't part of the profile.
+        if (showProfile) HideAmountsButton()
         if (showProfile) NotificationBellButton()
         if (showProfile) ProfileAvatarButton()
     }

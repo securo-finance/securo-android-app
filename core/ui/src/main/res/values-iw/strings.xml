@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">ספורט</string>
     <string name="core_ui_emoji_section_travel">נסיעות</string>
     <string name="core_ui_notifications">התראות</string>
+    <string name="core_ui_hide_amounts">הסתרת סכומים</string>
+    <string name="core_ui_show_amounts">הצגת סכומים</string>
     <string name="core_ui_notifications_unread">התראות, %1$d שלא נקראו</string>
 </resources>

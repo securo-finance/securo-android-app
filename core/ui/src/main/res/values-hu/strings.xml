@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Utazás</string>
     <string name="core_ui_notifications">Értesítések</string>
+    <string name="core_ui_hide_amounts">Összegek elrejtése</string>
+    <string name="core_ui_show_amounts">Összegek megjelenítése</string>
     <string name="core_ui_notifications_unread">Értesítések, %1$d olvasatlan</string>
 </resources>

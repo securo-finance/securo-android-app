@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Podróże</string>
     <string name="core_ui_notifications">Powiadomienia</string>
+    <string name="core_ui_hide_amounts">Ukryj kwoty</string>
+    <string name="core_ui_show_amounts">Pokaż kwoty</string>
     <string name="core_ui_notifications_unread">Powiadomienia, nieprzeczytane: %1$d</string>
 </resources>
