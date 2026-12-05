@@ -49,14 +49,14 @@ import com.usesecuro.securoapp.R
 
 /**
  * The panes of the Plan section, in the order of the weekly review: am I on budget, what is due,
- * how are my goals. [MORE] gathers what is used now and then (split groups, business invoices).
+ * how are my goals. [MORE] gathers what is used now and then (business invoices).
  * A pane shows while the workspace has any of its [modules].
  */
 internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>) {
     BUDGETS(R.string.app_hub_budgets, setOf(WorkspaceModules.BUDGETS)),
     RECURRING(R.string.app_hub_recurring, setOf(WorkspaceModules.RECURRING)),
     GOALS(R.string.app_hub_goals, setOf(WorkspaceModules.GOALS)),
-    MORE(R.string.app_plan_more, setOf(WorkspaceModules.SPLIT_GROUPS, WorkspaceModules.INVOICES)),
+    MORE(R.string.app_plan_more, setOf(WorkspaceModules.INVOICES)),
     ;
 
     companion object {

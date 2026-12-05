@@ -283,7 +283,7 @@
         <item quantity="other">分摊 %1$d 笔交易</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">每笔交易都将与这些成员分摊。如需指定金额，请在各自的表单中逐笔拆分。</string>
-    <string name="feature_transactions_ui_bulk_group_none">你还没有可用于分账的群组。请在 规划 › 分账群组 中创建。</string>
+    <string name="feature_transactions_ui_bulk_group_none">你还没有可用于分账的群组。请在 财富 › 分账群组 中创建。</string>
     <string name="feature_transactions_ui_bulk_group_skips">转账、手续费、分期系列以及已分账的交易将保持不变。</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="other">%1$d 笔交易已与群组分摊</item>

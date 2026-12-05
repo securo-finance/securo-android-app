@@ -78,23 +78,10 @@ internal data class HubItem(
 internal data class HubGroup(@StringRes val title: Int?, val items: List<HubItem>)
 
 /**
- * Plan's "More" pane: the planned money used now and then, after the weekly review's three panes
+ * Plan's "More" pane: business invoices, used now and then, after the weekly review's three panes
  * (budgets, recurring, goals) that the section's switch shows in place.
  */
 internal val PlanMoreGroups = listOf(
-    HubGroup(
-        title = null,
-        items = listOf(
-            // Splitting a bill and settling up is planned money between people, as on the web.
-            HubItem(
-                GroupsKey,
-                SecuroIcons.Groups,
-                R.string.app_hub_groups,
-                R.string.app_hub_groups_body,
-                module = WorkspaceModules.SPLIT_GROUPS
-            ),
-        ),
-    ),
     // Business workspaces only: the group disappears where the module is off.
     HubGroup(
         title = R.string.app_hub_group_business,
@@ -110,7 +97,35 @@ internal val PlanMoreGroups = listOf(
     ),
 )
 
-/** Wealth: what you have and where it is, then how it moved over time. */
+/**
+ * Wealth's entries besides the accounts: what you own, how it moved over time, and who owes whom
+ * (a group's first question is a balance, so it sits next to the accounts).
+ */
+internal val WealthMoreItems = listOf(
+    HubItem(
+        AssetsKey,
+        SecuroIcons.Assets,
+        R.string.app_hub_assets,
+        R.string.app_hub_assets_body,
+        module = WorkspaceModules.ASSETS
+    ),
+    HubItem(
+        ReportsKey,
+        SecuroIcons.Reports,
+        R.string.app_hub_reports,
+        R.string.app_hub_reports_body,
+        module = WorkspaceModules.REPORTS
+    ),
+    HubItem(
+        GroupsKey,
+        SecuroIcons.Groups,
+        R.string.app_hub_groups,
+        R.string.app_hub_groups_body,
+        module = WorkspaceModules.SPLIT_GROUPS
+    ),
+)
+
+/** Wealth as a list, for a workspace without accounts: what you have, then how it moved. */
 internal val WealthGroups = listOf(
     HubGroup(
         title = null,
@@ -122,21 +137,7 @@ internal val WealthGroups = listOf(
                 R.string.app_hub_accounts_body,
                 module = WorkspaceModules.ACCOUNTS
             ),
-            HubItem(
-                AssetsKey,
-                SecuroIcons.Assets,
-                R.string.app_hub_assets,
-                R.string.app_hub_assets_body,
-                module = WorkspaceModules.ASSETS
-            ),
-            HubItem(
-                ReportsKey,
-                SecuroIcons.Reports,
-                R.string.app_hub_reports,
-                R.string.app_hub_reports_body,
-                module = WorkspaceModules.REPORTS
-            ),
-        ),
+        ) + WealthMoreItems,
     ),
 )
 

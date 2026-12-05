@@ -319,7 +319,7 @@
         <item quantity="other">Розділити %1$d операції</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Кожна операція ділиться між цими учасниками. Для точних сум розділіть їх по одній у формі операції.</string>
-    <string name="feature_transactions_ui_bulk_group_none">У вас ще немає групи, щоб розділяти витрати. Створіть її в План › Групи.</string>
+    <string name="feature_transactions_ui_bulk_group_none">У вас ще немає групи, щоб розділяти витрати. Створіть її в розділі Капітал › Групи.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Перекази, комісії, серії платежів і вже розділені операції лишаються без змін.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d операцію розділено з групою</item>

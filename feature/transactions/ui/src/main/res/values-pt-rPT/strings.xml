@@ -307,7 +307,7 @@
         <item quantity="other">Dividir %1$d transações</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Cada transação é partilhada com estes membros. Para valores exatos, divida-as uma a uma no respetivo formulário.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Ainda não tem nenhum grupo com quem dividir. Crie um em Planear › Grupos.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Ainda não tem nenhum grupo com quem dividir. Crie um em Património › Grupos.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Transferências, comissões, séries de prestações e transações já divididas ficam como estão.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transação dividida com o grupo</item>

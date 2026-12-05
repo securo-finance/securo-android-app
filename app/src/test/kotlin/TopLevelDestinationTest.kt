@@ -43,9 +43,9 @@ class TopLevelDestinationTest {
     fun weeklyPlanningAndWealthModulesLiveInTheirSections() {
         assertTrue(BudgetsKey in PLAN.sectionKeys)
         assertTrue(RecurringKey in PLAN.sectionKeys)
-        // Splitting bills is planned money between people, not wealth.
-        assertTrue(GroupsKey in PLAN.sectionKeys)
-        assertFalse(GroupsKey in WEALTH.sectionKeys)
+        // A split group's first question is a balance (who owes whom), next to the accounts.
+        assertTrue(GroupsKey in WEALTH.sectionKeys)
+        assertFalse(GroupsKey in PLAN.sectionKeys)
         assertTrue(AccountsKey in WEALTH.sectionKeys)
         assertTrue(ReportsKey in WEALTH.sectionKeys)
         // Rare configuration sits behind the profile avatar, not in a section.
@@ -98,6 +98,13 @@ class TopLevelDestinationTest {
         val access = WorkspaceAccess(modules = setOf("transactions", "reports"))
         assertTrue(HOME.isShown(access::shows))
         assertTrue(TRANSACTIONS.isShown(access::shows))
+        assertFalse(PLAN.isShown(access::shows))
+        assertTrue(WEALTH.isShown(access::shows))
+    }
+
+    @Test
+    fun splitGroupsAloneShowWealthNotPlan() {
+        val access = WorkspaceAccess(modules = setOf("split_groups"))
         assertFalse(PLAN.isShown(access::shows))
         assertTrue(WEALTH.isShown(access::shows))
     }
