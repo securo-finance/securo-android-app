@@ -233,6 +233,10 @@ data class SkeletonSizes(
     val shortLine: Dp = 12.dp,
     val textLine: Dp = 14.dp,
     val amountWidth: Dp = 56.dp,
+    /** A short title or label ("Summary", "Total balance"). */
+    val titleWidth: Dp = 72.dp,
+    /** A headline amount or a long card title. */
+    val headlineWidth: Dp = 160.dp,
     val shortLineWidth: Dp = 120.dp,
     val lineWidth: Dp = 200.dp,
     val field: Dp = 56.dp,

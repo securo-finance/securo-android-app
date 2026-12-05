@@ -115,12 +115,16 @@ fun ShimmerSurface(isLoading: Boolean = true, content: @Composable () -> Unit) {
  * Like [ContentLoadingProgressIndicator], a skeleton only appears once loading has taken
  * [showAfter]: data that arrives sooner replaces an empty space, not a skeleton flashing for a
  * frame or two. The skeleton keeps its size meanwhile, so nothing moves when it appears.
+ *
+ * [chrome], when given, is drawn under [content] and doesn't shimmer: the cards' own surfaces,
+ * laid out exactly like [content], so the shapes sit inside cards like the real text does.
  */
 @Composable
 fun ShimmerContainer(
     modifier: Modifier = Modifier,
     isLoading: Boolean = LocalShimmerLoading.current,
     showAfter: Duration = SKELETON_DELAY,
+    chrome: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val theme = shimmerTheme()
@@ -138,12 +142,18 @@ fun ShimmerContainer(
         EffectsMotion.fade,
         label = "skeleton"
     )
-    Box(
-        modifier
-            // Read in the layer only: the fade redraws, it doesn't recompose.
-            .graphicsLayer { this.alpha = alpha }
-            .then(if (isLoading) Modifier.shimmerOverContent(theme) else Modifier),
-    ) { content() }
+    // Read in the layer only: the fade redraws, it doesn't recompose.
+    val fade = Modifier.graphicsLayer { this.alpha = alpha }
+    val band = if (isLoading) Modifier.shimmerOverContent(theme) else Modifier
+    if (chrome == null) {
+        Box(modifier.then(fade).then(band)) { content() }
+    } else {
+        // The chrome (card surfaces) fades in with the shapes but stays still: only the shapes shimmer.
+        Box(modifier.then(fade)) {
+            chrome()
+            Box(band) { content() }
+        }
+    }
 }
 
 /** How long loading must take before a skeleton appears. */
@@ -226,7 +236,7 @@ private class ShimmerBandNode(private var theme: ShimmerTheme) : Modifier.Node()
 /** Announced once as "Loading" instead of as empty shapes. */
 @Composable
 @ReadOnlyComposable
-internal fun Modifier.loadingSemantics(): Modifier {
+fun Modifier.loadingSemantics(): Modifier {
     val description = stringResource(R.string.core_designsystem_loading)
     return clearAndSetSemantics { contentDescription = description }
 }
