@@ -1,5 +1,7 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -388,6 +390,7 @@ private fun EmptyAccounts(onAddAccount: () -> Unit, header: (@Composable () -> U
                 actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_accounts_ui_add) else null,
                 onAction = onAddAccount,
                 modifier = Modifier.padding(dims.spacing.xxl),
+                icon = painterResource(SecuroIcons.Accounts),
             )
         }
     }

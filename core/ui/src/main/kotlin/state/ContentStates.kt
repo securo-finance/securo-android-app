@@ -1,10 +1,19 @@
 package com.usesecuro.core.ui.state
 
 import com.usesecuro.core.designsystem.theme.dims
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import com.usesecuro.core.designsystem.theme.INDICATOR_TINT_ALPHA
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,8 +28,13 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.R
 
 /**
- * What a list or screen shows when it has nothing: an optional [title], the [message], and an
- * optional action ("Add budget"). Centered; the caller's [modifier] sets its width and padding.
+ * What a list or screen shows when it has nothing: an optional [icon], an optional [title], the
+ * [message], and an optional action ("Add budget"). Centered; the caller's [modifier] sets its
+ * width and padding.
+ *
+ * [icon] is the section's own glyph (the one in the menu or bar that led here), drawn in the
+ * workspace color on the same tint as the selected section's pill. Only for a list that has nothing
+ * *yet*: "nothing matches" and errors stay text, and the green check stays for real end points.
  */
 @Composable
 fun EmptyState(
@@ -29,9 +43,11 @@ fun EmptyState(
     title: String? = null,
     actionText: String? = null,
     onAction: (() -> Unit)? = null,
+    icon: Painter? = null,
 ) {
     val dims = MaterialTheme.dims
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
+        icon?.let { EmptyStateIcon(it) }
         title?.let { Text(it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
         Text(
             message,
@@ -42,6 +58,22 @@ fun EmptyState(
         if (actionText != null && onAction != null) {
             OutlinedButton(onClick = onAction) { Text(actionText) }
         }
+    }
+}
+
+/** The section's glyph on a round workspace-color tint, a step above an empty state's title. Decorative. */
+@Composable
+fun EmptyStateIcon(icon: Painter, modifier: Modifier = Modifier) {
+    val dims = MaterialTheme.dims
+    val color = MaterialTheme.colorScheme.primary
+    Box(
+        modifier
+            .padding(bottom = dims.spacing.s)
+            .size(dims.avatar.huge)
+            .background(color.copy(alpha = INDICATOR_TINT_ALPHA), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(dims.icon.large))
     }
 }
 
@@ -74,10 +106,17 @@ private fun EmptyStatePreview() {
                 title = "No budgets this month",
                 actionText = "Add budget",
                 onAction = {},
+                icon = painterResource(SecuroIcons.Budgets),
                 modifier = Modifier.padding(dims.spacing.l),
             )
         }
     }
+}
+
+@PreviewLightDark
+@Composable
+private fun EmptyStateIconPreview() {
+    SecuroTheme { Surface { EmptyStateIcon(painterResource(SecuroIcons.Transactions)) } }
 }
 
 @PreviewLightDark

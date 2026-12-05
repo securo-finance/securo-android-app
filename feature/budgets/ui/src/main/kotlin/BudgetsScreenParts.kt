@@ -237,6 +237,7 @@ internal fun BudgetsEmptyState(
             actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_budgets_ui_add) else null,
             onAction = onAdd,
             modifier = Modifier.contentWidth(),
+            icon = painterResource(SecuroIcons.Budgets),
         )
         options?.invoke()
     }

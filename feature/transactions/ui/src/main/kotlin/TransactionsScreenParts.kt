@@ -1,5 +1,8 @@
 package com.usesecuro.feature.transactions.ui
 
+import androidx.compose.ui.res.painterResource
+import androidx.annotation.DrawableRes
+import com.usesecuro.core.ui.state.EmptyStateIcon
 import androidx.compose.ui.layout.layout
 import com.usesecuro.core.ui.category.TransferAvatar
 import com.usesecuro.core.ui.money.AmountSign
@@ -662,6 +665,8 @@ internal fun MessageState(
     action: Int? = null,
     onAction: () -> Unit = {},
     successIcon: ImageVector? = null,
+    /** The section's own glyph, only while the month has nothing yet (see `EmptyState`). */
+    @DrawableRes sectionIcon: Int? = null,
 ) {
     val dims = MaterialTheme.dims
     Column(
@@ -670,6 +675,7 @@ internal fun MessageState(
         verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
         successIcon?.let { SuccessMark(it) }
+        sectionIcon?.let { EmptyStateIcon(painterResource(it)) }
         Text(stringResource(title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         // Centered like the title, so a two-line body doesn't hang to one side.
         Text(

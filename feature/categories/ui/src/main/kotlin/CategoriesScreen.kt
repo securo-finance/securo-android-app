@@ -1,5 +1,7 @@
 package com.usesecuro.feature.categories.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
@@ -214,7 +216,11 @@ internal fun CategoriesScreen(
                         }
                         if (sections.all { it.categories.isEmpty() } && sections.none { it.group != null }) {
                             emptyStateItem(key = CategoriesScreenItem.EMPTY.key, pageHeight = maxHeight) {
-                                EmptyState(stringResource(R.string.feature_categories_ui_empty), Modifier.fillMaxWidth().padding(dims.spacing.xxl))
+                                EmptyState(
+                                    stringResource(R.string.feature_categories_ui_empty),
+                                    Modifier.fillMaxWidth().padding(dims.spacing.xxl),
+                                    icon = painterResource(SecuroIcons.Categories),
+                                )
                             }
                         }
                         sections.forEach { section ->
