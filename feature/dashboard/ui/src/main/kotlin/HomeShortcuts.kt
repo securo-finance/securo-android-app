@@ -4,11 +4,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
@@ -20,16 +23,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.usesecuro.core.designsystem.theme.LargeTextPreview
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
@@ -58,75 +64,102 @@ internal class HomeShortcutActions(
  * The daily jobs one tap away, right under the balance where the thumb rests: Expense, Income,
  * Transfer and Search, four equal targets and nothing else to choose from. A view-only workspace
  * can't add transactions, so it keeps only Search. Shown on every month: it's about acting now.
+ *
+ * With large text a label no longer fits a quarter of the width; the row then reflows into two
+ * columns, so words stay whole (a word broken across lines, "Transf / er", reads as two).
  */
 @Composable
 internal fun HomeShortcuts(actions: HomeShortcutActions, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    val colors = SecuroTheme.extendedColors
-    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val items = shortcutItems(actions)
+    val labelStyle = MaterialTheme.typography.labelMedium
+    val measurer = rememberTextMeasurer()
     val inView = rememberShortcutsInViewReporter()
-    Row(
-        modifier.contentWidth().then(inView),
-        horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs),
-        verticalAlignment = Alignment.Top,
-    ) {
-        if (canWrite) {
-            // The most frequent job carries the brand's emphasis; rose stays for amounts and alerts
-            // (the Rare Red Rule), income keeps its green, a transfer looks like its avatar in the lists.
-            Shortcut(
-                label = stringResource(R.string.feature_dashboard_ui_shortcut_expense),
-                icon = Icons.Rounded.ArrowUpward,
-                container = MaterialTheme.colorScheme.primaryContainer,
-                content = MaterialTheme.colorScheme.onPrimaryContainer,
-                onClick = { actions.onNewTransaction(TransactionEditorKind.EXPENSE) },
-                modifier = Modifier.weight(1f),
-            )
-            Shortcut(
-                label = stringResource(R.string.feature_dashboard_ui_shortcut_income),
-                icon = Icons.Rounded.ArrowDownward,
-                container = colors.income.copy(alpha = BADGE_TINT_ALPHA),
-                content = colors.income,
-                onClick = { actions.onNewTransaction(TransactionEditorKind.INCOME) },
-                modifier = Modifier.weight(1f),
-            )
-            Shortcut(
-                label = stringResource(R.string.feature_dashboard_ui_shortcut_transfer),
-                icon = Icons.Rounded.SwapHoriz,
-                container = MaterialTheme.colorScheme.secondaryContainer,
-                content = MaterialTheme.colorScheme.onSecondaryContainer,
-                onClick = { actions.onNewTransaction(TransactionEditorKind.TRANSFER) },
-                modifier = Modifier.weight(1f),
-            )
+    BoxWithConstraints(modifier.contentWidth().then(inView)) {
+        val gap = dims.spacing.xs
+        val density = LocalDensity.current
+        val labels = items.map { it.label }
+        val columns = remember(labels, maxWidth, density, labelStyle) {
+            val perRow = items.size
+            val labelSpace = (maxWidth - gap * (perRow - 1)) / perRow - dims.spacing.xs * 2
+            val widest = labels.maxOfOrNull {
+                measurer.measure(it, labelStyle, softWrap = false, maxLines = 1, density = density).size.width
+            } ?: 0
+            if (widest <= with(density) { labelSpace.roundToPx() }) perRow else minOf(perRow, REFLOWED_COLUMNS)
         }
-        Shortcut(
-            label = stringResource(R.string.feature_dashboard_ui_shortcut_search),
-            icon = Icons.Rounded.Search,
-            container = MaterialTheme.colorScheme.surfaceContainerHighest,
-            content = MaterialTheme.colorScheme.onSurfaceVariant,
-            onClick = actions.onSearch,
-            modifier = Modifier.weight(1f),
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            items.chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.Top) {
+                    row.forEach { Shortcut(it, Modifier.weight(1f)) }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
     }
+}
+
+/** One shortcut's look and action. */
+private class ShortcutItem(
+    val label: String,
+    val icon: ImageVector,
+    val container: Color,
+    val content: Color,
+    val onClick: () -> Unit,
+)
+
+@Composable
+private fun shortcutItems(actions: HomeShortcutActions): List<ShortcutItem> {
+    val colors = SecuroTheme.extendedColors
+    val scheme = MaterialTheme.colorScheme
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val search = ShortcutItem(
+        label = stringResource(R.string.feature_dashboard_ui_shortcut_search),
+        icon = Icons.Rounded.Search,
+        container = scheme.surfaceContainerHighest,
+        content = scheme.onSurfaceVariant,
+        onClick = actions.onSearch,
+    )
+    if (!canWrite) return listOf(search)
+    // The most frequent job carries the brand's emphasis; rose stays for amounts and alerts
+    // (the Rare Red Rule), income keeps its green, a transfer looks like its avatar in the lists.
+    return listOf(
+        ShortcutItem(
+            label = stringResource(R.string.feature_dashboard_ui_shortcut_expense),
+            icon = Icons.Rounded.ArrowUpward,
+            container = scheme.primaryContainer,
+            content = scheme.onPrimaryContainer,
+            onClick = { actions.onNewTransaction(TransactionEditorKind.EXPENSE) },
+        ),
+        ShortcutItem(
+            label = stringResource(R.string.feature_dashboard_ui_shortcut_income),
+            icon = Icons.Rounded.ArrowDownward,
+            container = colors.income.copy(alpha = BADGE_TINT_ALPHA),
+            content = colors.income,
+            onClick = { actions.onNewTransaction(TransactionEditorKind.INCOME) },
+        ),
+        ShortcutItem(
+            label = stringResource(R.string.feature_dashboard_ui_shortcut_transfer),
+            icon = Icons.Rounded.SwapHoriz,
+            container = scheme.secondaryContainer,
+            content = scheme.onSecondaryContainer,
+            onClick = { actions.onNewTransaction(TransactionEditorKind.TRANSFER) },
+        ),
+        search,
+    )
 }
 
 /**
  * One shortcut: a tonal circle with the icon over a short label, the whole column one button (one
- * target, read as its label). At large font sizes the label wraps to a second line, then ellipsizes.
+ * target, read as its label). The label stays on one line; if even two columns are too narrow
+ * for it, it shrinks rather than breaking a word.
  */
 @Composable
-private fun Shortcut(
-    label: String,
-    icon: ImageVector,
-    container: Color,
-    content: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun Shortcut(item: ShortcutItem, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     Column(
         modifier
             .clip(MaterialTheme.shapes.medium)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button, onClick = item.onClick)
             .padding(horizontal = dims.spacing.xs, vertical = dims.spacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
@@ -134,24 +167,31 @@ private fun Shortcut(
         Box(
             Modifier
                 .size(dims.layout.minTouchTarget)
-                .background(container, CircleShape),
+                .background(item.container, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(dims.icon.large))
+            Icon(item.icon, contentDescription = null, tint = item.content, modifier = Modifier.size(dims.icon.large))
         }
+        val style = MaterialTheme.typography.labelMedium
         Text(
-            label,
-            style = MaterialTheme.typography.labelMedium,
+            item.label,
+            style = style,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
-            maxLines = LABEL_MAX_LINES,
-            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = style.fontSize * MIN_LABEL_TEXT_SCALE,
+                maxFontSize = style.fontSize,
+            ),
         )
     }
 }
 
-/** A label wraps once at large font sizes ("Transferência" at 200%), then ellipsizes. */
-private const val LABEL_MAX_LINES = 2
+/** Columns once the labels no longer fit four across: a two-by-two grid. */
+private const val REFLOWED_COLUMNS = 2
+
+/** How far a label may shrink when even half the width is too narrow (a share of its size). */
+private const val MIN_LABEL_TEXT_SCALE = 0.7f
 
 @PreviewLightDark
 @Composable
@@ -172,6 +212,17 @@ private fun HomeShortcutsViewOnlyPreview() {
             Surface(color = MaterialTheme.colorScheme.background) {
                 HomeShortcuts(HomeShortcutActions(), Modifier.padding(MaterialTheme.dims.spacing.l))
             }
+        }
+    }
+}
+
+/** The largest text the app follows: the row reflows into two columns and every word stays whole. */
+@LargeTextPreview
+@Composable
+private fun HomeShortcutsLargeTextPreview() {
+    SecuroTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            HomeShortcuts(HomeShortcutActions(), Modifier.padding(MaterialTheme.dims.spacing.l))
         }
     }
 }
