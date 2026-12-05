@@ -225,11 +225,21 @@ fun CategoryIconScreen(
                             modifier = Modifier.padding(dims.spacing.xl),
                         )
                     }
-                    // Opens scrolled to the chosen icon or emoji, so the selection is in view.
-                    val gridState = rememberLazyGridState()
-                    LaunchedEffect(emojiMode) {
-                        if (query.isEmpty()) {
-                            scrollTargetIndex(emojiMode, selected)?.let { gridState.scrollToItem(it) }
+                    // Each tab keeps its own place: it opens at the chosen item's section (heading
+                    // and selection in view) or at its top, and switching tabs never carries one
+                    // tab's scroll into the other.
+                    val iconGrid = rememberLazyGridState(
+                        initialFirstVisibleItemIndex = pickerStartIndex(emojiMode = false, selected)
+                    )
+                    val emojiGrid = rememberLazyGridState(
+                        initialFirstVisibleItemIndex = pickerStartIndex(emojiMode = true, selected)
+                    )
+                    val gridState = if (emojiMode) emojiGrid else iconGrid
+                    // A new search shows its results from the first match.
+                    LaunchedEffect(needle) {
+                        if (needle.isNotEmpty()) {
+                            iconGrid.requestScrollToItem(0)
+                            emojiGrid.requestScrollToItem(0)
                         }
                     }
                     LazyVerticalGrid(
@@ -308,28 +318,23 @@ private fun SectionLabel(title: String) {
 }
 
 /**
- * The flat grid index of [selected] within the mode's sections (each section header counts as one
- * item before its cells), or `null` when it isn't in the current mode.
+ * Where a tab opens: the flat grid index of the heading of the section holding [selected] (each
+ * heading counts as one item before its cells), so the heading and the selection are both in view,
+ * or 0 (the tab's top) when [selected] isn't in that tab.
  */
-private fun scrollTargetIndex(emojiMode: Boolean, selected: String?): Int? {
-    if (selected == null) return null
-    var flat = 0
-    if (emojiMode) {
-        for (section in CategoryEmojiSections) {
-            flat++
-            val position = section.emojis.indexOfFirst { it.emoji == selected }
-            if (position >= 0) return flat + position
-            flat += section.emojis.size
-        }
+internal fun pickerStartIndex(emojiMode: Boolean, selected: String?): Int {
+    if (selected == null) return 0
+    val sections = if (emojiMode) {
+        CategoryEmojiSections.map { section -> section.emojis.map { it.emoji } }
     } else {
-        for (section in CategoryIconSections) {
-            flat++
-            val position = section.icons.indexOfFirst { it.name == selected }
-            if (position >= 0) return flat + position
-            flat += section.icons.size
-        }
+        CategoryIconSections.map { section -> section.icons.map { it.name } }
     }
-    return null
+    var heading = 0
+    for (items in sections) {
+        if (selected in items) return heading
+        heading += 1 + items.size
+    }
+    return 0
 }
 
 /** A square selectable grid cell (icon or emoji): tinted and outlined when chosen. */
