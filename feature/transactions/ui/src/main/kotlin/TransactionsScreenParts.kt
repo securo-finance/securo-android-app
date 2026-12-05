@@ -11,6 +11,13 @@ import com.usesecuro.core.ui.sheet.SheetChoice
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.DoneAll
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.core.ui.category.CategoryListScreen
@@ -638,13 +645,20 @@ internal fun SyncNote(transaction: Transaction, onDiscard: () -> Unit, inset: Bo
 }
 
 @Composable
-internal fun MessageState(title: Int, body: Int, action: Int? = null, onAction: () -> Unit = {}) {
+internal fun MessageState(
+    title: Int,
+    body: Int,
+    action: Int? = null,
+    onAction: () -> Unit = {},
+    successIcon: ImageVector? = null,
+) {
     val dims = MaterialTheme.dims
     Column(
         Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
+        successIcon?.let { SuccessMark(it) }
         Text(stringResource(title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         // Centered like the title, so a two-line body doesn't hang to one side.
         Text(
@@ -656,6 +670,37 @@ internal fun MessageState(title: Int, body: Int, action: Int? = null, onAction: 
         action?.let { OutlinedButton(onClick = onAction) { Text(stringResource(it)) } }
     }
 }
+
+/**
+ * The end of a task (the last unreviewed transaction looked at): a check that settles in with a
+ * small bounce, in the income green the web uses for "All caught up!". Only for real end points,
+ * never for a plain empty list, so it keeps meaning something.
+ */
+@Composable
+private fun SuccessMark(icon: ImageVector) {
+    val dims = MaterialTheme.dims
+    val color = SecuroTheme.extendedColors.income
+    val scale = remember { Animatable(SUCCESS_START_SCALE) }
+    LaunchedEffect(Unit) {
+        scale.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow))
+    }
+    Box(
+        Modifier
+            .padding(bottom = dims.spacing.s)
+            .size(dims.avatar.huge)
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+            }
+            .background(color.copy(alpha = SUCCESS_TINT_ALPHA), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(dims.icon.large))
+    }
+}
+
+private const val SUCCESS_TINT_ALPHA = 0.18f
+private const val SUCCESS_START_SCALE = 0.6f
 
 /** `+R$ 10,00` for income, `−R$ 10,00` for expenses, no sign for transfers; masked in privacy mode. */
 @Composable
@@ -684,6 +729,7 @@ enum class TransactionsScreenKeys(val key: String) {
     OFFLINE("offline"),
     EMPTY("empty"),
     NO_MATCH("no-match"),
+    CAUGHT_UP("caught-up"),
 }
 
 internal val TypeFilter.labelRes: Int

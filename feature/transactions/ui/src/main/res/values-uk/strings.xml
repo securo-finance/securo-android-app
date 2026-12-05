@@ -481,4 +481,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Має відшкодування</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Є відшкодуванням</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Не пов\'язані</string>
+    <string name="feature_transactions_ui_caught_up_title">Усе гаразд!</string>
+    <string name="feature_transactions_ui_caught_up_body">Нічого перевіряти</string>
+    <string name="feature_transactions_ui_show_all">Показати всі</string>
 </resources>

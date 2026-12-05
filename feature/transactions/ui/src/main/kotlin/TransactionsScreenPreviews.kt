@@ -147,6 +147,13 @@ private val PreviewNoMatchState = PreviewLoadedState.copy(
     presentation = buildPresentation(PreviewTransactions, PreviewNoMatchFilters, PreviewUsd),
 )
 
+private val PreviewCaughtUpFilters = TransactionFilters(unreadOnly = true)
+
+private val PreviewCaughtUpState = PreviewLoadedState.copy(
+    filters = PreviewCaughtUpFilters,
+    presentation = buildPresentation(PreviewTransactions.map { it.copy(isRead = true) }, PreviewCaughtUpFilters, PreviewUsd),
+)
+
 private val PreviewEmptyState = TransactionsUiState(
     month = PreviewMonth,
     presentation = buildPresentation(emptyList(), TransactionFilters(), PreviewUsd),
@@ -200,6 +207,12 @@ private fun TransactionsFormFactorsPreview() {
 @Composable
 private fun TransactionsScreenNoMatchPreview() {
     SecuroTheme { TransactionsPreviewContent(PreviewNoMatchState) }
+}
+
+@PreviewLightDark
+@Composable
+private fun TransactionsScreenCaughtUpPreview() {
+    SecuroTheme { TransactionsPreviewContent(PreviewCaughtUpState) }
 }
 
 @PreviewLightDark

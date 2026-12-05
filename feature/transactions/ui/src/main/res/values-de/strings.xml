@@ -449,4 +449,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Hat Erstattungen</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Ist eine Erstattung</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Nicht verknüpft</string>
+    <string name="feature_transactions_ui_caught_up_title">Alles erledigt!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nichts zu prüfen</string>
+    <string name="feature_transactions_ui_show_all">Alle anzeigen</string>
 </resources>

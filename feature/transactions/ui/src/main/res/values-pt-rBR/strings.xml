@@ -465,4 +465,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Tem reembolsos</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">É um reembolso</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Sem vínculo</string>
+    <string name="feature_transactions_ui_caught_up_title">Tudo em dia!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nada para revisar</string>
+    <string name="feature_transactions_ui_show_all">Mostrar todas</string>
 </resources>

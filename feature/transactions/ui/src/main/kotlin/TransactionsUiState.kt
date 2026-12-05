@@ -37,6 +37,13 @@ internal data class TransactionFilters(
         get() = query.isNotBlank() || accountId != null || categoryId != null || type != TypeFilter.ALL || pendingOnly || hideIgnored || flaggedOnly ||
             unpaidOnly || unreadOnly || reimbursement != null
 
+    /**
+     * Only "Unreviewed" is on: an empty result then means the month's triage is done, not that
+     * the filters hid something, so the screen says so instead of "No transactions match".
+     */
+    val isOnlyUnreviewed: Boolean
+        get() = unreadOnly && !copy(unreadOnly = false).isActive
+
     companion object {
         const val UNCATEGORIZED = "__uncategorized__"
     }

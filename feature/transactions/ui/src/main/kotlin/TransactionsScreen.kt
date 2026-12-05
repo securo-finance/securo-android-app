@@ -1,6 +1,8 @@
 package com.usesecuro.feature.transactions.ui
 
 import com.usesecuro.core.designsystem.component.ShimmerTiles
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DoneAll
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.state.ToggleableState
@@ -375,6 +377,18 @@ internal fun TransactionsScreen(
                                         onAction = { onImport?.invoke() },
                                     )
                                 }
+
+                                // The daily triage reached zero: an end point, said as one.
+                                presentation.count == 0 && presentation.monthCount > 0 && uiState.filters.isOnlyUnreviewed ->
+                                    emptyStateItem(key = TransactionsScreenKeys.CAUGHT_UP.key, pageHeight = maxHeight) {
+                                        MessageState(
+                                            title = R.string.feature_transactions_ui_caught_up_title,
+                                            body = R.string.feature_transactions_ui_caught_up_body,
+                                            action = R.string.feature_transactions_ui_show_all,
+                                            onAction = onClearFilters,
+                                            successIcon = Icons.Rounded.DoneAll,
+                                        )
+                                    }
 
                                 presentation.count == 0 && presentation.monthCount > 0 -> emptyStateItem(key = TransactionsScreenKeys.NO_MATCH.key, pageHeight = maxHeight) {
                                     MessageState(

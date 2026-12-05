@@ -433,4 +433,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">精算あり</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">精算にあたる</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">未紐付け</string>
+    <string name="feature_transactions_ui_caught_up_title">すべて完了!</string>
+    <string name="feature_transactions_ui_caught_up_body">確認する取引はありません</string>
+    <string name="feature_transactions_ui_show_all">すべて表示</string>
 </resources>

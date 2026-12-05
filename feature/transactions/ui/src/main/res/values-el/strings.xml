@@ -449,4 +449,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Έχει αποζημιώσεις</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Είναι αποζημίωση</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Χωρίς σύνδεση</string>
+    <string name="feature_transactions_ui_caught_up_title">Όλα ενημερωμένα!</string>
+    <string name="feature_transactions_ui_caught_up_body">Τίποτα για έλεγχο</string>
+    <string name="feature_transactions_ui_show_all">Εμφάνιση όλων</string>
 </resources>

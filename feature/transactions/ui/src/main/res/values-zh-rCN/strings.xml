@@ -433,4 +433,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">有报销</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">是报销</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">未关联</string>
+    <string name="feature_transactions_ui_caught_up_title">全部处理完毕!</string>
+    <string name="feature_transactions_ui_caught_up_body">没有需要审核的交易</string>
+    <string name="feature_transactions_ui_show_all">显示全部</string>
 </resources>

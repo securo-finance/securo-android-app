@@ -481,4 +481,7 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Ma zwroty</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Jest zwrotem</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Niepowiązane</string>
+    <string name="feature_transactions_ui_caught_up_title">Wszystko ogarnięte!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nic do przejrzenia</string>
+    <string name="feature_transactions_ui_show_all">Pokaż wszystkie</string>
 </resources>
