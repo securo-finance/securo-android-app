@@ -73,8 +73,8 @@
     <string name="feature_goals_ui_asset_hint">Securo sleduje jeho hodnotu.</string>
     <string name="feature_goals_ui_asset">Aktívum</string>
     <string name="feature_goals_ui_wallet">Portfólio</string>
-    <string name="feature_goals_ui_no_assets">Najprv pridajte aktívum v časti Majetok › Majetok.</string>
-    <string name="feature_goals_ui_no_wallets">Najprv pridajte portfólio v časti Majetok › Majetok.</string>
+    <string name="feature_goals_ui_no_assets">Najprv pridajte aktívum v časti Majetok › Aktíva.</string>
+    <string name="feature_goals_ui_no_wallets">Najprv pridajte portfólio v časti Majetok › Aktíva.</string>
     <string name="feature_goals_ui_icon">Ikona</string>
     <string name="feature_goals_ui_color">Farba</string>
     <string name="feature_goals_ui_icon_target">Terč</string>

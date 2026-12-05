@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_assets_ui_title">संपत्ति</string>
+    <string name="feature_assets_ui_title">संपत्तियाँ</string>
     <string name="feature_assets_ui_add">संपत्ति जोड़ें</string>
     <string name="feature_assets_ui_total">कुल मूल्य</string>
     <plurals name="feature_assets_ui_holdings_count">
