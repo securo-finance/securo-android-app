@@ -73,8 +73,8 @@
     <string name="feature_goals_ui_asset_hint">Securo śledzi jego wartość.</string>
     <string name="feature_goals_ui_asset">Aktywo</string>
     <string name="feature_goals_ui_wallet">Portfel</string>
-    <string name="feature_goals_ui_no_assets">Najpierw dodaj aktywo w Zarządzanie › Aktywa.</string>
-    <string name="feature_goals_ui_no_wallets">Najpierw dodaj portfel w Zarządzanie › Aktywa.</string>
+    <string name="feature_goals_ui_no_assets">Najpierw dodaj aktywo w Majątek › Aktywa.</string>
+    <string name="feature_goals_ui_no_wallets">Najpierw dodaj portfel w Majątek › Aktywa.</string>
     <string name="feature_goals_ui_icon">Ikona</string>
     <string name="feature_goals_ui_color">Kolor</string>
     <string name="feature_goals_ui_icon_target">Tarcza strzelnicza</string>

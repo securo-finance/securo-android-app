@@ -319,7 +319,7 @@
         <item quantity="other">Rozdělit %1$d transakcí</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Každá transakce se rozdělí s těmito členy. Pro přesné částky je rozdělte jednotlivě v jejich formuláři.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Zatím nemáte skupinu, se kterou byste dělili. Vytvořte ji v Správa › Skupiny.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Zatím nemáte skupinu, se kterou byste dělili. Vytvořte ji v Plán › Skupiny.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Převody, poplatky, série splátek a už rozdělené transakce zůstanou beze změny.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transakce rozdělena se skupinou</item>

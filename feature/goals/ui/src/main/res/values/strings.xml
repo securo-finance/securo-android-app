@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Securo follows its value.</string>
     <string name="feature_goals_ui_asset">Asset</string>
     <string name="feature_goals_ui_wallet">Wallet</string>
-    <string name="feature_goals_ui_no_assets">Add an asset in Setup › Assets first.</string>
-    <string name="feature_goals_ui_no_wallets">Add a wallet in Setup › Assets first.</string>
+    <string name="feature_goals_ui_no_assets">Add an asset in Wealth › Assets first.</string>
+    <string name="feature_goals_ui_no_wallets">Add a wallet in Wealth › Assets first.</string>
     <string name="feature_goals_ui_icon">Icon</string>
     <string name="feature_goals_ui_color">Color</string>
     <string name="feature_goals_ui_icon_target">Target</string>

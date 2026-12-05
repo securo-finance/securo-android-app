@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo עוקב אחרי השווי שלו.</string>
     <string name="feature_goals_ui_asset">נכס</string>
     <string name="feature_goals_ui_wallet">ארנק</string>
-    <string name="feature_goals_ui_no_assets">הוסיפו קודם נכס ב„הגדרות › נכסים”.</string>
-    <string name="feature_goals_ui_no_wallets">הוסיפו קודם ארנק ב„הגדרות › נכסים”.</string>
+    <string name="feature_goals_ui_no_assets">הוסיפו קודם נכס ב„הון › נכסים”.</string>
+    <string name="feature_goals_ui_no_wallets">הוסיפו קודם ארנק ב„הון › נכסים”.</string>
     <string name="feature_goals_ui_icon">סמל</string>
     <string name="feature_goals_ui_color">צבע</string>
     <string name="feature_goals_ui_icon_target">מטרה</string>

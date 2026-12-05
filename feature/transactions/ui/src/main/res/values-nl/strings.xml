@@ -295,7 +295,7 @@
         <item quantity="other">%1$d transacties splitsen</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Elke transactie wordt met deze leden gedeeld. Voor exacte bedragen splits je ze een voor een in hun formulier.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Je hebt nog geen groep om mee te splitsen. Maak er een in Beheer › Groepen.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Je hebt nog geen groep om mee te splitsen. Maak er een in Plannen › Groepen.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Overboekingen, kosten, reeksen termijnen en al gesplitste transacties blijven zoals ze zijn.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transactie gesplitst met de groep</item>

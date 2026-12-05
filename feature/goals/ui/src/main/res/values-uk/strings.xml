@@ -73,8 +73,8 @@
     <string name="feature_goals_ui_asset_hint">Securo відстежує його вартість.</string>
     <string name="feature_goals_ui_asset">Актив</string>
     <string name="feature_goals_ui_wallet">Портфель</string>
-    <string name="feature_goals_ui_no_assets">Спочатку додайте актив у Керування › Активи.</string>
-    <string name="feature_goals_ui_no_wallets">Спочатку додайте портфель у Керування › Активи.</string>
+    <string name="feature_goals_ui_no_assets">Спочатку додайте актив у Капітал › Активи.</string>
+    <string name="feature_goals_ui_no_wallets">Спочатку додайте портфель у Капітал › Активи.</string>
     <string name="feature_goals_ui_icon">Значок</string>
     <string name="feature_goals_ui_color">Колір</string>
     <string name="feature_goals_ui_icon_target">Мішень</string>

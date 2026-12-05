@@ -295,7 +295,7 @@
         <item quantity="other">%1$d tranzakció megosztása</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Minden tranzakció ezekkel a tagokkal lesz megosztva. Pontos összegekhez oszd meg őket egyenként az űrlapjukon.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Még nincs csoportod a megosztáshoz. Hozz létre egyet itt: Kezelés › Csoportok.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Még nincs csoportod a megosztáshoz. Hozz létre egyet itt: Tervezés › Csoportok.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Az átvezetések, díjak, részletfizetési sorozatok és a már megosztott tranzakciók változatlanok maradnak.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d tranzakció megosztva a csoporttal</item>

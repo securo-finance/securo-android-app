@@ -295,7 +295,7 @@
         <item quantity="other">Διαχωρισμός %1$d συναλλαγών</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Κάθε συναλλαγή μοιράζεται με αυτά τα μέλη. Για ακριβή ποσά, διαχωρίστε τις μία μία στη φόρμα τους.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Δεν έχετε ακόμα ομάδα για διαχωρισμό. Δημιουργήστε μία στο Διαχείριση › Ομάδες.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Δεν έχετε ακόμα ομάδα για διαχωρισμό. Δημιουργήστε μία στο Σχέδιο › Ομάδες.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Οι μεταφορές, οι χρεώσεις, οι σειρές δόσεων και οι ήδη διαχωρισμένες συναλλαγές μένουν ως έχουν.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d συναλλαγή μοιράστηκε με την ομάδα</item>
