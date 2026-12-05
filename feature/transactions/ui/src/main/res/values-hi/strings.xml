@@ -360,7 +360,8 @@
     <string name="feature_transactions_ui_paid">भुगतान किया</string>
     <string name="feature_transactions_ui_paid_body">पैसा भेजा जा चुका है। अभी तक न चुकाए गए बिल के लिए इसे बंद करें।</string>
     <string name="feature_transactions_ui_badge_unpaid">बकाया</string>
-    <string name="feature_transactions_ui_extra_options">अतिरिक्त विकल्प</string>
+    <string name="feature_transactions_ui_more_details">अधिक विवरण</string>
+    <string name="feature_transactions_ui_more_details_hint">मुद्रा, शुल्क, नोट्स और अधिक</string>
     <string name="feature_transactions_ui_badge_new">नया</string>
     <string name="feature_transactions_ui_filter_unreviewed">अनसमीक्षित</string>
     <string name="feature_transactions_ui_mark_all_reviewed">सभी को समीक्षित चिह्नित करें</string>

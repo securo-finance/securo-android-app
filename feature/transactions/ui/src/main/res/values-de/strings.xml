@@ -360,7 +360,8 @@
     <string name="feature_transactions_ui_paid">Bezahlt</string>
     <string name="feature_transactions_ui_paid_body">Das Geld ist geflossen. Deaktiviere es für eine noch offene Rechnung.</string>
     <string name="feature_transactions_ui_badge_unpaid">Unbezahlt</string>
-    <string name="feature_transactions_ui_extra_options">Weitere Optionen</string>
+    <string name="feature_transactions_ui_more_details">Weitere Details</string>
+    <string name="feature_transactions_ui_more_details_hint">Währung, Gebühr, Notizen und mehr</string>
     <string name="feature_transactions_ui_badge_new">Neu</string>
     <string name="feature_transactions_ui_filter_unreviewed">Ungeprüft</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Alle als geprüft markieren</string>

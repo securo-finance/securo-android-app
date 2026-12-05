@@ -360,7 +360,8 @@
     <string name="feature_transactions_ui_paid">Kifizetve</string>
     <string name="feature_transactions_ui_paid_body">A pénz már mozgott. Kapcsold ki egy még ki nem fizetett számlához.</string>
     <string name="feature_transactions_ui_badge_unpaid">Kifizetetlen</string>
-    <string name="feature_transactions_ui_extra_options">További beállítások</string>
+    <string name="feature_transactions_ui_more_details">További részletek</string>
+    <string name="feature_transactions_ui_more_details_hint">Pénznem, díj, megjegyzések és egyebek</string>
     <string name="feature_transactions_ui_badge_new">Új</string>
     <string name="feature_transactions_ui_filter_unreviewed">Nem ellenőrzött</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Összes megjelölése ellenőrzöttként</string>

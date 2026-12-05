@@ -376,7 +376,8 @@
     <string name="feature_transactions_ui_paid">Payé</string>
     <string name="feature_transactions_ui_paid_body">L’argent a été transféré. Désactive pour une facture pas encore payée.</string>
     <string name="feature_transactions_ui_badge_unpaid">Impayé</string>
-    <string name="feature_transactions_ui_extra_options">Options supplémentaires</string>
+    <string name="feature_transactions_ui_more_details">Plus de détails</string>
+    <string name="feature_transactions_ui_more_details_hint">Devise, frais, notes et plus</string>
     <string name="feature_transactions_ui_badge_new">Nouveau</string>
     <string name="feature_transactions_ui_filter_unreviewed">Non examiné</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Tout marquer comme examiné</string>

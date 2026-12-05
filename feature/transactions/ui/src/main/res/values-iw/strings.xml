@@ -382,7 +382,8 @@
     <string name="feature_transactions_ui_paid">שולם</string>
     <string name="feature_transactions_ui_paid_body">הכסף כבר הועבר. כבה עבור חשבון שעדיין לא שילמת.</string>
     <string name="feature_transactions_ui_badge_unpaid">לא שולם</string>
-    <string name="feature_transactions_ui_extra_options">אפשרויות נוספות</string>
+    <string name="feature_transactions_ui_more_details">פרטים נוספים</string>
+    <string name="feature_transactions_ui_more_details_hint">מטבע, עמלה, הערות ועוד</string>
     <string name="feature_transactions_ui_badge_new">חדש</string>
     <string name="feature_transactions_ui_filter_unreviewed">לא נבדק</string>
     <string name="feature_transactions_ui_mark_all_reviewed">סמן הכול כנבדק</string>

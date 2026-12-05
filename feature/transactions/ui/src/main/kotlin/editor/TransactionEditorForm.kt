@@ -12,7 +12,6 @@ import com.usesecuro.core.ui.form.SecuroTextField
 import androidx.compose.foundation.layout.wrapContentWidth
 import com.usesecuro.core.ui.workspace.ReadOnlyNotice
 import com.usesecuro.core.designsystem.theme.dims
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
@@ -147,13 +146,13 @@ internal fun EditorContent(
             )
             KindSection(uiState, onFormChange)
             AmountSection(uiState, onFormChange, amountFocus)
-            CurrencySection(uiState, onFormChange)
-            if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
+            // What every expense needs comes right after the amount, so account and category are
+            // still in view above the keyboard; currency, fee and notes wait under "More details".
             AccountsSection(uiState, onFormChange, createActions)
-            DateAndNotesSection(uiState, onFormChange)
-            // Room between the fields and the switches below.
+            DateSection(uiState, onFormChange)
+            // Room between the fields and the details below.
             Spacer(Modifier.height(dims.spacing.m))
-            OptionsSection(uiState, onFormChange)
+            MoreDetailsSection(uiState, onFormChange)
 
             // Split and attachments last, after the switches.
             if (uiState.canSplit) {
@@ -517,10 +516,10 @@ private fun CategoryChoice(
     }
 }
 
-/** The date, then notes (before the switches). */
+/** The date, and the bill and reporting dates when they apply. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ColumnScope.DateAndNotesSection(
+internal fun DateSection(
     uiState: TransactionEditorUiState,
     onFormChange: (TransactionForm) -> Unit
 ) {
@@ -547,8 +546,15 @@ internal fun ColumnScope.DateAndNotesSection(
             modifier = Modifier.fillMaxWidth()
         )
     }
+}
 
-    // Notes before the switches (pending, installments, recurring).
+/** Free-text notes, before the switches (pending, installments, recurring). */
+@Composable
+private fun NotesField(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val form = uiState.form
     SecuroTextField(
         value = form.notes,
         onValueChange = { onFormChange(form.copy(notes = it.take(NOTES_MAX))) },
@@ -562,38 +568,62 @@ internal fun ColumnScope.DateAndNotesSection(
 }
 
 /**
- * The switches (pending, installments, make recurring, and ignore / exclude / paid / flag when
- * editing), under a collapsible "Extra options" header so they don't crowd the form.
+ * The fields most transactions leave as they are: currency (and its conversion), fee, notes and the
+ * switches (pending, installments, make recurring, and ignore / exclude / paid / flag when editing),
+ * under one collapsible "More details" header so the fields every transaction needs stay in view.
  */
 @Composable
-internal fun OptionsSection(
+internal fun MoreDetailsSection(
     uiState: TransactionEditorUiState,
     onFormChange: (TransactionForm) -> Unit
 ) {
-    val form = uiState.form
-    val restricted = uiState.isRestricted || uiState.isReadOnly
-    val anyOption = (!restricted && !uiState.isTransfer && !uiState.isFee) ||
-        (uiState.isNew && form.kind != TransactionKind.TRANSFER) ||
-        (!uiState.isNew && !uiState.isReadOnly)
-    if (!anyOption) return
     val dims = MaterialTheme.dims
-    // Open when something here is already set, so an active option isn't hidden behind the header.
-    val hasActive = form.isPending || form.payInInstallments || form.makeRecurring ||
-        form.isIgnored || form.excludeFromReports || !form.isPaid || form.isFlagged
-    var expanded by rememberSaveable { mutableStateOf(hasActive) }
-    ExtraOptionsHeader(expanded = expanded) { expanded = !expanded }
+    // Open when something here is already set or wrong, so it's never hidden behind the header.
+    val hasDetails = uiState.hasMoreDetails
+    var expanded by rememberSaveable { mutableStateOf(hasDetails) }
+    // A saved transaction loads after the first frame, and a suggestion or an error can set a detail later.
+    LaunchedEffect(hasDetails) { if (hasDetails) expanded = true }
+    MoreDetailsHeader(expanded = expanded) { expanded = !expanded }
     AnimatedVisibility(visible = expanded) {
         Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+            CurrencySection(uiState, onFormChange)
+            if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
+            NotesField(uiState, onFormChange)
             OptionsSwitches(uiState, onFormChange)
         }
     }
 }
 
-/** A tappable "Extra options" header; the chevron turns as the switches below expand or collapse. */
+/**
+ * Something under "More details" differs from its default or has a mistake: another currency than
+ * the account's, a fee, notes, a switch turned on (or "paid" off), or an error on one of them.
+ */
+internal val TransactionEditorUiState.hasMoreDetails: Boolean
+    get() {
+        val accountCurrency = accounts.firstOrNull { it.id == form.accountId }?.currency
+        val otherCurrency = form.currency != null && accountCurrency != null && form.currency != accountCurrency
+        val switches = form.isPending || form.payInInstallments || form.makeRecurring ||
+            form.isIgnored || form.excludeFromReports || !form.isPaid || form.isFlagged
+        return otherCurrency || showsConversion || (canHaveFee && form.addFee) || form.notes.isNotBlank() ||
+            switches || errors.any { it in MoreDetailsErrors }
+    }
+
+/** Errors on the fields under "More details". */
+private val MoreDetailsErrors = setOf(
+    TransactionFormError.INVALID_FEE,
+    TransactionFormError.INVALID_CONVERSION,
+    TransactionFormError.INVALID_INSTALLMENTS,
+    TransactionFormError.RECURRING_END_BEFORE_DATE,
+)
+
+/**
+ * A tappable "More details" header saying what it holds; the chevron turns as the fields below
+ * expand or collapse.
+ */
 @Composable
-private fun ExtraOptionsHeader(expanded: Boolean, onToggle: () -> Unit) {
+private fun MoreDetailsHeader(expanded: Boolean, onToggle: () -> Unit) {
     val dims = MaterialTheme.dims
-    val rotation by animateFloatAsState(if (expanded) HALF_TURN else 0f, label = "extraOptionsChevron")
+    val rotation by animateFloatAsState(if (expanded) HALF_TURN else 0f, label = "moreDetailsChevron")
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -601,12 +631,21 @@ private fun ExtraOptionsHeader(expanded: Boolean, onToggle: () -> Unit) {
             .padding(vertical = dims.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            stringResource(R.string.feature_transactions_ui_extra_options),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.weight(1f),
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.feature_transactions_ui_more_details),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            // Says what's inside, so nobody has to open it to find out whether the currency is there.
+            if (!expanded) {
+                Text(
+                    stringResource(R.string.feature_transactions_ui_more_details_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         Icon(
             Icons.Rounded.ExpandMore,
             contentDescription = null,
@@ -809,5 +848,4 @@ private val TopFormErrors = setOf(
     TransactionFormError.ACCOUNT_REQUIRED,
     TransactionFormError.TO_ACCOUNT_INVALID,
     TransactionFormError.INVALID_AMOUNT_RECEIVED,
-    TransactionFormError.INVALID_CONVERSION,
 )
