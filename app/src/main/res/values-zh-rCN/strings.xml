@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">共同支出及谁欠谁多少</string>
     <string name="app_hub_invoices">发票</string>
     <string name="app_hub_invoices_body">向客户开票，跟踪应收款和应付账单</string>
-    <string name="app_accounts_hub_search">搜索交易记录</string>
     <string name="app_transactions_import">导入对账单</string>
     <string name="app_email_change_title">更改邮箱地址</string>
     <string name="app_email_change_body">管理员申请将你的账号邮箱更改为 %1$s。在你确认之前，账号将继续使用当前邮箱。</string>

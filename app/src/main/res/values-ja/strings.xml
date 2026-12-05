@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">共有の支出と誰がいくら借りているか</string>
     <string name="app_hub_invoices">請求書</string>
     <string name="app_hub_invoices_body">顧客への請求、未収金と支払うべき請求の管理</string>
-    <string name="app_accounts_hub_search">取引を検索</string>
     <string name="app_transactions_import">明細を取り込む</string>
     <string name="app_email_change_title">メールアドレスの変更</string>
     <string name="app_email_change_body">管理者がアカウントのアドレスを %1$s に変更するよう申請しました。確認するまで、アカウントは現在のアドレスを保持します。</string>

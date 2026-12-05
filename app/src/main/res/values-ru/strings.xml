@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Общие расходы и кто кому должен</string>
     <string name="app_hub_invoices">Счета на оплату</string>
     <string name="app_hub_invoices_body">Выставляйте счета клиентам, следите за долгами и оплатами</string>
-    <string name="app_accounts_hub_search">Поиск операций</string>
     <string name="app_transactions_import">Импортировать выписку</string>
     <string name="app_email_change_title">Смена адреса электронной почты</string>
     <string name="app_email_change_body">Администратор запросил смену адреса вашего аккаунта на %1$s. Пока вы не подтвердите, аккаунт сохраняет текущий адрес.</string>

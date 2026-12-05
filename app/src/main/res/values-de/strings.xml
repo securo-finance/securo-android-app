@@ -18,7 +18,6 @@
     <string name="app_hub_groups_body">Geteilte Ausgaben und wer wem was schuldet</string>
     <string name="app_hub_invoices">Rechnungen</string>
     <string name="app_hub_invoices_body">Kunden Rechnungen stellen, Offenes und zu zahlende Rechnungen verfolgen</string>
-    <string name="app_accounts_hub_search">Buchungen suchen</string>
     <string name="app_transactions_import">Kontoauszug importieren</string>
     <string name="app_email_change_title">Änderung der E-Mail-Adresse</string>
     <string name="app_email_change_body">Ein Administrator hat beantragt, die Adresse Ihres Kontos auf %1$s zu ändern. Bis Sie bestätigen, behält Ihr Konto seine aktuelle Adresse.</string>
