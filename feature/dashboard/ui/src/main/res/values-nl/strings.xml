@@ -101,4 +101,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Zoeken</string>
     <string name="feature_dashboard_ui_recent">Periodieke transacties</string>
     <string name="feature_dashboard_ui_view_all">Alles bekijken</string>
+    <string name="feature_dashboard_ui_attention">Aandacht vereist</string>
+    <string name="feature_dashboard_ui_flagged">Gemarkeerde transacties</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Verlopen: %1$d</string>
 </resources>

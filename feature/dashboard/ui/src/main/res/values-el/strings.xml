@@ -101,4 +101,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Αναζήτηση</string>
     <string name="feature_dashboard_ui_recent">Συναλλαγές περιόδου</string>
     <string name="feature_dashboard_ui_view_all">Προβολή όλων</string>
+    <string name="feature_dashboard_ui_attention">Απαιτείται ενέργεια</string>
+    <string name="feature_dashboard_ui_flagged">Σημαδεμένες συναλλαγές</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Ληξιπρόθεσμες: %1$d</string>
 </resources>

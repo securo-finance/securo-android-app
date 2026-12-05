@@ -92,4 +92,7 @@
     <string name="feature_dashboard_ui_shortcut_search">検索</string>
     <string name="feature_dashboard_ui_recent">期間内の取引</string>
     <string name="feature_dashboard_ui_view_all">すべて表示</string>
+    <string name="feature_dashboard_ui_attention">要確認</string>
+    <string name="feature_dashboard_ui_flagged">フラグ付きの取引</string>
+    <string name="feature_dashboard_ui_flagged_overdue">期限切れ: %1$d</string>
 </resources>

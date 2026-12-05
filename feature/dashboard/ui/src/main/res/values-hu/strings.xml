@@ -101,4 +101,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Keresés</string>
     <string name="feature_dashboard_ui_recent">Az időszak tranzakciói</string>
     <string name="feature_dashboard_ui_view_all">Összes</string>
+    <string name="feature_dashboard_ui_attention">Figyelmet igényel</string>
+    <string name="feature_dashboard_ui_flagged">Megjelölt tranzakciók</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Lejárt: %1$d</string>
 </resources>

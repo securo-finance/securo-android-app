@@ -109,4 +109,7 @@
     <string name="feature_dashboard_ui_shortcut_search">חיפוש</string>
     <string name="feature_dashboard_ui_recent">תנועות התקופה</string>
     <string name="feature_dashboard_ui_view_all">הצגת הכול</string>
+    <string name="feature_dashboard_ui_attention">דורש טיפול</string>
+    <string name="feature_dashboard_ui_flagged">עסקאות מסומנות</string>
+    <string name="feature_dashboard_ui_flagged_overdue">באיחור: %1$d</string>
 </resources>

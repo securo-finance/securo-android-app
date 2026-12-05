@@ -7,6 +7,7 @@ import com.usesecuro.feature.dashboard.navigation.DashboardKey
 import com.usesecuro.feature.dashboard.ui.DashboardRoute
 import com.usesecuro.feature.dashboard.ui.HomeShortcutActions
 import com.usesecuro.feature.dashboard.ui.chart.DashboardChartRoute
+import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
@@ -33,6 +34,7 @@ internal fun EntryProviderScope<NavKey>.dashboardEntry(
                 onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
                 onViewAllTransactions = { month -> navigate(TransactionsFilterKey(month.toString())) },
                 onViewAllUpcoming = { navigate(RecurringKey) },
+                onOpenFlagged = { navigate(FlaggedTransactionsKey) },
             ),
         )
     }

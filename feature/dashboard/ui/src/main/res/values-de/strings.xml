@@ -101,4 +101,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Suchen</string>
     <string name="feature_dashboard_ui_recent">Zeitraum-Transaktionen</string>
     <string name="feature_dashboard_ui_view_all">Alle anzeigen</string>
+    <string name="feature_dashboard_ui_attention">Handlungsbedarf</string>
+    <string name="feature_dashboard_ui_flagged">Markierte Transaktionen</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Überfällig: %1$d</string>
 </resources>

@@ -110,4 +110,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Cerca</string>
     <string name="feature_dashboard_ui_recent">Transazioni del periodo</string>
     <string name="feature_dashboard_ui_view_all">Vedi tutto</string>
+    <string name="feature_dashboard_ui_attention">Richiede attenzione</string>
+    <string name="feature_dashboard_ui_flagged">Transazioni contrassegnate</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Scadute: %1$d</string>
 </resources>

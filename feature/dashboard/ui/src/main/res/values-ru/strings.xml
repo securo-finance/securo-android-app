@@ -119,4 +119,7 @@
     <string name="feature_dashboard_ui_shortcut_search">Поиск</string>
     <string name="feature_dashboard_ui_recent">Транзакции за период</string>
     <string name="feature_dashboard_ui_view_all">Все</string>
+    <string name="feature_dashboard_ui_attention">Требует внимания</string>
+    <string name="feature_dashboard_ui_flagged">Отмеченные транзакции</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Просрочено: %1$d</string>
 </resources>
