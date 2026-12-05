@@ -319,7 +319,7 @@
         <item quantity="other">Разделить %1$d операции</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Каждая операция делится с этими участниками. Для точных сумм разделите их по одной в форме операции.</string>
-    <string name="feature_transactions_ui_bulk_group_none">У вас пока нет группы для разделения. Создайте её в разделе Управление › Группы.</string>
+    <string name="feature_transactions_ui_bulk_group_none">У вас пока нет группы для разделения. Создайте её в разделе План › Группы.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Переводы, комиссии, серии платежей и уже разделённые операции не меняются.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d операция разделена с группой</item>

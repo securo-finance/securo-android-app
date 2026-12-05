@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo sigue su valor.</string>
     <string name="feature_goals_ui_asset">Activo</string>
     <string name="feature_goals_ui_wallet">Cartera</string>
-    <string name="feature_goals_ui_no_assets">Primero añade un activo en Gestión › Activos.</string>
-    <string name="feature_goals_ui_no_wallets">Primero añade una cartera en Gestión › Activos.</string>
+    <string name="feature_goals_ui_no_assets">Primero añade un activo en Patrimonio › Activos.</string>
+    <string name="feature_goals_ui_no_wallets">Primero añade una cartera en Patrimonio › Activos.</string>
     <string name="feature_goals_ui_icon">Icono</string>
     <string name="feature_goals_ui_color">Color</string>
     <string name="feature_goals_ui_icon_target">Diana</string>

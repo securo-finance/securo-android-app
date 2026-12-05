@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Securo इसके मूल्य का पालन करता है।</string>
     <string name="feature_goals_ui_asset">संपत्ति</string>
     <string name="feature_goals_ui_wallet">पोर्टफोलियो</string>
-    <string name="feature_goals_ui_no_assets">पहले प्रबंधन › संपत्ति में एक संपत्ति जोड़ें।</string>
-    <string name="feature_goals_ui_no_wallets">पहले प्रबंधन › संपत्ति में एक पोर्टफोलियो जोड़ें।</string>
+    <string name="feature_goals_ui_no_assets">पहले संपत्ति › संपत्ति में एक संपत्ति जोड़ें।</string>
+    <string name="feature_goals_ui_no_wallets">पहले संपत्ति › संपत्ति में एक पोर्टफोलियो जोड़ें।</string>
     <string name="feature_goals_ui_icon">आइकन</string>
     <string name="feature_goals_ui_color">रंग</string>
     <string name="feature_goals_ui_icon_target">निशाना</string>

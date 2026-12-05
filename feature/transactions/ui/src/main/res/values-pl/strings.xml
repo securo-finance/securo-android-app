@@ -319,7 +319,7 @@
         <item quantity="other">Podziel %1$d transakcji</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Każda transakcja jest dzielona z tymi członkami. Aby podać dokładne kwoty, podziel je pojedynczo w ich formularzu.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Nie masz jeszcze grupy do podziału. Utwórz ją w Zarządzanie › Grupy.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Nie masz jeszcze grupy do podziału. Utwórz ją w Plan › Grupy.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Przelewy, opłaty, serie rat i już podzielone transakcje pozostaną bez zmian.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">Podzielono %1$d transakcję z grupą</item>

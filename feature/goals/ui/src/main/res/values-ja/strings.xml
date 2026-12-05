@@ -67,8 +67,8 @@
     <string name="feature_goals_ui_asset_hint">Securo がその評価額を追跡します。</string>
     <string name="feature_goals_ui_asset">資産</string>
     <string name="feature_goals_ui_wallet">ポートフォリオ</string>
-    <string name="feature_goals_ui_no_assets">先に 管理 › 資産 で資産を追加してください。</string>
-    <string name="feature_goals_ui_no_wallets">先に 管理 › 資産 でポートフォリオを追加してください。</string>
+    <string name="feature_goals_ui_no_assets">先に 資産状況 › 資産 で資産を追加してください。</string>
+    <string name="feature_goals_ui_no_wallets">先に 資産状況 › 資産 でポートフォリオを追加してください。</string>
     <string name="feature_goals_ui_icon">アイコン</string>
     <string name="feature_goals_ui_color">色</string>
     <string name="feature_goals_ui_icon_target">目標</string>

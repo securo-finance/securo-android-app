@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">O Securo acompanha o seu valor.</string>
     <string name="feature_goals_ui_asset">Ativo</string>
     <string name="feature_goals_ui_wallet">Carteira</string>
-    <string name="feature_goals_ui_no_assets">Adicione primeiro um ativo em Gestão › Ativos.</string>
-    <string name="feature_goals_ui_no_wallets">Adicione primeiro uma carteira em Gestão › Ativos.</string>
+    <string name="feature_goals_ui_no_assets">Adicione primeiro um ativo em Património › Ativos.</string>
+    <string name="feature_goals_ui_no_wallets">Adicione primeiro uma carteira em Património › Ativos.</string>
     <string name="feature_goals_ui_icon">Ícone</string>
     <string name="feature_goals_ui_color">Cor</string>
     <string name="feature_goals_ui_icon_target">Alvo</string>

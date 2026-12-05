@@ -283,7 +283,7 @@
         <item quantity="other">%1$d 件の取引を割り勘</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">各取引をこれらのメンバーと分担します。金額を指定する場合は、1 件ずつフォームで割り勘してください。</string>
-    <string name="feature_transactions_ui_bulk_group_none">割り勘するグループがまだありません。管理 › グループで作成してください。</string>
+    <string name="feature_transactions_ui_bulk_group_none">割り勘するグループがまだありません。計画 › グループで作成してください。</string>
     <string name="feature_transactions_ui_bulk_group_skips">振替、手数料、分割払い、割り勘済みの取引はそのままです。</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="other">%1$d 件の取引をグループで割り勘しました</item>

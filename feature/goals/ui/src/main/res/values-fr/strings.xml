@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo suit sa valeur.</string>
     <string name="feature_goals_ui_asset">Actif</string>
     <string name="feature_goals_ui_wallet">Portefeuille</string>
-    <string name="feature_goals_ui_no_assets">Ajoutez d\'abord un actif dans Gestion › Actifs.</string>
-    <string name="feature_goals_ui_no_wallets">Ajoutez d\'abord un portefeuille dans Gestion › Actifs.</string>
+    <string name="feature_goals_ui_no_assets">Ajoutez d\'abord un actif dans Patrimoine › Actifs.</string>
+    <string name="feature_goals_ui_no_wallets">Ajoutez d\'abord un portefeuille dans Patrimoine › Actifs.</string>
     <string name="feature_goals_ui_icon">Icône</string>
     <string name="feature_goals_ui_color">Couleur</string>
     <string name="feature_goals_ui_icon_target">Cible</string>

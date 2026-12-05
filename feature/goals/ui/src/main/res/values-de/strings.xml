@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Securo verfolgt seinen Wert.</string>
     <string name="feature_goals_ui_asset">Vermögenswert</string>
     <string name="feature_goals_ui_wallet">Portfolio</string>
-    <string name="feature_goals_ui_no_assets">Füge zuerst unter Verwalten › Vermögenswerte einen Vermögenswert hinzu.</string>
-    <string name="feature_goals_ui_no_wallets">Füge zuerst unter Verwalten › Vermögenswerte ein Portfolio hinzu.</string>
+    <string name="feature_goals_ui_no_assets">Füge zuerst unter Vermögen › Vermögenswerte einen Vermögenswert hinzu.</string>
+    <string name="feature_goals_ui_no_wallets">Füge zuerst unter Vermögen › Vermögenswerte ein Portfolio hinzu.</string>
     <string name="feature_goals_ui_icon">Symbol</string>
     <string name="feature_goals_ui_color">Farbe</string>
     <string name="feature_goals_ui_icon_target">Zielscheibe</string>
