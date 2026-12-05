@@ -90,9 +90,6 @@
     <string name="feature_transactions_ui_exclude">レポートから除外</string>
     <string name="feature_transactions_ui_exclude_body">残高には含まれますが、収支レポートには含まれません。</string>
     <string name="feature_transactions_ui_delete">削除</string>
-    <string name="feature_transactions_ui_delete_title">取引を削除しますか？</string>
-    <string name="feature_transactions_ui_delete_body">この取引とその添付ファイルが削除されます。</string>
-    <string name="feature_transactions_ui_delete_transfer_body">この振替の両側が削除されます。</string>
     <string name="feature_transactions_ui_notice_shared">グループの他のメンバーが共有した取引です。閲覧のみ可能です。</string>
     <string name="feature_transactions_ui_notice_synced">銀行と同期した取引です。変更できるのはカテゴリ、メモ、フラグのみです。</string>
     <string name="feature_transactions_ui_notice_synced_rename">銀行と同期した取引です。金額、日付、口座は銀行からのものです。名前は変更でき、銀行のテキストは保持されます。</string>
@@ -436,4 +433,7 @@
     <string name="feature_transactions_ui_caught_up_title">すべて完了!</string>
     <string name="feature_transactions_ui_caught_up_body">確認する取引はありません</string>
     <string name="feature_transactions_ui_show_all">すべて表示</string>
+    <string name="feature_transactions_ui_deleted_undo">取引を削除しました</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">振替を削除しました</string>
+    <string name="feature_transactions_ui_undo">元に戻す</string>
 </resources>

@@ -88,6 +88,23 @@ class FakeTransactionsRepository : TransactionsRepository {
         deleted += id to scope
     }
 
+    /** Ids hidden by [holdForDelete] and not yet deleted or released. */
+    val held = MutableStateFlow<Set<String>>(emptySet())
+
+    override suspend fun holdForDelete(id: String) {
+        held.value += id
+    }
+
+    override suspend fun deleteHeld(id: String) {
+        if (id !in held.value) return
+        delete(id, SeriesScope.THIS)
+        held.value -= id
+    }
+
+    override fun releaseHeld(id: String) {
+        held.value -= id
+    }
+
     override suspend fun unlinkRecurring(id: String) {
         unlinked += id
         transactions.value = transactions.value.map {

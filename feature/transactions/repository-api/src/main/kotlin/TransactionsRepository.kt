@@ -42,6 +42,20 @@ interface TransactionsRepository {
     suspend fun delete(id: String, scope: SeriesScope = SeriesScope.THIS)
 
     /**
+     * The first half of an undoable delete: hides [id] from every list (with the rows a delete takes
+     * along, a transfer's other side and a fee) without changing anything yet. [deleteHeld] deletes
+     * it like [delete]; [releaseHeld] shows it again. Held rows aren't saved: if the app dies first,
+     * the transaction stays.
+     */
+    suspend fun holdForDelete(id: String)
+
+    /** Deletes a row [holdForDelete] hid (only that one, never a whole series), then shows nothing of it. */
+    suspend fun deleteHeld(id: String)
+
+    /** Undo: shows a row [holdForDelete] hid again, unchanged. */
+    fun releaseHeld(id: String)
+
+    /**
      * Unlinks a synced transaction from its recurring rule (Securo's `unlink-recurring`): only the
      * link goes, the rule keeps its next date. Shown on the device right away, sent on the next sync.
      */

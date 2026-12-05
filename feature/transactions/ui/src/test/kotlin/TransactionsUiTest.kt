@@ -312,6 +312,7 @@ class TransactionsUiTest {
         id: String? = null,
         account: String? = null,
         duplicateOf: String? = null,
+        pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
     ) =
         TransactionEditorViewModel(
             id,
@@ -329,7 +330,8 @@ class TransactionsUiTest {
             Dispatchers.Main,
             attachmentQueue,
             FakeTransactionAttachmentsRepository(),
-            FakeDocumentFiles()
+            FakeDocumentFiles(),
+            pendingDelete,
         )
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -1049,6 +1051,49 @@ class TransactionsUiTest {
         assertEquals(listOf("i" to SeriesScope.ALL), repository.deleted)
         assertTrue(deleting.uiState.value.isDone)
         assertFalse(deleting.uiState.value.isSaved)
+        // A series' dialog was the confirmation: nothing waits for Undo.
+        assertTrue(repository.held.value.isEmpty())
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun deletingOneTransactionHoldsItForUndoInsteadOfDeleting() = runTest {
+        repository.transactions.value = listOf(transaction("t"))
+        val pending = PendingTransactionDelete(repository)
+        val viewModel = editor("t", pendingDelete = pending)
+        advanceUntilIdle()
+
+        viewModel.delete()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.isDone)
+        assertEquals(setOf("t"), repository.held.value)
+        assertTrue(repository.deleted.isEmpty())
+        assertEquals(PendingDelete("t", isTransfer = false), pending.pending.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun undoShowsTheTransactionAgainAndTheSnackbarGoingDeletesIt() = runTest {
+        val pending = PendingTransactionDelete(repository)
+
+        pending.hold("a", isTransfer = false)
+        val a = pending.pending.value!!
+        pending.undo(a)
+        assertTrue(repository.held.value.isEmpty())
+        assertTrue(repository.deleted.isEmpty())
+        // A late timeout of the undone snackbar deletes nothing.
+        pending.commit(a)
+        assertTrue(repository.deleted.isEmpty())
+
+        pending.hold("b", isTransfer = true)
+        // A second delete before the first snackbar went: the first is deleted for real.
+        pending.hold("c", isTransfer = false)
+        assertEquals(listOf("b" to SeriesScope.THIS), repository.deleted)
+        assertEquals(setOf("c"), repository.held.value)
+
+        pending.commit(pending.pending.value!!)
+        assertEquals(listOf("b", "c"), repository.deleted.map { it.first })
+        assertNull(pending.pending.value)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

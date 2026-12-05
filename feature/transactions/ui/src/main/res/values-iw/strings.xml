@@ -98,9 +98,6 @@
     <string name="feature_transactions_ui_exclude">החרגה מהדוחות</string>
     <string name="feature_transactions_ui_exclude_body">נספרת ביתרות, אבל לא בדוחות ההכנסות וההוצאות.</string>
     <string name="feature_transactions_ui_delete">מחיקה</string>
-    <string name="feature_transactions_ui_delete_title">למחוק את התנועה?</string>
-    <string name="feature_transactions_ui_delete_body">התנועה והקבצים המצורפים אליה יימחקו.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">שני הצדדים של ההעברה יימחקו.</string>
     <string name="feature_transactions_ui_notice_shared">שותפה על ידי חבר אחר בקבוצה: אפשר רק לצפות בה.</string>
     <string name="feature_transactions_ui_notice_synced">תנועה מסונכרנת מהבנק: אפשר לשנות רק את הקטגוריה, ההערות והסימונים.</string>
     <string name="feature_transactions_ui_notice_synced_rename">תנועה מסונכרנת מהבנק: הסכום, התאריך והחשבון מגיעים מהבנק. אפשר לשנות את שמה; הטקסט של הבנק נשמר.</string>
@@ -474,4 +471,7 @@
     <string name="feature_transactions_ui_caught_up_title">הכול מעודכן!</string>
     <string name="feature_transactions_ui_caught_up_body">אין מה לבדוק</string>
     <string name="feature_transactions_ui_show_all">הצג הכל</string>
+    <string name="feature_transactions_ui_deleted_undo">התנועה נמחקה</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">ההעברה נמחקה</string>
+    <string name="feature_transactions_ui_undo">ביטול</string>
 </resources>

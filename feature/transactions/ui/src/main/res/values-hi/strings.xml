@@ -91,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">रिपोर्ट से बाहर रखें</string>
     <string name="feature_transactions_ui_exclude_body">शेष राशि में गिना जाता है, पर आय और खर्च की रिपोर्ट में नहीं।</string>
     <string name="feature_transactions_ui_delete">हटाएँ</string>
-    <string name="feature_transactions_ui_delete_title">लेन-देन हटाएँ?</string>
-    <string name="feature_transactions_ui_delete_body">यह लेन-देन और इसके अटैचमेंट हटा दिए जाएँगे।</string>
-    <string name="feature_transactions_ui_delete_transfer_body">इस स्थानांतरण के दोनों हिस्से हटा दिए जाएँगे।</string>
     <string name="feature_transactions_ui_notice_shared">किसी समूह के दूसरे सदस्य ने साझा किया है: इसे केवल देखा जा सकता है।</string>
     <string name="feature_transactions_ui_notice_synced">बैंक से सिंक किया गया लेन-देन: केवल श्रेणी, नोट्स और फ़्लैग बदले जा सकते हैं।</string>
     <string name="feature_transactions_ui_notice_synced_rename">बैंक से सिंक किया गया लेन-देन: राशि, तारीख और खाता आपके बैंक से आते हैं। आप इसका नाम बदल सकते हैं; बैंक का टेक्स्ट रखा जाता है।</string>
@@ -452,4 +449,7 @@
     <string name="feature_transactions_ui_caught_up_title">सब हो गया!</string>
     <string name="feature_transactions_ui_caught_up_body">समीक्षा के लिए कुछ नहीं</string>
     <string name="feature_transactions_ui_show_all">सभी दिखाएं</string>
+    <string name="feature_transactions_ui_deleted_undo">लेन-देन हटाया गया</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">स्थानांतरण हटाया गया</string>
+    <string name="feature_transactions_ui_undo">पहले जैसा करें</string>
 </resources>

@@ -91,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Εξαίρεση από αναφορές</string>
     <string name="feature_transactions_ui_exclude_body">Μετρά στα υπόλοιπα αλλά όχι στις αναφορές εσόδων και εξόδων.</string>
     <string name="feature_transactions_ui_delete">Διαγραφή</string>
-    <string name="feature_transactions_ui_delete_title">Διαγραφή συναλλαγής;</string>
-    <string name="feature_transactions_ui_delete_body">Αυτή η συναλλαγή και τα συνημμένα της θα διαγραφούν.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Θα διαγραφούν και οι δύο πλευρές αυτής της μεταφοράς.</string>
     <string name="feature_transactions_ui_notice_shared">Κοινοποιήθηκε από άλλο μέλος μιας ομάδας: μπορεί μόνο να προβληθεί.</string>
     <string name="feature_transactions_ui_notice_synced">Συναλλαγή συγχρονισμένη από την τράπεζα: αλλάζουν μόνο η κατηγορία, οι σημειώσεις και οι σημάνσεις.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Συναλλαγή συγχρονισμένη από την τράπεζα: το ποσό, η ημερομηνία και ο λογαριασμός προέρχονται από την τράπεζά σας. Μπορείτε να τη μετονομάσετε· το κείμενο της τράπεζας διατηρείται.</string>
@@ -452,4 +449,7 @@
     <string name="feature_transactions_ui_caught_up_title">Όλα ενημερωμένα!</string>
     <string name="feature_transactions_ui_caught_up_body">Τίποτα για έλεγχο</string>
     <string name="feature_transactions_ui_show_all">Εμφάνιση όλων</string>
+    <string name="feature_transactions_ui_deleted_undo">Η συναλλαγή διαγράφηκε</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Η μεταφορά διαγράφηκε</string>
+    <string name="feature_transactions_ui_undo">Αναίρεση</string>
 </resources>

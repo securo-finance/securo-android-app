@@ -93,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Исключить из отчётов</string>
     <string name="feature_transactions_ui_exclude_body">Учитывается в балансах, но не в отчётах о доходах и расходах.</string>
     <string name="feature_transactions_ui_delete">Удалить</string>
-    <string name="feature_transactions_ui_delete_title">Удалить операцию?</string>
-    <string name="feature_transactions_ui_delete_body">Операция и её вложения будут удалены.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Будут удалены обе стороны этого перевода.</string>
     <string name="feature_transactions_ui_notice_shared">Добавлено другим участником группы: доступно только для просмотра.</string>
     <string name="feature_transactions_ui_notice_synced">Операция из банка: можно изменить только категорию, заметки и отметки.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Операция из банка: сумма, дата и счёт получены от банка. Её можно переименовать; текст банка сохраняется.</string>
@@ -484,4 +481,7 @@
     <string name="feature_transactions_ui_caught_up_title">Всё в порядке!</string>
     <string name="feature_transactions_ui_caught_up_body">Нечего проверять</string>
     <string name="feature_transactions_ui_show_all">Показать все</string>
+    <string name="feature_transactions_ui_deleted_undo">Операция удалена</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Перевод удалён</string>
+    <string name="feature_transactions_ui_undo">Отменить</string>
 </resources>

@@ -92,9 +92,6 @@
     <string name="feature_transactions_ui_exclude">Excluir dos relatórios</string>
     <string name="feature_transactions_ui_exclude_body">Conta nos saldos, mas não nos relatórios de receitas e despesas.</string>
     <string name="feature_transactions_ui_delete">Eliminar</string>
-    <string name="feature_transactions_ui_delete_title">Eliminar transação?</string>
-    <string name="feature_transactions_ui_delete_body">Esta transação e os seus anexos serão eliminados.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Os dois lados desta transferência serão eliminados.</string>
     <string name="feature_transactions_ui_notice_shared">Partilhada por outro membro de um grupo: só pode ser vista.</string>
     <string name="feature_transactions_ui_notice_synced">Transação sincronizada pelo banco: só a categoria, as notas e as opções podem ser alteradas.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transação sincronizada pelo banco: o valor, a data e a conta vêm do seu banco. Pode mudar-lhe o nome; o texto do banco é mantido.</string>
@@ -468,4 +465,7 @@
     <string name="feature_transactions_ui_caught_up_title">Tudo em dia!</string>
     <string name="feature_transactions_ui_caught_up_body">Nada para rever</string>
     <string name="feature_transactions_ui_show_all">Mostrar todas</string>
+    <string name="feature_transactions_ui_deleted_undo">Transação eliminada</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Transferência eliminada</string>
+    <string name="feature_transactions_ui_undo">Anular</string>
 </resources>

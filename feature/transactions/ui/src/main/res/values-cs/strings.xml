@@ -93,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Vyloučit z přehledů</string>
     <string name="feature_transactions_ui_exclude_body">Počítá se do zůstatků, ale ne do přehledů příjmů a výdajů.</string>
     <string name="feature_transactions_ui_delete">Smazat</string>
-    <string name="feature_transactions_ui_delete_title">Smazat transakci?</string>
-    <string name="feature_transactions_ui_delete_body">Tato transakce a její přílohy budou smazány.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Budou smazány obě strany tohoto převodu.</string>
     <string name="feature_transactions_ui_notice_shared">Sdílí ji jiný člen skupiny: lze ji jen zobrazit.</string>
     <string name="feature_transactions_ui_notice_synced">Transakce synchronizovaná z banky: měnit lze jen kategorii, poznámky a příznaky.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transakce synchronizovaná z banky: částka, datum a účet pocházejí z banky. Můžete ji přejmenovat; text z banky se zachová.</string>
@@ -484,4 +481,7 @@
     <string name="feature_transactions_ui_caught_up_title">Vše hotovo!</string>
     <string name="feature_transactions_ui_caught_up_body">Nic ke kontrole</string>
     <string name="feature_transactions_ui_show_all">Zobrazit vše</string>
+    <string name="feature_transactions_ui_deleted_undo">Transakce smazána</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Převod smazán</string>
+    <string name="feature_transactions_ui_undo">Zpět</string>
 </resources>

@@ -82,6 +82,9 @@ import com.usesecuro.feature.settings.navigation.SettingsKey
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.securoapp.R
 import com.usesecuro.securoapp.navigation.TopLevelDestination
+import com.usesecuro.feature.transactions.ui.TransactionUndoHost
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.Alignment
 
 /** The app for one flow: the main sections, or a full-screen flow such as onboarding or sign-in. */
 @Composable
@@ -328,6 +331,20 @@ private fun MainSections(
                     screens(contentModifier)
                 }
             }
+            // "Transaction deleted · Undo" over whichever screen the form closed to, clear of the
+            // floating bar when it shows and of the screen's add button, like a screen's own snackbar.
+            val overBar = showBar && maxWidth < dims.layout.navigationRailMinWindowWidth
+            val lift = if (overBar) {
+                dims.layout.fabClearanceCompact + dims.layout.floatingNavBarClearance
+            } else {
+                dims.layout.fabClearanceCompact
+            }
+            TransactionUndoHost(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = lift),
+            )
         }
     }
 }

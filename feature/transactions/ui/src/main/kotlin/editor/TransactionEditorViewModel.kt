@@ -1,6 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
-import com.usesecuro.feature.transactions.ui.TransactionMessages
+import com.usesecuro.feature.transactions.ui.PendingTransactionDelete
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.network.Dispatcher
@@ -70,7 +70,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     attachmentQueue: AttachmentQueue,
     attachmentsRepository: TransactionAttachmentsRepository,
     documentFiles: DocumentFiles,
-    private val messages: TransactionMessages = TransactionMessages(),
+    private val pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
     @Assisted("kind") presetKind: TransactionEditorKind? = null,
 ) : ViewModel() {
 
@@ -338,11 +338,13 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         queuedAttachments.discardDrafts()
     }
 
+    /** A series deletes at once (its dialog was the confirmation); one transaction waits for Undo. */
     fun delete(scope: SeriesScope = SeriesScope.THIS) {
-        val transaction = _uiState.value.transaction ?: return
+        val state = _uiState.value
+        val transaction = state.transaction ?: return
         viewModelScope.launch {
-            repository.delete(transaction.id, scope)
-            messages.postDeleted()
+            if (state.isSeries) repository.delete(transaction.id, scope)
+            else pendingDelete.hold(transaction.id, isTransfer = state.isTransfer)
             _uiState.update { it.copy(isDone = true) }
         }
     }
@@ -381,12 +383,8 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         val state = _uiState.value
         val transaction = state.transaction ?: return
         if (!state.canUnlinkRecurring) return
-        _uiState.update {
-            it.copy(
-                linkedRule = null,
-                transaction = transaction.copy(recurringId = null, isRecurring = false)
-            )
-        }
+        val unlinked = transaction.copy(recurringId = null, isRecurring = false)
+        _uiState.update { it.copy(linkedRule = null, transaction = unlinked) }
         viewModelScope.launch { repository.unlinkRecurring(transaction.id) }
     }
 

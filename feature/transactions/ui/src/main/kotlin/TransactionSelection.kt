@@ -235,9 +235,6 @@ internal class TransactionSelection(
 
     fun dismissOutcome() = _state.update { it.copy(outcome = null) }
 
-    /** Shows [outcome] in the snackbar (a transaction deleted from its form). */
-    fun show(outcome: BulkOutcome) = _state.update { it.copy(outcome = outcome) }
-
     private fun run(action: BulkAction, block: suspend (Set<String>) -> BulkResult) {
         val ids = _state.value.selected
         if (ids.isEmpty() || _state.value.isWorking) return

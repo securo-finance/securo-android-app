@@ -66,7 +66,9 @@ import javax.inject.Singleton
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -110,6 +112,9 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
     override val serverChanges: Flow<Unit> = _serverChanges
     private val feeCategoryMutex = Mutex()
 
+    /** Rows hidden for an undoable delete ([holdForDelete]): the rows hidden, by the row asked for. */
+    private val held = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
+
     override fun observeMonth(month: LocalDate): Flow<List<Transaction>> {
         val first = month.firstOfMonth()
         val last = first.plus(DatePeriod(months = 1)).minus(DatePeriod(days = 1))
@@ -120,8 +125,12 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
     override fun observeAll(): Flow<List<Transaction>> = observeRange("0000-01-01", "9999-12-31")
 
     private fun observeRange(from: String, to: String): Flow<List<Transaction>> {
+        val shown = combine(dao.observeRange(from, to), held) { rows, held ->
+            val hidden = held.values.flatten().toSet()
+            if (hidden.isEmpty()) rows else rows.filterNot { it.id in hidden }
+        }
         return combine(
-            dao.observeRange(from, to),
+            shown,
             accountsRepository.observeAccounts(),
             categoriesRepository.observeCategories(),
             accountsRepository.primaryCurrency,
@@ -612,6 +621,25 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
         deleteRow(row, scope)
         syncRequester.requestSync()
     }
+
+    override suspend fun holdForDelete(id: String) {
+        val row = dao.get(id) ?: return
+        val hidden = buildSet {
+            add(id)
+            row.transferPairId?.let { dao.counterpart(it, id) }?.let { add(it.id) }
+            feeLinkAround(row)?.let { add(it.feeId) }
+        }
+        held.update { it + (id to hidden) }
+    }
+
+    override suspend fun deleteHeld(id: String) {
+        if (id !in held.value) return
+        // Deleted first, shown again after: the rows never flash back in between.
+        delete(id, SeriesScope.THIS)
+        held.update { it - id }
+    }
+
+    override fun releaseHeld(id: String) = held.update { it - id }
 
     override suspend fun setCategory(ids: Collection<String>, categoryId: String?): BulkResult =
         bulkEdit(
