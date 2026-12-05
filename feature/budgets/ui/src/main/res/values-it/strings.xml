@@ -43,6 +43,8 @@
     <string name="feature_budgets_ui_over">%1$s oltre</string>
     <string name="feature_budgets_ui_used">%1$s usati</string>
     <string name="feature_budgets_ui_includes_projected">Include le spese in sospeso e previste</string>
+    <string name="feature_budgets_ui_per_day">Resta entro %1$s al giorno per rispettare il budget</string>
+    <string name="feature_budgets_ui_pace_mark">Il segno indica dove sarebbe oggi un ritmo costante</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d oltre il budget</item>
         <item quantity="many">%d oltre il budget</item>

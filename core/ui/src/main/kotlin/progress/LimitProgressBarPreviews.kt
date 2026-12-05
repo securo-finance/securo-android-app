@@ -30,6 +30,7 @@ private fun LimitProgressBarPreview() {
                 LimitProgressBar(fraction = 0.45f, modifier = bar, projectedFraction = 0.7f)
                 LimitProgressBar(fraction = 0.85f, modifier = bar)
                 LimitProgressBar(fraction = 1.1f, modifier = bar)
+                LimitProgressBar(fraction = 0.45f, modifier = bar, paceFraction = 0.6f)
             }
         }
     }

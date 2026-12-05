@@ -46,6 +46,8 @@
     <string name="feature_budgets_ui_over">Prekročené o %1$s</string>
     <string name="feature_budgets_ui_used">Využité %1$s</string>
     <string name="feature_budgets_ui_includes_projected">Zahŕňa čakajúce a predpokladané výdavky</string>
+    <string name="feature_budgets_ui_per_day">Držte sa %1$s denne, aby ste zostali v rozpočte</string>
+    <string name="feature_budgets_ui_pace_mark">Značka ukazuje, kde by dnes bolo rovnomerné tempo</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">Prekročené: %d</item>
         <item quantity="few">Prekročené: %d</item>

@@ -37,6 +37,8 @@
     <string name="feature_budgets_ui_over">%1$s 超過</string>
     <string name="feature_budgets_ui_used">%1$s 使用</string>
     <string name="feature_budgets_ui_includes_projected">保留中と予定の支出を含みます</string>
+    <string name="feature_budgets_ui_per_day">予算内に収めるには1日%1$sまで</string>
+    <string name="feature_budgets_ui_pace_mark">目印は今日時点の均等なペースです</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="other">%d 件が予算超過</item>
     </plurals>

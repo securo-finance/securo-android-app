@@ -13,8 +13,10 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.LayoutDirection
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.designsystem.theme.dims
 
 /** Where a spending limit turns amber and red (spec section 6, rule 9). */
 const val LIMIT_WARNING_FRACTION = 0.8f
@@ -33,14 +35,20 @@ fun limitColor(fraction: Float): Color = when {
  * Spending against a limit (the spec's `ScProgressBar` for budgets). The solid part is what was
  * spent, colored by [limitColor]; the lighter part ahead of it is what is still expected
  * ([projectedFraction]). Both animate, read only while drawing.
+ *
+ * [paceFraction] draws a thin tick across the bar where spending would be today at an even pace
+ * through the month (the web's spending-pace mark): a fill past the tick is ahead of pace.
  */
 @Composable
 fun LimitProgressBar(
     fraction: Float,
     modifier: Modifier = Modifier,
     projectedFraction: Float? = null,
+    paceFraction: Float? = null,
     trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
 ) {
+    val dims = MaterialTheme.dims
+    val paceColor = MaterialTheme.colorScheme.onSurface.copy(alpha = PACE_MARK_ALPHA)
     val color = limitColor(fraction)
     val projectedColor = limitColor(projectedFraction ?: fraction).copy(alpha = 0.35f)
     val spent by animateFloatAsState(
@@ -68,8 +76,25 @@ fun LimitProgressBar(
                 val width = size.width * spent
                 drawRoundRect(color, topLeft = startFor(width), size = Size(width, size.height), cornerRadius = radius)
             }
+            if (paceFraction != null) {
+                // A little taller than the bar, so it reads as "today" over any fill color.
+                val stroke = dims.progress.stroke.toPx()
+                val overhang = dims.spacing.xxs.toPx()
+                val along = size.width * paceFraction.coerceIn(0f, 1f)
+                val x = (if (rtl) size.width - along else along).coerceIn(stroke / 2f, size.width - stroke / 2f)
+                drawLine(
+                    paceColor,
+                    start = Offset(x, -overhang),
+                    end = Offset(x, size.height + overhang),
+                    strokeWidth = stroke,
+                    cap = StrokeCap.Round,
+                )
+            }
         },
     )
 }
 
 private const val ANIMATION_MILLIS = 600
+
+/** The pace tick is a quiet guide, not a value, so it is softer than the content color. */
+private const val PACE_MARK_ALPHA = 0.6f

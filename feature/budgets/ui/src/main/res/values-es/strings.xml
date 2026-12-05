@@ -43,6 +43,8 @@
     <string name="feature_budgets_ui_over">%1$s de más</string>
     <string name="feature_budgets_ui_used">%1$s usado</string>
     <string name="feature_budgets_ui_includes_projected">Incluye gastos pendientes y previstos</string>
+    <string name="feature_budgets_ui_per_day">Gasta hasta %1$s al día para no pasarte</string>
+    <string name="feature_budgets_ui_pace_mark">La marca es donde estaría un ritmo constante hoy</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d superado</item>
         <item quantity="many">%d superados</item>

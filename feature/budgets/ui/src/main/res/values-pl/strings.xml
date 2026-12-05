@@ -46,6 +46,8 @@
     <string name="feature_budgets_ui_over">Przekroczono o %1$s</string>
     <string name="feature_budgets_ui_used">Wykorzystano %1$s</string>
     <string name="feature_budgets_ui_includes_projected">Obejmuje oczekujące i przewidywane wydatki</string>
+    <string name="feature_budgets_ui_per_day">Wydawaj do %1$s dziennie, aby zmieścić się w budżecie</string>
+    <string name="feature_budgets_ui_pace_mark">Znacznik pokazuje, gdzie byłoby dziś równe tempo</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d przekroczony</item>
         <item quantity="few">%d przekroczone</item>

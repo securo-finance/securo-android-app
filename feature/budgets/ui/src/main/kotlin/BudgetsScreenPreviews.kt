@@ -16,6 +16,10 @@ import kotlinx.datetime.LocalDate
 
 private val PreviewCurrency = CurrencyCode("USD")
 private val PreviewMonth = LocalDate(2026, 9, 1)
+
+/** The 18th of September's 30 days, for the pace mark. */
+private const val PREVIEW_DAY = 18
+private const val PREVIEW_DAYS = 30
 private val PreviewZero = Money(BigDecimal("0.00"), PreviewCurrency)
 
 private val PreviewBudgetLines = listOf(
@@ -140,7 +144,8 @@ internal fun BudgetsScreenSample() {
         BudgetsScreen(
             uiState = BudgetsUiState(
                 month = PreviewMonth,
-                presentation = PreviewLoadedPresentation
+                presentation = PreviewLoadedPresentation,
+                pace = MonthPace(day = PREVIEW_DAY, days = PREVIEW_DAYS),
             ),
             onSelectMonth = {},
             onRefresh = {},

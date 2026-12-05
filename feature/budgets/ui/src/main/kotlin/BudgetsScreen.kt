@@ -236,6 +236,7 @@ internal fun BudgetsScreen(
 
                             else -> budgetItems(
                                 presentation,
+                                uiState.pace,
                                 month,
                                 onOpenEditor,
                                 onDiscard,
@@ -251,6 +252,7 @@ internal fun BudgetsScreen(
 
 private fun LazyGridScope.budgetItems(
     p: BudgetsPresentation,
+    pace: MonthPace?,
     month: String,
     onOpenEditor: (BudgetEditorKey) -> Unit,
     onDiscard: (String) -> Unit,
@@ -264,7 +266,7 @@ private fun LazyGridScope.budgetItems(
     }
     if (p.budgeted.isNotEmpty()) {
         if (p.showsSummary) {
-            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { MovingCell { SummaryCard(p) } }
+            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { MovingCell { SummaryCard(p, pace) } }
         }
         item(key = BudgetsScreenKeys.BUDGETED_HEADER.key, span = FullLine) {
             MovingCell { SectionHeader(R.string.feature_budgets_ui_section_budgets, action = menu) }
@@ -349,7 +351,7 @@ private fun MonthHeader(
 private const val SHOW_FUTURE_MONTHS = false
 
 @Composable
-private fun SummaryCard(p: BudgetsPresentation) {
+private fun SummaryCard(p: BudgetsPresentation, pace: MonthPace?) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val over = p.remaining.amount.signum() < 0
@@ -382,6 +384,7 @@ private fun SummaryCard(p: BudgetsPresentation) {
             LimitProgressBar(
                 fraction = (p.usedFraction ?: 0.0).toFloat(),
                 modifier = Modifier.fillMaxWidth().height(dims.bar.thick),
+                paceFraction = pace?.fraction,
             )
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -408,7 +411,14 @@ private fun SummaryCard(p: BudgetsPresentation) {
                     )
                 }
             }
-            ProjectedNote()
+            // The month's money as a daily allowance: a number to act on today, not only a total.
+            pace?.perDay(p.remaining)?.let { perDay ->
+                Text(
+                    stringResource(R.string.feature_budgets_ui_per_day, amountText(perDay)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            ProjectedNote(showsPaceMark = pace != null)
             if (p.overCount > 0 || p.warningCount > 0) {
                 Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                     if (p.overCount > 0) {
@@ -435,11 +445,15 @@ private fun SummaryCard(p: BudgetsPresentation) {
     }
 }
 
-/** What the spent amounts count: pending and projected transactions too. */
+/**
+ * What the spent amounts count: pending and projected transactions too. With [showsPaceMark],
+ * it also says what the tick on the summary's bar means, as one note.
+ */
 @Composable
-private fun ProjectedNote(modifier: Modifier = Modifier) {
+private fun ProjectedNote(modifier: Modifier = Modifier, showsPaceMark: Boolean = false) {
+    val note = stringResource(R.string.feature_budgets_ui_includes_projected)
     Text(
-        stringResource(R.string.feature_budgets_ui_includes_projected),
+        if (showsPaceMark) "$note\n${stringResource(R.string.feature_budgets_ui_pace_mark)}" else note,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier,

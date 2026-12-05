@@ -7,7 +7,12 @@ import com.usesecuro.feature.budgets.repositoryapi.BudgetMonth
 import com.usesecuro.feature.budgets.repositoryapi.BudgetStatus
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsError
 import com.usesecuro.feature.budgets.repositoryapi.summary
+import java.math.BigDecimal
+import java.math.RoundingMode
+import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.plus
 
 internal data class BudgetsUiState(
     val month: LocalDate,
@@ -20,7 +25,37 @@ internal data class BudgetsUiState(
     val error: BudgetsError? = null,
     /** How many budgets the last "Copy to next month" copied. */
     val copied: Int? = null,
+    /** Where today falls in the shown month; only for the current month. */
+    val pace: MonthPace? = null,
 )
+
+/**
+ * Today as a point in the month, for the spending-pace mark and the daily allowance (the web's
+ * spending-pace widget): [day] counts today, so on the last day one day is left.
+ */
+@Immutable
+internal data class MonthPace(val day: Int, val days: Int) {
+    /** Where spending would be today if it went evenly through the month. */
+    val fraction: Float get() = day.toFloat() / days
+
+    val daysLeft: Int get() = days - day + 1
+
+    /**
+     * What can still be spent each day to end the month within [remaining]; null when nothing
+     * is left. Rounded down, so following it never ends over budget.
+     */
+    fun perDay(remaining: Money): Money? = remaining.takeIf { it.amount.signum() > 0 }?.let {
+        Money(it.amount.divide(BigDecimal(daysLeft), Money.SCALE, RoundingMode.DOWN), it.currency)
+    }
+
+    companion object {
+        fun of(today: LocalDate): MonthPace {
+            val first = LocalDate(today.year, today.month, 1)
+            val days = first.daysUntil(first.plus(DatePeriod(months = 1)))
+            return MonthPace(today.day, days)
+        }
+    }
+}
 
 /** The month, sorted and summed once per change (never per recomposition). */
 @Immutable

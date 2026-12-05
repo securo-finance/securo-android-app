@@ -1,6 +1,7 @@
 package com.usesecuro.feature.budgets.ui
 
 import com.usesecuro.core.common.money.parseDecimal
+import com.usesecuro.core.common.time.DayClock
 import com.usesecuro.core.common.time.MonthClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -34,6 +35,7 @@ internal class BudgetsViewModel @Inject constructor(
     private val repository: BudgetsRepository,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
     private val clock: MonthClock,
+    private val dayClock: DayClock,
 ) : ViewModel() {
 
     private fun currentMonth(): LocalDate = clock.currentMonth()
@@ -57,6 +59,8 @@ internal class BudgetsViewModel @Inject constructor(
             isRefreshing = refresh.isRefreshing,
             error = refresh.error,
             copied = refresh.copied,
+            pace = dayClock.today().takeIf { it.year == month.year && it.month == month.month }
+                ?.let(MonthPace::of),
         )
     }.stateIn(
         viewModelScope,
