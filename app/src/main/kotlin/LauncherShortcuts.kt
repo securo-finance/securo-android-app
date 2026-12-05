@@ -2,7 +2,12 @@ package com.usesecuro.securoapp
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Canvas
+import android.graphics.Color
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
@@ -16,6 +21,7 @@ import com.usesecuro.core.ui.workspace.WorkspaceModules
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
@@ -28,13 +34,13 @@ enum class LauncherShortcut(
     val request: String,
     @StringRes val shortLabel: Int,
     @StringRes val longLabel: Int,
-    val icon: Int,
+    @DrawableRes val icon: Int,
     val writes: Boolean,
 ) {
-    EXPENSE("NEW_EXPENSE", R.string.app_shortcut_expense, R.string.app_shortcut_expense_long, R.mipmap.ic_shortcut_expense, writes = true),
-    INCOME("NEW_INCOME", R.string.app_shortcut_income, R.string.app_shortcut_income_long, R.mipmap.ic_shortcut_income, writes = true),
-    TRANSFER("NEW_TRANSFER", R.string.app_shortcut_transfer, R.string.app_shortcut_transfer_long, R.mipmap.ic_shortcut_transfer, writes = true),
-    SEARCH("SEARCH_TRANSACTIONS", R.string.app_shortcut_search, R.string.app_shortcut_search_long, R.mipmap.ic_shortcut_search, writes = false),
+    EXPENSE("NEW_EXPENSE", R.string.app_shortcut_expense, R.string.app_shortcut_expense_long, R.drawable.ic_shortcut_expense_foreground, writes = true),
+    INCOME("NEW_INCOME", R.string.app_shortcut_income, R.string.app_shortcut_income_long, R.drawable.ic_shortcut_income_foreground, writes = true),
+    TRANSFER("NEW_TRANSFER", R.string.app_shortcut_transfer, R.string.app_shortcut_transfer_long, R.drawable.ic_shortcut_transfer_foreground, writes = true),
+    SEARCH("SEARCH_TRANSACTIONS", R.string.app_shortcut_search, R.string.app_shortcut_search_long, R.drawable.ic_shortcut_search_foreground, writes = false),
     ;
 
     companion object {
@@ -80,7 +86,7 @@ class LauncherShortcuts @Inject constructor(
             ShortcutInfoCompat.Builder(context, shortcut.name)
                 .setShortLabel(context.getString(shortcut.shortLabel))
                 .setLongLabel(context.getString(shortcut.longLabel))
-                .setIcon(IconCompat.createWithResource(context, shortcut.icon))
+                .setIcon(adaptiveIcon(shortcut.icon))
                 .setIntent(intent)
                 .setRank(rank)
                 .build()
@@ -88,8 +94,30 @@ class LauncherShortcuts @Inject constructor(
         ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts)
     }
 
+    /**
+     * The glyph [foreground] on the launcher icon's white, drawn into a bitmap the launcher masks
+     * to its own shape. A resource icon would be resolved by name in the launcher, which some
+     * launchers fail to do for an app's own drawables (it showed a blank circle).
+     */
+    private fun adaptiveIcon(@DrawableRes foreground: Int): IconCompat {
+        val size = (ADAPTIVE_ICON_DP * context.resources.displayMetrics.density).roundToInt()
+        val bitmap = createBitmap(size, size)
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(Color.WHITE)
+        ContextCompat.getDrawable(context, foreground)?.let { glyph ->
+            glyph.setBounds(0, 0, size, size)
+            glyph.draw(canvas)
+        }
+        return IconCompat.createWithAdaptiveBitmap(bitmap)
+    }
+
     /** Tells the launcher [shortcut] was used, so it ranks the shortcuts by the person's habits. */
     fun reportUsed(shortcut: LauncherShortcut) {
         ShortcutManagerCompat.reportShortcutUsed(context, shortcut.name)
+    }
+
+    private companion object {
+        /** An adaptive icon's full canvas, of which the launcher shows the middle 72 dp. */
+        const val ADAPTIVE_ICON_DP = 108
     }
 }
