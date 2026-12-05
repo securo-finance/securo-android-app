@@ -223,7 +223,7 @@ private fun NavItem(
 }
 
 /** The selected item's pill: the workspace color, light enough that the icon on it keeps its contrast. */
-internal const val NAV_INDICATOR_ALPHA = 0.14f
+internal const val NAV_INDICATOR_ALPHA = com.usesecuro.core.designsystem.theme.INDICATOR_TINT_ALPHA
 
 /** Larger counts show as "99+". */
 private const val MAX_BADGE_COUNT = 99

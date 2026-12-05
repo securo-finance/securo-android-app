@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.component.ShimmerTiles
@@ -380,6 +381,7 @@ internal fun TransactionsScreen(
                                         },
                                         action = R.string.feature_transactions_ui_empty_import.takeIf { canImport },
                                         onAction = { onImport?.invoke() },
+                                        sectionIcon = SecuroIcons.Transactions,
                                     )
                                 }
 

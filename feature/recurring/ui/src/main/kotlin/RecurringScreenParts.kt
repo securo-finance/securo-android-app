@@ -1,5 +1,7 @@
 package com.usesecuro.feature.recurring.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
@@ -302,6 +304,7 @@ internal fun RecurringEmptyState(onAdd: () -> Unit) {
         onAction = onAdd,
         modifier = Modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.huge),
+        icon = painterResource(SecuroIcons.Repeat),
     )
 }
 

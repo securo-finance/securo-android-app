@@ -1,5 +1,7 @@
 package com.usesecuro.feature.connections.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.runtime.ReadOnlyComposable
@@ -202,6 +204,7 @@ internal fun ConnectionsScreen(
                                     .padding(top = dims.layout.loadingTop),
                                 actionText = stringResource(R.string.feature_connections_ui_connect).takeIf { canWrite },
                                 onAction = onConnect.takeIf { canWrite },
+                                icon = painterResource(SecuroIcons.Bank),
                             )
                         }
 

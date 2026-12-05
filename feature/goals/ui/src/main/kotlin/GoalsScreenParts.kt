@@ -1,5 +1,7 @@
 package com.usesecuro.feature.goals.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.format.percentColumnWidth
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.layout.PaddingValues
@@ -324,6 +326,8 @@ internal fun GoalsEmptyState(filter: GoalFilter, onAdd: () -> Unit) {
         onAction = onAdd,
         modifier = Modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.huge),
+        // A filter with nothing to show is "nothing matches", not "nothing yet": no section mark.
+        icon = if (canAdd) painterResource(SecuroIcons.Goals) else null,
     )
 }
 

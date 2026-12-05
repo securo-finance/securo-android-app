@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.ui.fab.ExpandableFabState
 import com.usesecuro.core.ui.fab.ExpandableFab
@@ -458,6 +460,7 @@ internal fun AssetsEmptyState(onAdd: () -> Unit) {
         onAction = onAdd,
         modifier = Modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xxxl),
+        icon = painterResource(SecuroIcons.Assets),
     )
 }
 

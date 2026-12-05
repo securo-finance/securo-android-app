@@ -1,5 +1,7 @@
 package com.usesecuro.feature.notifications.ui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.material.icons.outlined.Notifications
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import android.text.format.DateUtils
@@ -153,6 +155,7 @@ private fun NoNotifications(modifier: Modifier = Modifier) {
                 title = stringResource(R.string.feature_notifications_ui_empty_title),
                 message = stringResource(R.string.feature_notifications_ui_empty_body),
                 modifier = Modifier.contentWidth().padding(dims.spacing.xl).padding(top = if (expanded) 0.dp else dims.spacing.xxxl),
+                icon = rememberVectorPainter(Icons.Outlined.Notifications),
             )
         }
     }

@@ -1,5 +1,7 @@
 package com.usesecuro.feature.payees.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
 import com.usesecuro.core.designsystem.component.ShimmerTiles
@@ -282,6 +284,7 @@ internal fun PayeesScreen(
                                             EmptyState(
                                                 stringResource(if (uiState.all.isEmpty()) R.string.feature_payees_ui_empty else R.string.feature_payees_ui_no_match),
                                                 Modifier.contentWidth().padding(dims.spacing.xxl),
+                                                icon = if (uiState.all.isEmpty()) painterResource(SecuroIcons.Payees) else null,
                                             )
                                         }
 
