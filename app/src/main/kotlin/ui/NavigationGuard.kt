@@ -71,7 +71,10 @@ internal class NavigationGuard {
     }
 
     private companion object {
-        /** A screen slides for 250 ms (`SCREEN_SLIDE_MILLIS` in `SecuroApp.kt`), plus a margin. */
+        /**
+         * A screen's slide spring (`ScreenMotion.slide`, damping 0.9, stiffness 700) is visually
+         * settled in about 250 ms; plus a margin.
+         */
         const val MIN_INTERVAL_MILLIS = 350L
     }
 }
