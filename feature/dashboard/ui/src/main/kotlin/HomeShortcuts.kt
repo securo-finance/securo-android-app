@@ -64,8 +64,9 @@ internal fun HomeShortcuts(actions: HomeShortcutActions, modifier: Modifier = Mo
     val dims = MaterialTheme.dims
     val colors = SecuroTheme.extendedColors
     val canWrite = LocalWorkspaceAccess.current.canWrite
+    val inView = rememberShortcutsInViewReporter()
     Row(
-        modifier.contentWidth(),
+        modifier.contentWidth().then(inView),
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs),
         verticalAlignment = Alignment.Top,
     ) {
