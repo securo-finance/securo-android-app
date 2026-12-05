@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Προϋπ/σμοί</string>
     <string name="app_hub_accounts">Λογ/σμοί</string>
     <string name="app_plan_more">Περισσότερα</string>
+    <string name="app_shortcut_expense">Έξοδο</string>
+    <string name="app_shortcut_expense_long">Νέο έξοδο</string>
+    <string name="app_shortcut_income">Έσοδο</string>
+    <string name="app_shortcut_income_long">Νέο έσοδο</string>
+    <string name="app_shortcut_transfer">Μεταφορά</string>
+    <string name="app_shortcut_transfer_long">Νέα μεταφορά</string>
+    <string name="app_shortcut_search">Αναζήτηση</string>
+    <string name="app_shortcut_search_long">Αναζήτηση συναλλαγών</string>
 </resources>

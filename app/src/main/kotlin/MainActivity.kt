@@ -39,7 +39,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.connectivity.NetworkMonitor
+import com.usesecuro.core.notifications.EXTRA_OPEN_SECTION
 import com.usesecuro.core.notifications.NotificationTokens
+import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
@@ -85,8 +87,17 @@ class MainActivity : FragmentActivity() {
         )
     }
 
+    @Inject
+    lateinit var launcherShortcuts: LauncherShortcuts
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        takeRequest(intent)
+    }
+
+    /** A section request, and, when it came from a launcher shortcut, its use for the launcher's ranking. */
+    private fun takeRequest(intent: Intent?) {
+        LauncherShortcut.forRequest(intent?.getStringExtra(EXTRA_OPEN_SECTION))?.let(launcherShortcuts::reportUsed)
         sectionRequests.take(intent)
     }
 
@@ -107,7 +118,7 @@ class MainActivity : FragmentActivity() {
         window.decorView.filterTouchesWhenObscured = true
         enableEdgeToEdge()
         // Only a fresh start: after a rotation the request was already handled.
-        if (savedInstanceState == null) sectionRequests.take(intent)
+        if (savedInstanceState == null) takeRequest(intent)
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
@@ -152,7 +163,8 @@ class MainActivity : FragmentActivity() {
                             uiState,
                             networkMonitor,
                             entryInstallers,
-                            sectionRequests
+                            sectionRequests,
+                            launcherShortcuts::publish,
                         )
                     }
                 }
@@ -167,8 +179,13 @@ private fun SecuroRoot(
     networkMonitor: NetworkMonitor,
     entryInstallers: Set<EntryProviderInstaller>,
     sectionRequests: SectionRequests,
+    publishShortcuts: suspend (WorkspaceAccess?) -> Unit,
     profile: ProfileViewModel = hiltViewModel(),
 ) {
+    // The launcher's shortcuts follow the active workspace's role; signed out, there are none.
+    val access by profile.workspaceAccess.collectAsStateWithLifecycle()
+    val shortcutAccess = access.takeIf { uiState is MainActivityUiState.Main }
+    LaunchedEffect(shortcutAccess) { publishShortcuts(shortcutAccess) }
     when (uiState) {
         MainActivityUiState.Loading -> Box(
             Modifier

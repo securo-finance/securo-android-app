@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Бюджеты</string>
     <string name="app_hub_accounts">Счета</string>
     <string name="app_plan_more">Ещё</string>
+    <string name="app_shortcut_expense">Расход</string>
+    <string name="app_shortcut_expense_long">Новый расход</string>
+    <string name="app_shortcut_income">Доход</string>
+    <string name="app_shortcut_income_long">Новый доход</string>
+    <string name="app_shortcut_transfer">Перевод</string>
+    <string name="app_shortcut_transfer_long">Новый перевод</string>
+    <string name="app_shortcut_search">Поиск</string>
+    <string name="app_shortcut_search_long">Поиск операций</string>
 </resources>

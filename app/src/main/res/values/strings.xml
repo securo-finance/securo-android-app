@@ -34,4 +34,13 @@
     <string name="app_hub_budgets">Budgets</string>
     <string name="app_hub_accounts">Accounts</string>
     <string name="app_plan_more">More</string>
+    <!-- Launcher shortcuts (long-press the app icon): the same four as Home's shortcut row. Short <= 10 characters, long <= 25. -->
+    <string name="app_shortcut_expense">Expense</string>
+    <string name="app_shortcut_expense_long">New expense</string>
+    <string name="app_shortcut_income">Income</string>
+    <string name="app_shortcut_income_long">New income</string>
+    <string name="app_shortcut_transfer">Transfer</string>
+    <string name="app_shortcut_transfer_long">New transfer</string>
+    <string name="app_shortcut_search">Search</string>
+    <string name="app_shortcut_search_long">Search transactions</string>
 </resources>

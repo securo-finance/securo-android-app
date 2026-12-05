@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Budżety</string>
     <string name="app_hub_accounts">Konta</string>
     <string name="app_plan_more">Więcej</string>
+    <string name="app_shortcut_expense">Wydatek</string>
+    <string name="app_shortcut_expense_long">Nowy wydatek</string>
+    <string name="app_shortcut_income">Przychód</string>
+    <string name="app_shortcut_income_long">Nowy przychód</string>
+    <string name="app_shortcut_transfer">Przelew</string>
+    <string name="app_shortcut_transfer_long">Nowy przelew</string>
+    <string name="app_shortcut_search">Szukaj</string>
+    <string name="app_shortcut_search_long">Szukaj transakcji</string>
 </resources>

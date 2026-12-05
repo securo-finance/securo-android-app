@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">予算</string>
     <string name="app_hub_accounts">口座</string>
     <string name="app_plan_more">その他</string>
+    <string name="app_shortcut_expense">支出</string>
+    <string name="app_shortcut_expense_long">支出を追加</string>
+    <string name="app_shortcut_income">収入</string>
+    <string name="app_shortcut_income_long">収入を追加</string>
+    <string name="app_shortcut_transfer">振替</string>
+    <string name="app_shortcut_transfer_long">振替を追加</string>
+    <string name="app_shortcut_search">検索</string>
+    <string name="app_shortcut_search_long">取引を検索</string>
 </resources>

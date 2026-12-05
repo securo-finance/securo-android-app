@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Budget</string>
     <string name="app_hub_accounts">Conti</string>
     <string name="app_plan_more">Altro</string>
+    <string name="app_shortcut_expense">Spesa</string>
+    <string name="app_shortcut_expense_long">Nuova spesa</string>
+    <string name="app_shortcut_income">Entrata</string>
+    <string name="app_shortcut_income_long">Nuova entrata</string>
+    <string name="app_shortcut_transfer">Giroconto</string>
+    <string name="app_shortcut_transfer_long">Nuovo giroconto</string>
+    <string name="app_shortcut_search">Cerca</string>
+    <string name="app_shortcut_search_long">Cerca transazioni</string>
 </resources>

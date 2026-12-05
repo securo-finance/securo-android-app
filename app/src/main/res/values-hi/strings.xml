@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">बजट</string>
     <string name="app_hub_accounts">खाते</string>
     <string name="app_plan_more">और</string>
+    <string name="app_shortcut_expense">खर्च</string>
+    <string name="app_shortcut_expense_long">नया खर्च</string>
+    <string name="app_shortcut_income">आय</string>
+    <string name="app_shortcut_income_long">नई आय</string>
+    <string name="app_shortcut_transfer">ट्रांसफ़र</string>
+    <string name="app_shortcut_transfer_long">नया ट्रांसफ़र</string>
+    <string name="app_shortcut_search">खोजें</string>
+    <string name="app_shortcut_search_long">लेन-देन खोजें</string>
 </resources>
