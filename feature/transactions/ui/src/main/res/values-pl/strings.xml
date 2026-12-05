@@ -393,6 +393,7 @@
     <string name="feature_transactions_ui_paid_body">Pieniądze zostały przelane. Wyłącz dla rachunku, którego jeszcze nie zapłacono.</string>
     <string name="feature_transactions_ui_badge_unpaid">Niezapłacone</string>
     <string name="feature_transactions_ui_more_details">Więcej szczegółów</string>
+    <string name="feature_transactions_ui_save_check">Sprawdź: %1$s</string>
     <string name="feature_transactions_ui_more_details_hint">Waluta, opłata, notatki i więcej</string>
     <string name="feature_transactions_ui_badge_new">Nowe</string>
     <string name="feature_transactions_ui_filter_unreviewed">Niesprawdzone</string>

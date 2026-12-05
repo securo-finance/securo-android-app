@@ -393,6 +393,7 @@
     <string name="feature_transactions_ui_paid_body">Peníze už byly převedeny. Vypněte u účtu, který jste ještě nezaplatili.</string>
     <string name="feature_transactions_ui_badge_unpaid">Nezaplaceno</string>
     <string name="feature_transactions_ui_more_details">Další podrobnosti</string>
+    <string name="feature_transactions_ui_save_check">Zkontrolujte: %1$s</string>
     <string name="feature_transactions_ui_more_details_hint">Měna, poplatek, poznámky a další</string>
     <string name="feature_transactions_ui_badge_new">Nové</string>
     <string name="feature_transactions_ui_filter_unreviewed">Nezkontrolováno</string>

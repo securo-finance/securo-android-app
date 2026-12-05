@@ -345,6 +345,7 @@
     <string name="feature_transactions_ui_paid_body">资金已转出。如账单尚未支付，请关闭此项。</string>
     <string name="feature_transactions_ui_badge_unpaid">未付款</string>
     <string name="feature_transactions_ui_more_details">更多详情</string>
+    <string name="feature_transactions_ui_save_check">请检查：%1$s</string>
     <string name="feature_transactions_ui_more_details_hint">币种、手续费、备注等</string>
     <string name="feature_transactions_ui_badge_new">新</string>
     <string name="feature_transactions_ui_filter_unreviewed">未审核</string>

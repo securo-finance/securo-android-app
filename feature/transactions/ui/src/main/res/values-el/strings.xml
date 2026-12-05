@@ -361,6 +361,7 @@
     <string name="feature_transactions_ui_paid_body">Τα χρήματα μεταφέρθηκαν. Απενεργοποιήστε το για λογαριασμό που δεν έχετε πληρώσει ακόμη.</string>
     <string name="feature_transactions_ui_badge_unpaid">Απλήρωτο</string>
     <string name="feature_transactions_ui_more_details">Περισσότερες λεπτομέρειες</string>
+    <string name="feature_transactions_ui_save_check">Ελέγξτε: %1$s</string>
     <string name="feature_transactions_ui_more_details_hint">Νόμισμα, χρέωση, σημειώσεις και άλλα</string>
     <string name="feature_transactions_ui_badge_new">Νέο</string>
     <string name="feature_transactions_ui_filter_unreviewed">Μη ελεγμένες</string>

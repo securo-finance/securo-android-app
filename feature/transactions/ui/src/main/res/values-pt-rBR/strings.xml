@@ -377,6 +377,7 @@
     <string name="feature_transactions_ui_paid_body">O dinheiro já saiu. Desative para uma conta que você ainda não pagou.</string>
     <string name="feature_transactions_ui_badge_unpaid">Não pago</string>
     <string name="feature_transactions_ui_more_details">Mais detalhes</string>
+    <string name="feature_transactions_ui_save_check">Confira: %1$s</string>
     <string name="feature_transactions_ui_more_details_hint">Moeda, taxa, observações e mais</string>
     <string name="feature_transactions_ui_badge_new">Novo</string>
     <string name="feature_transactions_ui_filter_unreviewed">Não revisado</string>

@@ -177,7 +177,13 @@ internal fun EditorContent(
             EndActions(uiState, onDelete)
         }
         if (!uiState.workspaceReadOnly) {
-            SaveBar(save, enabled = !uiState.isLoading, divided = scroll.canScrollForward, saved = uiState.isSaved)
+            SaveBar(
+                save,
+                enabled = !uiState.isLoading,
+                divided = scroll.canScrollForward,
+                saved = uiState.isSaved,
+                problems = { SaveProblems(uiState.errors, uiState.primaryCurrency) },
+            )
         }
     }
 }
@@ -801,14 +807,22 @@ private fun OptionsSwitches(
 /**
  * Save, pinned under the form and above the keyboard, in the thumb's reach. A line over it once
  * the form scrolls under it, so the fields don't seem cut off. Once [saved], its label turns into
- * a check before the form closes.
+ * a check before the form closes. [problems] sits right above it: what a tap that didn't save
+ * still needs fixed.
  */
 @Composable
-internal fun SaveBar(save: () -> Unit, enabled: Boolean, divided: Boolean, saved: Boolean = false) {
+internal fun SaveBar(
+    save: () -> Unit,
+    enabled: Boolean,
+    divided: Boolean,
+    saved: Boolean = false,
+    problems: @Composable () -> Unit = {},
+) {
     val dims = MaterialTheme.dims
     Column(Modifier.fillMaxWidth()) {
         val lineAlpha by animateFloatAsState(if (divided) 1f else 0f, label = "saveBarLine")
         HorizontalDivider(Modifier.alpha(lineAlpha))
+        problems()
         Button(
             onClick = save,
             // Always tappable: a tap with something missing shows what (a disabled button gave no reason).

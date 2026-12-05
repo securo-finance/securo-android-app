@@ -361,6 +361,7 @@
     <string name="feature_transactions_ui_paid_body">Het geld is overgemaakt. Zet uit voor een rekening die je nog niet hebt betaald.</string>
     <string name="feature_transactions_ui_badge_unpaid">Onbetaald</string>
     <string name="feature_transactions_ui_more_details">Meer details</string>
+    <string name="feature_transactions_ui_save_check">Controleer: %1$s</string>
     <string name="feature_transactions_ui_more_details_hint">Valuta, kosten, notities en meer</string>
     <string name="feature_transactions_ui_badge_new">Nieuw</string>
     <string name="feature_transactions_ui_filter_unreviewed">Niet nagekeken</string>
