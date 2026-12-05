@@ -95,4 +95,8 @@
     <string name="feature_dashboard_ui_category_search">Αναζήτηση κατηγοριών</string>
     <string name="feature_dashboard_ui_category_none">Δεν υπάρχουν ακόμη κατηγορίες</string>
     <string name="feature_dashboard_ui_categorize_skipped">Αυτή η συναλλαγή δεν μπορεί να κατηγοριοποιηθεί εδώ.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Έξοδο</string>
+    <string name="feature_dashboard_ui_shortcut_income">Έσοδο</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Μεταφορά</string>
+    <string name="feature_dashboard_ui_shortcut_search">Αναζήτηση</string>
 </resources>

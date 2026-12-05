@@ -95,4 +95,8 @@
     <string name="feature_dashboard_ui_category_search">Kategorien suchen</string>
     <string name="feature_dashboard_ui_category_none">Noch keine Kategorien</string>
     <string name="feature_dashboard_ui_categorize_skipped">Diese Transaktion kann hier nicht kategorisiert werden.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Ausgabe</string>
+    <string name="feature_dashboard_ui_shortcut_income">Einnahme</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Umbuchung</string>
+    <string name="feature_dashboard_ui_shortcut_search">Suchen</string>
 </resources>

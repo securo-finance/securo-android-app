@@ -95,4 +95,8 @@
     <string name="feature_dashboard_ui_category_search">Categorieën zoeken</string>
     <string name="feature_dashboard_ui_category_none">Nog geen categorieën</string>
     <string name="feature_dashboard_ui_categorize_skipped">Deze transactie kan hier niet worden gecategoriseerd.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Uitgave</string>
+    <string name="feature_dashboard_ui_shortcut_income">Inkomsten</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Overboeking</string>
+    <string name="feature_dashboard_ui_shortcut_search">Zoeken</string>
 </resources>

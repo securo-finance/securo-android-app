@@ -42,6 +42,7 @@ import com.usesecuro.core.designsystem.component.ShimmerForm
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import com.usesecuro.feature.rules.navigation.RuleFromTransaction
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.repositoryapi.SeriesScope
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.ui.R
@@ -61,15 +62,17 @@ internal fun TransactionEditorRoute(
     onOpenRuleEditor: (ruleId: String?, source: RuleFromTransaction) -> Unit = { _, _ -> },
     onOpenLoanPayment: (transactionId: String) -> Unit = {},
     onOpenReimbursements: (transactionId: String, asReimbursement: Boolean) -> Unit = { _, _ -> },
+    kind: TransactionEditorKind? = null,
     viewModel: TransactionEditorViewModel = hiltViewModel<TransactionEditorViewModel, TransactionEditorViewModel.Factory>(
         key = transactionId ?: duplicateOf?.let { "duplicate/$it" }
-        ?: "new/${date.orEmpty()}/${accountId.orEmpty()}",
+        ?: "new/${date.orEmpty()}/${accountId.orEmpty()}/${kind?.name.orEmpty()}",
         creationCallback = { factory ->
             factory.create(
                 transactionId,
                 date,
                 accountId,
                 duplicateOf,
+                kind,
             )
         },
     ),

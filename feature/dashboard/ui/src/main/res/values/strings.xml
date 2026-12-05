@@ -96,4 +96,9 @@
     <string name="feature_dashboard_ui_category_search">Search categories</string>
     <string name="feature_dashboard_ui_category_none">No categories yet</string>
     <string name="feature_dashboard_ui_categorize_skipped">This transaction can\'t be categorized here.</string>
+    <!-- The shortcut row under the summary: one tap to the form already in that kind, or to search. -->
+    <string name="feature_dashboard_ui_shortcut_expense">Expense</string>
+    <string name="feature_dashboard_ui_shortcut_income">Income</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Transfer</string>
+    <string name="feature_dashboard_ui_shortcut_search">Search</string>
 </resources>

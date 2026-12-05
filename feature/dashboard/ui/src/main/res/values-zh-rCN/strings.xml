@@ -85,4 +85,8 @@
     <string name="feature_dashboard_ui_category_search">搜索分类</string>
     <string name="feature_dashboard_ui_category_none">暂无分类</string>
     <string name="feature_dashboard_ui_categorize_skipped">无法在此为该交易设置分类。</string>
+    <string name="feature_dashboard_ui_shortcut_expense">支出</string>
+    <string name="feature_dashboard_ui_shortcut_income">收入</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">转账</string>
+    <string name="feature_dashboard_ui_shortcut_search">搜索</string>
 </resources>

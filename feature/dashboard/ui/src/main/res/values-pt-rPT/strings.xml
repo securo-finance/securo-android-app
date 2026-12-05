@@ -104,4 +104,8 @@
     <string name="feature_dashboard_ui_category_search">Procurar categorias</string>
     <string name="feature_dashboard_ui_category_none">Ainda não há categorias</string>
     <string name="feature_dashboard_ui_categorize_skipped">Esta transação não pode ser categorizada aqui.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Despesa</string>
+    <string name="feature_dashboard_ui_shortcut_income">Receita</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Transferência</string>
+    <string name="feature_dashboard_ui_shortcut_search">Pesquisar</string>
 </resources>
