@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">खेल</string>
     <string name="core_ui_emoji_section_travel">यात्रा</string>
     <string name="core_ui_notifications">सूचनाएं</string>
+    <string name="core_ui_hide_amounts">राशि छिपाएँ</string>
+    <string name="core_ui_show_amounts">राशि दिखाएँ</string>
     <string name="core_ui_notifications_unread">सूचनाएं, %1$d अपठित</string>
 </resources>

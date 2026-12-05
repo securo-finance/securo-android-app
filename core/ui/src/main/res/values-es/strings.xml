@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">Deporte</string>
     <string name="core_ui_emoji_section_travel">Viajes</string>
     <string name="core_ui_notifications">Notificaciones</string>
+    <string name="core_ui_hide_amounts">Ocultar importes</string>
+    <string name="core_ui_show_amounts">Mostrar importes</string>
     <string name="core_ui_notifications_unread">Notificaciones, %1$d sin leer</string>
 </resources>

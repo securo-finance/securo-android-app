@@ -44,6 +44,7 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.ui.money.LocalHideAmounts
+import com.usesecuro.core.ui.money.LocalHideAmountsToggle
 import com.usesecuro.feature.auth.navigation.AuthKey
 import com.usesecuro.feature.auth.ui.expired.SessionExpiredRoute
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
@@ -142,6 +143,7 @@ class MainActivity : FragmentActivity() {
                 CappedFontScale {
                     CompositionLocalProvider(
                         LocalHideAmounts provides prefs.hideAmounts,
+                        LocalHideAmountsToggle provides viewModel::setHideAmounts,
                         LocalShowTickerLogos provides prefs.showTickerLogos,
                         // A screen says it can't reach the server once per outage; the banner says the rest.
                         LocalOfflineNotice provides OfflineNotice(ServerReachability::claimNotice),

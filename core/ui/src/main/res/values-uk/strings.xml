@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">Спорт</string>
     <string name="core_ui_emoji_section_travel">Подорожі</string>
     <string name="core_ui_notifications">Сповіщення</string>
+    <string name="core_ui_hide_amounts">Приховати суми</string>
+    <string name="core_ui_show_amounts">Показати суми</string>
     <string name="core_ui_notifications_unread">Сповіщення, непрочитаних: %1$d</string>
 </resources>

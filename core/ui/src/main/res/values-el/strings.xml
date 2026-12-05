@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">Αθλητισμός</string>
     <string name="core_ui_emoji_section_travel">Ταξίδια</string>
     <string name="core_ui_notifications">Ειδοποιήσεις</string>
+    <string name="core_ui_hide_amounts">Απόκρυψη ποσών</string>
+    <string name="core_ui_show_amounts">Εμφάνιση ποσών</string>
     <string name="core_ui_notifications_unread">Ειδοποιήσεις, %1$d μη αναγνωσμένες</string>
 </resources>
