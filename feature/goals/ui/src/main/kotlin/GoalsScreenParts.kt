@@ -24,6 +24,7 @@ import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.badge.BadgeSize
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -286,7 +287,7 @@ internal fun GoalActionsSheet(goal: Goal, onAction: (GoalAction) -> Unit, onDism
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(goal.name)
-        Column(Modifier.padding(bottom = dims.spacing.l)) {
+        SheetItems {
             goal.actions().forEach { action ->
                 SheetAction(
                     action.icon,

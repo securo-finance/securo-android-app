@@ -18,6 +18,7 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
 import com.usesecuro.core.ui.money.MASKED_QUANTITY
 import com.usesecuro.core.designsystem.theme.BadgeSky
@@ -393,7 +394,7 @@ internal fun WalletActionsSheet(
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(group.name)
-        Column(Modifier.padding(bottom = dims.spacing.l)) {
+        SheetItems {
             onMoveUp?.let { SheetAction(Icons.Rounded.ArrowUpward, stringResource(R.string.feature_assets_ui_wallet_move_up), onClick = it) }
             onMoveDown?.let { SheetAction(Icons.Rounded.ArrowDownward, stringResource(R.string.feature_assets_ui_wallet_move_down), onClick = it) }
             SheetAction(

@@ -7,8 +7,8 @@ import com.usesecuro.core.ui.form.SecuroTextField
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.padding
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -98,7 +98,7 @@ internal fun BudgetsMenu(
     if (open) {
         SecuroBottomSheet(onDismiss = { open = false }) {
             SheetTitle(stringResource(R.string.feature_budgets_ui_options))
-            Column(Modifier.padding(bottom = MaterialTheme.dims.spacing.l)) {
+            SheetItems {
                 if (canWrite) {
                     SheetAction(
                         Icons.Rounded.AutoAwesome,
@@ -190,7 +190,7 @@ private fun SourceMonthSheet(
     }
     SecuroBottomSheet(onDismiss = onDismiss, expandedOnly = true) {
         SheetTitle(stringResource(R.string.feature_budgets_ui_copy_from))
-        Column(Modifier.padding(bottom = MaterialTheme.dims.spacing.l)) {
+        SheetItems {
             months.forEach { source ->
                 SheetAction(
                     Icons.Rounded.ContentCopy,
