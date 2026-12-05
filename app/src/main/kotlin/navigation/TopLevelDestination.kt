@@ -14,6 +14,10 @@ import com.usesecuro.feature.groups.navigation.GroupsKey
 import com.usesecuro.feature.invoices.navigation.InvoicesKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
+import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
+import com.usesecuro.securoapp.LauncherShortcut
 import com.usesecuro.securoapp.R
 import kotlinx.serialization.Serializable
 
@@ -93,8 +97,18 @@ enum class TopLevelDestination(
          */
         fun forRequest(name: String?): Pair<TopLevelDestination, NavKey?>? = when (name) {
             LEGACY_BUDGETS -> PLAN to BudgetsKey
-            else -> entries.firstOrNull { it.name == name }?.let { it to null }
+            // Launcher shortcuts: the form (or the search) over Home, so Back lands on Home.
+            else -> LauncherShortcut.forRequest(name)?.let { HOME to it.screen }
+                ?: entries.firstOrNull { it.name == name }?.let { it to null }
         }
+
+        private val LauncherShortcut.screen: NavKey
+            get() = when (this) {
+                LauncherShortcut.EXPENSE -> TransactionEditorKey(kind = TransactionEditorKind.EXPENSE)
+                LauncherShortcut.INCOME -> TransactionEditorKey(kind = TransactionEditorKind.INCOME)
+                LauncherShortcut.TRANSFER -> TransactionEditorKey(kind = TransactionEditorKind.TRANSFER)
+                LauncherShortcut.SEARCH -> TransactionSearchKey
+            }
 
         private const val LEGACY_BUDGETS = "BUDGETS"
     }

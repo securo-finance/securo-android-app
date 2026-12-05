@@ -1,0 +1,61 @@
+package com.usesecuro.securoapp
+
+import com.usesecuro.core.ui.workspace.WorkspaceAccess
+import com.usesecuro.core.ui.workspace.WorkspaceModules
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
+import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
+import com.usesecuro.securoapp.LauncherShortcut.EXPENSE
+import com.usesecuro.securoapp.LauncherShortcut.INCOME
+import com.usesecuro.securoapp.LauncherShortcut.SEARCH
+import com.usesecuro.securoapp.LauncherShortcut.TRANSFER
+import com.usesecuro.securoapp.navigation.TopLevelDestination
+import com.usesecuro.securoapp.navigation.TopLevelDestination.HOME
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class LauncherShortcutTest {
+
+    @Test
+    fun theSameFourAsHomesRowInItsOrder() {
+        assertEquals(listOf(EXPENSE, INCOME, TRANSFER, SEARCH), LauncherShortcut.offeredFor(WorkspaceAccess()))
+    }
+
+    @Test
+    fun viewOnlyWorkspaceOffersOnlySearch() {
+        assertEquals(listOf(SEARCH), LauncherShortcut.offeredFor(WorkspaceAccess(canWrite = false)))
+    }
+
+    @Test
+    fun noneSignedOutOrWithoutTransactions() {
+        assertTrue(LauncherShortcut.offeredFor(null).isEmpty())
+        val noTransactions = WorkspaceAccess(modules = setOf(WorkspaceModules.BUDGETS))
+        assertTrue(LauncherShortcut.offeredFor(noTransactions).isEmpty())
+    }
+
+    @Test
+    fun eachOpensItsScreenOverHome() {
+        assertEquals(
+            HOME to TransactionEditorKey(kind = TransactionEditorKind.EXPENSE),
+            TopLevelDestination.forRequest(EXPENSE.request),
+        )
+        assertEquals(
+            HOME to TransactionEditorKey(kind = TransactionEditorKind.INCOME),
+            TopLevelDestination.forRequest(INCOME.request),
+        )
+        assertEquals(
+            HOME to TransactionEditorKey(kind = TransactionEditorKind.TRANSFER),
+            TopLevelDestination.forRequest(TRANSFER.request),
+        )
+        assertEquals(HOME to TransactionSearchKey, TopLevelDestination.forRequest(SEARCH.request))
+    }
+
+    @Test
+    fun requestsDontCollideWithSectionNames() {
+        val sections = TopLevelDestination.entries.map { it.name }.toSet()
+        assertTrue(LauncherShortcut.entries.none { it.request in sections })
+        assertNull(LauncherShortcut.forRequest("HOME"))
+    }
+}

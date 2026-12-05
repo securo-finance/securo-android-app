@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Budgetten</string>
     <string name="app_hub_accounts">Rekeningen</string>
     <string name="app_plan_more">Meer</string>
+    <string name="app_shortcut_expense">Uitgave</string>
+    <string name="app_shortcut_expense_long">Nieuwe uitgave</string>
+    <string name="app_shortcut_income">Inkomsten</string>
+    <string name="app_shortcut_income_long">Nieuwe inkomsten</string>
+    <string name="app_shortcut_transfer">Overboeken</string>
+    <string name="app_shortcut_transfer_long">Nieuwe overboeking</string>
+    <string name="app_shortcut_search">Zoeken</string>
+    <string name="app_shortcut_search_long">Transacties zoeken</string>
 </resources>

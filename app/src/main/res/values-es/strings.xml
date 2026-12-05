@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Presup.</string>
     <string name="app_hub_accounts">Cuentas</string>
     <string name="app_plan_more">Más</string>
+    <string name="app_shortcut_expense">Gasto</string>
+    <string name="app_shortcut_expense_long">Nuevo gasto</string>
+    <string name="app_shortcut_income">Ingreso</string>
+    <string name="app_shortcut_income_long">Nuevo ingreso</string>
+    <string name="app_shortcut_transfer">Transferir</string>
+    <string name="app_shortcut_transfer_long">Nueva transferencia</string>
+    <string name="app_shortcut_search">Buscar</string>
+    <string name="app_shortcut_search_long">Buscar transacciones</string>
 </resources>

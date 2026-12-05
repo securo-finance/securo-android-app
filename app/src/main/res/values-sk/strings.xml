@@ -32,4 +32,12 @@
     <string name="app_hub_budgets">Rozpočty</string>
     <string name="app_hub_accounts">Účty</string>
     <string name="app_plan_more">Ďalšie</string>
+    <string name="app_shortcut_expense">Výdavok</string>
+    <string name="app_shortcut_expense_long">Nový výdavok</string>
+    <string name="app_shortcut_income">Príjem</string>
+    <string name="app_shortcut_income_long">Nový príjem</string>
+    <string name="app_shortcut_transfer">Prevod</string>
+    <string name="app_shortcut_transfer_long">Nový prevod</string>
+    <string name="app_shortcut_search">Hľadať</string>
+    <string name="app_shortcut_search_long">Hľadať transakcie</string>
 </resources>
