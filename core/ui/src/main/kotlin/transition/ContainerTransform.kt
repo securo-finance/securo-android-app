@@ -38,6 +38,9 @@ object ContainerTransform {
     /** The key of the "add transaction" buttons, which grow into a new transaction's form. */
     const val NEW_TRANSACTION: String = "securo.containerTransform.newTransaction"
 
+    /** The key of a transaction's row in a list, which grows into that transaction's form. */
+    fun transaction(id: String): String = "securo.containerTransform.transaction.$id"
+
     /** Entry metadata for a screen that grows out of the source sharing [key]. */
     fun target(key: String): Map<String, Any> = mapOf(METADATA_KEY to key)
 }

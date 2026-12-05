@@ -196,7 +196,9 @@ internal fun DescriptionSection(
     val form = uiState.form
     val errors = uiState.errors
     val editable = uiState.canEditDescription
-    val autoFocus = rememberAutoFocus(enabled = editable)
+    // Only a new transaction opens with the keyboard: a saved one is opened mostly to check it, and
+    // the keyboard would cover half of what the user came to read.
+    val autoFocus = rememberAutoFocus(enabled = editable && uiState.isNew)
     var descriptionFocused by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val showSuggestions = uiState.isNew && descriptionFocused && uiState.suggestions.isNotEmpty()

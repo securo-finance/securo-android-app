@@ -418,7 +418,10 @@ internal fun TransactionsScreen(
                                             // Rows that a filter, a review or a sync adds or removes
                                             // fade in or out and the others glide to their new place,
                                             // so the eye can follow what changed instead of a jump.
+                                            // The transaction's form grows out of its row (not while
+                                            // selecting, when a tap ticks the row instead).
                                             val placement = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
+                                                .then(containerTransformSource(ContainerTransform.transaction(transaction.id), enabled = !selecting))
                                             if (tiles) {
                                                 TransactionTile(
                                                     transaction = transaction,
