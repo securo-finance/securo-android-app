@@ -42,21 +42,26 @@ data object WealthKey : NavKey
  */
 enum class TopLevelDestination(
     val key: NavKey,
+    /** Shown while another section is selected: the outline. */
     @DrawableRes val icon: Int,
+    /** Shown while the section is selected: the filled glyph. */
+    @DrawableRes val selectedIcon: Int,
     @StringRes val label: Int,
     val sectionKeys: Set<NavKey> = emptySet(),
     /** Securo's module ids behind the section: it shows while the workspace has any of them (none: always). */
     val modules: Set<String> = emptySet(),
 ) {
-    HOME(DashboardKey, SecuroIcons.Dashboard, R.string.app_nav_home),
+    HOME(DashboardKey, SecuroIcons.DashboardOutlined, SecuroIcons.Dashboard, R.string.app_nav_home),
     TRANSACTIONS(
         TransactionsSectionKey,
+        SecuroIcons.Transactions,
         SecuroIcons.Transactions,
         R.string.app_nav_transactions,
         modules = setOf(WorkspaceModules.TRANSACTIONS),
     ),
     PLAN(
         PlanKey,
+        SecuroIcons.BudgetsOutlined,
         SecuroIcons.Budgets,
         R.string.app_nav_plan,
         sectionKeys = setOf(BudgetsKey, RecurringKey, GoalsKey, InvoicesKey),
@@ -69,6 +74,7 @@ enum class TopLevelDestination(
     ),
     WEALTH(
         WealthKey,
+        SecuroIcons.AccountsOutlined,
         SecuroIcons.Accounts,
         R.string.app_nav_wealth,
         sectionKeys = setOf(AccountsKey, AssetsKey, ReportsKey, GroupsKey),

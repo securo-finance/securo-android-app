@@ -207,6 +207,9 @@ data class LayoutSizes(
     val floatingNavBarMargin: Dp = 12.dp,
     val floatingNavBarTonalElevation: Dp = 4.dp,
     val floatingNavBarShadowElevation: Dp = 8.dp,
+    /** The pill behind the selected section's icon in the floating bar (Material's active indicator). */
+    val navIndicatorWidth: Dp = 56.dp,
+    val navIndicatorHeight: Dp = 32.dp,
     /** How much the frosted bar blurs the content behind it. */
     val floatingNavBarBlur: Dp = 36.dp,
     /** From this window width (medium: tablets, unfolded foldables) a rail replaces the floating bar. */

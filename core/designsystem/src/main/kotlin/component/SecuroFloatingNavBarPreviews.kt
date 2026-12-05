@@ -18,9 +18,9 @@ private fun SecuroFloatingNavBarPreview() {
             val dims = MaterialTheme.dims
             SecuroFloatingNavBar(
                 items = listOf(
-                    FloatingNavItem(SecuroIcons.Dashboard, "Dashboard"),
-                    FloatingNavItem(SecuroIcons.Accounts, "Accounts", badge = 3),
-                    FloatingNavItem(SecuroIcons.Budgets, "Budgets"),
+                    FloatingNavItem(SecuroIcons.DashboardOutlined, "Dashboard", selectedIcon = SecuroIcons.Dashboard),
+                    FloatingNavItem(SecuroIcons.AccountsOutlined, "Accounts", selectedIcon = SecuroIcons.Accounts, badge = 3),
+                    FloatingNavItem(SecuroIcons.BudgetsOutlined, "Budgets", selectedIcon = SecuroIcons.Budgets),
                     FloatingNavItem(SecuroIcons.Setup, "Setup"),
                 ),
                 selectedIndex = 0,
@@ -37,9 +37,9 @@ private fun FloatingNavBarHostPreview() {
     SecuroTheme {
         FloatingNavBarHost(
             items = listOf(
-                FloatingNavItem(SecuroIcons.Dashboard, "Dashboard"),
-                FloatingNavItem(SecuroIcons.Accounts, "Accounts"),
-                FloatingNavItem(SecuroIcons.Budgets, "Budgets"),
+                FloatingNavItem(SecuroIcons.DashboardOutlined, "Dashboard", selectedIcon = SecuroIcons.Dashboard),
+                FloatingNavItem(SecuroIcons.AccountsOutlined, "Accounts", selectedIcon = SecuroIcons.Accounts),
+                FloatingNavItem(SecuroIcons.BudgetsOutlined, "Budgets", selectedIcon = SecuroIcons.Budgets),
                 FloatingNavItem(SecuroIcons.More, "Setup"),
             ),
             selectedIndex = 1,

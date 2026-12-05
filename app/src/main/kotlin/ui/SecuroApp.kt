@@ -158,7 +158,7 @@ private fun MainSections(
     // Sections whose modules the workspace doesn't show leave the bar.
     val access by profile.workspaceAccess.collectAsStateWithLifecycle()
     val shownSections = sections.filter { it.isShown(access::shows) }
-    val navItems = shownSections.map { FloatingNavItem(it.icon, stringResource(it.label)) }
+    val navItems = shownSections.map { FloatingNavItem(it.icon, stringResource(it.label), selectedIcon = it.selectedIcon) }
 
     // The avatar in the section top bars opens Preferences over the current section (once, even
     // if tapped twice before the screen changes).
