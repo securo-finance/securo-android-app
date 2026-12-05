@@ -40,6 +40,8 @@
     <string name="feature_budgets_ui_over">%1$s ज़्यादा</string>
     <string name="feature_budgets_ui_used">%1$s इस्तेमाल हुआ</string>
     <string name="feature_budgets_ui_includes_projected">लंबित और अनुमानित ख़र्च शामिल हैं</string>
+    <string name="feature_budgets_ui_per_day">बजट में रहने के लिए प्रति दिन %1$s तक खर्च करें</string>
+    <string name="feature_budgets_ui_pace_mark">निशान दिखाता है कि आज बराबर रफ़्तार कहाँ होती</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d बजट से ज़्यादा</item>
         <item quantity="other">%d बजट से ज़्यादा</item>

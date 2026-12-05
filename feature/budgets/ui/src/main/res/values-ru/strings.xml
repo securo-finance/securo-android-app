@@ -46,6 +46,8 @@
     <string name="feature_budgets_ui_over">Превышение %1$s</string>
     <string name="feature_budgets_ui_used">Использовано %1$s</string>
     <string name="feature_budgets_ui_includes_projected">Включает ожидающие и прогнозируемые расходы</string>
+    <string name="feature_budgets_ui_per_day">Тратьте не больше %1$s в день, чтобы уложиться в бюджет</string>
+    <string name="feature_budgets_ui_pace_mark">Метка показывает, где был бы ровный темп сегодня</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d превышен</item>
         <item quantity="few">%d превышены</item>

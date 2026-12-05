@@ -44,6 +44,8 @@
     <string name="feature_budgets_ui_over">חריגה של %1$s</string>
     <string name="feature_budgets_ui_used">נוצלו %1$s</string>
     <string name="feature_budgets_ui_includes_projected">כולל הוצאות ממתינות וצפויות</string>
+    <string name="feature_budgets_ui_per_day">שמרו על %1$s ליום כדי להישאר בתקציב</string>
+    <string name="feature_budgets_ui_pace_mark">הסימון מראה איפה היה קצב אחיד היום</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d בחריגה מהתקציב</item>
         <item quantity="two">%d בחריגה מהתקציב</item>

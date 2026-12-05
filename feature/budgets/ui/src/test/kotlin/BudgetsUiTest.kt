@@ -132,7 +132,7 @@ class BudgetsUiTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun opensOnCurrentMonthAndCanPlanAYearAhead() = runTest {
-        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher()) { september }
+        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher(), { september }) { LocalDate(2026, 9, 10) }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
         assertEquals(listOf(september), repository.refreshedMonths)
@@ -146,9 +146,28 @@ class BudgetsUiTest {
         viewModel.selectMonth(LocalDate(2027, 10, 1))
         advanceUntilIdle()
         assertEquals(LocalDate(2027, 9, 1), viewModel.uiState.value.month)
+        // The pace belongs to the current month only.
+        assertNull(viewModel.uiState.value.pace)
         viewModel.selectMonth(september)
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isCurrentMonth)
+        assertEquals(MonthPace(day = 10, days = 30), viewModel.uiState.value.pace)
+    }
+
+    @Test
+    fun paceSplitsWhatIsLeftOverTheDaysLeftCountingToday() {
+        val pace = MonthPace.of(LocalDate(2026, 9, 10))
+        assertEquals(30, pace.days)
+        assertEquals(21, pace.daysLeft)
+        assertEquals(1f / 3f, pace.fraction, 0.0001f)
+        // 100 / 21 = 4.7619…, rounded down so following it never ends over budget.
+        assertEquals(Money.of("4.76", "USD"), pace.perDay(Money.of("100.00", "USD")))
+        assertNull(pace.perDay(Money.of("0.00", "USD")))
+        assertNull(pace.perDay(Money.of("-5.00", "USD")))
+        // On the last day, everything left is today's.
+        val lastDay = MonthPace.of(LocalDate(2028, 2, 29))
+        assertEquals(1, lastDay.daysLeft)
+        assertEquals(Money.of("12.34", "USD"), lastDay.perDay(Money.of("12.34", "USD")))
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -156,7 +175,7 @@ class BudgetsUiTest {
     fun offlineRefreshKeepsTheCachedMonth() = runTest {
         repository.months.value = mapOf(september to month(line(spent = "100")))
         repository.nextRefreshResult = FakeBudgetsRepository.OfflineFailure
-        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher()) { september }
+        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher(), { september }) { LocalDate(2026, 9, 10) }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
 
@@ -171,7 +190,7 @@ class BudgetsUiTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun copyFromMonthCopiesAnEarlierMonthIntoTheShownOne() = runTest {
-        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher()) { september }
+        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher(), { september }) { LocalDate(2026, 9, 10) }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
 

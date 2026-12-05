@@ -37,6 +37,8 @@
     <string name="feature_budgets_ui_over">超出 %1$s</string>
     <string name="feature_budgets_ui_used">已用 %1$s</string>
     <string name="feature_budgets_ui_includes_projected">包含待入账和预计支出</string>
+    <string name="feature_budgets_ui_per_day">每天不超过 %1$s，就能守住预算</string>
+    <string name="feature_budgets_ui_pace_mark">标记是按匀速花费今天应到的位置</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="other">%d 个超出预算</item>
     </plurals>

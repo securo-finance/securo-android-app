@@ -46,6 +46,8 @@
     <string name="feature_budgets_ui_over">Перевищено на %1$s</string>
     <string name="feature_budgets_ui_used">Використано %1$s</string>
     <string name="feature_budgets_ui_includes_projected">Включає очікувані та прогнозовані витрати</string>
+    <string name="feature_budgets_ui_per_day">Витрачайте не більше %1$s на день, щоб вкластися в бюджет</string>
+    <string name="feature_budgets_ui_pace_mark">Позначка показує, де був би рівний темп сьогодні</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d понад бюджет</item>
         <item quantity="few">%d понад бюджет</item>
