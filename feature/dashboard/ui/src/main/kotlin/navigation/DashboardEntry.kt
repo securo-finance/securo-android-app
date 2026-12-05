@@ -9,6 +9,8 @@ import com.usesecuro.feature.dashboard.ui.HomeShortcutActions
 import com.usesecuro.feature.dashboard.ui.chart.DashboardChartRoute
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
+import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
+import com.usesecuro.feature.recurring.navigation.RecurringKey
 import kotlinx.datetime.LocalDate
 
 /**
@@ -28,6 +30,9 @@ internal fun EntryProviderScope<NavKey>.dashboardEntry(
             shortcuts = HomeShortcutActions(
                 onNewTransaction = { kind -> navigate(TransactionEditorKey(kind = kind)) },
                 onSearch = { navigate(TransactionSearchKey) },
+                onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
+                onViewAllTransactions = { month -> navigate(TransactionsFilterKey(month.toString())) },
+                onViewAllUpcoming = { navigate(RecurringKey) },
             ),
         )
     }

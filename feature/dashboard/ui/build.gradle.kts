@@ -13,6 +13,8 @@ dependencies {
     implementation(projects.feature.budgets.repositoryApi)
     // The quick "add transaction" button opens the transaction form.
     implementation(projects.feature.transactions.navigation)
+    // "View all" under the next bills opens Recurring.
+    implementation(projects.feature.recurring.navigation)
     // The calendar: the month's transactions, categories to filter by, accounts, and the main account.
     implementation(projects.feature.transactions.repositoryApi)
     implementation(projects.feature.categories.repositoryApi)

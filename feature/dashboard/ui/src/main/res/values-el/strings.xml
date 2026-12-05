@@ -99,4 +99,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Έσοδο</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Μεταφορά</string>
     <string name="feature_dashboard_ui_shortcut_search">Αναζήτηση</string>
+    <string name="feature_dashboard_ui_recent">Συναλλαγές περιόδου</string>
+    <string name="feature_dashboard_ui_view_all">Προβολή όλων</string>
 </resources>

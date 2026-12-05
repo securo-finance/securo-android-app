@@ -108,4 +108,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Entrata</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Trasferimento</string>
     <string name="feature_dashboard_ui_shortcut_search">Cerca</string>
+    <string name="feature_dashboard_ui_recent">Transazioni del periodo</string>
+    <string name="feature_dashboard_ui_view_all">Vedi tutto</string>
 </resources>

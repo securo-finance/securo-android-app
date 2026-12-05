@@ -168,6 +168,9 @@ private val PreviewCalendarItems = listOf(
     ),
 )
 
+/** The month's latest, newest first, as Home lists them. */
+internal val PreviewRecentTransactions = PreviewCalendarItems.sortedByDescending { it.date }
+
 private val PreviewCalendar = CalendarUiState(
     month = PreviewMonth,
     presentation = CalendarPresentation(
@@ -192,7 +195,8 @@ internal fun DashboardScreenSample() {
             uiState = DashboardUiState(
                 month = PreviewMonth,
                 presentation = PreviewDashboardPresentation,
-                budgets = PreviewBudgets
+                budgets = PreviewBudgets,
+                recent = PreviewRecentTransactions,
             ),
             onSelectMonth = {},
             onRefresh = {},

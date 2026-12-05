@@ -57,6 +57,7 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
+import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import java.time.Instant.ofEpochMilli
 import java.time.ZoneId.systemDefault
 import java.time.format.DateTimeFormatter
@@ -71,6 +72,7 @@ internal fun MonthContent(
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit,
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
 ) {
+    val recent = uiState.recent
     val dims = MaterialTheme.dims
     val presentation = uiState.presentation
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -87,6 +89,7 @@ internal fun MonthContent(
                 showTrend = showsTrend(uiState.month, uiState.latestMonth),
                 sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l),
                 shortcuts = shortcuts,
+                recent = recent,
             )
         } else {
             LazyColumn(
@@ -108,6 +111,7 @@ internal fun MonthContent(
                         onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                         showTrend = showsTrend(uiState.month, uiState.latestMonth),
                         shortcuts = shortcuts,
+                        recent = recent,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -139,6 +143,7 @@ private fun DashboardColumns(
     showTrend: Boolean,
     sidePadding: Dp,
     shortcuts: HomeShortcutActions,
+    recent: List<Transaction>,
 ) {
     val dims = MaterialTheme.dims
     LazyVerticalStaggeredGrid(
@@ -153,12 +158,12 @@ private fun DashboardColumns(
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        dashboardCards(p, budgets, showTrend = showTrend).forEach { card ->
+        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty()).forEach { card ->
             item(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent)
             }
         }
     }
@@ -205,9 +210,10 @@ internal fun LazyListScope.dashboardItems(
     showTrend: Boolean = true,
     updateFailure: DashboardError? = null,
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
+    recent: List<Transaction> = emptyList(),
 ) {
-    dashboardCards(p, budgets, showTrend = showTrend).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts) }
+    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty()).forEach { card ->
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent) }
     }
 }
 
@@ -220,6 +226,7 @@ private fun DashboardCardFor(
     updateFailure: DashboardError?,
     onOpenChart: (slice: Int?) -> Unit,
     shortcuts: HomeShortcutActions,
+    recent: List<Transaction>,
 ) {
     when (card) {
         DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
@@ -245,19 +252,27 @@ private fun DashboardCardFor(
         DashBoardItemsKeys.CATEGORIES -> SpendingCard(p, onOpenChart = onOpenChart)
         DashBoardItemsKeys.BUDGETS -> budgets?.let { BudgetsCard(it) }
         DashBoardItemsKeys.TREND -> TrendCard(p)
-        DashBoardItemsKeys.UPCOMING -> UpcomingCard(p)
+        DashBoardItemsKeys.RECENT -> RecentTransactionsCard(
+            recent,
+            onOpen = shortcuts.onOpenTransaction,
+            onViewAll = { shortcuts.onViewAllTransactions(p.month) },
+        )
+
+        DashBoardItemsKeys.UPCOMING -> UpcomingCard(p, onViewAll = shortcuts.onViewAllUpcoming)
     }
 }
 
 /**
  * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
  * shortcuts (on every month: they act now), the uncategorized banner, spending by category and
- * income and expenses; the others show only when they have something to say.
+ * income and expenses; the others show only when they have something to say. The month's latest
+ * transactions ([hasRecent]) come before what's coming up, in the web's default order.
  */
 internal fun dashboardCards(
     p: DashboardPresentation,
     budgets: BudgetSummary?,
     showTrend: Boolean = true,
+    hasRecent: Boolean = false,
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
@@ -266,6 +281,7 @@ internal fun dashboardCards(
     add(DashBoardItemsKeys.CATEGORIES)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)
     if (showTrend && p.trend.isNotEmpty()) add(DashBoardItemsKeys.TREND)
+    if (hasRecent) add(DashBoardItemsKeys.RECENT)
     if (p.upcoming.isNotEmpty()) add(DashBoardItemsKeys.UPCOMING)
 }
 
@@ -277,6 +293,7 @@ enum class DashBoardItemsKeys(val key: String) {
     CATEGORIES("categories"),
     BUDGETS("budgets"),
     TREND("trend"),
+    RECENT("transactions"),
     UPCOMING("upcoming"),
 }
 
@@ -318,11 +335,11 @@ internal fun UpdatedLine(fetchedAt: Long, updateFailure: DashboardError? = null)
 }
 
 @Composable
-internal fun UpcomingCard(p: DashboardPresentation) {
+internal fun UpcomingCard(p: DashboardPresentation, onViewAll: () -> Unit = {}) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
-    DashboardCard(title = R.string.feature_dashboard_ui_upcoming) {
+    DashboardCard(title = R.string.feature_dashboard_ui_upcoming, action = { ViewAllButton(onViewAll) }) {
         p.upcoming.forEach { item ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -412,11 +429,15 @@ internal fun DashboardErrorState(error: DashboardError, onRetry: () -> Unit) {
     )
 }
 
-/** A Dashboard card; with [onExpand], tapping it (outside its chart) opens the chart full screen. */
+/**
+ * A Dashboard card; with [onExpand], tapping it (outside its chart) opens the chart full screen.
+ * [action] sits at the end of the title row (a list's "View all").
+ */
 @Composable
 internal fun DashboardCard(
     title: Int? = null,
     onExpand: (() -> Unit)? = null,
+    action: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val dims = MaterialTheme.dims
@@ -432,6 +453,7 @@ internal fun DashboardCard(
                         stringResource(title),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).semantics { heading() })
+                    action?.invoke()
                     if (onExpand != null) {
                         Icon(
                             Icons.Rounded.OpenInFull,

@@ -37,12 +37,19 @@ import com.usesecuro.core.ui.badge.BADGE_TINT_ALPHA
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
+import kotlinx.datetime.LocalDate
 
-/** What the shortcut row under the summary opens. */
+/** Where Home leads: the shortcut row under the summary and the lists' rows and "View all". */
 internal class HomeShortcutActions(
     /** The transaction form, already set to that kind. */
     val onNewTransaction: (TransactionEditorKind) -> Unit = {},
     val onSearch: () -> Unit = {},
+    /** A transaction of the recent list, by id. */
+    val onOpenTransaction: (String) -> Unit = {},
+    /** The month's transactions in full (the month's first day). */
+    val onViewAllTransactions: (LocalDate) -> Unit = {},
+    /** Every recurring transaction, past the next few. */
+    val onViewAllUpcoming: () -> Unit = {},
 )
 
 /**

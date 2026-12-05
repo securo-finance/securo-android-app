@@ -11,6 +11,7 @@ import com.usesecuro.feature.budgets.repositoryapi.BudgetsRepository
 import com.usesecuro.feature.budgets.repositoryapi.summary
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardRepository
+import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -50,6 +51,8 @@ internal data class DashboardUiState(
     val latestMonth: LocalDate = month,
     /** The month's budgets added up; `null` without budgets. */
     val budgets: BudgetSummary? = null,
+    /** The month's latest transactions that already happened, newest first (from the device's copy). */
+    val recent: List<Transaction> = emptyList(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -80,7 +83,11 @@ internal class DashboardViewModel @Inject constructor(
                 budgetMonth.month to budgetMonth.summary().takeIf { it.budgetCount > 0 }
             }
             .flowOn(defaultDispatcher),
-    ) { month, presentation, refresh, (budgetMonth, budgets) ->
+        month.flatMapLatest { target ->
+            transactionsRepository.observeMonth(target)
+                .map { target to recentTransactions(it, today = dayClock.today()) }
+        }.flowOn(defaultDispatcher),
+    ) { month, presentation, refresh, (budgetMonth, budgets), (recentMonth, recent) ->
         DashboardUiState(
             month = month,
             isCurrentMonth = month >= currentMonth(),
@@ -90,6 +97,7 @@ internal class DashboardViewModel @Inject constructor(
             error = refresh.error,
             updateFailure = refresh.updateFailure,
             budgets = budgets.takeIf { budgetMonth == month },
+            recent = recent.takeIf { recentMonth == month }.orEmpty(),
         )
     }.stateIn(
         viewModelScope,

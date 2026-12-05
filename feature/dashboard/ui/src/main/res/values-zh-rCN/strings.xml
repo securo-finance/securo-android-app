@@ -89,4 +89,6 @@
     <string name="feature_dashboard_ui_shortcut_income">收入</string>
     <string name="feature_dashboard_ui_shortcut_transfer">转账</string>
     <string name="feature_dashboard_ui_shortcut_search">搜索</string>
+    <string name="feature_dashboard_ui_recent">期间交易</string>
+    <string name="feature_dashboard_ui_view_all">查看全部</string>
 </resources>

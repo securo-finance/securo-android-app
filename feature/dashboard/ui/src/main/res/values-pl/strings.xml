@@ -117,4 +117,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Przychód</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Przelew</string>
     <string name="feature_dashboard_ui_shortcut_search">Szukaj</string>
+    <string name="feature_dashboard_ui_recent">Transakcje z okresu</string>
+    <string name="feature_dashboard_ui_view_all">Zobacz wszystko</string>
 </resources>

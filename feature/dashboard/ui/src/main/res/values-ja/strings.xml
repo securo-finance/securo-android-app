@@ -90,4 +90,6 @@
     <string name="feature_dashboard_ui_shortcut_income">収入</string>
     <string name="feature_dashboard_ui_shortcut_transfer">振替</string>
     <string name="feature_dashboard_ui_shortcut_search">検索</string>
+    <string name="feature_dashboard_ui_recent">期間内の取引</string>
+    <string name="feature_dashboard_ui_view_all">すべて表示</string>
 </resources>

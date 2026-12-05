@@ -99,4 +99,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Inkomsten</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Overboeking</string>
     <string name="feature_dashboard_ui_shortcut_search">Zoeken</string>
+    <string name="feature_dashboard_ui_recent">Periodieke transacties</string>
+    <string name="feature_dashboard_ui_view_all">Alles bekijken</string>
 </resources>
