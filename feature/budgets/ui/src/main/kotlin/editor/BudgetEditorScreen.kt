@@ -1,14 +1,13 @@
 package com.usesecuro.feature.budgets.ui.editor
 
 import com.usesecuro.core.common.money.parseAmount
-import com.usesecuro.core.designsystem.theme.centeredScroll
+import com.usesecuro.core.ui.form.PinnedSaveForm
 import com.usesecuro.core.ui.calculator.toFieldText
 import com.usesecuro.core.ui.calculator.CalculatorSheet
 import com.usesecuro.core.ui.calculator.CalculatorButton
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import com.usesecuro.core.ui.form.FormSectionTitle
-import com.usesecuro.core.ui.form.SaveButton
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
 import com.usesecuro.core.ui.form.AmountInput
@@ -19,15 +18,12 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -174,13 +170,16 @@ private fun EditorContent(
     } ${date.year}"
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    // Save is pinned above the keyboard: typing the limit and saving no longer needs the keyboard
+    // closed and the scope options scrolled past.
+    PinnedSaveForm(
+        saveText = if (canWrite) stringResource(R.string.feature_budgets_ui_save) else null,
+        onSave = onSave,
+        missing = listOfNotNull(
+            stringResource(R.string.feature_budgets_ui_category).takeIf { uiState.selectedCategory == null },
+            stringResource(R.string.feature_budgets_ui_limit).takeIf { uiState.amount.isEmpty() },
+        ),
     ) {
         Text(
             stringResource(R.string.feature_budgets_ui_for_month, monthLabel),
@@ -336,7 +335,7 @@ private fun EditorContent(
             }
         }
 
-        // Securo 0.19: the budget's transactions this month. Above Save, so Delete stays last.
+        // Securo 0.19: the budget's transactions this month. Delete stays last.
         val categoryId = uiState.categoryId
         if (!uiState.isNew && categoryId != null) {
             TextButton(
@@ -346,16 +345,7 @@ private fun EditorContent(
                 Text(stringResource(R.string.feature_budgets_ui_view_transactions))
             }
         }
-        if (LocalWorkspaceAccess.current.canWrite) {
-            SaveButton(
-                text = stringResource(R.string.feature_budgets_ui_save),
-                missing = listOfNotNull(
-                    stringResource(R.string.feature_budgets_ui_category).takeIf { uiState.selectedCategory == null },
-                    stringResource(R.string.feature_budgets_ui_limit).takeIf { uiState.amount.isEmpty() },
-                ),
-                onSave = onSave,
-            )
-
+        if (canWrite) {
             if (!uiState.isNew) {
                 OutlinedButton(
                     onClick = { confirmDelete = true },
