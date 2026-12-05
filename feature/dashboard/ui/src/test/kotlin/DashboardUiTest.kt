@@ -451,9 +451,10 @@ class DashboardUiTest {
     }
 
     @Test
-    fun recentComesBeforeUpcomingAndOnlyWithTransactions() {
-        val cards = dashboardCards(snapshot().toPresentation(), budgets = null, hasRecent = true)
-        assertTrue(DashBoardItemsKeys.RECENT in cards)
+    fun recentSitsRightUnderSpendingAndOnlyWithTransactions() {
+        val cards = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
+        assertEquals(cards.indexOf(DashBoardItemsKeys.CATEGORIES) + 1, cards.indexOf(DashBoardItemsKeys.RECENT))
+        assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.BUDGETS))
         if (DashBoardItemsKeys.UPCOMING in cards) {
             assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.UPCOMING))
         }

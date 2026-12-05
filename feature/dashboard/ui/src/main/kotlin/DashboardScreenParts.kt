@@ -271,9 +271,9 @@ private fun DashboardCardFor(
 /**
  * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
  * shortcuts (on every month: they act now), what needs attention ([overdueFlags] and the month's
- * transactions without a category; left out when there are none), spending by category and
- * income and expenses; the others show only when they have something to say. The month's latest
- * transactions ([hasRecent]) come before what's coming up, in the web's default order.
+ * transactions without a category; left out when there are none), spending by category with the
+ * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
+ * income and expenses; the others show only when they have something to say.
  */
 internal fun dashboardCards(
     p: DashboardPresentation,
@@ -287,9 +287,9 @@ internal fun dashboardCards(
     add(DashBoardItemsKeys.SHORTCUTS)
     if (p.uncategorizedCount > 0 || overdueFlags > 0) add(DashBoardItemsKeys.ATTENTION)
     add(DashBoardItemsKeys.CATEGORIES)
+    if (hasRecent) add(DashBoardItemsKeys.RECENT)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)
     if (showTrend && p.trend.isNotEmpty()) add(DashBoardItemsKeys.TREND)
-    if (hasRecent) add(DashBoardItemsKeys.RECENT)
     if (p.upcoming.isNotEmpty()) add(DashBoardItemsKeys.UPCOMING)
 }
 
