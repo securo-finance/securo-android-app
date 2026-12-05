@@ -9,6 +9,7 @@ import android.app.UiModeManager
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -90,6 +92,9 @@ class MainActivity : FragmentActivity() {
     @Inject
     lateinit var launcherShortcuts: LauncherShortcuts
 
+    /** The splash stays until the first screen is ready (see [SplashHold]). */
+    private val splashHold = SplashHold(SPLASH_MAX_HOLD, SystemClock::uptimeMillis)
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         takeRequest(intent)
@@ -119,10 +124,16 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         // Only a fresh start: after a rotation the request was already handled.
         if (savedInstanceState == null) takeRequest(intent)
+        // Only a cold start shows the splash; after a rotation the screen is already there.
+        if (savedInstanceState == null) splashHold.attach(findViewById(android.R.id.content)) else splashHold.release()
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
             val prefs = preferences ?: UserPreferences()
+            // The first frame already knows the theme and whether amounts are hidden.
+            var rootReady by remember { mutableStateOf(false) }
+            val firstScreenReady = rootReady && preferences != null
+            SideEffect { if (firstScreenReady) splashHold.release() }
 
             // The splash screen is drawn before the app runs, from the system's light/dark mode.
             // Android 12+ can remember the app's own choice and use it for the splash next time.
@@ -165,6 +176,7 @@ class MainActivity : FragmentActivity() {
                             entryInstallers,
                             sectionRequests,
                             launcherShortcuts::publish,
+                            onReady = { rootReady = true },
                         )
                     }
                 }
@@ -180,6 +192,7 @@ private fun SecuroRoot(
     entryInstallers: Set<EntryProviderInstaller>,
     sectionRequests: SectionRequests,
     publishShortcuts: suspend (WorkspaceAccess?) -> Unit,
+    onReady: () -> Unit,
     profile: ProfileViewModel = hiltViewModel(),
 ) {
     // The launcher's shortcuts follow the active workspace's role; signed out, there are none.
@@ -193,8 +206,16 @@ private fun SecuroRoot(
                 .background(MaterialTheme.colorScheme.background),
         )
 
-        MainActivityUiState.Onboarding -> Flow(OnboardingKey, networkMonitor, entryInstallers)
-        MainActivityUiState.SignIn -> Flow(AuthKey, networkMonitor, entryInstallers)
+        MainActivityUiState.Onboarding -> {
+            SideEffect(onReady)
+            Flow(OnboardingKey, networkMonitor, entryInstallers)
+        }
+
+        MainActivityUiState.SignIn -> {
+            SideEffect(onReady)
+            Flow(AuthKey, networkMonitor, entryInstallers)
+        }
+
         is MainActivityUiState.Main -> {
             val accent by profile.accent.collectAsStateWithLifecycle()
             // The first screen already wears the workspace's color: right after sign-in this waits
@@ -208,6 +229,7 @@ private fun SecuroRoot(
             AccentTheme(accent = parseHexColor(accent?.color)) {
                 Box(Modifier.fillMaxSize()) {
                     // The app stays underneath an expired session, so renewing it carries on where it was.
+                    if (ready) SideEffect(onReady)
                     if (!ready) {
                         Box(
                             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
@@ -255,3 +277,6 @@ private val ThemeMode.nightMode: Int
 
 /** The longest the first main screen waits for the workspace's color after sign-in. */
 private val ACCENT_WAIT = 3.seconds
+
+/** The longest the splash waits for the first screen; past it the app shows its own loading state. */
+private val SPLASH_MAX_HOLD = 4.seconds
