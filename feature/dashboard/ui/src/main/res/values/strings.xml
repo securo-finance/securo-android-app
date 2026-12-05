@@ -101,4 +101,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Income</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Transfer</string>
     <string name="feature_dashboard_ui_shortcut_search">Search</string>
+    <string name="feature_dashboard_ui_recent">Period Transactions</string>
+    <string name="feature_dashboard_ui_view_all">View all</string>
 </resources>

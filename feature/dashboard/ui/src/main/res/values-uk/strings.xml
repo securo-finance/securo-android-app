@@ -117,4 +117,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Дохід</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Переказ</string>
     <string name="feature_dashboard_ui_shortcut_search">Пошук</string>
+    <string name="feature_dashboard_ui_recent">Транзакції за період</string>
+    <string name="feature_dashboard_ui_view_all">Усі</string>
 </resources>

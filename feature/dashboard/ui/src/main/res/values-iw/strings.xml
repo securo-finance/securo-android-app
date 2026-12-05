@@ -107,4 +107,6 @@
     <string name="feature_dashboard_ui_shortcut_income">הכנסה</string>
     <string name="feature_dashboard_ui_shortcut_transfer">העברה</string>
     <string name="feature_dashboard_ui_shortcut_search">חיפוש</string>
+    <string name="feature_dashboard_ui_recent">תנועות התקופה</string>
+    <string name="feature_dashboard_ui_view_all">הצגת הכול</string>
 </resources>

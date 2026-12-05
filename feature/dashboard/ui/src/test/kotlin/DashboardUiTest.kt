@@ -437,6 +437,49 @@ class DashboardUiTest {
     }
 
     @Test
+    fun recentListsTheLatestThatAlreadyHappenedNewestFirst() {
+        val today = LocalDate(2026, 9, 15)
+        val month = (1..9).map { day ->
+            FakeTransactionsRepository.transaction(id = "d$day", date = LocalDate(2026, 9, day * 2))
+        }
+
+        val recent = recentTransactions(month, today)
+
+        // The 16th and later are still to come (Upcoming shows them); the five before, newest first.
+        assertEquals(listOf("d7", "d6", "d5", "d4", "d3"), recent.map { it.id })
+        assertEquals(MAX_RECENT, recent.size)
+    }
+
+    @Test
+    fun recentComesBeforeUpcomingAndOnlyWithTransactions() {
+        val cards = dashboardCards(snapshot().toPresentation(), budgets = null, hasRecent = true)
+        assertTrue(DashBoardItemsKeys.RECENT in cards)
+        if (DashBoardItemsKeys.UPCOMING in cards) {
+            assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.UPCOMING))
+        }
+        assertFalse(DashBoardItemsKeys.RECENT in dashboardCards(snapshot().toPresentation(), budgets = null))
+    }
+
+    @Test
+    fun theDashboardShowsTheMonthsRecentTransactions() = runTest {
+        transactions.transactions.value = listOf(
+            FakeTransactionsRepository.transaction(id = "old", date = LocalDate(2026, 9, 2)),
+            FakeTransactionsRepository.transaction(id = "new", date = LocalDate(2026, 9, 14)),
+            FakeTransactionsRepository.transaction(id = "later", date = LocalDate(2026, 9, 28)),
+            FakeTransactionsRepository.transaction(id = "august", date = LocalDate(2026, 8, 30)),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        assertEquals(listOf("new", "old"), viewModel.uiState.value.recent.map { it.id })
+
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertEquals(listOf("august"), viewModel.uiState.value.recent.map { it.id })
+    }
+
+    @Test
     fun theTrendCardIsOnlyForTheLastSixMonths() {
         val latest = LocalDate(2026, 10, 1)
         assertTrue(showsTrend(LocalDate(2026, 5, 1), latest))

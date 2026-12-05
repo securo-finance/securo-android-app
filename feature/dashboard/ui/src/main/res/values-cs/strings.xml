@@ -117,4 +117,6 @@
     <string name="feature_dashboard_ui_shortcut_income">Příjem</string>
     <string name="feature_dashboard_ui_shortcut_transfer">Převod</string>
     <string name="feature_dashboard_ui_shortcut_search">Hledat</string>
+    <string name="feature_dashboard_ui_recent">Transakce za období</string>
+    <string name="feature_dashboard_ui_view_all">Zobrazit vše</string>
 </resources>

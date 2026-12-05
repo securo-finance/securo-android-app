@@ -161,7 +161,8 @@ internal fun owedLine(balance: Money, pending: Money?): OwedLine? {
 
 private val MIN_PENDING = BigDecimal("0.01")
 
-private const val MAX_UPCOMING = 5
+/** The next bills only: the rest is one tap away in Recurring. */
+private const val MAX_UPCOMING = 3
 
 private fun List<MonthTotals>.previousOf(month: LocalDate): MonthTotals? {
     val index = indexOfFirst { it.month == month }

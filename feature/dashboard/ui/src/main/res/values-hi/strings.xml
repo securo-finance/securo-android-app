@@ -99,4 +99,6 @@
     <string name="feature_dashboard_ui_shortcut_income">आय</string>
     <string name="feature_dashboard_ui_shortcut_transfer">स्थानांतरण</string>
     <string name="feature_dashboard_ui_shortcut_search">खोजें</string>
+    <string name="feature_dashboard_ui_recent">अवधि के लेन-देन</string>
+    <string name="feature_dashboard_ui_view_all">सभी देखें</string>
 </resources>
