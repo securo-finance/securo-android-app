@@ -4,6 +4,7 @@ import com.usesecuro.feature.groups.navigation.GroupEditorKey
 import com.usesecuro.feature.rules.navigation.RuleEditorKey
 import com.usesecuro.feature.rules.navigation.RuleFromTransaction
 import androidx.compose.runtime.Composable
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -67,7 +68,16 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
             flaggedOnly = true,
         )
     }
-    entry<TransactionEditorKey> { key ->
+    // A new transaction's form grows out of the "add" button that opened it.
+    entry<TransactionEditorKey>(
+        metadata = { key ->
+            if (key.transactionId == null && key.duplicateOf == null) {
+                ContainerTransform.target(ContainerTransform.NEW_TRANSACTION)
+            } else {
+                emptyMap()
+            }
+        },
+    ) { key ->
         TransactionEditorRoute(
             transactionId = key.transactionId,
             date = key.date,

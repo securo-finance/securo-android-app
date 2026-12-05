@@ -1,5 +1,7 @@
 package com.usesecuro.feature.dashboard.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.graphics.graphicsLayer
@@ -182,10 +184,13 @@ internal fun DashboardScreen(
         floatingActionButton = {
             // A view-only workspace can't add transactions.
             if (canWrite && !selecting) {
+                val fabVisible = fab.visible && !shortcutsInView.any
                 SecuroFab(
-                    visible = fab.visible && !shortcutsInView.any,
+                    visible = fabVisible,
                     onClick = onAddTransaction,
+                    // The form grows out of this button, only while it shows.
                     modifier = Modifier.floatingNavBarPadding()
+                        .then(containerTransformSource(ContainerTransform.NEW_TRANSACTION, enabled = fabVisible))
                 ) { iconModifier ->
                     Icon(
                         Icons.Rounded.Add,

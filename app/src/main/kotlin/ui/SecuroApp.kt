@@ -15,6 +15,9 @@ import androidx.compose.animation.ContentTransform
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.SharedTransitionLayout
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
@@ -391,7 +394,7 @@ private fun AppNavDisplay(
     }
     val entries = remember(entryInstallers, navigator) {
         val provide = entryProvider { entryInstallers.forEach { install -> install(navigator) } }
-        val withPanes: (NavKey) -> NavEntry<NavKey> = { key -> provide(key).withPane(key) }
+        val withPanes: (NavKey) -> NavEntry<NavKey> = { key -> provide(key).withPane(key).withGrowth(key) }
         withPanes
     }
     // A list and the item opened from it side by side on expanded windows (AdaptivePanes.kt).
@@ -399,18 +402,51 @@ private fun AppNavDisplay(
     val listDetail =
         rememberListDetailSceneStrategy<NavKey>(backNavigationBehavior = BackNavigationBehavior.PopLatest)
     val sceneStrategies = remember(listDetail) { listOf(ListBesideDetail(listDetail)) }
-    NavDisplay(
-        backStack = stack,
-        modifier = modifier,
-        sceneStrategies = sceneStrategies,
-        onBack = { stack.removeLastOrNull() },
-        entryDecorators = decorators + guard.decorator + rememberScreenSurfaceDecorator(),
-        transitionSpec = { forwardTransition() },
-        popTransitionSpec = { popTransition() },
-        predictivePopTransitionSpec = { _ -> predictivePopTransition() },
-        entryProvider = entries,
-    )
+    // Draws a screen growing out of the button that opened it (ContainerTransform) above both screens.
+    SharedTransitionLayout(modifier) {
+        NavDisplay(
+            backStack = stack,
+            sceneStrategies = sceneStrategies,
+            sharedTransitionScope = this,
+            onBack = { stack.removeLastOrNull() },
+            entryDecorators = decorators + guard.decorator + rememberScreenSurfaceDecorator(this),
+            transitionSpec = { forwardTransition() },
+            popTransitionSpec = { popTransition() },
+            predictivePopTransitionSpec = { _ -> predictivePopTransition() },
+            entryProvider = entries,
+        )
+    }
 }
+
+/**
+ * A screen that grows out of a button ([ContainerTransform.target]) keeps the screen it opens from
+ * in place underneath while it grows, and lets it be there already when it shrinks back: the
+ * button visibly becomes the screen over its own context. Opened from elsewhere (nothing to grow
+ * from), it slides in over that screen the usual way.
+ */
+private fun NavEntry<NavKey>.withGrowth(key: NavKey): NavEntry<NavKey> {
+    if (!metadata.containsKey(ContainerTransform.METADATA_KEY)) return this
+    val growth = NavDisplay.transitionSpec { growTransition() } +
+        NavDisplay.popTransitionSpec { shrinkTransition() }
+    return NavEntry(key, contentKey, metadata + growth) { Content() }
+}
+
+/** Into a screen that grows from a button: the screen underneath stays until it has grown. */
+private fun growTransition(): ContentTransform =
+    (slideInHorizontally(ScreenMotion.slide) { it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+        fadeIn(ScreenMotion.fadeIn)) togetherWith
+        // Stays fully shown (alpha 1 to 1) for as long as the growth takes, then goes.
+        fadeOut(tween(GROW_HOLD_MILLIS), targetAlpha = 1f)
+
+/** Out of it: the screen underneath is already in place, below the one shrinking away. */
+private fun shrinkTransition(): ContentTransform =
+    ContentTransform(
+        targetContentEnter = EnterTransition.None,
+        initialContentExit =
+            slideOutHorizontally(ScreenMotion.slide) { it / ScreenMotion.SLIDE_OFFSET_DIVISOR } +
+                fadeOut(ScreenMotion.fadeOut),
+        targetContentZIndex = BELOW_LEAVING_SCREEN,
+    )
 
 /** Forward: the new screen slides in from the end and fades in; the old one fades out quicker. */
 private fun forwardTransition(): ContentTransform =
@@ -441,6 +477,9 @@ private fun predictivePopTransition(): ContentTransform =
 
 /** The z-index that puts the screen being returned to under the one a back gesture pulls away. */
 private const val BELOW_LEAVING_SCREEN = -1f
+
+/** How long the screen under a growing one stays: the spatial default spring settles within it. */
+private const val GROW_HOLD_MILLIS = 500
 
 /** Section roots and the modules opened from hubs: kept alive while their section is off screen. */
 private val RetainedKeys: Set<NavKey> =

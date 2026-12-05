@@ -1,5 +1,7 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DoneAll
@@ -280,7 +282,9 @@ internal fun TransactionsScreen(
         floatingActionButton = {
             if (canWrite && !selecting) {
                 SecuroExtendedFab(
-                    modifier = Modifier.floatingNavBarPadding(),
+                    // The form grows out of this button.
+                    modifier = Modifier.floatingNavBarPadding()
+                        .then(containerTransformSource(ContainerTransform.NEW_TRANSACTION)),
                     onClick = { onOpenEditor(TransactionEditorKey(accountId = uiState.filters.accountId)) },
                     text = stringResource(R.string.feature_transactions_ui_add),
                 )
