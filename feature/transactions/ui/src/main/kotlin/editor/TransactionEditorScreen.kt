@@ -32,7 +32,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.usesecuro.core.ui.form.holdSaveConfirmation
 import android.widget.Toast
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -98,9 +101,16 @@ internal fun TransactionEditorRoute(
     }
     val currentOnDone by rememberUpdatedState(onDone)
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
     val duplicatedText = stringResource(R.string.feature_transactions_ui_duplicated)
     LaunchedEffect(uiState.isDone) {
         if (!uiState.isDone) return@LaunchedEffect
+        // The end of the most frequent task: a confirm haptic and Save turning into a check, held
+        // for a moment so the thumb that pressed it sees it landed, then back to the list.
+        if (uiState.isSaved) {
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            holdSaveConfirmation()
+        }
         // A toast, not a snackbar: it stays on screen over the transaction this form returns to.
         if (duplicateOf != null) Toast.makeText(context, duplicatedText, Toast.LENGTH_SHORT).show()
         currentOnDone()

@@ -218,6 +218,8 @@ internal data class TransactionEditorUiState(
     val otherSideId: String? = null,
     val errors: Set<TransactionFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by saving (not deleting or discarding): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
     /** "Make recurring" just created a rule from this transaction: shown once as a toast. */
     val recurringCreated: Boolean = false,
     /** New transactions: past ones whose description matches what's typed (5 at most). */

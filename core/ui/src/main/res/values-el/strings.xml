@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Άκυρο</string>
     <string name="core_ui_edit">Επεξεργασία</string>
     <string name="core_ui_save">Αποθήκευση</string>
+    <string name="core_ui_saved">Αποθηκεύτηκε</string>
     <string name="core_ui_clear">Εκκαθάριση</string>
     <string name="core_ui_back">Πίσω</string>
     <string name="core_ui_search">Αναζήτηση</string>

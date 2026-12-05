@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Cancel</string>
     <string name="core_ui_edit">Edit</string>
     <string name="core_ui_save">Save</string>
+    <string name="core_ui_saved">Saved</string>
     <string name="core_ui_clear">Clear</string>
     <string name="core_ui_back">Back</string>
     <string name="core_ui_search">Search</string>

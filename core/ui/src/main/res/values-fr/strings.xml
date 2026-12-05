@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Annuler</string>
     <string name="core_ui_edit">Modifier</string>
     <string name="core_ui_save">Enregistrer</string>
+    <string name="core_ui_saved">Enregistré</string>
     <string name="core_ui_clear">Effacer</string>
     <string name="core_ui_back">Retour</string>
     <string name="core_ui_search">Rechercher</string>
