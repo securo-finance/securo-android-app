@@ -1,6 +1,19 @@
 package com.usesecuro.core.ui.form
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.usesecuro.core.ui.R
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +47,9 @@ import com.usesecuro.core.designsystem.theme.dims
  * Without [saveText] (a read-only workspace) the fields fill the screen. Delete and other rare
  * actions stay at the end of [content].
  *
+ * With [missing] (the labels of required fields still empty), a tap says "Still needed: …" right
+ * above Save instead of saving, like [SaveButton]: the reason shows where the eye already is.
+ *
  * The screen's padding already holds the navigation bar, which the keyboard's inset includes too.
  */
 @Composable
@@ -41,6 +57,7 @@ fun PinnedSaveForm(
     saveText: String?,
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
+    missing: List<String> = emptyList(),
     saveEnabled: Boolean = true,
     scrollState: ScrollState = rememberScrollState(),
     maxWidth: Dp = MaterialTheme.dims.layout.formMaxWidth,
@@ -58,20 +75,42 @@ fun PinnedSaveForm(
             content = content,
         )
         if (saveText != null) {
-            PinnedSaveBar(saveText, onSave, saveEnabled, divided = scrollState.canScrollForward, maxWidth)
+            PinnedSaveBar(saveText, onSave, saveEnabled, missing, divided = scrollState.canScrollForward, maxWidth)
         }
     }
 }
 
 /** Save under the form. A line over it once the form scrolls under it, so the fields don't seem cut off. */
 @Composable
-private fun PinnedSaveBar(text: String, onSave: () -> Unit, enabled: Boolean, divided: Boolean, maxWidth: Dp) {
+private fun PinnedSaveBar(
+    text: String,
+    onSave: () -> Unit,
+    enabled: Boolean,
+    missing: List<String>,
+    divided: Boolean,
+    maxWidth: Dp,
+) {
     val dims = MaterialTheme.dims
+    var tried by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth()) {
         val lineAlpha by animateFloatAsState(if (divided) 1f else 0f, label = "pinnedSaveLine")
         HorizontalDivider(Modifier.alpha(lineAlpha))
+        AnimatedVisibility(tried && missing.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            Text(
+                stringResource(R.string.core_ui_form_still_needed, missing.joinToString(", ")),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentWidth()
+                    .widthIn(max = maxWidth)
+                    .fillMaxWidth()
+                    .padding(start = dims.spacing.l, end = dims.spacing.l, top = dims.spacing.m)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
         Button(
-            onClick = onSave,
+            onClick = { if (missing.isEmpty()) onSave() else tried = true },
             // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
             enabled = enabled,
             modifier = Modifier
