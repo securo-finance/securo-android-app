@@ -31,6 +31,8 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.layout.layoutBounds
 import com.usesecuro.core.ui.month.MonthStrip
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.TextButton
@@ -157,8 +159,10 @@ internal fun DashboardScreen(
         }
     }
 
-    // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
+    // The FAB steps aside while the content scrolls down, so it doesn't cover amounts, and while the
+    // shortcut row is on screen, which already has Expense one tap away.
     val fab = rememberFabScrollVisibility()
+    val shortcutsInView = remember { ShortcutsInView() }
     Scaffold(
         modifier = modifier.nestedScroll(fab.connection),
         topBar = {
@@ -179,7 +183,7 @@ internal fun DashboardScreen(
             // A view-only workspace can't add transactions.
             if (canWrite && !selecting) {
                 SecuroFab(
-                    visible = fab.visible,
+                    visible = fab.visible && !shortcutsInView.any,
                     onClick = onAddTransaction,
                     modifier = Modifier.floatingNavBarPadding()
                 ) { iconModifier ->
@@ -231,7 +235,8 @@ internal fun DashboardScreen(
             // The other view is built ahead, so a swipe doesn't build it mid-slide (a 31 ms frame on a Pixel 10 Pro).
             HorizontalPager(
                 state = pagerState,
-                modifier = Modifier.weight(1f).fillMaxWidth().settleOnWholePage(pagerState),
+                modifier = Modifier.weight(1f).fillMaxWidth().settleOnWholePage(pagerState)
+                    .layoutBounds(shortcutsInView.viewport),
                 beyondViewportPageCount = 1,
                 userScrollEnabled = !selecting,
                 flingBehavior = PagerDefaults.flingBehavior(
@@ -279,7 +284,10 @@ internal fun DashboardScreen(
                                 onRefresh = onRefresh,
                                 modifier = Modifier.fillMaxSize()
                             ) {
-                                MonthContent(uiState, onRetry, onOpenChart, shortcuts)
+                                // The shortcut row reports here, so the + button steps aside while it shows.
+                                CompositionLocalProvider(LocalShortcutsInView provides shortcutsInView) {
+                                    MonthContent(uiState, onRetry, onOpenChart, shortcuts)
+                                }
                             }
                         }
                     }
