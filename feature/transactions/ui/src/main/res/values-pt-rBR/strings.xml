@@ -34,6 +34,9 @@
     <string name="feature_transactions_ui_discard">Descartar</string>
     <string name="feature_transactions_ui_empty_title">Nenhuma transação neste mês</string>
     <string name="feature_transactions_ui_empty_body">Adicione uma com o botão abaixo ou puxe para baixo para atualizar.</string>
+    <string name="feature_transactions_ui_empty_body_import">Traga o mês inteiro de uma vez com um extrato do banco, ou adicione as transações uma a uma.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">As transações registradas neste mês aparecem aqui.</string>
+    <string name="feature_transactions_ui_empty_import">Importar extrato</string>
     <string name="feature_transactions_ui_no_match_title">Nenhuma transação encontrada</string>
     <string name="feature_transactions_ui_no_match_body">Tente outra busca ou limpe os filtros.</string>
     <string name="feature_transactions_ui_not_cached_title">Este mês ainda não está neste dispositivo</string>

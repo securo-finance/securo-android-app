@@ -32,6 +32,9 @@
     <string name="feature_transactions_ui_discard">放弃</string>
     <string name="feature_transactions_ui_empty_title">本月暂无交易</string>
     <string name="feature_transactions_ui_empty_body">点击下方按钮添加，或下拉刷新。</string>
+    <string name="feature_transactions_ui_empty_body_import">从银行对账单一次导入整个月，或逐笔添加交易。</string>
+    <string name="feature_transactions_ui_empty_body_viewer">本月记录的交易会显示在这里。</string>
+    <string name="feature_transactions_ui_empty_import">导入对账单</string>
     <string name="feature_transactions_ui_no_match_title">没有匹配的交易</string>
     <string name="feature_transactions_ui_no_match_body">请尝试其他搜索词或清除筛选。</string>
     <string name="feature_transactions_ui_not_cached_title">此设备上还没有本月数据</string>

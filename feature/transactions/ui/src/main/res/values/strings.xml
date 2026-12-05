@@ -37,6 +37,9 @@
 
     <string name="feature_transactions_ui_empty_title">No transactions this month</string>
     <string name="feature_transactions_ui_empty_body">Add one with the button below, or pull down to refresh.</string>
+    <string name="feature_transactions_ui_empty_body_import">Bring in the whole month at once from a bank statement, or add transactions one by one.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Transactions recorded this month will show up here.</string>
+    <string name="feature_transactions_ui_empty_import">Import a statement</string>
     <string name="feature_transactions_ui_no_match_title">No transactions match</string>
     <string name="feature_transactions_ui_no_match_body">Try another search or clear the filters.</string>
     <string name="feature_transactions_ui_not_cached_title">This month is not on this device yet</string>

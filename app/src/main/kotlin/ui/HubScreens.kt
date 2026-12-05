@@ -302,6 +302,8 @@ internal fun TransactionsSectionScreen(
             navigate,
             onSelectingChange = onSelectingChange,
             onSelectionBar = onSelectionBar,
+            // An empty month offers "Import a statement", the same screen as the bar's icon.
+            onImport = { navigate(StatementImportKey()) },
         )
     },
     onSelectingChange: (Boolean) -> Unit = {},

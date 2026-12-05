@@ -35,6 +35,9 @@
     <string name="feature_transactions_ui_discard">Odrzuć</string>
     <string name="feature_transactions_ui_empty_title">Brak transakcji w tym miesiącu</string>
     <string name="feature_transactions_ui_empty_body">Dodaj transakcję przyciskiem poniżej albo przeciągnij w dół, aby odświeżyć.</string>
+    <string name="feature_transactions_ui_empty_body_import">Wczytaj cały miesiąc naraz z wyciągu bankowego albo dodawaj transakcje pojedynczo.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Tu pojawią się transakcje zapisane w tym miesiącu.</string>
+    <string name="feature_transactions_ui_empty_import">Importuj wyciąg</string>
     <string name="feature_transactions_ui_no_match_title">Brak pasujących transakcji</string>
     <string name="feature_transactions_ui_no_match_body">Spróbuj innego wyszukiwania lub wyczyść filtry.</string>
     <string name="feature_transactions_ui_not_cached_title">Tego miesiąca nie ma jeszcze na tym urządzeniu</string>

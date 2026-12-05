@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Verwerpen</string>
     <string name="feature_transactions_ui_empty_title">Geen transacties deze maand</string>
     <string name="feature_transactions_ui_empty_body">Voeg er een toe met de knop hieronder, of trek omlaag om te vernieuwen.</string>
+    <string name="feature_transactions_ui_empty_body_import">Haal de hele maand in één keer binnen met een bankafschrift, of voeg transacties een voor een toe.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Transacties die deze maand worden vastgelegd, verschijnen hier.</string>
+    <string name="feature_transactions_ui_empty_import">Afschrift importeren</string>
     <string name="feature_transactions_ui_no_match_title">Geen transacties gevonden</string>
     <string name="feature_transactions_ui_no_match_body">Probeer een andere zoekopdracht of wis de filters.</string>
     <string name="feature_transactions_ui_not_cached_title">Deze maand staat nog niet op dit apparaat</string>

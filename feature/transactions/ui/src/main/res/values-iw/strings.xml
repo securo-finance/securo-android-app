@@ -38,6 +38,9 @@
 
     <string name="feature_transactions_ui_empty_title">אין תנועות החודש</string>
     <string name="feature_transactions_ui_empty_body">אפשר להוסיף תנועה בכפתור למטה, או למשוך למטה כדי לרענן.</string>
+    <string name="feature_transactions_ui_empty_body_import">אפשר להביא את כל החודש בבת אחת מדף חשבון, או להוסיף תנועות אחת אחת.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">תנועות שנרשמו החודש יופיעו כאן.</string>
+    <string name="feature_transactions_ui_empty_import">ייבוא דף חשבון</string>
     <string name="feature_transactions_ui_no_match_title">אין תנועות תואמות</string>
     <string name="feature_transactions_ui_no_match_body">נסו חיפוש אחר או נקו את המסננים.</string>
     <string name="feature_transactions_ui_not_cached_title">החודש הזה עדיין לא נשמר במכשיר</string>
