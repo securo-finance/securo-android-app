@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Απόρριψη</string>
     <string name="feature_transactions_ui_empty_title">Καμία συναλλαγή αυτόν τον μήνα</string>
     <string name="feature_transactions_ui_empty_body">Προσθέστε μία με το κουμπί παρακάτω ή σύρετε προς τα κάτω για ανανέωση.</string>
+    <string name="feature_transactions_ui_empty_body_import">Φέρτε όλο τον μήνα μαζί από ένα αντίγραφο κίνησης ή προσθέστε συναλλαγές μία-μία.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Οι συναλλαγές που καταγράφονται αυτόν τον μήνα θα εμφανίζονται εδώ.</string>
+    <string name="feature_transactions_ui_empty_import">Εισαγωγή αντίγραφου κίνησης</string>
     <string name="feature_transactions_ui_no_match_title">Καμία συναλλαγή δεν ταιριάζει</string>
     <string name="feature_transactions_ui_no_match_body">Δοκιμάστε άλλη αναζήτηση ή καθαρίστε τα φίλτρα.</string>
     <string name="feature_transactions_ui_not_cached_title">Αυτός ο μήνας δεν υπάρχει ακόμα σε αυτή τη συσκευή</string>
@@ -292,7 +295,7 @@
         <item quantity="other">Διαχωρισμός %1$d συναλλαγών</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Κάθε συναλλαγή μοιράζεται με αυτά τα μέλη. Για ακριβή ποσά, διαχωρίστε τις μία μία στη φόρμα τους.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Δεν έχετε ακόμα ομάδα για διαχωρισμό. Δημιουργήστε μία στο Διαχείριση › Ομάδες.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Δεν έχετε ακόμα ομάδα για διαχωρισμό. Δημιουργήστε μία στο Σχέδιο › Ομάδες.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Οι μεταφορές, οι χρεώσεις, οι σειρές δόσεων και οι ήδη διαχωρισμένες συναλλαγές μένουν ως έχουν.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d συναλλαγή μοιράστηκε με την ομάδα</item>

@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">छोड़ दें</string>
     <string name="feature_transactions_ui_empty_title">इस महीने कोई लेन-देन नहीं</string>
     <string name="feature_transactions_ui_empty_body">नीचे दिए बटन से जोड़ें, या रीफ़्रेश करने के लिए नीचे खींचें।</string>
+    <string name="feature_transactions_ui_empty_body_import">बैंक स्टेटमेंट से पूरा महीना एक साथ लाएँ, या लेन-देन एक-एक करके जोड़ें।</string>
+    <string name="feature_transactions_ui_empty_body_viewer">इस महीने दर्ज लेन-देन यहाँ दिखेंगे।</string>
+    <string name="feature_transactions_ui_empty_import">स्टेटमेंट आयात करें</string>
     <string name="feature_transactions_ui_no_match_title">कोई लेन-देन मेल नहीं खाता</string>
     <string name="feature_transactions_ui_no_match_body">कुछ और खोजें या फ़िल्टर हटाएँ।</string>
     <string name="feature_transactions_ui_not_cached_title">यह महीना अभी इस डिवाइस पर नहीं है</string>
@@ -292,7 +295,7 @@
         <item quantity="other">%1$d लेन-देन बाँटें</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">हर लेन-देन इन सदस्यों के साथ बाँटा जाता है। सटीक राशि के लिए, उन्हें उनके फ़ॉर्म में एक-एक करके बाँटें।</string>
-    <string name="feature_transactions_ui_bulk_group_none">आपके पास बाँटने के लिए अभी कोई समूह नहीं है। प्रबंधन › समूह में एक बनाएँ।</string>
+    <string name="feature_transactions_ui_bulk_group_none">आपके पास बाँटने के लिए अभी कोई समूह नहीं है। योजना › समूह में एक बनाएँ।</string>
     <string name="feature_transactions_ui_bulk_group_skips">स्थानांतरण, शुल्क, किस्तों की शृंखला और पहले से बँटे लेन-देन जैसे हैं वैसे रहते हैं।</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d लेन-देन समूह के साथ बाँटा गया</item>

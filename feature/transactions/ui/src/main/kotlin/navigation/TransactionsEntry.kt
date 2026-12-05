@@ -109,6 +109,7 @@ fun TransactionsPane(
     parentPagerMoving: Boolean = false,
     onSelectingChange: (Boolean) -> Unit = {},
     onSelectionBar: ((@Composable () -> Unit)?) -> Unit = {},
+    onImport: (() -> Unit)? = null,
 ) {
     TransactionsRoute(
         onOpenEditor = navigate,
@@ -121,5 +122,6 @@ fun TransactionsPane(
         modifier = modifier,
         onCreateRule = { navigate(RuleEditorKey(fromTransaction = it)) },
         onOpenSearch = { navigate(TransactionSearchKey) },
+        onImport = onImport,
     )
 }

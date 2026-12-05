@@ -34,6 +34,9 @@
     <string name="feature_transactions_ui_discard">Abandonner</string>
     <string name="feature_transactions_ui_empty_title">Aucune opération ce mois-ci</string>
     <string name="feature_transactions_ui_empty_body">Ajoutez-en une avec le bouton ci-dessous, ou tirez vers le bas pour actualiser.</string>
+    <string name="feature_transactions_ui_empty_body_import">Récupérez tout le mois d’un coup depuis un relevé bancaire, ou ajoutez les opérations une à une.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Les opérations enregistrées ce mois-ci apparaîtront ici.</string>
+    <string name="feature_transactions_ui_empty_import">Importer un relevé</string>
     <string name="feature_transactions_ui_no_match_title">Aucune opération ne correspond</string>
     <string name="feature_transactions_ui_no_match_body">Essayez une autre recherche ou effacez les filtres.</string>
     <string name="feature_transactions_ui_not_cached_title">Ce mois n\'est pas encore sur cet appareil</string>
@@ -304,7 +307,7 @@
         <item quantity="other">Partager %1$d opérations</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Chaque opération est partagée avec ces membres. Pour des montants exacts, partagez-les une par une dans leur formulaire.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Vous n\'avez encore aucun groupe avec qui partager. Créez-en un dans Gestion › Groupes.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Vous n\'avez encore aucun groupe avec qui partager. Créez-en un dans Planifier › Groupes.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Les virements, frais, paiements en plusieurs fois et opérations déjà partagées restent tels quels.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d opération partagée avec le groupe</item>

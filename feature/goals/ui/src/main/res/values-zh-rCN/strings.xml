@@ -67,8 +67,8 @@
     <string name="feature_goals_ui_asset_hint">Securo 会跟踪其价值。</string>
     <string name="feature_goals_ui_asset">资产</string>
     <string name="feature_goals_ui_wallet">钱包</string>
-    <string name="feature_goals_ui_no_assets">请先在“配置 › 资产”中添加资产。</string>
-    <string name="feature_goals_ui_no_wallets">请先在“配置 › 资产”中添加钱包。</string>
+    <string name="feature_goals_ui_no_assets">请先在“财富 › 资产”中添加资产。</string>
+    <string name="feature_goals_ui_no_wallets">请先在“财富 › 资产”中添加钱包。</string>
     <string name="feature_goals_ui_icon">图标</string>
     <string name="feature_goals_ui_color">颜色</string>
     <string name="feature_goals_ui_icon_target">目标</string>

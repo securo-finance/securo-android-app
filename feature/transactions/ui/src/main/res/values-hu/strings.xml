@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Elvetés</string>
     <string name="feature_transactions_ui_empty_title">Ebben a hónapban nincsenek tranzakciók</string>
     <string name="feature_transactions_ui_empty_body">Adj hozzá egyet a lenti gombbal, vagy húzd le a frissítéshez.</string>
+    <string name="feature_transactions_ui_empty_body_import">Hozd be az egész hónapot egyszerre egy bankszámlakivonatból, vagy add hozzá a tranzakciókat egyenként.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Az ebben a hónapban rögzített tranzakciók itt jelennek meg.</string>
+    <string name="feature_transactions_ui_empty_import">Kivonat importálása</string>
     <string name="feature_transactions_ui_no_match_title">Nincs megfelelő tranzakció</string>
     <string name="feature_transactions_ui_no_match_body">Próbálj másik keresést, vagy töröld a szűrőket.</string>
     <string name="feature_transactions_ui_not_cached_title">Ez a hónap még nincs ezen az eszközön</string>
@@ -292,7 +295,7 @@
         <item quantity="other">%1$d tranzakció megosztása</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Minden tranzakció ezekkel a tagokkal lesz megosztva. Pontos összegekhez oszd meg őket egyenként az űrlapjukon.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Még nincs csoportod a megosztáshoz. Hozz létre egyet itt: Kezelés › Csoportok.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Még nincs csoportod a megosztáshoz. Hozz létre egyet itt: Tervezés › Csoportok.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Az átvezetések, díjak, részletfizetési sorozatok és a már megosztott tranzakciók változatlanok maradnak.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d tranzakció megosztva a csoporttal</item>

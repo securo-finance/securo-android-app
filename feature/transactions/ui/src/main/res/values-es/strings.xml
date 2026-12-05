@@ -34,6 +34,9 @@
     <string name="feature_transactions_ui_discard">Descartar</string>
     <string name="feature_transactions_ui_empty_title">No hay transacciones este mes</string>
     <string name="feature_transactions_ui_empty_body">Añade una con el botón de abajo o desliza hacia abajo para actualizar.</string>
+    <string name="feature_transactions_ui_empty_body_import">Trae todo el mes de una vez desde un extracto bancario o añade transacciones una a una.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Las transacciones registradas este mes aparecerán aquí.</string>
+    <string name="feature_transactions_ui_empty_import">Importar un extracto</string>
     <string name="feature_transactions_ui_no_match_title">Ninguna transacción coincide</string>
     <string name="feature_transactions_ui_no_match_body">Prueba otra búsqueda o borra los filtros.</string>
     <string name="feature_transactions_ui_not_cached_title">Este mes aún no está en este dispositivo</string>
@@ -304,7 +307,7 @@
         <item quantity="other">Dividir %1$d transacciones</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Cada transacción se comparte con estos miembros. Para importes exactos, divídelas una a una en su formulario.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Aún no tienes ningún grupo con el que dividir. Crea uno en Gestión › Grupos.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Aún no tienes ningún grupo con el que dividir. Crea uno en Planificar › Grupos.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Las transferencias, las comisiones, las series de plazos y las transacciones ya divididas se quedan como están.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transacción dividida con el grupo</item>

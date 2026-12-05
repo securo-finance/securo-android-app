@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Securo volgt de waarde ervan.</string>
     <string name="feature_goals_ui_asset">Bezitting</string>
     <string name="feature_goals_ui_wallet">Portefeuille</string>
-    <string name="feature_goals_ui_no_assets">Voeg eerst een bezitting toe in Beheer › Bezittingen.</string>
-    <string name="feature_goals_ui_no_wallets">Voeg eerst een portefeuille toe in Beheer › Bezittingen.</string>
+    <string name="feature_goals_ui_no_assets">Voeg eerst een bezitting toe in Vermogen › Bezittingen.</string>
+    <string name="feature_goals_ui_no_wallets">Voeg eerst een portefeuille toe in Vermogen › Bezittingen.</string>
     <string name="feature_goals_ui_icon">Pictogram</string>
     <string name="feature_goals_ui_color">Kleur</string>
     <string name="feature_goals_ui_icon_target">Doelwit</string>

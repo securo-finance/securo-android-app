@@ -32,6 +32,9 @@
     <string name="feature_transactions_ui_discard">破棄</string>
     <string name="feature_transactions_ui_empty_title">今月の取引はありません</string>
     <string name="feature_transactions_ui_empty_body">下のボタンで追加するか、下に引いて更新してください。</string>
+    <string name="feature_transactions_ui_empty_body_import">銀行の明細から1か月分をまとめて取り込むか、取引を1件ずつ追加しましょう。</string>
+    <string name="feature_transactions_ui_empty_body_viewer">今月記録された取引がここに表示されます。</string>
+    <string name="feature_transactions_ui_empty_import">明細を取り込む</string>
     <string name="feature_transactions_ui_no_match_title">一致する取引はありません</string>
     <string name="feature_transactions_ui_no_match_body">別の検索を試すか、フィルタをクリアしてください。</string>
     <string name="feature_transactions_ui_not_cached_title">この月はまだこのデバイスにありません</string>
@@ -280,7 +283,7 @@
         <item quantity="other">%1$d 件の取引を割り勘</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">各取引をこれらのメンバーと分担します。金額を指定する場合は、1 件ずつフォームで割り勘してください。</string>
-    <string name="feature_transactions_ui_bulk_group_none">割り勘するグループがまだありません。管理 › グループで作成してください。</string>
+    <string name="feature_transactions_ui_bulk_group_none">割り勘するグループがまだありません。計画 › グループで作成してください。</string>
     <string name="feature_transactions_ui_bulk_group_skips">振替、手数料、分割払い、割り勘済みの取引はそのままです。</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="other">%1$d 件の取引をグループで割り勘しました</item>

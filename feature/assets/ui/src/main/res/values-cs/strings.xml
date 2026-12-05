@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_assets_ui_title">Majetek</string>
+    <string name="feature_assets_ui_title">Aktiva</string>
     <string name="feature_assets_ui_add">Přidat aktivum</string>
     <string name="feature_assets_ui_total">Celková hodnota</string>
     <plurals name="feature_assets_ui_holdings_count">

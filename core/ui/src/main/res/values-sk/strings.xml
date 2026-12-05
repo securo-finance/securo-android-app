@@ -193,5 +193,7 @@
     <string name="core_ui_emoji_section_sport">Šport</string>
     <string name="core_ui_emoji_section_travel">Cestovanie</string>
     <string name="core_ui_notifications">Upozornenia</string>
+    <string name="core_ui_hide_amounts">Skryť sumy</string>
+    <string name="core_ui_show_amounts">Zobraziť sumy</string>
     <string name="core_ui_notifications_unread">Upozornenia, neprečítané: %1$d</string>
 </resources>

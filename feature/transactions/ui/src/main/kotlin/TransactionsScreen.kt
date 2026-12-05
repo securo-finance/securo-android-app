@@ -24,7 +24,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.ui.workspace.WorkspaceModules
 import androidx.compose.material3.MaterialTheme
+import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.activity.compose.BackHandler
@@ -74,6 +76,7 @@ internal fun TransactionsRoute(
     hostShowsSelectionBar: Boolean = false,
     // Search in view above the month strip; the section root passes it, other hosts keep their own.
     onOpenSearch: (() -> Unit)? = null,
+    onImport: (() -> Unit)? = null,
     viewModel: TransactionsViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(viewModel) {
@@ -154,6 +157,7 @@ internal fun TransactionsRoute(
         modifier = modifier,
         hostShowsSelectionBar = hostShowsSelectionBar,
         onOpenSearch = onOpenSearch,
+        onImport = onImport,
     )
     if (confirmExport) {
         CsvExportWarningDialog(
@@ -186,6 +190,7 @@ internal fun TransactionsScreen(
     selection: SelectionActions = SelectionActions(),
     hostShowsSelectionBar: Boolean = false,
     onOpenSearch: (() -> Unit)? = null,
+    onImport: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -354,10 +359,20 @@ internal fun TransactionsScreen(
                                     )
                                 }
 
+                                // An empty month offers the fastest way to fill it (a statement brings
+                                // in the whole month); adding one by hand stays on the FAB below.
                                 presentation.monthCount == 0 && !uiState.isLoading -> emptyStateItem(key = TransactionsScreenKeys.EMPTY.key, pageHeight = maxHeight) {
+                                    val canImport = canWrite && onImport != null &&
+                                        LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT)
                                     MessageState(
-                                        R.string.feature_transactions_ui_empty_title,
-                                        R.string.feature_transactions_ui_empty_body
+                                        title = R.string.feature_transactions_ui_empty_title,
+                                        body = when {
+                                            canImport -> R.string.feature_transactions_ui_empty_body_import
+                                            canWrite -> R.string.feature_transactions_ui_empty_body
+                                            else -> R.string.feature_transactions_ui_empty_body_viewer
+                                        },
+                                        action = R.string.feature_transactions_ui_empty_import.takeIf { canImport },
+                                        onAction = { onImport?.invoke() },
                                     )
                                 }
 
@@ -383,11 +398,16 @@ internal fun TransactionsScreen(
                                                 }
                                             }
                                             val onLongClick = { selection.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared }
+                                            // Rows that a filter, a review or a sync adds or removes
+                                            // fade in or out and the others glide to their new place,
+                                            // so the eye can follow what changed instead of a jump.
+                                            val placement = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
                                             if (tiles) {
                                                 TransactionTile(
                                                     transaction = transaction,
                                                     onClick = onClick,
                                                     onDiscard = { onDiscard(transaction.id) },
+                                                    modifier = placement,
                                                     selecting = selecting,
                                                     selected = selected,
                                                     onLongClick = onLongClick,
@@ -396,6 +416,7 @@ internal fun TransactionsScreen(
                                                 transaction = transaction,
                                                 onClick = onClick,
                                                 onDiscard = { onDiscard(transaction.id) },
+                                                modifier = placement,
                                                 selecting = selecting,
                                                 selected = selected,
                                                 onLongClick = onLongClick,

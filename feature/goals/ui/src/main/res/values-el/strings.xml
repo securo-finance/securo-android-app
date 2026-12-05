@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Το Securo παρακολουθεί την αξία του.</string>
     <string name="feature_goals_ui_asset">Περιουσιακό στοιχείο</string>
     <string name="feature_goals_ui_wallet">Χαρτοφυλάκιο</string>
-    <string name="feature_goals_ui_no_assets">Προσθέστε πρώτα ένα περιουσιακό στοιχείο στο Διαχείριση › Περιουσιακά στοιχεία.</string>
-    <string name="feature_goals_ui_no_wallets">Προσθέστε πρώτα ένα χαρτοφυλάκιο στο Διαχείριση › Περιουσιακά στοιχεία.</string>
+    <string name="feature_goals_ui_no_assets">Προσθέστε πρώτα ένα περιουσιακό στοιχείο στο Περιουσία › Περιουσιακά στοιχεία.</string>
+    <string name="feature_goals_ui_no_wallets">Προσθέστε πρώτα ένα χαρτοφυλάκιο στο Περιουσία › Περιουσιακά στοιχεία.</string>
     <string name="feature_goals_ui_icon">Εικονίδιο</string>
     <string name="feature_goals_ui_color">Χρώμα</string>
     <string name="feature_goals_ui_icon_target">Στόχος</string>

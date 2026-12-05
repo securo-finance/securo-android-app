@@ -67,6 +67,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.Money
@@ -415,6 +416,7 @@ internal fun TransactionRow(
     transaction: Transaction,
     onClick: () -> Unit,
     onDiscard: () -> Unit,
+    modifier: Modifier = Modifier,
     showDate: Boolean = false,
     selecting: Boolean = false,
     selected: Boolean = false,
@@ -422,7 +424,7 @@ internal fun TransactionRow(
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
-    ListItemContainer(asCard = false) {
+    ListItemContainer(asCard = false, modifier = modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -643,11 +645,13 @@ internal fun MessageState(title: Int, body: Int, action: Int? = null, onAction: 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
-        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        // Centered like the title, so a two-line body doesn't hang to one side.
         Text(
             stringResource(body),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
         action?.let { OutlinedButton(onClick = onAction) { Text(stringResource(it)) } }
     }

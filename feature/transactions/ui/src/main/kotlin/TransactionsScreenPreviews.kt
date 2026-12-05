@@ -172,6 +172,7 @@ private fun TransactionsPreviewContent(uiState: TransactionsUiState) {
         onOpenEditor = {},
         // As at the section root: search in view above the month strip.
         onOpenSearch = {},
+        onImport = {},
     )
 }
 

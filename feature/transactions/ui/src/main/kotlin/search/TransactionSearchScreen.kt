@@ -1,6 +1,7 @@
 package com.usesecuro.feature.transactions.ui.search
 
 import com.usesecuro.core.ui.form.SecuroFilledTextField
+import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.transition.isSettledOnScreen
@@ -288,6 +289,9 @@ internal fun TransactionSearchScreen(
                                 }
                             },
                             onDiscard = { onDiscard(transaction.id) },
+                            // Results narrow as the query grows: rows leave and close ranks
+                            // instead of the list redrawing in one jump.
+                            modifier = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut),
                             showDate = true,
                             selecting = selecting,
                             selected = selecting && transaction.id in selection.selected,
@@ -299,7 +303,9 @@ internal fun TransactionSearchScreen(
                             ServerSearchFooter(
                                 server = results.server,
                                 query = query.trim(),
-                                onSearch = onSearchServer
+                                onSearch = onSearchServer,
+                                // Follows the rows above it instead of jumping over them.
+                                modifier = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut),
                             )
                         }
                     }
