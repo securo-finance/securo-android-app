@@ -3,6 +3,11 @@ package com.usesecuro.core.designsystem.theme
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.runtime.Composable
+import androidx.compose.foundation.lazy.grid.LazyGridItemScope
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 
 /**
@@ -21,6 +26,23 @@ object ListMotion {
     val placement: FiniteAnimationSpec<IntOffset> =
         spring(SPATIAL_DAMPING, SPATIAL_DEFAULT_STIFFNESS, IntOffset.VisibilityThreshold)
     val fadeOut: FiniteAnimationSpec<Float>? = null
+}
+
+/** This row's [ListMotion] in a lazy column: put it on the row's outermost layout, once. */
+fun LazyItemScope.listItemMotion(): Modifier =
+    Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
+
+/** This cell's [ListMotion] in a lazy grid: put it on the cell's outermost layout, once. */
+fun LazyGridItemScope.listItemMotion(): Modifier =
+    Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
+
+/**
+ * A grid cell whose [content] takes no modifier, moving with [ListMotion]. The content gets the
+ * cell's own constraints, so it lays out exactly as it would without the wrapper.
+ */
+@Composable
+fun LazyGridItemScope.MovingCell(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Box(listItemMotion().then(modifier), propagateMinConstraints = true) { content() }
 }
 
 // Material 3 standard motion scheme (androidx StandardMotionTokens).

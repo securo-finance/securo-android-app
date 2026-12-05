@@ -28,6 +28,8 @@ import com.usesecuro.core.designsystem.component.TileCard
 import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.MovingCell
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.model.SyncState
 import com.usesecuro.core.ui.layout.SectionHeading
 import com.usesecuro.core.ui.money.MoneyText
@@ -61,9 +63,9 @@ internal fun AccountsGrid(
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
     ) {
         uiState.netWorth?.let { figures ->
-            item(key = "net-worth", span = FullLineSpan) { NetWorthCard(figures) }
+            item(key = "net-worth", span = FullLineSpan) { NetWorthCard(figures, listItemMotion()) }
         }
-        header?.let { content -> item(key = "header", span = FullLineSpan) { content() } }
+        header?.let { content -> item(key = "header", span = FullLineSpan) { MovingCell { content() } } }
         uiState.sections.forEach { section ->
             heading(section.key()) {
                 when (section) {
@@ -72,11 +74,11 @@ internal fun AccountsGrid(
                         section.name ?: stringResource(R.string.feature_accounts_ui_connected_accounts)
                 }
             }
-            items(section.rows, key = { it.account.id }) { row -> AccountTile(row, onOpenAccount) }
+            items(section.rows, key = { it.account.id }) { row -> AccountTile(row, onOpenAccount, listItemMotion()) }
         }
         if (uiState.closed.isNotEmpty()) {
             item(key = "closed-header", span = FullLineSpan) {
-                Row {
+                Row(listItemMotion()) {
                     TextButton(onClick = onToggleClosed) {
                         Text(
                             stringResource(
@@ -87,7 +89,9 @@ internal fun AccountsGrid(
                     }
                 }
             }
-            if (showClosed) items(uiState.closed, key = { it.account.id }) { row -> AccountTile(row, onOpenAccount) }
+            if (showClosed) {
+                items(uiState.closed, key = { it.account.id }) { row -> AccountTile(row, onOpenAccount, listItemMotion()) }
+            }
         }
     }
 }
@@ -95,7 +99,7 @@ internal fun AccountsGrid(
 /** A section's heading across the grid, at its start edge (in line with the first tile). */
 private fun LazyGridScope.heading(key: String, title: @Composable () -> String) {
     item(key = key, span = FullLineSpan) {
-        SectionHeading(title(), Modifier.fillMaxWidth().padding(top = MaterialTheme.dims.spacing.m))
+        SectionHeading(title(), listItemMotion().fillMaxWidth().padding(top = MaterialTheme.dims.spacing.m))
     }
 }
 
@@ -105,10 +109,10 @@ private fun LazyGridScope.heading(key: String, title: @Composable () -> String) 
  * the open bill, available credit or primary-currency balance under it.
  */
 @Composable
-private fun AccountTile(row: AccountRow, onOpenAccount: (String) -> Unit) {
+private fun AccountTile(row: AccountRow, onOpenAccount: (String) -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     val account = row.account
-    TileCard {
+    TileCard(modifier) {
         Column(
             Modifier
                 .fillMaxWidth()
