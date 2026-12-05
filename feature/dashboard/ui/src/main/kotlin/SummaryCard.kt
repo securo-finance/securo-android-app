@@ -218,6 +218,7 @@ private fun BalanceColumn(balance: Money, modifier: Modifier = Modifier) {
             balance,
             style = MaterialTheme.typography.headlineSmall,
             color = balanceColor,
+            rollOnChange = true,
         )
         Text(
             stringResource(CoreR.string.core_ui_as_of_today),
@@ -288,7 +289,7 @@ private fun Metric(
                     style = MaterialTheme.typography.titleMedium,
                     color = color
                 )
-                MoneyText(amount, style = MaterialTheme.typography.titleMedium, color = color)
+                MoneyText(amount, style = MaterialTheme.typography.titleMedium, color = color, rollOnChange = true)
             }
         }
         note()
