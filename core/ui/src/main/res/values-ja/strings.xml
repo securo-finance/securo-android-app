@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">キャンセル</string>
     <string name="core_ui_edit">編集</string>
     <string name="core_ui_save">保存</string>
+    <string name="core_ui_saved">保存しました</string>
     <string name="core_ui_clear">クリア</string>
     <string name="core_ui_back">戻る</string>
     <string name="core_ui_search">検索</string>

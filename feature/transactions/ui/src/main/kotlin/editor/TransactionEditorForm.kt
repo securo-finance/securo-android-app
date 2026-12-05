@@ -59,6 +59,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.ui.form.SaveLabel
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -177,7 +178,7 @@ internal fun EditorContent(
             EndActions(uiState, onDelete)
         }
         if (!uiState.workspaceReadOnly) {
-            SaveBar(save, enabled = !uiState.isLoading, divided = scroll.canScrollForward)
+            SaveBar(save, enabled = !uiState.isLoading, divided = scroll.canScrollForward, saved = uiState.isSaved)
         }
     }
 }
@@ -758,10 +759,11 @@ private fun OptionsSwitches(
 
 /**
  * Save, pinned under the form and above the keyboard, in the thumb's reach. A line over it once
- * the form scrolls under it, so the fields don't seem cut off.
+ * the form scrolls under it, so the fields don't seem cut off. Once [saved], its label turns into
+ * a check before the form closes.
  */
 @Composable
-internal fun SaveBar(save: () -> Unit, enabled: Boolean, divided: Boolean) {
+internal fun SaveBar(save: () -> Unit, enabled: Boolean, divided: Boolean, saved: Boolean = false) {
     val dims = MaterialTheme.dims
     Column(Modifier.fillMaxWidth()) {
         val lineAlpha by animateFloatAsState(if (divided) 1f else 0f, label = "saveBarLine")
@@ -776,7 +778,7 @@ internal fun SaveBar(save: () -> Unit, enabled: Boolean, divided: Boolean) {
                 .contentWidth()
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m)
         ) {
-            Text(stringResource(R.string.feature_transactions_ui_save))
+            SaveLabel(stringResource(R.string.feature_transactions_ui_save), saved)
         }
     }
 }

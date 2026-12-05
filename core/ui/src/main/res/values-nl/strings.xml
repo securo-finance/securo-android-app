@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Annuleren</string>
     <string name="core_ui_edit">Bewerken</string>
     <string name="core_ui_save">Opslaan</string>
+    <string name="core_ui_saved">Opgeslagen</string>
     <string name="core_ui_clear">Wissen</string>
     <string name="core_ui_back">Terug</string>
     <string name="core_ui_search">Zoeken</string>

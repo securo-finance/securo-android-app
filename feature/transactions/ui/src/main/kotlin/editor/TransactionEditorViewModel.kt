@@ -329,7 +329,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
             // A new transaction takes the files picked for it (once those still being read are
             // kept); they upload once it syncs.
             saver.save(state, amount, scope, feeTexts)?.let { queuedAttachments.attachTo(it) }
-            _uiState.update { it.copy(isDone = true) }
+            _uiState.update { it.copy(isDone = true, isSaved = true) }
         }
     }
 

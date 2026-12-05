@@ -697,6 +697,8 @@ class TransactionsUiTest {
         assertEquals("food", draft.categoryId)
         assertEquals("wallet", draft.accountId)
         assertTrue(viewModel.uiState.value.isDone)
+        // Saving (unlike deleting) shows Save's check before the form closes.
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -1045,6 +1047,8 @@ class TransactionsUiTest {
         deleting.delete(SeriesScope.ALL)
         advanceUntilIdle()
         assertEquals(listOf("i" to SeriesScope.ALL), repository.deleted)
+        assertTrue(deleting.uiState.value.isDone)
+        assertFalse(deleting.uiState.value.isSaved)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

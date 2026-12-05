@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Zrušiť</string>
     <string name="core_ui_edit">Upraviť</string>
     <string name="core_ui_save">Uložiť</string>
+    <string name="core_ui_saved">Uložené</string>
     <string name="core_ui_clear">Vymazať</string>
     <string name="core_ui_back">Späť</string>
     <string name="core_ui_search">Hľadať</string>

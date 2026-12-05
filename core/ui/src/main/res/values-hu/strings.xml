@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Mégse</string>
     <string name="core_ui_edit">Szerkesztés</string>
     <string name="core_ui_save">Mentés</string>
+    <string name="core_ui_saved">Mentve</string>
     <string name="core_ui_clear">Törlés</string>
     <string name="core_ui_back">Vissza</string>
     <string name="core_ui_search">Keresés</string>
