@@ -108,24 +108,6 @@ class DashboardUiTest {
     }
 
     @Test
-    fun homeFollowsTheWebArrangementAndStillLeavesOutCardsWithNothingToSay() {
-        val presentation = snapshot().toPresentation()
-            .copy(layout = listOf("balance-flow", "uncategorized", "overview", "spending-by-category"))
-
-        // Nothing uncategorized or flagged and no budgets: those stay out even though they're placed.
-        assertEquals(
-            listOf(
-                DashBoardItemsKeys.UPDATED,
-                DashBoardItemsKeys.TREND,
-                DashBoardItemsKeys.SUMMARY,
-                DashBoardItemsKeys.SHORTCUTS,
-                DashBoardItemsKeys.CATEGORIES,
-            ),
-            dashboardCards(presentation, budgets = null),
-        )
-    }
-
-    @Test
     fun theSummaryLeadsThenShortcutsThenWhatNeedsAttentionThenSpending() {
         val all =
             dashboardCards(snapshot(uncategorized = 2).toPresentation(), budgets = budgetSummary())
@@ -469,9 +451,10 @@ class DashboardUiTest {
     }
 
     @Test
-    fun recentComesBeforeUpcomingAndOnlyWithTransactions() {
-        val cards = dashboardCards(snapshot().toPresentation(), budgets = null, hasRecent = true)
-        assertTrue(DashBoardItemsKeys.RECENT in cards)
+    fun recentSitsRightUnderSpendingAndOnlyWithTransactions() {
+        val cards = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
+        assertEquals(cards.indexOf(DashBoardItemsKeys.CATEGORIES) + 1, cards.indexOf(DashBoardItemsKeys.RECENT))
+        assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.BUDGETS))
         if (DashBoardItemsKeys.UPCOMING in cards) {
             assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.UPCOMING))
         }

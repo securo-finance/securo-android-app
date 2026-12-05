@@ -58,9 +58,6 @@ class OfflineFirstDashboardRepositoryTest {
 
     @Volatile
     private var failPath: String? = null
-
-    @Volatile
-    private var layoutsBody = """{"dashboard":[{"id":"transactions","span":12},{"id":"overview"},{"id":"plugin:acme/x:y"}]}"""
     private var now = 1_000L
     private lateinit var repository: OfflineFirstDashboardRepository
 
@@ -73,7 +70,6 @@ class OfflineFirstDashboardRepositoryTest {
                 val path = request.url.encodedPath
                 requests += "$path?${request.url.encodedQuery}"
                 if (path == failPath) return MockResponse(code = 500)
-                if (path == "/api/ui/layouts") return MockResponse(body = layoutsBody)
                 return MockResponse(body = RESPONSES.getValue(path))
             }
         }
@@ -143,7 +139,6 @@ class OfflineFirstDashboardRepositoryTest {
                 "/api/dashboard/monthly-trend?months=6",
                 "/api/dashboard/balance-history?month=2026-09-01",
                 "/api/dashboard/projected-transactions?month=2026-09-01",
-                "/api/ui/layouts?null",
             ),
             requests.toSet(),
         )
@@ -179,29 +174,6 @@ class OfflineFirstDashboardRepositoryTest {
         // Soonest first; the converted amount is preferred.
         assertEquals(listOf("Salary", "Netflix"), snapshot.upcoming.map { it.description })
         assertEquals(BigDecimal("55.00"), snapshot.upcoming[1].amount.amount)
-        // The web's arrangement comes along, ids unknown to the app included.
-        assertEquals(listOf("transactions", "overview", "plugin:acme/x:y"), snapshot.layout)
-    }
-
-    @Test
-    fun unreadableLayoutKeepsTheLastOneAndStillSavesTheFigures() = runTest {
-        repository.refresh(september)
-        failPath = "/api/ui/layouts"
-        now = 2_000L
-
-        assertNull(repository.refresh(september))
-        val snapshot = repository.observe(september).first()!!
-        assertEquals(2_000L, snapshot.fetchedAtEpochMillis)
-        assertEquals(listOf("transactions", "overview", "plugin:acme/x:y"), snapshot.layout)
-    }
-
-    @Test
-    fun noSavedLayoutIsSecurosDefault() = runTest {
-        layoutsBody = """{"dashboard":null,"reports":null}"""
-
-        repository.refresh(september)
-
-        assertNull(repository.observe(september).first()!!.layout)
     }
 
     @Test

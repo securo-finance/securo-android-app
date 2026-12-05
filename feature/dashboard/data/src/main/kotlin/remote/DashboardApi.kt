@@ -25,13 +25,6 @@ internal interface DashboardApi {
     @GET("api/dashboard/projected-transactions")
     suspend fun projectedTransactions(@Query("month") month: String): List<ProjectedTransactionDto>
 
-    /**
-     * How this person arranged their dashboard in the active workspace, as the web saves it
-     * (`backend/app/api/ui_layouts.py`); `dashboard` is `null` for Securo's default.
-     */
-    @GET("api/ui/layouts")
-    suspend fun layouts(): LayoutsDto
-
     companion object {
         const val TREND_MONTHS = 6
     }
@@ -46,21 +39,6 @@ data class DashboardBundleDto(
     val trend: List<MonthlyTrendDto>,
     val balanceHistory: BalanceHistoryDto,
     val upcoming: List<ProjectedTransactionDto>,
-    /** The web's saved dashboard arrangement; `null` is Securo's default (or a copy saved before it was kept). */
-    val layout: List<LayoutItemDto>? = null,
-)
-
-/** Each surface someone arranged on the web; `null` is Securo's default. Only the dashboard matters here. */
-@Serializable
-data class LayoutsDto(
-    val dashboard: List<LayoutItemDto>? = null,
-)
-
-/** One widget placed on the web dashboard. [span] is its width there; the phone keeps it but never uses it. */
-@Serializable
-data class LayoutItemDto(
-    val id: String,
-    val span: Int? = null,
 )
 
 @Serializable
