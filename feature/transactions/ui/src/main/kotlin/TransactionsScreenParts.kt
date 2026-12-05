@@ -30,6 +30,7 @@ import com.usesecuro.core.ui.format.forwardArrow
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.stacksRowAmounts
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
 import androidx.compose.foundation.background
@@ -431,6 +432,7 @@ internal fun TransactionRow(
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
+    val stacked = stacksRowAmounts()
     ListItemContainer(asCard = false, modifier = modifier) {
         Row(
             modifier = Modifier
@@ -442,7 +444,8 @@ internal fun TransactionRow(
                     onLongClickLabel = onLongClick?.let { stringResource(R.string.feature_transactions_ui_select) },
                 )
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.sPlus),
-            verticalAlignment = Alignment.CenterVertically,
+            // A tall stacked row keeps its avatar by the description, where the eye starts reading.
+            verticalAlignment = if (stacked) Alignment.Top else Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
         ) {
             if (selecting && !transaction.isShared) {
@@ -477,31 +480,37 @@ internal fun TransactionRow(
                     }" else subtitle(transaction),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    // Two lines, so the account isn't lost when the category name is long or text is large.
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                // With large text the amount goes under the description, so neither is squeezed.
+                if (stacked) RowAmount(transaction, Alignment.Start)
                 Badges(transaction)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    amountLabel(transaction),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = amountColor(transaction),
-                )
-                transaction.amountInPrimaryCurrency?.let { primary ->
-                    PrimaryAmount(
-                        primary,
-                        transaction.isFxEstimate
-                    )
-                }
-                ReimbursementNote(transaction)
-            }
+            if (!stacked) RowAmount(transaction, Alignment.End)
         }
         SyncNote(transaction, onDiscard)
         HorizontalDivider(
             Modifier.padding(start = dims.layout.dividerInset),
             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
         )
+    }
+}
+
+/** The row's amount, its primary-currency amount and reimbursement note, lined up to [alignment]. */
+@Composable
+private fun RowAmount(transaction: Transaction, alignment: Alignment.Horizontal) {
+    Column(horizontalAlignment = alignment) {
+        Text(
+            amountLabel(transaction),
+            style = MaterialTheme.typography.titleSmall,
+            color = amountColor(transaction),
+        )
+        transaction.amountInPrimaryCurrency?.let { primary ->
+            PrimaryAmount(primary, transaction.isFxEstimate)
+        }
+        ReimbursementNote(transaction)
     }
 }
 
