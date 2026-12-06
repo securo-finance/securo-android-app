@@ -168,6 +168,7 @@ private val CommonComponents = listOf(
     Regex("""(?<![\w.])(TopAppBar|CenterAlignedTopAppBar|MediumTopAppBar|LargeTopAppBar)\(""") to "SecuroTopAppBar / SecuroSelectionTopAppBar",
     Regex("""(?<![\w.])AlertDialog\(""") to "SecuroAlertDialog",
     Regex("""(?<![\w.])ModalBottomSheet\(""") to "SecuroBottomSheet",
+    Regex("""(?<![\w.])PullToRefreshBox\(""") to "SecuroPullToRefreshBox",
     Regex("""(?<![\w.])(SnackbarHost|Snackbar)\(""") to "SecuroSnackbarHost / SnackbarCard",
     Regex("""Toast\.makeText\(""") to "LocalAppMessages (the app's snackbar)",
     Regex("""Surface\(\s*shape\s*=\s*CircleShape""") to "StatusBadge",

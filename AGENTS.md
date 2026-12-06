@@ -46,8 +46,8 @@ project's design and stability checks:
   `*Screen.kt` files stay ≤ 500 lines; ViewModels ≤ 400 lines.
 - **Previews** — every `*Screen` and shared component has a `@PreviewLightDark`.
 - **Common components** from `:core:ui` (`SecuroTopAppBar`, `SecuroAlertDialog`,
-  `SecuroBottomSheet`, `SecuroCard`, `SecuroTextField`, …) — Material's raw
-  `TopAppBar` / `AlertDialog` / `ModalBottomSheet` fail outside `:core:ui`.
+  `SecuroBottomSheet`, `SecuroPullToRefreshBox`, `SecuroCard`, `SecuroTextField`, …) — Material's raw
+  `TopAppBar` / `AlertDialog` / `ModalBottomSheet` / `PullToRefreshBox` fail outside `:core:ui`.
 - **Main thread** — UI that touches files, streams, JSON, bitmaps or PDFs switches
   dispatchers; picked/created documents go through `DocumentFiles` (`:core:files`).
 

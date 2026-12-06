@@ -51,7 +51,7 @@ import com.usesecuro.core.ui.snackbar.SnackbarTone
 import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -181,7 +181,7 @@ internal fun GroupsScreen(
                 if (page != uiState.filter.ordinal) {
                     ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO, headings = false)
                 } else {
-                    PullToRefreshBox(
+                    SecuroPullToRefreshBox(
                         isRefreshing = uiState.isRefreshing,
                         onRefresh = onRefresh,
                         modifier = Modifier.fillMaxSize()
