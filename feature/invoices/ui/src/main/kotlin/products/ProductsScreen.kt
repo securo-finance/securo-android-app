@@ -1,5 +1,7 @@
 package com.usesecuro.feature.invoices.ui.products
 
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.clickable
@@ -192,6 +194,7 @@ private fun LazyListScope.productItems(
                         else -> R.string.feature_invoices_ui_products_empty
                     },
                 ),
+                icon = rememberVectorPainter(Icons.Rounded.Inventory2).takeIf { uiState.query.isBlank() && !uiState.archived },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = MaterialTheme.dims.layout.loadingTop),
             )
