@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.feature.recurring.navigation.RecurringEditorKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import com.usesecuro.feature.recurring.ui.RecurringRoute
@@ -26,7 +27,13 @@ internal fun EntryProviderScope<NavKey>.recurringEntry(
     entry<RecurringKey> {
         RecurringRoute(onOpenEditor = navigate, onBack = back)
     }
-    entry<RecurringEditorKey> { key ->
+    // A saved rule's editor grows out of its row in Plan; a new rule (or one opened from the
+    // calendar or price changes) slides in as usual.
+    entry<RecurringEditorKey>(
+        metadata = { key ->
+            key.recurringId?.let { ContainerTransform.target(ContainerTransform.recurring(it)) } ?: emptyMap()
+        },
+    ) { key ->
         RecurringEditorRoute(recurringId = key.recurringId, onDone = back, onBack = back)
     }
 }

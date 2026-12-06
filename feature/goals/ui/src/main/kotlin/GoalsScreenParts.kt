@@ -15,6 +15,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.text.style.TextAlign
 import com.usesecuro.core.ui.category.TintedAvatar
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.money.hiddenOr
 import com.usesecuro.core.ui.sheet.SheetAction
 import com.usesecuro.core.designsystem.component.ListItemContainer
@@ -124,7 +126,8 @@ internal fun GoalRow(
     val color = parseCategoryColor(goal.color ?: DEFAULT_GOAL_COLOR) ?: GoalBlue
     // A long press opens the goal's actions (writers only).
     val canWrite = LocalWorkspaceAccess.current.canWrite
-    ListItemContainer(asCard) {
+    // The goal's editor grows out of this row (or card).
+    ListItemContainer(asCard, containerTransformSource(ContainerTransform.goal(goal.id))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

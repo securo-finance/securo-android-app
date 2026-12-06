@@ -13,6 +13,7 @@ import com.usesecuro.feature.budgets.navigation.BudgetEditorKey
 import com.usesecuro.feature.budgets.navigation.BudgetsKey
 import com.usesecuro.feature.budgets.ui.BudgetsRoute
 import com.usesecuro.feature.budgets.ui.editor.BudgetEditorRoute
+import com.usesecuro.core.ui.transition.ContainerTransform
 import kotlinx.datetime.LocalDate
 
 /** The month's budgets as a pane of the Plan section, under its bar and switch. */
@@ -45,7 +46,13 @@ internal fun EntryProviderScope<NavKey>.budgetsEntry(
             onBack = back
         )
     }
-    entry<BudgetEditorKey> { key ->
+    // A saved budget's editor grows out of its card in Plan, so the eye keeps the budget it
+    // tapped; a new one (or one opened from elsewhere) slides in as usual.
+    entry<BudgetEditorKey>(
+        metadata = { key ->
+            key.budgetId?.let { ContainerTransform.target(ContainerTransform.budget(it)) } ?: emptyMap()
+        },
+    ) { key ->
         BudgetEditorRoute(
             month = LocalDate.parse(key.month),
             budgetId = key.budgetId,
