@@ -3,6 +3,7 @@ package com.usesecuro.feature.budgets.ui.editor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.money.parseAmount
+import com.usesecuro.core.common.time.MonthClock
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.category.CategoryOption
@@ -46,6 +47,8 @@ internal data class BudgetEditorUiState(
     val scopes: List<BudgetEditScope> = emptyList(),
     val scope: BudgetEditScope = BudgetEditScope.FROM_MONTH,
     val currency: CurrencyCode? = null,
+    /** The month is today's: its spending is "so far". An earlier month's is final, a later one's is not yet. */
+    val isCurrentMonth: Boolean = true,
     /** This category's spending, for context. */
     val spent: Money? = null,
     val previousMonthSpent: Money? = null,
@@ -64,6 +67,7 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
     @Assisted("categoryId") private val presetCategoryId: String?,
     private val repository: BudgetsRepository,
     private val categoriesRepository: CategoriesRepository,
+    clock: MonthClock,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -75,7 +79,9 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
         ): BudgetEditorViewModel
     }
 
-    private val _uiState = MutableStateFlow(BudgetEditorUiState(month = month, isNew = budgetId == null))
+    private val _uiState = MutableStateFlow(
+        BudgetEditorUiState(month = month, isNew = budgetId == null, isCurrentMonth = month == clock.currentMonth()),
+    )
 
     /** The month's lines by category, so picking a category shows what it already spent. */
     private var lines: Map<String, BudgetLine> = emptyMap()

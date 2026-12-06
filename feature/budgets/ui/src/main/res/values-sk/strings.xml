@@ -116,4 +116,6 @@
     <string name="feature_budgets_ui_copy_from">Kopírovať z predchádzajúceho mesiaca</string>
     <string name="feature_budgets_ui_copy_from_title">Kopírovať z %1$s</string>
     <string name="feature_budgets_ui_copy_none">Tento mesiac nemá rozpočty na skopírovanie</string>
+    <string name="feature_budgets_ui_context_past">Minuté v tom mesiaci: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Minuté v tom mesiaci: %1$s · Mesiac predtým: %2$s</string>
 </resources>

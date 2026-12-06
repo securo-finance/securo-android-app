@@ -104,4 +104,6 @@
     <string name="feature_budgets_ui_copy_from">पिछले महीने से कॉपी करें</string>
     <string name="feature_budgets_ui_copy_from_title">%1$s से कॉपी करें</string>
     <string name="feature_budgets_ui_copy_none">उस महीने में कॉपी करने के लिए कोई बजट नहीं है</string>
+    <string name="feature_budgets_ui_context_past">उस महीने खर्च: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">उस महीने खर्च: %1$s · उससे पिछला महीना: %2$s</string>
 </resources>
