@@ -7,6 +7,7 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SyncState
+import com.usesecuro.feature.recurring.repositoryapi.PriceChange
 import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
 import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
@@ -98,6 +99,18 @@ private fun RecurringScreenLoadedPreview() {
                     inactive = listOf(PreviewGym),
                     monthlyExpenses = Money(BigDecimal("1465.99"), PreviewUsd),
                     monthlyIncome = Money(BigDecimal("9100.00"), PreviewUsd),
+                    priceChanges = listOf(
+                        PriceChangeItem(
+                            PreviewStreaming,
+                            PriceChange(
+                                previousDate = LocalDate(2026, 8, 18),
+                                currentDate = LocalDate(2026, 9, 18),
+                                previous = Money(BigDecimal("13.99"), PreviewUsd),
+                                current = Money(BigDecimal("15.99"), PreviewUsd),
+                                fraction = BigDecimal("0.143"),
+                            ),
+                        ),
+                    ),
                 ),
             ),
             onRefresh = {},

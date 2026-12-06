@@ -6,6 +6,7 @@ import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.feature.recurring.repositoryapi.PriceChange
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistoryStatus
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistory
+import com.usesecuro.feature.recurring.repositoryapi.RecentPriceChange
 import com.usesecuro.core.network.HttpStatus
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
@@ -102,22 +103,24 @@ class RecurringRemoteDataSource @Inject constructor(
                 "no_qualifying_change" -> PriceHistoryStatus.NO_CHANGE
                 else -> PriceHistoryStatus.NOT_ENOUGH_CHARGES
             },
-            changes = dto.changes.map { change ->
-                val currency = CurrencyCode(change.currency)
-                PriceChange(
-                    previousDate = LocalDate.parse(change.previousDate.take(ISO_DATE_LENGTH)),
-                    currentDate = LocalDate.parse(change.currentDate.take(ISO_DATE_LENGTH)),
-                    previous = Money(
-                        change.previousAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
-                        currency
-                    ),
-                    current = Money(
-                        change.currentAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
-                        currency
-                    ),
-                    fraction = change.percentDelta.movePointLeft(2),
-                )
-            },
+            changes = dto.changes.map { it.toPriceChange() },
+        )
+    }
+
+    suspend fun recentPriceChanges(): RecurringResult<List<RecentPriceChange>> = call { api ->
+        api.recentPriceChanges(RECENT_PRICE_CHANGES_LIMIT).mapNotNull { dto ->
+            dto.recurringId?.let { RecentPriceChange(it, dto.toPriceChange()) }
+        }
+    }
+
+    private fun PriceChangeDto.toPriceChange(): PriceChange {
+        val code = CurrencyCode(currency)
+        return PriceChange(
+            previousDate = LocalDate.parse(previousDate.take(ISO_DATE_LENGTH)),
+            currentDate = LocalDate.parse(currentDate.take(ISO_DATE_LENGTH)),
+            previous = Money(previousAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN), code),
+            current = Money(currentAmount.setScale(Money.SCALE, RoundingMode.HALF_EVEN), code),
+            fraction = percentDelta.movePointLeft(2),
         )
     }
 
@@ -206,3 +209,6 @@ private fun RecurringDto.toEntity() = RecurringEntity(
         ?.abs()?.setScale(Money.SCALE, RoundingMode.HALF_EVEN),
     syncState = SyncState.SYNCED,
 )
+
+/** The most the server sends at once: one change per charge, and few people have more charges. */
+private const val RECENT_PRICE_CHANGES_LIMIT = 50

@@ -59,6 +59,9 @@
     <string name="feature_recurring_ui_price_history">Historie ceny</string>
     <string name="feature_recurring_ui_price_history_not_enough">Zatím není dost plateb na porovnání cen.</string>
     <string name="feature_recurring_ui_price_history_none">Cena se nezměnila.</string>
+    <string name="feature_recurring_ui_price_changes_title">Nedávné změny cen (posledních 30 dní)</string>
+    <string name="feature_recurring_ui_price_increased">Cena vzrostla</string>
+    <string name="feature_recurring_ui_price_decreased">Cena klesla</string>
     <string name="feature_recurring_ui_next">Další: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">Další datum se aktualizuje po synchronizaci změny.</string>
     <string name="feature_recurring_ui_edit_note">Změny platí pro budoucí transakce; již vytvořené zůstanou beze změny.</string>

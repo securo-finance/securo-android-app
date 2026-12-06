@@ -66,6 +66,15 @@ internal fun RecurringGrid(
             return@LazyVerticalGrid
         }
         edgeToEdgeItem("summary", side) { SummaryCard(presentation, fillWidth = true) }
+        if (presentation.priceChanges.isNotEmpty()) {
+            edgeToEdgeItem("price-changes", side) {
+                PriceChangesCard(
+                    presentation.priceChanges,
+                    onOpen = { onOpenEditor(RecurringEditorKey(it)) },
+                    fillWidth = true,
+                )
+            }
+        }
         edgeToEdgeItem("filter", side) { TypeFilterChips(uiState.typeFilter, onSelectTypeFilter) }
         val active = presentation.active.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }
         val inactive = presentation.inactive.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }

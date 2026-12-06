@@ -53,6 +53,9 @@
     <string name="feature_recurring_ui_price_history">कीमत का इतिहास</string>
     <string name="feature_recurring_ui_price_history_not_enough">कीमतों की तुलना के लिए अभी पर्याप्त भुगतान नहीं हैं।</string>
     <string name="feature_recurring_ui_price_history_none">कीमत नहीं बदली है।</string>
+    <string name="feature_recurring_ui_price_changes_title">हाल की कीमतों में बदलाव (पिछले 30 दिन)</string>
+    <string name="feature_recurring_ui_price_increased">कीमत बढ़ी</string>
+    <string name="feature_recurring_ui_price_decreased">कीमत घटी</string>
     <string name="feature_recurring_ui_next">अगला: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">बदलाव सिंक होने के बाद अगली तिथि अपडेट होती है।</string>
     <string name="feature_recurring_ui_edit_note">बदलाव आगे के लेन-देन पर लागू होते हैं; पहले से बने लेन-देन जैसे हैं वैसे ही रहते हैं।</string>

@@ -4,6 +4,8 @@ import androidx.compose.runtime.Immutable
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SyncState
+import com.usesecuro.feature.recurring.repositoryapi.PriceChange
+import com.usesecuro.feature.recurring.repositoryapi.RecentPriceChange
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
 import com.usesecuro.feature.recurring.repositoryapi.RecurringMonthSummary
 import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
@@ -31,6 +33,8 @@ internal data class RecurringUiState(
     val selectedDay: LocalDate? = null,
     /** The calendar view's month; `null` until the rules have loaded. */
     val upcoming: UpcomingPresentation? = null,
+    /** Securo's latest price change of each charge in the last 30 days, as last downloaded. */
+    val recentPriceChanges: List<RecentPriceChange> = emptyList(),
 )
 
 /** The Recurring screen's two views: the rules, and a month calendar of what they will create. */
@@ -51,7 +55,13 @@ internal data class RecurringPresentation(
     val totalsBasis: TotalsBasis = TotalsBasis.AVERAGE,
     /** Amounts the totals leave out for lack of an exchange rate. */
     val unconvertedCount: Int = 0,
+    /** Charges whose price changed in the last 30 days, newest first. */
+    val priceChanges: List<PriceChangeItem> = emptyList(),
 )
+
+/** A recent price change with the charge it belongs to. */
+@Immutable
+internal data class PriceChangeItem(val rule: RecurringTransaction, val change: PriceChange)
 
 /** How the summary card's totals were worked out. */
 internal enum class TotalsBasis {
@@ -70,9 +80,15 @@ internal enum class TotalsBasis {
 internal fun List<RecurringTransaction>.toPresentation(
     primary: CurrencyCode,
     summary: RecurringMonthSummary? = null,
+    recentPriceChanges: List<RecentPriceChange> = emptyList(),
 ): RecurringPresentation {
     val (active, inactive) = partition { it.isActive }
+    val byId = associateBy { it.id }
     val base = RecurringPresentation(
+        // A change of a charge no longer on the device (deleted) has nothing to name it by.
+        priceChanges = recentPriceChanges.mapNotNull { recent ->
+            byId[recent.recurringId]?.let { PriceChangeItem(it, recent.change) }
+        },
         active = active.sortedWith(compareBy(nullsLast()) { it.nextOccurrence }),
         inactive = inactive.sortedBy { it.description.lowercase() },
         monthlyExpenses = Money(BigDecimal.ZERO.setScale(Money.SCALE), primary),

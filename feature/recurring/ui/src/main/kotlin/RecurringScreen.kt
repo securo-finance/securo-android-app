@@ -252,6 +252,15 @@ private fun RulesList(
 
                 else -> {
                     item(key = RulesListItem.SUMMARY.key) { SummaryCard(presentation) }
+                    if (presentation.priceChanges.isNotEmpty()) {
+                        item(key = RulesListItem.PRICE_CHANGES.key) {
+                            PriceChangesCard(
+                                presentation.priceChanges,
+                                onOpen = { onOpenEditor(RecurringEditorKey(it)) },
+                                modifier = Modifier.animateItem(),
+                            )
+                        }
+                    }
                     item(key = RulesListItem.TYPE_FILTER.key) {
                         TypeFilterChips(uiState.typeFilter, onSelectTypeFilter)
                     }
@@ -365,6 +374,7 @@ private enum class RulesListItem(val key: String) {
     LOADING("loading"),
     EMPTY("empty"),
     SUMMARY("summary"),
+    PRICE_CHANGES("price-changes"),
     ACTIVE_HEADER("active-header"),
     INACTIVE_HEADER("inactive-header"),
     TYPE_FILTER("type-filter"),
