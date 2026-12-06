@@ -9,6 +9,8 @@ import kotlinx.datetime.DateTimeUnit
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -196,9 +198,12 @@ internal fun BudgetsScreen(
                     val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
                     // The page left under the month strip, for an empty month's message to center in.
                     val emptyHeight = (maxHeight - dims.spacing.s - bottom).coerceAtLeast(0.dp)
+                    val gridState = rememberLazyGridState()
+                    ScrollToTopOnReselect(gridState)
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(if (wide) 2 else 1),
                         modifier = Modifier.fillMaxSize(),
+                        state = gridState,
                         // Room at the bottom so the button never covers the last row.
                         contentPadding = PaddingValues(
                             start = side,

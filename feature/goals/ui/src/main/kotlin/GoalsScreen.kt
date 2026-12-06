@@ -16,6 +16,8 @@ import com.usesecuro.core.designsystem.component.listColumnGap
 import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -178,9 +180,12 @@ internal fun GoalsScreen(
                         BoxWithConstraints(Modifier.fillMaxSize()) {
                             val columns = dims.listColumns(maxWidth)
                             val side = dims.listSidePadding(maxWidth, columns)
+                            val gridState = rememberLazyGridState()
+                            ScrollToTopOnReselect(gridState)
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(columns),
                                 modifier = Modifier.fillMaxSize(),
+                                state = gridState,
                                 // Room between the tabs and the first goal.
                                 contentPadding = PaddingValues(
                                     start = side,

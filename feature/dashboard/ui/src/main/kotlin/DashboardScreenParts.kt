@@ -27,6 +27,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -89,8 +92,11 @@ internal fun MonthContent(
                 overdueFlags = uiState.overdueFlags,
             )
         } else {
+            val listState = rememberLazyListState()
+            ScrollToTopOnReselect(listState)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
+                state = listState,
                 contentPadding = PaddingValues(
                     start = dims.spacing.l,
                     top = dims.spacing.s,
@@ -145,9 +151,12 @@ private fun DashboardColumns(
     overdueFlags: Int,
 ) {
     val dims = MaterialTheme.dims
+    val gridState = rememberLazyStaggeredGridState()
+    ScrollToTopOnReselect(gridState)
     LazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
+        state = gridState,
         contentPadding = PaddingValues(
             start = sidePadding,
             top = dims.spacing.s,

@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -173,9 +174,11 @@ internal fun HubList(groups: List<HubGroup>, onOpen: (NavKey) -> Unit, modifier:
             HubTiles(shown, onOpen, bottom = dims.spacing.l + dims.layout.floatingNavBarClearance)
             return@BoxWithConstraints
         }
+        val scroll = rememberScrollState()
+        ScrollToTopOnReselect(scroll)
         Column(
             // Centered, at most the content width, on tablets; the whole width still scrolls.
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).wrapContentWidth()
+            Modifier.fillMaxWidth().verticalScroll(scroll).wrapContentWidth()
                 .contentWidth()
                 .padding(
                     start = dims.spacing.l,
