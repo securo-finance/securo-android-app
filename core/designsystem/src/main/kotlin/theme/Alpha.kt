@@ -12,5 +12,11 @@ const val INACTIVE_ALPHA = 0.6f
  */
 const val INDICATOR_TINT_ALPHA = 0.14f
 
+/**
+ * The primary tint behind a destination's section glyph on its rounded tile: Wealth's entries and
+ * the profile menu's Organize rows, so a screen reached from either list wears the same mark.
+ */
+const val SECTION_TILE_TINT_ALPHA = 0.12f
+
 /** An icon's size relative to the round avatar it sits in. */
 const val AVATAR_ICON_RATIO = 0.55f

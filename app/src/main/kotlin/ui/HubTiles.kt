@@ -33,6 +33,7 @@ import com.usesecuro.core.designsystem.component.FullLineSpan
 import com.usesecuro.core.designsystem.component.TileCard
 import com.usesecuro.core.designsystem.component.SHORT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.atLeastSquare
+import com.usesecuro.core.designsystem.theme.SECTION_TILE_TINT_ALPHA
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.BadgeSize
 import com.usesecuro.core.ui.badge.StatusBadge
@@ -121,4 +122,4 @@ private fun HubTile(item: HubItem, onOpen: (NavKey) -> Unit) {
 }
 
 /** How strongly a module's icon tile takes its tint (the list rows' and the tiles'). */
-internal const val HUB_ICON_TINT_ALPHA = 0.12f
+internal const val HUB_ICON_TINT_ALPHA = SECTION_TILE_TINT_ALPHA
