@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">账户</string>
     <string name="feature_accounts_ui_add">添加账户</string>
+    <string name="feature_accounts_ui_connect_bank">连接银行</string>
     <string name="feature_accounts_ui_manual_accounts">手动账户</string>
     <string name="feature_accounts_ui_connected_accounts">已连接账户</string>
     <string name="feature_accounts_ui_show_closed">显示已关闭账户（%1$d）</string>

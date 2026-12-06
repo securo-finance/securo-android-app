@@ -112,6 +112,27 @@ private fun NetWorthCardPreview() {
     }
 }
 
+/** No accounts yet: connect a bank or add one by hand, for the previews and the screenshot tests. */
+@Composable
+internal fun AccountsScreenEmptySample() {
+    SecuroTheme {
+        AccountsScreen(
+            uiState = AccountsUiState(isLoading = false),
+            onRefresh = {},
+            onDismissError = {},
+            onOpenAccount = {},
+            onAddAccount = {},
+            onConnectBank = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun AccountsScreenEmptyPreview() {
+    AccountsScreenEmptySample()
+}
+
 @PreviewLightDark
 @Composable
 private fun AccountsScreenLoadingPreview() {
