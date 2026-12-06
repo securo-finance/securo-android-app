@@ -1,5 +1,7 @@
 package com.usesecuro.feature.imports.ui.history
 
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.Arrangement
@@ -148,6 +150,7 @@ internal fun ImportHistoryScreen(
                             EmptyState(
                                 message = stringResource(R.string.feature_imports_ui_history_empty),
                                 title = stringResource(R.string.feature_imports_ui_history_empty_title),
+                                icon = painterResource(SecuroIcons.Import),
                                 modifier = Modifier.fillMaxWidth()
                                     .padding(top = dims.layout.loadingTop),
                             )

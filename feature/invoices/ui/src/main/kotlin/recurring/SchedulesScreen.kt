@@ -1,5 +1,7 @@
 package com.usesecuro.feature.invoices.ui.recurring
 
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.FlowRow
@@ -212,8 +214,12 @@ private fun LazyListScope.scheduleItems(
 
         schedules == null -> item(key = SchedulesScreenItem.LOADING.key) { ShimmerList(rows = LOADING_ROWS) }
         schedules.isEmpty() -> emptyStateItem(key = SchedulesScreenItem.EMPTY.key) {
+            // With no agreement in any state, the opening Active tab says so too: "none in this
+            // state" would send people tab to tab looking for agreements that don't exist.
+            val noneYet = uiState.status == null || uiState.summary?.isEmpty == true
             EmptyState(
-                message = stringResource(if (uiState.status == null) R.string.feature_invoices_ui_schedules_empty else R.string.feature_invoices_ui_schedules_empty_filtered),
+                message = stringResource(if (noneYet) R.string.feature_invoices_ui_schedules_empty else R.string.feature_invoices_ui_schedules_empty_filtered),
+                icon = painterResource(SecuroIcons.Repeat).takeIf { noneYet },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = MaterialTheme.dims.layout.loadingTop),
             )
