@@ -37,6 +37,16 @@ fun LazyGridItemScope.listItemMotion(): Modifier =
     Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
 
 /**
+ * A lazy column row whose [content] takes no modifier, moving with [ListMotion]. The content gets
+ * the row's own constraints, so it lays out (and is centered by the column) as it would without the
+ * wrapper.
+ */
+@Composable
+fun LazyItemScope.MovingItem(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Box(listItemMotion().then(modifier), propagateMinConstraints = true) { content() }
+}
+
+/**
  * A grid cell whose [content] takes no modifier, moving with [ListMotion]. The content gets the
  * cell's own constraints, so it lays out exactly as it would without the wrapper.
  */

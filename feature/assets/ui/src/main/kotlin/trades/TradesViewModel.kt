@@ -49,15 +49,24 @@ internal class TradesViewModel @Inject constructor(
         viewModelScope.launch { events.changed.collect { load() } }
     }
 
+    /**
+     * Narrows the list on the spot from the trades already shown (a kind is a subset of any list
+     * holding it), then asks the server: the rows that stay never blank out and reappear, they
+     * glide into place, and widening back to "All" keeps what is there while the rest arrive.
+     */
     fun selectKind(kind: TradeKind?) {
-        status.update { it.copy(kind = kind, trades = null) }
+        status.update { state -> state.copy(kind = kind, trades = state.trades?.let { shown -> shown.ofKind(kind) }) }
         load()
     }
 
     fun load(showProgress: Boolean = false) {
         status.update { it.copy(isRefreshing = showProgress) }
+        val kind = status.value.kind
         viewModelScope.launch {
-            when (val result = repository.allTrades(status.value.kind)) {
+            val result = repository.allTrades(kind)
+            // An answer for a filter left in the meantime (tapping Buys, then Sells) is dropped.
+            if (status.value.kind != kind) return@launch
+            when (result) {
                 is AssetsResult.Success -> status.update { it.copy(trades = result.value.newestFirst(), isRefreshing = false) }
                 is AssetsResult.Failure -> status.update { it.copy(trades = it.trades ?: emptyList(), isRefreshing = false, error = result.error, errorDetail = result.message) }
             }
@@ -66,3 +75,7 @@ internal class TradesViewModel @Inject constructor(
 
     fun dismissError() = status.update { it.copy(error = null, errorDetail = null) }
 }
+
+/** The trades of [kind], or all of them for `null`. */
+internal fun List<AssetTrade>.ofKind(kind: TradeKind?): List<AssetTrade> =
+    if (kind == null) this else filter { it.kind == kind }

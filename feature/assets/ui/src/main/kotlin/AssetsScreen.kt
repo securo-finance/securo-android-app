@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.designsystem.theme.MovingItem
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -295,24 +296,26 @@ internal fun AssetsScreen(
                             if (holdings == null) {
                                 item(key = AssetsScreenItem.LOADING.key) { ShimmerList() }
                             } else {
-                                item(key = AssetsScreenItem.SUMMARY.key) { SummaryCard(holdings) }
+                                item(key = AssetsScreenItem.SUMMARY.key) { MovingItem { SummaryCard(holdings) } }
                                 val trend = uiState.portfolio
                                 if (trend != null) {
                                     item(key = AssetsScreenItem.PORTFOLIO.key) {
-                                        PortfolioChartCard(
-                                            trend,
-                                            uiState.groups,
-                                            total = holdings.total,
-                                            modifier = Modifier.padding(bottom = dims.spacing.s),
-                                            invested = uiState.invested,
-                                        )
+                                        MovingItem {
+                                            PortfolioChartCard(
+                                                trend,
+                                                uiState.groups,
+                                                total = holdings.total,
+                                                modifier = Modifier.padding(bottom = dims.spacing.s),
+                                                invested = uiState.invested,
+                                            )
+                                        }
                                     }
                                 } else if (!uiState.portfolioTried) {
                                     item(key = AssetsScreenItem.PORTFOLIO.key) {
-                                        PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s))
+                                        MovingItem { PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s)) }
                                     }
                                 }
-                                item(key = AssetsScreenItem.CONTROLS.key) { controls(false) }
+                                item(key = AssetsScreenItem.CONTROLS.key) { MovingItem { controls(false) } }
                                 if (holdings.isEmpty) {
                                     emptyStateItem(key = AssetsScreenItem.EMPTY.key) {
                                         AssetsEmptyState(onAdd = {
@@ -324,7 +327,7 @@ internal fun AssetsScreen(
                                 } else {
                                     holdings.wallets.forEach { section ->
                                         val isCollapsed = section.group.id in collapsed
-                                        item(key = "wallet-${section.group.id}") {
+                                        item(key = "wallet-${section.group.id}") { MovingItem {
                                             WalletHeader(
                                                 section = section,
                                                 collapsed = isCollapsed,
@@ -334,31 +337,29 @@ internal fun AssetsScreen(
                                                 },
                                                 onMore = { walletActions = section.group.id },
                                             )
-                                        }
+                                        } }
                                         if (!isCollapsed) {
                                             if (section.assets.isEmpty()) {
                                                 item(key = "wallet-empty-${section.group.id}") {
-                                                    Hint(
-                                                        R.string.feature_assets_ui_wallet_empty
-                                                    )
+                                                    MovingItem { Hint(R.string.feature_assets_ui_wallet_empty) }
                                                 }
                                             }
                                             assetRows(section.assets, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
                                         }
                                     }
                                     if (holdings.ungrouped.isNotEmpty()) {
-                                        item(key = AssetsScreenItem.UNGROUPED.key) { SectionHeader(R.string.feature_assets_ui_ungrouped) }
+                                        item(key = AssetsScreenItem.UNGROUPED.key) { MovingItem { SectionHeader(R.string.feature_assets_ui_ungrouped) } }
                                         assetRows(holdings.ungrouped, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
                                     }
                                     if (holdings.sold.isNotEmpty()) {
                                         // Closed at first, like the web: sold holdings are history.
                                         item(key = AssetsScreenItem.SOLD.key) {
-                                            SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen, onToggle = { soldOpen = !soldOpen })
+                                            MovingItem { SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen, onToggle = { soldOpen = !soldOpen }) }
                                         }
                                         if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
                                     }
                                     if (holdings.archived.isNotEmpty()) {
-                                        item(key = AssetsScreenItem.ARCHIVED.key) { SectionHeader(R.string.feature_assets_ui_archived) }
+                                        item(key = AssetsScreenItem.ARCHIVED.key) { MovingItem { SectionHeader(R.string.feature_assets_ui_archived) } }
                                         assetRows(holdings.archived, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
                                     }
                                 }
