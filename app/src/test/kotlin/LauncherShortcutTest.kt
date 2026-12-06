@@ -53,6 +53,24 @@ class LauncherShortcutTest {
     }
 
     @Test
+    fun homesRowCountsAsUsingTheShortcut() {
+        assertEquals(EXPENSE, TopLevelDestination.shortcutFor(TransactionEditorKey(kind = TransactionEditorKind.EXPENSE)))
+        assertEquals(INCOME, TopLevelDestination.shortcutFor(TransactionEditorKey(kind = TransactionEditorKind.INCOME)))
+        assertEquals(TRANSFER, TopLevelDestination.shortcutFor(TransactionEditorKey(kind = TransactionEditorKind.TRANSFER)))
+        assertEquals(SEARCH, TopLevelDestination.shortcutFor(TransactionSearchKey))
+    }
+
+    @Test
+    fun otherScreensAreNoShortcut() {
+        // The add button (no kind), an existing transaction, a copy or a form started from an account.
+        assertNull(TopLevelDestination.shortcutFor(TransactionEditorKey()))
+        assertNull(TopLevelDestination.shortcutFor(TransactionEditorKey(transactionId = "t1")))
+        assertNull(TopLevelDestination.shortcutFor(TransactionEditorKey(duplicateOf = "t1", kind = TransactionEditorKind.EXPENSE)))
+        assertNull(TopLevelDestination.shortcutFor(TransactionEditorKey(accountId = "a1", kind = TransactionEditorKind.EXPENSE)))
+        assertNull(TopLevelDestination.shortcutFor(HOME.key))
+    }
+
+    @Test
     fun requestsDontCollideWithSectionNames() {
         val sections = TopLevelDestination.entries.map { it.name }.toSet()
         assertTrue(LauncherShortcut.entries.none { it.request in sections })

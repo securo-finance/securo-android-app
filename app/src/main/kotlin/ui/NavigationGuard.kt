@@ -56,11 +56,12 @@ internal class NavigationGuard {
     private fun allows(): Boolean =
         SystemClock.uptimeMillis() - lastNavigationAt >= MIN_INTERVAL_MILLIS && settled.values.all { it.value }
 
-    /** Pushes [key] unless the top screen is still sliding. */
-    fun navigate(stack: MutableList<NavKey>, key: NavKey, replaceTop: Boolean = false) {
-        if (!allows()) return
+    /** Pushes [key] unless the top screen is still sliding; `true` when it did. */
+    fun navigate(stack: MutableList<NavKey>, key: NavKey, replaceTop: Boolean = false): Boolean {
+        if (!allows()) return false
         lastNavigationAt = SystemClock.uptimeMillis()
         if (replaceTop && stack.size > 1) stack[stack.lastIndex] = key else stack.add(key)
+        return true
     }
 
     /** Pops the top screen (never the stack's first) unless it's still sliding. */
