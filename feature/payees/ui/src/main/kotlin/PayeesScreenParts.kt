@@ -37,7 +37,6 @@ import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Business
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -45,7 +44,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -225,13 +223,7 @@ internal fun PayeeRow(
             )
             // The star at the end: a list row has one leading element (the avatar).
             if (!selecting && starButton != null) {
-                IconButton(onClick = starButton) {
-                    Icon(
-                        if (payee.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                        contentDescription = stringResource(if (payee.isFavorite) R.string.feature_payees_ui_unfavorite else R.string.feature_payees_ui_favorite),
-                        tint = if (payee.isFavorite) FavoriteStar else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                FavoriteStarButton(isFavorite = payee.isFavorite, onToggle = starButton)
             }
         }
         // A card needs no divider.
@@ -427,13 +419,7 @@ internal fun PayeeTile(
                 if (selecting) Checkbox(checked = selected, onCheckedChange = { onClick() }) else PayeeAvatar(payee.type)
                 Spacer(Modifier.weight(1f))
                 if (!selecting && canWrite) {
-                    IconButton(onClick = onToggleFavorite) {
-                        Icon(
-                            if (payee.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                            contentDescription = stringResource(if (payee.isFavorite) R.string.feature_payees_ui_unfavorite else R.string.feature_payees_ui_favorite),
-                            tint = if (payee.isFavorite) FavoriteStar else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    FavoriteStarButton(isFavorite = payee.isFavorite, onToggle = onToggleFavorite)
                 } else if (payee.isFavorite) {
                     Icon(
                         Icons.Rounded.Star,
