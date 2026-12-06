@@ -15,7 +15,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentWidth
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.feature.assets.ui.shared.displaySymbol
 
@@ -151,13 +152,20 @@ internal fun TradesPane(
                     val onClick = if (canWrite) {
                         { onOpenTrade(trade) }
                     } else null
+                    // Rows that a filter adds or removes fade in and the others glide to their new
+                    // place. The movement goes on the row itself, inside the bounds its editor grows
+                    // out of (TradeRow/TradeTile): a wrapper moving the row hid it during the change,
+                    // and the movement outside the bounds made Back land the row with a jump.
                     if (tiles) {
-                        TradeTile(trade, onClick)
+                        TradeTile(trade, onClick, listItemMotion())
                     } else {
-                        // Centered at the content width, like the list it replaced.
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                            TradeRow(trade, showAsset = true, onClick = onClick)
-                        }
+                        TradeRow(
+                            trade,
+                            showAsset = true,
+                            onClick = onClick,
+                            // Centered at the content width, like the list it replaced.
+                            modifier = listItemMotion().fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally),
+                        )
                     }
                 }
             }
@@ -188,10 +196,10 @@ private val TradeKind.color: Color
  * what it did, the date, and the total at the bottom (a split has none); viewers can't tap it.
  */
 @Composable
-private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
+private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     // The trade's editor grows out of this tile (wide windows open it beside the list, so this is off there).
-    TileCard(containerTransformSource(ContainerTransform.trade(trade.id), enabled = onClick != null)) {
+    TileCard(containerTransformSource(ContainerTransform.trade(trade.id), enabled = onClick != null).then(modifier)) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -225,12 +233,12 @@ private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
  * A split shows "Split · 1 → 100" without a total; tapping it opens it like any trade.
  */
 @Composable
-internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Unit)?) {
+internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val isSplit = trade.kind == TradeKind.SPLIT
     val tap = onClick
     val dims = MaterialTheme.dims
     // The trade's editor grows out of this row; a row nobody can open grows nothing.
-    Column(Modifier.contentWidth().then(containerTransformSource(ContainerTransform.trade(trade.id), enabled = tap != null))) {
+    Column(containerTransformSource(ContainerTransform.trade(trade.id), enabled = tap != null).then(modifier).contentWidth()) {
         Row(
             Modifier.fillMaxWidth()
                 .then(if (tap != null) Modifier.clickable(onClick = tap) else Modifier)
