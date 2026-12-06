@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Εκκαθάριση επιλογής</string>
     <string name="core_ui_retry">Επανάληψη</string>
     <string name="core_ui_read_only_workspace">Μπορείτε να δείτε αυτόν τον χώρο εργασίας αλλά όχι να τον αλλάξετε. Ζητήστε από τον κάτοχό του δικαιώματα επεξεργασίας.</string>
+    <string name="core_ui_account_closing">Ο λογαριασμός σας κλείνει στις %1$s. Μέχρι τότε μπορείτε να διαβάζετε και να εξάγετε τα πάντα, αλλά τίποτα δεν μπορεί να αλλάξει.</string>
     <string name="core_ui_file_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
     <string name="core_ui_file_empty">Το αρχείο είναι κενό</string>
     <string name="core_ui_file_too_large">Το αρχείο είναι πολύ μεγάλο</string>

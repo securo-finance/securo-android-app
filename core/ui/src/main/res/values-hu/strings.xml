@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Kijelölés törlése</string>
     <string name="core_ui_retry">Újra</string>
     <string name="core_ui_read_only_workspace">Ezt a munkaterületet megtekintheted, de nem módosíthatod. Kérj szerkesztői hozzáférést a tulajdonosától.</string>
+    <string name="core_ui_account_closing">A fiókja %1$s napon megszűnik. Addig mindent megtekinthet és exportálhat, de semmi sem módosítható.</string>
     <string name="core_ui_file_unreadable">Nem sikerült beolvasni a fájlt</string>
     <string name="core_ui_file_empty">A fájl üres</string>
     <string name="core_ui_file_too_large">A fájl túl nagy</string>

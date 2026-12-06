@@ -164,6 +164,7 @@
     <string name="core_ui_clear_selection">Clear selection</string>
     <string name="core_ui_retry">Retry</string>
     <string name="core_ui_read_only_workspace">You can view this workspace but not change it. Ask its owner for editor access.</string>
+    <string name="core_ui_account_closing">Your account closes on %1$s. Until then you can read and export everything, but nothing can be changed.</string>
     <string name="core_ui_file_unreadable">Couldn\'t read the file</string>
     <string name="core_ui_file_empty">The file is empty</string>
     <string name="core_ui_file_too_large">The file is too large</string>

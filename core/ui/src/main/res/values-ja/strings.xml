@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">選択を解除</string>
     <string name="core_ui_retry">再試行</string>
     <string name="core_ui_read_only_workspace">このワークスペースは閲覧のみで、変更できません。編集権限はオーナーに依頼してください。</string>
+    <string name="core_ui_account_closing">このアカウントは %1$s に閉鎖されます。それまではすべて閲覧・エクスポートできますが、変更はできません。</string>
     <string name="core_ui_file_unreadable">ファイルを読み取れませんでした</string>
     <string name="core_ui_file_empty">ファイルが空です</string>
     <string name="core_ui_file_too_large">ファイルが大きすぎます</string>

@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Wyczyść zaznaczenie</string>
     <string name="core_ui_retry">Spróbuj ponownie</string>
     <string name="core_ui_read_only_workspace">Możesz przeglądać ten obszar roboczy, ale nie możesz go zmieniać. Poproś właściciela o uprawnienia do edycji.</string>
+    <string name="core_ui_account_closing">Twoje konto zostanie zamknięte %1$s. Do tego czasu możesz wszystko przeglądać i eksportować, ale nic nie można zmienić.</string>
     <string name="core_ui_file_unreadable">Nie udało się odczytać pliku</string>
     <string name="core_ui_file_empty">Plik jest pusty</string>
     <string name="core_ui_file_too_large">Plik jest za duży</string>

@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Zrušiť výber</string>
     <string name="core_ui_retry">Skúsiť znova</string>
     <string name="core_ui_read_only_workspace">Tento pracovný priestor môžete prezerať, ale nie meniť. Požiadajte vlastníka o prístup na úpravy.</string>
+    <string name="core_ui_account_closing">Váš účet bude uzavretý %1$s. Dovtedy môžete všetko čítať a exportovať, ale nič nemožno meniť.</string>
     <string name="core_ui_file_unreadable">Súbor sa nepodarilo prečítať</string>
     <string name="core_ui_file_empty">Súbor je prázdny</string>
     <string name="core_ui_file_too_large">Súbor je príliš veľký</string>

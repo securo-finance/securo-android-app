@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Скасувати вибір</string>
     <string name="core_ui_retry">Повторити</string>
     <string name="core_ui_read_only_workspace">Ви можете переглядати цей робочий простір, але не змінювати його. Попросіть власника про доступ редактора.</string>
+    <string name="core_ui_account_closing">Ваш обліковий запис буде закрито %1$s. До того ви можете переглядати й експортувати все, але нічого не можна змінити.</string>
     <string name="core_ui_file_unreadable">Не вдалося прочитати файл</string>
     <string name="core_ui_file_empty">Файл порожній</string>
     <string name="core_ui_file_too_large">Файл завеликий</string>
