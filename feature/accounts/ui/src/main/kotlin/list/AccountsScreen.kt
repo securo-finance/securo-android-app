@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
@@ -198,9 +200,12 @@ private fun AccountsList(
         } else {
             // Centered, at most the content width, on tablets; the whole width still scrolls.
             val side = dims.contentSidePadding(maxWidth)
+            val listState = rememberLazyListState()
+            ScrollToTopOnReselect(listState)
             LazyColumn(
                 contentPadding = PaddingValues(start = side, end = side, bottom = bottom),
                 modifier = Modifier.fillMaxSize(),
+                state = listState,
             ) {
                 netWorth?.let { figures ->
                     item(key = AccountsScreenItem.NET_WORTH.key) {

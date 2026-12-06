@@ -24,6 +24,7 @@ import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.setValue
@@ -330,6 +331,7 @@ internal fun TransactionsScreen(
                 ) {
                     val presentation = uiState.presentation
                     val gridState = rememberLazyGridState()
+                    ScrollToTopOnReselect(gridState)
                     // A transaction just saved for today leads the list: show it, not the row below.
                     KeepNewestRowInView(
                         gridState,

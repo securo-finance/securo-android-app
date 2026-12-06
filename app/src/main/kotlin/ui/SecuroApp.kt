@@ -74,6 +74,8 @@ import com.usesecuro.core.ui.profile.NotificationBellButton
 import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.ui.layout.LocalSectionReselections
+import com.usesecuro.core.ui.layout.SectionReselections
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.feature.notifications.navigation.NotificationsKey
 import com.usesecuro.core.notifications.SECTION_NOTIFICATIONS
@@ -129,7 +131,7 @@ fun SecuroApp(
  * The sections, each showing its own back stack; only the selected one is composed.
  *
  * - Sections change only from the bar; horizontal swipes belong to the screens.
- * - Tapping the open section in the bar returns to its first screen.
+ * - Tapping the open section in the bar returns to its first screen; on it, to the top of its list.
  * - Back from a section's first screen goes to Home before leaving the app.
  */
 @Composable
@@ -148,6 +150,8 @@ private fun MainSections(
     val viewModelDecorators = sections.map { rememberViewModelStoreNavEntryDecorator<NavKey>() }
     val entered = rememberScreenEnteredDecorator()
     val retention = rememberSectionRetention(RetainedKeys)
+    // A tap on the open section's bar item, on its first screen: that screen's list goes back to its top.
+    val reselections = remember { sections.map { SectionReselections() } }
     var sectionIndex by rememberSaveable { mutableIntStateOf(TopLevelDestination.HOME.ordinal) }
     val stack = stacks[sectionIndex]
     // Hidden as well while a section root is selecting (its selection bar holds the actions).
@@ -238,8 +242,12 @@ private fun MainSections(
     val selectSection: (Int) -> Unit = { shownIndex ->
         val index = shownSections[shownIndex].ordinal
         if (index == sectionIndex) {
-            // Already here: back to the section's first screen.
-            while (stack.size > 1) stack.removeLastOrNull()
+            // Already here: back to the section's first screen, or, on it, back to its top.
+            if (stack.size > 1) {
+                while (stack.size > 1) stack.removeLastOrNull()
+            } else {
+                reselections[index].reselect()
+            }
         } else {
             sectionIndex = index
         }
@@ -271,18 +279,20 @@ private fun MainSections(
                 modifier = Modifier.weight(1f)
                     .then(if (banner != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
             ) { index ->
-                AppNavDisplay(
-                    stacks[index],
-                    entryInstallers,
-                    openSection = openSection,
-                    decorators = listOf(
-                        stateDecorators[index],
-                        viewModelDecorators[index],
-                        retention,
-                        entered
-                    ),
-                    modifier = Modifier.fillMaxSize(),
-                )
+                CompositionLocalProvider(LocalSectionReselections provides reselections[index]) {
+                    AppNavDisplay(
+                        stacks[index],
+                        entryInstallers,
+                        openSection = openSection,
+                        decorators = listOf(
+                            stateDecorators[index],
+                            viewModelDecorators[index],
+                            retention,
+                            entered
+                        ),
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
         }
     }

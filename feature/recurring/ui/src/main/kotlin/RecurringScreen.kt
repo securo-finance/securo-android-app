@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
@@ -304,8 +306,11 @@ private fun RulesList(
                 // as square-like cards; also while they load, so the page doesn't switch layouts.
                 RecurringGrid(uiState, onOpenEditor, onDiscard, onSelectTypeFilter)
             } else {
+                val listState = rememberLazyListState()
+                ScrollToTopOnReselect(listState)
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
+                    state = listState,
                     contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) { listContent() }

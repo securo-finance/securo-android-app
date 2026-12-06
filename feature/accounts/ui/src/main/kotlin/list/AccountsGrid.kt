@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,9 +57,12 @@ internal fun AccountsGrid(
     header: (@Composable () -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
+    val gridState = rememberLazyGridState()
+    ScrollToTopOnReselect(gridState)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(dims.layout.tileMinWidth),
         modifier = Modifier.fillMaxSize(),
+        state = gridState,
         contentPadding = PaddingValues(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l, bottom = bottom),
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
