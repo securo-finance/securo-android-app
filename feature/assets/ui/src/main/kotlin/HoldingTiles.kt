@@ -150,7 +150,7 @@ internal fun HoldingsGrid(
 }
 
 /** A line across the grid, drawn out over its [side] padding on both sides. */
-private fun LazyGridScope.wide(key: String, side: Dp, content: @Composable () -> Unit) = edgeToEdgeItem(key, side, content)
+private fun LazyGridScope.wide(key: String, side: Dp, content: @Composable () -> Unit) = edgeToEdgeItem(key, side, content = content)
 
 private fun LazyGridScope.holdingTiles(
     assets: List<Asset>,

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.categories.ui
 
+import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.containerTransformSource
 import androidx.compose.ui.res.painterResource
@@ -179,7 +180,8 @@ internal fun CategoriesScreen(
                 // A line across: on wide windows drawn over the grid's side padding, so the headings
                 // (which pad themselves like a list's) line up with the cards.
                 val line: LazyGridScope.(String, @Composable () -> Unit) -> Unit = { key, content ->
-                    if (tiles) edgeToEdgeItem(key, side, content) else fullLineItem(key = key, content = content)
+                    // Headings move with the rows, so collapsing a group slides the ones below up.
+                    if (tiles) edgeToEdgeItem(key, side, moving = true, content) else fullLineItem(key = key, moving = true, content = content)
                 }
                 LazyVerticalGrid(
                     columns = if (tiles) GridCells.Adaptive(dims.layout.tileMinWidth) else GridCells.Fixed(1),
@@ -268,6 +270,7 @@ internal fun CategoriesScreen(
                                             onNavigate(CategoryEditorKey(category.id))
                                         }
                                     }
+                                    MovingCell {
                                     if (tiles) {
                                         CategoryTile(category, locked = locked, onClick = { onClick() })
                                     } else {
@@ -281,6 +284,7 @@ internal fun CategoriesScreen(
                                                 modifier = containerTransformSource(ContainerTransform.category(category.id), enabled = !locked),
                                             )
                                         }
+                                    }
                                     }
                                 }
                             }

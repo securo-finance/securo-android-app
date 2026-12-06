@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.ui.list
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.layout.Arrangement
@@ -253,10 +254,13 @@ private fun LazyListScope.invoiceItems(uiState: InvoicesUiState, actions: Invoic
 
         else -> {
             items(invoices, key = { it.id }) { invoice ->
+                // A status or year filter glides the invoices that stay into place.
                 InvoiceRow(
                     invoice,
                     uiState.settings.numberPrefix,
-                    onClick = { actions.onOpen(invoice.id) })
+                    onClick = { actions.onOpen(invoice.id) },
+                    modifier = listItemMotion(),
+                )
             }
             if (uiState.nextOffset != null) {
                 item(key = InvoicesScreenItem.MORE.key) {
