@@ -487,4 +487,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Przelew usunięty</string>
     <string name="feature_transactions_ui_undo">Cofnij</string>
     <string name="feature_transactions_ui_mark_reviewed">Oznacz jako sprawdzoną</string>
+    <string name="feature_transactions_ui_date_today">Dzisiaj</string>
+    <string name="feature_transactions_ui_date_yesterday">Wczoraj</string>
 </resources>

@@ -471,4 +471,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Transferencia eliminada</string>
     <string name="feature_transactions_ui_undo">Deshacer</string>
     <string name="feature_transactions_ui_mark_reviewed">Marcar como revisada</string>
+    <string name="feature_transactions_ui_date_today">Hoy</string>
+    <string name="feature_transactions_ui_date_yesterday">Ayer</string>
 </resources>

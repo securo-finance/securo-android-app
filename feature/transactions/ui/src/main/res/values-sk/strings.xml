@@ -487,4 +487,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Prevod odstránený</string>
     <string name="feature_transactions_ui_undo">Späť</string>
     <string name="feature_transactions_ui_mark_reviewed">Označiť ako skontrolovanú</string>
+    <string name="feature_transactions_ui_date_today">Dnes</string>
+    <string name="feature_transactions_ui_date_yesterday">Včera</string>
 </resources>

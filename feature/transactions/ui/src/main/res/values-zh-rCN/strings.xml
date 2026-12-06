@@ -439,4 +439,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">已删除转账</string>
     <string name="feature_transactions_ui_undo">撤销</string>
     <string name="feature_transactions_ui_mark_reviewed">标为已审核</string>
+    <string name="feature_transactions_ui_date_today">今天</string>
+    <string name="feature_transactions_ui_date_yesterday">昨天</string>
 </resources>
