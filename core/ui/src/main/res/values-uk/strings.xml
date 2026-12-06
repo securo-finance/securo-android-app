@@ -198,4 +198,5 @@
     <string name="core_ui_hide_amounts">Приховати суми</string>
     <string name="core_ui_show_amounts">Показати суми</string>
     <string name="core_ui_notifications_unread">Сповіщення, непрочитаних: %1$d</string>
+    <string name="core_ui_arrow_to">на</string>
 </resources>

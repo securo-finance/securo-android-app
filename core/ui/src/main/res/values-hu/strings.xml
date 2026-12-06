@@ -198,4 +198,5 @@
     <string name="core_ui_hide_amounts">Összegek elrejtése</string>
     <string name="core_ui_show_amounts">Összegek megjelenítése</string>
     <string name="core_ui_notifications_unread">Értesítések, %1$d olvasatlan</string>
+    <string name="core_ui_arrow_to">majd</string>
 </resources>

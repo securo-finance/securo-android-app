@@ -21,6 +21,8 @@ import com.usesecuro.core.designsystem.component.atLeastSquare
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.core.ui.category.TransferAvatar
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 
 /**
@@ -71,8 +73,10 @@ internal fun TransactionTile(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            val subtitle = subtitle(transaction)
             Text(
-                subtitle(transaction),
+                subtitle,
+                Modifier.readAs(spokenArrows(subtitle)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

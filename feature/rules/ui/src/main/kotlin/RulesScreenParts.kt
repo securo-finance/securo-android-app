@@ -25,6 +25,8 @@ import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.file.fileProblemText
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.StatusBadge
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -246,8 +248,11 @@ private fun RuleRowContent(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            val actions = actionsSummary(rule, names)
             Text(
-                actionsSummary(rule, names),
+                actions,
+                // "→ Groceries" is heard "to Groceries", not "right arrow Groceries".
+                Modifier.readAs(spokenArrows(actions)),
                 style = MaterialTheme.typography.bodySmall,
                 color = SecuroTheme.extendedColors.income,
                 maxLines = 2,
