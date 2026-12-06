@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.state.ErrorState
@@ -228,7 +229,9 @@ private fun LazyListScope.scheduleItems(
         else -> items(schedules, key = { it.id }) { schedule ->
             ScheduleRow(
                 schedule,
-                onClick = { onOpen(schedule.id) })
+                onClick = { onOpen(schedule.id) },
+                modifier = listItemMotion(),
+            )
         }
     }
 }

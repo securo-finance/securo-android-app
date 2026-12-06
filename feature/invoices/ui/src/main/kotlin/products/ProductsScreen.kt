@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.state.ErrorState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -203,7 +204,9 @@ private fun LazyListScope.productItems(
         else -> items(products, key = { it.id }) { product ->
             ProductRow(
                 product,
-                onClick = { onOpen(product.id) })
+                onClick = { onOpen(product.id) },
+                modifier = listItemMotion(),
+            )
         }
     }
 }
