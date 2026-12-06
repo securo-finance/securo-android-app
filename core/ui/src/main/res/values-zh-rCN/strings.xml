@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">紫色</string>
     <string name="core_ui_color_name_pink">粉色</string>
     <string name="core_ui_color_name_gray">灰色</string>
+    <string name="core_ui_color_name_amber">琥珀色</string>
+    <string name="core_ui_color_name_lime">青柠色</string>
+    <string name="core_ui_color_name_emerald">翠绿色</string>
+    <string name="core_ui_color_name_cyan">湖蓝色</string>
+    <string name="core_ui_color_name_light_blue">天蓝色</string>
+    <string name="core_ui_color_name_indigo">靛蓝色</string>
+    <string name="core_ui_color_name_violet">紫罗兰色</string>
     <string name="core_ui_color_swatch">%1$s，第 %2$d 个，共 %3$d 个</string>
     <string name="core_ui_permission_allow">允许</string>
     <string name="core_ui_permission_not_now">暂不</string>

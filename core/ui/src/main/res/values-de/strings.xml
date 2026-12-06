@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">Lila</string>
     <string name="core_ui_color_name_pink">Rosa</string>
     <string name="core_ui_color_name_gray">Grau</string>
+    <string name="core_ui_color_name_amber">Bernsteingelb</string>
+    <string name="core_ui_color_name_lime">Limettengrün</string>
+    <string name="core_ui_color_name_emerald">Smaragdgrün</string>
+    <string name="core_ui_color_name_cyan">Cyan</string>
+    <string name="core_ui_color_name_light_blue">Hellblau</string>
+    <string name="core_ui_color_name_indigo">Indigo</string>
+    <string name="core_ui_color_name_violet">Violett</string>
     <string name="core_ui_color_swatch">%1$s, %2$d von %3$d</string>
     <string name="core_ui_permission_allow">Erlauben</string>
     <string name="core_ui_permission_not_now">Nicht jetzt</string>

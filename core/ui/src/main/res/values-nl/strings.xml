@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">Paars</string>
     <string name="core_ui_color_name_pink">Roze</string>
     <string name="core_ui_color_name_gray">Grijs</string>
+    <string name="core_ui_color_name_amber">Amber</string>
+    <string name="core_ui_color_name_lime">Limoen</string>
+    <string name="core_ui_color_name_emerald">Smaragd</string>
+    <string name="core_ui_color_name_cyan">Cyaan</string>
+    <string name="core_ui_color_name_light_blue">Lichtblauw</string>
+    <string name="core_ui_color_name_indigo">Indigo</string>
+    <string name="core_ui_color_name_violet">Violet</string>
     <string name="core_ui_color_swatch">%1$s, %2$d van %3$d</string>
     <string name="core_ui_permission_allow">Toestaan</string>
     <string name="core_ui_permission_not_now">Niet nu</string>

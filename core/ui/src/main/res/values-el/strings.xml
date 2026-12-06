@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">Μωβ</string>
     <string name="core_ui_color_name_pink">Ροζ</string>
     <string name="core_ui_color_name_gray">Γκρι</string>
+    <string name="core_ui_color_name_amber">Κεχριμπαρί</string>
+    <string name="core_ui_color_name_lime">Λαχανί</string>
+    <string name="core_ui_color_name_emerald">Σμαραγδί</string>
+    <string name="core_ui_color_name_cyan">Κυανό</string>
+    <string name="core_ui_color_name_light_blue">Γαλάζιο</string>
+    <string name="core_ui_color_name_indigo">Λουλακί</string>
+    <string name="core_ui_color_name_violet">Βιολετί</string>
     <string name="core_ui_color_swatch">%1$s, %2$d από %3$d</string>
     <string name="core_ui_permission_allow">Να επιτρέπεται</string>
     <string name="core_ui_permission_not_now">Όχι τώρα</string>

@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">סגול</string>
     <string name="core_ui_color_name_pink">ורוד</string>
     <string name="core_ui_color_name_gray">אפור</string>
+    <string name="core_ui_color_name_amber">ענבר</string>
+    <string name="core_ui_color_name_lime">ירוק ליים</string>
+    <string name="core_ui_color_name_emerald">ירוק אזמרגד</string>
+    <string name="core_ui_color_name_cyan">ציאן</string>
+    <string name="core_ui_color_name_light_blue">תכלת</string>
+    <string name="core_ui_color_name_indigo">אינדיגו</string>
+    <string name="core_ui_color_name_violet">לילך</string>
     <string name="core_ui_color_swatch">%1$s, %2$d מתוך %3$d</string>
     <string name="core_ui_permission_allow">אישור</string>
     <string name="core_ui_permission_not_now">לא עכשיו</string>

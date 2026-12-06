@@ -151,9 +151,16 @@
     <string name="core_ui_color_name_green">Зелёный</string>
     <string name="core_ui_color_name_teal">Бирюзовый</string>
     <string name="core_ui_color_name_blue">Синий</string>
-    <string name="core_ui_color_name_purple">Фиолетовый</string>
+    <string name="core_ui_color_name_purple">Пурпурный</string>
     <string name="core_ui_color_name_pink">Розовый</string>
     <string name="core_ui_color_name_gray">Серый</string>
+    <string name="core_ui_color_name_amber">Янтарный</string>
+    <string name="core_ui_color_name_lime">Лаймовый</string>
+    <string name="core_ui_color_name_emerald">Изумрудный</string>
+    <string name="core_ui_color_name_cyan">Циан</string>
+    <string name="core_ui_color_name_light_blue">Голубой</string>
+    <string name="core_ui_color_name_indigo">Индиго</string>
+    <string name="core_ui_color_name_violet">Фиолетовый</string>
     <string name="core_ui_color_swatch">%1$s, %2$d из %3$d</string>
     <string name="core_ui_permission_allow">Разрешить</string>
     <string name="core_ui_permission_not_now">Не сейчас</string>

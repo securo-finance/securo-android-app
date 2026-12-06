@@ -155,6 +155,13 @@
     <string name="core_ui_color_name_purple">Purple</string>
     <string name="core_ui_color_name_pink">Pink</string>
     <string name="core_ui_color_name_gray">Gray</string>
+    <string name="core_ui_color_name_amber">Amber</string>
+    <string name="core_ui_color_name_lime">Lime</string>
+    <string name="core_ui_color_name_emerald">Emerald</string>
+    <string name="core_ui_color_name_cyan">Cyan</string>
+    <string name="core_ui_color_name_light_blue">Light blue</string>
+    <string name="core_ui_color_name_indigo">Indigo</string>
+    <string name="core_ui_color_name_violet">Violet</string>
     <string name="core_ui_color_swatch">%1$s, %2$d of %3$d</string>
     <string name="core_ui_permission_allow">Allow</string>
     <string name="core_ui_permission_not_now">Not now</string>
