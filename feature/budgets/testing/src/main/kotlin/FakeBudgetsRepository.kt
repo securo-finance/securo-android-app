@@ -13,6 +13,7 @@ import com.usesecuro.feature.budgets.repositoryapi.BudgetMonth
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsError
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsRepository
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsResult
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -111,10 +112,16 @@ class FakeBudgetsRepository : BudgetsRepository {
     var copyResult: BudgetsResult<Int> = BudgetsResult.Success(0)
     val copies = mutableListOf<Pair<LocalDate, LocalDate>>()
 
+    /** When set, [suggestions] waits for it, so a test can look at the screen while they load. */
+    var suggestionsGate: CompletableDeferred<Unit>? = null
+
     override suspend fun suggestions(
         month: LocalDate,
         months: Int
-    ): BudgetsResult<List<BudgetSuggestion>> = suggestionsResult
+    ): BudgetsResult<List<BudgetSuggestion>> {
+        suggestionsGate?.await()
+        return suggestionsResult
+    }
 
     override suspend fun copyMonth(
         from: LocalDate,

@@ -1,6 +1,20 @@
 package com.usesecuro.feature.budgets.ui.suggestions
 
 import androidx.compose.foundation.layout.size
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import com.usesecuro.core.designsystem.theme.EffectsMotion
+import com.usesecuro.core.designsystem.theme.INACTIVE_ALPHA
+import com.usesecuro.core.designsystem.theme.listItemMotion
+import com.usesecuro.core.ui.transition.selectionEnter
+import com.usesecuro.core.ui.transition.selectionExit
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
@@ -97,22 +111,7 @@ internal fun BudgetSuggestionsScreen(
                 onBack = actions.onBack
             )
         },
-        bottomBar = {
-            if (uiState.picked.isNotEmpty()) {
-                Button(
-                    onClick = actions.onAdd,
-                    modifier = Modifier.contentWidth().fillMaxWidth().padding(dims.spacing.l)
-                ) {
-                    Text(
-                        pluralStringResource(
-                            R.plurals.feature_budgets_ui_suggest_add,
-                            uiState.picked.size,
-                            uiState.picked.size
-                        )
-                    )
-                }
-            }
-        },
+        bottomBar = { AddPickedButton(uiState.picked.size, actions.onAdd) },
     ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding),
@@ -154,17 +153,24 @@ internal fun BudgetSuggestionsScreen(
                 )
 
                 uiState.suggestions.isEmpty() -> EmptyState(stringResource(R.string.feature_budgets_ui_suggest_empty))
-                else -> LazyColumn(
-                    Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(vertical = dims.spacing.s),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    uiState.suggestions.forEach { suggestion ->
-                        item(key = suggestion.categoryId) {
-                            SuggestionRow(
-                                suggestion,
-                                picked = suggestion.categoryId in uiState.picked,
-                                onToggle = { actions.onToggle(suggestion.categoryId) })
+                else -> {
+                    val alpha = staleAlpha(uiState.isRefreshing)
+                    LazyColumn(
+                        Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha() },
+                        contentPadding = PaddingValues(vertical = dims.spacing.s),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        uiState.suggestions.forEach { suggestion ->
+                            item(key = suggestion.categoryId) {
+                                SuggestionRow(
+                                    suggestion,
+                                    picked = suggestion.categoryId in uiState.picked,
+                                    onToggle = { actions.onToggle(suggestion.categoryId) },
+                                    // Another period reorders the rows: they glide to their new place,
+                                    // categories that drop out leave, new ones fade in.
+                                    modifier = listItemMotion(),
+                                )
+                            }
                         }
                     }
                 }
@@ -173,11 +179,59 @@ internal fun BudgetSuggestionsScreen(
     }
 }
 
+/**
+ * "Add N budgets", shown while something is picked. It rises from the bottom edge as the first
+ * category is ticked and sinks away when the last one is unticked, so the list's bottom space opens
+ * and closes with it instead of jumping. While leaving it keeps the last count, never "Add 0".
+ */
 @Composable
-private fun SuggestionRow(suggestion: BudgetSuggestion, picked: Boolean, onToggle: () -> Unit) {
+private fun AddPickedButton(count: Int, onAdd: () -> Unit) {
+    val dims = MaterialTheme.dims
+    var shownCount by remember { mutableIntStateOf(count) }
+    if (count > 0) shownCount = count
+    AnimatedVisibility(count > 0, enter = selectionEnter(), exit = selectionExit()) {
+        Button(
+            onClick = onAdd,
+            modifier = Modifier.contentWidth().fillMaxWidth().padding(dims.spacing.l)
+        ) {
+            Text(pluralStringResource(R.plurals.feature_budgets_ui_suggest_add, shownCount, shownCount))
+        }
+    }
+}
+
+/**
+ * The rows' opacity while another period loads: they step back to [INACTIVE_ALPHA] only when it
+ * takes longer than [STALE_AFTER] (a quick answer just swaps them, no flash), and come back as the
+ * new rows land. Read in the draw phase, so the fade doesn't recompose the list.
+ */
+@Composable
+private fun staleAlpha(isRefreshing: Boolean): () -> Float {
+    var stale by remember { mutableStateOf(false) }
+    LaunchedEffect(isRefreshing) {
+        if (isRefreshing) {
+            delay(STALE_AFTER)
+            stale = true
+        } else {
+            stale = false
+        }
+    }
+    val alpha = animateFloatAsState(if (stale) INACTIVE_ALPHA else 1f, EffectsMotion.fade, label = "stale")
+    return { alpha.value }
+}
+
+/** How long another period may take before the rows on screen dim, like a skeleton's delay. */
+private val STALE_AFTER = 300.milliseconds
+
+@Composable
+private fun SuggestionRow(
+    suggestion: BudgetSuggestion,
+    picked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val dims = MaterialTheme.dims
     Row(
-        Modifier.contentWidth().fillMaxWidth()
+        modifier.contentWidth().fillMaxWidth()
             .toggleable(value = picked, role = Role.Checkbox, onValueChange = { onToggle() })
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
