@@ -44,4 +44,33 @@ class ContrastTest {
         val glyph = readableOn(indigo, indigo.copy(alpha = 0.26f), paper, 3f)
         assertEquals(indigo, glyph)
     }
+
+    @Test
+    fun everyPresetSwatchCheckReads() {
+        // Every color field's presets: categories, goals, wallets, workspaces and invoice accents.
+        listOf(
+            0xFFEF4444, 0xFFF97316, 0xFFF59E0B, 0xFFEAB308, 0xFF84CC16, 0xFF10B981, 0xFF14B8A6,
+            0xFF06B6D4, 0xFF3B82F6, 0xFF6366F1, 0xFF8B5CF6, 0xFFEC4899, 0xFF6B7280, 0xFF0EA5E9,
+            0xFF111827, 0xFF4F46E5, 0xFF2563EB, 0xFF0891B2, 0xFF059669, 0xFFCA8A04, 0xFFDC2626,
+            0xFFDB2777,
+        ).forEach { argb ->
+            val fill = Color(argb)
+            assertTrue(argb.toString(16), contrastRatio(markOn(fill), fill) >= MARK_MIN_CONTRAST)
+        }
+    }
+
+    @Test
+    fun aLightSwatchGetsADeepShadeOfItsOwnHue() {
+        val yellow = Color(0xFFEAB308)
+        val mark = markOn(yellow)
+        assertTrue(contrastRatio(mark, yellow) >= 4.5f)
+        assertTrue("deepened", mark.luminance() < yellow.luminance())
+        assertTrue("still warm, not black", mark.red > mark.blue)
+    }
+
+    @Test
+    fun aDeepSwatchKeepsItsWhiteCheck() {
+        assertEquals(Color.White, markOn(Color(0xFF3B82F6)))
+        assertEquals(Color.White, markOn(Color(0xFF111827)))
+    }
 }

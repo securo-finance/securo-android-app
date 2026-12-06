@@ -278,7 +278,8 @@ fun ColorSpectrumSheet(
 /**
  * One swatch's circle. Its check and ring follow the choice: the new one grows in while the old one
  * shrinks away on [SelectMotion], so the eye sees the selection move from one color to the other
- * instead of a check jumping in one frame.
+ * instead of a check jumping in one frame. The check is white on deep colors and a deep shade of the
+ * swatch's hue on light ones ([markOn]), so it reads on every color.
  */
 @Composable
 private fun SwatchCircle(color: Color, isSelected: Boolean, size: Dp) {
@@ -299,7 +300,9 @@ private fun SwatchCircle(color: Color, isSelected: Boolean, size: Dp) {
             Icon(
                 Icons.Rounded.Check,
                 contentDescription = null,
-                tint = Color.White,
+                // White on deep colors; a deep shade of the swatch's own hue on light ones, where a
+                // white check fell under 3:1 (yellow 1.9:1).
+                tint = markOn(color),
                 modifier = Modifier
                     .size(size / 2)
                     .graphicsLayer {
