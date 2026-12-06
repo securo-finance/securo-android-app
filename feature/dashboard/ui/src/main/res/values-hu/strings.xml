@@ -21,6 +21,13 @@
     <string name="feature_dashboard_ui_upcoming">Még ebben a hónapban</string>
     <string name="feature_dashboard_ui_cards_title">Hitelkártyák</string>
     <string name="feature_dashboard_ui_cards_after_paying">Kifizetés után %1$s marad</string>
+    <string name="feature_dashboard_ui_cards_overdue">Lejárt</string>
+    <string name="feature_dashboard_ui_cards_due_today">Ma esedékes</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">%1$d nap múlva esedékes</item>
+        <item quantity="other">%1$d nap múlva esedékes</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Következő fizetési határidő</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d tranzakciónak nincs kategóriája</item>
         <item quantity="other">%,d tranzakciónak nincs kategóriája</item>

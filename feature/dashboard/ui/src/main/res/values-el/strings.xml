@@ -21,6 +21,13 @@
     <string name="feature_dashboard_ui_upcoming">Επερχόμενα αυτόν τον μήνα</string>
     <string name="feature_dashboard_ui_cards_title">Πιστωτικές κάρτες</string>
     <string name="feature_dashboard_ui_cards_after_paying">Μένουν %1$s μετά την εξόφληση</string>
+    <string name="feature_dashboard_ui_cards_overdue">Ληξιπρόθεσμο</string>
+    <string name="feature_dashboard_ui_cards_due_today">Λήγει σήμερα</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Λήγει σε %1$d ημέρα</item>
+        <item quantity="other">Λήγει σε %1$d ημέρες</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Επόμενη λήξη πληρωμής</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d συναλλαγή δεν έχει κατηγορία</item>
         <item quantity="other">%,d συναλλαγές δεν έχουν κατηγορία</item>

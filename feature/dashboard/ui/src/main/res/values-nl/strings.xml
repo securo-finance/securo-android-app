@@ -21,6 +21,13 @@
     <string name="feature_dashboard_ui_upcoming">Komt nog deze maand</string>
     <string name="feature_dashboard_ui_cards_title">Creditcards</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s over na betaling</string>
+    <string name="feature_dashboard_ui_cards_overdue">Achterstallig</string>
+    <string name="feature_dashboard_ui_cards_due_today">Vandaag te betalen</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Te betalen over %1$d dag</item>
+        <item quantity="other">Te betalen over %1$d dagen</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Volgende betaling uiterlijk</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transactie heeft geen categorie</item>
         <item quantity="other">%,d transacties hebben geen categorie</item>

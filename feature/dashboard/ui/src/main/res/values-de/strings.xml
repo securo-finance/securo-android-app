@@ -21,6 +21,13 @@
     <string name="feature_dashboard_ui_upcoming">Demnächst in diesem Monat</string>
     <string name="feature_dashboard_ui_cards_title">Kreditkarten</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s bleiben nach dem Bezahlen</string>
+    <string name="feature_dashboard_ui_cards_overdue">Überfällig</string>
+    <string name="feature_dashboard_ui_cards_due_today">Heute fällig</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Fällig in %1$d Tag</item>
+        <item quantity="other">Fällig in %1$d Tagen</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Nächste Zahlung fällig</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d Buchung hat keine Kategorie</item>
         <item quantity="other">%,d Buchungen haben keine Kategorie</item>

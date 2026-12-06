@@ -19,8 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -46,15 +49,20 @@ import kotlinx.datetime.toJavaLocalDate
 @Immutable
 internal data class HomeCards(val owed: Money, val afterPaying: Money?, val rows: List<HomeCardRow>)
 
-/** A card that owes [owes], due on [dueDate]; [dueSoon] when that's within [DUE_SOON_DAYS] or past. */
+/**
+ * A card that owes [owes], due on [dueDate], [dueInDays] from today (negative when past); [dueSoon]
+ * when that's within [DUE_SOON_DAYS] or past.
+ */
 @Immutable
 internal data class HomeCardRow(
     val accountId: String,
     val name: String,
     val owes: Money,
     val dueDate: LocalDate?,
-    val dueSoon: Boolean = false,
-)
+    val dueInDays: Int? = null,
+) {
+    val dueSoon: Boolean get() = dueInDays != null && dueInDays <= DUE_SOON_DAYS
+}
 
 /**
  * The cards' debt from the device's copy of the accounts, or `null` when no open card owes anything
@@ -77,7 +85,7 @@ internal fun homeCards(accounts: List<Account>, primary: CurrencyCode?, today: L
             name = card.name,
             owes = owes,
             dueDate = due,
-            dueSoon = due != null && today.daysUntil(due) <= DUE_SOON_DAYS,
+            dueInDays = due?.let { today.daysUntil(it) },
         )
     }
     if (rows.isEmpty()) return null
@@ -141,14 +149,30 @@ private fun CardRow(row: HomeCardRow, onClick: () -> Unit) {
             modifier = Modifier.weight(1f),
         )
         MoneyText(row.owes, style = MaterialTheme.typography.bodyMedium)
+        val date = row.dueDate?.toJavaLocalDate()?.format(dateFormat)
+        // A close bill says so in words ("Due in 2 days"), not by its amber alone: color is missed
+        // in grayscale, by color-blind eyes and by screen readers. A bare date is read with what it is.
+        val shown = if (row.dueSoon) dueSoonText(row.dueInDays) else date
+        val nextDue = stringResource(R.string.feature_dashboard_ui_cards_next_due)
         Text(
-            row.dueDate?.toJavaLocalDate()?.format(dateFormat).orEmpty(),
+            shown.orEmpty(),
             style = MaterialTheme.typography.labelMedium,
             color = if (row.dueSoon) SecuroTheme.extendedColors.warning else MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(min = dims.layout.minTouchTarget),
+            maxLines = 1,
+            modifier = Modifier
+                .widthIn(min = dims.layout.minTouchTarget)
+                .semantics { if (!row.dueSoon && date != null) contentDescription = "$nextDue, $date" },
         )
     }
+}
+
+@Composable
+private fun dueSoonText(dueInDays: Int?): String? = when {
+    dueInDays == null -> null
+    dueInDays < 0 -> stringResource(R.string.feature_dashboard_ui_cards_overdue)
+    dueInDays == 0 -> stringResource(R.string.feature_dashboard_ui_cards_due_today)
+    else -> pluralStringResource(R.plurals.feature_dashboard_ui_cards_due_in, dueInDays, dueInDays)
 }
 
 /** Enough to see where the debt is; the rest is in Accounts. */
@@ -170,7 +194,7 @@ private fun CreditCardsCardPreview() {
                         owed = brl("3420.55"),
                         afterPaying = brl("8114.20"),
                         rows = listOf(
-                            HomeCardRow("1", "Nubank Ultravioleta", brl("2310.40"), LocalDate(2026, 12, 8), dueSoon = true),
+                            HomeCardRow("1", "Nubank Ultravioleta", brl("2310.40"), LocalDate(2026, 12, 8), dueInDays = 2),
                             HomeCardRow("2", "Itaú Personnalité", brl("1110.15"), LocalDate(2026, 12, 20)),
                         ),
                     ),

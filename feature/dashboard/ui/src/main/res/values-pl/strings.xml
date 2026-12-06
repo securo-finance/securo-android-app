@@ -23,6 +23,15 @@
     <string name="feature_dashboard_ui_upcoming">Nadchodzące w tym miesiącu</string>
     <string name="feature_dashboard_ui_cards_title">Karty kredytowe</string>
     <string name="feature_dashboard_ui_cards_after_paying">Po spłacie zostanie %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">Po terminie</string>
+    <string name="feature_dashboard_ui_cards_due_today">Termin płatności dziś</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Termin płatności za %1$d dzień</item>
+        <item quantity="few">Termin płatności za %1$d dni</item>
+        <item quantity="many">Termin płatności za %1$d dni</item>
+        <item quantity="other">Termin płatności za %1$d dnia</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Następny termin płatności</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transakcja nie ma kategorii</item>
         <item quantity="few">%,d transakcje nie mają kategorii</item>

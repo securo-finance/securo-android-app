@@ -22,6 +22,14 @@
     <string name="feature_dashboard_ui_upcoming">À venir ce mois-ci</string>
     <string name="feature_dashboard_ui_cards_title">Cartes de crédit</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s restants après paiement</string>
+    <string name="feature_dashboard_ui_cards_overdue">En retard</string>
+    <string name="feature_dashboard_ui_cards_due_today">Échéance aujourd\'hui</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Échéance dans %1$d jour</item>
+        <item quantity="many">Échéance dans %1$d de jours</item>
+        <item quantity="other">Échéance dans %1$d jours</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Prochaine échéance de paiement</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d opération sans catégorie</item>
         <item quantity="many">%,d d\'opérations sans catégorie</item>

@@ -22,6 +22,14 @@
     <string name="feature_dashboard_ui_upcoming">Próximamente este mes</string>
     <string name="feature_dashboard_ui_cards_title">Tarjetas de crédito</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s quedan tras pagarlas</string>
+    <string name="feature_dashboard_ui_cards_overdue">Vencido</string>
+    <string name="feature_dashboard_ui_cards_due_today">Vence hoy</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Vence en %1$d día</item>
+        <item quantity="many">Vence en %1$d días</item>
+        <item quantity="other">Vence en %1$d días</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Próximo vencimiento del pago</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transacción no tiene categoría</item>
         <item quantity="many">%,d transacciones no tienen categoría</item>

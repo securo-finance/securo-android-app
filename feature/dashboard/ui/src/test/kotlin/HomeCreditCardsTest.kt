@@ -62,6 +62,14 @@ class HomeCreditCardsTest {
         assertEquals(listOf("b", "a"), cards.rows.map { it.accountId })
         assertTrue(cards.rows.single { it.accountId == "a" }.dueSoon)
         assertFalse(cards.rows.single { it.accountId == "b" }.dueSoon)
+        assertEquals(2, cards.rows.single { it.accountId == "a" }.dueInDays)
+    }
+
+    @Test
+    fun aPastDueBillCountsAsDueSoon() {
+        val row = homeCards(listOf(card("a", "-50.00", due = LocalDate(2026, 9, 10))), usdCode, today)!!.rows.single()
+        assertTrue(row.dueInDays!! < 0)
+        assertTrue(row.dueSoon)
     }
 
     @Test
