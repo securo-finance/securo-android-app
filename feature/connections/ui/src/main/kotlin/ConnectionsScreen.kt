@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.state.ErrorState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -51,13 +53,16 @@ import com.usesecuro.feature.connections.repositoryapi.BankConnection
 
 @Composable
 internal fun ConnectionsRoute(
+    onConnect: () -> Unit,
+    onRenewWithToken: (provider: String, connectionId: String) -> Unit,
+    onOpenSettings: (connectionId: String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ConnectionsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    // Back from the browser: a bank may have been connected or renewed on the web meanwhile.
+    // Back from the browser (or the connect screen): a bank may have been connected meanwhile.
     var resumedOnce by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         if (resumedOnce) viewModel.refresh() else resumedOnce = true
@@ -66,12 +71,21 @@ internal fun ConnectionsRoute(
     LaunchedEffect(uiState.openUrl) {
         uiState.openUrl?.let { viewModel.urlOpened(context.openInBrowser(it)) }
     }
+    LaunchedEffect(uiState.renewWithToken) {
+        uiState.renewWithToken?.let {
+            viewModel.renewalShown()
+            onRenewWithToken(it.provider, it.id)
+        }
+    }
     ConnectionsScreen(
         uiState = uiState,
         onRefresh = { viewModel.refresh(showProgress = true) },
         onRetry = { viewModel.refresh() },
+        onConnect = onConnect,
         onSync = viewModel::syncNow,
-        onReconnect = { viewModel.reconnect() },
+        onReconnect = viewModel::reconnect,
+        onDisconnect = viewModel::disconnect,
+        onOpenSettings = { onOpenSettings(it.id) },
         onOpenWeb = viewModel::openWeb,
         onDismissMessage = viewModel::dismissMessage,
         onBack = onBack,
@@ -85,8 +99,11 @@ internal fun ConnectionsScreen(
     uiState: ConnectionsUiState,
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
+    onConnect: () -> Unit,
     onSync: (BankConnection) -> Unit,
-    onReconnect: () -> Unit,
+    onReconnect: (BankConnection) -> Unit,
+    onDisconnect: (BankConnection) -> Unit,
+    onOpenSettings: (BankConnection) -> Unit,
     onOpenWeb: () -> Unit,
     onDismissMessage: () -> Unit,
     modifier: Modifier = Modifier,
@@ -104,6 +121,7 @@ internal fun ConnectionsScreen(
             onDismissMessage()
         }
     }
+    var confirmDisconnect by rememberSaveable { mutableStateOf<String?>(null) }
     val canWrite = LocalWorkspaceAccess.current.canWrite
 
     Scaffold(
@@ -125,6 +143,16 @@ internal fun ConnectionsScreen(
             )
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            // With nothing connected, the empty state has its own "Connect a bank" button; with no
+            // provider set up on the server, there's nothing to connect with.
+            if (canWrite && uiState.connections?.isEmpty() != true && !uiState.noProviders) {
+                SecuroExtendedFab(
+                    onClick = onConnect,
+                    text = stringResource(R.string.feature_connections_ui_connect),
+                )
+            }
+        },
     ) { padding ->
         SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
@@ -159,13 +187,23 @@ internal fun ConnectionsScreen(
                             )
                         }
 
-                        // Banks are connected and set up on the web: the app only lists them.
+                        connections.isEmpty() && uiState.noProviders -> emptyStateItem(key = ConnectionsScreenItem.EMPTY.key) {
+                            EmptyState(
+                                message = stringResource(R.string.feature_connections_ui_no_providers),
+                                title = stringResource(R.string.feature_connections_ui_no_providers_title),
+                                modifier = Modifier.fillMaxWidth()
+                                    .padding(top = dims.layout.loadingTop),
+                            )
+                        }
+
                         connections.isEmpty() -> emptyStateItem(key = ConnectionsScreenItem.EMPTY.key) {
                             EmptyState(
                                 message = stringResource(R.string.feature_connections_ui_empty),
                                 title = stringResource(R.string.feature_connections_ui_empty_title),
                                 modifier = Modifier.fillMaxWidth()
                                     .padding(top = dims.layout.loadingTop),
+                                actionText = stringResource(R.string.feature_connections_ui_connect).takeIf { canWrite },
+                                onAction = onConnect.takeIf { canWrite },
                                 icon = painterResource(SecuroIcons.Bank),
                             )
                         }
@@ -178,8 +216,9 @@ internal fun ConnectionsScreen(
                                 isBusy = uiState.busyId == connection.id,
                                 actionsEnabled = uiState.busyId == null,
                                 onSync = { onSync(connection) },
-                                // Renewing needs the web, where the bank was connected.
-                                onReconnect = onReconnect.takeIf { uiState.webUrl != null },
+                                onReconnect = { onReconnect(connection) },
+                                onDisconnect = { confirmDisconnect = connection.id },
+                                onOpenSettings = { onOpenSettings(connection) },
                             )
                         }
                     }
@@ -187,6 +226,22 @@ internal fun ConnectionsScreen(
             }
         }
     }
+
+    confirmDisconnect?.let { id -> uiState.connections?.firstOrNull { it.id == id } }
+        ?.let { connection ->
+            val name = connectionName(connection, uiState.providers[connection.provider])
+            SecuroAlertDialog(
+                title = stringResource(R.string.feature_connections_ui_disconnect_title, name),
+                confirmText = stringResource(R.string.feature_connections_ui_disconnect),
+                onConfirm = {
+                    confirmDisconnect = null
+                    onDisconnect(connection)
+                },
+                onDismiss = { confirmDisconnect = null },
+                text = stringResource(R.string.feature_connections_ui_disconnect_body),
+                destructive = true,
+            )
+        }
 }
 
 @Composable
@@ -207,6 +262,16 @@ private fun messageText(message: ConnectionsMessage): String = when (message) {
 
         else -> stringResource(R.string.feature_connections_ui_synced, message.name)
     }
+
+    is ConnectionsMessage.Disconnected -> stringResource(
+        R.string.feature_connections_ui_disconnected,
+        message.name
+    )
+
+    is ConnectionsMessage.SettingsSaved -> stringResource(
+        R.string.feature_connections_ui_settings_saved,
+        message.name
+    )
 
     is ConnectionsMessage.Failed -> connectionsErrorText(message.error, message.detail)
     ConnectionsMessage.NoBrowser -> stringResource(R.string.feature_connections_ui_no_browser)

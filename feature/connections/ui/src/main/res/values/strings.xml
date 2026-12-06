@@ -3,6 +3,7 @@
     <string name="feature_connections_ui_title">Bank connections</string>
     <string name="feature_connections_ui_empty_title">No banks connected</string>
     <string name="feature_connections_ui_empty">Link a bank and its accounts and transactions come into Securo on their own.</string>
+    <string name="feature_connections_ui_connect">Connect a bank</string>
     <string name="feature_connections_ui_open_web">Open Securo on the web</string>
     <string name="feature_connections_ui_status_active">Active</string>
     <string name="feature_connections_ui_status_error">Needs attention</string>
@@ -16,13 +17,41 @@
     </plurals>
     <string name="feature_connections_ui_sync">Sync now</string>
     <string name="feature_connections_ui_reconnect">Reconnect</string>
+    <string name="feature_connections_ui_disconnect">Disconnect</string>
+    <string name="feature_connections_ui_disconnect_title">Disconnect %1$s?</string>
+    <string name="feature_connections_ui_disconnect_body">Syncing with this bank stops. Its accounts and transactions stay, and you can connect it again later. Servers older than Securo 0.20 delete them instead.</string>
     <string name="feature_connections_ui_synced">%1$s is up to date</string>
     <plurals name="feature_connections_ui_synced_merged">
         <item quantity="one">%1$s is up to date (%2$d transaction matched one you already had)</item>
         <item quantity="other">%1$s is up to date (%2$d transactions matched ones you already had)</item>
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s asked to wait before the next sync, so nothing new came in</string>
+    <string name="feature_connections_ui_disconnected">%1$s disconnected</string>
     <string name="feature_connections_ui_no_browser">No browser on this phone can open the page</string>
+
+    <string name="feature_connections_ui_renew_title">Renew connection</string>
+    <string name="feature_connections_ui_choose_provider">How do you want to connect?</string>
+    <string name="feature_connections_ui_no_providers_title">No bank providers</string>
+    <string name="feature_connections_ui_no_providers">This server has no bank provider set up yet. Its administrator can add one in the server\'s configuration.</string>
+    <string name="feature_connections_ui_flow_token">Paste a setup token here</string>
+    <string name="feature_connections_ui_flow_oauth">Pick your bank, then approve in the browser</string>
+    <string name="feature_connections_ui_flow_web">Only from Securo on the web</string>
+    <string name="feature_connections_ui_token_intro">%1$s gives you a setup token that lets your server read your accounts. It isn\'t your bank password: the app hands it to your server once and keeps no copy.</string>
+    <string name="feature_connections_ui_token_renew_intro">Paste a new setup token from %1$s to get this connection working again.</string>
+    <string name="feature_connections_ui_token_get">Get a setup token</string>
+    <string name="feature_connections_ui_token_label">Setup token</string>
+    <string name="feature_connections_ui_sync_assets">Bring investments too</string>
+    <string name="feature_connections_ui_sync_assets_body">Holdings at this bank also appear in Assets.</string>
+    <string name="feature_connections_ui_connect_button">Connect</string>
+    <string name="feature_connections_ui_choose_country">Where is your bank?</string>
+    <string name="feature_connections_ui_browser_note">Your bank\'s own page opens in the browser, and after you approve it hands over to Securo\'s web app to finish. Be signed in to Securo in that browser, with this same workspace open.</string>
+    <string name="feature_connections_ui_search_banks">Search banks</string>
+    <string name="feature_connections_ui_no_banks">No bank matches</string>
+    <string name="feature_connections_ui_opening">Opening your bank…</string>
+    <string name="feature_connections_ui_in_browser_title">Finish in the browser</string>
+    <string name="feature_connections_ui_in_browser_body">Approve access for %1$s in the browser. Once Securo\'s web page says the bank is connected, come back here: the list updates and the new accounts download.</string>
+    <string name="feature_connections_ui_done">Done</string>
+    <string name="feature_connections_ui_web_only">%1$s connects through its own window, which only runs inside Securo\'s web app. Connect there and the accounts sync to this phone afterwards.</string>
 
     <string name="feature_connections_ui_error_offline">Can\'t reach the server. Check the connection and try again.</string>
     <string name="feature_connections_ui_error_certificate">This phone doesn\'t trust the server\'s certificate.</string>
@@ -32,5 +61,32 @@
     <string name="feature_connections_ui_error_not_found">That connection isn\'t there any more.</string>
     <string name="feature_connections_ui_error_rejected">The server turned the request down.</string>
     <string name="feature_connections_ui_error_needs_reconnect">The bank wants you to sign in again. Tap Reconnect.</string>
+    <string name="feature_connections_ui_error_no_accounts">The bank didn\'t share any account. Connect again and choose at least one.</string>
+    <string name="feature_connections_ui_error_token_used">That setup token has already been used. Make a new one and paste it.</string>
     <string name="feature_connections_ui_error_session_expired">The bank session ran out. Start again.</string>
+    <string name="feature_connections_ui_error_not_configured">This provider is no longer set up on the server.</string>
+    <string name="feature_connections_ui_settings_title">Connection settings</string>
+    <string name="feature_connections_ui_settings_name">Name</string>
+    <string name="feature_connections_ui_settings_name_hint">Leave it empty to use the bank\'s name.</string>
+    <string name="feature_connections_ui_settings_payee">Payee comes from</string>
+    <string name="feature_connections_ui_payee_auto">Best match</string>
+    <string name="feature_connections_ui_payee_auto_hint">Securo picks the most useful detail the bank sends.</string>
+    <string name="feature_connections_ui_payee_merchant">Store or merchant</string>
+    <string name="feature_connections_ui_payee_merchant_hint">Uses the shop\'s name when the bank provides one.</string>
+    <string name="feature_connections_ui_payee_payment_data">Payment details</string>
+    <string name="feature_connections_ui_payee_payment_data_hint">Uses who sent or received the money, as the payment records it.</string>
+    <string name="feature_connections_ui_payee_description">Transaction text</string>
+    <string name="feature_connections_ui_payee_description_hint">Uses the line of text shown on your statement.</string>
+    <string name="feature_connections_ui_payee_none">No payee</string>
+    <string name="feature_connections_ui_payee_none_hint">Imported transactions come in without a payee.</string>
+    <string name="feature_connections_ui_settings_pending">Bring in pending transactions</string>
+    <string name="feature_connections_ui_settings_pending_body">Include charges the bank hasn\'t settled yet.</string>
+    <string name="feature_connections_ui_settings_holdings">Bring in investments</string>
+    <string name="feature_connections_ui_settings_holdings_body">Add this connection\'s holdings to Assets.</string>
+    <string name="feature_connections_ui_settings_next_sync">Changes apply from the next time this connection syncs; transactions already imported stay as they are.</string>
+    <string name="feature_connections_ui_settings_save">Save</string>
+    <string name="feature_connections_ui_settings_saving">Saving…</string>
+    <string name="feature_connections_ui_settings_saved">%1$s updated</string>
+    <string name="feature_connections_ui_beta">Beta</string>
+    <string name="feature_connections_ui_beta_note">In beta: the connection finishes in Securo\'s web app, not in this app, so it needs that browser sign-in.</string>
 </resources>

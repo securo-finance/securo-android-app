@@ -14,6 +14,6 @@ internal object ConnectionsNavigationModule {
     @Provides
     @IntoSet
     fun connectionsEntries(): EntryProviderInstaller = { navigator ->
-        connectionsEntry(back = navigator::back)
+        connectionsEntry(navigate = navigator::navigate, back = navigator::back)
     }
 }

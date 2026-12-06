@@ -27,13 +27,11 @@ internal val ConnectionsError.messageRes: Int
         ConnectionsError.READ_ONLY -> R.string.feature_connections_ui_error_read_only
         ConnectionsError.NOT_FOUND -> R.string.feature_connections_ui_error_not_found
         ConnectionsError.REJECTED -> R.string.feature_connections_ui_error_rejected
-        // Setting up a bank happens on the web, so the app names no setup detail: what the
-        // person can do here is reconnect (on the web) or try again later.
-        ConnectionsError.NEEDS_RECONNECT,
-        ConnectionsError.NO_ACCOUNTS_SHARED,
-        ConnectionsError.TOKEN_USED -> R.string.feature_connections_ui_error_needs_reconnect
+        ConnectionsError.NEEDS_RECONNECT -> R.string.feature_connections_ui_error_needs_reconnect
+        ConnectionsError.NO_ACCOUNTS_SHARED -> R.string.feature_connections_ui_error_no_accounts
+        ConnectionsError.TOKEN_USED -> R.string.feature_connections_ui_error_token_used
         ConnectionsError.SESSION_EXPIRED -> R.string.feature_connections_ui_error_session_expired
-        ConnectionsError.NOT_CONFIGURED -> R.string.feature_connections_ui_error_server
+        ConnectionsError.NOT_CONFIGURED -> R.string.feature_connections_ui_error_not_configured
     }
 
 /** Securo's text when it gave one (already made safe), else the error's own words. */
@@ -75,6 +73,12 @@ internal fun connectionName(connection: BankConnection, provider: BankProvider?)
     } else {
         connection.name
     }
+
+/** Where a provider's setup token is made, for the providers that use one. */
+internal fun tokenPageFor(provider: String): String? = when (provider) {
+    "simplefin" -> "https://bridge.simplefin.org/simplefin/create"
+    else -> null
+}
 
 /** Opens [url] in the browser (never inside the app); `false` when the phone has none. */
 internal fun Context.openInBrowser(url: String): Boolean = try {
