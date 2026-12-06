@@ -40,6 +40,7 @@ import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.state.ErrorState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
@@ -146,7 +147,7 @@ internal fun ReimbursementsScreen(
                     candidatesPart(uiState, actions)
                     if (!uiState.asReimbursement) {
                         item(key = "save") {
-                            Button(onClick = actions.onSave, enabled = uiState.canSave, modifier = Modifier.fillMaxWidth()) {
+                            Button(onClick = actions.onSave, enabled = uiState.canSave, modifier = listItemMotion().fillMaxWidth()) {
                                 Text(stringResource(R.string.feature_transactions_ui_save))
                             }
                         }
@@ -157,7 +158,11 @@ internal fun ReimbursementsScreen(
     }
 }
 
-/** What linking does, the row itself, and a warning when the bank lowered it after it was linked. */
+/**
+ * What linking does, the row itself, and a warning when the bank lowered it after it was linked.
+ * Every item below the intro moves with [ListMotion][com.usesecuro.core.designsystem.theme.ListMotion]:
+ * one that snapped while its neighbours glide would slide under them as a card is linked or removed.
+ */
 private fun LazyListScope.intro(uiState: ReimbursementsUiState) {
     item(key = "intro") {
         Text(
@@ -171,7 +176,7 @@ private fun LazyListScope.intro(uiState: ReimbursementsUiState) {
     uiState.transaction?.let { transaction -> item(key = "focus") { FocusCard(transaction, uiState.accountNames) } }
     if (uiState.links?.overAllocated == true) {
         item(key = "over") {
-            Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
+            Row(listItemMotion(), horizontalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
                 Icon(Icons.Rounded.Warning, contentDescription = null, tint = SecuroTheme.extendedColors.warning)
                 Text(stringResource(R.string.feature_transactions_ui_reimbursement_over_allocated), style = MaterialTheme.typography.bodySmall)
             }
@@ -180,8 +185,8 @@ private fun LazyListScope.intro(uiState: ReimbursementsUiState) {
 }
 
 private fun LazyListScope.counterpartsPart(uiState: ReimbursementsUiState, actions: ReimbursementsActions) {
-    item(key = "linked-title") { SectionLabel(R.string.feature_transactions_ui_reimbursement_linked) }
-    if (uiState.rows.isEmpty()) item(key = "none") { Muted(stringResource(R.string.feature_transactions_ui_reimbursement_no_links)) }
+    item(key = "linked-title") { SectionLabel(R.string.feature_transactions_ui_reimbursement_linked, listItemMotion()) }
+    if (uiState.rows.isEmpty()) item(key = "none") { Muted(stringResource(R.string.feature_transactions_ui_reimbursement_no_links), listItemMotion()) }
     items(count = uiState.rows.size, key = { "row-${uiState.rows[it].row.id}" }) { index ->
         val link = uiState.rows[index]
         CounterpartCard(
@@ -189,13 +194,14 @@ private fun LazyListScope.counterpartsPart(uiState: ReimbursementsUiState, actio
             uiState.accountNames,
             onAmountChange = { actions.onAmountChange(link.row.id, it) },
             onRemove = { actions.onRemove(link.row.id) },
+            modifier = listItemMotion(),
         )
     }
     val net = uiState.netPreview
     val transaction = uiState.transaction
     if (uiState.rows.isNotEmpty() && net != null && transaction != null) {
         item(key = "net") {
-            Muted(stringResource(R.string.feature_transactions_ui_reimbursement_net_preview, signedNet(net, transaction.type, transaction.amount.currency)))
+            Muted(stringResource(R.string.feature_transactions_ui_reimbursement_net_preview, signedNet(net, transaction.type, transaction.amount.currency)), listItemMotion())
         }
     }
 }
@@ -203,8 +209,8 @@ private fun LazyListScope.counterpartsPart(uiState: ReimbursementsUiState, actio
 private fun LazyListScope.anchorsPart(uiState: ReimbursementsUiState, actions: ReimbursementsActions) {
     val anchors = uiState.links?.anchors.orEmpty()
     val currency = uiState.transaction?.amount?.currency
-    item(key = "pays-title") { SectionLabel(R.string.feature_transactions_ui_reimbursement_pays_back) }
-    if (anchors.isEmpty()) item(key = "none") { Muted(stringResource(R.string.feature_transactions_ui_reimbursement_no_links)) }
+    item(key = "pays-title") { SectionLabel(R.string.feature_transactions_ui_reimbursement_pays_back, listItemMotion()) }
+    if (anchors.isEmpty()) item(key = "none") { Muted(stringResource(R.string.feature_transactions_ui_reimbursement_no_links), listItemMotion()) }
     items(count = anchors.size, key = { "anchor-${anchors[it].anchorId}" }) { index ->
         val anchor = anchors[index]
         AnchorCard(
@@ -213,11 +219,12 @@ private fun LazyListScope.anchorsPart(uiState: ReimbursementsUiState, actions: R
             uiState.accountNames,
             enabled = !uiState.isWorking,
             onRemove = { actions.onUnlinkAnchor(anchor.anchorId) },
+            modifier = listItemMotion(),
         )
     }
     if (currency != null) {
         item(key = "available") {
-            Muted(stringResource(R.string.feature_transactions_ui_reimbursement_available, signedAmount(Money(uiState.unallocated, currency), AmountSign.NONE)))
+            Muted(stringResource(R.string.feature_transactions_ui_reimbursement_available, signedAmount(Money(uiState.unallocated, currency), AmountSign.NONE)), listItemMotion())
         }
     }
     uiState.picked?.let { picked ->
@@ -230,6 +237,7 @@ private fun LazyListScope.anchorsPart(uiState: ReimbursementsUiState, actions: R
                 onAmountChange = actions.onPickedAmountChange,
                 onCancel = actions.onCancelPick,
                 onLink = actions.onLinkPicked,
+                modifier = listItemMotion(),
             )
         }
     }
@@ -244,16 +252,19 @@ private fun LazyListScope.candidatesPart(uiState: ReimbursementsUiState, actions
             placeholder = { Text(stringResource(R.string.feature_transactions_ui_reimbursement_search)) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = listItemMotion().fillMaxWidth(),
         )
     }
     item(key = "candidates-title") {
-        SectionLabel(if (uiState.query.isBlank()) R.string.feature_transactions_ui_reimbursement_suggestions else R.string.feature_transactions_ui_reimbursement_results)
+        SectionLabel(
+            if (uiState.query.isBlank()) R.string.feature_transactions_ui_reimbursement_suggestions else R.string.feature_transactions_ui_reimbursement_results,
+            listItemMotion(),
+        )
     }
     val shown = uiState.shownCandidates
     when {
-        uiState.candidatesLoading && shown.isEmpty() -> item(key = "candidates-loading") { ShimmerLines(Modifier.fillMaxWidth(), lines = 2) }
-        shown.isEmpty() -> item(key = "candidates-none") { Muted(stringResource(R.string.feature_transactions_ui_reimbursement_no_candidates)) }
+        uiState.candidatesLoading && shown.isEmpty() -> item(key = "candidates-loading") { ShimmerLines(listItemMotion().fillMaxWidth(), lines = 2) }
+        shown.isEmpty() -> item(key = "candidates-none") { Muted(stringResource(R.string.feature_transactions_ui_reimbursement_no_candidates), listItemMotion()) }
         else -> items(count = shown.size, key = { "candidate-${shown[it].id}" }) { index ->
             val row = shown[index]
             CandidateRow(
@@ -261,6 +272,7 @@ private fun LazyListScope.candidatesPart(uiState: ReimbursementsUiState, actions
                 uiState.accountNames,
                 enabled = !uiState.isWorking,
                 onClick = { if (uiState.asReimbursement) actions.onPick(row) else actions.onAdd(row) },
+                modifier = listItemMotion(),
             )
         }
     }
@@ -284,13 +296,13 @@ private fun FocusCard(transaction: Transaction, accountNames: Map<String, String
 }
 
 @Composable
-private fun SectionLabel(text: Int) {
-    Text(stringResource(text), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun SectionLabel(text: Int, modifier: Modifier = Modifier) {
+    Text(stringResource(text), modifier, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
-private fun Muted(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun Muted(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
