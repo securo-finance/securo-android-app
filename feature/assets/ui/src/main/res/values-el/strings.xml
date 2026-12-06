@@ -155,7 +155,6 @@
     <string name="feature_assets_ui_ledger">Αγορές και πωλήσεις</string>
     <string name="feature_assets_ui_add_trade">Προσθήκη</string>
     <string name="feature_assets_ui_ledger_offline">Οι αγορές και πωλήσεις απαιτούν σύνδεση με τον διακομιστή σας.</string>
-    <string name="feature_assets_ui_ledger_loading">Φόρτωση αγορών και πωλήσεων…</string>
     <string name="feature_assets_ui_ledger_empty">Δεν έχουν καταγραφεί αγορές. Προσθέστε όσες κάνατε για να δείτε τη μέση τιμή και την απόδοσή σας.</string>
     <string name="feature_assets_ui_average_price">Μέση τιμή</string>
     <string name="feature_assets_ui_invested">Επενδεδυμένο</string>

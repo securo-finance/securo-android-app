@@ -155,7 +155,6 @@
     <string name="feature_assets_ui_ledger">Buys and sells</string>
     <string name="feature_assets_ui_add_trade">Add</string>
     <string name="feature_assets_ui_ledger_offline">Buys and sells need a connection to your server.</string>
-    <string name="feature_assets_ui_ledger_loading">Loading buys and sells…</string>
     <string name="feature_assets_ui_ledger_empty">No buys recorded. Add the ones you made to see your average price and return.</string>
     <string name="feature_assets_ui_average_price">Average price</string>
     <string name="feature_assets_ui_invested">Invested</string>

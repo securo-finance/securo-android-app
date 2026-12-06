@@ -156,7 +156,6 @@
     <string name="feature_assets_ui_ledger">Acquisti e vendite</string>
     <string name="feature_assets_ui_add_trade">Aggiungi</string>
     <string name="feature_assets_ui_ledger_offline">Acquisti e vendite richiedono una connessione al tuo server.</string>
-    <string name="feature_assets_ui_ledger_loading">Caricamento di acquisti e vendite…</string>
     <string name="feature_assets_ui_ledger_empty">Nessun acquisto registrato. Aggiungi quelli che hai fatto per vedere prezzo medio e rendimento.</string>
     <string name="feature_assets_ui_average_price">Prezzo medio</string>
     <string name="feature_assets_ui_invested">Investito</string>

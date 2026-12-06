@@ -156,7 +156,6 @@
     <string name="feature_assets_ui_ledger">Compras e vendas</string>
     <string name="feature_assets_ui_add_trade">Adicionar</string>
     <string name="feature_assets_ui_ledger_offline">As compras e vendas precisam de ligação ao seu servidor.</string>
-    <string name="feature_assets_ui_ledger_loading">A carregar compras e vendas…</string>
     <string name="feature_assets_ui_ledger_empty">Sem compras registadas. Adicione as que fez para ver o preço médio e o retorno.</string>
     <string name="feature_assets_ui_average_price">Preço médio</string>
     <string name="feature_assets_ui_invested">Investido</string>

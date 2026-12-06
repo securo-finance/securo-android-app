@@ -155,7 +155,6 @@
     <string name="feature_assets_ui_ledger">Aankopen en verkopen</string>
     <string name="feature_assets_ui_add_trade">Toevoegen</string>
     <string name="feature_assets_ui_ledger_offline">Aankopen en verkopen vereisen een verbinding met je server.</string>
-    <string name="feature_assets_ui_ledger_loading">Aankopen en verkopen laden…</string>
     <string name="feature_assets_ui_ledger_empty">Geen aankopen vastgelegd. Voeg je aankopen toe om je gemiddelde prijs en rendement te zien.</string>
     <string name="feature_assets_ui_average_price">Gemiddelde prijs</string>
     <string name="feature_assets_ui_invested">Belegd</string>

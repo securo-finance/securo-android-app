@@ -155,7 +155,6 @@
     <string name="feature_assets_ui_ledger">खरीद और बिक्री</string>
     <string name="feature_assets_ui_add_trade">जोड़ें</string>
     <string name="feature_assets_ui_ledger_offline">खरीद और बिक्री के लिए आपके सर्वर से कनेक्शन चाहिए।</string>
-    <string name="feature_assets_ui_ledger_loading">खरीद और बिक्री लोड हो रही है…</string>
     <string name="feature_assets_ui_ledger_empty">कोई खरीद दर्ज नहीं है। अपनी औसत कीमत और रिटर्न देखने के लिए अपनी की गई खरीद जोड़ें।</string>
     <string name="feature_assets_ui_average_price">औसत कीमत</string>
     <string name="feature_assets_ui_invested">निवेश किया</string>
