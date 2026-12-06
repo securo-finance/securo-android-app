@@ -27,6 +27,11 @@ internal data class DashboardPresentation(
     /** Change from the previous month, as a fraction (0.12 = +12%); `null` when unknown. */
     val incomeChange: Double?,
     val expensesChange: Double?,
+    /**
+     * Whether the month is still going: its totals so far are set against a whole previous month,
+     * so the change is told without calling it good or bad (the web shows last month muted too).
+     */
+    val monthInProgress: Boolean = false,
     /** Top categories plus "Other" (a `null` name), largest first. */
     val categories: List<CategoryShare>,
     val trend: List<MonthTotals>,
@@ -103,6 +108,7 @@ internal fun DashboardSnapshot.toPresentation(today: LocalDate? = null): Dashboa
         expenses = summary.expenses,
         incomeChange = previousMonth?.let { change(summary.income.amount, it.income.amount) },
         expensesChange = previousMonth?.let { change(summary.expenses.amount, it.expenses.amount) },
+        monthInProgress = today != null && isInProgress(month, today),
         categories = spendingByCategory.topWithOther(summary.expenses),
         trend = monthlyTrend,
         upcoming = upcoming.take(MAX_UPCOMING),
@@ -152,6 +158,11 @@ internal fun projectedSpend(expenses: Money, month: LocalDate, today: LocalDate)
         .divide(BigDecimal(today.day), Money.SCALE, RoundingMode.HALF_EVEN)
     return Money(amount, expenses.currency)
 }
+
+/** [today] falls in [month] and isn't its last day, so the month's totals can still grow. */
+internal fun isInProgress(month: LocalDate, today: LocalDate): Boolean =
+    today.year == month.year && today.month == month.month &&
+        today.day < today.toJavaLocalDate().lengthOfMonth()
 
 /** The pending group shares line, once they reach a cent ([pending] positive: owed to the user). */
 internal fun owedLine(balance: Money, pending: Money?): OwedLine? {

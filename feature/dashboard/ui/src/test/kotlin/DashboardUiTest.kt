@@ -109,6 +109,20 @@ class DashboardUiTest {
     }
 
     @Test
+    fun aMonthStillGoingIsNotJudged() {
+        assertTrue(snapshot().toPresentation(today = LocalDate(2026, 9, 6)).monthInProgress)
+        // Its last day, a past month, and no clock: the month's totals are final.
+        assertFalse(snapshot().toPresentation(today = LocalDate(2026, 9, 30)).monthInProgress)
+        assertFalse(snapshot().toPresentation(today = LocalDate(2026, 10, 2)).monthInProgress)
+        assertFalse(snapshot().toPresentation().monthInProgress)
+
+        val spendingIsLower = { change: Double -> change <= 0 }
+        assertEquals(Tone.NEUTRAL, changeTone(-0.8, inProgress = true, isGood = spendingIsLower))
+        assertEquals(Tone.GOOD, changeTone(-0.8, inProgress = false, isGood = spendingIsLower))
+        assertEquals(Tone.BAD, changeTone(0.1, inProgress = false, isGood = spendingIsLower))
+    }
+
+    @Test
     fun noPreviousMonthMeansNoChange() {
         val presentation = snapshot(income = "0", trend = emptyList()).toPresentation()
 

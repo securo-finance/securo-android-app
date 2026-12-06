@@ -245,7 +245,8 @@ private fun DashboardCardFor(
             income = p.income,
             expenses = p.expenses,
             incomeChange = p.incomeChange,
-            expensesChange = p.expensesChange
+            expensesChange = p.expensesChange,
+            monthInProgress = p.monthInProgress,
         )
 
         DashBoardItemsKeys.SHORTCUTS -> HomeShortcuts(shortcuts)
