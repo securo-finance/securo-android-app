@@ -161,7 +161,7 @@ internal fun AccountsScreen(
         ) {
             when {
                 uiState.isLoading -> AccountsLoading()
-                uiState.isEmpty -> EmptyAccounts(onAddAccount, onConnectBank, header)
+                uiState.isEmpty -> EmptyAccounts(onAddAccount, onConnectBank.takeIf { uiState.canConnectBank }, header)
                 else -> AccountsList(uiState, onOpenAccount, header)
             }
         }
@@ -401,7 +401,8 @@ private fun EmptyAccounts(
         item {
             // The bank first: one connection keeps the accounts and their transactions coming in,
             // while an account added by hand stays empty until someone types into it. Both are
-            // outlined and side by side, since not every server has a bank provider set up.
+            // outlined and side by side. "Connect a bank" comes only when the server has a
+            // provider ready; otherwise "Add account" stands alone, with nothing said about why.
             EmptyState(
                 message = stringResource(R.string.feature_accounts_ui_empty_body),
                 title = stringResource(R.string.feature_accounts_ui_empty_title),

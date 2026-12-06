@@ -31,7 +31,7 @@ internal val ConnectionsError.messageRes: Int
         ConnectionsError.NO_ACCOUNTS_SHARED -> R.string.feature_connections_ui_error_no_accounts
         ConnectionsError.TOKEN_USED -> R.string.feature_connections_ui_error_token_used
         ConnectionsError.SESSION_EXPIRED -> R.string.feature_connections_ui_error_session_expired
-        ConnectionsError.NOT_CONFIGURED -> R.string.feature_connections_ui_error_not_configured
+        ConnectionsError.NOT_CONFIGURED -> R.string.feature_connections_ui_error_server
     }
 
 /** Securo's text when it gave one (already made safe), else the error's own words. */

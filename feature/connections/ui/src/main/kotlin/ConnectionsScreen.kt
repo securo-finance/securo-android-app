@@ -189,8 +189,8 @@ internal fun ConnectionsScreen(
 
                         connections.isEmpty() && uiState.noProviders -> emptyStateItem(key = ConnectionsScreenItem.EMPTY.key) {
                             EmptyState(
-                                message = stringResource(R.string.feature_connections_ui_no_providers),
-                                title = stringResource(R.string.feature_connections_ui_no_providers_title),
+                                message = stringResource(R.string.feature_connections_ui_unavailable),
+                                title = stringResource(R.string.feature_connections_ui_empty_title),
                                 modifier = Modifier.fillMaxWidth()
                                     .padding(top = dims.layout.loadingTop),
                             )

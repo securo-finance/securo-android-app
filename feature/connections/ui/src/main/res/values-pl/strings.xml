@@ -34,8 +34,6 @@
     <string name="feature_connections_ui_no_browser">Żadna przeglądarka na tym telefonie nie może otworzyć strony</string>
     <string name="feature_connections_ui_renew_title">Odnów połączenie</string>
     <string name="feature_connections_ui_choose_provider">Jak chcesz się połączyć?</string>
-    <string name="feature_connections_ui_no_providers_title">Brak dostawców bankowych</string>
-    <string name="feature_connections_ui_no_providers">Ten serwer nie ma jeszcze skonfigurowanego dostawcy bankowego. Administrator może go dodać w konfiguracji serwera.</string>
     <string name="feature_connections_ui_flow_token">Wklej tutaj token konfiguracji</string>
     <string name="feature_connections_ui_flow_oauth">Wybierz bank, a potem zatwierdź w przeglądarce</string>
     <string name="feature_connections_ui_flow_web">Tylko z Securo w przeglądarce</string>
@@ -66,7 +64,6 @@
     <string name="feature_connections_ui_error_no_accounts">Bank nie udostępnił żadnego konta. Połącz ponownie i wybierz co najmniej jedno.</string>
     <string name="feature_connections_ui_error_token_used">Ten token konfiguracji został już użyty. Utwórz nowy i wklej go.</string>
     <string name="feature_connections_ui_error_session_expired">Sesja bankowa wygasła. Zacznij od nowa.</string>
-    <string name="feature_connections_ui_error_not_configured">Ten dostawca nie jest już skonfigurowany na serwerze.</string>
     <string name="feature_connections_ui_settings_title">Ustawienia połączenia</string>
     <string name="feature_connections_ui_settings_name">Nazwa</string>
     <string name="feature_connections_ui_settings_name_hint">Zostaw puste, aby użyć nazwy banku.</string>
@@ -91,4 +88,5 @@
     <string name="feature_connections_ui_settings_saved">Zaktualizowano %1$s</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">W wersji beta: połączenie kończy się w aplikacji webowej Securo, a nie w tej aplikacji, dlatego potrzebne jest logowanie w przeglądarce.</string>
+    <string name="feature_connections_ui_unavailable">Łączenie z bankiem nie jest jeszcze dostępne.</string>
 </resources>
