@@ -8,6 +8,7 @@ import com.android.tools.screenshot.PreviewTest
 import com.usesecuro.core.ui.preview.ScreenshotPreviews
 import com.usesecuro.core.ui.preview.ScreenshotSection
 import com.usesecuro.core.ui.preview.ScreenshotSectionBar
+import com.usesecuro.feature.accounts.ui.list.AccountsScreenEmptySample
 import com.usesecuro.feature.accounts.ui.list.AccountsScreenSample
 
 /**
@@ -22,5 +23,15 @@ import com.usesecuro.feature.accounts.ui.list.AccountsScreenSample
 fun Accounts() {
     ScreenshotSectionBar(ScreenshotSection.WEALTH) { contentModifier ->
         Box(contentModifier) { AccountsScreenSample() }
+    }
+}
+
+/** No accounts yet: "Connect a bank" and "Add account" side by side. */
+@PreviewTest
+@ScreenshotPreviews
+@Composable
+fun AccountsEmpty() {
+    ScreenshotSectionBar(ScreenshotSection.WEALTH) { contentModifier ->
+        Box(contentModifier) { AccountsScreenEmptySample() }
     }
 }

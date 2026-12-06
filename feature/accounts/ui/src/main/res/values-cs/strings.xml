@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Účty</string>
     <string name="feature_accounts_ui_add">Přidat účet</string>
+    <string name="feature_accounts_ui_connect_bank">Propojit banku</string>
     <string name="feature_accounts_ui_manual_accounts">Ruční účty</string>
     <string name="feature_accounts_ui_connected_accounts">Propojené účty</string>
     <string name="feature_accounts_ui_show_closed">Zobrazit zavřené účty (%1$d)</string>

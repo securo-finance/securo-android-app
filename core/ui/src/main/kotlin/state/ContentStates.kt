@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -32,6 +33,10 @@ import com.usesecuro.core.ui.R
  * [message], and an optional action ("Add budget"). Centered; the caller's [modifier] sets its
  * width and padding.
  *
+ * A [secondaryActionText] is a second way to fill the list that is just as valid ("Connect a bank"
+ * and "Add account"): both are outlined buttons of equal weight, side by side, stacking when they
+ * don't fit on one line.
+ *
  * [icon] is the section's own glyph (the one in the menu or bar that led here), drawn in the
  * workspace color on the same tint as the selected section's pill. Only for a list that has nothing
  * *yet*: "nothing matches" and errors stay text, and the green check stays for real end points.
@@ -44,6 +49,8 @@ fun EmptyState(
     actionText: String? = null,
     onAction: (() -> Unit)? = null,
     icon: Painter? = null,
+    secondaryActionText: String? = null,
+    onSecondaryAction: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
@@ -55,8 +62,17 @@ fun EmptyState(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        if (actionText != null && onAction != null) {
-            OutlinedButton(onClick = onAction) { Text(actionText) }
+        val actions = listOfNotNull(
+            onAction?.let { action -> actionText?.let { it to action } },
+            onSecondaryAction?.let { action -> secondaryActionText?.let { it to action } },
+        )
+        if (actions.isNotEmpty()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(dims.spacing.s, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+            ) {
+                actions.forEach { (text, onClick) -> OutlinedButton(onClick = onClick) { Text(text) } }
+            }
         }
     }
 }
@@ -107,6 +123,27 @@ private fun EmptyStatePreview() {
                 actionText = "Add budget",
                 onAction = {},
                 icon = painterResource(SecuroIcons.Budgets),
+                modifier = Modifier.padding(dims.spacing.l),
+            )
+        }
+    }
+}
+
+/** Two equal ways to fill the list. */
+@PreviewLightDark
+@Composable
+private fun EmptyStateTwoActionsPreview() {
+    val dims = MaterialTheme.dims
+    SecuroTheme {
+        Surface {
+            EmptyState(
+                message = "Add the accounts you want to track, like a checking account, a card or a wallet.",
+                title = "No accounts yet",
+                actionText = "Connect a bank",
+                onAction = {},
+                secondaryActionText = "Add account",
+                onSecondaryAction = {},
+                icon = painterResource(SecuroIcons.Accounts),
                 modifier = Modifier.padding(dims.spacing.l),
             )
         }
