@@ -102,7 +102,10 @@ internal fun BalanceCard(account: Account, loanSchedule: LoanSchedule?) {
         MoneyText(
             if (account.owesOnCard()) account.currentBalance.copy(amount = account.currentBalance.amount.negate()) else account.currentBalance,
             style = MaterialTheme.typography.displaySmall,
-            color = balanceColor(account)
+            color = balanceColor(account),
+            // A transaction saved, deleted or undone below changes it far from the finger: the roll
+            // draws the eye up to the balance it moved.
+            rollOnChange = true,
         )
         account.balanceInPrimaryCurrency?.let {
             MoneyText(

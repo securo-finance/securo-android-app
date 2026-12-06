@@ -377,7 +377,7 @@ private fun SummaryCard(p: BudgetsPresentation, pace: MonthPace?) {
                 itemVerticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus)
             ) {
-                MoneyText(p.totalSpent, style = MaterialTheme.typography.headlineMedium)
+                MoneyText(p.totalSpent, style = MaterialTheme.typography.headlineMedium, rollOnChange = true)
                 Text(
                     stringResource(
                         R.string.feature_budgets_ui_of_amount,
