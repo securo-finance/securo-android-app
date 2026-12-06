@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import com.usesecuro.core.designsystem.theme.MovingCell
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -98,9 +99,9 @@ internal fun UpcomingWide(uiState: RecurringUiState, actions: UpcomingActions) {
             ) {
                 // The headings pad themselves like the list's: drawn over the grid's side padding, they line
                 // up with the cards.
-                edgeToEdgeItem("list-header", side) { ListHeader(uiState.selectedDay, actions.onSelectDay) }
+                edgeToEdgeItem("list-header", side, moving = true) { ListHeader(uiState.selectedDay, actions.onSelectDay) }
                 if (upcoming.items.isEmpty()) {
-                    edgeToEdgeItem("empty", side) {
+                    edgeToEdgeItem("empty", side, moving = true) {
                         Text(
                             stringResource(
                                 if (uiState.selectedDay == null) {
@@ -120,9 +121,9 @@ internal fun UpcomingWide(uiState: RecurringUiState, actions: UpcomingActions) {
                     Triple("income", R.string.feature_recurring_ui_income, income),
                     Triple("bills", R.string.feature_recurring_ui_bills, bills),
                 ).filter { it.third.isNotEmpty() }.forEach { (key, title, rows) ->
-                    edgeToEdgeItem("$key-header", side) { FlowHeader(title, rows.size, income = key == "income") }
+                    edgeToEdgeItem("$key-header", side, moving = true) { FlowHeader(title, rows.size, income = key == "income") }
                     items(rows, key = { "${it.rule.id}-${it.date}" }) { occurrence ->
-                        OccurrenceTile(occurrence, onClick = { actions.onOpenRule(occurrence.rule.id) })
+                        MovingCell { OccurrenceTile(occurrence, onClick = { actions.onOpenRule(occurrence.rule.id) }) }
                     }
                 }
             }

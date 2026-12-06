@@ -55,6 +55,8 @@ import kotlinx.datetime.toJavaLocalDate
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.MovingItem
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.calendar.MonthBar
 import com.usesecuro.core.ui.calendar.MonthCalendar
 import com.usesecuro.core.ui.category.CategoryAvatar
@@ -205,11 +207,15 @@ private fun LazyListScope.dayListItems(
         if (wide) item(key = CalendarItem.LIST_LOADING.key) { ShimmerList(rows = CALENDAR_LIST_ROWS) }
         return
     }
+    // Tapping a day swaps the rows below the calendar: the rows that stay glide, new ones fade in
+    // (ListMotion), so the eye keeps its place instead of the whole list redrawing in one frame.
     item(key = CalendarItem.LIST_HEADER.key) {
-        ListHeader(
-            uiState.filters.day,
-            presentation.items.size
-        ) { day -> actions.onSelectDay(day) }
+        MovingItem {
+            ListHeader(
+                uiState.filters.day,
+                presentation.items.size
+            ) { day -> actions.onSelectDay(day) }
+        }
     }
     if (presentation.items.isEmpty()) {
         item(key = CalendarItem.EMPTY.key) {
@@ -218,7 +224,7 @@ private fun LazyListScope.dayListItems(
                 stringResource(R.string.feature_dashboard_ui_calendar_empty),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.contentWidth().padding(
+                modifier = listItemMotion().contentWidth().padding(
                     horizontal = dims.spacing.l,
                     vertical = dims.spacing.xl
                 ),
@@ -235,7 +241,8 @@ private fun LazyListScope.dayListItems(
             SectionHeader(
                 title,
                 rows.size,
-                income = header == CalendarItem.INCOME_HEADER
+                income = header == CalendarItem.INCOME_HEADER,
+                modifier = listItemMotion(),
             )
         }
         items(rows, key = { it.id }) { transaction ->
@@ -253,6 +260,7 @@ private fun LazyListScope.dayListItems(
                 color = category?.color,
                 selected = transaction.id in selected,
                 onLongClick = toggle?.let { { it(transaction) } },
+                modifier = listItemMotion(),
             )
         }
     }
@@ -263,7 +271,7 @@ private fun LazyListScope.dayListItems(
                 stringResource(R.string.feature_dashboard_ui_calendar_transfers_hidden),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.contentWidth()
+                modifier = listItemMotion().contentWidth()
                     .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
             )
         }
