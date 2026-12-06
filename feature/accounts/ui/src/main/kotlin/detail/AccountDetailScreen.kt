@@ -187,7 +187,12 @@ internal fun AccountDetailScreen(
                     uiState.summary,
                     onRetry = { onAction(AccountDetailAction.RetryServerData) })
                 if (account.creditCard != null) BillsCard(uiState.bills)
-                LatestTransactionsCard(uiState.latestTransactions, onOpenTransaction)
+                // A connected bank fills its own history; a hand-made account gets the import.
+                LatestTransactionsCard(
+                    uiState.latestTransactions,
+                    onOpenTransaction,
+                    onImport = onImportStatement.takeIf { canImport && !account.isBankConnected },
+                )
                 if (LocalWorkspaceAccess.current.canWrite) Actions(
                     account = account,
                     enabled = !uiState.isWorking,
