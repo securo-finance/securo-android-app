@@ -137,4 +137,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">O saldo da app já corresponde. Nada foi registado.</string>
     <string name="feature_accounts_ui_latest_transactions">Últimas transações</string>
     <string name="feature_accounts_ui_latest_transactions_empty">Nenhuma transação desta conta guardada neste dispositivo.</string>
+    <string name="feature_accounts_ui_synced_ago">Sincronizada %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Ainda não sincronizada</string>
+    <string name="feature_accounts_ui_reconnect">Voltar a ligar</string>
+    <string name="feature_accounts_ui_reconnect_needed">Volte a ligar para continuar a sincronizar</string>
 </resources>

@@ -139,4 +139,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">Залишок у застосунку вже збігається. Нічого не записано.</string>
     <string name="feature_accounts_ui_latest_transactions">Останні операції</string>
     <string name="feature_accounts_ui_latest_transactions_empty">На цьому пристрої немає збережених операцій за цим рахунком.</string>
+    <string name="feature_accounts_ui_synced_ago">Синхронізовано %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Ще не синхронізовано</string>
+    <string name="feature_accounts_ui_reconnect">Перепідключити</string>
+    <string name="feature_accounts_ui_reconnect_needed">Перепідключіть, щоб синхронізація тривала</string>
 </resources>

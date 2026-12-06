@@ -55,6 +55,7 @@ internal fun AccountsGrid(
     onOpenAccount: (String) -> Unit,
     bottom: Dp,
     header: (@Composable () -> Unit)? = null,
+    onOpenConnections: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     val gridState = rememberLazyGridState()
@@ -72,11 +73,16 @@ internal fun AccountsGrid(
         }
         header?.let { content -> item(key = "header", span = FullLineSpan) { MovingCell { content() } } }
         uiState.sections.forEach { section ->
-            heading(section.key()) {
-                when (section) {
-                    is AccountSection.Manual -> stringResource(R.string.feature_accounts_ui_manual_accounts)
-                    is AccountSection.Institution ->
-                        section.name ?: stringResource(R.string.feature_accounts_ui_connected_accounts)
+            when (section) {
+                is AccountSection.Manual -> heading(section.key()) { stringResource(R.string.feature_accounts_ui_manual_accounts) }
+                is AccountSection.Institution -> item(key = section.key(), span = FullLineSpan) {
+                    InstitutionHeading(
+                        title = section.name ?: stringResource(R.string.feature_accounts_ui_connected_accounts),
+                        health = section.health,
+                        onOpenConnections = onOpenConnections,
+                        modifier = listItemMotion().fillMaxWidth().padding(top = MaterialTheme.dims.spacing.m),
+                        buttonAtEnd = false,
+                    )
                 }
             }
             items(section.rows, key = { it.account.id }) { row -> AccountTile(row, onOpenAccount, listItemMotion()) }

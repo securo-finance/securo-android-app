@@ -139,4 +139,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">Остаток в приложении уже совпадает. Ничего не записано.</string>
     <string name="feature_accounts_ui_latest_transactions">Последние операции</string>
     <string name="feature_accounts_ui_latest_transactions_empty">На этом устройстве нет сохранённых операций по этому счёту.</string>
+    <string name="feature_accounts_ui_synced_ago">Синхронизировано %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Ещё не синхронизировано</string>
+    <string name="feature_accounts_ui_reconnect">Переподключить</string>
+    <string name="feature_accounts_ui_reconnect_needed">Переподключите, чтобы синхронизация продолжилась</string>
 </resources>

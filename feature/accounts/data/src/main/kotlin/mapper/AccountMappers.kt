@@ -198,6 +198,7 @@ fun AccountEntity.toModel(primaryCurrency: String?): Account {
         institutionLogoUrl = institutionLogoUrl,
         maskedNumber = maskedNumber,
         isBankConnected = connectionId != null,
+        connectionId = connectionId,
         isClosed = isClosed,
         creditCard = if (type == AccountType.CREDIT_CARD) {
             CreditCardDetails(
