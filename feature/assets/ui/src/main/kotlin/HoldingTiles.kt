@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.ui.transition.containerTransformSource
+import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -184,7 +186,8 @@ private fun HoldingTile(
 ) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
-    TileCard {
+    // The asset's detail grows out of this tile.
+    TileCard(containerTransformSource(ContainerTransform.asset(asset.id))) {
         Column(
             Modifier
                 .fillMaxWidth()
