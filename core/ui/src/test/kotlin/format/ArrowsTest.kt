@@ -28,6 +28,18 @@ class ArrowsTest {
     }
 
     @Test
+    fun aSplitAndAnAddressChangeReadAsAChange() {
+        assertEquals("1 to 100", speakArrows("1 → 100", "to"))
+        assertEquals("Endereço a@x.com para b@x.com · Pendente", speakArrows("Endereço a@x.com → b@x.com · Pendente", "para"))
+    }
+
+    @Test
+    fun aTradeWithoutAnArrowIsUnchanged() {
+        val text = "10 × $150.00"
+        assertSame(text, speakArrows(text, "to"))
+    }
+
+    @Test
     fun textWithoutArrowsIsUnchanged() {
         val text = "Groceries · Checking"
         assertSame(text, speakArrows(text, "to"))
