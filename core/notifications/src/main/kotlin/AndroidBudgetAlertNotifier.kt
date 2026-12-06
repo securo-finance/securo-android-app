@@ -54,13 +54,17 @@ internal class AndroidBudgetAlertNotifier @Inject constructor(
             noAmounts
         }
         val open = openBudgets()
+        // Tints the Securo mark and the app name in the shade, as everywhere the brand appears.
+        val accent = ContextCompat.getColor(context, R.color.core_notifications_accent)
         // The lock screen says only that there is a budget alert: no category, percentage or amount.
         val public = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_budget)
+            .setSmallIcon(R.drawable.ic_stat_securo)
+            .setColor(accent)
             .setContentTitle(context.getString(R.string.core_notifications_budget_channel))
             .build()
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_budget)
+            .setSmallIcon(R.drawable.ic_stat_securo)
+            .setColor(accent)
             .setContentTitle(title)
             .setContentText(text)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)

@@ -44,14 +44,18 @@ internal class AndroidNotificationAnnouncer @Inject constructor(
         )
         val writer = NotificationTextWriter(context.resources, context.resources.configuration.locales[0], hideAmounts)
         val open = openList()
+        // Tints the Securo mark and the app name in the shade, as everywhere the brand appears.
+        val accent = ContextCompat.getColor(context, NotificationsR.color.core_notifications_accent)
         val public = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(NotificationsR.drawable.ic_stat_budget)
+            .setSmallIcon(NotificationsR.drawable.ic_stat_securo)
+            .setColor(accent)
             .setContentTitle(channelName)
             .build()
         for (notification in notifications) {
             val text = writer.write(notification.details)
             val posted = NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(NotificationsR.drawable.ic_stat_budget)
+                .setSmallIcon(NotificationsR.drawable.ic_stat_securo)
+                .setColor(accent)
                 .setContentTitle(text.title)
                 .apply { text.detail?.let { setContentText(it).setStyle(NotificationCompat.BigTextStyle().bigText(it)) } }
                 .setWhen(notification.notifiedAtEpochMillis)
