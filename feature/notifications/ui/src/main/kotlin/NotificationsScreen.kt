@@ -1,7 +1,7 @@
 package com.usesecuro.feature.notifications.ui
 
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.rounded.NotificationsNone
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import android.text.format.DateUtils
@@ -20,8 +20,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DoneAll
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.DoneAll
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -110,11 +110,11 @@ internal fun NotificationsScreen(
                 actions = {
                     if (uiState.hasUnread) {
                         IconButton(onClick = { onAction(NotificationsAction.MarkAllRead) }) {
-                            Icon(Icons.Outlined.DoneAll, contentDescription = stringResource(R.string.feature_notifications_ui_mark_all_read))
+                            Icon(Icons.Rounded.DoneAll, contentDescription = stringResource(R.string.feature_notifications_ui_mark_all_read))
                         }
                     }
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.feature_notifications_ui_settings_title))
+                        Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.feature_notifications_ui_settings_title))
                     }
                 },
             )
@@ -155,7 +155,7 @@ private fun NoNotifications(modifier: Modifier = Modifier) {
                 title = stringResource(R.string.feature_notifications_ui_empty_title),
                 message = stringResource(R.string.feature_notifications_ui_empty_body),
                 modifier = Modifier.contentWidth().padding(dims.spacing.xl).padding(top = if (expanded) 0.dp else dims.spacing.xxxl),
-                icon = rememberVectorPainter(Icons.Outlined.Notifications),
+                icon = rememberVectorPainter(Icons.Rounded.NotificationsNone),
             )
         }
     }

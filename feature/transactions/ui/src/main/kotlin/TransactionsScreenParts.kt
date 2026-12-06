@@ -51,7 +51,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -216,7 +216,7 @@ internal fun FilterBar(
             selected = filters.categoryId != null,
             onClick = { open = true },
             label = { Text(selectedName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) },
+            trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
         )
         if (open) {
             CategoryListScreen(
@@ -350,7 +350,7 @@ internal fun MenuChip(
         selected = selectedId != null,
         onClick = { open = true },
         label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) },
+        trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
     )
     if (open) {
         FilterSheet(

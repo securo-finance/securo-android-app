@@ -16,6 +16,7 @@ internal val DesignRuleTasks = listOf(
     "checkCommonComponents",
     "checkDpLiterals",
     "checkPreviews",
+    "checkIconFamily",
 )
 
 internal fun Project.registerDesignRuleChecks() {
@@ -25,6 +26,39 @@ internal fun Project.registerDesignRuleChecks() {
     registerCommonComponentsCheck()
     registerDpLiteralsCheck()
     registerPreviewsCheck()
+    registerIconFamilyCheck()
+}
+
+/** Material's glyph families other than Rounded, used directly or through an import. */
+private val OtherIconFamily = Regex(
+    """Icons\.(?:AutoMirrored\.)?(?:Default|Filled|Outlined|Sharp|TwoTone)\.\w+|""" +
+        """material\.icons\.(?:automirrored\.)?(?:filled|outlined|sharp|twotone)\.\w+""",
+)
+
+/**
+ * Design rule 7: one glyph family. Every Material icon is from the Rounded set (`Icons.Rounded`,
+ * `Icons.AutoMirrored.Rounded`), like the drawables in `SecuroIcons`; an outline is the Rounded
+ * set's own outline glyph (`NotificationsNone`, `DeleteOutline`). Fails on Default, Filled,
+ * Outlined, Sharp or TwoTone; `// icon-ok: why` allows one.
+ */
+private fun Project.registerIconFamilyCheck() {
+    tasks.register("checkIconFamily") {
+        group = "verification"
+        description = "Fails when a Material icon isn't from the Rounded family."
+        val sources = fileTree("src/main/kotlin") { include("**/*.kt") }
+        inputs.files(sources)
+        val root = rootDir
+        doLast {
+            val findings = sources.files.sorted().flatMap { file ->
+                file.readLines().withIndex()
+                    .filter { (_, line) -> "// icon-ok" !in line }
+                    .flatMap { (index, line) ->
+                        OtherIconFamily.findAll(line).map { "${file.relativeTo(root)}:${index + 1}  ${it.value}" }.toList()
+                    }
+            }
+            failWith("Use the Rounded icon family (Icons.Rounded / Icons.AutoMirrored.Rounded):", findings)
+        }
+    }
 }
 
 /** The prefix every string key of this module starts with: `:feature:accounts:ui` → `feature_accounts_ui_`. */

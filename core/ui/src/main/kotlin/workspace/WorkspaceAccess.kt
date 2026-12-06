@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.EventBusy
+import androidx.compose.material.icons.rounded.EventBusy
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalLocale
@@ -109,7 +109,7 @@ fun AccountClosingBanner(
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
         Icon(
-            Icons.Outlined.EventBusy,
+            Icons.Rounded.EventBusy,
             contentDescription = null,
             tint = warning,
             modifier = Modifier.size(dims.icon.medium),
