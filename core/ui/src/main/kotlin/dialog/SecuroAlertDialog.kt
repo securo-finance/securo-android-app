@@ -1,6 +1,7 @@
 package com.usesecuro.core.ui.dialog
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -16,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Done
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
@@ -57,7 +59,9 @@ import com.usesecuro.core.ui.R
  * - a confirmation: [title], [text], [confirmText] and a dismiss button ([dismissText], "Cancel" by
  *   default); [destructive] paints the confirm button and the mark in the error color (delete, overwrite);
  * - a notice: [dismissText] = `null` leaves only the confirm button ("OK"), full width;
- * - a small form or list: [content] replaces [text].
+ * - a small form or list: [content] replaces [text];
+ * - the end of a long job that worked (an import): [success] paints the mark in the income green,
+ *   and it settles in with a small bounce, the same mark as "All caught up".
  *
  * Tapping outside or Back calls [onDismiss]; so does the dismiss button unless [onDismissClick] is given.
  *
@@ -80,7 +84,12 @@ fun SecuroAlertDialog(
     confirmEnabled: Boolean = true,
     properties: DialogProperties = DialogProperties(),
     missing: List<String> = emptyList(),
-    icon: ImageVector? = if (destructive) Icons.Rounded.WarningAmber else null,
+    success: Boolean = false,
+    icon: ImageVector? = when {
+        destructive -> Icons.Rounded.WarningAmber
+        success -> Icons.Rounded.Done
+        else -> null
+    },
     content: (@Composable () -> Unit)? = null,
 ) {
     var tried by rememberSaveable { mutableStateOf(false) }
@@ -89,7 +98,7 @@ fun SecuroAlertDialog(
         // A window of its own: the text is capped like the main window's (CappedFontScale).
         CappedFontScale {
             DialogCard {
-                DialogHeader(title = title, icon = icon, destructive = destructive)
+                DialogHeader(title = title, icon = icon, tone = dialogTone(destructive, success))
                 val body: (@Composable () -> Unit)? = content ?: text?.let { value -> { DialogText(value) } }
                 if (body != null || showMissing) {
                     Column(
@@ -145,25 +154,40 @@ private fun DialogCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 /**
- * The title, under a mark in a tinted circle (the error color when the action destroys): stacked,
- * so a two-line title keeps the card's full width instead of wrapping beside the mark.
+ * The title, under a mark in a tinted circle (the error color when the action destroys, the income
+ * green when a long job worked): stacked, so a two-line title keeps the card's full width instead
+ * of wrapping beside the mark.
  */
 @Composable
-private fun DialogHeader(title: String, icon: ImageVector?, destructive: Boolean) {
+private fun DialogHeader(title: String, icon: ImageVector?, tone: DialogTone) {
     val dims = MaterialTheme.dims
     val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.l)) {
         if (icon != null) {
+            val (container, tint) = when (tone) {
+                DialogTone.DESTRUCTIVE -> colors.errorContainer to colors.error
+                DialogTone.SUCCESS -> SecuroTheme.extendedColors.income.let { it.copy(alpha = SUCCESS_TINT_ALPHA) to it }
+                DialogTone.NEUTRAL -> colors.primaryContainer to colors.primary
+            }
+            // A success lands: the mark grows in with a small bounce once, after the card has settled.
+            val scale = remember { Animatable(if (tone == DialogTone.SUCCESS) SUCCESS_START_SCALE else 1f) }
+            LaunchedEffect(Unit) {
+                if (tone == DialogTone.SUCCESS) scale.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow))
+            }
             Box(
                 modifier = Modifier
                     .size(dims.avatar.large)
-                    .background(if (destructive) colors.errorContainer else colors.primaryContainer, CircleShape),
+                    .graphicsLayer {
+                        scaleX = scale.value
+                        scaleY = scale.value
+                    }
+                    .background(container, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     icon,
                     contentDescription = null,
-                    tint = if (destructive) colors.error else colors.primary,
+                    tint = tint,
                     modifier = Modifier.size(dims.icon.regular),
                 )
             }
@@ -234,7 +258,21 @@ private fun DialogButtons(
     }
 }
 
+/** How the mark reads: a warning before something destroys, a check when a long job worked, or plain. */
+internal enum class DialogTone { NEUTRAL, DESTRUCTIVE, SUCCESS }
+
+/** Destroying wins: a dialog that both deletes and reports can't look like good news. */
+internal fun dialogTone(destructive: Boolean, success: Boolean): DialogTone = when {
+    destructive -> DialogTone.DESTRUCTIVE
+    success -> DialogTone.SUCCESS
+    else -> DialogTone.NEUTRAL
+}
+
 private const val ENTER_SCALE = 0.95f
+
+/** The success mark's tint and first size: the same as the transaction list's "All caught up". */
+private const val SUCCESS_TINT_ALPHA = 0.18f
+private const val SUCCESS_START_SCALE = 0.6f
 
 /** Material 3 standard spatial spring, fast: no overshoot. */
 private const val ENTER_DAMPING = 0.9f
@@ -266,6 +304,22 @@ private fun NoticeDialogPreview() {
             onConfirm = {},
             onDismiss = {},
             dismissText = null
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SuccessDialogPreview() {
+    SecuroTheme {
+        SecuroAlertDialog(
+            title = "Import finished",
+            text = "42 transactions imported\n3 skipped as duplicates",
+            confirmText = "Done",
+            onConfirm = {},
+            onDismiss = {},
+            dismissText = "View history",
+            success = true,
         )
     }
 }
