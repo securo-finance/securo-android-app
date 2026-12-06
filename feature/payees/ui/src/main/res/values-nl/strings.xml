@@ -62,7 +62,6 @@
     <string name="feature_payees_ui_top_category">Meest gebruikte categorie</string>
     <string name="feature_payees_ui_recent">Recente transacties</string>
     <string name="feature_payees_ui_needs_connection">Totalen en recente transacties hebben een verbinding met je server nodig.</string>
-    <string name="feature_payees_ui_loading">Laden…</string>
     <string name="feature_payees_ui_no_transactions">Nog geen transacties met deze begunstigde.</string>
     <string name="feature_payees_ui_notes">Notities</string>
     <string name="feature_payees_ui_new_title">Nieuwe begunstigde</string>

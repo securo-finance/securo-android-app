@@ -74,7 +74,6 @@
     <string name="feature_payees_ui_top_category">Самая частая категория</string>
     <string name="feature_payees_ui_recent">Последние операции</string>
     <string name="feature_payees_ui_needs_connection">Для итогов и последних операций нужно подключение к серверу.</string>
-    <string name="feature_payees_ui_loading">Загрузка…</string>
     <string name="feature_payees_ui_no_transactions">С этим получателем пока нет операций.</string>
     <string name="feature_payees_ui_notes">Заметки</string>
     <string name="feature_payees_ui_new_title">Новый получатель</string>

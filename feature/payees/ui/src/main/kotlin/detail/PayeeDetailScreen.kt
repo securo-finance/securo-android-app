@@ -12,8 +12,14 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
+import com.usesecuro.core.designsystem.theme.EffectsMotion
+import com.usesecuro.core.designsystem.theme.MovingItem
+import com.usesecuro.core.designsystem.theme.listItemMotion
+import com.usesecuro.feature.payees.repositoryapi.PayeeSummary
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -180,14 +186,21 @@ internal fun PayeeDetailScreen(
                 }
                 val recent = uiState.recent
                 when {
-                    recent == null -> item(key = PayeeDetailScreenItem.RECENT_NOTE.key) {
-                        Note(if (uiState.onlineFailed) R.string.feature_payees_ui_needs_connection else R.string.feature_payees_ui_loading)
+                    // While they load, rows shaped like the real ones; the real ones fade in over them.
+                    recent == null && !uiState.onlineFailed -> item(key = PayeeDetailScreenItem.RECENT_LOADING.key) {
+                        RecentSkeleton(listItemMotion())
                     }
 
-                    recent.isEmpty() -> item(key = PayeeDetailScreenItem.RECENT_EMPTY.key) { Note(R.string.feature_payees_ui_no_transactions) }
+                    recent == null -> item(key = PayeeDetailScreenItem.RECENT_NOTE.key) {
+                        MovingItem { Note(R.string.feature_payees_ui_needs_connection) }
+                    }
+
+                    recent.isEmpty() -> item(key = PayeeDetailScreenItem.RECENT_EMPTY.key) {
+                        MovingItem { Note(R.string.feature_payees_ui_no_transactions) }
+                    }
                     else -> items(recent, key = { it.id }) { transaction ->
                         val category = transaction.categoryId?.let(uiState.categories::get)
-                        TransactionRow(transaction, category?.icon, category?.color, category?.name)
+                        MovingItem { TransactionRow(transaction, category?.icon, category?.color, category?.name) }
                     }
                 }
             }
@@ -240,72 +253,89 @@ private fun Header(payee: Payee) {
 @Composable
 private fun Totals(uiState: PayeeDetailUiState) {
     val dims = MaterialTheme.dims
-    val summary = uiState.summary
+    val phase = when {
+        uiState.summary != null -> TotalsPhase.READY
+        uiState.onlineFailed -> TotalsPhase.OFFLINE
+        else -> TotalsPhase.LOADING
+    }
     SecuroCard(Modifier.contentWidth()) {
-        Column(
-            Modifier.padding(dims.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(dims.spacing.sPlus)
-        ) {
-            if (summary == null) {
-                Text(
-                    stringResource(if (uiState.onlineFailed) R.string.feature_payees_ui_needs_connection else R.string.feature_payees_ui_loading),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.l)) {
-                    Figure(R.string.feature_payees_ui_spent, Modifier.weight(1f)) {
-                        MoneyText(
-                            Money(summary.totalSpent, uiState.primaryCurrency),
-                            style = MaterialTheme.typography.titleLarge,
-                            // Colored only when there's something to show: a zero reads neutral.
-                            color = if (summary.totalSpent.signum() == 0) MaterialTheme.colorScheme.onSurface else SecuroTheme.extendedColors.expense
-                        )
-                    }
-                    Figure(R.string.feature_payees_ui_received, Modifier.weight(1f)) {
-                        MoneyText(
-                            Money(summary.totalReceived, uiState.primaryCurrency),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = if (summary.totalReceived.signum() == 0) MaterialTheme.colorScheme.onSurface else SecuroTheme.extendedColors.income
-                        )
-                    }
-                }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                Line(
-                    R.string.feature_payees_ui_transactions,
-                    pluralStringResource(
-                        R.plurals.feature_payees_ui_transactions_count,
-                        summary.transactionCount,
-                        summary.transactionCount
+        // The figures take their skeleton's place with a fade: same card, same size, nothing jumps.
+        Crossfade(phase, animationSpec = EffectsMotion.fade, label = "payeeTotals") { shown ->
+            Column(
+                Modifier.padding(dims.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(dims.spacing.sPlus)
+            ) {
+                val summary = uiState.summary
+                when {
+                    shown == TotalsPhase.READY && summary != null -> SummaryLines(summary, uiState)
+                    shown == TotalsPhase.OFFLINE -> Text(
+                        stringResource(R.string.feature_payees_ui_needs_connection),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                )
-                summary.lastTransactionDate?.let {
-                    Line(
-                        R.string.feature_payees_ui_last,
-                        formatDate(it)
-                    )
-                }
-                summary.mostCommonCategoryName?.let { name ->
-                    val category = summary.mostCommonCategoryId?.let(uiState.categories::get)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
-                    ) {
-                        Text(
-                            stringResource(R.string.feature_payees_ui_top_category),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f)
-                        )
-                        CategoryAvatar(
-                            category?.icon,
-                            category?.color ?: "#6B7280",
-                            size = dims.avatar.tiny
-                        )
-                        Text(name, style = MaterialTheme.typography.bodyMedium)
-                    }
+                    else -> TotalsSkeleton()
                 }
             }
+        }
+    }
+}
+
+/** What the totals card shows: its skeleton, a note that it needs the server, or the figures. */
+private enum class TotalsPhase { LOADING, OFFLINE, READY }
+
+@Composable
+private fun ColumnScope.SummaryLines(summary: PayeeSummary, uiState: PayeeDetailUiState) {
+    val dims = MaterialTheme.dims
+    Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.l)) {
+        Figure(R.string.feature_payees_ui_spent, Modifier.weight(1f)) {
+            MoneyText(
+                Money(summary.totalSpent, uiState.primaryCurrency),
+                style = MaterialTheme.typography.titleLarge,
+                // Colored only when there's something to show: a zero reads neutral.
+                color = if (summary.totalSpent.signum() == 0) MaterialTheme.colorScheme.onSurface else SecuroTheme.extendedColors.expense
+            )
+        }
+        Figure(R.string.feature_payees_ui_received, Modifier.weight(1f)) {
+            MoneyText(
+                Money(summary.totalReceived, uiState.primaryCurrency),
+                style = MaterialTheme.typography.titleLarge,
+                color = if (summary.totalReceived.signum() == 0) MaterialTheme.colorScheme.onSurface else SecuroTheme.extendedColors.income
+            )
+        }
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+    Line(
+        R.string.feature_payees_ui_transactions,
+        pluralStringResource(
+            R.plurals.feature_payees_ui_transactions_count,
+            summary.transactionCount,
+            summary.transactionCount
+        )
+    )
+    summary.lastTransactionDate?.let {
+        Line(
+            R.string.feature_payees_ui_last,
+            formatDate(it)
+        )
+    }
+    summary.mostCommonCategoryName?.let { name ->
+        val category = summary.mostCommonCategoryId?.let(uiState.categories::get)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
+        ) {
+            Text(
+                stringResource(R.string.feature_payees_ui_top_category),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            CategoryAvatar(
+                category?.icon,
+                category?.color ?: "#6B7280",
+                size = dims.avatar.tiny
+            )
+            Text(name, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -414,6 +444,7 @@ private enum class PayeeDetailScreenItem(val key: String) {
     HEADER("header"),
     TOTALS("totals"),
     NOTES("notes"),
+    RECENT_LOADING("recent-loading"),
     RECENT_TITLE("recent-title"),
     RECENT_NOTE("recent-note"),
     RECENT_EMPTY("recent-empty"),

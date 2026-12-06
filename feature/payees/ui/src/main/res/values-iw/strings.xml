@@ -68,7 +68,6 @@
     <string name="feature_payees_ui_top_category">הקטגוריה הנפוצה ביותר</string>
     <string name="feature_payees_ui_recent">תנועות אחרונות</string>
     <string name="feature_payees_ui_needs_connection">סיכומים ותנועות אחרונות דורשים חיבור לשרת.</string>
-    <string name="feature_payees_ui_loading">טוען…</string>
     <string name="feature_payees_ui_no_transactions">אין עדיין תנועות עם המוטב הזה.</string>
     <string name="feature_payees_ui_notes">הערות</string>
     <string name="feature_payees_ui_new_title">מוטב חדש</string>

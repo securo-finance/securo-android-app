@@ -74,7 +74,6 @@
     <string name="feature_payees_ui_top_category">Najczęstsza kategoria</string>
     <string name="feature_payees_ui_recent">Ostatnie transakcje</string>
     <string name="feature_payees_ui_needs_connection">Sumy i ostatnie transakcje wymagają połączenia z serwerem.</string>
-    <string name="feature_payees_ui_loading">Wczytywanie…</string>
     <string name="feature_payees_ui_no_transactions">Brak transakcji z tym odbiorcą.</string>
     <string name="feature_payees_ui_notes">Notatki</string>
     <string name="feature_payees_ui_new_title">Nowy odbiorca</string>

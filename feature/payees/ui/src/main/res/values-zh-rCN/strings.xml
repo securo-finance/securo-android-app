@@ -56,7 +56,6 @@
     <string name="feature_payees_ui_top_category">最常用分类</string>
     <string name="feature_payees_ui_recent">近期交易</string>
     <string name="feature_payees_ui_needs_connection">合计和近期交易需要连接到你的服务器。</string>
-    <string name="feature_payees_ui_loading">加载中…</string>
     <string name="feature_payees_ui_no_transactions">尚无与此交易对象的交易。</string>
     <string name="feature_payees_ui_notes">备注</string>
     <string name="feature_payees_ui_new_title">新建交易对象</string>
