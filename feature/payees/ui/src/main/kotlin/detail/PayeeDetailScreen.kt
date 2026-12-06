@@ -1,5 +1,7 @@
 package com.usesecuro.feature.payees.ui.detail
 
+import com.usesecuro.feature.payees.ui.FavoriteStarButton
+
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.designsystem.component.SecuroCard
@@ -10,7 +12,6 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
-import com.usesecuro.core.designsystem.theme.FavoriteStar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,8 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -131,13 +130,11 @@ internal fun PayeeDetailScreen(
                 onBack = onBack,
                 actions = {
                     if (payee != null && LocalWorkspaceAccess.current.canWrite) {
-                        IconButton(onClick = onToggleFavorite, enabled = !uiState.isWorking) {
-                            Icon(
-                                if (payee.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                                contentDescription = stringResource(if (payee.isFavorite) R.string.feature_payees_ui_unfavorite else R.string.feature_payees_ui_favorite),
-                                tint = if (payee.isFavorite) FavoriteStar else MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                        FavoriteStarButton(
+                            isFavorite = payee.isFavorite,
+                            onToggle = onToggleFavorite,
+                            enabled = !uiState.isWorking,
+                        )
                         IconButton(onClick = onEdit) {
                             Icon(
                                 Icons.Rounded.Edit,
