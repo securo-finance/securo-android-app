@@ -31,6 +31,7 @@ import androidx.compose.ui.util.lerp
 import com.usesecuro.core.designsystem.R as DesignR
 import com.usesecuro.core.designsystem.theme.ConfirmMotion
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.topbar.SECURO_MARK_ASPECT
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 
@@ -142,8 +143,8 @@ fun SecuroRefreshIndicator(
     }
 }
 
-/** The mark's width ÷ height (the logo drawable's viewport, 58 × 44). */
-private const val MARK_ASPECT = 58f / 44f
+/** The mark's width ÷ height. */
+private const val MARK_ASPECT = SECURO_MARK_ASPECT
 
 /** How small and faint the mark starts as the pull begins. */
 private const val MARK_MIN_SCALE = 0.5f
