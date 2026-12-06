@@ -1,8 +1,6 @@
 package com.usesecuro.core.ui.progress
 
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -34,7 +32,8 @@ fun limitColor(fraction: Float): Color = when {
 /**
  * Spending against a limit (the spec's `ScProgressBar` for budgets). The solid part is what was
  * spent, colored by [limitColor]; the lighter part ahead of it is what is still expected
- * ([projectedFraction]). Both animate, read only while drawing.
+ * ([projectedFraction]). Both grow from empty the first time the bar shows and animate to new
+ * values ([rememberFirstShowFill]), read only while drawing.
  *
  * [paceFraction] draws a thin tick across the bar where spending would be today at an even pace
  * through the month (the web's spending-pace mark): a fill past the tick is ahead of pace.
@@ -51,16 +50,8 @@ fun LimitProgressBar(
     val paceColor = MaterialTheme.colorScheme.onSurface.copy(alpha = PACE_MARK_ALPHA)
     val color = limitColor(fraction)
     val projectedColor = limitColor(projectedFraction ?: fraction).copy(alpha = 0.35f)
-    val spent by animateFloatAsState(
-        fraction.coerceIn(0f, 1f),
-        tween(ANIMATION_MILLIS),
-        label = "spent"
-    )
-    val projected by animateFloatAsState(
-        (projectedFraction ?: 0f).coerceIn(0f, 1f),
-        tween(ANIMATION_MILLIS),
-        label = "projected"
-    )
+    val spent by rememberFirstShowFill(fraction.coerceIn(0f, 1f))
+    val projected by rememberFirstShowFill((projectedFraction ?: 0f).coerceIn(0f, 1f))
     Spacer(
         modifier = modifier.drawBehind {
             val radius = CornerRadius(size.height / 2f, size.height / 2f)
@@ -93,8 +84,6 @@ fun LimitProgressBar(
         },
     )
 }
-
-private const val ANIMATION_MILLIS = 600
 
 /** The pace tick is a quiet guide, not a value, so it is softer than the content color. */
 private const val PACE_MARK_ALPHA = 0.6f
