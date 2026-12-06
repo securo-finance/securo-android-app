@@ -112,8 +112,12 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     )
 
     init {
+        // Server currencies (picker under "More details", hidden while empty) never hold the form back.
         viewModelScope.launch {
-            // Independent loads run side by side; the form shows once they're in.
+            authRepository.supportedCurrencies().let { list -> _uiState.update { it.copy(currencies = list) } }
+        }
+        viewModelScope.launch {
+            // Independent loads run side by side (all on the device); the form shows once they're in.
             val accounts = async { accountsRepository.observeAccounts().first() }
             val categories = async { categoriesRepository.observeCategories().first() }
             val groups = async {
@@ -130,7 +134,6 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
                 if (duplicateOf != null) groupsRepository.observeGroups().first() else emptyList()
             }
             val primary = async { accountsRepository.primaryCurrency.first()?.value }
-            val currencies = async { authRepository.supportedCurrencies() }
             val payees = async {
                 payeesRepository.observePayees().first()
                     .map { PayeeOption(it.id, it.name, it.isFavorite) }
@@ -183,7 +186,6 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
                     linkedRule = linkedRule,
                     feeOf = feeOf,
                     otherSideId = otherSideId,
-                    currencies = currencies.await(),
                     primaryCurrency = primary.await(),
                     // Like Securo 0.16.5, a new transaction has no account until the user picks one,
                     // unless the form was opened from an account.
