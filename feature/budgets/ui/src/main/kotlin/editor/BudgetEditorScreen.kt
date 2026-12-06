@@ -37,6 +37,11 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import androidx.compose.material3.Text
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -248,8 +253,13 @@ private fun EditorContent(
             )
         }
 
-        val spent = uiState.spent
-        if (spent != null) {
+        // Appears when a category is picked (it slides in instead of pushing the form down at once).
+        AnimatedVisibility(
+            visible = uiState.spent != null,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            val spent = uiState.spent ?: return@AnimatedVisibility
             val previous = uiState.previousMonthSpent
             Text(
                 if (previous != null && previous.amount.signum() > 0) {

@@ -284,6 +284,27 @@ class BudgetsUiTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
+    fun pickingACategoryShowsWhatItAlreadySpent() = runTest {
+        categories.categories.value = listOf(category("rent"), category("fun"))
+        val rent = line("rent", budget = null, spent = "1500")
+            .copy(previousMonthSpent = Money(BigDecimal("1400"), CurrencyCode("BRL")))
+        repository.months.value = mapOf(september to month(rent))
+        val viewModel = editor()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.spent)
+
+        viewModel.onCategorySelected("rent")
+        assertEquals(BigDecimal("1500.00"), viewModel.uiState.value.spent!!.amount)
+        assertEquals(BigDecimal("1400"), viewModel.uiState.value.previousMonthSpent!!.amount)
+
+        // Nothing spent in it this month: no figure left over from the category picked before.
+        viewModel.onCategorySelected("fun")
+        assertNull(viewModel.uiState.value.spent)
+        assertNull(viewModel.uiState.value.previousMonthSpent)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
     fun recurringBudgetFromAnEarlierMonthOffersEveryScope() = runTest {
         val recurring =
             budget(id = "r1", amount = "500", month = LocalDate(2026, 7, 1), isRecurring = true)
