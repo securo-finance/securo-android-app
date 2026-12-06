@@ -104,3 +104,20 @@ private fun ShimmerListOrTilesPreview() {
         Surface { ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO) }
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun ShimmerTextLinePreview() {
+    SecuroTheme {
+        Surface {
+            val dims = MaterialTheme.dims
+            ShimmerContainer(Modifier.padding(dims.spacing.l)) {
+                Column {
+                    ShimmerTextLine(dims.skeleton.titleWidth, MaterialTheme.typography.labelMedium)
+                    ShimmerTextLine(dims.skeleton.shortLineWidth, MaterialTheme.typography.titleLarge)
+                    ShimmerTextLine(dims.skeleton.lineWidth, MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}

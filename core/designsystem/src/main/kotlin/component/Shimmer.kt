@@ -59,6 +59,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import com.usesecuro.core.designsystem.R
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 
@@ -250,6 +252,25 @@ fun ShimmerBlock(
     Box(modifier.background(shimmerTheme().backgroundColor, shape))
 }
 
+/**
+ * A line of text in [style], drawn inside a [ShimmerContainer]: as tall as the real line, with a bar
+ * the size of its letters, so a skeleton built from these keeps the height of the text it stands for.
+ */
+@Composable
+fun ShimmerTextLine(
+    width: Dp,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    alignment: Alignment = Alignment.CenterStart,
+) {
+    val density = LocalDensity.current
+    val line = with(density) { style.lineHeight.toDp() }
+    val bar = with(density) { style.fontSize.toDp() } * LETTER_HEIGHT
+    Box(modifier.width(width).height(line), contentAlignment = alignment) {
+        ShimmerBlock(Modifier.fillMaxWidth().height(bar))
+    }
+}
+
 /** Rows like a list of transactions or accounts: an avatar, two lines of text and an amount. */
 @Composable
 fun ShimmerList(modifier: Modifier = Modifier, rows: Int = 8) {
@@ -368,6 +389,9 @@ private const val BAND_LEAD = 2
 private const val BAND_TRAVEL = 4
 
 /** Line widths in list skeletons, as fractions of the row. */
+/** A text bar's height against the font size: about the height of its letters, not the whole line. */
+private const val LETTER_HEIGHT = 0.7f
+
 private const val LONG_LINE = 0.7f
 private const val SHORT_LINE = 0.55f
 private const val CAPTION_LINE = 0.4f
