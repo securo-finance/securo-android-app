@@ -3,7 +3,6 @@
     <string name="feature_connections_ui_title">חיבורי בנק</string>
     <string name="feature_connections_ui_empty_title">אין בנקים מחוברים</string>
     <string name="feature_connections_ui_empty">חברו בנק, והחשבונות והתנועות שלו ייכנסו ל-Securo מעצמם.</string>
-    <string name="feature_connections_ui_connect">חיבור בנק</string>
     <string name="feature_connections_ui_open_web">פתיחת Securo בדפדפן</string>
     <string name="feature_connections_ui_status_active">פעיל</string>
     <string name="feature_connections_ui_status_error">דורש טיפול</string>
@@ -18,9 +17,6 @@
     </plurals>
     <string name="feature_connections_ui_sync">סנכרון עכשיו</string>
     <string name="feature_connections_ui_reconnect">חיבור מחדש</string>
-    <string name="feature_connections_ui_disconnect">ניתוק</string>
-    <string name="feature_connections_ui_disconnect_title">לנתק את %1$s?</string>
-    <string name="feature_connections_ui_disconnect_body">הסנכרון עם הבנק הזה ייפסק. החשבונות והתנועות שלו יישארו, ואפשר לחבר אותו שוב בהמשך. בשרתים בגרסה ישנה מ-Securo 0.20 הם יימחקו.</string>
     <string name="feature_connections_ui_synced">%1$s מעודכן</string>
     <plurals name="feature_connections_ui_synced_merged">
         <item quantity="one">%1$s מעודכן (%2$d תנועה הותאמה לתנועה שכבר הייתה לכם)</item>
@@ -28,32 +24,7 @@
         <item quantity="other">%1$s מעודכן (%2$d תנועות הותאמו לתנועות שכבר היו לכם)</item>
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s ביקש להמתין לפני הסנכרון הבא, ולכן לא נכנס שום דבר חדש</string>
-    <string name="feature_connections_ui_disconnected">%1$s נותק</string>
     <string name="feature_connections_ui_no_browser">אין בטלפון הזה דפדפן שיכול לפתוח את הדף</string>
-
-    <string name="feature_connections_ui_renew_title">חידוש החיבור</string>
-    <string name="feature_connections_ui_choose_provider">איך תרצו להתחבר?</string>
-    <string name="feature_connections_ui_no_providers_title">אין ספקי בנקים</string>
-    <string name="feature_connections_ui_no_providers">בשרת הזה עדיין לא הוגדר ספק בנקים. מנהל השרת יכול להוסיף ספק בהגדרות השרת.</string>
-    <string name="feature_connections_ui_flow_token">הדבקת אסימון הגדרה כאן</string>
-    <string name="feature_connections_ui_flow_oauth">בחירת הבנק ואישור בדפדפן</string>
-    <string name="feature_connections_ui_flow_web">רק דרך Securo בדפדפן</string>
-    <string name="feature_connections_ui_token_intro">%1$s נותן לכם אסימון הגדרה שמאפשר לשרת שלכם לקרוא את החשבונות. זו לא הסיסמה לבנק: האפליקציה מעבירה אותו לשרת פעם אחת ולא שומרת עותק.</string>
-    <string name="feature_connections_ui_token_renew_intro">הדביקו אסימון הגדרה חדש מ-%1$s כדי שהחיבור יחזור לעבוד.</string>
-    <string name="feature_connections_ui_token_get">קבלת אסימון הגדרה</string>
-    <string name="feature_connections_ui_token_label">אסימון הגדרה</string>
-    <string name="feature_connections_ui_sync_assets">גם השקעות</string>
-    <string name="feature_connections_ui_sync_assets_body">האחזקות בבנק הזה יופיעו גם בנכסים.</string>
-    <string name="feature_connections_ui_connect_button">חיבור</string>
-    <string name="feature_connections_ui_choose_country">איפה הבנק שלכם?</string>
-    <string name="feature_connections_ui_browser_note">הדף של הבנק ייפתח בדפדפן, ואחרי האישור הוא יעביר אתכם לאפליקציית האינטרנט של Securo כדי לסיים. ודאו שאתם מחוברים ל-Securo בדפדפן הזה, כשסביבת העבודה הזו פתוחה.</string>
-    <string name="feature_connections_ui_search_banks">חיפוש בנקים</string>
-    <string name="feature_connections_ui_no_banks">לא נמצא בנק מתאים</string>
-    <string name="feature_connections_ui_opening">פותחים את הבנק…</string>
-    <string name="feature_connections_ui_in_browser_title">סיום בדפדפן</string>
-    <string name="feature_connections_ui_in_browser_body">אשרו את הגישה ל-%1$s בדפדפן. כשדף האינטרנט של Securo יציין שהבנק מחובר, חזרו לכאן: הרשימה תתעדכן והחשבונות החדשים יורדו.</string>
-    <string name="feature_connections_ui_done">סיום</string>
-    <string name="feature_connections_ui_web_only">%1$s מתחבר דרך חלון משלו, שפועל רק בתוך אפליקציית האינטרנט של Securo. התחברו שם, והחשבונות יסונכרנו לטלפון הזה לאחר מכן.</string>
 
     <string name="feature_connections_ui_error_offline">אין חיבור לשרת. בדקו את החיבור ונסו שוב.</string>
     <string name="feature_connections_ui_error_certificate">הטלפון הזה לא סומך על האישור של השרת.</string>
@@ -63,32 +34,5 @@
     <string name="feature_connections_ui_error_not_found">החיבור הזה כבר לא קיים.</string>
     <string name="feature_connections_ui_error_rejected">השרת דחה את הבקשה.</string>
     <string name="feature_connections_ui_error_needs_reconnect">הבנק מבקש להתחבר שוב. הקישו על חיבור מחדש.</string>
-    <string name="feature_connections_ui_error_no_accounts">הבנק לא שיתף אף חשבון. התחברו שוב ובחרו לפחות חשבון אחד.</string>
-    <string name="feature_connections_ui_error_token_used">אסימון ההגדרה הזה כבר נוצל. צרו אסימון חדש והדביקו אותו.</string>
     <string name="feature_connections_ui_error_session_expired">פג תוקף ההפעלה מול הבנק. התחילו מחדש.</string>
-    <string name="feature_connections_ui_error_not_configured">הספק הזה כבר לא מוגדר בשרת.</string>
-    <string name="feature_connections_ui_settings_title">הגדרות החיבור</string>
-    <string name="feature_connections_ui_settings_name">שם</string>
-    <string name="feature_connections_ui_settings_name_hint">השאירו ריק כדי להשתמש בשם הבנק.</string>
-    <string name="feature_connections_ui_settings_payee">מקור המוטב</string>
-    <string name="feature_connections_ui_payee_auto">ההתאמה הטובה ביותר</string>
-    <string name="feature_connections_ui_payee_auto_hint">Securo בוחר את הפרט השימושי ביותר שהבנק שולח.</string>
-    <string name="feature_connections_ui_payee_merchant">חנות או בית עסק</string>
-    <string name="feature_connections_ui_payee_merchant_hint">שם החנות, כשהבנק מספק אותו.</string>
-    <string name="feature_connections_ui_payee_payment_data">פרטי התשלום</string>
-    <string name="feature_connections_ui_payee_payment_data_hint">מי ששלח או קיבל את הכסף, כפי שרשום בתשלום.</string>
-    <string name="feature_connections_ui_payee_description">טקסט התנועה</string>
-    <string name="feature_connections_ui_payee_description_hint">שורת הטקסט שמופיעה בדף החשבון.</string>
-    <string name="feature_connections_ui_payee_none">ללא מוטב</string>
-    <string name="feature_connections_ui_payee_none_hint">תנועות מיובאות ייכנסו בלי מוטב.</string>
-    <string name="feature_connections_ui_settings_pending">ייבוא תנועות ממתינות</string>
-    <string name="feature_connections_ui_settings_pending_body">כולל חיובים שהבנק עוד לא סגר.</string>
-    <string name="feature_connections_ui_settings_holdings">ייבוא השקעות</string>
-    <string name="feature_connections_ui_settings_holdings_body">הוספת האחזקות של החיבור הזה לנכסים.</string>
-    <string name="feature_connections_ui_settings_next_sync">השינויים יחולו מהסנכרון הבא של החיבור הזה; תנועות שכבר יובאו יישארו כפי שהן.</string>
-    <string name="feature_connections_ui_settings_save">שמירה</string>
-    <string name="feature_connections_ui_settings_saving">שומרים…</string>
-    <string name="feature_connections_ui_settings_saved">%1$s עודכן</string>
-    <string name="feature_connections_ui_beta">בטא</string>
-    <string name="feature_connections_ui_beta_note">בגרסת בטא: החיבור מסתיים באפליקציית האינטרנט של Securo ולא באפליקציה הזו, ולכן נדרשת כניסה בדפדפן.</string>
 </resources>

@@ -2,7 +2,6 @@
 <resources>
     <string name="feature_accounts_ui_title">Рахунки</string>
     <string name="feature_accounts_ui_add">Додати рахунок</string>
-    <string name="feature_accounts_ui_connect_bank">Підключити банк</string>
     <string name="feature_accounts_ui_manual_accounts">Ручні рахунки</string>
     <string name="feature_accounts_ui_connected_accounts">Підключені рахунки</string>
     <string name="feature_accounts_ui_show_closed">Показати закриті рахунки (%1$d)</string>

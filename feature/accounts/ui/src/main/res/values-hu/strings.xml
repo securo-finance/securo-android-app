@@ -2,7 +2,6 @@
 <resources>
     <string name="feature_accounts_ui_title">Számlák</string>
     <string name="feature_accounts_ui_add">Számla hozzáadása</string>
-    <string name="feature_accounts_ui_connect_bank">Bank összekapcsolása</string>
     <string name="feature_accounts_ui_manual_accounts">Kézi számlák</string>
     <string name="feature_accounts_ui_connected_accounts">Összekapcsolt számlák</string>
     <string name="feature_accounts_ui_show_closed">Lezárt számlák mutatása (%1$d)</string>
