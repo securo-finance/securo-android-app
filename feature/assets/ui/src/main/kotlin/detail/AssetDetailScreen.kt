@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui.detail
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.verticalScroll
@@ -238,7 +239,9 @@ internal fun AssetDetailScreen(
                                     // nothing isn't tappable (and grows nothing).
                                     onClick = if (canWrite && !asset.isSynced) {
                                         { onOpenTrade(trade.id) }
-                                    } else null
+                                    } else null,
+                                    // A trade added or deleted fades in and the others glide.
+                                    modifier = listItemMotion(),
                                 )
                             }
                         }
