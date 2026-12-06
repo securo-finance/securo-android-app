@@ -63,6 +63,7 @@ internal fun SummaryCard(
     modifier: Modifier = Modifier,
     incomeChange: Double? = null,
     expensesChange: Double? = null,
+    monthInProgress: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val colors = SecuroTheme.extendedColors
@@ -108,7 +109,7 @@ internal fun SummaryCard(
                     color = colors.income,
                     modifier = Modifier.weight(1f)
                 ) {
-                    ChangeNote(incomeChange, isGood = { it >= 0 })
+                    ChangeNote(incomeChange, monthInProgress, isGood = { it >= 0 })
                 }
                 Metric(
                     R.string.feature_dashboard_ui_expenses,
@@ -117,7 +118,7 @@ internal fun SummaryCard(
                     color = colors.expense,
                     modifier = Modifier.weight(1f)
                 ) {
-                    ChangeNote(expensesChange, isGood = { it <= 0 })
+                    ChangeNote(expensesChange, monthInProgress, isGood = { it <= 0 })
                 }
             }
             // Cash and investment accounts split the balance; shown only once the server sends them
@@ -296,9 +297,13 @@ private fun Metric(
     }
 }
 
-/** "-12% vs last month", green when it's good news, else red; or that last month had nothing. Percentages aren't masked. */
+/**
+ * "-12% vs last month", green when it's good news, else red; or that last month had nothing.
+ * While the month is [inProgress] the note stays muted: a few days set against a whole month
+ * always read as "spending is down", which isn't news yet. Percentages aren't masked.
+ */
 @Composable
-private fun ChangeNote(change: Double?, isGood: (Double) -> Boolean) {
+private fun ChangeNote(change: Double?, inProgress: Boolean, isGood: (Double) -> Boolean) {
     val locale = LocalLocale.current.platformLocale
     if (change != null) {
         Text(
@@ -307,7 +312,7 @@ private fun ChangeNote(change: Double?, isGood: (Double) -> Boolean) {
                 formatChange(change, locale)
             ),
             style = MaterialTheme.typography.bodySmall,
-            color = if (isGood(change)) SecuroTheme.extendedColors.income else SecuroTheme.extendedColors.expense,
+            color = changeColor(changeTone(change, inProgress, isGood)),
         )
     } else {
         Text(
@@ -316,6 +321,21 @@ private fun ChangeNote(change: Double?, isGood: (Double) -> Boolean) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
+}
+
+/** Good or bad only once the month is over; until then the change is just told. */
+internal fun changeTone(change: Double, inProgress: Boolean, isGood: (Double) -> Boolean): Tone = when {
+    inProgress -> Tone.NEUTRAL
+    isGood(change) -> Tone.GOOD
+    else -> Tone.BAD
+}
+
+@Composable
+@ReadOnlyComposable
+private fun changeColor(tone: Tone): Color = when (tone) {
+    Tone.GOOD -> SecuroTheme.extendedColors.income
+    Tone.BAD -> SecuroTheme.extendedColors.expense
+    Tone.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
 }
 
 /** An amount inside a sentence: masked like [MoneyText] while amounts are hidden. */
