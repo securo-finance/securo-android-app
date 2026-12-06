@@ -84,6 +84,13 @@ android {
     }
 }
 
+aboutLibraries {
+    collect {
+        // Software bundled without a Gradle artifact (the Geist font) is listed from here.
+        configPath = rootProject.file("config/aboutlibraries")
+    }
+}
+
 @Suppress("UNCHECKED_CAST")
 val securoFeatures = gradle.extra["securo.features"] as List<String>
 
