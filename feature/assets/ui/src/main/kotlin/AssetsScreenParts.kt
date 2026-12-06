@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.designsystem.theme.MovingItem
 import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.compose.ui.res.painterResource
@@ -99,14 +100,17 @@ internal fun LazyListScope.assetRows(
     onLongClick: ((Asset) -> Unit)? = null,
 ) {
     items(assets, key = { it.id }) { asset ->
-        AssetRow(
-            asset,
-            shares[asset.id],
-            onClick = { onNavigate(AssetDetailKey(asset.id)) },
-            onDiscard = { onDiscard(asset.id) },
-            today = today,
-            onLongClick = onLongClick?.let { { it(asset) } },
-        )
+        // Rows glide when a wallet folds, sold or archived holdings show, or a holding leaves.
+        MovingItem {
+            AssetRow(
+                asset,
+                shares[asset.id],
+                onClick = { onNavigate(AssetDetailKey(asset.id)) },
+                onDiscard = { onDiscard(asset.id) },
+                today = today,
+                onLongClick = onLongClick?.let { { it(asset) } },
+            )
+        }
     }
 }
 

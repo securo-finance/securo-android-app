@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui.matching
 
+import com.usesecuro.core.designsystem.theme.MovingItem
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -112,16 +113,19 @@ internal fun QueuePane(
                     )
                 }
 
+                // An answered suggestion leaves and the rest glide up into its place.
                 else -> items(suggestions, key = { it.id }) { suggestion ->
-                    SuggestionCard(
-                        suggestion = suggestion,
-                        names = names,
-                        expanded = open == suggestion.id,
-                        answering = suggestion.id in uiState.answering,
-                        onToggle = { open = if (open == suggestion.id) null else suggestion.id },
-                        onAccept = { onAccept(suggestion.id) },
-                        onDecline = { onDecline(suggestion.id) },
-                    )
+                    MovingItem {
+                        SuggestionCard(
+                            suggestion = suggestion,
+                            names = names,
+                            expanded = open == suggestion.id,
+                            answering = suggestion.id in uiState.answering,
+                            onToggle = { open = if (open == suggestion.id) null else suggestion.id },
+                            onAccept = { onAccept(suggestion.id) },
+                            onDecline = { onDecline(suggestion.id) },
+                        )
+                    }
                 }
             }
         }
