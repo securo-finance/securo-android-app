@@ -1,5 +1,7 @@
 package com.usesecuro.feature.accounts.ui.detail
 
+import androidx.compose.animation.Crossfade
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.designsystem.component.SecuroCard
@@ -255,35 +257,15 @@ private fun CreditCardCard(card: CreditCardDetails) {
 @Composable
 private fun SummaryCard(summary: Remote<AccountSummary>, onRetry: () -> Unit) {
     DetailCard(title = stringResource(R.string.feature_accounts_ui_this_month)) {
-        when (summary) {
-            Remote.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            is Remote.Failed -> RemoteError(summary.error, onRetry)
-            is Remote.Loaded -> {
-                Fact(
-                    R.string.feature_accounts_ui_income,
-                    summary.value.income,
-                    SecuroTheme.extendedColors.income
-                )
-                Fact(
-                    R.string.feature_accounts_ui_expenses,
-                    summary.value.expenses,
-                    SecuroTheme.extendedColors.expense
-                )
-                // Securo's expected figures add pending and future-dated rows to the actual ones;
-                // equal to them, they would only repeat the lines above.
-                val s = summary.value
-                if (s.projectedIncome.amount.compareTo(s.income.amount) != 0 || s.projectedExpenses.amount.compareTo(
-                        s.expenses.amount
-                    ) != 0
-                ) {
-                    Fact(
-                        R.string.feature_accounts_ui_projected_income,
-                        summary.value.projectedIncome
-                    )
-                    Fact(
-                        R.string.feature_accounts_ui_projected_expenses,
-                        summary.value.projectedExpenses
-                    )
+        // The figures take their skeleton's place with a fade: same card, same lines, nothing jumps.
+        Crossfade(
+            summary.phase(), animationSpec = EffectsMotion.fade, label = "accountSummary") { shown ->
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
+                when (shown) {
+                    RemotePhase.LOADING -> SummarySkeleton()
+                    // The leaving copy of a phase reads the current value; it renders nothing then.
+                    RemotePhase.FAILED -> (summary as? Remote.Failed)?.let { RemoteError(it.error, onRetry) }
+                    RemotePhase.LOADED -> (summary as? Remote.Loaded)?.let { SummaryLines(it.value) }
                 }
             }
         }
@@ -291,34 +273,62 @@ private fun SummaryCard(summary: Remote<AccountSummary>, onRetry: () -> Unit) {
 }
 
 @Composable
+private fun ColumnScope.SummaryLines(s: AccountSummary) {
+    Fact(R.string.feature_accounts_ui_income, s.income, SecuroTheme.extendedColors.income)
+    Fact(R.string.feature_accounts_ui_expenses, s.expenses, SecuroTheme.extendedColors.expense)
+    // Securo's expected figures add pending and future-dated rows to the actual ones;
+    // equal to them, they would only repeat the lines above.
+    if (s.projectedIncome.amount.compareTo(s.income.amount) != 0 ||
+        s.projectedExpenses.amount.compareTo(s.expenses.amount) != 0
+    ) {
+        Fact(R.string.feature_accounts_ui_projected_income, s.projectedIncome)
+        Fact(R.string.feature_accounts_ui_projected_expenses, s.projectedExpenses)
+    }
+}
+
+@Composable
 private fun BillsCard(bills: Remote<List<CreditCardBill>>) {
     DetailCard(title = stringResource(R.string.feature_accounts_ui_bills)) {
-        when (bills) {
-            Remote.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            is Remote.Failed -> Text(
-                stringResource(bills.error.errorMessageRes()),
-                style = MaterialTheme.typography.bodyMedium
-            )
-
-            is Remote.Loaded -> if (bills.value.isEmpty()) {
-                Text(
-                    stringResource(R.string.feature_accounts_ui_no_bills),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                bills.value.forEach { bill ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(
-                            bill.dueDate.toJavaLocalDate().format(DateFormat),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        MoneyText(bill.total, style = MaterialTheme.typography.bodyMedium)
+        Crossfade(
+            bills.phase(), animationSpec = EffectsMotion.fade, label = "accountBills") { shown ->
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
+                when (shown) {
+                    RemotePhase.LOADING -> BillsSkeleton()
+                    RemotePhase.FAILED -> (bills as? Remote.Failed)?.let {
+                        Text(stringResource(it.error.errorMessageRes()), style = MaterialTheme.typography.bodyMedium)
                     }
+
+                    RemotePhase.LOADED -> (bills as? Remote.Loaded)?.value?.let { list -> BillLines(list) }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun ColumnScope.BillLines(list: List<CreditCardBill>) {
+    if (list.isEmpty()) {
+        Text(
+            stringResource(R.string.feature_accounts_ui_no_bills),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    list.forEach { bill ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(bill.dueDate.toJavaLocalDate().format(DateFormat), style = MaterialTheme.typography.bodyMedium)
+            MoneyText(bill.total, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Which of a server answer's states shows: the fade runs between these, not between values. */
+private enum class RemotePhase { LOADING, FAILED, LOADED }
+
+private fun Remote<*>.phase(): RemotePhase = when (this) {
+    Remote.Loading -> RemotePhase.LOADING
+    is Remote.Failed -> RemotePhase.FAILED
+    is Remote.Loaded -> RemotePhase.LOADED
 }
 
 @Composable

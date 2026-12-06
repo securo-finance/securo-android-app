@@ -1,7 +1,6 @@
 package com.usesecuro.feature.assets.ui.detail
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +19,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import com.usesecuro.core.designsystem.component.ShimmerBlock
+import com.usesecuro.core.designsystem.component.ShimmerTextLine
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.ShimmerContainer
 import com.usesecuro.core.designsystem.component.loadingSemantics
@@ -62,11 +62,11 @@ internal fun LedgerSkeleton(modifier: Modifier = Modifier) {
                                         .height(lineHeight(type.labelSmall) + dims.spacing.hairline * 2),
                                     CircleShape,
                                 )
-                                TextBone(skeleton.shortLineWidth, type.bodySmall)
+                                ShimmerTextLine(skeleton.shortLineWidth, type.bodySmall)
                             }
-                            TextBone(skeleton.titleWidth, type.labelSmall)
+                            ShimmerTextLine(skeleton.titleWidth, type.labelSmall)
                         }
-                        TextBone(skeleton.amountWidth, type.titleSmall, Alignment.CenterEnd)
+                        ShimmerTextLine(skeleton.amountWidth, type.titleSmall, alignment = Alignment.CenterEnd)
                     }
                     HorizontalDivider(
                         Modifier.padding(start = dims.spacing.l),
@@ -89,19 +89,10 @@ internal fun ChartSkeleton(modifier: Modifier = Modifier) {
     val type = MaterialTheme.typography
     ShimmerContainer(modifier.loadingSemantics()) {
         Column(Modifier.padding(dims.spacing.l), verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
-            TextBone(skeleton.headlineWidth, type.titleMedium)
+            ShimmerTextLine(skeleton.headlineWidth, type.titleMedium)
             ShimmerBlock(Modifier.fillMaxWidth().height(dims.chart.heightMedium))
-            TextBone(skeleton.shortLineWidth, type.labelMedium)
+            ShimmerTextLine(skeleton.shortLineWidth, type.labelMedium)
         }
-    }
-}
-
-/** A line of text in [style]: as tall as the real line, with a bar the size of its letters. */
-@Composable
-private fun TextBone(width: Dp, style: TextStyle, alignment: Alignment = Alignment.CenterStart) {
-    val bar = with(LocalDensity.current) { style.fontSize.toDp() } * LETTER_HEIGHT
-    Box(Modifier.width(width).height(lineHeight(style)), contentAlignment = alignment) {
-        ShimmerBlock(Modifier.fillMaxWidth().height(bar))
     }
 }
 
@@ -110,9 +101,6 @@ private fun lineHeight(style: TextStyle): Dp = with(LocalDensity.current) { styl
 
 /** About as many as fit under a holding's chart above the fold. */
 private const val LEDGER_ROWS = 3
-
-/** A text bar's height against the font size: about the height of its letters, not the whole line. */
-private const val LETTER_HEIGHT = 0.7f
 
 @PreviewLightDark
 @Composable
