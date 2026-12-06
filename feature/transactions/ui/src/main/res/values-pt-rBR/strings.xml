@@ -470,4 +470,5 @@
     <string name="feature_transactions_ui_deleted_undo">Transação excluída</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Transferência excluída</string>
     <string name="feature_transactions_ui_undo">Desfazer</string>
+    <string name="feature_transactions_ui_mark_reviewed">Marcar como revisada</string>
 </resources>

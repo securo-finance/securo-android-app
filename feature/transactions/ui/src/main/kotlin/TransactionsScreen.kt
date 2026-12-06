@@ -165,6 +165,7 @@ internal fun TransactionsRoute(
         hostShowsSelectionBar = hostShowsSelectionBar,
         onOpenSearch = onOpenSearch,
         onImport = onImport,
+        swipe = remember(viewModel) { RowSwipeActions(viewModel::swipeDelete, viewModel::markReviewed) },
     )
     if (confirmExport) {
         CsvExportWarningDialog(
@@ -198,6 +199,7 @@ internal fun TransactionsScreen(
     hostShowsSelectionBar: Boolean = false,
     onOpenSearch: (() -> Unit)? = null,
     onImport: (() -> Unit)? = null,
+    swipe: RowSwipeActions? = null,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -438,15 +440,16 @@ internal fun TransactionsScreen(
                                                     selected = selected,
                                                     onLongClick = onLongClick,
                                                 )
-                                            } else TransactionRow(
-                                                transaction = transaction,
-                                                onClick = onClick,
-                                                onDiscard = { onDiscard(transaction.id) },
-                                                modifier = placement,
-                                                selecting = selecting,
-                                                selected = selected,
-                                                onLongClick = onLongClick,
-                                            )
+                                            } else SwipeableTransactionRow(transaction, swipe.takeIf { canWrite && !selecting }, placement) {
+                                                TransactionRow(
+                                                    transaction = transaction,
+                                                    onClick = onClick,
+                                                    onDiscard = { onDiscard(transaction.id) },
+                                                    selecting = selecting,
+                                                    selected = selected,
+                                                    onLongClick = onLongClick,
+                                                )
+                                            }
                                         }
                                     }
                                 }

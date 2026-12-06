@@ -454,4 +454,5 @@
     <string name="feature_transactions_ui_deleted_undo">लेन-देन हटाया गया</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">स्थानांतरण हटाया गया</string>
     <string name="feature_transactions_ui_undo">पहले जैसा करें</string>
+    <string name="feature_transactions_ui_mark_reviewed">समीक्षित चिह्नित करें</string>
 </resources>

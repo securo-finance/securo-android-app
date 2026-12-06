@@ -454,4 +454,5 @@
     <string name="feature_transactions_ui_deleted_undo">Buchung gelöscht</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Umbuchung gelöscht</string>
     <string name="feature_transactions_ui_undo">Rückgängig</string>
+    <string name="feature_transactions_ui_mark_reviewed">Als geprüft markieren</string>
 </resources>

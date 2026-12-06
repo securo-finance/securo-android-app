@@ -486,4 +486,5 @@
     <string name="feature_transactions_ui_deleted_undo">Transakcja usunięta</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Przelew usunięty</string>
     <string name="feature_transactions_ui_undo">Cofnij</string>
+    <string name="feature_transactions_ui_mark_reviewed">Oznacz jako sprawdzoną</string>
 </resources>

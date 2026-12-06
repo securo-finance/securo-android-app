@@ -438,4 +438,5 @@
     <string name="feature_transactions_ui_deleted_undo">取引を削除しました</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">振替を削除しました</string>
     <string name="feature_transactions_ui_undo">元に戻す</string>
+    <string name="feature_transactions_ui_mark_reviewed">確認済みにする</string>
 </resources>

@@ -454,4 +454,5 @@
     <string name="feature_transactions_ui_deleted_undo">Tranzakció törölve</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Átvezetés törölve</string>
     <string name="feature_transactions_ui_undo">Visszavonás</string>
+    <string name="feature_transactions_ui_mark_reviewed">Megjelölés ellenőrzöttként</string>
 </resources>

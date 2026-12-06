@@ -454,4 +454,5 @@
     <string name="feature_transactions_ui_deleted_undo">Η συναλλαγή διαγράφηκε</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Η μεταφορά διαγράφηκε</string>
     <string name="feature_transactions_ui_undo">Αναίρεση</string>
+    <string name="feature_transactions_ui_mark_reviewed">Σήμανση ως ελεγμένη</string>
 </resources>

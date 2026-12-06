@@ -486,4 +486,5 @@
     <string name="feature_transactions_ui_deleted_undo">Transakcia odstránená</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Prevod odstránený</string>
     <string name="feature_transactions_ui_undo">Späť</string>
+    <string name="feature_transactions_ui_mark_reviewed">Označiť ako skontrolovanú</string>
 </resources>
