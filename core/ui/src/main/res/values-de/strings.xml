@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Auswahl aufheben</string>
     <string name="core_ui_retry">Erneut versuchen</string>
     <string name="core_ui_read_only_workspace">Du kannst diesen Arbeitsbereich ansehen, aber nicht ändern. Bitte den Inhaber um Bearbeitungsrechte.</string>
+    <string name="core_ui_account_closing">Ihr Konto wird am %1$s geschlossen. Bis dahin können Sie alles lesen und exportieren, aber nichts ändern.</string>
     <string name="core_ui_file_unreadable">Die Datei konnte nicht gelesen werden</string>
     <string name="core_ui_file_empty">Die Datei ist leer</string>
     <string name="core_ui_file_too_large">Die Datei ist zu groß</string>

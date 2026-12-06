@@ -19,6 +19,11 @@ data class SignedInUser(
      * until the user accepts it ([SettingsRepository.acceptEmailChange]) or declines it.
      */
     val pendingEmail: String? = null,
+    /**
+     * The day the operator of a managed instance closes this account (`closing_on`). Until then
+     * everything reads and exports, and the server refuses every change, in every workspace.
+     */
+    val closingOn: LocalDate? = null,
 )
 
 /** One page of the account's access log, newest first; [total] counts every page. */

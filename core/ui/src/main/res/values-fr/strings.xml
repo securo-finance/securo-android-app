@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Effacer la sélection</string>
     <string name="core_ui_retry">Réessayer</string>
     <string name="core_ui_read_only_workspace">Vous pouvez consulter cet espace de travail mais pas le modifier. Demandez à son propriétaire un accès en modification.</string>
+    <string name="core_ui_account_closing">Votre compte sera fermé le %1$s. D\'ici là, vous pouvez tout consulter et exporter, mais rien ne peut être modifié.</string>
     <string name="core_ui_file_unreadable">Impossible de lire le fichier</string>
     <string name="core_ui_file_empty">Le fichier est vide</string>
     <string name="core_ui_file_too_large">Le fichier est trop volumineux</string>

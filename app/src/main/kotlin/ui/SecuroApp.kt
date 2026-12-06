@@ -73,7 +73,9 @@ import com.usesecuro.core.ui.profile.LocalProfileAvatar
 import com.usesecuro.core.ui.profile.NotificationBellButton
 import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
+import com.usesecuro.core.ui.workspace.AccountClosingBanner
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.usesecuro.core.ui.layout.LocalSectionReselections
 import com.usesecuro.core.ui.layout.SectionReselections
 import com.usesecuro.core.ui.color.parseHexColor
@@ -267,9 +269,20 @@ private fun MainSections(
         }
         shownIndex >= 0
     }
+    // An account the operator is closing: said once across the top, like the web app's notice.
+    val closingOn = access.closingOn
+    val topNotice = banner != null || closingOn != null
+    LifecycleResumeEffect(Unit) {
+        profile.refreshAccount()
+        onPauseOrDispose {}
+    }
     val screens: @Composable (Modifier) -> Unit = { screensModifier ->
         Column(screensModifier) {
             if (banner != null) OfflineBanner(banner)
+            if (closingOn != null) {
+                // Below the offline banner, which already clears the status bar.
+                AccountClosingBanner(closingOn, clearStatusBar = banner == null)
+            }
             // Each section keeps its own stack; switching fades through to the other stack (sections
             // are siblings, so nothing slides). Each side keeps its own section's decorators.
             AnimatedContent(
@@ -279,7 +292,7 @@ private fun MainSections(
                 // The banner already sits below the status bar; without this the screens' own
                 // top bars would inset for it again, leaving a gap under the banner.
                 modifier = Modifier.weight(1f)
-                    .then(if (banner != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
+                    .then(if (topNotice) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
             ) { index ->
                 CompositionLocalProvider(LocalSectionReselections provides reselections[index]) {
                     AppNavDisplay(

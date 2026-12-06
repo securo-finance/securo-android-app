@@ -309,8 +309,10 @@ internal fun TransactionsSectionScreen(
                     showProfile = true,
                     actions = {
                         // Getting a statement in is a recurring step next to the list it fills,
-                        // as on the web, not a setting.
-                        if (LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT)) {
+                        // as on the web, not a setting. An import writes, so a view-only
+                        // workspace (or an account being closed) doesn't offer it.
+                        val access = LocalWorkspaceAccess.current
+                        if (access.canWrite && access.shows(WorkspaceModules.IMPORT)) {
                             IconButton(onClick = { navigate(StatementImportKey()) }) {
                                 Icon(
                                     painterResource(SecuroIcons.Import),

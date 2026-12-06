@@ -163,6 +163,7 @@
     <string name="core_ui_clear_selection">Selectie wissen</string>
     <string name="core_ui_retry">Opnieuw proberen</string>
     <string name="core_ui_read_only_workspace">Je kunt deze werkruimte bekijken, maar niet wijzigen. Vraag de eigenaar om bewerkrechten.</string>
+    <string name="core_ui_account_closing">Je account wordt gesloten op %1$s. Tot dan kun je alles bekijken en exporteren, maar niets wijzigen.</string>
     <string name="core_ui_file_unreadable">Kon het bestand niet lezen</string>
     <string name="core_ui_file_empty">Het bestand is leeg</string>
     <string name="core_ui_file_too_large">Het bestand is te groot</string>
