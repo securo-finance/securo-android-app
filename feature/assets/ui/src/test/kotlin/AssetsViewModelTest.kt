@@ -18,6 +18,9 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -83,5 +86,45 @@ class AssetsViewModelTest {
         advanceUntilIdle()
 
         assertEquals(listOf(listOf("y", "x")), repository.assetOrders)
+    }
+
+    @Test
+    fun archivingAHoldingSaysWhereItWentAndUndoBringsItBack() = runTest {
+        repository.assets.value = listOf(holding("x", "a"), holding("y", null))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.archivedMove)
+        assertFalse(viewModel.uiState.value.holdings!!.hasArchived)
+
+        // Archived in its editor: the list says so, and "Show archived" is offered at once.
+        repository.setArchived("x", archived = true)
+        advanceUntilIdle()
+        val move = viewModel.uiState.value.archivedMove
+        assertEquals("x", move?.assetId)
+        assertTrue(viewModel.uiState.value.holdings!!.hasArchived)
+
+        viewModel.undoArchive("x")
+        viewModel.archivedMoveShown(move!!)
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.archivedMove)
+        assertEquals(listOf("x", "y"), viewModel.uiState.value.holdings!!.all.map { it.id })
+    }
+
+    @Test
+    fun holdingsArchivedBeforeTheListOpenedAreNotAnnounced() = runTest {
+        repository.assets.value = listOf(holding("x", "a").copy(isArchived = true), holding("y", null))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        assertNull(viewModel.uiState.value.archivedMove)
+        assertTrue(viewModel.uiState.value.offersArchived)
+    }
+
+    @Test
+    fun onlyAListedHoldingTurningArchivedCounts() {
+        val before = mapOf("x" to false, "y" to true)
+        assertEquals(listOf("x"), newlyArchived(before, mapOf("x" to true, "y" to true, "z" to true)))
+        assertEquals(emptyList<String>(), newlyArchived(null, mapOf("x" to true)))
+        assertEquals(emptyList<String>(), newlyArchived(before, mapOf("x" to false, "y" to false)))
     }
 }
