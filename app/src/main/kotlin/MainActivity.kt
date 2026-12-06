@@ -130,6 +130,8 @@ class MainActivity : FragmentActivity() {
         if (savedInstanceState == null) takeRequest(intent)
         // Only a cold start shows the splash; after a rotation the screen is already there.
         if (savedInstanceState == null) splashHold.attach(findViewById(android.R.id.content)) else splashHold.release()
+        // Android 12+: the splash leaves with its own short move instead of the system's (see SplashExit).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener(SplashExit::play)
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
