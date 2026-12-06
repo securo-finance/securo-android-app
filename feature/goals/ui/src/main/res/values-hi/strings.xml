@@ -98,4 +98,6 @@
     <string name="feature_goals_ui_chart_current">मौजूदा राशि</string>
     <string name="feature_goals_ui_chart_note_missing">इस अवधि के लिए उपयोगी इतिहास नहीं मिला।</string>
     <string name="feature_goals_ui_chart_note_currency">इस लक्ष्य की मुद्रा में इतिहास उपलब्ध नहीं है। अनुमान लक्ष्य की मौजूदा राशि से बनाया गया है; कोई विनिमय दर नहीं मानी गई है।</string>
+    <string name="feature_goals_ui_moved_to">%1$s में ले जाया गया</string>
+    <string name="feature_goals_ui_undo">पूर्ववत करें</string>
 </resources>

@@ -41,6 +41,7 @@ import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import com.usesecuro.core.ui.snackbar.SnackbarTone
 import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -111,6 +112,27 @@ internal fun GoalsScreen(
     }
     var actionsFor by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmDelete by rememberSaveable { mutableStateOf<String?>(null) }
+    // A paused, completed or archived goal leaves the tab: the list says where it went, with a way back.
+    var moved by remember { mutableStateOf<GoalMove?>(null) }
+    val move = moved
+    val movedText = move?.let {
+        stringResource(R.string.feature_goals_ui_moved_to, stringResource(it.to.filter.labelRes))
+    }
+    val undoText = stringResource(R.string.feature_goals_ui_undo)
+    val latestOnSetStatus by rememberUpdatedState(onSetStatus)
+    LaunchedEffect(move) {
+        if (move != null && movedText != null) {
+            val result = snackbarHostState.showSnackbar(
+                movedText,
+                // Reaching a goal is the end of a long habit: it gets the success mark.
+                tone = if (move.to == GoalStatus.COMPLETED) SnackbarTone.Success else SnackbarTone.Neutral,
+                actionLabel = undoText,
+                icon = move.action.icon.takeIf { move.to != GoalStatus.COMPLETED },
+            )
+            if (result == SnackbarResult.ActionPerformed) latestOnSetStatus(move.goalId, move.from)
+            moved = null
+        }
+    }
 
     Scaffold(
         modifier = modifier,
@@ -240,7 +262,10 @@ internal fun GoalsScreen(
                 when (action) {
                     GoalAction.EDIT -> onOpenEditor(GoalEditorKey(selected.id))
                     GoalAction.DELETE -> confirmDelete = selected.id
-                    else -> action.status?.let { onSetStatus(selected.id, it) }
+                    else -> action.status?.let {
+                        onSetStatus(selected.id, it)
+                        moved = GoalMove(selected.id, selected.status, action, serial = (moved?.serial ?: 0L) + 1)
+                    }
                 }
             },
             onDismiss = { actionsFor = null },

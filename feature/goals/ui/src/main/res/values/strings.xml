@@ -98,4 +98,6 @@
     <string name="feature_goals_ui_chart_current">Current amount</string>
     <string name="feature_goals_ui_chart_note_missing">No usable history was returned for this period.</string>
     <string name="feature_goals_ui_chart_note_currency">History is unavailable in this goal’s currency. The forecast uses the goal’s current amount; no exchange rate is assumed.</string>
+    <string name="feature_goals_ui_moved_to">Moved to %1$s</string>
+    <string name="feature_goals_ui_undo">Undo</string>
 </resources>

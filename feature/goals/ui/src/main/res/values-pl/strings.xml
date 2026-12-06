@@ -102,4 +102,6 @@
     <string name="feature_goals_ui_chart_current">Obecna kwota</string>
     <string name="feature_goals_ui_chart_note_missing">Brak użytecznej historii dla tego okresu.</string>
     <string name="feature_goals_ui_chart_note_currency">Historia nie jest dostępna w walucie tego celu. Prognoza opiera się na obecnej kwocie celu; nie zakłada się żadnego kursu wymiany.</string>
+    <string name="feature_goals_ui_moved_to">Przeniesiono do: %1$s</string>
+    <string name="feature_goals_ui_undo">Cofnij</string>
 </resources>

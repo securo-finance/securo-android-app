@@ -77,6 +77,28 @@ class GoalsUiTest {
     }
 
     @Test
+    fun aMovedGoalNamesTheTabItWentToAndCanGoBack() {
+        // Every status has its tab, so the message can always say where the goal went.
+        GoalStatus.entries.forEach { assertEquals(it, it.filter.status) }
+        val move = GoalMove("g1", from = GoalStatus.ACTIVE, action = GoalAction.COMPLETE, serial = 1)
+        assertEquals(GoalStatus.COMPLETED, move.to)
+        assertEquals(GoalFilter.COMPLETED, move.to.filter)
+        assertEquals(GoalStatus.ACTIVE, move.from)
+    }
+
+    @Test
+    fun undoingAMovePutsTheGoalBack() = runTest {
+        repository.goals.value = listOf(goal("g1"))
+        val viewModel = GoalsViewModel(repository)
+        val move = GoalMove("g1", from = GoalStatus.ACTIVE, action = GoalAction.ARCHIVE, serial = 1)
+        viewModel.setStatus(move.goalId, move.to)
+        viewModel.setStatus(move.goalId, move.from)
+        advanceUntilIdle()
+
+        assertEquals(listOf("g1" to GoalStatus.ARCHIVED, "g1" to GoalStatus.ACTIVE), repository.statusChanges)
+    }
+
+    @Test
     fun pausingGoesToTheRepository() = runTest {
         repository.goals.value = listOf(goal("g1"))
         val viewModel = GoalsViewModel(repository)
