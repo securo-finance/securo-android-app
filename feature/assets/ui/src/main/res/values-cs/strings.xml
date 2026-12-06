@@ -157,7 +157,6 @@
     <string name="feature_assets_ui_ledger">Nákupy a prodeje</string>
     <string name="feature_assets_ui_add_trade">Přidat</string>
     <string name="feature_assets_ui_ledger_offline">Nákupy a prodeje vyžadují připojení k vašemu serveru.</string>
-    <string name="feature_assets_ui_ledger_loading">Načítání nákupů a prodejů…</string>
     <string name="feature_assets_ui_ledger_empty">Žádné zaznamenané nákupy. Přidejte ty, které jste provedli, a uvidíte průměrnou cenu a výnos.</string>
     <string name="feature_assets_ui_average_price">Průměrná cena</string>
     <string name="feature_assets_ui_invested">Investováno</string>

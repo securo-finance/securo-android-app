@@ -157,7 +157,6 @@
     <string name="feature_assets_ui_ledger">Купівлі та продажі</string>
     <string name="feature_assets_ui_add_trade">Додати</string>
     <string name="feature_assets_ui_ledger_offline">Для купівель і продажів потрібне з’єднання з сервером.</string>
-    <string name="feature_assets_ui_ledger_loading">Завантаження купівель і продажів…</string>
     <string name="feature_assets_ui_ledger_empty">Купівель не записано. Додайте здійснені, щоб бачити середню ціну та дохідність.</string>
     <string name="feature_assets_ui_average_price">Середня ціна</string>
     <string name="feature_assets_ui_invested">Інвестовано</string>

@@ -156,7 +156,6 @@
     <string name="feature_assets_ui_ledger">קניות ומכירות</string>
     <string name="feature_assets_ui_add_trade">הוספה</string>
     <string name="feature_assets_ui_ledger_offline">קניות ומכירות דורשות חיבור לשרת.</string>
-    <string name="feature_assets_ui_ledger_loading">טוען קניות ומכירות…</string>
     <string name="feature_assets_ui_ledger_empty">לא נרשמו קניות. הוסיפו את הקניות שביצעתם כדי לראות את המחיר הממוצע והתשואה.</string>
     <string name="feature_assets_ui_average_price">מחיר ממוצע</string>
     <string name="feature_assets_ui_invested">הושקע</string>

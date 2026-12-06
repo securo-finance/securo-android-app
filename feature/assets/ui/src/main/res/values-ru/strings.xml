@@ -157,7 +157,6 @@
     <string name="feature_assets_ui_ledger">Покупки и продажи</string>
     <string name="feature_assets_ui_add_trade">Добавить</string>
     <string name="feature_assets_ui_ledger_offline">Для покупок и продаж нужно подключение к серверу.</string>
-    <string name="feature_assets_ui_ledger_loading">Загрузка покупок и продаж…</string>
     <string name="feature_assets_ui_ledger_empty">Покупки не записаны. Добавьте свои покупки, чтобы увидеть среднюю цену и доходность.</string>
     <string name="feature_assets_ui_average_price">Средняя цена</string>
     <string name="feature_assets_ui_invested">Вложено</string>

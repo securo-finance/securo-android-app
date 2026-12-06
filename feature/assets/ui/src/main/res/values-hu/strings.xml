@@ -155,7 +155,6 @@
     <string name="feature_assets_ui_ledger">Vételek és eladások</string>
     <string name="feature_assets_ui_add_trade">Hozzáadás</string>
     <string name="feature_assets_ui_ledger_offline">A vételekhez és eladásokhoz kapcsolat kell a szerveredhez.</string>
-    <string name="feature_assets_ui_ledger_loading">Vételek és eladások betöltése…</string>
     <string name="feature_assets_ui_ledger_empty">Nincs rögzített vétel. Add hozzá a vételeidet az átlagár és a hozam megtekintéséhez.</string>
     <string name="feature_assets_ui_average_price">Átlagár</string>
     <string name="feature_assets_ui_invested">Befektetve</string>

@@ -154,7 +154,6 @@
     <string name="feature_assets_ui_ledger">买卖记录</string>
     <string name="feature_assets_ui_add_trade">添加</string>
     <string name="feature_assets_ui_ledger_offline">买卖记录需要连接到你的服务器。</string>
-    <string name="feature_assets_ui_ledger_loading">正在加载买卖记录…</string>
     <string name="feature_assets_ui_ledger_empty">暂无买入记录。添加你的买入记录即可查看均价和收益。</string>
     <string name="feature_assets_ui_average_price">均价</string>
     <string name="feature_assets_ui_invested">已投入</string>

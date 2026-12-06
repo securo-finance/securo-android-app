@@ -46,6 +46,8 @@ internal data class AssetDetailUiState(
     val tradesFailed: Boolean = false,
     /** The value over time from Securo (market-priced holdings are rebuilt from their ledger). */
     val trend: List<Pair<LocalDate, BigDecimal>>? = null,
+    /** The first ledger and trend request has answered (or wasn't needed): the chart stops waiting for it. */
+    val ledgerLoaded: Boolean = false,
     val wallets: List<AssetGroup> = emptyList(),
 )
 
@@ -93,12 +95,16 @@ internal class AssetDetailViewModel @AssistedInject constructor(
     /** Buys, sells and the rebuilt value trend of a market-priced holding (online). */
     private suspend fun loadLedger() {
         val asset = repository.observeAsset(assetId).first() ?: return
-        if (asset.valuationMethod != ValuationMethod.MARKET_PRICE || asset.syncState == SyncState.PENDING_CREATE) return
+        if (asset.valuationMethod != ValuationMethod.MARKET_PRICE || asset.syncState == SyncState.PENDING_CREATE) {
+            status.update { it.copy(ledgerLoaded = true) }
+            return
+        }
         when (val trades = repository.trades(assetId)) {
             is AssetsResult.Success -> status.update { it.copy(trades = trades.value.newestFirst(), tradesFailed = false) }
             is AssetsResult.Failure -> status.update { it.copy(tradesFailed = it.trades == null) }
         }
-        (repository.valueTrend(assetId) as? AssetsResult.Success)?.let { trend -> status.update { it.copy(trend = trend.value) } }
+        val trend = (repository.valueTrend(assetId) as? AssetsResult.Success)?.value
+        status.update { it.copy(trend = trend ?: it.trend, ledgerLoaded = true) }
     }
 
     fun moveToGroup(groupId: String?) {

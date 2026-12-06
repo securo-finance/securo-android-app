@@ -157,7 +157,6 @@
     <string name="feature_assets_ui_ledger">Kupno i sprzedaż</string>
     <string name="feature_assets_ui_add_trade">Dodaj</string>
     <string name="feature_assets_ui_ledger_offline">Kupno i sprzedaż wymagają połączenia z serwerem.</string>
-    <string name="feature_assets_ui_ledger_loading">Wczytywanie kupna i sprzedaży…</string>
     <string name="feature_assets_ui_ledger_empty">Brak zapisanych zakupów. Dodaj te, których dokonano, aby zobaczyć średnią cenę i zwrot.</string>
     <string name="feature_assets_ui_average_price">Średnia cena</string>
     <string name="feature_assets_ui_invested">Zainwestowano</string>

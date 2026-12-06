@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -180,13 +181,15 @@ internal fun AssetDetailScreen(
                 val history: LazyListScope.() -> Unit = {
                     if (asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
                         item(key = AssetDetailScreenItem.TRADES_HEADER.key) {
+                            // As tall as the Add button even before it shows, so the heading stays put.
                             Row(
                                 Modifier.contentWidth()
                                     .padding(
                                         start = dims.spacing.l,
                                         end = dims.spacing.l,
                                         top = dims.spacing.s
-                                    ),
+                                    )
+                                    .heightIn(min = dims.layout.minTouchTarget),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 // Like "Value history": a section heading with a text button.
@@ -211,12 +214,17 @@ internal fun AssetDetailScreen(
                         }
                         val trades = uiState.trades
                         when {
+                            // While they load, rows shaped like the real ones; the trades fade in over them.
+                            trades == null && !uiState.tradesFailed -> item(key = AssetDetailScreenItem.TRADES_LOADING.key) {
+                                LedgerSkeleton(listItemMotion())
+                            }
+
                             uiState.tradesFailed || trades == null -> item(key = AssetDetailScreenItem.TRADES_NOTE.key) {
                                 Text(
-                                    stringResource(if (uiState.tradesFailed) R.string.feature_assets_ui_ledger_offline else R.string.feature_assets_ui_ledger_loading),
+                                    stringResource(R.string.feature_assets_ui_ledger_offline),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.contentWidth()
+                                    modifier = listItemMotion().contentWidth()
                                         .padding(horizontal = dims.spacing.l),
                                 )
                             }
@@ -226,7 +234,7 @@ internal fun AssetDetailScreen(
                                     stringResource(R.string.feature_assets_ui_ledger_empty),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.contentWidth()
+                                    modifier = listItemMotion().contentWidth()
                                         .padding(horizontal = dims.spacing.l),
                                 )
                             }
@@ -309,7 +317,7 @@ internal fun AssetDetailScreen(
                                 verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                             ) {
                                 HeroCard(asset, uiState.wallet?.name)
-                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades)
+                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades, loading = !uiState.ledgerLoaded)
                             }
                             LazyColumn(
                                 modifier = Modifier.weight(1f).fillMaxHeight(),
@@ -328,7 +336,7 @@ internal fun AssetDetailScreen(
                         ) {
                             item(key = AssetDetailScreenItem.HERO.key) { HeroCard(asset, uiState.wallet?.name) }
                             item(key = AssetDetailScreenItem.CHART.key) {
-                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades)
+                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades, loading = !uiState.ledgerLoaded)
                             }
                             history()
                         }
@@ -365,6 +373,7 @@ private enum class AssetDetailScreenItem(val key: String) {
     HERO("hero"),
     CHART("chart"),
     TRADES_HEADER("trades-header"),
+    TRADES_LOADING("trades-loading"),
     TRADES_NOTE("trades-note"),
     TRADES_EMPTY("trades-empty"),
     VALUES_HEADER("values-header"),
