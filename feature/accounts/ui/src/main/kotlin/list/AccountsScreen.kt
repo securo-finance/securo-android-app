@@ -13,6 +13,8 @@ import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.designsystem.theme.listItemMotion
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.foundation.clickable
@@ -321,7 +323,8 @@ private fun SectionHeader(title: String, modifier: Modifier = Modifier) {
 private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     val account = row.account
-    Column(modifier) {
+    // The account's detail grows out of this row.
+    Column(modifier.then(containerTransformSource(ContainerTransform.account(account.id)))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

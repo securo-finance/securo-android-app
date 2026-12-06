@@ -41,6 +41,9 @@ object ContainerTransform {
     /** The key of a transaction's row in a list, which grows into that transaction's form. */
     fun transaction(id: String): String = "securo.containerTransform.transaction.$id"
 
+    /** The key of an account's row or tile in a list, which grows into that account's detail. */
+    fun account(id: String): String = "securo.containerTransform.account.$id"
+
     /** Entry metadata for a screen that grows out of the source sharing [key]. */
     fun target(key: String): Map<String, Any> = mapOf(METADATA_KEY to key)
 }
