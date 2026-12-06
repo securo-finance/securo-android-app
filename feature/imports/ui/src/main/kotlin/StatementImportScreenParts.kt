@@ -628,6 +628,9 @@ internal fun OutcomeDialog(
         text = lines.joinToString("\n"),
         dismissText = stringResource(R.string.feature_imports_ui_view_history),
         onDismissClick = onViewHistory,
+        // The end of the longest chore in the app gets the success mark, but only when something
+        // came in: a file that was all duplicates stays a plain report.
+        success = outcome.imported > 0,
     )
 }
 
