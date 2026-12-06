@@ -20,8 +20,12 @@ dependencies {
     implementation(projects.feature.categories.repositoryApi)
     implementation(projects.feature.accounts.repositoryApi)
     implementation(projects.feature.settings.repositoryApi)
+    // "Needs attention" lists bank connections that stopped syncing and opens their list.
+    implementation(projects.feature.connections.repositoryApi)
+    implementation(projects.feature.connections.navigation)
 
     testImplementation(projects.feature.budgets.testing)
+    testImplementation(projects.feature.connections.testing)
     testImplementation(projects.feature.transactions.testing)
     testImplementation(projects.feature.categories.testing)
     testImplementation(projects.feature.settings.testing)

@@ -113,4 +113,10 @@
     <string name="feature_dashboard_ui_attention">Richiede attenzione</string>
     <string name="feature_dashboard_ui_flagged">Transazioni contrassegnate</string>
     <string name="feature_dashboard_ui_flagged_overdue">Scadute: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Ricollega per continuare la sincronizzazione</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d connessione bancaria</item>
+        <item quantity="many">%d connessioni bancarie</item>
+        <item quantity="other">%d connessioni bancarie</item>
+    </plurals>
 </resources>

@@ -89,7 +89,7 @@ internal fun MonthContent(
                 sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l),
                 shortcuts = shortcuts,
                 recent = recent,
-                overdueFlags = uiState.overdueFlags,
+                attention = uiState.attention,
             )
         } else {
             val listState = rememberLazyListState()
@@ -115,7 +115,7 @@ internal fun MonthContent(
                         showTrend = showsTrend(uiState.month, uiState.latestMonth),
                         shortcuts = shortcuts,
                         recent = recent,
-                        overdueFlags = uiState.overdueFlags,
+                        attention = uiState.attention,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -148,7 +148,7 @@ private fun DashboardColumns(
     sidePadding: Dp,
     shortcuts: HomeShortcutActions,
     recent: List<Transaction>,
-    overdueFlags: Int,
+    attention: HomeAttention,
 ) {
     val dims = MaterialTheme.dims
     val gridState = rememberLazyStaggeredGridState()
@@ -166,12 +166,12 @@ private fun DashboardColumns(
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), overdueFlags = overdueFlags).forEach { card ->
+        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention).forEach { card ->
             item(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, overdueFlags)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention)
             }
         }
     }
@@ -212,10 +212,10 @@ internal fun LazyListScope.dashboardItems(
     updateFailure: DashboardError? = null,
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
     recent: List<Transaction> = emptyList(),
-    overdueFlags: Int = 0,
+    attention: HomeAttention = HomeAttention(),
 ) {
-    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), overdueFlags = overdueFlags).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, overdueFlags) }
+    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention).forEach { card ->
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention) }
     }
 }
 
@@ -229,7 +229,7 @@ private fun DashboardCardFor(
     onOpenChart: (slice: Int?) -> Unit,
     shortcuts: HomeShortcutActions,
     recent: List<Transaction>,
-    overdueFlags: Int,
+    attention: HomeAttention,
 ) {
     when (card) {
         DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
@@ -246,7 +246,8 @@ private fun DashboardCardFor(
         // Opens the spending chart full screen on the slice with the uncategorized spending, whose
         // transactions it lists (no slice when it's only income).
         DashBoardItemsKeys.ATTENTION -> NeedsAttentionCard(
-            overdueFlags = overdueFlags,
+            attention = attention,
+            onOpenConnections = shortcuts.onOpenConnections,
             uncategorizedCount = p.uncategorizedCount,
             uncategorizedAmount = p.uncategorizedAmount,
             onOpenFlagged = shortcuts.onOpenFlagged,
@@ -270,7 +271,7 @@ private fun DashboardCardFor(
 
 /**
  * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
- * shortcuts (on every month: they act now), what needs attention ([overdueFlags] and the month's
+ * shortcuts (on every month: they act now), what needs attention ([attention] and the month's
  * transactions without a category; left out when there are none), spending by category with the
  * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
  * income and expenses; the others show only when they have something to say.
@@ -280,12 +281,12 @@ internal fun dashboardCards(
     budgets: BudgetSummary?,
     showTrend: Boolean = true,
     hasRecent: Boolean = false,
-    overdueFlags: Int = 0,
+    attention: HomeAttention = HomeAttention(),
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
     add(DashBoardItemsKeys.SHORTCUTS)
-    if (p.uncategorizedCount > 0 || overdueFlags > 0) add(DashBoardItemsKeys.ATTENTION)
+    if (p.uncategorizedCount > 0 || !attention.isEmpty) add(DashBoardItemsKeys.ATTENTION)
     add(DashBoardItemsKeys.CATEGORIES)
     if (hasRecent) add(DashBoardItemsKeys.RECENT)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)

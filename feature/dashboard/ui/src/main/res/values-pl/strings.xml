@@ -122,4 +122,11 @@
     <string name="feature_dashboard_ui_attention">Wymaga uwagi</string>
     <string name="feature_dashboard_ui_flagged">Oznaczone transakcje</string>
     <string name="feature_dashboard_ui_flagged_overdue">Zaległe: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Połącz ponownie, aby kontynuować synchronizację</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d połączenie bankowe</item>
+        <item quantity="few">%d połączenia bankowe</item>
+        <item quantity="many">%d połączeń bankowych</item>
+        <item quantity="other">%d połączenia bankowego</item>
+    </plurals>
 </resources>

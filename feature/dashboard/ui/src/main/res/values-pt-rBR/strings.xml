@@ -113,4 +113,10 @@
     <string name="feature_dashboard_ui_attention">Requer atenção</string>
     <string name="feature_dashboard_ui_flagged">Transações marcadas</string>
     <string name="feature_dashboard_ui_flagged_overdue">Vencidas: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Reconecte para continuar sincronizando</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d conexão bancária</item>
+        <item quantity="many">%d conexões bancárias</item>
+        <item quantity="other">%d conexões bancárias</item>
+    </plurals>
 </resources>

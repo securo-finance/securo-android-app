@@ -104,4 +104,9 @@
     <string name="feature_dashboard_ui_attention">Απαιτείται ενέργεια</string>
     <string name="feature_dashboard_ui_flagged">Σημαδεμένες συναλλαγές</string>
     <string name="feature_dashboard_ui_flagged_overdue">Ληξιπρόθεσμες: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Συνδέστε ξανά για να συνεχιστεί ο συγχρονισμός</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d τραπεζική σύνδεση</item>
+        <item quantity="other">%d τραπεζικές συνδέσεις</item>
+    </plurals>
 </resources>

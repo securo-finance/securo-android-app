@@ -112,4 +112,10 @@
     <string name="feature_dashboard_ui_attention">דורש טיפול</string>
     <string name="feature_dashboard_ui_flagged">עסקאות מסומנות</string>
     <string name="feature_dashboard_ui_flagged_overdue">באיחור: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">יש להתחבר מחדש כדי להמשיך בסנכרון</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">חיבור בנקאי %d</item>
+        <item quantity="two">%d חיבורים בנקאיים</item>
+        <item quantity="other">%d חיבורים בנקאיים</item>
+    </plurals>
 </resources>

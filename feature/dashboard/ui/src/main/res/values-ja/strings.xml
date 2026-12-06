@@ -95,4 +95,8 @@
     <string name="feature_dashboard_ui_attention">要確認</string>
     <string name="feature_dashboard_ui_flagged">フラグ付きの取引</string>
     <string name="feature_dashboard_ui_flagged_overdue">期限切れ: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">同期を続けるには再接続してください</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="other">%d件の銀行接続</item>
+    </plurals>
 </resources>

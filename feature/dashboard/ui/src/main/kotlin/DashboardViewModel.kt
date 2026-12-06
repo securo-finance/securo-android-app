@@ -9,6 +9,9 @@ import com.usesecuro.core.common.network.SecuroDispatchers.Default
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsRepository
 import com.usesecuro.feature.budgets.repositoryapi.summary
+import com.usesecuro.feature.connections.repositoryapi.BankConnection
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsRepository
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardRepository
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
@@ -53,8 +56,11 @@ internal data class DashboardUiState(
     val budgets: BudgetSummary? = null,
     /** The month's latest transactions that already happened, newest first (from the device's copy). */
     val recent: List<Transaction> = emptyList(),
-    /** Flagged transactions past their reminder date; counted only on the current month (it's about now). */
-    val overdueFlags: Int = 0,
+    /**
+     * Overdue flags and bank connections that stopped syncing; shown only on the current month
+     * (it's about now).
+     */
+    val attention: HomeAttention = HomeAttention(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -63,6 +69,7 @@ internal class DashboardViewModel @Inject constructor(
     private val repository: DashboardRepository,
     private val budgetsRepository: BudgetsRepository,
     transactionsRepository: TransactionsRepository,
+    private val connectionsRepository: ConnectionsRepository,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
     private val dayClock: DayClock,
     private val clock: MonthClock,
@@ -73,6 +80,9 @@ internal class DashboardViewModel @Inject constructor(
     private val month = MutableStateFlow(currentMonth())
     private val refresh = MutableStateFlow(RefreshState())
     private var refreshJob: Job? = null
+
+    /** Names of the bank connections Securo can't sync until they're reconnected, as last read. */
+    private val brokenConnections = MutableStateFlow(emptyList<String>())
 
     val uiState: StateFlow<DashboardUiState> = combine(
         month,
@@ -91,7 +101,8 @@ internal class DashboardViewModel @Inject constructor(
                     .map { target to recentTransactions(it, today = dayClock.today()) }
             },
             transactionsRepository.observeAll().map { overdueFlagCount(it, today = dayClock.today()) },
-        ) { recent, overdue -> HomeLists(recent.first, recent.second, overdue) }
+            brokenConnections,
+        ) { recent, overdue, broken -> HomeLists(recent.first, recent.second, HomeAttention(overdue, broken)) }
             .flowOn(defaultDispatcher),
     ) { month, presentation, refresh, (budgetMonth, budgets), lists ->
         DashboardUiState(
@@ -104,7 +115,7 @@ internal class DashboardViewModel @Inject constructor(
             updateFailure = refresh.updateFailure,
             budgets = budgets.takeIf { budgetMonth == month },
             recent = lists.recent.takeIf { lists.month == month }.orEmpty(),
-            overdueFlags = lists.overdueFlags.takeIf { month >= currentMonth() } ?: 0,
+            attention = lists.attention.takeIf { month >= currentMonth() } ?: HomeAttention(),
         )
     }.stateIn(
         viewModelScope,
@@ -114,6 +125,7 @@ internal class DashboardViewModel @Inject constructor(
 
     init {
         refresh(showProgress = false)
+        loadConnections()
         // A transaction added, edited or deleted reached Securo: its totals changed. Quietly, and
         // even if a refresh started before the change was sent (it would bring the old figures).
         viewModelScope.launch {
@@ -145,6 +157,8 @@ internal class DashboardViewModel @Inject constructor(
     fun refresh(showProgress: Boolean = false) {
         if (refreshJob?.isActive == true) return
         val target = month.value
+        // A pull asks again whether a bank connection broke (or was fixed) since Home opened.
+        if (showProgress) loadConnections()
         refresh.update { it.copy(isRefreshing = showProgress, error = null) }
         // The budgets card has its own figures; they update alongside, quietly.
         viewModelScope.launch { budgetsRepository.refresh(target) }
@@ -152,6 +166,17 @@ internal class DashboardViewModel @Inject constructor(
             val error = repository.refresh(target)
             // A month change meanwhile makes this result stale.
             if (month.value == target) refresh.value = RefreshState(error = error, updateFailure = error)
+        }
+    }
+
+    /**
+     * Reads the workspace's bank connections. Online only: a failure (offline, a viewer, a server
+     * without connections) keeps what was last read, so a dropped request never hides a broken one.
+     */
+    private fun loadConnections() {
+        viewModelScope.launch {
+            val result = connectionsRepository.connections() as? ConnectionsResult.Success ?: return@launch
+            brokenConnections.value = result.value.filter { it.status.needsReconnect }.map(BankConnection::name)
         }
     }
 
@@ -166,8 +191,8 @@ internal class DashboardViewModel @Inject constructor(
         _view.value = view
     }
 
-    /** Home's lists from the device's copy: [recent] belongs to [month]; [overdueFlags] to every month. */
-    private data class HomeLists(val month: LocalDate, val recent: List<Transaction>, val overdueFlags: Int)
+    /** Home's lists: [recent] belongs to [month]; [attention] to every month. */
+    private data class HomeLists(val month: LocalDate, val recent: List<Transaction>, val attention: HomeAttention)
 
     private data class RefreshState(
         val isRefreshing: Boolean = false,
