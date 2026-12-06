@@ -108,6 +108,12 @@ enum class TopLevelDestination(
                 ?: entries.firstOrNull { it.name == name }?.let { it to null }
         }
 
+        /**
+         * The launcher shortcut that opens [screen], if any: opening it from inside the app (Home's
+         * shortcut row) counts as using that shortcut, so the launcher ranks them by real habit.
+         */
+        fun shortcutFor(screen: NavKey): LauncherShortcut? = LauncherShortcut.entries.firstOrNull { it.screen == screen }
+
         private val LauncherShortcut.screen: NavKey
             get() = when (this) {
                 LauncherShortcut.EXPENSE -> TransactionEditorKey(kind = TransactionEditorKind.EXPENSE)

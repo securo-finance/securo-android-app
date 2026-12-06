@@ -156,12 +156,14 @@ private fun MainSections(
     val stack = stacks[sectionIndex]
     // Hidden as well while a section root is selecting (its selection bar holds the actions).
     val context = LocalContext.current
-    val sectionBar = remember(context) {
-        EntryPointAccessors.fromApplication(
-            context.applicationContext,
-            NavigationEntryPoint::class.java
-        )
-            .sectionBar()
+    val entryPoint = remember(context) {
+        EntryPointAccessors.fromApplication(context.applicationContext, NavigationEntryPoint::class.java)
+    }
+    val sectionBar = remember(entryPoint) { entryPoint.sectionBar() }
+    // Home's shortcut row opens what the app icon's shortcuts open; each use ranks them for the launcher.
+    val launcherShortcuts = remember(entryPoint) { entryPoint.launcherShortcuts() }
+    val onOpened: (NavKey) -> Unit = remember(launcherShortcuts) {
+        { key -> TopLevelDestination.shortcutFor(key)?.let(launcherShortcuts::reportUsed) }
     }
     val showBar =
         sections[sectionIndex].showsBarOver(stack.lastOrNull()) && !sectionBar.hiddenBySelection
@@ -284,6 +286,7 @@ private fun MainSections(
                         stacks[index],
                         entryInstallers,
                         openSection = openSection,
+                        onOpened = onOpened,
                         decorators = listOf(
                             stateDecorators[index],
                             viewModelDecorators[index],
@@ -411,14 +414,19 @@ private fun AppNavDisplay(
     modifier: Modifier = Modifier,
     /** Shows another section for its first screen's key; `true` when it did, so nothing is pushed. */
     openSection: (NavKey) -> Boolean = { false },
+    /** A screen was pushed on this stack (not one a double tap dropped). */
+    onOpened: (NavKey) -> Unit = {},
 ) {
     val guard = rememberNavigationGuard()
     val currentOpenSection by rememberUpdatedState(openSection)
+    val currentOnOpened by rememberUpdatedState(onOpened)
     val navigator = remember(stack, guard) {
         object : AppNavigator {
             override fun navigate(key: NavKey) {
-                if (!currentOpenSection(key)) {
+                if (!currentOpenSection(key) &&
                     guard.navigate(stack, key, replaceTop = replacesOpenDetail(stack.lastOrNull(), key))
+                ) {
+                    currentOnOpened(key)
                 }
             }
 
