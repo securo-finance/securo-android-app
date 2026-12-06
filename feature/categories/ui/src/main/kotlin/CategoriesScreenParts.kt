@@ -20,8 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Visibility
@@ -117,11 +116,7 @@ internal fun SectionHeader(
             stringResource(R.string.feature_categories_ui_badge_hidden),
             MaterialTheme.colorScheme.outline
         )
-        Icon(
-            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        ExpandChevron(!collapsed, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         more?.let {
             IconButton(onClick = it) {
                 Icon(

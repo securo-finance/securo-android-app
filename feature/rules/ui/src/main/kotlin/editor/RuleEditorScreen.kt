@@ -29,8 +29,9 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.animation.AnimatedVisibility
+import com.usesecuro.core.designsystem.theme.ExpandMotion
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -333,12 +334,10 @@ private fun PreviewCard(uiState: RuleEditorUiState, actions: RuleEditorActions) 
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Icon(
-                if (preview.isOpen) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = null
-            )
+            ExpandChevron(preview.isOpen)
         }
-        if (preview.isOpen) {
+        AnimatedVisibility(preview.isOpen, enter = ExpandMotion.enter(), exit = ExpandMotion.exit()) {
+            Column {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             Column(
                 Modifier.padding(dims.spacing.l),
@@ -414,6 +413,7 @@ private fun PreviewCard(uiState: RuleEditorUiState, actions: RuleEditorActions) 
                         }
                     }
                 }
+            }
             }
         }
     }
