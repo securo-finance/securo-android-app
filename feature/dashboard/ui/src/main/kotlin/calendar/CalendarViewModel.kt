@@ -86,7 +86,9 @@ internal class CalendarViewModel @Inject constructor(
         CalendarUiState(
             month = month,
             filters = filters,
-            presentation = presentation?.takeIf { it.month == month },
+            // The month just left stays on screen for the moment the new one takes to build, so
+            // the calendar steps from it to the next instead of blinking through a skeleton.
+            presentation = presentation,
             categories = categories.filter { !it.isHidden && it.countsAsSpending }
                 .sortedBy { it.name.lowercase() },
             categoriesById = categories.associateBy { it.id },

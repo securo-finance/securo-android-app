@@ -1,6 +1,10 @@
 package com.usesecuro.core.ui.calendar
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.usesecuro.core.designsystem.theme.StepMotion
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
@@ -58,11 +62,19 @@ fun MonthBar(
             enabled = month != homeMonth,
             modifier = Modifier.weight(1f)
         ) {
-            Text(
-                formatMonthYear(month, locale),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            // The name steps the same way as the calendar under it.
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            AnimatedContent(
+                targetState = month,
+                transitionSpec = { StepMotion.transition(forward = targetState > initialState, rtl = rtl) },
+                label = "monthName",
+            ) { shown ->
+                Text(
+                    formatMonthYear(shown, locale),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
         }
         IconButton(
             onClick = { onSelectMonth(month.plus(DatePeriod(months = 1))) },

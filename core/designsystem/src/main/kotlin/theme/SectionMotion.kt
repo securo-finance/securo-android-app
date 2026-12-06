@@ -5,8 +5,12 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.ui.unit.IntOffset
 
 /**
  * How the screen changes when the user picks another section in the bar or the rail: a fade-through.
@@ -30,6 +34,45 @@ object SectionMotion {
     /** The fade-through for an `AnimatedContent` keyed by the selected section. */
     fun transition(): ContentTransform =
         (fadeIn(fadeIn) + scaleIn(scaleIn, initialScale = INITIAL_SCALE)) togetherWith fadeOut(fadeOut)
+}
+
+/**
+ * Stepping between ordered siblings, like a calendar's months: Material's shared axis on X.
+ *
+ * Unlike sections, months have an order, so the motion says which way time went: the next month
+ * comes in from the end side (the right, or the left in right-to-left layouts) while the one
+ * leaving drifts the other way and fades out quickly. Only a short distance ([SLIDE_FRACTION] of
+ * the width), so the eye reads a step, not a page being dragged. Springs, so arrows tapped in a row
+ * carry on from where the last step is; the system animation scale turns it into a cut.
+ */
+object StepMotion {
+    private val slide: FiniteAnimationSpec<IntOffset> =
+        spring(SPATIAL_DAMPING, SPATIAL_DEFAULT_STIFFNESS, IntOffset.VisibilityThreshold)
+
+    /** How far the content travels, as a fraction of its width. */
+    const val SLIDE_FRACTION = 0.12f
+
+    /**
+     * Where the arriving content comes from: 1 from the right, -1 from the left. Later months come
+     * from the end side: the right in left-to-right layouts, the left in right-to-left ones.
+     */
+    fun enterSide(forward: Boolean, rtl: Boolean): Int = if (forward != rtl) 1 else -1
+
+    /**
+     * The step for an `AnimatedContent` keyed by the shown month: [forward] when it moved later in
+     * time; [rtl] mirrors the direction.
+     */
+    fun transition(forward: Boolean, rtl: Boolean): ContentTransform {
+        val sign = enterSide(forward, rtl)
+        fun distance(width: Int) = (width * SLIDE_FRACTION).toInt()
+        return (
+            slideInHorizontally(slide) { sign * distance(it) } +
+                fadeIn(spring(EFFECTS_DAMPING, EFFECTS_DEFAULT_STIFFNESS))
+            ) togetherWith (
+            slideOutHorizontally(slide) { -sign * distance(it) } +
+                fadeOut(spring(EFFECTS_DAMPING, EFFECTS_FAST_STIFFNESS))
+            )
+    }
 }
 
 /**
