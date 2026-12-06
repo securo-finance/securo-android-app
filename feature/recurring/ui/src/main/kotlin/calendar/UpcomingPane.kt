@@ -38,6 +38,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.MovingItem
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.calendar.MonthCalendar
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.core.ui.money.MoneyText
@@ -119,11 +121,15 @@ internal fun UpcomingPane(
                         ),
                     )
                 }
+                // Tapping a day swaps the rows below the calendar: the rows that stay glide, new ones
+                // fade in (ListMotion), so the eye keeps its place instead of the list redrawing at once.
                 item(key = UpcomingItem.LIST_HEADER.key) {
-                    ListHeader(
-                        uiState.selectedDay,
-                        actions.onSelectDay
-                    )
+                    MovingItem {
+                        ListHeader(
+                            uiState.selectedDay,
+                            actions.onSelectDay
+                        )
+                    }
                 }
                 if (upcoming.items.isEmpty()) {
                     item(key = UpcomingItem.EMPTY.key) {
@@ -131,7 +137,7 @@ internal fun UpcomingPane(
                             stringResource(if (uiState.selectedDay == null) R.string.feature_recurring_ui_calendar_empty_month else R.string.feature_recurring_ui_calendar_empty_day),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.contentWidth().padding(
+                            modifier = listItemMotion().contentWidth().padding(
                                 horizontal = dims.spacing.l,
                                 vertical = dims.spacing.xl
                             ),
@@ -149,12 +155,19 @@ internal fun UpcomingPane(
                     Triple(UpcomingItem.BILLS_HEADER, R.string.feature_recurring_ui_bills, bills),
                 ).filter { it.third.isNotEmpty() }.forEach { (header, title, rows) ->
                     item(key = header.key) {
-                        FlowHeader(title, rows.size, income = header == UpcomingItem.INCOME_HEADER)
+                        FlowHeader(
+                            title,
+                            rows.size,
+                            income = header == UpcomingItem.INCOME_HEADER,
+                            modifier = listItemMotion(),
+                        )
                     }
                     items(rows, key = { "${it.rule.id}-${it.date}" }) { occurrence ->
                         OccurrenceRow(
                             occurrence,
-                            onClick = { actions.onOpenRule(occurrence.rule.id) })
+                            onClick = { actions.onOpenRule(occurrence.rule.id) },
+                            modifier = listItemMotion(),
+                        )
                     }
                 }
             }
@@ -289,12 +302,12 @@ internal fun FlowHeader(title: Int, count: Int, income: Boolean, modifier: Modif
 }
 
 @Composable
-private fun OccurrenceRow(occurrence: Occurrence, onClick: () -> Unit) {
+private fun OccurrenceRow(occurrence: Occurrence, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     val rule = occurrence.rule
     val locale = LocalLocale.current.platformLocale
     val formatter = remember(locale) { DateTimeFormatter.ofPattern("EEE d MMM", locale) }
-    Column(Modifier.contentWidth()) {
+    Column(modifier.contentWidth()) {
         Row(
             Modifier.fillMaxWidth().clickable(onClick = onClick)
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.sPlus),
