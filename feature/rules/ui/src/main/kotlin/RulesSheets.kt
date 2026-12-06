@@ -16,8 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -40,6 +38,7 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.feature.rules.repositoryapi.RulePack
 import com.usesecuro.core.ui.sheet.SheetTitle
+import com.usesecuro.core.ui.layout.SortDirectionArrow
 
 internal data class SheetOption(
     val id: String?,
@@ -77,8 +76,8 @@ internal fun OptionsSheet(
                     },
                     trailing = if (isSelected && ascending != null) {
                         {
-                            Icon(
-                                if (ascending) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                            SortDirectionArrow(
+                                ascending,
                                 contentDescription = stringResource(if (ascending) R.string.feature_rules_ui_ascending else R.string.feature_rules_ui_descending),
                                 modifier = Modifier.size(dims.icon.medium),
                             )
