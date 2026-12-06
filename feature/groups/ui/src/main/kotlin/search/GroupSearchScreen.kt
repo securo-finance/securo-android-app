@@ -1,5 +1,6 @@
 package com.usesecuro.feature.groups.ui.search
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -168,7 +169,7 @@ internal fun GroupSearchScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     items(results.groups, key = { it.id }) { group ->
-                        GroupRow(group, onClick = { onOpenGroup(group.id) })
+                        GroupRow(group, onClick = { onOpenGroup(group.id) }, modifier = listItemMotion())
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.payees.ui.search
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.form.SecuroFilledTextField
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -164,7 +165,7 @@ internal fun PayeeSearchScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     items(results.payees, key = { it.id }) { payee ->
-                        PayeeRow(payee = payee, onClick = { onOpenPayee(payee.id) })
+                        PayeeRow(payee = payee, onClick = { onOpenPayee(payee.id) }, modifier = listItemMotion())
                     }
                 }
             }

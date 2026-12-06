@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import android.net.Uri
@@ -544,11 +545,11 @@ internal fun LazyListScope.ruleItems(
     row: @Composable (rule: Rule, modifier: Modifier, card: Boolean) -> Unit,
 ) {
     if (!twoColumns) {
-        items(rules, key = { it.id }) { rule -> row(rule, Modifier, false) }
+        items(rules, key = { it.id }) { rule -> row(rule, listItemMotion(), false) }
         return
     }
     items(rules.chunked(2), key = { pair -> "pair-" + pair.first().id }) { pair ->
-        CardLine {
+        CardLine(listItemMotion()) {
             pair.forEach { rule -> row(rule, Modifier.weight(1f).fillMaxHeight(), true) }
             if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
@@ -560,10 +561,10 @@ internal fun LazyListScope.ruleItems(
  * the cards like the other grids of cards.
  */
 @Composable
-internal fun CardLine(content: @Composable RowScope.() -> Unit) {
+internal fun CardLine(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     val dims = MaterialTheme.dims
     Row(
-        Modifier.wideContentWidth().height(IntrinsicSize.Min).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+        modifier.wideContentWidth().height(IntrinsicSize.Min).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
         content = content,
     )

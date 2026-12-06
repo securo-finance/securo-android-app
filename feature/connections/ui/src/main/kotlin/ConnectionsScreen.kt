@@ -1,5 +1,6 @@
 package com.usesecuro.feature.connections.ui
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.network.shouldShow
@@ -220,6 +221,7 @@ internal fun ConnectionsScreen(
                                 onReconnect = { onReconnect(connection) },
                                 onDisconnect = { confirmDisconnect = connection.id },
                                 onOpenSettings = { onOpenSettings(connection) },
+                                modifier = listItemMotion(),
                             )
                         }
                     }

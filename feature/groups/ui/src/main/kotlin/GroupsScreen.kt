@@ -1,5 +1,6 @@
 package com.usesecuro.feature.groups.ui
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
 import com.usesecuro.core.ui.network.shouldShow
@@ -242,7 +243,9 @@ internal fun GroupsScreen(
                                 else -> items(groups, key = { it.id }) { group ->
                                     GroupRow(
                                         group,
-                                        onClick = { onNavigate(GroupDetailKey(group.id)) })
+                                        onClick = { onNavigate(GroupDetailKey(group.id)) },
+                                        modifier = listItemMotion(),
+                                    )
                                 }
                             }
                         }
@@ -255,9 +258,9 @@ internal fun GroupsScreen(
 }
 
 @Composable
-internal fun GroupRow(group: SplitGroup, onClick: () -> Unit) {
+internal fun GroupRow(group: SplitGroup, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
+    Column(modifier.contentWidth()) {
         Row(
             Modifier.fillMaxWidth().clickable(onClick = onClick)
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),

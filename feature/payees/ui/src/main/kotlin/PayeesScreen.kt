@@ -1,5 +1,6 @@
 package com.usesecuro.feature.payees.ui
 
+import com.usesecuro.core.designsystem.theme.MovingCell
 import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
@@ -299,26 +300,28 @@ internal fun PayeesScreen(
                                                 }
                                             }
                                             val onToggleFavorite = { actions.onToggleFavorite(payee.id, !payee.isFavorite) }
-                                            if (tiles) {
-                                                PayeeTile(
-                                                    payee = payee,
-                                                    onClick = onClick,
-                                                    selecting = uiState.isSelecting,
-                                                    selected = payee.id in uiState.selected,
-                                                    onLongClick = { actions.onToggleSelection(payee.id) },
-                                                    onToggleFavorite = onToggleFavorite,
-                                                )
-                                            } else {
-                                                // Centered at the content width, like the list it replaced.
-                                                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                                                    PayeeRow(
+                                            MovingCell {
+                                                if (tiles) {
+                                                    PayeeTile(
                                                         payee = payee,
+                                                        onClick = onClick,
                                                         selecting = uiState.isSelecting,
                                                         selected = payee.id in uiState.selected,
-                                                        onClick = onClick,
                                                         onLongClick = { actions.onToggleSelection(payee.id) },
                                                         onToggleFavorite = onToggleFavorite,
                                                     )
+                                                } else {
+                                                    // Centered at the content width, like the list it replaced.
+                                                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                                                        PayeeRow(
+                                                            payee = payee,
+                                                            selecting = uiState.isSelecting,
+                                                            selected = payee.id in uiState.selected,
+                                                            onClick = onClick,
+                                                            onLongClick = { actions.onToggleSelection(payee.id) },
+                                                            onToggleFavorite = onToggleFavorite,
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }
