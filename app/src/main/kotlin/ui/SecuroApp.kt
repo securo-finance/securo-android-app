@@ -84,6 +84,7 @@ import com.usesecuro.core.notifications.SECTION_NOTIFICATIONS
 import com.usesecuro.feature.settings.navigation.AccountSecurityKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
+import com.usesecuro.securoapp.LauncherShortcut
 import com.usesecuro.securoapp.R
 import com.usesecuro.securoapp.navigation.TopLevelDestination
 import com.usesecuro.feature.transactions.ui.TransactionUndoHost
@@ -228,7 +229,8 @@ private fun MainSections(
             openNotifications()
             return@LaunchedEffect
         }
-        val (target, screen) = TopLevelDestination.forRequest(requested) ?: return@LaunchedEffect
+        val (target, screen) = TopLevelDestination.forRequest(requested) { it in LauncherShortcut.offeredFor(access) }
+            ?: return@LaunchedEffect
         requests.done()
         if (target !in shownSections) return@LaunchedEffect
         val targetStack = stacks[target.ordinal]
