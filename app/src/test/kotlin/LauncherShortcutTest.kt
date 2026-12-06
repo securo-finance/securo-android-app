@@ -53,6 +53,15 @@ class LauncherShortcutTest {
     }
 
     @Test
+    fun aShortcutTheWorkspaceDoesntAllowOpensJustHome() {
+        // The Quick Settings tile is always there; in a view-only workspace it can't open the form.
+        val viewOnly = WorkspaceAccess(canWrite = false)
+        val allow = { shortcut: LauncherShortcut -> shortcut in LauncherShortcut.offeredFor(viewOnly) }
+        assertEquals(HOME to null, TopLevelDestination.forRequest(EXPENSE.request, allow))
+        assertEquals(HOME to TransactionSearchKey, TopLevelDestination.forRequest(SEARCH.request, allow))
+    }
+
+    @Test
     fun homesRowCountsAsUsingTheShortcut() {
         assertEquals(EXPENSE, TopLevelDestination.shortcutFor(TransactionEditorKey(kind = TransactionEditorKind.EXPENSE)))
         assertEquals(INCOME, TopLevelDestination.shortcutFor(TransactionEditorKey(kind = TransactionEditorKind.INCOME)))

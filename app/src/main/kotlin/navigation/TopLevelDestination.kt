@@ -99,12 +99,17 @@ enum class TopLevelDestination(
 
         /**
          * The section and the screen to open for a request from outside the app, by name. Budget
-         * alerts still ask for "BUDGETS" (`SECTION_BUDGETS`), which now sits under Plan.
+         * alerts still ask for "BUDGETS" (`SECTION_BUDGETS`), which now sits under Plan. A shortcut
+         * the active workspace doesn't [allow] (the Quick Settings tile's New expense in a view-only
+         * workspace, a pinned shortcut from another role) opens just Home.
          */
-        fun forRequest(name: String?): Pair<TopLevelDestination, NavKey?>? = when (name) {
+        fun forRequest(
+            name: String?,
+            allow: (LauncherShortcut) -> Boolean = { true },
+        ): Pair<TopLevelDestination, NavKey?>? = when (name) {
             LEGACY_BUDGETS -> PLAN to BudgetsKey
             // Launcher shortcuts: the form (or the search) over Home, so Back lands on Home.
-            else -> LauncherShortcut.forRequest(name)?.let { HOME to it.screen }
+            else -> LauncherShortcut.forRequest(name)?.let { HOME to it.screen.takeIf { _ -> allow(it) } }
                 ?: entries.firstOrNull { it.name == name }?.let { it to null }
         }
 
