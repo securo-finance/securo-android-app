@@ -56,7 +56,6 @@
     <string name="feature_payees_ui_top_category">よく使うカテゴリ</string>
     <string name="feature_payees_ui_recent">最近の取引</string>
     <string name="feature_payees_ui_needs_connection">合計と最近の取引にはサーバーへの接続が必要です。</string>
-    <string name="feature_payees_ui_loading">読み込んでいます…</string>
     <string name="feature_payees_ui_no_transactions">この支払先との取引はまだありません。</string>
     <string name="feature_payees_ui_notes">メモ</string>
     <string name="feature_payees_ui_new_title">新しい支払先</string>

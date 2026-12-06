@@ -123,6 +123,21 @@ private fun PayeeDetailOfflinePreview() {
 
 @PreviewLightDark
 @Composable
+private fun PayeeDetailFiguresLoadingPreview() {
+    SecuroTheme {
+        PayeeDetailScreen(
+            uiState = PayeeDetailUiState(isLoading = false, payee = previewPayee),
+            onToggleFavorite = {},
+            onDelete = {},
+            onDismissError = {},
+            onEdit = {},
+            onBack = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
 private fun PayeeDetailLoadingPreview() {
     SecuroTheme {
         PayeeDetailScreen(

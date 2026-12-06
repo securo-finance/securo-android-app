@@ -74,7 +74,6 @@
     <string name="feature_payees_ui_top_category">Najpoužívanejšia kategória</string>
     <string name="feature_payees_ui_recent">Posledné transakcie</string>
     <string name="feature_payees_ui_needs_connection">Súčty a posledné transakcie potrebujú pripojenie k serveru.</string>
-    <string name="feature_payees_ui_loading">Načítava sa…</string>
     <string name="feature_payees_ui_no_transactions">S týmto príjemcom zatiaľ nie sú žiadne transakcie.</string>
     <string name="feature_payees_ui_notes">Poznámky</string>
     <string name="feature_payees_ui_new_title">Nový príjemca</string>

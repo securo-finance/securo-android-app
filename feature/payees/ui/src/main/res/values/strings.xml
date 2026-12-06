@@ -62,7 +62,6 @@
     <string name="feature_payees_ui_top_category">Most used category</string>
     <string name="feature_payees_ui_recent">Recent transactions</string>
     <string name="feature_payees_ui_needs_connection">Totals and recent transactions need a connection to your server.</string>
-    <string name="feature_payees_ui_loading">Loading…</string>
     <string name="feature_payees_ui_no_transactions">No transactions with this payee yet.</string>
     <string name="feature_payees_ui_notes">Notes</string>
     <string name="feature_payees_ui_new_title">New payee</string>

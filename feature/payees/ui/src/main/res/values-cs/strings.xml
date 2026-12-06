@@ -74,7 +74,6 @@
     <string name="feature_payees_ui_top_category">Nejčastější kategorie</string>
     <string name="feature_payees_ui_recent">Nedávné transakce</string>
     <string name="feature_payees_ui_needs_connection">Součty a nedávné transakce vyžadují připojení k vašemu serveru.</string>
-    <string name="feature_payees_ui_loading">Načítání…</string>
     <string name="feature_payees_ui_no_transactions">S tímto příjemcem zatím nejsou žádné transakce.</string>
     <string name="feature_payees_ui_notes">Poznámky</string>
     <string name="feature_payees_ui_new_title">Nový příjemce</string>

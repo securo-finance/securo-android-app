@@ -62,7 +62,6 @@
     <string name="feature_payees_ui_top_category">Πιο συχνή κατηγορία</string>
     <string name="feature_payees_ui_recent">Πρόσφατες συναλλαγές</string>
     <string name="feature_payees_ui_needs_connection">Τα σύνολα και οι πρόσφατες συναλλαγές χρειάζονται σύνδεση με τον διακομιστή σας.</string>
-    <string name="feature_payees_ui_loading">Φόρτωση…</string>
     <string name="feature_payees_ui_no_transactions">Δεν υπάρχουν ακόμη συναλλαγές με αυτόν τον δικαιούχο.</string>
     <string name="feature_payees_ui_notes">Σημειώσεις</string>
     <string name="feature_payees_ui_new_title">Νέος δικαιούχος</string>
