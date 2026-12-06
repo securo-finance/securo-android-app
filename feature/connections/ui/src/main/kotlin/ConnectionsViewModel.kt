@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.feature.connections.repositoryapi.BankConnection
 import com.usesecuro.feature.connections.repositoryapi.BankProvider
+import com.usesecuro.feature.connections.repositoryapi.ConnectFlow
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsRepository
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
@@ -21,17 +22,21 @@ import kotlinx.coroutines.launch
 internal data class ConnectionsUiState(
     /** `null` until the first answer. */
     val connections: List<BankConnection>? = null,
-    /** Securo's providers by id, for each connection's label. */
+    /** Securo's providers by id, for each connection's label and how it reconnects. */
     val providers: Map<String, BankProvider> = emptyMap(),
+    /** The server answered that none of its providers is set up: "Connect a bank" would lead nowhere. */
+    val noProviders: Boolean = false,
     val isRefreshing: Boolean = false,
     /** The list couldn't be loaded (shown instead of it when there is none yet). */
     val error: ConnectionsError? = null,
-    /** The connection a sync is running for. */
+    /** The connection a sync, renewal or disconnect is running for. */
     val busyId: String? = null,
     val message: ConnectionsMessage? = null,
     /** An `https` address for the Route to open in the browser, once. */
     val openUrl: String? = null,
-    /** Securo's web app (its Accounts page), where banks are connected and set up. */
+    /** A token connection to renew: the Route opens the connect screen for it, once. */
+    val renewWithToken: BankConnection? = null,
+    /** Securo's web app (its Accounts page), for what only the web can do. */
     val webUrl: String? = null,
 )
 
@@ -39,16 +44,17 @@ internal sealed interface ConnectionsMessage {
     data class Synced(val name: String, val mergedCount: Int, val rateLimited: Boolean) :
         ConnectionsMessage
 
+    data class Disconnected(val name: String) : ConnectionsMessage
+
+    data class SettingsSaved(val name: String) : ConnectionsMessage
+
     data class Failed(val error: ConnectionsError, val detail: String? = null) : ConnectionsMessage
 
     /** No browser on the phone to open the page in. */
     data object NoBrowser : ConnectionsMessage
 }
 
-/**
- * The workspace's bank connections, read from Securo each time (online only). The app shows how
- * each one is doing and can sync it; connecting, renewing and setting a bank up happen on the web.
- */
+/** The workspace's bank connections, read from Securo each time (online only). */
 @HiltViewModel
 internal class ConnectionsViewModel @Inject constructor(
     private val repository: ConnectionsRepository,
@@ -60,6 +66,17 @@ internal class ConnectionsViewModel @Inject constructor(
 
     init {
         refresh()
+        // A connection renamed or changed on its settings screen.
+        viewModelScope.launch {
+            repository.settingsSaved.collect { saved ->
+                state.update {
+                    it.copy(
+                        connections = it.connections?.map { other -> if (other.id == saved.id) saved else other },
+                        message = ConnectionsMessage.SettingsSaved(saved.name),
+                    )
+                }
+            }
+        }
         viewModelScope.launch {
             val web = repository.webAccountsUrl()
             state.update { it.copy(webUrl = web) }
@@ -69,7 +86,7 @@ internal class ConnectionsViewModel @Inject constructor(
     /**
      * Loads the list (and the providers, for labels); [showProgress] for pull-to-refresh only. A
      * running load isn't started twice. Also runs when the app comes back from the browser, where a
-     * bank may have just been connected or renewed.
+     * bank may have just been connected.
      */
     fun refresh(showProgress: Boolean = false) {
         if (refreshJob?.isActive == true) return
@@ -77,7 +94,12 @@ internal class ConnectionsViewModel @Inject constructor(
         refreshJob = viewModelScope.launch {
             if (state.value.providers.isEmpty()) {
                 (repository.providers() as? ConnectionsResult.Success)?.let { result ->
-                    state.update { it.copy(providers = result.value.associateBy(BankProvider::name)) }
+                    state.update {
+                        it.copy(
+                            providers = result.value.associateBy(BankProvider::name),
+                            noProviders = result.value.none(BankProvider::configured),
+                        )
+                    }
                 }
             }
             when (val result = repository.connections()) {
@@ -128,8 +150,37 @@ internal class ConnectionsViewModel @Inject constructor(
         }
     }
 
-    /** Renewing a bank's access is done on Securo's web app, where the bank was connected. */
-    fun reconnect() = openWeb()
+    /**
+     * Renews a connection the way its provider allows: the bank's page in the browser, a new setup
+     * token in the app, or (a provider window that runs only on the web) Securo's web app.
+     */
+    fun reconnect(connection: BankConnection) {
+        when (state.value.providers[connection.provider]?.flow) {
+            ConnectFlow.TOKEN -> state.update { it.copy(renewWithToken = connection) }
+            ConnectFlow.OAUTH -> busy(connection) {
+                when (val result = repository.renewalUrl(connection.id)) {
+                    is ConnectionsResult.Success -> state.update { it.copy(openUrl = result.value) }
+                    is ConnectionsResult.Failure -> fail(result)
+                }
+            }
+
+            else -> openWeb()
+        }
+    }
+
+    /** Removes the connection (the user confirmed); Securo deletes its accounts and transactions. */
+    fun disconnect(connection: BankConnection) = busy(connection) {
+        when (val result = repository.disconnect(connection.id)) {
+            is ConnectionsResult.Success -> state.update {
+                it.copy(
+                    connections = it.connections?.filterNot { other -> other.id == connection.id },
+                    message = ConnectionsMessage.Disconnected(connection.name),
+                )
+            }
+
+            is ConnectionsResult.Failure -> fail(result)
+        }
+    }
 
     fun openWeb() {
         val web = state.value.webUrl ?: return
@@ -142,6 +193,8 @@ internal class ConnectionsViewModel @Inject constructor(
             message = if (opened) it.message else ConnectionsMessage.NoBrowser
         )
     }
+
+    fun renewalShown() = state.update { it.copy(renewWithToken = null) }
 
     fun dismissMessage() = state.update { it.copy(message = null) }
 

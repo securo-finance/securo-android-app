@@ -74,6 +74,7 @@ internal fun AccountsRoute(
     onOpenAccount: (String) -> Unit,
     onAddAccount: () -> Unit,
     modifier: Modifier = Modifier,
+    onConnectBank: (() -> Unit)? = null,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
     header: (@Composable () -> Unit)? = null,
@@ -86,6 +87,7 @@ internal fun AccountsRoute(
         onDismissError = viewModel::dismissRefreshError,
         onOpenAccount = onOpenAccount,
         onAddAccount = onAddAccount,
+        onConnectBank = onConnectBank,
         showTopBar = showTopBar,
         onBack = onBack,
         header = header,
@@ -102,6 +104,8 @@ internal fun AccountsScreen(
     onOpenAccount: (String) -> Unit,
     onAddAccount: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens Securo's bank connection, offered while there are no accounts yet. */
+    onConnectBank: (() -> Unit)? = null,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
     /** Shown under the net worth (or alone, when there are no accounts yet): a host's own entries. */
@@ -136,7 +140,8 @@ internal fun AccountsScreen(
             0
         ),
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            // With no accounts yet, the empty state offers "Add account" beside "Connect a bank".
+            if (LocalWorkspaceAccess.current.canWrite && !uiState.isEmpty) {
                 SecuroExtendedFab(
                     visible = fab.visible,
                     onClick = onAddAccount,
@@ -156,7 +161,7 @@ internal fun AccountsScreen(
         ) {
             when {
                 uiState.isLoading -> AccountsLoading()
-                uiState.isEmpty -> EmptyAccounts(onAddAccount, header)
+                uiState.isEmpty -> EmptyAccounts(onAddAccount, onConnectBank.takeIf { uiState.canConnectBank }, header)
                 else -> AccountsList(uiState, onOpenAccount, header)
             }
         }
@@ -374,8 +379,13 @@ private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit, mod
 }
 
 @Composable
-private fun EmptyAccounts(onAddAccount: () -> Unit, header: (@Composable () -> Unit)?) {
+private fun EmptyAccounts(
+    onAddAccount: () -> Unit,
+    onConnectBank: (() -> Unit)?,
+    header: (@Composable () -> Unit)?,
+) {
     val dims = MaterialTheme.dims
+    val canWrite = LocalWorkspaceAccess.current.canWrite
     // Scrollable so pull-to-refresh still works on an empty list.
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -389,11 +399,17 @@ private fun EmptyAccounts(onAddAccount: () -> Unit, header: (@Composable () -> U
             }
         }
         item {
+            // The bank first: one connection keeps the accounts and their transactions coming in,
+            // while an account added by hand stays empty until someone types into it. Both are
+            // outlined and side by side. "Connect a bank" comes only when the server has a
+            // provider ready; otherwise "Add account" stands alone, with nothing said about why.
             EmptyState(
                 message = stringResource(R.string.feature_accounts_ui_empty_body),
                 title = stringResource(R.string.feature_accounts_ui_empty_title),
-                actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_accounts_ui_add) else null,
-                onAction = onAddAccount,
+                actionText = stringResource(R.string.feature_accounts_ui_connect_bank).takeIf { canWrite && onConnectBank != null },
+                onAction = onConnectBank,
+                secondaryActionText = stringResource(R.string.feature_accounts_ui_add).takeIf { canWrite },
+                onSecondaryAction = onAddAccount,
                 modifier = Modifier.padding(dims.spacing.xxl),
                 icon = painterResource(SecuroIcons.Accounts),
             )

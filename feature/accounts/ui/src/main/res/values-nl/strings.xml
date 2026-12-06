@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Rekeningen</string>
     <string name="feature_accounts_ui_add">Rekening toevoegen</string>
+    <string name="feature_accounts_ui_connect_bank">Bank koppelen</string>
     <string name="feature_accounts_ui_manual_accounts">Handmatige rekeningen</string>
     <string name="feature_accounts_ui_connected_accounts">Gekoppelde rekeningen</string>
     <string name="feature_accounts_ui_show_closed">Gesloten rekeningen tonen (%1$d)</string>

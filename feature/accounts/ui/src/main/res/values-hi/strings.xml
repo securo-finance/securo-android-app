@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">खाते</string>
     <string name="feature_accounts_ui_add">खाता जोड़ें</string>
+    <string name="feature_accounts_ui_connect_bank">बैंक कनेक्ट करें</string>
     <string name="feature_accounts_ui_manual_accounts">मैन्युअल खाते</string>
     <string name="feature_accounts_ui_connected_accounts">जुड़े हुए खाते</string>
     <string name="feature_accounts_ui_show_closed">बंद खाते दिखाएँ (%1$d)</string>

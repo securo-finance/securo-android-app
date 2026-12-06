@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Konta</string>
     <string name="feature_accounts_ui_add">Dodaj konto</string>
+    <string name="feature_accounts_ui_connect_bank">Połącz bank</string>
     <string name="feature_accounts_ui_manual_accounts">Konta ręczne</string>
     <string name="feature_accounts_ui_connected_accounts">Konta połączone</string>
     <string name="feature_accounts_ui_show_closed">Pokaż zamknięte konta (%1$d)</string>
