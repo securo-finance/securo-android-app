@@ -141,9 +141,10 @@ internal fun CategoryRow(
     category: Category,
     locked: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
-    ListItemContainer(asCard = false) {
+    ListItemContainer(asCard = false, modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

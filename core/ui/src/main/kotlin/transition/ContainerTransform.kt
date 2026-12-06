@@ -56,6 +56,18 @@ object ContainerTransform {
     /** The key of a holding's row or tile in Wealth, which grows into that asset's detail. */
     fun asset(id: String): String = "securo.containerTransform.asset.$id"
 
+    /** The key of a payee's row in Setup, which grows into that payee's detail. */
+    fun payee(id: String): String = "securo.containerTransform.payee.$id"
+
+    /** The key of a split group's row in Setup, which grows into that group's detail. */
+    fun group(id: String): String = "securo.containerTransform.group.$id"
+
+    /** The key of a rule's row in Setup, which grows into that rule's editor. */
+    fun rule(id: String): String = "securo.containerTransform.rule.$id"
+
+    /** The key of a category's row in Setup, which grows into that category's editor. */
+    fun category(id: String): String = "securo.containerTransform.category.$id"
+
     /** Entry metadata for a screen that grows out of the source sharing [key]. */
     fun target(key: String): Map<String, Any> = mapOf(METADATA_KEY to key)
 }

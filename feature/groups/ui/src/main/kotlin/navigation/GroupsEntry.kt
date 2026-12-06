@@ -1,5 +1,6 @@
 package com.usesecuro.feature.groups.ui.navigation
 
+import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.feature.groups.ui.search.GroupSearchRoute
 import com.usesecuro.feature.groups.navigation.GroupSearchKey
 import com.usesecuro.feature.groups.ui.settle.SettleUpRoute
@@ -27,7 +28,10 @@ internal fun EntryProviderScope<NavKey>.groupsEntry(
     entry<GroupSearchKey> {
         GroupSearchRoute(onOpenGroup = { navigate(GroupDetailKey(it)) }, onBack = back)
     }
-    entry<GroupDetailKey> { key ->
+    // A group's detail grows out of its row; from anywhere else it slides in.
+    entry<GroupDetailKey>(
+        metadata = { key -> ContainerTransform.target(ContainerTransform.group(key.groupId)) },
+    ) { key ->
         GroupDetailRoute(
             groupId = key.groupId,
             onEdit = { navigate(GroupEditorKey(key.groupId)) },

@@ -1,5 +1,7 @@
 package com.usesecuro.feature.groups.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
@@ -244,7 +246,8 @@ internal fun GroupsScreen(
                                     GroupRow(
                                         group,
                                         onClick = { onNavigate(GroupDetailKey(group.id)) },
-                                        modifier = listItemMotion(),
+                                        // The group's detail grows out of its row.
+                                        modifier = listItemMotion().then(containerTransformSource(ContainerTransform.group(group.id))),
                                     )
                                 }
                             }

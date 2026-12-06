@@ -1,5 +1,7 @@
 package com.usesecuro.feature.payees.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.theme.MovingCell
 import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
@@ -313,8 +315,13 @@ internal fun PayeesScreen(
                                                 } else {
                                                     // Centered at the content width, like the list it replaced.
                                                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                                                        // The payee's detail grows out of its row (not while picking rows).
                                                         PayeeRow(
                                                             payee = payee,
+                                                            modifier = containerTransformSource(
+                                                                ContainerTransform.payee(payee.id),
+                                                                enabled = !uiState.isSelecting,
+                                                            ),
                                                             selecting = uiState.isSelecting,
                                                             selected = payee.id in uiState.selected,
                                                             onClick = onClick,
