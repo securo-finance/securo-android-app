@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -221,9 +221,9 @@ private fun AccessLogRow(entry: AccessLogEntry, myEmail: String) {
     ) {
         Icon(
             when (entry.action) {
-                AccessLogAction.UPDATE -> Icons.Outlined.Edit
-                AccessLogAction.DELETE -> Icons.Outlined.DeleteOutline
-                AccessLogAction.OTHER -> Icons.Outlined.Info
+                AccessLogAction.UPDATE -> Icons.Rounded.Edit
+                AccessLogAction.DELETE -> Icons.Rounded.DeleteOutline
+                AccessLogAction.OTHER -> Icons.Rounded.Info
             },
             contentDescription = null,
             tint = secondary,

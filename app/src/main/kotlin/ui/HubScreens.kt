@@ -5,7 +5,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -229,7 +229,7 @@ private fun HubRow(item: HubItem, onOpen: (NavKey) -> Unit) {
         if (enabled) {
             Icon(
                 // Mirrors in right-to-left layouts (Hebrew), like the back arrows.
-                Icons.AutoMirrored.Default.KeyboardArrowRight,
+                Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )

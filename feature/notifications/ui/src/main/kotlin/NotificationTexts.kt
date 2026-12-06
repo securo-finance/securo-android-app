@@ -2,16 +2,16 @@ package com.usesecuro.feature.notifications.ui
 
 import android.content.res.Resources
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.EventBusy
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.LinkOff
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Payments
-import androidx.compose.material.icons.outlined.Receipt
-import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.EventBusy
+import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.LinkOff
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Payments
+import androidx.compose.material.icons.rounded.Receipt
+import androidx.compose.material.icons.rounded.Savings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -146,16 +146,16 @@ internal class NotificationTextWriter(
 
 internal val NotificationDetails.icon: ImageVector
     get() = when (this) {
-        is NotificationDetails.ConnectionError -> Icons.Outlined.LinkOff
-        is NotificationDetails.RecurringFailed -> Icons.Outlined.EventBusy
-        is NotificationDetails.BudgetThreshold -> Icons.Outlined.Savings
-        is NotificationDetails.FlagsOverdue -> Icons.Outlined.Flag
-        is NotificationDetails.ReconciliationPending -> Icons.Outlined.Link
-        is NotificationDetails.InvoiceOverdue -> Icons.Outlined.Receipt
-        is NotificationDetails.GroupExpense -> Icons.Outlined.Groups
-        is NotificationDetails.GroupSettlement -> Icons.Outlined.Payments
-        is NotificationDetails.BackupFailed -> Icons.Outlined.CloudOff
-        NotificationDetails.Unknown -> Icons.Outlined.Notifications
+        is NotificationDetails.ConnectionError -> Icons.Rounded.LinkOff
+        is NotificationDetails.RecurringFailed -> Icons.Rounded.EventBusy
+        is NotificationDetails.BudgetThreshold -> Icons.Rounded.Savings
+        is NotificationDetails.FlagsOverdue -> Icons.Rounded.Flag
+        is NotificationDetails.ReconciliationPending -> Icons.Rounded.Link
+        is NotificationDetails.InvoiceOverdue -> Icons.Rounded.Receipt
+        is NotificationDetails.GroupExpense -> Icons.Rounded.Groups
+        is NotificationDetails.GroupSettlement -> Icons.Rounded.Payments
+        is NotificationDetails.BackupFailed -> Icons.Rounded.CloudOff
+        NotificationDetails.Unknown -> Icons.Rounded.Notifications
     }
 
 /**
