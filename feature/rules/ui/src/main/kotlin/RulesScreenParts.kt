@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui
 
+import com.usesecuro.core.ui.layout.SortDirectionArrow
 import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.theme.listItemMotion
@@ -116,12 +117,22 @@ internal fun FilterRow(uiState: RulesUiState, onOpen: (FilterSheet) -> Unit) {
         FilterChip(
             selected = filters.sort != RuleSort.PRIORITY || !filters.ascending,
             onClick = { onOpen(FilterSheet.SORT) },
-            label = { Text(stringResource(filters.sort.labelRes) + if (filters.ascending) " ↑" else " ↓") },
+            label = { Text(stringResource(filters.sort.labelRes)) },
             leadingIcon = {
                 Icon(
                     Icons.AutoMirrored.Rounded.Sort,
                     contentDescription = null,
                     modifier = Modifier.size(dims.icon.medium)
+                )
+            },
+            // The arrow turns when the order flips; TalkBack hears "ascending"/"descending", not "arrow".
+            trailingIcon = {
+                SortDirectionArrow(
+                    filters.ascending,
+                    contentDescription = stringResource(
+                        if (filters.ascending) R.string.feature_rules_ui_ascending else R.string.feature_rules_ui_descending,
+                    ),
+                    modifier = Modifier.size(dims.icon.medium),
                 )
             },
         )
