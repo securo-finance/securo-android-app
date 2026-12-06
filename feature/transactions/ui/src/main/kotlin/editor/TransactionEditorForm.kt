@@ -12,6 +12,8 @@ import com.usesecuro.core.ui.form.SecuroTextField
 import androidx.compose.foundation.layout.wrapContentWidth
 import com.usesecuro.core.ui.workspace.ReadOnlyNotice
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.ExpandMotion
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
@@ -48,12 +50,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.rotate
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.setValue
@@ -590,7 +588,7 @@ internal fun MoreDetailsSection(
     // A saved transaction loads after the first frame, and a suggestion or an error can set a detail later.
     LaunchedEffect(hasDetails) { if (hasDetails) expanded = true }
     MoreDetailsHeader(expanded = expanded) { expanded = !expanded }
-    AnimatedVisibility(visible = expanded) {
+    AnimatedVisibility(visible = expanded, enter = ExpandMotion.enter(), exit = ExpandMotion.exit()) {
         Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
             CurrencySection(uiState, onFormChange)
             if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
@@ -629,7 +627,6 @@ private val MoreDetailsErrors = setOf(
 @Composable
 private fun MoreDetailsHeader(expanded: Boolean, onToggle: () -> Unit) {
     val dims = MaterialTheme.dims
-    val rotation by animateFloatAsState(if (expanded) HALF_TURN else 0f, label = "moreDetailsChevron")
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -652,16 +649,9 @@ private fun MoreDetailsHeader(expanded: Boolean, onToggle: () -> Unit) {
                 )
             }
         }
-        Icon(
-            Icons.Rounded.ExpandMore,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.rotate(rotation),
-        )
+        ExpandChevron(expanded, tint = MaterialTheme.colorScheme.primary)
     }
 }
-
-private const val HALF_TURN = 180f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -16,13 +16,12 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import com.usesecuro.core.designsystem.theme.ExpandMotion
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,24 +75,24 @@ internal fun SummaryCard(
         modifier = modifier.contentWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
-        Column(
-            Modifier.padding(dims.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(dims.spacing.m)
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.feature_dashboard_ui_summary),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f).semantics { heading() },
-                )
-                Icon(
-                    if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+        Column(Modifier.padding(dims.spacing.l)) {
+            Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.feature_dashboard_ui_summary),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f).semantics { heading() },
+                    )
+                    ExpandChevron(expanded, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                BalanceAndSavingsRate(figures)
             }
-            BalanceAndSavingsRate(figures)
-            if (expanded) {
+            // The gap above the details opens and closes with them, so nothing jumps when they settle.
+            AnimatedVisibility(expanded, enter = ExpandMotion.enter(), exit = ExpandMotion.exit()) {
+            Column(
+                Modifier.padding(top = dims.spacing.m),
+                verticalArrangement = Arrangement.spacedBy(dims.spacing.m)
+            ) {
             BalanceNotes(figures)
             HorizontalDivider()
             // Income and expenses side by side, assets always on their own line below them.
@@ -157,6 +156,7 @@ internal fun SummaryCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
             }
             }
         }

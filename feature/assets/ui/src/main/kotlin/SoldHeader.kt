@@ -4,10 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material3.Icon
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,11 +49,7 @@ internal fun SoldHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
-        Icon(
-            if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        ExpandChevron(open, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         SectionHeading("${stringResource(R.string.feature_assets_ui_sold)} · $count", Modifier.weight(1f))
         if (realized.isNotEmpty()) {
             Text(

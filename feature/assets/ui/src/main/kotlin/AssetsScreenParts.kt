@@ -48,8 +48,7 @@ import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -211,11 +210,7 @@ internal fun WalletHeader(
             )
         }
         MoneyText(section.total, style = MaterialTheme.typography.titleSmall)
-        Icon(
-            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        ExpandChevron(!collapsed, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         if (LocalWorkspaceAccess.current.canWrite) {
             IconButton(onClick = onMore) {
                 Icon(
