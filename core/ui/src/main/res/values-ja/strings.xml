@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">紫</string>
     <string name="core_ui_color_name_pink">ピンク</string>
     <string name="core_ui_color_name_gray">グレー</string>
+    <string name="core_ui_color_name_amber">アンバー</string>
+    <string name="core_ui_color_name_lime">ライム</string>
+    <string name="core_ui_color_name_emerald">エメラルド</string>
+    <string name="core_ui_color_name_cyan">シアン</string>
+    <string name="core_ui_color_name_light_blue">水色</string>
+    <string name="core_ui_color_name_indigo">藍色</string>
+    <string name="core_ui_color_name_violet">すみれ色</string>
     <string name="core_ui_color_swatch">%1$s、%3$d 個中 %2$d 個目</string>
     <string name="core_ui_permission_allow">許可</string>
     <string name="core_ui_permission_not_now">後で</string>

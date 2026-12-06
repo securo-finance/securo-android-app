@@ -100,7 +100,7 @@ fun ColorSwatchPicker(
         // or leaves the front of the row.
         colors.forEachIndexed { index, hex -> key(hex) {
             val isSelected = hex.equals(selected, ignoreCase = true)
-            // "Blue, 3 of 12": the hex code alone said nothing, and several presets share a name.
+            // "Blue, 3 of 12": the hex code alone said nothing, and a custom color may share a preset's name.
             val name = colorNameOf(hex)?.let { stringResource(it.labelRes) } ?: hex
             val description =
                 stringResource(R.string.core_ui_color_swatch, name, index + 1, colors.size)
@@ -344,10 +344,17 @@ private val ColorName.labelRes: Int
     get() = when (this) {
         ColorName.RED -> R.string.core_ui_color_name_red
         ColorName.ORANGE -> R.string.core_ui_color_name_orange
+        ColorName.AMBER -> R.string.core_ui_color_name_amber
         ColorName.YELLOW -> R.string.core_ui_color_name_yellow
+        ColorName.LIME -> R.string.core_ui_color_name_lime
         ColorName.GREEN -> R.string.core_ui_color_name_green
+        ColorName.EMERALD -> R.string.core_ui_color_name_emerald
         ColorName.TEAL -> R.string.core_ui_color_name_teal
+        ColorName.CYAN -> R.string.core_ui_color_name_cyan
+        ColorName.LIGHT_BLUE -> R.string.core_ui_color_name_light_blue
         ColorName.BLUE -> R.string.core_ui_color_name_blue
+        ColorName.INDIGO -> R.string.core_ui_color_name_indigo
+        ColorName.VIOLET -> R.string.core_ui_color_name_violet
         ColorName.PURPLE -> R.string.core_ui_color_name_purple
         ColorName.PINK -> R.string.core_ui_color_name_pink
         ColorName.GRAY -> R.string.core_ui_color_name_gray

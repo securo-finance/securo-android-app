@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">Lila</string>
     <string name="core_ui_color_name_pink">Rózsaszín</string>
     <string name="core_ui_color_name_gray">Szürke</string>
+    <string name="core_ui_color_name_amber">Borostyán</string>
+    <string name="core_ui_color_name_lime">Limezöld</string>
+    <string name="core_ui_color_name_emerald">Smaragdzöld</string>
+    <string name="core_ui_color_name_cyan">Cián</string>
+    <string name="core_ui_color_name_light_blue">Világoskék</string>
+    <string name="core_ui_color_name_indigo">Indigó</string>
+    <string name="core_ui_color_name_violet">Ibolya</string>
     <string name="core_ui_color_swatch">%1$s, %2$d / %3$d</string>
     <string name="core_ui_permission_allow">Engedélyezés</string>
     <string name="core_ui_permission_not_now">Most nem</string>

@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">Fioletowy</string>
     <string name="core_ui_color_name_pink">Różowy</string>
     <string name="core_ui_color_name_gray">Szary</string>
+    <string name="core_ui_color_name_amber">Bursztynowy</string>
+    <string name="core_ui_color_name_lime">Limonkowy</string>
+    <string name="core_ui_color_name_emerald">Szmaragdowy</string>
+    <string name="core_ui_color_name_cyan">Cyjan</string>
+    <string name="core_ui_color_name_light_blue">Błękitny</string>
+    <string name="core_ui_color_name_indigo">Indygo</string>
+    <string name="core_ui_color_name_violet">Fiołkowy</string>
     <string name="core_ui_color_swatch">%1$s, %2$d z %3$d</string>
     <string name="core_ui_permission_allow">Zezwól</string>
     <string name="core_ui_permission_not_now">Nie teraz</string>

@@ -154,6 +154,13 @@
     <string name="core_ui_color_name_purple">Фіолетовий</string>
     <string name="core_ui_color_name_pink">Рожевий</string>
     <string name="core_ui_color_name_gray">Сірий</string>
+    <string name="core_ui_color_name_amber">Бурштиновий</string>
+    <string name="core_ui_color_name_lime">Лаймовий</string>
+    <string name="core_ui_color_name_emerald">Смарагдовий</string>
+    <string name="core_ui_color_name_cyan">Ціан</string>
+    <string name="core_ui_color_name_light_blue">Блакитний</string>
+    <string name="core_ui_color_name_indigo">Індиго</string>
+    <string name="core_ui_color_name_violet">Фіалковий</string>
     <string name="core_ui_color_swatch">%1$s, %2$d з %3$d</string>
     <string name="core_ui_permission_allow">Дозволити</string>
     <string name="core_ui_permission_not_now">Не зараз</string>
