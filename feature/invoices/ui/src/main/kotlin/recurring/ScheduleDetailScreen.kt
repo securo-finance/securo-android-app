@@ -20,7 +20,7 @@ import androidx.compose.material3.Scaffold
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -143,7 +143,7 @@ internal fun ScheduleDetailScreen(
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = callbacks.onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)

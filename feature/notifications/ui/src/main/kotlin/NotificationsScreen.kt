@@ -32,7 +32,7 @@ import com.usesecuro.core.ui.snackbar.SnackbarTone
 import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -125,7 +125,7 @@ internal fun NotificationsScreen(
         if (notifications == null) {
             ShimmerList(Modifier.padding(padding))
         } else {
-            PullToRefreshBox(
+            SecuroPullToRefreshBox(
                 isRefreshing = uiState.isRefreshing,
                 onRefresh = { onAction(NotificationsAction.Refresh) },
                 modifier = Modifier.padding(padding).fillMaxSize(),

@@ -26,7 +26,7 @@ import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import com.usesecuro.core.ui.snackbar.SnackbarTone
 import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -154,7 +154,7 @@ internal fun ConnectionsScreen(
             }
         },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)
