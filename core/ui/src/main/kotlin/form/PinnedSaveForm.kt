@@ -61,6 +61,8 @@ fun PinnedSaveForm(
     saveEnabled: Boolean = true,
     scrollState: ScrollState = rememberScrollState(),
     maxWidth: Dp = MaterialTheme.dims.layout.formMaxWidth,
+    /** The save landed: Save's label turns into a check ([SaveLabel]) while the form holds. */
+    saved: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val dims = MaterialTheme.dims
@@ -75,7 +77,7 @@ fun PinnedSaveForm(
             content = content,
         )
         if (saveText != null) {
-            PinnedSaveBar(saveText, onSave, saveEnabled, missing, divided = scrollState.canScrollForward, maxWidth)
+            PinnedSaveBar(saveText, onSave, saveEnabled, missing, divided = scrollState.canScrollForward, maxWidth, saved)
         }
     }
 }
@@ -89,6 +91,7 @@ private fun PinnedSaveBar(
     missing: List<String>,
     divided: Boolean,
     maxWidth: Dp,
+    saved: Boolean,
 ) {
     val dims = MaterialTheme.dims
     var tried by rememberSaveable { mutableStateOf(false) }
@@ -120,7 +123,7 @@ private fun PinnedSaveBar(
                 .fillMaxWidth()
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
         ) {
-            Text(text)
+            SaveLabel(text, saved)
         }
     }
 }

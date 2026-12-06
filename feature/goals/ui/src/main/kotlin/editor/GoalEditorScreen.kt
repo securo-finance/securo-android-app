@@ -2,6 +2,7 @@ package com.usesecuro.feature.goals.ui.editor
 
 import androidx.compose.foundation.layout.height
 import com.usesecuro.core.ui.form.PinnedSaveForm
+import com.usesecuro.core.ui.form.CloseWhenDone
 import androidx.compose.foundation.layout.Spacer
 import com.usesecuro.core.ui.form.FormSectionTitle
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
@@ -28,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -71,10 +71,7 @@ internal fun GoalEditorRoute(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val currentOnDone by rememberUpdatedState(onDone)
-    LaunchedEffect(uiState.isDone) {
-        if (uiState.isDone) currentOnDone()
-    }
+    CloseWhenDone(uiState.isDone, uiState.isSaved, onDone)
     GoalEditorScreen(
         uiState,
         viewModel::onFormChange,
@@ -154,6 +151,7 @@ private fun EditorContent(
         onSave = onSave,
         saveEnabled = !uiState.isLoading,
         scrollState = scroll,
+        saved = uiState.isSaved,
     ) {
         // A saved goal: where it has been and where it's heading, above its settings.
         uiState.goal?.let { GoalChartCard(it, uiState.chart, onRetryChart) }

@@ -77,6 +77,8 @@ internal data class RecurringEditorUiState(
     val priceHistory: PriceHistory? = null,
     val errors: Set<RecurringFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by a save (not a delete): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
     /** The user's main currency: shown until an account is picked. */
     val primaryCurrency: String? = null,
 ) {
@@ -217,7 +219,8 @@ internal class RecurringEditorViewModel @AssistedInject constructor(
             if (result is RecurringResult.Failure && result.error == RecurringError.DUPLICATE) {
                 _uiState.update { it.copy(errors = setOf(RecurringFormError.DUPLICATE)) }
             } else {
-                _uiState.update { it.copy(isDone = true) }
+                // Only a save that landed shows the check; any other failure just closes, as before.
+                _uiState.update { it.copy(isDone = true, isSaved = result !is RecurringResult.Failure) }
             }
         }
     }

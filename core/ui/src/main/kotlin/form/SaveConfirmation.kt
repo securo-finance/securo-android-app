@@ -10,6 +10,11 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
@@ -62,6 +67,25 @@ suspend fun holdSaveConfirmation() {
     val scale = currentCoroutineContext()[MotionDurationScale]?.scaleFactor ?: 1f
     val millis = confirmationHoldMillis(scale)
     if (millis > 0) delay(millis)
+}
+
+/**
+ * Closes a form once it is [done]. When a save finished it ([saved], not a delete), the phone gives
+ * a Confirm haptic and the form holds while Save shows its check ([SaveLabel]), so every editor ends
+ * its save the same way the transaction form does.
+ */
+@Composable
+fun CloseWhenDone(done: Boolean, saved: Boolean, onDone: () -> Unit) {
+    val currentOnDone by rememberUpdatedState(onDone)
+    val haptics = LocalHapticFeedback.current
+    LaunchedEffect(done) {
+        if (!done) return@LaunchedEffect
+        if (saved) {
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            holdSaveConfirmation()
+        }
+        currentOnDone()
+    }
 }
 
 /** How long to hold a confirmation at the system animation [scale] (0 when animations are off). */

@@ -133,6 +133,7 @@ class GoalsUiTest {
         assertEquals(BigDecimal("6000.50"), draft.target)
         assertEquals("wallet", draft.accountId)
         assertTrue(viewModel.uiState.value.isDone)
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @Test

@@ -426,6 +426,7 @@ class RecurringUiTest {
         assertNull(draft.dayOfMonth)
         assertEquals(RecurringFrequency.WEEKLY, draft.frequency)
         assertTrue(viewModel.uiState.value.isDone)
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @Test

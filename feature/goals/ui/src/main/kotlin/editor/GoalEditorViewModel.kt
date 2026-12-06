@@ -71,6 +71,8 @@ internal data class GoalEditorUiState(
     val goal: Goal? = null,
     val errors: Set<GoalFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by a save (not a delete): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
     /** Securo 0.23's history and projection, for a saved goal. */
     val chart: GoalChartState = GoalChartState.Loading,
 ) {
@@ -211,7 +213,7 @@ internal class GoalEditorViewModel @AssistedInject constructor(
         )
         viewModelScope.launch {
             if (goalId == null) repository.create(draft) else repository.update(goalId, draft)
-            _uiState.update { it.copy(isDone = true) }
+            _uiState.update { it.copy(isDone = true, isSaved = true) }
         }
     }
 
