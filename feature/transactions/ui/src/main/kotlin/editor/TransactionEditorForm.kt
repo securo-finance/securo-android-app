@@ -536,6 +536,14 @@ internal fun DateSection(
         enabled = !restricted && !uiState.isFee,
         modifier = Modifier.fillMaxWidth(),
     )
+    // A new expense is nearly always from today or yesterday: one tap, no calendar.
+    if (uiState.isNew && !restricted) {
+        DateShortcutChips(
+            date = form.date,
+            today = today(),
+            onPick = { onFormChange(form.copy(date = it)) },
+        )
+    }
     if (uiState.showsBillDate) {
         BillDateField(
             uiState,

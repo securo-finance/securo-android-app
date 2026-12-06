@@ -471,4 +471,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Virement supprimé</string>
     <string name="feature_transactions_ui_undo">Annuler</string>
     <string name="feature_transactions_ui_mark_reviewed">Marquer comme examinée</string>
+    <string name="feature_transactions_ui_date_today">Aujourd’hui</string>
+    <string name="feature_transactions_ui_date_yesterday">Hier</string>
 </resources>

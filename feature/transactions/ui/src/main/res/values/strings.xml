@@ -465,4 +465,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Transfer deleted</string>
     <string name="feature_transactions_ui_undo">Undo</string>
     <string name="feature_transactions_ui_mark_reviewed">Mark reviewed</string>
+    <string name="feature_transactions_ui_date_today">Today</string>
+    <string name="feature_transactions_ui_date_yesterday">Yesterday</string>
 </resources>

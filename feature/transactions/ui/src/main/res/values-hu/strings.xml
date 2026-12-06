@@ -455,4 +455,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Átvezetés törölve</string>
     <string name="feature_transactions_ui_undo">Visszavonás</string>
     <string name="feature_transactions_ui_mark_reviewed">Megjelölés ellenőrzöttként</string>
+    <string name="feature_transactions_ui_date_today">Ma</string>
+    <string name="feature_transactions_ui_date_yesterday">Tegnap</string>
 </resources>

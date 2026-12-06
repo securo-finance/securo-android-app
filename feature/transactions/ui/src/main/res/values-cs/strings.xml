@@ -487,4 +487,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Převod smazán</string>
     <string name="feature_transactions_ui_undo">Zpět</string>
     <string name="feature_transactions_ui_mark_reviewed">Označit jako zkontrolované</string>
+    <string name="feature_transactions_ui_date_today">Dnes</string>
+    <string name="feature_transactions_ui_date_yesterday">Včera</string>
 </resources>

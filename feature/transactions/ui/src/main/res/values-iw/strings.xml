@@ -477,4 +477,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">ההעברה נמחקה</string>
     <string name="feature_transactions_ui_undo">ביטול</string>
     <string name="feature_transactions_ui_mark_reviewed">סמן כנבדקה</string>
+    <string name="feature_transactions_ui_date_today">היום</string>
+    <string name="feature_transactions_ui_date_yesterday">אתמול</string>
 </resources>

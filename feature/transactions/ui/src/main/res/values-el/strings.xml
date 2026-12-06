@@ -455,4 +455,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Η μεταφορά διαγράφηκε</string>
     <string name="feature_transactions_ui_undo">Αναίρεση</string>
     <string name="feature_transactions_ui_mark_reviewed">Σήμανση ως ελεγμένη</string>
+    <string name="feature_transactions_ui_date_today">Σήμερα</string>
+    <string name="feature_transactions_ui_date_yesterday">Χθες</string>
 </resources>

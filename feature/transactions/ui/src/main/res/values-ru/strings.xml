@@ -487,4 +487,6 @@
     <string name="feature_transactions_ui_deleted_transfer_undo">Перевод удалён</string>
     <string name="feature_transactions_ui_undo">Отменить</string>
     <string name="feature_transactions_ui_mark_reviewed">Отметить как просмотренную</string>
+    <string name="feature_transactions_ui_date_today">Сегодня</string>
+    <string name="feature_transactions_ui_date_yesterday">Вчера</string>
 </resources>
