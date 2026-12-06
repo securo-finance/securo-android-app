@@ -2,6 +2,8 @@ package com.usesecuro.feature.budgets.ui
 
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.layout.SectionHeading
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -59,8 +61,12 @@ internal fun BudgetRow(line: BudgetLine, onClick: () -> Unit, onDiscard: () -> U
         BudgetStatus.WARNING -> SecuroTheme.extendedColors.warning
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
+    // The budget's editor grows out of this card.
     Card(
-        modifier = Modifier.contentWidth().clickable(onClick = onClick),
+        modifier = Modifier
+            .contentWidth()
+            .then(containerTransformSource(ContainerTransform.budget(budget.id)))
+            .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = CardDefaults.outlinedCardBorder(),
     ) {

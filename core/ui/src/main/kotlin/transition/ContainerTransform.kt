@@ -44,6 +44,15 @@ object ContainerTransform {
     /** The key of an account's row or tile in a list, which grows into that account's detail. */
     fun account(id: String): String = "securo.containerTransform.account.$id"
 
+    /** The key of a budget's card in Plan, which grows into that budget's editor. */
+    fun budget(id: String): String = "securo.containerTransform.budget.$id"
+
+    /** The key of a recurring rule's row in Plan, which grows into that rule's editor. */
+    fun recurring(id: String): String = "securo.containerTransform.recurring.$id"
+
+    /** The key of a goal's row or card in Plan, which grows into that goal's editor. */
+    fun goal(id: String): String = "securo.containerTransform.goal.$id"
+
     /** Entry metadata for a screen that grows out of the source sharing [key]. */
     fun target(key: String): Map<String, Any> = mapOf(METADATA_KEY to key)
 }

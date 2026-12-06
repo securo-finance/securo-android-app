@@ -4,6 +4,8 @@ import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.money.AmountSign
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.money.signedAmount
 import com.usesecuro.core.ui.sheet.SheetChipGroup
 import com.usesecuro.core.ui.sheet.SheetBody
@@ -137,7 +139,8 @@ internal fun SummaryCard(
 @Composable
 internal fun RecurringRow(rule: RecurringTransaction, onClick: () -> Unit, onDiscard: () -> Unit) {
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
+    // The rule's editor grows out of this row.
+    Column(Modifier.contentWidth().then(containerTransformSource(ContainerTransform.recurring(rule.id)))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

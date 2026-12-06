@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.feature.goals.navigation.GoalEditorKey
 import com.usesecuro.feature.goals.navigation.GoalsKey
 import com.usesecuro.feature.goals.ui.GoalsRoute
@@ -26,7 +27,12 @@ internal fun EntryProviderScope<NavKey>.goalsEntry(
     entry<GoalsKey> {
         GoalsRoute(onOpenEditor = navigate, onBack = back)
     }
-    entry<GoalEditorKey> { key ->
+    // A saved goal's editor grows out of its row in Plan; a new goal slides in as usual.
+    entry<GoalEditorKey>(
+        metadata = { key ->
+            key.goalId?.let { ContainerTransform.target(ContainerTransform.goal(it)) } ?: emptyMap()
+        },
+    ) { key ->
         GoalEditorRoute(goalId = key.goalId, onDone = back, onBack = back)
     }
 }
