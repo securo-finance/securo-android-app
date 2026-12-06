@@ -122,4 +122,11 @@
     <string name="feature_dashboard_ui_attention">Требует внимания</string>
     <string name="feature_dashboard_ui_flagged">Отмеченные транзакции</string>
     <string name="feature_dashboard_ui_flagged_overdue">Просрочено: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Переподключите, чтобы синхронизация продолжилась</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d банковское подключение</item>
+        <item quantity="few">%d банковских подключения</item>
+        <item quantity="many">%d банковских подключений</item>
+        <item quantity="other">%d банковского подключения</item>
+    </plurals>
 </resources>

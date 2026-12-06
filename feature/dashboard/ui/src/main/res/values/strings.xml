@@ -106,4 +106,9 @@
     <string name="feature_dashboard_ui_attention">Needs attention</string>
     <string name="feature_dashboard_ui_flagged">Flagged transactions</string>
     <string name="feature_dashboard_ui_flagged_overdue">Overdue: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Reconnect to keep syncing</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d bank connection</item>
+        <item quantity="other">%d bank connections</item>
+    </plurals>
 </resources>

@@ -122,4 +122,11 @@
     <string name="feature_dashboard_ui_attention">Vyžaduje pozornosť</string>
     <string name="feature_dashboard_ui_flagged">Označené transakcie</string>
     <string name="feature_dashboard_ui_flagged_overdue">Po termíne: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Znova pripojte, aby synchronizácia pokračovala</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d bankové pripojenie</item>
+        <item quantity="few">%d bankové pripojenia</item>
+        <item quantity="many">%d bankových pripojení</item>
+        <item quantity="other">%d bankového pripojenia</item>
+    </plurals>
 </resources>

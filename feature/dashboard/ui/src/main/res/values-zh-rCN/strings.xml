@@ -94,4 +94,8 @@
     <string name="feature_dashboard_ui_attention">需要关注</string>
     <string name="feature_dashboard_ui_flagged">已标记的交易</string>
     <string name="feature_dashboard_ui_flagged_overdue">已逾期：%1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">重新连接以继续同步</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="other">%d 个银行连接</item>
+    </plurals>
 </resources>

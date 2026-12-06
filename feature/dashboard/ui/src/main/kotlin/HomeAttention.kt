@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,35 +36,71 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.badge.BADGE_TINT_ALPHA
+import com.usesecuro.core.ui.color.readableOn
 import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import java.math.BigDecimal
 import kotlinx.datetime.LocalDate
 
 /**
+ * What needs the person now, shown on the current month: [overdueFlags] (flagged transactions past their
+ * reminder date) and [brokenConnections], the names of bank connections Securo can't sync until
+ * they're reconnected.
+ */
+internal data class HomeAttention(
+    val overdueFlags: Int = 0,
+    val brokenConnections: List<String> = emptyList(),
+) {
+    val isEmpty: Boolean get() = overdueFlags == 0 && brokenConnections.isEmpty()
+}
+
+/**
  * What waits on the person, gathered in one card under the shortcuts (Securo's "Needs attention"):
- * flagged transactions past their reminder date, and the month's transactions without a category.
- * Each row opens the place that fixes it. Only what is there shows, and the card is left out when
- * nothing needs attention, so it never becomes a fixture the eye learns to skip.
+ * bank connections that stopped syncing, flagged transactions past their reminder date, and the
+ * month's transactions without a category. Each row opens the place that fixes it. Only what is
+ * there shows, and the card is left out when nothing needs attention, so it never becomes a fixture
+ * the eye learns to skip. A broken connection leads: until it's fixed, every other figure on Home
+ * quietly goes out of date.
  */
 @Composable
 internal fun NeedsAttentionCard(
-    overdueFlags: Int,
+    attention: HomeAttention,
     uncategorizedCount: Int,
     uncategorizedAmount: Money,
+    onOpenConnections: () -> Unit,
     onOpenFlagged: () -> Unit,
     onOpenUncategorized: () -> Unit,
 ) {
     val warning = SecuroTheme.extendedColors.warning
+    // Amber on the card is 2.1:1, too faint for small text: deepened (or lifted on dark) to 4.5:1.
+    val surface = MaterialTheme.colorScheme.surface
+    val warningText = readableOn(warning, surface, surface, MIN_TEXT_CONTRAST)
+    val overdueFlags = attention.overdueFlags
+    val broken = attention.brokenConnections
     DashboardCard(title = R.string.feature_dashboard_ui_attention) {
         Column {
+            if (broken.isNotEmpty()) {
+                AttentionRow(
+                    icon = Icons.Rounded.LinkOff,
+                    tint = warning,
+                    // One connection by its name (the bank the person knows); several by count.
+                    title = broken.singleOrNull() ?: pluralStringResource(
+                        R.plurals.feature_dashboard_ui_broken_connections,
+                        broken.size,
+                        broken.size,
+                    ),
+                    detail = stringResource(R.string.feature_dashboard_ui_reconnect_detail),
+                    detailColor = warningText,
+                    onClick = onOpenConnections,
+                )
+            }
             if (overdueFlags > 0) {
                 AttentionRow(
                     icon = Icons.Rounded.Flag,
                     tint = warning,
                     title = stringResource(R.string.feature_dashboard_ui_flagged),
                     detail = stringResource(R.string.feature_dashboard_ui_flagged_overdue, overdueFlags),
-                    detailColor = warning,
+                    detailColor = warningText,
                     onClick = onOpenFlagged,
                 )
             }
@@ -89,6 +126,9 @@ internal fun NeedsAttentionCard(
         }
     }
 }
+
+/** WCAG 1.4.3's minimum for small text. */
+private const val MIN_TEXT_CONTRAST = 4.5f
 
 /** One thing to fix: a tinted icon, what it is (and how late), and the way there. */
 @Composable
@@ -155,9 +195,10 @@ private fun NeedsAttentionCardPreview() {
     SecuroTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
             NeedsAttentionCard(
-                overdueFlags = 2,
+                attention = HomeAttention(overdueFlags = 2, brokenConnections = listOf("Nubank")),
                 uncategorizedCount = 4,
                 uncategorizedAmount = Money(BigDecimal("312.40"), CurrencyCode("USD")),
+                onOpenConnections = {},
                 onOpenFlagged = {},
                 onOpenUncategorized = {},
             )

@@ -7,6 +7,10 @@ import com.usesecuro.core.model.Money
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.core.ui.format.formatChange
 import com.usesecuro.core.ui.format.formatPercent
+import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
+import com.usesecuro.feature.connections.testing.FakeConnectionsRepository
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository
 import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
@@ -45,11 +49,13 @@ class DashboardUiTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val transactions = FakeTransactionsRepository()
+    private val connections = FakeConnectionsRepository()
 
     private fun viewModel() = DashboardViewModel(
         repository,
         budgets,
         transactions,
+        connections,
         UnconfinedTestDispatcher(),
         { LocalDate(2026, 9, 15) }) { september }
 
@@ -501,8 +507,51 @@ class DashboardUiTest {
         val nothing = dashboardCards(snapshot().toPresentation(), budgets = null)
         assertFalse(DashBoardItemsKeys.ATTENTION in nothing)
 
-        val flags = dashboardCards(snapshot().toPresentation(), budgets = null, overdueFlags = 1)
+        val flags = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(overdueFlags = 1))
         assertEquals(DashBoardItemsKeys.SHORTCUTS, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
+
+        val broken = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(brokenConnections = listOf("Nubank")))
+        assertTrue(DashBoardItemsKeys.ATTENTION in broken)
+    }
+
+    @Test
+    fun connectionsThatNeedReconnectingShowOnTheCurrentMonthAndAPullReadsThemAgain() = runTest {
+        connections.connectionsResult = ConnectionsResult.Success(
+            listOf(
+                FakeConnectionsRepository.connection("a", name = "Nubank", status = ConnectionStatus.ERROR),
+                FakeConnectionsRepository.connection("b", name = "Itaú"),
+                FakeConnectionsRepository.connection("c", name = "Inter", status = ConnectionStatus.EXPIRED),
+            ),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(listOf("Nubank", "Inter"), viewModel.uiState.value.attention.brokenConnections)
+
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.attention.brokenConnections.isEmpty())
+
+        viewModel.nextMonth()
+        connections.connectionsResult = ConnectionsResult.Success(listOf(FakeConnectionsRepository.connection("a", name = "Nubank")))
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.attention.isEmpty)
+    }
+
+    @Test
+    fun aFailedConnectionsReadKeepsWhatWasKnown() = runTest {
+        connections.connectionsResult = ConnectionsResult.Success(
+            listOf(FakeConnectionsRepository.connection("a", name = "Nubank", status = ConnectionStatus.ERROR)),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        connections.connectionsResult = ConnectionsResult.Failure(ConnectionsError.OFFLINE)
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+        assertEquals(listOf("Nubank"), viewModel.uiState.value.attention.brokenConnections)
     }
 
     @Test
@@ -514,11 +563,11 @@ class DashboardUiTest {
         val viewModel = viewModel()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
-        assertEquals(1, viewModel.uiState.value.overdueFlags)
+        assertEquals(1, viewModel.uiState.value.attention.overdueFlags)
 
         viewModel.previousMonth()
         advanceUntilIdle()
-        assertEquals(0, viewModel.uiState.value.overdueFlags)
+        assertEquals(0, viewModel.uiState.value.attention.overdueFlags)
     }
 
     @Test
