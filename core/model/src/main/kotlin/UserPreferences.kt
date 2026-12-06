@@ -49,6 +49,11 @@ data class UserPreferences(
     val budgetNotifications: Boolean = false,
     /** Which budget alerts were already posted this month. The user's own: cleared on sign-out. */
     val budgetAlertsSent: BudgetAlertsSent = BudgetAlertsSent(),
+    /**
+     * The transaction list already showed, once, that its rows can be swiped (a row peeks open and
+     * springs back), or the person swiped a row on their own. A device tip: kept across sign-outs.
+     */
+    val swipeHintShown: Boolean = false,
 )
 
 /**

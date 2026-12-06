@@ -122,6 +122,8 @@ interface SettingsRepository {
     /** Budget notifications at 80% and 100% (the permission is asked for by the screen). */
     suspend fun setBudgetNotifications(enabled: Boolean)
 
+    /** The transaction list's one-time swipe hint ran, or a row was swiped: it doesn't run again. */
+    suspend fun markSwipeHintShown()
 
     /** Host of the configured server, e.g. `securo.example.com`. */
     val serverHost: Flow<String?>

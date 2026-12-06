@@ -1,6 +1,17 @@
 package com.usesecuro.feature.transactions.ui
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.usesecuro.core.designsystem.theme.HintMotion
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,7 +56,16 @@ import kotlinx.coroutines.launch
 internal class RowSwipeActions(
     val onDelete: (Transaction) -> Unit = {},
     val onMarkReviewed: (Transaction) -> Unit = {},
+    /** The one-time hint started: it isn't shown again on this phone. */
+    val onHintShown: () -> Unit = {},
 )
+
+/**
+ * The row that shows the one-time swipe hint: the first one on screen a swipe can delete, in a
+ * phone's single-column list. Null once the hint ran (or a row was swiped) or when nothing applies.
+ */
+internal fun swipeHintRowId(days: List<List<Transaction>>, owed: Boolean): String? =
+    if (!owed) null else days.asSequence().flatten().firstOrNull { it.canSwipeDelete }?.id
 
 /** Whether a swipe can delete [this]: a series asks which part first, so it stays in its form. */
 internal val Transaction.canSwipeDelete: Boolean get() = !isShared && installment?.seriesId == null
@@ -63,6 +83,7 @@ internal fun SwipeableTransactionRow(
     transaction: Transaction,
     actions: RowSwipeActions?,
     modifier: Modifier = Modifier,
+    hint: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val delete = actions != null && transaction.canSwipeDelete
@@ -103,6 +124,26 @@ internal fun SwipeableTransactionRow(
             }
         }
     }
+    // The one-time hint: the row opens part way toward Delete and closes, so the gesture is found.
+    val peek = remember { Animatable(0f) }
+    val peekDistance = with(LocalDensity.current) { MaterialTheme.dims.let { it.spacing.huge + it.spacing.xxl }.toPx() }
+    val towardStart = if (LocalLayoutDirection.current == LayoutDirection.Ltr) -1f else 1f
+    val atRest = state.dismissDirection == SwipeToDismissBoxValue.Settled
+    // Once started, the hint finishes here even though recording it stops the list from owing it.
+    var hinting by remember { mutableStateOf(false) }
+    if ((hint || hinting) && delete) {
+        LaunchedEffect(atRest) {
+            // A swipe of their own ends it: the row follows the finger alone.
+            if (!atRest) {
+                peek.snapTo(0f)
+            } else if (!hinting) {
+                peekOnce(peek, peekDistance) {
+                    hinting = true
+                    currentActions?.onHintShown()
+                }
+            }
+        }
+    }
     val deleteLabel = stringResource(R.string.feature_transactions_ui_delete)
     val reviewLabel = stringResource(R.string.feature_transactions_ui_mark_reviewed)
     SwipeToDismissBox(
@@ -117,7 +158,7 @@ internal fun SwipeableTransactionRow(
         enableDismissFromEndToStart = delete,
         backgroundContent = {
             SwipeBackground(
-                direction = state.dismissDirection,
+                direction = if (peek.value != 0f) SwipeToDismissBoxValue.EndToStart else state.dismissDirection,
                 armed = state.targetValue != SwipeToDismissBoxValue.Settled,
                 deleteLabel = deleteLabel,
                 reviewLabel = reviewLabel,
@@ -125,8 +166,28 @@ internal fun SwipeableTransactionRow(
         },
     ) {
         // The row is see-through; it slides over the action, so it needs the list's own surface.
-        Box(Modifier.background(MaterialTheme.colorScheme.surface)) { content() }
+        Box(
+            Modifier
+                .graphicsLayer { translationX = towardStart * peek.value }
+                .background(MaterialTheme.colorScheme.surface),
+        ) { content() }
     }
+}
+
+/**
+ * Opens the row [distance] toward Delete and closes it, once the list has settled. [onStart] runs
+ * as it begins to move, so leaving the screen before then keeps the hint owed. With "Remove
+ * animations" nothing moves and the hint stays owed; TalkBack offers both actions as custom
+ * actions either way.
+ */
+private suspend fun peekOnce(peek: Animatable<Float, *>, distance: Float, onStart: () -> Unit) {
+    val scale = currentCoroutineContext()[MotionDurationScale]?.scaleFactor ?: 1f
+    if (scale <= 0f) return
+    delay((HintMotion.DELAY_MILLIS * scale).toLong())
+    onStart()
+    peek.animateTo(distance, HintMotion.peek)
+    delay((HintMotion.HOLD_MILLIS * scale).toLong())
+    peek.animateTo(0f, HintMotion.peek)
 }
 
 /** The action under the sliding row: its color, its icon and its word, on the side it was pulled from. */
