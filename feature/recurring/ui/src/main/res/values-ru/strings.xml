@@ -59,6 +59,9 @@
     <string name="feature_recurring_ui_price_history">История цены</string>
     <string name="feature_recurring_ui_price_history_not_enough">Пока недостаточно списаний, чтобы сравнить цены.</string>
     <string name="feature_recurring_ui_price_history_none">Цена не менялась.</string>
+    <string name="feature_recurring_ui_price_changes_title">Недавние изменения цен (последние 30 дней)</string>
+    <string name="feature_recurring_ui_price_increased">Цена выросла</string>
+    <string name="feature_recurring_ui_price_decreased">Цена снизилась</string>
     <string name="feature_recurring_ui_next">Следующая: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">Следующая дата обновится после синхронизации изменения.</string>
     <string name="feature_recurring_ui_edit_note">Изменения касаются будущих операций; уже созданные останутся как есть.</string>

@@ -50,6 +50,9 @@
     <string name="feature_recurring_ui_price_history">価格の履歴</string>
     <string name="feature_recurring_ui_price_history_not_enough">価格を比べるにはまだ請求が足りません。</string>
     <string name="feature_recurring_ui_price_history_none">価格は変わっていません。</string>
+    <string name="feature_recurring_ui_price_changes_title">最近の価格変更 (過去30日間)</string>
+    <string name="feature_recurring_ui_price_increased">価格が上昇しました</string>
+    <string name="feature_recurring_ui_price_decreased">価格が下落しました</string>
     <string name="feature_recurring_ui_next">次回: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">次回の日付は変更が同期された後に更新されます。</string>
     <string name="feature_recurring_ui_edit_note">変更はこれからの取引に適用されます。作成済みの取引はそのままです。</string>

@@ -58,7 +58,7 @@ internal class RecurringViewModel @Inject constructor(
     ) { rules, primaryCurrency, closed, summary, status ->
         val primary = primaryCurrency ?: CurrencyCode("USD")
         status.copy(
-            presentation = rules.toPresentation(primary, summary),
+            presentation = rules.toPresentation(primary, summary, status.recentPriceChanges),
             upcoming = buildUpcoming(status.month, rules, closed, primary, status.selectedDay),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), status.value)
@@ -76,10 +76,13 @@ internal class RecurringViewModel @Inject constructor(
         status.update { it.copy(isRefreshing = showProgress, error = null) }
         refreshJob = viewModelScope.launch {
             val result = repository.refresh()
+            // Online only, and quiet: offline or on an older server the card stays as it was.
+            val recent = (repository.recentPriceChanges() as? RecurringResult.Success)?.value
             status.update {
                 it.copy(
                     isRefreshing = false,
-                    error = (result as? RecurringResult.Failure)?.error
+                    error = (result as? RecurringResult.Failure)?.error,
+                    recentPriceChanges = recent ?: it.recentPriceChanges,
                 )
             }
         }

@@ -53,6 +53,9 @@
     <string name="feature_recurring_ui_price_history">Prijsgeschiedenis</string>
     <string name="feature_recurring_ui_price_history_not_enough">Nog niet genoeg afschrijvingen om prijzen te vergelijken.</string>
     <string name="feature_recurring_ui_price_history_none">De prijs is niet veranderd.</string>
+    <string name="feature_recurring_ui_price_changes_title">Recente prijswijzigingen (afgelopen 30 dagen)</string>
+    <string name="feature_recurring_ui_price_increased">Prijs is gestegen</string>
+    <string name="feature_recurring_ui_price_decreased">Prijs is gedaald</string>
     <string name="feature_recurring_ui_next">Volgende: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">De volgende datum wordt bijgewerkt nadat de wijziging is gesynchroniseerd.</string>
     <string name="feature_recurring_ui_edit_note">Wijzigingen gelden voor toekomstige transacties; al gemaakte blijven zoals ze zijn.</string>

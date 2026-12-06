@@ -62,6 +62,9 @@
     <string name="feature_recurring_ui_price_history">היסטוריית מחירים</string>
     <string name="feature_recurring_ui_price_history_not_enough">אין עדיין מספיק חיובים כדי להשוות מחירים.</string>
     <string name="feature_recurring_ui_price_history_none">המחיר לא השתנה.</string>
+    <string name="feature_recurring_ui_price_changes_title">שינויי מחיר אחרונים (30 הימים האחרונים)</string>
+    <string name="feature_recurring_ui_price_increased">המחיר עלה</string>
+    <string name="feature_recurring_ui_price_decreased">המחיר ירד</string>
     <string name="feature_recurring_ui_next">הבא: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">התאריך הבא יתעדכן אחרי שהשינוי יסונכרן.</string>
     <string name="feature_recurring_ui_edit_note">השינויים חלים על תנועות עתידיות; תנועות שכבר נוצרו נשארות כמו שהן.</string>

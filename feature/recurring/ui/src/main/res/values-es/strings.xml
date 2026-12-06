@@ -56,6 +56,9 @@
     <string name="feature_recurring_ui_price_history">Historial de precio</string>
     <string name="feature_recurring_ui_price_history_not_enough">Aún no hay suficientes cargos para comparar precios.</string>
     <string name="feature_recurring_ui_price_history_none">El precio no ha cambiado.</string>
+    <string name="feature_recurring_ui_price_changes_title">Cambios recientes de precio (últimos 30 días)</string>
+    <string name="feature_recurring_ui_price_increased">El precio aumentó</string>
+    <string name="feature_recurring_ui_price_decreased">El precio disminuyó</string>
     <string name="feature_recurring_ui_next">Próxima: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">La próxima fecha se actualiza cuando el cambio se sincroniza.</string>
     <string name="feature_recurring_ui_edit_note">Los cambios se aplican a las transacciones futuras; las ya creadas quedan como están.</string>
