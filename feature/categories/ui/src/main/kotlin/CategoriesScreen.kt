@@ -1,5 +1,7 @@
 package com.usesecuro.feature.categories.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
@@ -271,7 +273,13 @@ internal fun CategoriesScreen(
                                     } else {
                                         // Centered at the content width, like the list it replaced.
                                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                                            CategoryRow(category, locked = locked, onClick = { onClick() })
+                                            // The category's editor grows out of its row; a locked one only explains why.
+                                            CategoryRow(
+                                                category,
+                                                locked = locked,
+                                                onClick = { onClick() },
+                                                modifier = containerTransformSource(ContainerTransform.category(category.id), enabled = !locked),
+                                            )
                                         }
                                     }
                                 }

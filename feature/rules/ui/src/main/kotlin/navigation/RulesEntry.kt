@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui.navigation
 
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.rules.navigation.MatchRuleEditorKey
@@ -25,7 +26,10 @@ internal fun EntryProviderScope<NavKey>.rulesEntry(
     entry<RuleSearchKey> {
         RuleSearchRoute(onOpenRule = { id -> navigate(RuleEditorKey(id)) }, onBack = back)
     }
-    entry<RuleEditorKey> { key ->
+    // An existing rule's editor grows out of its row; a new rule, or one opened elsewhere, slides in.
+    entry<RuleEditorKey>(
+        metadata = { key -> key.ruleId?.let { ContainerTransform.target(ContainerTransform.rule(it)) } ?: emptyMap() },
+    ) { key ->
         RuleEditorRoute(ruleId = key.ruleId, onDone = back, onBack = back, fromTransaction = key.fromTransaction)
     }
     entry<MatchRuleEditorKey> { key ->

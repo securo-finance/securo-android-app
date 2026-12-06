@@ -1,5 +1,7 @@
 package com.usesecuro.feature.rules.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.component.ShimmerColumns
@@ -167,7 +169,9 @@ internal fun RuleRow(
         }
         return
     }
-    Column(modifier.contentWidth()) {
+    // The rule's editor grows out of its row (not while picking rows).
+    val growsFrom = containerTransformSource(ContainerTransform.rule(rule.id), enabled = !selecting)
+    Column(modifier.then(growsFrom).contentWidth()) {
         RuleRowContent(rule, names, onClick, enabled, onToggle, selecting, selected, onLongClick, card = false)
         HorizontalDivider(
             Modifier.padding(start = dims.spacing.l),
