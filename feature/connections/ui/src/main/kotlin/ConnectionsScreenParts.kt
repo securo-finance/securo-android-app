@@ -30,8 +30,8 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /**
- * One connection: its name, provider, status and last sync, with Sync or Reconnect and Disconnect.
- * Tapping it opens its settings.
+ * One connection: its name, provider, status and last sync, with Sync, or Reconnect (on the web)
+ * when the bank asks for it. Setting a connection up happens on the web, so the card opens nothing.
  */
 @Composable
 internal fun ConnectionCard(
@@ -41,17 +41,13 @@ internal fun ConnectionCard(
     isBusy: Boolean,
     actionsEnabled: Boolean,
     onSync: () -> Unit,
-    onReconnect: () -> Unit,
-    onDisconnect: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onReconnect: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val formatter = remember(locale) { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale) }
-    // Tapping it opens its settings (read only for viewers).
     Card(
-        onClick = onOpenSettings,
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
@@ -79,10 +75,7 @@ internal fun ConnectionCard(
                     if (isBusy) {
                         CircularProgressIndicator(Modifier.padding(dims.spacing.s).size(dims.progress.medium), strokeWidth = dims.progress.stroke)
                     }
-                    TextButton(onClick = onDisconnect, enabled = actionsEnabled) {
-                        Text(stringResource(R.string.feature_connections_ui_disconnect), color = MaterialTheme.colorScheme.error)
-                    }
-                    if (connection.status.needsReconnect) {
+                    if (connection.status.needsReconnect && onReconnect != null) {
                         TextButton(onClick = onReconnect, enabled = actionsEnabled) { Text(stringResource(R.string.feature_connections_ui_reconnect)) }
                     }
                     // A failing connection can still be retried as it is, like the web offers.

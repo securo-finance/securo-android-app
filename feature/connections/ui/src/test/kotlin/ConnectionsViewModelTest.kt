@@ -4,7 +4,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import com.usesecuro.core.testing.util.MainDispatcherRule
-import com.usesecuro.feature.connections.repositoryapi.ConnectionSettingsChange
 import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
@@ -71,55 +70,19 @@ class ConnectionsViewModelTest {
     }
 
     @Test
-    fun disconnectRemovesTheConnection() = runTest {
-        repository.connectionsResult = ConnectionsResult.Success(listOf(connection("c1", name = "Nordea"), connection("c2")))
-        val viewModel = ConnectionsViewModel(repository)
-        advanceUntilIdle()
-
-        viewModel.disconnect(viewModel.uiState.value.connections!!.first())
-        advanceUntilIdle()
-
-        assertEquals(listOf("c1"), repository.disconnected)
-        assertEquals(listOf("c2"), viewModel.uiState.value.connections!!.map { it.id })
-        assertEquals(ConnectionsMessage.Disconnected("Nordea"), viewModel.uiState.value.message)
-    }
-
-    @Test
-    fun reconnectFollowsTheProvidersFlow() = runTest {
+    fun reconnectOpensSecuroOnTheWebWhateverTheProvider() = runTest {
         val oauth = connection("c1", provider = "enable_banking", status = ConnectionStatus.EXPIRED)
         val token = connection("c2", provider = "simplefin", status = ConnectionStatus.ERROR)
-        val widget = connection("c3", provider = "pluggy", status = ConnectionStatus.ERROR)
-        repository.connectionsResult = ConnectionsResult.Success(listOf(oauth, token, widget))
+        repository.connectionsResult = ConnectionsResult.Success(listOf(oauth, token))
         val viewModel = ConnectionsViewModel(repository)
         advanceUntilIdle()
 
-        viewModel.reconnect(oauth)
-        advanceUntilIdle()
-        assertEquals(listOf("c1"), repository.renewals)
-        assertEquals("https://bank.example/consent", viewModel.uiState.value.openUrl)
-        viewModel.urlOpened(opened = true)
-
-        viewModel.reconnect(token)
-        assertEquals(token, viewModel.uiState.value.renewWithToken)
-        viewModel.renewalShown()
-
-        viewModel.reconnect(widget)
+        viewModel.reconnect()
         assertEquals("https://securo.example/accounts", viewModel.uiState.value.openUrl)
         viewModel.urlOpened(opened = false)
+
+        // The bank's own renewal page is never asked for: the web does the whole renewal.
+        assertEquals(emptyList<String>(), repository.renewals)
         assertEquals(ConnectionsMessage.NoBrowser, viewModel.uiState.value.message)
-    }
-
-    @Test
-    fun savedSettingsUpdateTheRow() = runTest {
-        repository.connectionsResult = ConnectionsResult.Success(listOf(connection("c1"), connection("c2")))
-        val viewModel = ConnectionsViewModel(repository)
-        advanceUntilIdle()
-
-        repository.updateSettings("c1", ConnectionSettingsChange(displayName = "Joint"))
-        advanceUntilIdle()
-
-        val state = viewModel.uiState.value
-        assertEquals(listOf("Joint", "Bank c2"), state.connections!!.map { it.name })
-        assertEquals(ConnectionsMessage.SettingsSaved("Joint"), state.message)
     }
 }
