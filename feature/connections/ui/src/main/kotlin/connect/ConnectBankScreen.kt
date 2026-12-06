@@ -230,8 +230,8 @@ private fun LazyListScope.providerItems(uiState: ConnectBankUiState, actions: Co
         providers == null -> item(key = ConnectBankScreenItem.LOADING.key) { ShimmerList(rows = 3) }
         providers.isEmpty() -> item(key = ConnectBankScreenItem.EMPTY.key) {
             EmptyState(
-                message = stringResource(R.string.feature_connections_ui_no_providers),
-                title = stringResource(R.string.feature_connections_ui_no_providers_title),
+                message = stringResource(R.string.feature_connections_ui_unavailable),
+                title = stringResource(R.string.feature_connections_ui_empty_title),
                 modifier = Modifier.fillMaxWidth(),
             )
         }

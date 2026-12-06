@@ -32,8 +32,6 @@
     <string name="feature_connections_ui_no_browser">Nenhum navegador neste telemóvel consegue abrir a página</string>
     <string name="feature_connections_ui_renew_title">Renovar ligação</string>
     <string name="feature_connections_ui_choose_provider">Como pretende ligar-se?</string>
-    <string name="feature_connections_ui_no_providers_title">Nenhum fornecedor bancário</string>
-    <string name="feature_connections_ui_no_providers">Este servidor ainda não tem nenhum fornecedor bancário configurado. O administrador pode adicionar um na configuração do servidor.</string>
     <string name="feature_connections_ui_flow_token">Cole aqui um token de configuração</string>
     <string name="feature_connections_ui_flow_oauth">Escolha o seu banco e aprove no navegador</string>
     <string name="feature_connections_ui_flow_web">Apenas a partir do Securo na web</string>
@@ -64,7 +62,6 @@
     <string name="feature_connections_ui_error_no_accounts">O banco não partilhou nenhuma conta. Ligue novamente e escolha pelo menos uma.</string>
     <string name="feature_connections_ui_error_token_used">Esse token de configuração já foi utilizado. Crie um novo e cole-o.</string>
     <string name="feature_connections_ui_error_session_expired">A sessão do banco expirou. Comece de novo.</string>
-    <string name="feature_connections_ui_error_not_configured">Este fornecedor já não está configurado no servidor.</string>
     <string name="feature_connections_ui_settings_title">Definições da ligação</string>
     <string name="feature_connections_ui_settings_name">Nome</string>
     <string name="feature_connections_ui_settings_name_hint">Deixe vazio para usar o nome do banco.</string>
@@ -89,4 +86,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s atualizado</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">Em beta: a ligação é concluída na aplicação web do Securo, não nesta app, por isso é preciso ter sessão iniciada no navegador.</string>
+    <string name="feature_connections_ui_unavailable">Ligar um banco ainda não está disponível.</string>
 </resources>

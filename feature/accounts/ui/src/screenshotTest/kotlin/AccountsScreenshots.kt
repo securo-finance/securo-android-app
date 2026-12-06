@@ -35,3 +35,13 @@ fun AccountsEmpty() {
         Box(contentModifier) { AccountsScreenEmptySample() }
     }
 }
+
+/** No accounts yet on a server with no bank provider: "Add account" alone, nothing said about why. */
+@PreviewTest
+@ScreenshotPreviews
+@Composable
+fun AccountsEmptyNoBank() {
+    ScreenshotSectionBar(ScreenshotSection.WEALTH) { contentModifier ->
+        Box(contentModifier) { AccountsScreenEmptySample(canConnectBank = false) }
+    }
+}

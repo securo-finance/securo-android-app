@@ -30,8 +30,6 @@
     <string name="feature_connections_ui_no_browser">Κανένα πρόγραμμα περιήγησης σε αυτό το τηλέφωνο δεν μπορεί να ανοίξει τη σελίδα</string>
     <string name="feature_connections_ui_renew_title">Ανανέωση σύνδεσης</string>
     <string name="feature_connections_ui_choose_provider">Πώς θέλετε να συνδεθείτε;</string>
-    <string name="feature_connections_ui_no_providers_title">Δεν υπάρχουν πάροχοι τραπεζών</string>
-    <string name="feature_connections_ui_no_providers">Αυτός ο διακομιστής δεν έχει ακόμη ρυθμίσει πάροχο τραπεζών. Ο διαχειριστής του μπορεί να προσθέσει έναν στη διαμόρφωση του διακομιστή.</string>
     <string name="feature_connections_ui_flow_token">Επικολλήστε εδώ ένα διακριτικό ρύθμισης</string>
     <string name="feature_connections_ui_flow_oauth">Επιλέξτε την τράπεζά σας και εγκρίνετε στο πρόγραμμα περιήγησης</string>
     <string name="feature_connections_ui_flow_web">Μόνο από το Securo στον ιστό</string>
@@ -62,7 +60,6 @@
     <string name="feature_connections_ui_error_no_accounts">Η τράπεζα δεν κοινοποίησε κανέναν λογαριασμό. Συνδεθείτε ξανά και επιλέξτε τουλάχιστον έναν.</string>
     <string name="feature_connections_ui_error_token_used">Αυτό το διακριτικό ρύθμισης έχει ήδη χρησιμοποιηθεί. Δημιουργήστε ένα νέο και επικολλήστε το.</string>
     <string name="feature_connections_ui_error_session_expired">Η περίοδος σύνδεσης με την τράπεζα έληξε. Ξεκινήστε ξανά.</string>
-    <string name="feature_connections_ui_error_not_configured">Αυτός ο πάροχος δεν είναι πια ρυθμισμένος στον διακομιστή.</string>
     <string name="feature_connections_ui_settings_title">Ρυθμίσεις σύνδεσης</string>
     <string name="feature_connections_ui_settings_name">Όνομα</string>
     <string name="feature_connections_ui_settings_name_hint">Αφήστε το κενό για να χρησιμοποιηθεί το όνομα της τράπεζας.</string>
@@ -87,4 +84,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s: ενημερώθηκε</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">Σε δοκιμαστική φάση: η σύνδεση ολοκληρώνεται στην εφαρμογή web του Securo, όχι σε αυτή την εφαρμογή, γι\' αυτό χρειάζεται η σύνδεση στον περιηγητή.</string>
+    <string name="feature_connections_ui_unavailable">Η σύνδεση τράπεζας δεν είναι ακόμη διαθέσιμη.</string>
 </resources>

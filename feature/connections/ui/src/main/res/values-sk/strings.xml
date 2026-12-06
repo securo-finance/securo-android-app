@@ -34,8 +34,6 @@
     <string name="feature_connections_ui_no_browser">Stránku nemôže otvoriť žiadny prehliadač v tomto telefóne</string>
     <string name="feature_connections_ui_renew_title">Obnoviť prepojenie</string>
     <string name="feature_connections_ui_choose_provider">Ako sa chcete pripojiť?</string>
-    <string name="feature_connections_ui_no_providers_title">Žiadni poskytovatelia bánk</string>
-    <string name="feature_connections_ui_no_providers">Tento server zatiaľ nemá nastaveného žiadneho poskytovateľa bánk. Jeho správca ho môže pridať v konfigurácii servera.</string>
     <string name="feature_connections_ui_flow_token">Sem vložte inštalačný token</string>
     <string name="feature_connections_ui_flow_oauth">Vyberte banku a potom to schváľte v prehliadači</string>
     <string name="feature_connections_ui_flow_web">Len zo Securo na webe</string>
@@ -66,7 +64,6 @@
     <string name="feature_connections_ui_error_no_accounts">Banka nezdieľala žiadny účet. Prepojte ju znova a vyberte aspoň jeden.</string>
     <string name="feature_connections_ui_error_token_used">Tento inštalačný token už bol použitý. Vytvorte nový a vložte ho.</string>
     <string name="feature_connections_ui_error_session_expired">Relácia s bankou vypršala. Začnite znova.</string>
-    <string name="feature_connections_ui_error_not_configured">Tento poskytovateľ už na serveri nie je nastavený.</string>
     <string name="feature_connections_ui_settings_title">Nastavenia prepojenia</string>
     <string name="feature_connections_ui_settings_name">Názov</string>
     <string name="feature_connections_ui_settings_name_hint">Nechajte prázdne, ak chcete použiť názov banky.</string>
@@ -91,4 +88,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s aktualizované</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">Vo fáze beta: pripojenie sa dokončí vo webovej aplikácii Securo, nie v tejto aplikácii, preto je potrebné prihlásenie v prehliadači.</string>
+    <string name="feature_connections_ui_unavailable">Pripojenie banky zatiaľ nie je k dispozícii.</string>
 </resources>

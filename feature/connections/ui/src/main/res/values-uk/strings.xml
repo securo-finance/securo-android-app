@@ -34,8 +34,6 @@
     <string name="feature_connections_ui_no_browser">Жоден браузер на цьому телефоні не може відкрити сторінку</string>
     <string name="feature_connections_ui_renew_title">Оновити підключення</string>
     <string name="feature_connections_ui_choose_provider">Як ви хочете підключитися?</string>
-    <string name="feature_connections_ui_no_providers_title">Немає банківських провайдерів</string>
-    <string name="feature_connections_ui_no_providers">На цьому сервері ще не налаштовано жодного банківського провайдера. Адміністратор може додати його в конфігурації сервера.</string>
     <string name="feature_connections_ui_flow_token">Вставте сюди токен налаштування</string>
     <string name="feature_connections_ui_flow_oauth">Виберіть банк, потім підтвердьте в браузері</string>
     <string name="feature_connections_ui_flow_web">Лише з вебверсії Securo</string>
@@ -66,7 +64,6 @@
     <string name="feature_connections_ui_error_no_accounts">Банк не надав жодного рахунку. Підключіться знову й виберіть хоча б один.</string>
     <string name="feature_connections_ui_error_token_used">Цей токен налаштування вже використано. Створіть новий і вставте його.</string>
     <string name="feature_connections_ui_error_session_expired">Сеанс банку минув. Почніть заново.</string>
-    <string name="feature_connections_ui_error_not_configured">Цей провайдер більше не налаштований на сервері.</string>
     <string name="feature_connections_ui_settings_title">Налаштування підключення</string>
     <string name="feature_connections_ui_settings_name">Назва</string>
     <string name="feature_connections_ui_settings_name_hint">Залиште порожнім, щоб використовувати назву банку.</string>
@@ -91,4 +88,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s: оновлено</string>
     <string name="feature_connections_ui_beta">Бета</string>
     <string name="feature_connections_ui_beta_note">У бета-версії: підключення завершується у вебзастосунку Securo, а не в цьому застосунку, тому потрібен вхід у браузері.</string>
+    <string name="feature_connections_ui_unavailable">Підключення банку поки недоступне.</string>
 </resources>

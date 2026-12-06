@@ -8,6 +8,9 @@ import com.usesecuro.feature.accounts.repositoryapi.Account
 import com.usesecuro.feature.accounts.repositoryapi.AccountsError
 import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.accounts.repositoryapi.AccountsResult
+import com.usesecuro.feature.connections.repositoryapi.BankProvider
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsRepository
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
@@ -35,6 +38,12 @@ internal data class AccountsUiState(
     val refreshError: AccountsError? = null,
     /** The top card; `null` until the current month's dashboard was downloaded once. */
     val netWorth: NetWorthFigures? = null,
+    /**
+     * The server has a bank provider ready, so "Connect a bank" leads somewhere. Without one (or
+     * offline) the button stays out: setting providers up is the server's business, done on the
+     * web, and the app has nothing useful to say about it.
+     */
+    val canConnectBank: Boolean = false,
 ) {
     val isEmpty: Boolean get() = !isLoading && sections.isEmpty() && closed.isEmpty()
 }
@@ -58,6 +67,7 @@ internal class AccountsViewModel @Inject constructor(
     private val repository: AccountsRepository,
     networkMonitor: NetworkMonitor,
     private val dashboardRepository: DashboardRepository,
+    private val connectionsRepository: ConnectionsRepository,
     private val clock: MonthClock,
 ) : ViewModel() {
 
@@ -66,6 +76,7 @@ internal class AccountsViewModel @Inject constructor(
 
     private val refreshState = MutableStateFlow(RefreshState())
     private var refreshJob: Job? = null
+    private val canConnectBank = MutableStateFlow(false)
 
     val uiState: StateFlow<AccountsUiState> = combine(
         repository.observeAccounts(),
@@ -73,7 +84,8 @@ internal class AccountsViewModel @Inject constructor(
         networkMonitor.isOnline,
         // Net worth as Securo computed it for this month; the sync and the Dashboard keep it current.
         dashboardRepository.observe(clock.currentMonth()),
-    ) { accounts, refresh, online, dashboard ->
+        canConnectBank,
+    ) { accounts, refresh, online, dashboard, canConnect ->
         val rows = accounts.map { AccountRow(it, dueInDays(it)) }
         val (closed, open) = rows.partition { it.account.isClosed }
         AccountsUiState(
@@ -84,12 +96,17 @@ internal class AccountsViewModel @Inject constructor(
             closed = closed,
             refreshError = refresh.error,
             netWorth = netWorthOf(dashboard),
+            canConnectBank = canConnect,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AccountsUiState())
 
     init {
         // Show the cache immediately and bring it up to date in the background.
         refresh()
+        viewModelScope.launch {
+            val providers = connectionsRepository.providers() as? ConnectionsResult.Success
+            canConnectBank.value = providers?.value?.any(BankProvider::configured) == true
+        }
     }
 
     /**

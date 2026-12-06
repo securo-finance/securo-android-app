@@ -31,8 +31,6 @@
 
     <string name="feature_connections_ui_renew_title">Renew connection</string>
     <string name="feature_connections_ui_choose_provider">How do you want to connect?</string>
-    <string name="feature_connections_ui_no_providers_title">No bank providers</string>
-    <string name="feature_connections_ui_no_providers">This server has no bank provider set up yet. Its administrator can add one in the server\'s configuration.</string>
     <string name="feature_connections_ui_flow_token">Paste a setup token here</string>
     <string name="feature_connections_ui_flow_oauth">Pick your bank, then approve in the browser</string>
     <string name="feature_connections_ui_flow_web">Only from Securo on the web</string>
@@ -64,7 +62,6 @@
     <string name="feature_connections_ui_error_no_accounts">The bank didn\'t share any account. Connect again and choose at least one.</string>
     <string name="feature_connections_ui_error_token_used">That setup token has already been used. Make a new one and paste it.</string>
     <string name="feature_connections_ui_error_session_expired">The bank session ran out. Start again.</string>
-    <string name="feature_connections_ui_error_not_configured">This provider is no longer set up on the server.</string>
     <string name="feature_connections_ui_settings_title">Connection settings</string>
     <string name="feature_connections_ui_settings_name">Name</string>
     <string name="feature_connections_ui_settings_name_hint">Leave it empty to use the bank\'s name.</string>
@@ -89,4 +86,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s updated</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">In beta: the connection finishes in Securo\'s web app, not in this app, so it needs that browser sign-in.</string>
+    <string name="feature_connections_ui_unavailable">Connecting a bank isn\'t available yet.</string>
 </resources>

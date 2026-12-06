@@ -30,8 +30,6 @@
     <string name="feature_connections_ui_no_browser">A telefonon egyik böngésző sem tudja megnyitni az oldalt</string>
     <string name="feature_connections_ui_renew_title">Kapcsolat megújítása</string>
     <string name="feature_connections_ui_choose_provider">Hogyan szeretnél csatlakozni?</string>
-    <string name="feature_connections_ui_no_providers_title">Nincs banki szolgáltató</string>
-    <string name="feature_connections_ui_no_providers">Ezen a szerveren még nincs beállítva banki szolgáltató. A rendszergazda hozzáadhat egyet a szerver konfigurációjában.</string>
     <string name="feature_connections_ui_flow_token">Illessz be ide egy beállítási tokent</string>
     <string name="feature_connections_ui_flow_oauth">Válaszd ki a bankod, majd hagyd jóvá a böngészőben</string>
     <string name="feature_connections_ui_flow_web">Csak a webes Securóból</string>
@@ -62,7 +60,6 @@
     <string name="feature_connections_ui_error_no_accounts">A bank egyetlen számlát sem osztott meg. Kapcsold össze újra, és válassz legalább egyet.</string>
     <string name="feature_connections_ui_error_token_used">Ezt a beállítási tokent már felhasználták. Hozz létre újat, és illeszd be.</string>
     <string name="feature_connections_ui_error_session_expired">A banki munkamenet lejárt. Kezdd újra.</string>
-    <string name="feature_connections_ui_error_not_configured">Ez a szolgáltató már nincs beállítva a szerveren.</string>
     <string name="feature_connections_ui_settings_title">Kapcsolat beállításai</string>
     <string name="feature_connections_ui_settings_name">Név</string>
     <string name="feature_connections_ui_settings_name_hint">Hagyd üresen a bank nevének használatához.</string>
@@ -87,4 +84,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s frissítve</string>
     <string name="feature_connections_ui_beta">Béta</string>
     <string name="feature_connections_ui_beta_note">Béta: a kapcsolat a Securo webes alkalmazásában fejeződik be, nem ebben az alkalmazásban, ezért kell a böngészőben bejelentkezni.</string>
+    <string name="feature_connections_ui_unavailable">Bank összekapcsolása még nem érhető el.</string>
 </resources>

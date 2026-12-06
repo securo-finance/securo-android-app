@@ -34,8 +34,6 @@
     <string name="feature_connections_ui_no_browser">Stránku nemůže otevřít žádný prohlížeč v tomto telefonu</string>
     <string name="feature_connections_ui_renew_title">Obnovit propojení</string>
     <string name="feature_connections_ui_choose_provider">Jak se chcete připojit?</string>
-    <string name="feature_connections_ui_no_providers_title">Žádní poskytovatelé bank</string>
-    <string name="feature_connections_ui_no_providers">Tento server zatím nemá nastaveného žádného poskytovatele bank. Jeho správce ho může přidat v konfiguraci serveru.</string>
     <string name="feature_connections_ui_flow_token">Vložte sem instalační token</string>
     <string name="feature_connections_ui_flow_oauth">Vyberte banku a pak to schvalte v prohlížeči</string>
     <string name="feature_connections_ui_flow_web">Jen ze Securo na webu</string>
@@ -66,7 +64,6 @@
     <string name="feature_connections_ui_error_no_accounts">Banka nesdílela žádný účet. Propojte ji znovu a vyberte alespoň jeden.</string>
     <string name="feature_connections_ui_error_token_used">Tento instalační token už byl použit. Vytvořte nový a vložte ho.</string>
     <string name="feature_connections_ui_error_session_expired">Relace s bankou vypršela. Začněte znovu.</string>
-    <string name="feature_connections_ui_error_not_configured">Tento poskytovatel už na serveru není nastaven.</string>
     <string name="feature_connections_ui_settings_title">Nastavení propojení</string>
     <string name="feature_connections_ui_settings_name">Název</string>
     <string name="feature_connections_ui_settings_name_hint">Nechte prázdné, chcete-li použít název banky.</string>
@@ -91,4 +88,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s aktualizováno</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">Ve fázi beta: připojení se dokončí ve webové aplikaci Securo, ne v této aplikaci, a proto je potřeba přihlášení v prohlížeči.</string>
+    <string name="feature_connections_ui_unavailable">Připojení banky zatím není k dispozici.</string>
 </resources>

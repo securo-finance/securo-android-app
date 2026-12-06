@@ -112,12 +112,15 @@ private fun NetWorthCardPreview() {
     }
 }
 
-/** No accounts yet: connect a bank or add one by hand, for the previews and the screenshot tests. */
+/**
+ * No accounts yet: connect a bank or add one by hand, for the previews and the screenshot tests.
+ * Without [canConnectBank] (no bank provider on the server) only "Add account" is offered.
+ */
 @Composable
-internal fun AccountsScreenEmptySample() {
+internal fun AccountsScreenEmptySample(canConnectBank: Boolean = true) {
     SecuroTheme {
         AccountsScreen(
-            uiState = AccountsUiState(isLoading = false),
+            uiState = AccountsUiState(isLoading = false, canConnectBank = canConnectBank),
             onRefresh = {},
             onDismissError = {},
             onOpenAccount = {},
@@ -131,6 +134,12 @@ internal fun AccountsScreenEmptySample() {
 @Composable
 private fun AccountsScreenEmptyPreview() {
     AccountsScreenEmptySample()
+}
+
+@PreviewLightDark
+@Composable
+private fun AccountsScreenEmptyNoBankPreview() {
+    AccountsScreenEmptySample(canConnectBank = false)
 }
 
 @PreviewLightDark

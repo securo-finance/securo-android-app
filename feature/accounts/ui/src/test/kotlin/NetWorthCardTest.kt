@@ -11,6 +11,7 @@ import com.usesecuro.feature.accounts.ui.list.netWorthOf
 import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSummary
+import com.usesecuro.feature.connections.testing.FakeConnectionsRepository
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -37,7 +38,7 @@ class NetWorthCardTest {
     private val september = LocalDate(2026, 9, 1)
 
     private fun viewModel() =
-        AccountsViewModel(accounts, FakeNetworkMonitor(), dashboard) { september }
+        AccountsViewModel(accounts, FakeNetworkMonitor(), dashboard, FakeConnectionsRepository()) { september }
 
     @Test
     fun netWorthComesFromTheSavedDashboard() {

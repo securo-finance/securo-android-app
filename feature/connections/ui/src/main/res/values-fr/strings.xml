@@ -32,8 +32,6 @@
     <string name="feature_connections_ui_no_browser">Aucun navigateur de ce téléphone ne peut ouvrir la page</string>
     <string name="feature_connections_ui_renew_title">Renouveler la connexion</string>
     <string name="feature_connections_ui_choose_provider">Comment voulez-vous vous connecter ?</string>
-    <string name="feature_connections_ui_no_providers_title">Aucun fournisseur bancaire</string>
-    <string name="feature_connections_ui_no_providers">Ce serveur n\'a encore aucun fournisseur bancaire. Son administrateur peut en ajouter un dans la configuration du serveur.</string>
     <string name="feature_connections_ui_flow_token">Collez un jeton de configuration ici</string>
     <string name="feature_connections_ui_flow_oauth">Choisissez votre banque, puis validez dans le navigateur</string>
     <string name="feature_connections_ui_flow_web">Uniquement depuis Securo sur le web</string>
@@ -64,7 +62,6 @@
     <string name="feature_connections_ui_error_no_accounts">La banque n\'a partagé aucun compte. Reconnectez-vous et choisissez-en au moins un.</string>
     <string name="feature_connections_ui_error_token_used">Ce jeton de configuration a déjà été utilisé. Créez-en un nouveau et collez-le.</string>
     <string name="feature_connections_ui_error_session_expired">La session bancaire a expiré. Recommencez.</string>
-    <string name="feature_connections_ui_error_not_configured">Ce fournisseur n\'est plus configuré sur le serveur.</string>
     <string name="feature_connections_ui_settings_title">Paramètres de la connexion</string>
     <string name="feature_connections_ui_settings_name">Nom</string>
     <string name="feature_connections_ui_settings_name_hint">Laissez vide pour utiliser le nom de la banque.</string>
@@ -89,4 +86,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s mise à jour</string>
     <string name="feature_connections_ui_beta">Bêta</string>
     <string name="feature_connections_ui_beta_note">En bêta : la connexion se termine dans l\'application web de Securo, pas dans cette app, d\'où la connexion nécessaire dans le navigateur.</string>
+    <string name="feature_connections_ui_unavailable">La connexion d\'une banque n\'est pas encore disponible.</string>
 </resources>
