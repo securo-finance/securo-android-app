@@ -31,7 +31,6 @@
     <string name="app_nav_transactions">Transações</string>
     <string name="app_hub_budgets">Orçamentos</string>
     <string name="app_hub_accounts">Contas</string>
-    <string name="app_plan_more">Mais</string>
     <string name="app_shortcut_expense">Despesa</string>
     <string name="app_shortcut_expense_long">Nova despesa</string>
     <string name="app_shortcut_income">Receita</string>

@@ -40,22 +40,8 @@ private fun PlanSectionScreenPreview() {
     SecuroTheme {
         PlanSectionScreen(
             navigate = {},
-            pane = { pane ->
-                if (pane == PlanPane.MORE) {
-                    HubList(PlanMoreGroups, onOpen = {})
-                } else {
-                    Text(stringResource(pane.label), Modifier.padding(MaterialTheme.dims.spacing.l))
-                }
-            },
+            pane = { pane -> Text(stringResource(pane.label), Modifier.padding(MaterialTheme.dims.spacing.l)) },
         )
-    }
-}
-
-@PreviewLightDark
-@Composable
-private fun PlanSectionScreenMorePreview() {
-    SecuroTheme {
-        HubList(PlanMoreGroups, onOpen = {})
     }
 }
 

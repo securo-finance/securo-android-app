@@ -31,7 +31,6 @@
     <string name="app_nav_transactions">Transakcje</string>
     <string name="app_hub_budgets">Budżety</string>
     <string name="app_hub_accounts">Konta</string>
-    <string name="app_plan_more">Więcej</string>
     <string name="app_shortcut_expense">Wydatek</string>
     <string name="app_shortcut_expense_long">Nowy wydatek</string>
     <string name="app_shortcut_income">Przychód</string>

@@ -31,7 +31,6 @@
     <string name="app_nav_transactions">Συναλλαγές</string>
     <string name="app_hub_budgets">Προϋπ/σμοί</string>
     <string name="app_hub_accounts">Λογ/σμοί</string>
-    <string name="app_plan_more">Περισσότερα</string>
     <string name="app_shortcut_expense">Έξοδο</string>
     <string name="app_shortcut_expense_long">Νέο έξοδο</string>
     <string name="app_shortcut_income">Έσοδο</string>

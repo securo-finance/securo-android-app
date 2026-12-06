@@ -135,6 +135,13 @@ private fun InvoicesListPreview() {
     SecuroTheme { InvoicesScreen(previewState, noActions, onBack = {}) }
 }
 
+/** As Plan's pane: no bar of its own, the tools in a menu beside the switch. */
+@PreviewLightDark
+@Composable
+private fun InvoicesPanePreview() {
+    SecuroTheme { InvoicesScreen(previewState, noActions, embedded = true) }
+}
+
 @PreviewLightDark
 @Composable
 private fun InvoicesLoadingPreview() {

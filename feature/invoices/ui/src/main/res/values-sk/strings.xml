@@ -561,4 +561,5 @@
         <item quantity="many">%d po splatnosti</item>
         <item quantity="other">%d po splatnosti</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">Ďalšie možnosti</string>
 </resources>

@@ -549,4 +549,5 @@
         <item quantity="two">%d באיחור</item>
         <item quantity="other">%d באיחור</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">אפשרויות נוספות</string>
 </resources>

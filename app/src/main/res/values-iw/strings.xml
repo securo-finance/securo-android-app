@@ -33,7 +33,6 @@
     <string name="app_nav_transactions">תנועות</string>
     <string name="app_hub_budgets">תקציבים</string>
     <string name="app_hub_accounts">חשבונות</string>
-    <string name="app_plan_more">עוד</string>
     <string name="app_shortcut_expense">הוצאה</string>
     <string name="app_shortcut_expense_long">הוצאה חדשה</string>
     <string name="app_shortcut_income">הכנסה</string>

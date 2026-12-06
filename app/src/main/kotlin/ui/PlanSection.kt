@@ -38,19 +38,21 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceModules
 import com.usesecuro.feature.budgets.ui.navigation.BudgetsPane
 import com.usesecuro.feature.goals.ui.navigation.GoalsPane
+import com.usesecuro.feature.invoices.ui.navigation.InvoicesPane
 import com.usesecuro.feature.recurring.ui.navigation.RecurringPane
 import com.usesecuro.securoapp.R
 
 /**
  * The panes of the Plan section, in the order of the weekly review: am I on budget, what is due,
- * how are my goals. [MORE] gathers what is used now and then (business invoices).
+ * how are my goals; then, in business workspaces, who owes what ([INVOICES]). Each segment is
+ * named after what it opens: a "More" segment would hide a single destination behind a vague word.
  * A pane shows while the workspace has any of its [modules].
  */
 internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>) {
     BUDGETS(R.string.app_hub_budgets, setOf(WorkspaceModules.BUDGETS)),
     RECURRING(R.string.app_hub_recurring, setOf(WorkspaceModules.RECURRING)),
     GOALS(R.string.app_hub_goals, setOf(WorkspaceModules.GOALS)),
-    MORE(R.string.app_plan_more, setOf(WorkspaceModules.INVOICES)),
+    INVOICES(R.string.app_hub_invoices, setOf(WorkspaceModules.INVOICES)),
     ;
 
     companion object {
@@ -162,6 +164,6 @@ private fun DefaultPlanPane(pane: PlanPane, navigate: (NavKey) -> Unit) {
         PlanPane.BUDGETS -> BudgetsPane(navigate)
         PlanPane.RECURRING -> RecurringPane(navigate)
         PlanPane.GOALS -> GoalsPane(navigate)
-        PlanPane.MORE -> HubList(PlanMoreGroups, navigate)
+        PlanPane.INVOICES -> InvoicesPane(navigate)
     }
 }
