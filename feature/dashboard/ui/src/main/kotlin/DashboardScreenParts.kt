@@ -13,7 +13,9 @@ import com.usesecuro.core.ui.time.rememberUpdatedAgo
 import com.usesecuro.core.ui.color.parseHexColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
@@ -433,7 +435,7 @@ internal fun DashboardCard(
                         stringResource(title),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).semantics { heading() })
-                    action?.invoke()
+                    if (action != null) Box(Modifier.withoutHeight()) { action() }
                     if (onExpand != null) {
                         Icon(
                             Icons.Rounded.OpenInFull,
@@ -458,6 +460,18 @@ internal fun DashboardCard(
             content = body
         )
     }
+}
+
+/**
+ * Lays the content out at its full size, centered on its slot, but takes no height in its row.
+ * A title row's action ("View all", a 48 dp touch target) then doesn't make that row taller than
+ * the title: every card's title sits at the same distance from the card's top and from its
+ * content, with or without an action. The action still draws and takes taps at its full size,
+ * over the card's padding above and the gap below the row.
+ */
+internal fun Modifier.withoutHeight(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0))
+    layout(placeable.width, 0) { placeable.place(0, -placeable.height / 2) }
 }
 
 @Composable
