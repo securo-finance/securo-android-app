@@ -25,6 +25,8 @@ class PendingTransactionDelete @Inject constructor(
     val pending: StateFlow<PendingDelete?> = _pending.asStateFlow()
 
     suspend fun hold(id: String, isTransfer: Boolean) {
+        // Already held: holding it again would delete it for real behind its own Undo.
+        if (_pending.value?.id == id) return
         _pending.getAndUpdate { null }?.let { repository.deleteHeld(it.id) }
         repository.holdForDelete(id)
         _pending.value = PendingDelete(id, isTransfer)

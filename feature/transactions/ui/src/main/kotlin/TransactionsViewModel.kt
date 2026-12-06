@@ -46,6 +46,7 @@ internal class TransactionsViewModel @Inject constructor(
     groupsRepository: GroupsRepository,
     documentFiles: DocumentFiles,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
+    private val pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
     private val clock: MonthClock,
 ) : ViewModel() {
 
@@ -162,6 +163,18 @@ internal class TransactionsViewModel @Inject constructor(
     /** Clears the whole review queue (Securo 0.22); the rows lose their "New" badge. */
     fun markAllReviewed() {
         viewModelScope.launch { repository.markAllReviewed() }
+    }
+
+    /** A row swiped away: hidden at once, deleted when the app's Undo snackbar goes. */
+    fun swipeDelete(transaction: Transaction) {
+        if (!transaction.canSwipeDelete) return
+        viewModelScope.launch { pendingDelete.hold(transaction.id, isTransfer = transaction.transfer != null) }
+    }
+
+    /** A row swiped toward the end: reviewed without opening it, so its "New" badge goes. */
+    fun markReviewed(transaction: Transaction) {
+        if (!transaction.canSwipeReview) return
+        viewModelScope.launch { repository.markReviewed(transaction.id) }
     }
 
     fun deleteSelected() = selection.delete()

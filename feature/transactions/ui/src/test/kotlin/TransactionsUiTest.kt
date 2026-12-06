@@ -1228,4 +1228,38 @@ class TransactionsUiTest {
             state.presentation!!.days.flatMap { day -> day.transactions.map { it.id } })
         assertEquals(LocalDate(2026, 6, 1), repository.refreshedMonths.last())
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun swipingARowHoldsItForUndoAndReviewsOnlyNewRows() = runTest {
+        val pending = PendingTransactionDelete(repository)
+        val viewModel = TransactionsViewModel(
+            repository,
+            accounts,
+            categories,
+            FakeGroupsRepository(),
+            FakeDocumentFiles(),
+            UnconfinedTestDispatcher(testScheduler),
+            pending,
+        ) { september }
+        val fresh = transaction("new", isRead = false)
+        val seen = transaction("seen")
+        val series = transaction("series", installment = InstallmentInfo(number = 1, total = 3, seriesId = "s"))
+
+        viewModel.markReviewed(fresh)
+        viewModel.markReviewed(seen)
+        viewModel.swipeDelete(series)
+        advanceUntilIdle()
+        // Only the unreviewed row is sent; a series keeps its dialog, so a swipe can't delete it.
+        assertEquals(listOf("new"), repository.reviewed)
+        assertTrue(repository.held.value.isEmpty())
+
+        viewModel.swipeDelete(seen)
+        // The same swipe reported twice must not commit the first hold behind its own Undo.
+        viewModel.swipeDelete(seen)
+        advanceUntilIdle()
+        assertEquals(setOf("seen"), repository.held.value)
+        assertTrue(repository.deleted.isEmpty())
+        assertEquals(PendingDelete("seen", isTransfer = false), pending.pending.value)
+    }
 }

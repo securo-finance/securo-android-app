@@ -438,4 +438,5 @@
     <string name="feature_transactions_ui_deleted_undo">已删除交易</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">已删除转账</string>
     <string name="feature_transactions_ui_undo">撤销</string>
+    <string name="feature_transactions_ui_mark_reviewed">标为已审核</string>
 </resources>

@@ -470,4 +470,5 @@
     <string name="feature_transactions_ui_deleted_undo">Transazione eliminata</string>
     <string name="feature_transactions_ui_deleted_transfer_undo">Trasferimento eliminato</string>
     <string name="feature_transactions_ui_undo">Annulla</string>
+    <string name="feature_transactions_ui_mark_reviewed">Segna come rivista</string>
 </resources>
