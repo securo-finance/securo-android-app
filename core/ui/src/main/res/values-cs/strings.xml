@@ -198,4 +198,5 @@
     <string name="core_ui_hide_amounts">Skrýt částky</string>
     <string name="core_ui_show_amounts">Zobrazit částky</string>
     <string name="core_ui_notifications_unread">Oznámení, nepřečtená: %1$d</string>
+    <string name="core_ui_arrow_to">na</string>
 </resources>

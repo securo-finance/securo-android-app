@@ -30,6 +30,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.rememberScrollState
 import com.usesecuro.core.ui.format.forwardArrow
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
@@ -475,12 +477,11 @@ internal fun TransactionRow(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val subtitle = if (showDate) "${shortDate(transaction.listDate)} · ${subtitle(transaction)}" else subtitle(transaction)
                 Text(
-                    text = if (showDate) "${shortDate(transaction.listDate)} · ${
-                        subtitle(
-                            transaction
-                        )
-                    }" else subtitle(transaction),
+                    text = subtitle,
+                    // A transfer's "Checking → Savings" is heard "Checking to Savings", not "right arrow".
+                    modifier = Modifier.readAs(spokenArrows(subtitle)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     // Two lines, so the account isn't lost when the category name is long or text is large.

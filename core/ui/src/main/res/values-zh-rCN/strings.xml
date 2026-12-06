@@ -198,4 +198,5 @@
     <string name="core_ui_hide_amounts">隐藏金额</string>
     <string name="core_ui_show_amounts">显示金额</string>
     <string name="core_ui_notifications_unread">通知，%1$d 条未读</string>
+    <string name="core_ui_arrow_to">到</string>
 </resources>

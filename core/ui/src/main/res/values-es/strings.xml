@@ -198,4 +198,5 @@
     <string name="core_ui_hide_amounts">Ocultar importes</string>
     <string name="core_ui_show_amounts">Mostrar importes</string>
     <string name="core_ui_notifications_unread">Notificaciones, %1$d sin leer</string>
+    <string name="core_ui_arrow_to">a</string>
 </resources>

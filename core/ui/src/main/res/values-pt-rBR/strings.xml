@@ -198,4 +198,5 @@
     <string name="core_ui_hide_amounts">Ocultar valores</string>
     <string name="core_ui_show_amounts">Mostrar valores</string>
     <string name="core_ui_notifications_unread">Notificações, %1$d não lidas</string>
+    <string name="core_ui_arrow_to">para</string>
 </resources>

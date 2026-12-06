@@ -1,7 +1,9 @@
 package com.usesecuro.feature.recurring.ui.editor
 
 import com.usesecuro.core.designsystem.component.SecuroCard
+import com.usesecuro.core.ui.format.arrowWord
 import com.usesecuro.core.ui.format.forwardArrow
+import com.usesecuro.core.ui.format.readAs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -58,7 +60,7 @@ internal fun PriceHistoryCard(history: PriceHistory, modifier: Modifier = Modifi
                             modifier = Modifier.weight(1f),
                         )
                         MoneyText(change.previous, style = MaterialTheme.typography.bodyMedium)
-                        Text(forwardArrow(), style = MaterialTheme.typography.bodyMedium)
+                        Text(forwardArrow(), Modifier.readAs(arrowWord()), style = MaterialTheme.typography.bodyMedium)
                         MoneyText(change.current, style = MaterialTheme.typography.bodyMedium)
                         // A higher bill is bad news.
                         Text(

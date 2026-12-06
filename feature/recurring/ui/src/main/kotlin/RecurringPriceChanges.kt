@@ -27,7 +27,9 @@ import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.core.ui.format.formatChange
+import com.usesecuro.core.ui.format.arrowWord
 import com.usesecuro.core.ui.format.forwardArrow
+import com.usesecuro.core.ui.format.readAs
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
@@ -94,7 +96,7 @@ private fun PriceChangeRow(item: PriceChangeItem, onClick: () -> Unit) {
                 val small = MaterialTheme.typography.bodySmall
                 val muted = MaterialTheme.colorScheme.onSurfaceVariant
                 MoneyText(change.previous, style = small, color = muted)
-                Text(forwardArrow(), style = small, color = muted)
+                Text(forwardArrow(), Modifier.readAs(arrowWord()), style = small, color = muted)
                 MoneyText(change.current, style = small, color = MaterialTheme.colorScheme.onSurface)
             }
         }

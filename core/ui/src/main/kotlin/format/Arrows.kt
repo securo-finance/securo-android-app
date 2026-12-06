@@ -2,8 +2,18 @@ package com.usesecuro.core.ui.format
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.LayoutDirection
+import com.usesecuro.core.ui.R
+
+private const val FORWARD = "→"
+private const val BACKWARD = "←"
+private val ARROW = Regex("\\s*[$FORWARD$BACKWARD]\\s*")
 
 /**
  * The arrow from one item to the next in reading order ("A → B", "1 → 4"): "←" in a right-to-left
@@ -12,4 +22,37 @@ import androidx.compose.ui.unit.LayoutDirection
  */
 @Composable
 @ReadOnlyComposable
-fun forwardArrow(): String = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "←" else "→"
+fun forwardArrow(): String = if (LocalLayoutDirection.current == LayoutDirection.Rtl) BACKWARD else FORWARD
+
+/**
+ * The word a screen reader says for [forwardArrow] ("to"). TalkBack reads the arrow character
+ * itself as "right arrow", so "R$ 39,90 → R$ 44,90" was heard as a symbol name between two prices
+ * instead of a change from one to the other. Give it to the arrow with [readAs].
+ */
+@Composable
+@ReadOnlyComposable
+fun arrowWord(): String = stringResource(R.string.core_ui_arrow_to)
+
+/**
+ * [text] as it should be heard: each arrow becomes [arrowWord] ("Checking → Savings" is read
+ * "Checking to Savings"). For a text built with [forwardArrow], with [readAs].
+ */
+@Composable
+@ReadOnlyComposable
+fun spokenArrows(text: String): String = speakArrows(text, arrowWord())
+
+/**
+ * Has a screen reader read [spoken] as this text instead of what it shows, e.g.
+ * `Text(forwardArrow(), Modifier.readAs(arrowWord()))` or `Modifier.readAs(spokenArrows(label))`.
+ * Set as text, not as a content description: in a row that merges its children, one child's
+ * content description would win over every other child's text and the row would be read as "to".
+ */
+fun Modifier.readAs(spoken: String): Modifier = clearAndSetSemantics { text = AnnotatedString(spoken) }
+
+/** Replaces each arrow in [text] with [word], one space on each side; no arrow leaves it as is. */
+fun speakArrows(text: String, word: String): String =
+    if (!text.contains(FORWARD) && !text.contains(BACKWARD)) {
+        text
+    } else {
+        text.replace(ARROW, " $word ").trim()
+    }
