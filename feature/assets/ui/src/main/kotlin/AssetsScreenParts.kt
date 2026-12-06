@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.ui.transition.containerTransformSource
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.fab.FabAction
@@ -236,7 +238,8 @@ internal fun AssetRow(
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val hide = LocalHideAmounts.current
-    Column(Modifier.contentWidth()) {
+    // The asset's detail grows out of this row.
+    Column(Modifier.contentWidth().then(containerTransformSource(ContainerTransform.asset(asset.id)))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

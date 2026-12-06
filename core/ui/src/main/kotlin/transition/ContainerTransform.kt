@@ -53,6 +53,9 @@ object ContainerTransform {
     /** The key of a goal's row or card in Plan, which grows into that goal's editor. */
     fun goal(id: String): String = "securo.containerTransform.goal.$id"
 
+    /** The key of a holding's row or tile in Wealth, which grows into that asset's detail. */
+    fun asset(id: String): String = "securo.containerTransform.asset.$id"
+
     /** Entry metadata for a screen that grows out of the source sharing [key]. */
     fun target(key: String): Map<String, Any> = mapOf(METADATA_KEY to key)
 }
