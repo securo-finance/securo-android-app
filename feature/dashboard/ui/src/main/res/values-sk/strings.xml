@@ -23,6 +23,15 @@
     <string name="feature_dashboard_ui_upcoming">Tento mesiac ešte príde</string>
     <string name="feature_dashboard_ui_cards_title">Kreditné karty</string>
     <string name="feature_dashboard_ui_cards_after_paying">Po zaplatení zostane %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">Po splatnosti</string>
+    <string name="feature_dashboard_ui_cards_due_today">Splatné dnes</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Splatné o %1$d deň</item>
+        <item quantity="few">Splatné o %1$d dni</item>
+        <item quantity="many">Splatné o %1$d dní</item>
+        <item quantity="other">Splatné o %1$d dní</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Ďalšia splatnosť</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transakcia nemá kategóriu</item>
         <item quantity="few">%,d transakcie nemajú kategóriu</item>

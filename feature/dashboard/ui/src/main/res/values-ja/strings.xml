@@ -20,6 +20,12 @@
     <string name="feature_dashboard_ui_upcoming">今月の予定</string>
     <string name="feature_dashboard_ui_cards_title">クレジットカード</string>
     <string name="feature_dashboard_ui_cards_after_paying">支払い後の残り %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">期日超過</string>
+    <string name="feature_dashboard_ui_cards_due_today">今日が期日</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="other">あと %1$d 日で期日</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">次回の支払期日</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="other">カテゴリのない取引が %,d 件あります</item>
     </plurals>

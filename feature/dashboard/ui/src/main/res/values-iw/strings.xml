@@ -22,6 +22,14 @@
     <string name="feature_dashboard_ui_upcoming">צפוי החודש</string>
     <string name="feature_dashboard_ui_cards_title">כרטיסי אשראי</string>
     <string name="feature_dashboard_ui_cards_after_paying">יישארו %1$s אחרי התשלום</string>
+    <string name="feature_dashboard_ui_cards_overdue">באיחור</string>
+    <string name="feature_dashboard_ui_cards_due_today">לתשלום היום</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">לתשלום בעוד %1$d יום</item>
+        <item quantity="two">לתשלום בעוד %1$d ימים</item>
+        <item quantity="other">לתשלום בעוד %1$d ימים</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">מועד התשלום הבא</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d תנועה בלי קטגוריה</item>
         <item quantity="two">%,d תנועות בלי קטגוריה</item>

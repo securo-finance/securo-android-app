@@ -23,6 +23,15 @@
     <string name="feature_dashboard_ui_upcoming">Найближче цього місяця</string>
     <string name="feature_dashboard_ui_cards_title">Кредитні картки</string>
     <string name="feature_dashboard_ui_cards_after_paying">Після оплати лишиться %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">Прострочено</string>
+    <string name="feature_dashboard_ui_cards_due_today">Сплата сьогодні</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Сплата через %1$d день</item>
+        <item quantity="few">Сплата через %1$d дні</item>
+        <item quantity="many">Сплата через %1$d днів</item>
+        <item quantity="other">Сплата через %1$d дня</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Наступний платіж до</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d операція без категорії</item>
         <item quantity="few">%,d операції без категорії</item>

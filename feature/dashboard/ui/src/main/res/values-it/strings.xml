@@ -22,6 +22,14 @@
     <string name="feature_dashboard_ui_upcoming">In arrivo questo mese</string>
     <string name="feature_dashboard_ui_cards_title">Carte di credito</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s restano dopo il pagamento</string>
+    <string name="feature_dashboard_ui_cards_overdue">Scaduto</string>
+    <string name="feature_dashboard_ui_cards_due_today">Scade oggi</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Scade tra %1$d giorno</item>
+        <item quantity="many">Scade tra %1$d di giorni</item>
+        <item quantity="other">Scade tra %1$d giorni</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Prossima scadenza di pagamento</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transazione senza categoria</item>
         <item quantity="many">%,d transazioni senza categoria</item>
