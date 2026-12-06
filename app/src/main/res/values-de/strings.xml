@@ -31,7 +31,6 @@
     <string name="app_nav_transactions">Buchungen</string>
     <string name="app_hub_budgets">Budgets</string>
     <string name="app_hub_accounts">Konten</string>
-    <string name="app_plan_more">Mehr</string>
     <string name="app_shortcut_expense">Ausgabe</string>
     <string name="app_shortcut_expense_long">Neue Ausgabe</string>
     <string name="app_shortcut_income">Einnahme</string>

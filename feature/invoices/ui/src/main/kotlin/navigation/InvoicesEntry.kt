@@ -1,5 +1,7 @@
 package com.usesecuro.feature.invoices.ui.navigation
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.invoices.navigation.InvoiceDetailKey
@@ -28,6 +30,20 @@ import com.usesecuro.feature.invoices.ui.recurring.TermEditorRoute
 import com.usesecuro.feature.invoices.ui.settings.InvoiceSettingsRoute
 import com.usesecuro.feature.invoices.ui.settle.RecordDeductionRoute
 import com.usesecuro.feature.invoices.ui.settle.RecordPaymentRoute
+
+/** The invoices as a pane of the Plan section, under its bar and switch. */
+@Composable
+fun InvoicesPane(navigate: (NavKey) -> Unit, modifier: Modifier = Modifier) {
+    InvoicesRoute(
+        onOpen = { navigate(InvoiceDetailKey(it)) },
+        onCreate = { payable -> navigate(InvoiceEditorKey(payable = payable)) },
+        onSettings = { navigate(InvoiceSettingsKey) },
+        onSchedules = { navigate(InvoiceSchedulesKey) },
+        onProducts = { navigate(ProductsKey) },
+        modifier = modifier,
+        embedded = true,
+    )
+}
 
 /**
  * Registers the invoice screens. The app owns the back stack, so this feature asks it to

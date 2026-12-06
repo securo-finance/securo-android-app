@@ -537,4 +537,5 @@
         <item quantity="one">%d achterstallig</item>
         <item quantity="other">%d achterstallig</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">Meer opties</string>
 </resources>

@@ -31,7 +31,6 @@
     <string name="app_nav_transactions">Transazioni</string>
     <string name="app_hub_budgets">Budget</string>
     <string name="app_hub_accounts">Conti</string>
-    <string name="app_plan_more">Altro</string>
     <string name="app_shortcut_expense">Spesa</string>
     <string name="app_shortcut_expense_long">Nuova spesa</string>
     <string name="app_shortcut_income">Entrata</string>

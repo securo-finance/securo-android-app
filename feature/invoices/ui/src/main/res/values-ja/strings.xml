@@ -525,4 +525,5 @@
     <plurals name="feature_invoices_ui_schedules_past_due">
         <item quantity="other">%d 件が期日超過</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">その他のオプション</string>
 </resources>

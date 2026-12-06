@@ -31,7 +31,6 @@
     <string name="app_nav_transactions">Tranzakciók</string>
     <string name="app_hub_budgets">Keretek</string>
     <string name="app_hub_accounts">Számlák</string>
-    <string name="app_plan_more">Továbbiak</string>
     <string name="app_shortcut_expense">Kiadás</string>
     <string name="app_shortcut_expense_long">Új kiadás</string>
     <string name="app_shortcut_income">Bevétel</string>

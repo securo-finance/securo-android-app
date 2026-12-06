@@ -56,7 +56,6 @@ import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.feature.accounts.navigation.AccountsKey
 import com.usesecuro.feature.assets.navigation.AssetsKey
 import com.usesecuro.feature.imports.navigation.StatementImportKey
-import com.usesecuro.feature.invoices.navigation.InvoicesKey
 import com.usesecuro.feature.groups.navigation.GroupsKey
 import com.usesecuro.feature.reports.navigation.ReportsKey
 import com.usesecuro.feature.transactions.ui.navigation.TransactionsPane
@@ -76,26 +75,6 @@ internal data class HubItem(
 )
 
 internal data class HubGroup(@StringRes val title: Int?, val items: List<HubItem>)
-
-/**
- * Plan's "More" pane: business invoices, used now and then, after the weekly review's three panes
- * (budgets, recurring, goals) that the section's switch shows in place.
- */
-internal val PlanMoreGroups = listOf(
-    // Business workspaces only: the group disappears where the module is off.
-    HubGroup(
-        title = R.string.app_hub_group_business,
-        items = listOf(
-            HubItem(
-                InvoicesKey,
-                SecuroIcons.Invoices,
-                R.string.app_hub_invoices,
-                R.string.app_hub_invoices_body,
-                module = WorkspaceModules.INVOICES
-            ),
-        ),
-    ),
-)
 
 /**
  * Wealth's entries besides the accounts: what you own, how it moved over time, and who owes whom

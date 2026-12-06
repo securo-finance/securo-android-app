@@ -537,4 +537,5 @@
         <item quantity="one">%d lejárt</item>
         <item quantity="other">%d lejárt</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">További lehetőségek</string>
 </resources>
