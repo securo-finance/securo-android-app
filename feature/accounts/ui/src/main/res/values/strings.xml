@@ -3,7 +3,6 @@
     <!-- List -->
     <string name="feature_accounts_ui_title">Accounts</string>
     <string name="feature_accounts_ui_add">Add account</string>
-    <string name="feature_accounts_ui_connect_bank">Connect a bank</string>
     <string name="feature_accounts_ui_manual_accounts">Manual accounts</string>
     <string name="feature_accounts_ui_connected_accounts">Connected accounts</string>
     <string name="feature_accounts_ui_show_closed">Show closed accounts (%1$d)</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="feature_accounts_ui_title">Счета</string>
     <string name="feature_accounts_ui_add">Добавить счёт</string>
-    <string name="feature_accounts_ui_connect_bank">Подключить банк</string>
     <string name="feature_accounts_ui_manual_accounts">Ручные счета</string>
     <string name="feature_accounts_ui_connected_accounts">Подключённые счета</string>
     <string name="feature_accounts_ui_show_closed">Показать закрытые счета (%1$d)</string>
