@@ -27,6 +27,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -47,8 +50,21 @@ internal class TransactionsViewModel @Inject constructor(
     documentFiles: DocumentFiles,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
     private val pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
+    private val settings: SettingsRepository,
     private val clock: MonthClock,
 ) : ViewModel() {
+
+    /** The list still owes its one-time swipe hint on this phone. */
+    val swipeHintOwed: StateFlow<Boolean> = settings.preferences.map { !it.swipeHintShown }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** The hint ran, or a row was swiped by hand: either way the gesture is known. */
+    fun swipeHintShown() {
+        viewModelScope.launch {
+            if (!settings.preferences.first().swipeHintShown) settings.markSwipeHintShown()
+        }
+    }
 
     private fun currentMonth(): LocalDate = clock.currentMonth()
 
@@ -168,12 +184,14 @@ internal class TransactionsViewModel @Inject constructor(
     /** A row swiped away: hidden at once, deleted when the app's Undo snackbar goes. */
     fun swipeDelete(transaction: Transaction) {
         if (!transaction.canSwipeDelete) return
+        swipeHintShown()
         viewModelScope.launch { pendingDelete.hold(transaction.id, isTransfer = transaction.transfer != null) }
     }
 
     /** A row swiped toward the end: reviewed without opening it, so its "New" badge goes. */
     fun markReviewed(transaction: Transaction) {
         if (!transaction.canSwipeReview) return
+        swipeHintShown()
         viewModelScope.launch { repository.markReviewed(transaction.id) }
     }
 

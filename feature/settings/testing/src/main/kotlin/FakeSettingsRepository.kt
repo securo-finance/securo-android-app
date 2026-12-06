@@ -73,6 +73,8 @@ class FakeSettingsRepository : SettingsRepository {
     override suspend fun setBudgetNotifications(enabled: Boolean) =
         preferences.update { it.copy(budgetNotifications = enabled) }
 
+    override suspend fun markSwipeHintShown() = preferences.update { it.copy(swipeHintShown = true) }
+
     override suspend fun signedInUser() = nextUserResult
 
     var nextAcceptResult: SettingsResult<Unit> = SettingsResult.Success(Unit)

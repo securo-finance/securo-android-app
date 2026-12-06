@@ -80,6 +80,9 @@ internal class DefaultSettingsRepository @Inject constructor(
     override suspend fun setBudgetNotifications(enabled: Boolean) =
         preferencesDataSource.update { it.copy(budgetNotifications = enabled) }
 
+    override suspend fun markSwipeHintShown() =
+        preferencesDataSource.update { it.copy(swipeHintShown = true) }
+
     override val serverUsesUserCa: Flow<Boolean> = UserCaStatus.serverUsesUserCa
 
     override val serverHost: Flow<String?> = serverConfigDataSource.serverConfig.map { config ->

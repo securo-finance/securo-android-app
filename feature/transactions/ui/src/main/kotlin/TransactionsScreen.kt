@@ -165,7 +165,8 @@ internal fun TransactionsRoute(
         hostShowsSelectionBar = hostShowsSelectionBar,
         onOpenSearch = onOpenSearch,
         onImport = onImport,
-        swipe = remember(viewModel) { RowSwipeActions(viewModel::swipeDelete, viewModel::markReviewed) },
+        swipe = remember(viewModel) { RowSwipeActions(viewModel::swipeDelete, viewModel::markReviewed, viewModel::swipeHintShown) },
+        swipeHintOwed = viewModel.swipeHintOwed.collectAsStateWithLifecycle().value,
     )
     if (confirmExport) {
         CsvExportWarningDialog(
@@ -200,6 +201,7 @@ internal fun TransactionsScreen(
     onOpenSearch: (() -> Unit)? = null,
     onImport: (() -> Unit)? = null,
     swipe: RowSwipeActions? = null,
+    swipeHintOwed: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -411,6 +413,8 @@ internal fun TransactionsScreen(
                                 }
 
                                 else -> {
+                                    val swipes = swipe != null && canWrite && !selecting && !tiles
+                                    val hintId = swipeHintRowId(presentation.days.map { it.transactions }, swipes && swipeHintOwed)
                                     presentation.days.forEach { day ->
                                         stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
                                         items(day.transactions, key = { it.id }) { transaction ->
@@ -440,7 +444,7 @@ internal fun TransactionsScreen(
                                                     selected = selected,
                                                     onLongClick = onLongClick,
                                                 )
-                                            } else SwipeableTransactionRow(transaction, swipe.takeIf { canWrite && !selecting }, placement) {
+                                            } else SwipeableTransactionRow(transaction, swipe.takeIf { swipes }, placement, hint = transaction.id == hintId) {
                                                 TransactionRow(
                                                     transaction = transaction,
                                                     onClick = onClick,

@@ -280,7 +280,8 @@ class TransactionsUiTest {
             categories,
             FakeGroupsRepository(),
             FakeDocumentFiles(),
-            UnconfinedTestDispatcher()
+            UnconfinedTestDispatcher(),
+            settings = FakeSettingsRepository(),
         ) { september }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
@@ -1212,7 +1213,8 @@ class TransactionsUiTest {
             categories,
             FakeGroupsRepository(),
             FakeDocumentFiles(),
-            UnconfinedTestDispatcher()
+            UnconfinedTestDispatcher(),
+            settings = FakeSettingsRepository(),
         ) { september }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
@@ -1241,6 +1243,7 @@ class TransactionsUiTest {
             FakeDocumentFiles(),
             UnconfinedTestDispatcher(testScheduler),
             pending,
+            FakeSettingsRepository(),
         ) { september }
         val fresh = transaction("new", isRead = false)
         val seen = transaction("seen")
@@ -1261,5 +1264,47 @@ class TransactionsUiTest {
         assertEquals(setOf("seen"), repository.held.value)
         assertTrue(repository.deleted.isEmpty())
         assertEquals(PendingDelete("seen", isTransfer = false), pending.pending.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun theSwipeHintIsOwedUntilItRunsOrARowIsSwiped() = runTest {
+        val settings = FakeSettingsRepository()
+        val viewModel = TransactionsViewModel(
+            repository,
+            accounts,
+            categories,
+            FakeGroupsRepository(),
+            FakeDocumentFiles(),
+            UnconfinedTestDispatcher(testScheduler),
+            settings = settings,
+        ) { september }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.swipeHintOwed.collect {} }
+        advanceUntilIdle()
+        assertTrue(viewModel.swipeHintOwed.value)
+
+        viewModel.swipeHintShown()
+        advanceUntilIdle()
+        assertFalse(viewModel.swipeHintOwed.value)
+        assertTrue(settings.preferences.value.swipeHintShown)
+
+        // A swipe made before the hint ever ran counts as knowing the gesture.
+        settings.preferences.value = settings.preferences.value.copy(swipeHintShown = false)
+        advanceUntilIdle()
+        viewModel.swipeDelete(transaction("by-hand"))
+        advanceUntilIdle()
+        assertFalse(viewModel.swipeHintOwed.value)
+    }
+
+    @Test
+    fun theHintGoesOnTheFirstRowASwipeCanDelete() {
+        val shared = transaction("shared").copy(isShared = true)
+        val series = transaction("series", installment = InstallmentInfo(number = 1, total = 3, seriesId = "s"))
+        val plain = transaction("plain")
+        val days = listOf(listOf(shared, series), listOf(plain))
+
+        assertEquals("plain", swipeHintRowId(days, owed = true))
+        assertNull(swipeHintRowId(days, owed = false))
+        assertNull(swipeHintRowId(listOf(listOf(shared)), owed = true))
     }
 }
