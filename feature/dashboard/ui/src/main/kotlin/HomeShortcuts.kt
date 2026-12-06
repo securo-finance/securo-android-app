@@ -60,6 +60,10 @@ internal class HomeShortcutActions(
     val onOpenFlagged: () -> Unit = {},
     /** Bank connections, from a broken one in "Needs attention". */
     val onOpenConnections: () -> Unit = {},
+    /** An account by id, from a credit card on Home. */
+    val onOpenAccount: (String) -> Unit = {},
+    /** Every account, from the credit cards' "View all". */
+    val onViewAllAccounts: () -> Unit = {},
 )
 
 /**

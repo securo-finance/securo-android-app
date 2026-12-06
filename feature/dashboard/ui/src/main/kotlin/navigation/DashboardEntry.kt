@@ -2,6 +2,8 @@ package com.usesecuro.feature.dashboard.ui.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.accounts.navigation.AccountDetailKey
+import com.usesecuro.feature.accounts.navigation.AccountsKey
 import com.usesecuro.feature.connections.navigation.ConnectionsKey
 import com.usesecuro.feature.dashboard.navigation.DashboardChartKey
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
@@ -37,6 +39,8 @@ internal fun EntryProviderScope<NavKey>.dashboardEntry(
                 onViewAllUpcoming = { navigate(RecurringKey) },
                 onOpenFlagged = { navigate(FlaggedTransactionsKey) },
                 onOpenConnections = { navigate(ConnectionsKey) },
+                onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
+                onViewAllAccounts = { navigate(AccountsKey) },
             ),
         )
     }

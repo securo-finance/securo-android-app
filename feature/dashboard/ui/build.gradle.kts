@@ -23,9 +23,12 @@ dependencies {
     // "Needs attention" lists bank connections that stopped syncing and opens their list.
     implementation(projects.feature.connections.repositoryApi)
     implementation(projects.feature.connections.navigation)
+    // "Credit cards" opens a card, or every account.
+    implementation(projects.feature.accounts.navigation)
 
     testImplementation(projects.feature.budgets.testing)
     testImplementation(projects.feature.connections.testing)
+    testImplementation(projects.feature.accounts.testing)
     testImplementation(projects.feature.transactions.testing)
     testImplementation(projects.feature.categories.testing)
     testImplementation(projects.feature.settings.testing)

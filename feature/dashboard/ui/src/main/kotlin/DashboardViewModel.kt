@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers.Default
+import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsRepository
 import com.usesecuro.feature.budgets.repositoryapi.summary
@@ -61,6 +62,8 @@ internal data class DashboardUiState(
      * (it's about now).
      */
     val attention: HomeAttention = HomeAttention(),
+    /** What the open credit cards owe, from the device's copy; `null` when none owes anything. */
+    val cards: HomeCards? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -70,6 +73,7 @@ internal class DashboardViewModel @Inject constructor(
     private val budgetsRepository: BudgetsRepository,
     transactionsRepository: TransactionsRepository,
     private val connectionsRepository: ConnectionsRepository,
+    private val accountsRepository: AccountsRepository,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
     private val dayClock: DayClock,
     private val clock: MonthClock,
@@ -102,7 +106,12 @@ internal class DashboardViewModel @Inject constructor(
             },
             transactionsRepository.observeAll().map { overdueFlagCount(it, today = dayClock.today()) },
             brokenConnections,
-        ) { recent, overdue, broken -> HomeLists(recent.first, recent.second, HomeAttention(overdue, broken)) }
+            combine(accountsRepository.observeAccounts(), accountsRepository.primaryCurrency) { accounts, primary ->
+                homeCards(accounts, primary, today = dayClock.today())
+            },
+        ) { recent, overdue, broken, cards ->
+            HomeLists(recent.first, recent.second, HomeAttention(overdue, broken), cards)
+        }
             .flowOn(defaultDispatcher),
     ) { month, presentation, refresh, (budgetMonth, budgets), lists ->
         DashboardUiState(
@@ -116,6 +125,8 @@ internal class DashboardViewModel @Inject constructor(
             budgets = budgets.takeIf { budgetMonth == month },
             recent = lists.recent.takeIf { lists.month == month }.orEmpty(),
             attention = lists.attention.takeIf { month >= currentMonth() } ?: HomeAttention(),
+            // What's owed now: like "Needs attention", only on the current month.
+            cards = lists.cards.takeIf { month >= currentMonth() },
         )
     }.stateIn(
         viewModelScope,
@@ -157,8 +168,12 @@ internal class DashboardViewModel @Inject constructor(
     fun refresh(showProgress: Boolean = false) {
         if (refreshJob?.isActive == true) return
         val target = month.value
-        // A pull asks again whether a bank connection broke (or was fixed) since Home opened.
-        if (showProgress) loadConnections()
+        // A pull asks again whether a bank connection broke (or was fixed) since Home opened, and
+        // for the cards' balances (a bill paid on the web).
+        if (showProgress) {
+            loadConnections()
+            viewModelScope.launch { accountsRepository.refresh() }
+        }
         refresh.update { it.copy(isRefreshing = showProgress, error = null) }
         // The budgets card has its own figures; they update alongside, quietly.
         viewModelScope.launch { budgetsRepository.refresh(target) }
@@ -191,8 +206,13 @@ internal class DashboardViewModel @Inject constructor(
         _view.value = view
     }
 
-    /** Home's lists: [recent] belongs to [month]; [attention] to every month. */
-    private data class HomeLists(val month: LocalDate, val recent: List<Transaction>, val attention: HomeAttention)
+    /** Home's lists: [recent] belongs to [month]; [attention] and [cards] to every month. */
+    private data class HomeLists(
+        val month: LocalDate,
+        val recent: List<Transaction>,
+        val attention: HomeAttention,
+        val cards: HomeCards?,
+    )
 
     private data class RefreshState(
         val isRefreshing: Boolean = false,

@@ -21,6 +21,8 @@
     <string name="feature_dashboard_ui_trend_note">Поточний місяць враховує також очікувані та майбутні операції.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Доходи й витрати за кожен місяць за останні 6 місяців</string>
     <string name="feature_dashboard_ui_upcoming">Найближче цього місяця</string>
+    <string name="feature_dashboard_ui_cards_title">Кредитні картки</string>
+    <string name="feature_dashboard_ui_cards_after_paying">Після оплати лишиться %1$s</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d операція без категорії</item>
         <item quantity="few">%,d операції без категорії</item>
