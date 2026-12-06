@@ -29,6 +29,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s ביקש להמתין לפני הסנכרון הבא, ולכן לא נכנס שום דבר חדש</string>
     <string name="feature_connections_ui_disconnected">%1$s נותק</string>
+    <string name="feature_connections_ui_connected">הבנק חובר בהצלחה</string>
+    <string name="feature_connections_ui_reconnected">הבנק חובר מחדש בהצלחה</string>
     <string name="feature_connections_ui_no_browser">אין בטלפון הזה דפדפן שיכול לפתוח את הדף</string>
 
     <string name="feature_connections_ui_renew_title">חידוש החיבור</string>

@@ -27,6 +27,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s várakozást kért a következő szinkronizálás előtt, így nem érkezett semmi új</string>
     <string name="feature_connections_ui_disconnected">%1$s leválasztva</string>
+    <string name="feature_connections_ui_connected">Bank sikeresen csatlakoztatva</string>
+    <string name="feature_connections_ui_reconnected">Bank sikeresen újracsatlakoztatva</string>
     <string name="feature_connections_ui_no_browser">A telefonon egyik böngésző sem tudja megnyitni az oldalt</string>
     <string name="feature_connections_ui_renew_title">Kapcsolat megújítása</string>
     <string name="feature_connections_ui_choose_provider">Hogyan szeretnél csatlakozni?</string>

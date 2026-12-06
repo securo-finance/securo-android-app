@@ -25,6 +25,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s 要求稍后再同步，因此没有获取到新数据</string>
     <string name="feature_connections_ui_disconnected">已断开 %1$s</string>
+    <string name="feature_connections_ui_connected">银行连接成功</string>
+    <string name="feature_connections_ui_reconnected">银行已重新连接</string>
     <string name="feature_connections_ui_no_browser">这部手机上没有可以打开该页面的浏览器</string>
     <string name="feature_connections_ui_renew_title">续期连接</string>
     <string name="feature_connections_ui_choose_provider">你想如何连接？</string>

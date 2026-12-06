@@ -27,6 +27,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s vroeg om te wachten met de volgende synchronisatie, dus er kwam niets nieuws binnen</string>
     <string name="feature_connections_ui_disconnected">%1$s ontkoppeld</string>
+    <string name="feature_connections_ui_connected">Bank succesvol verbonden</string>
+    <string name="feature_connections_ui_reconnected">Bank heeft opnieuw verbinding gemaakt</string>
     <string name="feature_connections_ui_no_browser">Geen browser op deze telefoon kan de pagina openen</string>
     <string name="feature_connections_ui_renew_title">Koppeling vernieuwen</string>
     <string name="feature_connections_ui_choose_provider">Hoe wil je koppelen?</string>

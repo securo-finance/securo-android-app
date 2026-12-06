@@ -27,6 +27,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s ने अगले सिंक से पहले रुकने को कहा, इसलिए कुछ नया नहीं आया</string>
     <string name="feature_connections_ui_disconnected">%1$s डिस्कनेक्ट हो गया</string>
+    <string name="feature_connections_ui_connected">बैंक सफलतापूर्वक कनेक्ट हुआ</string>
+    <string name="feature_connections_ui_reconnected">बैंक सफलतापूर्वक फिर से कनेक्ट हुआ</string>
     <string name="feature_connections_ui_no_browser">इस फ़ोन का कोई ब्राउज़र यह पेज नहीं खोल सकता</string>
     <string name="feature_connections_ui_renew_title">कनेक्शन नवीनीकृत करें</string>
     <string name="feature_connections_ui_choose_provider">आप कैसे कनेक्ट करना चाहते हैं?</string>

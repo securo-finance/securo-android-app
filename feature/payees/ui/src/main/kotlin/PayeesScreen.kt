@@ -146,12 +146,14 @@ internal fun PayeesScreen(
         uiState.error != null -> stringResource(uiState.error.messageRes)
         else -> null
     }
+    // A merge or delete that went through is done, not a failure.
+    val tone = if (uiState.merged != null || uiState.deleted != null) SnackbarTone.Success else SnackbarTone.Error
     // The banner says the server can't be reached; this screen says it only once per outage.
     val offlineNotice = LocalOfflineNotice.current
     val offlineText = stringResource(R.string.feature_payees_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, SnackbarTone.Error)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, tone)
             actions.onDismissMessage()
         }
     }
