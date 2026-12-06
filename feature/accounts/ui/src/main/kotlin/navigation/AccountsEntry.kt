@@ -16,6 +16,7 @@ import com.usesecuro.feature.accounts.ui.list.AccountsRoute
 import com.usesecuro.feature.imports.navigation.StatementImportKey
 import com.usesecuro.feature.connections.navigation.ConnectBankKey
 import com.usesecuro.feature.connections.navigation.ConnectionsKey
+import com.usesecuro.core.ui.transition.ContainerTransform
 
 /**
  * Registers the accounts screens. The app owns the back stack, so this feature asks it to
@@ -34,7 +35,11 @@ internal fun EntryProviderScope<NavKey>.accountsEntry(
             onBack = back,
         )
     }
-    entry<AccountDetailKey> { key ->
+    // An account's detail grows out of its row or tile in the accounts list, so the eye keeps
+    // the account it tapped; opened from anywhere else, it slides in as usual.
+    entry<AccountDetailKey>(
+        metadata = { key -> ContainerTransform.target(ContainerTransform.account(key.accountId)) },
+    ) { key ->
         AccountDetailRoute(
             accountId = key.accountId,
             onEdit = { id -> navigate(AccountEditorKey(id)) },

@@ -32,6 +32,8 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.designsystem.theme.listItemMotion
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.model.SyncState
 import com.usesecuro.core.ui.layout.SectionHeading
 import com.usesecuro.core.ui.money.MoneyText
@@ -123,7 +125,8 @@ private fun LazyGridScope.heading(key: String, title: @Composable () -> String) 
 private fun AccountTile(row: AccountRow, onOpenAccount: (String) -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     val account = row.account
-    TileCard(modifier) {
+    // The account's detail grows out of this tile.
+    TileCard(modifier.then(containerTransformSource(ContainerTransform.account(account.id)))) {
         Column(
             Modifier
                 .fillMaxWidth()
