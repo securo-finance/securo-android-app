@@ -261,15 +261,23 @@ private fun EditorContent(
         ) {
             val spent = uiState.spent ?: return@AnimatedVisibility
             val previous = uiState.previousMonthSpent
+            // "This month so far" only for today's month; another month reads against the "For <month>" above.
             Text(
                 if (previous != null && previous.amount.signum() > 0) {
                     stringResource(
-                        R.string.feature_budgets_ui_context_with_previous,
+                        if (uiState.isCurrentMonth) {
+                            R.string.feature_budgets_ui_context_with_previous
+                        } else {
+                            R.string.feature_budgets_ui_context_past_with_previous
+                        },
                         amountText(spent),
                         amountText(previous)
                     )
                 } else {
-                    stringResource(R.string.feature_budgets_ui_context, amountText(spent))
+                    stringResource(
+                        if (uiState.isCurrentMonth) R.string.feature_budgets_ui_context else R.string.feature_budgets_ui_context_past,
+                        amountText(spent),
+                    )
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -110,4 +110,6 @@
     <string name="feature_budgets_ui_copy_from">Copiar de um mês anterior</string>
     <string name="feature_budgets_ui_copy_from_title">Copiar de %1$s</string>
     <string name="feature_budgets_ui_copy_none">Esse mês não tem orçamentos para copiar</string>
+    <string name="feature_budgets_ui_context_past">Gasto naquele mês: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Gasto naquele mês: %1$s · Mês anterior: %2$s</string>
 </resources>

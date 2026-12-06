@@ -211,9 +211,17 @@ class BudgetsUiTest {
     private fun editor(
         budgetId: String? = null,
         categoryId: String? = null,
-        month: LocalDate = september
+        month: LocalDate = september,
+        today: LocalDate = september,
     ) =
-        BudgetEditorViewModel(month, budgetId, categoryId, repository, categories)
+        BudgetEditorViewModel(month, budgetId, categoryId, repository, categories) { today }
+
+    @Test
+    fun onlyTodaysMonthReadsAsSoFar() {
+        assertTrue(editor().uiState.value.isCurrentMonth)
+        // An earlier month's spending is final: the form must not call it "this month so far".
+        assertFalse(editor(today = LocalDate(2026, 12, 1)).uiState.value.isCurrentMonth)
+    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
