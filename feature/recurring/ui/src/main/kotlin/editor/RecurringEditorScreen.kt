@@ -2,6 +2,7 @@ package com.usesecuro.feature.recurring.ui.editor
 
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.ui.form.PinnedSaveForm
+import com.usesecuro.core.ui.form.CloseWhenDone
 import com.usesecuro.core.ui.calculator.toFieldText
 import com.usesecuro.core.ui.calculator.CalculatorSheet
 import com.usesecuro.core.ui.calculator.CalculatorButton
@@ -45,7 +46,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -86,10 +86,7 @@ internal fun RecurringEditorRoute(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val currentOnDone by rememberUpdatedState(onDone)
-    LaunchedEffect(uiState.isDone) {
-        if (uiState.isDone) currentOnDone()
-    }
+    CloseWhenDone(uiState.isDone, uiState.isSaved, onDone)
     RecurringEditorScreen(
         uiState,
         viewModel::onFormChange,
@@ -174,6 +171,7 @@ private fun EditorContent(
         onSave = onSave,
         saveEnabled = !uiState.isLoading,
         scrollState = scroll,
+        saved = uiState.isSaved,
     ) {
         uiState.rule?.let { rule ->
             val next = rule.nextOccurrence

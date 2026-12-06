@@ -11,6 +11,8 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 private fun SaveLabelPreview() {
     SecuroTheme {
         Column {
+            // Draws nothing: it only closes a form that is done (after the check above, on a save).
+            CloseWhenDone(done = false, saved = false, onDone = {})
             Button(onClick = {}) { SaveLabel(text = "Save", saved = false) }
             Button(onClick = {}) { SaveLabel(text = "Save", saved = true) }
         }

@@ -2,6 +2,7 @@ package com.usesecuro.feature.budgets.ui.editor
 
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.ui.form.PinnedSaveForm
+import com.usesecuro.core.ui.form.CloseWhenDone
 import com.usesecuro.core.ui.calculator.toFieldText
 import com.usesecuro.core.ui.calculator.CalculatorSheet
 import com.usesecuro.core.ui.calculator.CalculatorButton
@@ -37,10 +38,8 @@ import androidx.compose.material3.Scaffold
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -82,10 +81,7 @@ internal fun BudgetEditorRoute(
     var edited by rememberSaveable { mutableStateOf(false) }
     val discard = rememberDiscardChangesState()
     DiscardChangesGuard(discard, edited, onDiscard = onBack)
-    val currentOnDone by rememberUpdatedState(onDone)
-    LaunchedEffect(uiState.isDone) {
-        if (uiState.isDone) currentOnDone()
-    }
+    CloseWhenDone(uiState.isDone, uiState.isSaved, onDone)
     BudgetEditorScreen(
         uiState = uiState,
         onCategorySelected = { edited = true; viewModel.onCategorySelected(it) },
@@ -176,6 +172,7 @@ private fun EditorContent(
     PinnedSaveForm(
         saveText = if (canWrite) stringResource(R.string.feature_budgets_ui_save) else null,
         onSave = onSave,
+        saved = uiState.isSaved,
         missing = listOfNotNull(
             stringResource(R.string.feature_budgets_ui_category).takeIf { uiState.selectedCategory == null },
             stringResource(R.string.feature_budgets_ui_limit).takeIf { uiState.amount.isEmpty() },

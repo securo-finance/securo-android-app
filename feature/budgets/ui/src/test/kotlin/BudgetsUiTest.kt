@@ -264,6 +264,7 @@ class BudgetsUiTest {
             ), repository.created
         )
         assertTrue(viewModel.uiState.value.isDone)
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -335,6 +336,9 @@ class BudgetsUiTest {
         deleting.delete()
         advanceUntilIdle()
         assertEquals(listOf("b1"), repository.deleted)
+        // A delete closes the form without the save's check.
+        assertTrue(deleting.uiState.value.isDone)
+        assertEquals(false, deleting.uiState.value.isSaved)
     }
 
     @Test

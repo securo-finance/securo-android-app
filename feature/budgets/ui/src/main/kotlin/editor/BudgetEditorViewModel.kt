@@ -50,6 +50,8 @@ internal data class BudgetEditorUiState(
     val previousMonthSpent: Money? = null,
     val errors: Set<BudgetFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by a save (not a delete): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
 ) {
     val selectedCategory: CategoryOption? get() = categories.firstOrNull { it.id == categoryId }
 }
@@ -138,7 +140,7 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
                 budget.amount.amount.compareTo(amount) == 0 -> Unit
                 else -> repository.updateAmount(budget.id, amount, month, if (budget.isRecurring) state.scope else BudgetEditScope.ALL_MONTHS)
             }
-            _uiState.update { it.copy(isDone = true) }
+            _uiState.update { it.copy(isDone = true, isSaved = true) }
         }
     }
 
