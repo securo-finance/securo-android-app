@@ -434,6 +434,9 @@ interface AssetsRepository {
 
     suspend fun updateAsset(id: String, draft: AssetDraft): AssetsResult<Unit>
 
+    /** Archives or restores one holding and nothing else (the list's Undo after archiving). */
+    suspend fun setArchived(id: String, archived: Boolean)
+
     suspend fun deleteAsset(id: String)
 
     suspend fun addValue(assetId: String, amount: BigDecimal, date: LocalDate)

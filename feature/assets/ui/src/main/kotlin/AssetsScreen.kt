@@ -91,6 +91,8 @@ internal fun AssetsRoute(
         onRefresh = { viewModel.refresh(showProgress = true) },
         onRefreshAllPrices = viewModel::refreshAllPrices,
         onDismissPriceRefresh = viewModel::dismissPriceRefresh,
+        onUndoArchive = viewModel::undoArchive,
+        onArchivedMoveShown = viewModel::archivedMoveShown,
         onShowArchived = viewModel::setShowArchived,
         onSaveWallet = viewModel::saveWallet,
         onDeleteWallet = viewModel::deleteWallet,
@@ -142,6 +144,8 @@ internal fun AssetsScreen(
     onMoveWallet: (id: String, up: Boolean) -> Unit = { _, _ -> },
     holdingActionHandlers: HoldingActions = HoldingActions(),
     onDismissPriceRefresh: () -> Unit = {},
+    onUndoArchive: (assetId: String) -> Unit = {},
+    onArchivedMoveShown: (ArchivedMove) -> Unit = {},
     onBack: (() -> Unit)? = null,
     performance: @Composable () -> Unit = {},
 ) {
@@ -181,6 +185,7 @@ internal fun AssetsScreen(
             onDismissPriceRefresh()
         }
     }
+    ArchivedMoveMessage(uiState.archivedMove, snackbarHostState, onUndoArchive, onArchivedMoveShown)
     // The tabs are pages: swiping the content moves between them, like tapping a tab.
     val pagerState = rememberPagerState { AssetsTab.entries.size }
     val scope = rememberCoroutineScope()

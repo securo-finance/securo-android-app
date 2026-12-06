@@ -44,9 +44,29 @@ internal class AssetsViewModel @Inject constructor(
 
     init {
         refresh()
+        // A holding archived in its editor drops out of this list: say where it went, with a way back.
+        // Collected for the ViewModel's life, so a change made behind the editor is still caught.
+        viewModelScope.launch {
+            var seen: Map<String, Boolean>? = null
+            repository.observeAssets().collect { assets ->
+                val now = assets.associate { it.id to it.isArchived }
+                newlyArchived(seen, now).lastOrNull()?.let { id ->
+                    status.update { it.copy(archivedMove = ArchivedMove(id, (it.archivedMove?.serial ?: 0L) + 1)) }
+                }
+                seen = now
+            }
+        }
     }
 
     fun setShowArchived(show: Boolean) = status.update { it.copy(showArchived = show) }
+
+    /** The archived message was shown (or acted on). */
+    fun archivedMoveShown(move: ArchivedMove) = status.update { if (it.archivedMove == move) it.copy(archivedMove = null) else it }
+
+    /** The message's Undo: back to where it was. */
+    fun undoArchive(assetId: String) {
+        viewModelScope.launch { repository.setArchived(assetId, archived = false) }
+    }
 
     /** Securo 0.21: re-quotes every market-priced holding at once (online); the result is shown once. */
     fun refreshAllPrices() {

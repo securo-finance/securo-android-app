@@ -289,4 +289,5 @@
     <string name="feature_assets_ui_risk_sortino">Sortino</string>
     <string name="feature_assets_ui_risk_calmar">Calmar</string>
     <string name="feature_assets_ui_risk_observations">תשואות</string>
+    <string name="feature_assets_ui_moved_to">הועבר אל %1$s</string>
 </resources>
