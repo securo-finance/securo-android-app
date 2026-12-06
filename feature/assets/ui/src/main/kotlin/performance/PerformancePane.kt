@@ -6,6 +6,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import com.usesecuro.core.ui.form.SegmentedLabel
+import com.usesecuro.core.ui.form.checklessSegmentColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
@@ -221,6 +222,7 @@ private fun MethodChoice(method: PerformanceMethod, onMethod: (PerformanceMethod
                     selected = method == option,
                     onClick = { onMethod(option) },
                     shape = SegmentedButtonDefaults.itemShape(index, PerformanceMethod.entries.size),
+                    colors = checklessSegmentColors(),
                     icon = {},
                 ) {
                     SegmentedLabel(

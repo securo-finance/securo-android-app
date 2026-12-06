@@ -33,6 +33,7 @@ import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.theme.SectionMotion
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.form.checklessSegmentColors
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceModules
@@ -140,6 +141,7 @@ private fun PlanSwitch(panes: List<PlanPane>, selected: PlanPane, onSelect: (Pla
                         }
                     },
                     shape = SegmentedButtonDefaults.itemShape(index, panes.size),
+                    colors = checklessSegmentColors(),
                     icon = {},
                 ) {
                     Text(

@@ -7,6 +7,7 @@ import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.ui.form.SegmentedLabel
+import com.usesecuro.core.ui.form.checklessSegmentColors
 import com.usesecuro.core.ui.layout.BalancedRow
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
@@ -157,7 +158,8 @@ internal fun PortfolioChartCard(
                                 index,
                                 PortfolioGrouping.entries.size
                             ),
-                            // No check mark: the selected color is enough, and the labels get the room.
+                            // No check mark, so the labels get the room; muted unselected labels keep a second cue.
+                            colors = checklessSegmentColors(),
                             icon = {},
                         ) {
                             SegmentedLabel(stringResource(if (option == PortfolioGrouping.WALLET) R.string.feature_assets_ui_by_wallet else R.string.feature_assets_ui_by_asset))
@@ -173,7 +175,8 @@ internal fun PortfolioChartCard(
                                 index,
                                 PortfolioStyle.entries.size
                             ),
-                            // No check mark: the selected color is enough, and the labels get the room.
+                            // No check mark, so the labels get the room; muted unselected labels keep a second cue.
+                            colors = checklessSegmentColors(),
                             icon = {},
                         ) {
                             SegmentedLabel(stringResource(if (option == PortfolioStyle.STACKED) R.string.feature_assets_ui_stacked else R.string.feature_assets_ui_lines))
