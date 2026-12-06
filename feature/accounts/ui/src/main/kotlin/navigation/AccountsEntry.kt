@@ -15,6 +15,7 @@ import com.usesecuro.feature.accounts.ui.editor.AccountEditorRoute
 import com.usesecuro.feature.accounts.ui.list.AccountsRoute
 import com.usesecuro.feature.imports.navigation.StatementImportKey
 import com.usesecuro.feature.connections.navigation.ConnectBankKey
+import com.usesecuro.feature.connections.navigation.ConnectionsKey
 
 /**
  * Registers the accounts screens. The app owns the back stack, so this feature asks it to
@@ -29,6 +30,7 @@ internal fun EntryProviderScope<NavKey>.accountsEntry(
             onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
             onAddAccount = { navigate(AccountEditorKey()) },
             onConnectBank = { navigate(ConnectBankKey()) },
+            onOpenConnections = { navigate(ConnectionsKey) },
             onBack = back,
         )
     }
@@ -70,6 +72,7 @@ fun AccountsPane(
         onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
         onAddAccount = { navigate(AccountEditorKey()) },
         onConnectBank = { navigate(ConnectBankKey()) },
+        onOpenConnections = { navigate(ConnectionsKey) },
         showTopBar = false,
         header = header,
         modifier = modifier,

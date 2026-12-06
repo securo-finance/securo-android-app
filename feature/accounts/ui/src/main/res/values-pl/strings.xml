@@ -139,4 +139,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">Saldo w aplikacji już się zgadza. Nic nie zapisano.</string>
     <string name="feature_accounts_ui_latest_transactions">Ostatnie transakcje</string>
     <string name="feature_accounts_ui_latest_transactions_empty">Na tym urządzeniu nie ma zapisanych transakcji tego konta.</string>
+    <string name="feature_accounts_ui_synced_ago">Zsynchronizowano %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Jeszcze nie zsynchronizowano</string>
+    <string name="feature_accounts_ui_reconnect">Połącz ponownie</string>
+    <string name="feature_accounts_ui_reconnect_needed">Połącz ponownie, aby kontynuować synchronizację</string>
 </resources>

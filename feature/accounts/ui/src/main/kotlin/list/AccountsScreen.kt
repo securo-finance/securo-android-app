@@ -75,6 +75,7 @@ internal fun AccountsRoute(
     onAddAccount: () -> Unit,
     modifier: Modifier = Modifier,
     onConnectBank: (() -> Unit)? = null,
+    onOpenConnections: (() -> Unit)? = null,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
     header: (@Composable () -> Unit)? = null,
@@ -88,6 +89,7 @@ internal fun AccountsRoute(
         onOpenAccount = onOpenAccount,
         onAddAccount = onAddAccount,
         onConnectBank = onConnectBank,
+        onOpenConnections = onOpenConnections,
         showTopBar = showTopBar,
         onBack = onBack,
         header = header,
@@ -106,6 +108,8 @@ internal fun AccountsScreen(
     modifier: Modifier = Modifier,
     /** Opens Securo's bank connection, offered while there are no accounts yet. */
     onConnectBank: (() -> Unit)? = null,
+    /** Opens Bank connections, from a bank section whose connection needs reconnecting. */
+    onOpenConnections: (() -> Unit)? = null,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
     /** Shown under the net worth (or alone, when there are no accounts yet): a host's own entries. */
@@ -162,7 +166,7 @@ internal fun AccountsScreen(
             when {
                 uiState.isLoading -> AccountsLoading()
                 uiState.isEmpty -> EmptyAccounts(onAddAccount, onConnectBank.takeIf { uiState.canConnectBank }, header)
-                else -> AccountsList(uiState, onOpenAccount, header)
+                else -> AccountsList(uiState, onOpenAccount, onOpenConnections, header)
             }
         }
     }
@@ -188,12 +192,13 @@ private fun AccountsLoading() {
 private fun AccountsList(
     uiState: AccountsUiState,
     onOpenAccount: (String) -> Unit,
+    onOpenConnections: (() -> Unit)?,
     header: (@Composable () -> Unit)?,
 ) {
     val dims = MaterialTheme.dims
     var showClosed by rememberSaveable { mutableStateOf(false) }
     val rows: LazyListScope.() -> Unit = {
-        accountRows(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount)
+        accountRows(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, onOpenConnections)
     }
     val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -201,7 +206,7 @@ private fun AccountsList(
         if (maxWidth >= dims.layout.twoColumnMinWidth) {
             // Wide windows (a tablet in landscape): the net worth across the width, then square-like
             // tiles under each section's heading.
-            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom, header)
+            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom, header, onOpenConnections)
         } else {
             // Centered, at most the content width, on tablets; the whole width still scrolls.
             val side = dims.contentSidePadding(maxWidth)
@@ -247,18 +252,29 @@ private fun LazyListScope.accountRows(
     showClosed: Boolean,
     onToggleClosed: () -> Unit,
     onOpenAccount: (String) -> Unit,
+    onOpenConnections: (() -> Unit)?,
 ) {
     uiState.sections.forEach { section ->
         item(key = section.key()) {
-            SectionHeader(
-                when (section) {
-                    is AccountSection.Manual -> stringResource(R.string.feature_accounts_ui_manual_accounts)
-                    is AccountSection.Institution ->
-                        section.name
-                            ?: stringResource(R.string.feature_accounts_ui_connected_accounts)
-                },
-                listItemMotion(),
-            )
+            when (section) {
+                is AccountSection.Manual ->
+                    SectionHeader(stringResource(R.string.feature_accounts_ui_manual_accounts), listItemMotion())
+                is AccountSection.Institution -> {
+                    val dims = MaterialTheme.dims
+                    InstitutionHeading(
+                        title = section.name ?: stringResource(R.string.feature_accounts_ui_connected_accounts),
+                        health = section.health,
+                        onOpenConnections = onOpenConnections,
+                        // The Reconnect button brings its own inner padding, so the end edge is tighter.
+                        modifier = listItemMotion().padding(
+                            start = dims.spacing.l,
+                            end = if (section.health == ConnectionHealth.NeedsReconnect) dims.spacing.s else dims.spacing.l,
+                            top = dims.spacing.xl,
+                            bottom = dims.spacing.s,
+                        ),
+                    )
+                }
+            }
         }
         items(section.rows, key = { it.account.id }) { row ->
             AccountRowItem(row, onOpenAccount, listItemMotion())

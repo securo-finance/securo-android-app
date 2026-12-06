@@ -141,4 +141,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">היתרה באפליקציה כבר תואמת. לא נרשם דבר.</string>
     <string name="feature_accounts_ui_latest_transactions">תנועות אחרונות</string>
     <string name="feature_accounts_ui_latest_transactions_empty">אין תנועות של החשבון הזה שמורות במכשיר.</string>
+    <string name="feature_accounts_ui_synced_ago">סונכרן %1$s</string>
+    <string name="feature_accounts_ui_never_synced">עדיין לא סונכרן</string>
+    <string name="feature_accounts_ui_reconnect">חיבור מחדש</string>
+    <string name="feature_accounts_ui_reconnect_needed">יש להתחבר מחדש כדי להמשיך בסנכרון</string>
 </resources>

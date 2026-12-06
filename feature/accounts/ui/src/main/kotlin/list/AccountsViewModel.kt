@@ -8,6 +8,7 @@ import com.usesecuro.feature.accounts.repositoryapi.Account
 import com.usesecuro.feature.accounts.repositoryapi.AccountsError
 import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.accounts.repositoryapi.AccountsResult
+import com.usesecuro.feature.connections.repositoryapi.BankConnection
 import com.usesecuro.feature.connections.repositoryapi.BankProvider
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsRepository
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
@@ -53,7 +54,21 @@ internal sealed interface AccountSection {
 
     data class Manual(override val rows: List<AccountRow>) : AccountSection
 
-    data class Institution(val name: String?, override val rows: List<AccountRow>) : AccountSection
+    data class Institution(
+        val name: String?,
+        override val rows: List<AccountRow>,
+        /** How its bank connections are doing; `null` until Securo answered (or offline). */
+        val health: ConnectionHealth? = null,
+    ) : AccountSection
+}
+
+/** A bank section's sync state, as Securo's connections list says, shown under its heading. */
+internal sealed interface ConnectionHealth {
+    /** A connection stopped syncing (error or expired): the bank wants the person back. */
+    data object NeedsReconnect : ConnectionHealth
+
+    /** Every connection is fine; [lastSyncAt] is the oldest last sync (epoch millis), `null` before the first. */
+    data class Synced(val lastSyncAt: Long?) : ConnectionHealth
 }
 
 internal data class AccountRow(
@@ -76,7 +91,7 @@ internal class AccountsViewModel @Inject constructor(
 
     private val refreshState = MutableStateFlow(RefreshState())
     private var refreshJob: Job? = null
-    private val canConnectBank = MutableStateFlow(false)
+    private val connectionInfo = MutableStateFlow(ConnectionInfo())
 
     val uiState: StateFlow<AccountsUiState> = combine(
         repository.observeAccounts(),
@@ -84,19 +99,19 @@ internal class AccountsViewModel @Inject constructor(
         networkMonitor.isOnline,
         // Net worth as Securo computed it for this month; the sync and the Dashboard keep it current.
         dashboardRepository.observe(clock.currentMonth()),
-        canConnectBank,
-    ) { accounts, refresh, online, dashboard, canConnect ->
+        connectionInfo,
+    ) { accounts, refresh, online, dashboard, connections ->
         val rows = accounts.map { AccountRow(it, dueInDays(it)) }
         val (closed, open) = rows.partition { it.account.isClosed }
         AccountsUiState(
             isLoading = false,
             isRefreshing = refresh.isRefreshing,
             isOnline = online,
-            sections = sections(open),
+            sections = sections(open, connections.byId),
             closed = closed,
             refreshError = refresh.error,
             netWorth = netWorthOf(dashboard),
-            canConnectBank = canConnect,
+            canConnectBank = connections.canConnect,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AccountsUiState())
 
@@ -105,7 +120,16 @@ internal class AccountsViewModel @Inject constructor(
         refresh()
         viewModelScope.launch {
             val providers = connectionsRepository.providers() as? ConnectionsResult.Success
-            canConnectBank.value = providers?.value?.any(BankProvider::configured) == true
+            connectionInfo.update { it.copy(canConnect = providers?.value?.any(BankProvider::configured) == true) }
+        }
+        refreshConnections()
+    }
+
+    /** Reads the connections' state; a failed read keeps what was last known. */
+    private fun refreshConnections() {
+        viewModelScope.launch {
+            val connections = connectionsRepository.connections() as? ConnectionsResult.Success ?: return@launch
+            connectionInfo.update { info -> info.copy(byId = connections.value.associateBy(BankConnection::id)) }
         }
     }
 
@@ -117,7 +141,10 @@ internal class AccountsViewModel @Inject constructor(
         if (refreshJob?.isActive == true) return
         refreshState.update { it.copy(isRefreshing = showProgress, error = null) }
         // A pull also brings this month's net worth, quietly: a failure there keeps the saved figures.
-        if (showProgress) viewModelScope.launch { dashboardRepository.refresh(clock.currentMonth()) }
+        if (showProgress) {
+            viewModelScope.launch { dashboardRepository.refresh(clock.currentMonth()) }
+            refreshConnections()
+        }
         refreshJob = viewModelScope.launch {
             val result = repository.refresh()
             refreshState.value = RefreshState(error = (result as? AccountsResult.Failure)?.error)
@@ -126,18 +153,41 @@ internal class AccountsViewModel @Inject constructor(
 
     fun dismissRefreshError() = refreshState.update { it.copy(error = null) }
 
-    private fun sections(open: List<AccountRow>): List<AccountSection> {
+    private fun sections(open: List<AccountRow>, connections: Map<String, BankConnection>?): List<AccountSection> {
         val (manual, connected) = open.partition { it.account.isManual }
         return buildList {
             if (manual.isNotEmpty()) add(AccountSection.Manual(manual))
             connected.groupBy { it.account.institutionName }
                 .toSortedMap(nullsLast(String.CASE_INSENSITIVE_ORDER))
-                .forEach { (institution, rows) -> add(AccountSection.Institution(institution, rows)) }
+                .forEach { (institution, rows) ->
+                    add(AccountSection.Institution(institution, rows, connections?.let { healthOf(rows, it) }))
+                }
         }
     }
 
     private fun dueInDays(account: Account): Int? =
         account.creditCard?.nextDueDate?.let { ChronoUnit.DAYS.between(today(), it.toJavaLocalDate()).toInt() }
 
+    private data class ConnectionInfo(
+        val canConnect: Boolean = false,
+        /** The workspace's connections by id; `null` until Securo answered once. */
+        val byId: Map<String, BankConnection>? = null,
+    )
+
     private data class RefreshState(val isRefreshing: Boolean = false, val error: AccountsError? = null)
+}
+
+/**
+ * The health of the connections behind [rows]: any one that stopped syncing wins, since a broken
+ * sync silently freezes balances; otherwise the oldest last sync, the figure that bounds how
+ * fresh the section is. `null` when none of them is in the list (removed elsewhere).
+ */
+internal fun healthOf(rows: List<AccountRow>, connections: Map<String, BankConnection>): ConnectionHealth? {
+    val mine = rows.mapNotNull { row -> row.account.connectionId?.let(connections::get) }.distinctBy(BankConnection::id)
+    return when {
+        mine.isEmpty() -> null
+        mine.any { it.status.needsReconnect } -> ConnectionHealth.NeedsReconnect
+        mine.any { it.lastSyncAt == null } -> ConnectionHealth.Synced(null)
+        else -> ConnectionHealth.Synced(mine.mapNotNull(BankConnection::lastSyncAt).minOrNull())
+    }
 }

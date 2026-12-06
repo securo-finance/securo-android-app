@@ -135,4 +135,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">Az alkalmazás egyenlege már egyezik. Semmi nem lett rögzítve.</string>
     <string name="feature_accounts_ui_latest_transactions">Legutóbbi tranzakciók</string>
     <string name="feature_accounts_ui_latest_transactions_empty">Ehhez a számlához nincs tranzakció mentve ezen az eszközön.</string>
+    <string name="feature_accounts_ui_synced_ago">Szinkronizálva: %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Még nincs szinkronizálva</string>
+    <string name="feature_accounts_ui_reconnect">Újrakapcsolás</string>
+    <string name="feature_accounts_ui_reconnect_needed">Csatlakoztassa újra a szinkronizálás folytatásához</string>
 </resources>

@@ -144,4 +144,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">The app\'s balance already matches. Nothing was recorded.</string>
     <string name="feature_accounts_ui_latest_transactions">Latest transactions</string>
     <string name="feature_accounts_ui_latest_transactions_empty">No transactions saved on this device for this account.</string>
+    <string name="feature_accounts_ui_synced_ago">Synced %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Not synced yet</string>
+    <string name="feature_accounts_ui_reconnect">Reconnect</string>
+    <string name="feature_accounts_ui_reconnect_needed">Reconnect to keep syncing</string>
 </resources>

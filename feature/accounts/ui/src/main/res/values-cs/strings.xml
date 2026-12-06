@@ -139,4 +139,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">Zůstatek v aplikaci už odpovídá. Nic se nezapsalo.</string>
     <string name="feature_accounts_ui_latest_transactions">Poslední transakce</string>
     <string name="feature_accounts_ui_latest_transactions_empty">Pro tento účet nejsou v zařízení uložené žádné transakce.</string>
+    <string name="feature_accounts_ui_synced_ago">Synchronizováno %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Zatím nesynchronizováno</string>
+    <string name="feature_accounts_ui_reconnect">Znovu propojit</string>
+    <string name="feature_accounts_ui_reconnect_needed">Znovu připojte, aby synchronizace pokračovala</string>
 </resources>

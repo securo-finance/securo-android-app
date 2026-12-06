@@ -133,4 +133,8 @@
     <string name="feature_accounts_ui_loan_balance_matches">应用内余额已一致，未记录任何内容。</string>
     <string name="feature_accounts_ui_latest_transactions">最近交易</string>
     <string name="feature_accounts_ui_latest_transactions_empty">此设备上没有保存该账户的交易记录。</string>
+    <string name="feature_accounts_ui_synced_ago">%1$s已同步</string>
+    <string name="feature_accounts_ui_never_synced">尚未同步</string>
+    <string name="feature_accounts_ui_reconnect">重新连接</string>
+    <string name="feature_accounts_ui_reconnect_needed">重新连接以继续同步</string>
 </resources>
