@@ -244,8 +244,10 @@ private fun LazyListScope.invoiceItems(uiState: InvoicesUiState, actions: Invoic
                 ),
                 actionText = stringResource(R.string.feature_invoices_ui_all_years).takeIf { uiState.year != null && uiState.filter == InvoiceFilter.ALL },
                 onAction = { actions.onYear(null) },
+                // Right under the filters, not a page's loading gap below them: that gap pushed the
+                // message and "All years" down behind the New invoice button and the section bar.
                 modifier = Modifier.fillMaxWidth()
-                    .padding(top = MaterialTheme.dims.layout.loadingTop),
+                    .padding(top = MaterialTheme.dims.spacing.xl),
             )
         }
 
