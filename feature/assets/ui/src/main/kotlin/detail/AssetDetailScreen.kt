@@ -234,8 +234,10 @@ internal fun AssetDetailScreen(
                                 TradeRow(
                                     trade,
                                     showAsset = false,
-                                    onClick = if (canWrite) {
-                                        { if (!asset.isSynced) onOpenTrade(trade.id) }
+                                    // A synced holding's trades come from the bank: a row that opens
+                                    // nothing isn't tappable (and grows nothing).
+                                    onClick = if (canWrite && !asset.isSynced) {
+                                        { onOpenTrade(trade.id) }
                                     } else null
                                 )
                             }
