@@ -98,4 +98,6 @@
     <string name="feature_goals_ui_chart_current">Aktueller Betrag</string>
     <string name="feature_goals_ui_chart_note_missing">Für diesen Zeitraum gibt es keinen verwertbaren Verlauf.</string>
     <string name="feature_goals_ui_chart_note_currency">Kein Verlauf in der Währung dieses Ziels. Die Prognose nutzt den aktuellen Betrag des Ziels; es wird kein Wechselkurs angenommen.</string>
+    <string name="feature_goals_ui_moved_to">Verschoben nach: %1$s</string>
+    <string name="feature_goals_ui_undo">Rückgängig</string>
 </resources>

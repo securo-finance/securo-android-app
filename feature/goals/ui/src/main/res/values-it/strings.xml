@@ -100,4 +100,6 @@
     <string name="feature_goals_ui_chart_current">Importo attuale</string>
     <string name="feature_goals_ui_chart_note_missing">Nessuna cronologia utilizzabile per questo periodo.</string>
     <string name="feature_goals_ui_chart_note_currency">La cronologia non è disponibile nella valuta di questo obiettivo. La previsione usa l\'importo attuale dell\'obiettivo; non si presume alcun tasso di cambio.</string>
+    <string name="feature_goals_ui_moved_to">Obiettivo spostato in %1$s</string>
+    <string name="feature_goals_ui_undo">Annulla</string>
 </resources>

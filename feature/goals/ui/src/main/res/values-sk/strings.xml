@@ -102,4 +102,6 @@
     <string name="feature_goals_ui_chart_current">Aktuálna suma</string>
     <string name="feature_goals_ui_chart_note_missing">Pre toto obdobie nie je k dispozícii použiteľná história.</string>
     <string name="feature_goals_ui_chart_note_currency">História nie je dostupná v mene tohto cieľa. Predpoveď vychádza z aktuálnej sumy cieľa; žiadny výmenný kurz sa nepredpokladá.</string>
+    <string name="feature_goals_ui_moved_to">Presunuté do: %1$s</string>
+    <string name="feature_goals_ui_undo">Vrátiť späť</string>
 </resources>

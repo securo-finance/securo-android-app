@@ -98,4 +98,6 @@
     <string name="feature_goals_ui_chart_current">Jelenlegi összeg</string>
     <string name="feature_goals_ui_chart_note_missing">Ehhez az időszakhoz nincs használható előzmény.</string>
     <string name="feature_goals_ui_chart_note_currency">Nincs előzmény a cél pénznemében. Az előrejelzés a cél jelenlegi összegével számol; árfolyamot nem feltételez.</string>
+    <string name="feature_goals_ui_moved_to">Áthelyezve ide: %1$s</string>
+    <string name="feature_goals_ui_undo">Visszavonás</string>
 </resources>
