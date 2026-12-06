@@ -1,6 +1,7 @@
 package com.usesecuro.core.ui.progress
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FirstShowFillTest {
@@ -18,5 +19,16 @@ class FirstShowFillTest {
     @Test
     fun previewsAndScreenshotsDrawTheValue() {
         assertEquals(0.41f, fillStart(target = 0.41f, alreadyFilled = false, still = true))
+    }
+
+    @Test
+    fun theFirstFillIsTheSlowEntrance() {
+        assertEquals(FILL_MILLIS, fillMillis(alreadyFilled = false))
+    }
+
+    @Test
+    fun aChangeToAFilledBarIsShorterThanTheEntrance() {
+        assertEquals(REFILL_MILLIS, fillMillis(alreadyFilled = true))
+        assertTrue(fillMillis(alreadyFilled = true) < fillMillis(alreadyFilled = false))
     }
 }

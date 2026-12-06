@@ -37,8 +37,8 @@ fun CartesianChartHost(
     chart: CartesianChart,
     modelProducer: CartesianChartModelProducer,
     modifier: Modifier = Modifier,
-    animationSpec: AnimationSpec<Float>? = tween(DEFAULT_ANIMATION_MILLIS),
-    initialAnimationSpec: AnimationSpec<Float>? = animationSpec,
+    animationSpec: AnimationSpec<Float>? = tween(UPDATE_ANIMATION_MILLIS),
+    initialAnimationSpec: AnimationSpec<Float>? = animationSpec?.let { tween(DEFAULT_ANIMATION_MILLIS) },
     placeholder: @Composable BoxScope.() -> Unit = {},
 ) {
     val model by modelProducer.model.collectAsState()
@@ -51,7 +51,9 @@ fun CartesianChartHost(
 }
 
 /**
- * Shows a [CartesianChart] with a fixed [model]; changing the model animates to it.
+ * Shows a [CartesianChart] with a fixed [model]; changing the model animates to it. The first draw
+ * uses [initialAnimationSpec] (a slower entrance), later changes the shorter [animationSpec]; a null
+ * [animationSpec] turns both off.
  *
  * Performance: the model is prepared once per change; animation frames and marker moves are read
  * only in the draw phase, so they redraw the canvas without recomposing or re-measuring anything.
@@ -61,8 +63,8 @@ fun CartesianChartHost(
     chart: CartesianChart,
     model: CartesianChartModel,
     modifier: Modifier = Modifier,
-    animationSpec: AnimationSpec<Float>? = tween(DEFAULT_ANIMATION_MILLIS),
-    initialAnimationSpec: AnimationSpec<Float>? = animationSpec,
+    animationSpec: AnimationSpec<Float>? = tween(UPDATE_ANIMATION_MILLIS),
+    initialAnimationSpec: AnimationSpec<Float>? = animationSpec?.let { tween(DEFAULT_ANIMATION_MILLIS) },
 ) {
     val state = remember(chart) { CartesianChartState(chart) }
     val progress = remember(chart) { Animatable(1f) }
@@ -138,5 +140,12 @@ private fun Modifier.markerInput(state: CartesianChartState, chart: CartesianCha
     }
 }
 
+/** The first draw: data arriving, a one-time sweep the eye can follow. */
 internal const val DEFAULT_ANIMATION_MILLIS = 500
+
+/**
+ * A change after that (another period, a filter): the person asked for it and waits to read the
+ * result, so the morph is short, like other feedback to a tap.
+ */
+internal const val UPDATE_ANIMATION_MILLIS = 300
 private const val TEXT_CACHE_SIZE = 64

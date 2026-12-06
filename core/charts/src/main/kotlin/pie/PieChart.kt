@@ -179,8 +179,8 @@ fun PieChartHost(
     selectedIndex: Int = -1,
     onSliceClick: ((Int) -> Unit)? = null,
     initialRotation: Float = TWELVE_O_CLOCK,
-    animationSpec: AnimationSpec<Float>? = tween(DEFAULT_PIE_ANIMATION_MILLIS),
-    initialAnimationSpec: AnimationSpec<Float>? = animationSpec,
+    animationSpec: AnimationSpec<Float>? = tween(UPDATE_PIE_ANIMATION_MILLIS),
+    initialAnimationSpec: AnimationSpec<Float>? = animationSpec?.let { tween(DEFAULT_PIE_ANIMATION_MILLIS) },
     placeholder: @Composable BoxScope.() -> Unit = {},
     content: @Composable BoxScope.() -> Unit = {},
 ) {
@@ -205,7 +205,8 @@ fun PieChartHost(
 
 /**
  * Draws [model]; [content] sits in the middle (e.g. the total inside a donut). Slices sweep in the
- * first time and morph to new values on updates; the selection animates with a spring. All of it
+ * first time ([initialAnimationSpec]) and morph to new values on updates ([animationSpec], shorter; a
+ * null one turns both off); the selection animates with a spring. All of it
  * is read in the draw phase only.
  */
 @Composable
@@ -216,8 +217,8 @@ fun PieChartHost(
     selectedIndex: Int = -1,
     onSliceClick: ((Int) -> Unit)? = null,
     initialRotation: Float = TWELVE_O_CLOCK,
-    animationSpec: AnimationSpec<Float>? = tween(DEFAULT_PIE_ANIMATION_MILLIS),
-    initialAnimationSpec: AnimationSpec<Float>? = animationSpec,
+    animationSpec: AnimationSpec<Float>? = tween(UPDATE_PIE_ANIMATION_MILLIS),
+    initialAnimationSpec: AnimationSpec<Float>? = animationSpec?.let { tween(DEFAULT_PIE_ANIMATION_MILLIS) },
     content: @Composable BoxScope.() -> Unit = {},
 ) {
     val state = remember(chart) { PieChartState() }
@@ -460,7 +461,11 @@ internal fun pieSliceAt(
     return -1
 }
 
+/** The first sweep: the slices arriving, seen once. */
 private const val DEFAULT_PIE_ANIMATION_MILLIS = 700
+
+/** A morph to new values the person asked for (another period): short, so they read it sooner. */
+private const val UPDATE_PIE_ANIMATION_MILLIS = 300
 
 private const val FULL_TURN = 360f
 
