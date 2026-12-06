@@ -36,6 +36,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.util.lerp
+import com.usesecuro.core.designsystem.theme.SelectMotion
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -91,7 +96,9 @@ fun ColorSwatchPicker(
             .offset(x = -(touch - swatchSize) / 2)
             .selectableGroup(),
     ) {
-        colors.forEachIndexed { index, hex ->
+        // Keyed by color, so each swatch keeps its own check animation when a custom color joins
+        // or leaves the front of the row.
+        colors.forEachIndexed { index, hex -> key(hex) {
             val isSelected = hex.equals(selected, ignoreCase = true)
             // "Blue, 3 of 12": the hex code alone said nothing, and several presets share a name.
             val name = colorNameOf(hex)?.let { stringResource(it.labelRes) } ?: hex
@@ -108,29 +115,13 @@ fun ColorSwatchPicker(
                     .semantics { contentDescription = description },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    Modifier
-                        .size(swatchSize)
-                        .clip(CircleShape)
-                        .background(parseCategoryColor(hex) ?: MaterialTheme.colorScheme.outline)
-                        .then(
-                            if (isSelected) Modifier.border(
-                                dims.border.selected,
-                                MaterialTheme.colorScheme.onSurface,
-                                CircleShape
-                            ) else Modifier
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (isSelected) Icon(
-                        Icons.Rounded.Check,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(swatchSize / 2)
-                    )
-                }
+                SwatchCircle(
+                    color = parseCategoryColor(hex) ?: MaterialTheme.colorScheme.outline,
+                    isSelected = isSelected,
+                    size = swatchSize,
+                )
             }
-        }
+        } }
         val customLabel = stringResource(R.string.core_ui_color_custom)
         Box(
             Modifier
@@ -280,6 +271,44 @@ fun ColorSpectrumSheet(
                 )
                 Button(onClick = { onPick(hex) }) { Text(stringResource(R.string.core_ui_color_use)) }
             }
+        }
+    }
+}
+
+/**
+ * One swatch's circle. Its check and ring follow the choice: the new one grows in while the old one
+ * shrinks away on [SelectMotion], so the eye sees the selection move from one color to the other
+ * instead of a check jumping in one frame.
+ */
+@Composable
+private fun SwatchCircle(color: Color, isSelected: Boolean, size: Dp) {
+    val dims = MaterialTheme.dims
+    val target = if (isSelected) 1f else 0f
+    val markScale by animateFloatAsState(target, SelectMotion.scale, label = "swatch-check-scale")
+    val markAlpha by animateFloatAsState(target, SelectMotion.fade, label = "swatch-check-alpha")
+    val ring = MaterialTheme.colorScheme.onSurface
+    Box(
+        Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(color)
+            .border(dims.border.selected, ring.copy(alpha = ring.alpha * markAlpha), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (markAlpha > 0f) {
+            Icon(
+                Icons.Rounded.Check,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier
+                    .size(size / 2)
+                    .graphicsLayer {
+                        val scale = lerp(SelectMotion.INITIAL_SCALE, 1f, markScale)
+                        scaleX = scale
+                        scaleY = scale
+                        alpha = markAlpha
+                    },
+            )
         }
     }
 }
