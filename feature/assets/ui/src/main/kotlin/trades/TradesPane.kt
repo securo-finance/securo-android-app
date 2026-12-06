@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.trades
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.designsystem.component.fullLineItem
 import com.usesecuro.core.designsystem.component.emptyStateItem
@@ -188,7 +190,8 @@ private val TradeKind.color: Color
 @Composable
 private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
     val dims = MaterialTheme.dims
-    TileCard {
+    // The trade's editor grows out of this tile (wide windows open it beside the list, so this is off there).
+    TileCard(containerTransformSource(ContainerTransform.trade(trade.id), enabled = onClick != null)) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -226,7 +229,8 @@ internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Uni
     val isSplit = trade.kind == TradeKind.SPLIT
     val tap = onClick
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
+    // The trade's editor grows out of this row; a row nobody can open grows nothing.
+    Column(Modifier.contentWidth().then(containerTransformSource(ContainerTransform.trade(trade.id), enabled = tap != null))) {
         Row(
             Modifier.fillMaxWidth()
                 .then(if (tap != null) Modifier.clickable(onClick = tap) else Modifier)

@@ -56,6 +56,9 @@ object ContainerTransform {
     /** The key of a holding's row or tile in Wealth, which grows into that asset's detail. */
     fun asset(id: String): String = "securo.containerTransform.asset.$id"
 
+    /** The key of a trade's row or tile (an asset's detail, Wealth's Transactions), which grows into its editor. */
+    fun trade(id: String): String = "securo.containerTransform.trade.$id"
+
     /** The key of a payee's row in Setup, which grows into that payee's detail. */
     fun payee(id: String): String = "securo.containerTransform.payee.$id"
 

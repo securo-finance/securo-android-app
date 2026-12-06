@@ -53,7 +53,11 @@ internal fun EntryProviderScope<NavKey>.assetsEntry(
     entry<AddTradeKey> {
         AddTradeRoute(onDone = back, onBack = back)
     }
-    entry<TradeEditorKey> { key ->
+    // An existing trade's editor grows out of its row (the asset's detail or Wealth's Transactions);
+    // a new trade has no row to grow from and slides in.
+    entry<TradeEditorKey>(
+        metadata = { key -> key.tradeId?.let { ContainerTransform.target(ContainerTransform.trade(it)) } ?: emptyMap() },
+    ) { key ->
         TradeEditorRoute(assetId = key.assetId, tradeId = key.tradeId, onDone = back, onBack = back)
     }
     entry<AssetEditorKey> { key ->
