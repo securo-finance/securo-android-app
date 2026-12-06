@@ -16,6 +16,7 @@ import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import javax.crypto.Cipher
 import javax.crypto.NullCipher
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -90,7 +91,13 @@ class FakeAuthRepository : AuthRepository {
         return nextPasswordRecoveryResult
     }
 
-    override suspend fun supportedCurrencies(): List<SupportedCurrency> = currencies
+    /** When set, [supportedCurrencies] waits for it, like a slow or stalled server. */
+    var currenciesGate: CompletableDeferred<Unit>? = null
+
+    override suspend fun supportedCurrencies(): List<SupportedCurrency> {
+        currenciesGate?.await()
+        return currencies
+    }
 
     override fun fingerprintAvailability(): FingerprintAvailability = fingerprint
 
