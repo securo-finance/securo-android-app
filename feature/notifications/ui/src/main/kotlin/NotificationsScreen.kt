@@ -1,5 +1,6 @@
 package com.usesecuro.feature.notifications.ui
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.material.icons.rounded.NotificationsNone
 import com.usesecuro.core.ui.network.shouldShow
@@ -170,8 +171,11 @@ private fun NotificationList(
     val now = remember { System.currentTimeMillis() }
     LazyColumn(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         items(notifications, key = { it.id }) { notification ->
-            NotificationRow(notification, now = now, onClick = { onOpen(notification) })
-            HorizontalDivider(Modifier.contentWidth())
+            // A new notice fades in and the ones below glide down, instead of the list jumping.
+            Column(listItemMotion(), horizontalAlignment = Alignment.CenterHorizontally) {
+                NotificationRow(notification, now = now, onClick = { onOpen(notification) })
+                HorizontalDivider(Modifier.contentWidth())
+            }
         }
     }
 }

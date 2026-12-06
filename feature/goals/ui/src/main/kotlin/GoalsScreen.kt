@@ -1,5 +1,6 @@
 package com.usesecuro.feature.goals.ui
 
+import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -210,6 +211,8 @@ internal fun GoalsScreen(
                                     }
 
                                     else -> items(goals, key = { it.id }) { goal ->
+                                        // A discarded goal leaves and the ones below glide up into its place.
+                                        MovingCell {
                                         GoalRow(
                                             goal = goal,
                                             onClick = { onOpenEditor(GoalEditorKey(goal.id)) },
@@ -217,6 +220,7 @@ internal fun GoalsScreen(
                                             onDiscard = { onDiscard(goal.id) },
                                             asCard = columns > 1,
                                         )
+                                        }
                                     }
                                 }
                             }

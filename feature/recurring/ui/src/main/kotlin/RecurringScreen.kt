@@ -1,5 +1,7 @@
 package com.usesecuro.feature.recurring.ui
 
+import androidx.compose.foundation.layout.Box
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
@@ -280,7 +282,7 @@ private fun RulesList(
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.contentWidth().padding(
+                                modifier = listItemMotion().contentWidth().padding(
                                     horizontal = dims.spacing.l,
                                     vertical = dims.spacing.xl
                                 ),
@@ -288,23 +290,29 @@ private fun RulesList(
                         }
                     }
                     if (active.isNotEmpty()) {
-                        item(key = RulesListItem.ACTIVE_HEADER.key) { SectionHeader(R.string.feature_recurring_ui_section_active) }
+                        item(key = RulesListItem.ACTIVE_HEADER.key) { Box(listItemMotion()) { SectionHeader(R.string.feature_recurring_ui_section_active) } }
                         items(active, key = { it.id }) { rule ->
-                            RecurringRow(
-                                rule,
-                                onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
-                                onDiscard = { onDiscard(rule.id) }
-                            )
+                            // Picking a type filter glides the rules that stay into place instead of jumping.
+                            Box(listItemMotion()) {
+                                RecurringRow(
+                                    rule,
+                                    onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
+                                    onDiscard = { onDiscard(rule.id) }
+                                )
+                            }
                         }
                     }
                     if (inactive.isNotEmpty()) {
-                        item(key = RulesListItem.INACTIVE_HEADER.key) { SectionHeader(R.string.feature_recurring_ui_section_inactive) }
+                        item(key = RulesListItem.INACTIVE_HEADER.key) { Box(listItemMotion()) { SectionHeader(R.string.feature_recurring_ui_section_inactive) } }
                         items(inactive, key = { it.id }) { rule ->
-                            RecurringRow(
-                                rule,
-                                onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
-                                onDiscard = { onDiscard(rule.id) }
-                            )
+                            // Picking a type filter glides the rules that stay into place instead of jumping.
+                            Box(listItemMotion()) {
+                                RecurringRow(
+                                    rule,
+                                    onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
+                                    onDiscard = { onDiscard(rule.id) }
+                                )
+                            }
                         }
                     }
                 }

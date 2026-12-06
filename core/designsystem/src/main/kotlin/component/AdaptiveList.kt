@@ -1,5 +1,6 @@
 package com.usesecuro.core.designsystem.component
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.material3.MaterialTheme
@@ -54,11 +55,12 @@ val FullLineSpan: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxL
 /**
  * A line across a grid of tiles whose content pads itself like a list's ([side] on each side):
  * drawn out over the grid's own [side] padding, so the content's edges line up with the tiles'.
+ * [moving] lines glide with the rows around them when the list changes ([listItemMotion]).
  */
-fun LazyGridScope.edgeToEdgeItem(key: Any, side: Dp, content: @Composable () -> Unit) {
+fun LazyGridScope.edgeToEdgeItem(key: Any, side: Dp, moving: Boolean = false, content: @Composable () -> Unit) {
     item(key = key, span = FullLineSpan) {
         Column(
-            Modifier
+            (if (moving) listItemMotion() else Modifier)
                 .fillMaxWidth()
                 .layout { measurable, constraints ->
                     val bleed = side.roundToPx()
@@ -70,14 +72,21 @@ fun LazyGridScope.edgeToEdgeItem(key: Any, side: Dp, content: @Composable () -> 
     }
 }
 
-/** A heading, card or message across every column, centered in the line like a list's. */
+/**
+ * A heading, card or message across every column, centered in the line like a list's. [moving]
+ * lines glide with the rows around them when the list changes ([listItemMotion]).
+ */
 fun LazyGridScope.fullLineItem(
     key: Any,
     contentType: Any? = null,
+    moving: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     item(key = key, span = FullLineSpan, contentType = contentType) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { content() }
+        Box(
+            (if (moving) listItemMotion() else Modifier).fillMaxWidth(),
+            contentAlignment = Alignment.TopCenter,
+        ) { content() }
     }
 }
 
