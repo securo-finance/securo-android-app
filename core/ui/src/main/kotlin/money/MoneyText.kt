@@ -53,7 +53,9 @@ private const val MINUS_SIGN = '−'
  *
  * With [rollOnChange], a change of the amount (a save, a sync) rolls the digits that changed, up
  * when it grew and down when it fell ([NumberMotion][com.usesecuro.core.designsystem.theme.NumberMotion]),
- * so the eye catches what moved; for headline figures, not rows of a list. Never while amounts are hidden.
+ * so the eye catches what moved; for headline figures, not rows of a list. A change made while
+ * another screen was on top (the form that saved it) rolls when this one comes back. One rolling
+ * figure per region of a screen, so the motions don't compete. Never while amounts are hidden.
  */
 @Composable
 fun MoneyText(

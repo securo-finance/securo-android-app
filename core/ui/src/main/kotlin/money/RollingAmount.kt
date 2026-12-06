@@ -8,6 +8,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +38,15 @@ import java.math.BigDecimal
  * one side has none there.
  */
 internal data class RollMask(val from: Set<Int>, val to: Set<Int>)
+
+/** The amount a [RollingAmount] last settled on: its text and its exact value. */
+internal data class ShownAmount(val text: String, val amount: BigDecimal)
+
+/** Saves a [ShownAmount] as two strings, the value in plain notation so it comes back exact. */
+internal val ShownAmountSaver: Saver<ShownAmount, Any> = listSaver(
+    save = { listOf(it.text, it.amount.toPlainString()) },
+    restore = { ShownAmount(it[0], BigDecimal(it[1])) },
+)
 
 internal fun rollMask(from: String, to: String): RollMask {
     val old = mutableSetOf<Int>()
@@ -68,8 +80,11 @@ internal fun RollingAmount(
     modifier: Modifier = Modifier,
     content: @Composable (onSize: (TextUnit) -> Unit) -> Unit,
 ) {
-    var settled by remember { mutableStateOf(text) }
-    var settledAmount by remember { mutableStateOf(amount) }
+    // Saved with the screen, so an amount that changed while another screen was on top (the form
+    // that saved a transaction) rolls from what was last seen when its screen comes back.
+    var lastSeen by rememberSaveable(stateSaver = ShownAmountSaver) { mutableStateOf(ShownAmount(text, amount)) }
+    val settled = lastSeen.text
+    val settledAmount = lastSeen.amount
     var from by remember { mutableStateOf<String?>(null) }
     var up by remember { mutableStateOf(true) }
     var settledSize by remember { mutableStateOf(style.fontSize) }
@@ -84,8 +99,7 @@ internal fun RollingAmount(
             up = moved > 0
             progress.snapTo(0f)
         }
-        settled = text
-        settledAmount = amount
+        lastSeen = ShownAmount(text, amount)
         if (moved != 0) {
             progress.animateTo(1f, NumberMotion.roll)
             from = null
