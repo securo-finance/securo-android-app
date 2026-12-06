@@ -4,8 +4,18 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,9 +51,14 @@ internal val AccountType.labelRes: Int
         AccountType.WALLET -> R.string.feature_accounts_ui_type_wallet
     }
 
+/** How much of a logo disc's width is left clear on each side, so a square logo isn't cut by the circle. */
+private const val LOGO_INSET_RATIO = 0.14f
+
 /**
- * Round badge with the account's initial, tinted by type, like the web's fallback icon; the size
- * of every list's avatar (categories, transactions) unless [size] says otherwise.
+ * The account's bank logo, like the web's `AccountIcon`: a bank-connected account shows the logo
+ * its provider gave, on a white disc so a dark or transparent logo reads in both themes. Without a
+ * logo, while it loads or when it fails, the round initial tinted by type. The size of every
+ * list's avatar (categories, transactions) unless [size] says otherwise.
  */
 @Composable
 internal fun AccountAvatar(
@@ -51,6 +66,49 @@ internal fun AccountAvatar(
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium
 ) {
+    val logoUrl = account.institutionLogoUrl
+    var failed by rememberSaveable(logoUrl) { mutableStateOf(false) }
+    // Only https: the address comes from the server, and the image loader would also open
+    // file://, content:// or android.resource:// addresses on the phone.
+    if (logoUrl.isNullOrBlank() || !logoUrl.startsWith("https://", ignoreCase = true) || failed) {
+        AccountInitial(account, size, modifier)
+        return
+    }
+    var loaded by remember(logoUrl) { mutableStateOf(false) }
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        // The initial stays until the logo arrives, so a slow network never shows an empty disc.
+        if (!loaded) AccountInitial(account, size)
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .then(
+                    if (loaded) {
+                        Modifier
+                            .clip(CircleShape)
+                            .background(Color.White)
+                            .border(MaterialTheme.dims.border.thin, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                    } else {
+                        Modifier
+                    }
+                )
+                .padding(size * LOGO_INSET_RATIO),
+            contentAlignment = Alignment.Center,
+        ) {
+            AsyncImage(
+                model = logoUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                onSuccess = { loaded = true },
+                onError = { failed = true },
+                modifier = Modifier.matchParentSize(),
+            )
+        }
+    }
+}
+
+/** Round badge with the account's initial, tinted by type, like the web's fallback icon. */
+@Composable
+private fun AccountInitial(account: Account, size: Dp, modifier: Modifier = Modifier) {
     val color = account.type.color
     Box(
         modifier = modifier

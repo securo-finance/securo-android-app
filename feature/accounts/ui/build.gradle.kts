@@ -25,6 +25,10 @@ dependencies {
     // offered only when the server has a bank provider to connect with.
     implementation(projects.feature.connections.navigation)
     implementation(projects.feature.connections.repositoryApi)
+    // A bank-connected account shows its bank's logo, like the web. Bank providers send SVG.
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.coil.svg)
 
     testImplementation(projects.feature.auth.testing)
     testImplementation(projects.feature.connections.testing)
