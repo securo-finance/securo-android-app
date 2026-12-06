@@ -18,19 +18,23 @@ import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.ui.category.TintedAvatar
+import com.usesecuro.core.ui.category.categoryIcon
 import com.usesecuro.core.model.Money
 import com.usesecuro.feature.accounts.repositoryapi.Account
 import com.usesecuro.feature.accounts.repositoryapi.AccountType
 import com.usesecuro.feature.accounts.ui.R
 
-/** Web `ACCOUNT_TYPE_CONFIG` colors: indigo, emerald, violet, amber, rose; loans slate. */
+/**
+ * Web `ACCOUNT_TYPE_CONFIG` colors: indigo, emerald, violet, amber. Loans are slate and wallets teal
+ * instead of the web's rose: red marks an expense or something to act on, never a kind of account.
+ */
 internal val AccountType.color: Color
     get() = when (this) {
         AccountType.CHECKING -> Color(0xFF4F46E5)
@@ -38,7 +42,21 @@ internal val AccountType.color: Color
         AccountType.CREDIT_CARD -> Color(0xFF7C3AED)
         AccountType.LOAN -> Color(0xFF475569)
         AccountType.INVESTMENT -> Color(0xFFD97706)
-        AccountType.WALLET -> Color(0xFFE11D48)
+        AccountType.WALLET -> Color(0xFF0D9488)
+    }
+
+/**
+ * The web's `ACCOUNT_TYPE_CONFIG` icon for each type, by its lucide name, so the glyph is the one
+ * the category picker draws for the same name (one mapping, one family).
+ */
+internal val AccountType.iconName: String
+    get() = when (this) {
+        AccountType.CHECKING -> "building-2"
+        AccountType.SAVINGS -> "piggy-bank"
+        AccountType.CREDIT_CARD -> "credit-card"
+        AccountType.LOAN -> "landmark"
+        AccountType.INVESTMENT -> "trending-up"
+        AccountType.WALLET -> "wallet"
     }
 
 internal val AccountType.labelRes: Int
@@ -57,7 +75,8 @@ private const val LOGO_INSET_RATIO = 0.14f
 /**
  * The account's bank logo, like the web's `AccountIcon`: a bank-connected account shows the logo
  * its provider gave, on a white disc so a dark or transparent logo reads in both themes. Without a
- * logo, while it loads or when it fails, the round initial tinted by type. The size of every
+ * logo, while it loads or when it fails, the type's icon on a tile of its color, like the web's
+ * fallback: the name is already beside it, so the avatar says what kind of account it is. The size of every
  * list's avatar (categories, transactions) unless [size] says otherwise.
  */
 @Composable
@@ -71,13 +90,13 @@ internal fun AccountAvatar(
     // Only https: the address comes from the server, and the image loader would also open
     // file://, content:// or android.resource:// addresses on the phone.
     if (logoUrl.isNullOrBlank() || !logoUrl.startsWith("https://", ignoreCase = true) || failed) {
-        AccountInitial(account, size, modifier)
+        AccountTypeTile(account.type, size, modifier)
         return
     }
     var loaded by remember(logoUrl) { mutableStateOf(false) }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        // The initial stays until the logo arrives, so a slow network never shows an empty disc.
-        if (!loaded) AccountInitial(account, size)
+        // The type tile stays until the logo arrives, so a slow network never shows an empty disc.
+        if (!loaded) AccountTypeTile(account.type, size)
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -106,23 +125,10 @@ internal fun AccountAvatar(
     }
 }
 
-/** Round badge with the account's initial, tinted by type, like the web's fallback icon. */
+/** The type's icon on the same two-tone tile as a category, tinted by the type's color. */
 @Composable
-private fun AccountInitial(account: Account, size: Dp, modifier: Modifier = Modifier) {
-    val color = account.type.color
-    Box(
-        modifier = modifier
-            .size(size)
-            .background(color.copy(alpha = 0.14f), CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = account.name.firstOrNull()?.uppercase() ?: "?",
-            // The letter grows with the circle (a detail header's is larger than a row's).
-            style = if (size >= MaterialTheme.dims.avatar.huge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium,
-            color = color,
-        )
-    }
+private fun AccountTypeTile(type: AccountType, size: Dp, modifier: Modifier = Modifier) {
+    TintedAvatar(categoryIcon(type.iconName), type.color, modifier, size)
 }
 
 /**
