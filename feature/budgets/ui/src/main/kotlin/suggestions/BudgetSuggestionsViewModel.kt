@@ -27,6 +27,11 @@ internal data class BudgetSuggestionsUiState(
     /** Categories picked to get a budget; those without one start picked. */
     val picked: Set<String> = emptySet(),
     val isLoading: Boolean = true,
+    /**
+     * Another period is loading while the last one's rows stay on screen: they are swapped in place
+     * when it lands, so the list never blanks out between 3, 6 and 12 months.
+     */
+    val isRefreshing: Boolean = false,
     val error: BudgetsError? = null,
     val isDone: Boolean = false,
 )
@@ -84,25 +89,44 @@ internal class BudgetSuggestionsViewModel @AssistedInject constructor(
     private fun load() {
         loading?.cancel()
         val state = _uiState.value
-        _uiState.update { it.copy(isLoading = true, error = null) }
+        // Rows already shown stay while another period loads; only a first load (or a retry after an
+        // error, which has no rows) shows the skeleton.
+        val keepRows = state.suggestions.isNotEmpty() && state.error == null
+        _uiState.update { it.copy(isLoading = !keepRows, isRefreshing = keepRows, error = null) }
         loading = viewModelScope.launch {
             val result = repository.suggestions(state.month, state.months)
             _uiState.update { current ->
                 when (result) {
                     is BudgetsResult.Success -> current.copy(
                         suggestions = result.value,
-                        picked = result.value.filter { !it.hasBudget && it.amount.amount.signum() > 0 }
-                            .mapTo(mutableSetOf()) { it.categoryId },
+                        picked = pickedAfter(current, result.value),
                         isLoading = false,
+                        isRefreshing = false,
                     )
 
                     is BudgetsResult.Failure -> current.copy(
                         error = result.error,
-                        isLoading = false
+                        isLoading = false,
+                        isRefreshing = false,
                     )
                 }
             }
         }
+    }
+
+    /**
+     * The picks once [fresh] suggestions arrive: a category already on screen keeps the person's own
+     * choice (ticked or not), a new one starts picked when it has no budget and something to suggest.
+     */
+    private fun pickedAfter(current: BudgetSuggestionsUiState, fresh: List<BudgetSuggestion>): Set<String> {
+        val shown = current.suggestions.mapTo(mutableSetOf()) { it.categoryId }
+        return fresh.filter { suggestion ->
+            if (suggestion.categoryId in shown) {
+                suggestion.categoryId in current.picked
+            } else {
+                !suggestion.hasBudget && suggestion.amount.amount.signum() > 0
+            }
+        }.mapTo(mutableSetOf()) { it.categoryId }
     }
 
     @AssistedFactory

@@ -17,6 +17,7 @@ import com.usesecuro.feature.budgets.ui.editor.BudgetEditorViewModel
 import com.usesecuro.feature.budgets.ui.editor.BudgetFormError
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository.Companion.category
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -363,5 +364,37 @@ class BudgetsUiTest {
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isDone)
         assertEquals(listOf("food"), repository.created.map { it.categoryId })
+    }
+
+    @Test
+    fun anotherPeriodSwapsTheRowsInPlaceAndKeepsThePersonsPicks() = runTest {
+        val november = LocalDate(2026, 11, 1)
+        fun suggestion(id: String, amount: String = "120.00") =
+            BudgetSuggestion(id, id, "tag", "#6366F1", Money(BigDecimal(amount), CurrencyCode("USD")), false)
+        repository.suggestionsResult =
+            BudgetsResult.Success(listOf(suggestion("food"), suggestion("fun")))
+        val viewModel = BudgetSuggestionsViewModel(november, repository)
+        advanceUntilIdle()
+        viewModel.toggle("fun")
+        assertEquals(setOf("food"), viewModel.uiState.value.picked)
+
+        repository.suggestionsResult =
+            BudgetsResult.Success(listOf(suggestion("food", "90.00"), suggestion("fun"), suggestion("trip")))
+        val gate = CompletableDeferred<Unit>()
+        repository.suggestionsGate = gate
+        viewModel.selectMonths(6)
+        // The 3-month rows stay on screen while 6 months load: no skeleton, no blank list.
+        val loading = viewModel.uiState.value
+        assertFalse(loading.isLoading)
+        assertTrue(loading.isRefreshing)
+        assertEquals(listOf("food", "fun"), loading.suggestions.map { it.categoryId })
+
+        gate.complete(Unit)
+        advanceUntilIdle()
+        val loaded = viewModel.uiState.value
+        assertFalse(loaded.isRefreshing)
+        assertEquals(listOf("food", "fun", "trip"), loaded.suggestions.map { it.categoryId })
+        // "fun" stays unticked as the person left it; "trip" is new and starts picked.
+        assertEquals(setOf("food", "trip"), loaded.picked)
     }
 }
