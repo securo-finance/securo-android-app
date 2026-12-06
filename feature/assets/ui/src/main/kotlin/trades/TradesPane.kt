@@ -23,6 +23,8 @@ import com.usesecuro.feature.assets.ui.shared.displaySymbol
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.component.filterRowArrangement
 import com.usesecuro.core.ui.format.forwardArrow
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
@@ -184,6 +186,18 @@ private fun tradeDetail(trade: AssetTrade): String {
     return "$quantity × " + if (hide) MASKED_AMOUNT else formatUnitPrice(trade.price.amount, trade.price.currency, locale)
 }
 
+/** [tradeDetail] in small secondary text; a split's "1 → 100" is heard "1 to 100", not "right arrow". */
+@Composable
+private fun TradeDetail(trade: AssetTrade) {
+    val detail = tradeDetail(trade)
+    Text(
+        detail,
+        modifier = Modifier.readAs(spokenArrows(detail)),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
 private val TradeKind.color: Color
     @Composable get() = when (this) {
         TradeKind.BUY -> SecuroTheme.extendedColors.income
@@ -217,7 +231,7 @@ private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?, modifier: Modif
                 overflow = TextOverflow.Ellipsis,
             )
             StatusBadge(stringResource(trade.kind.labelRes), trade.kind.color)
-            Text(tradeDetail(trade), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TradeDetail(trade)
             Text(formatDate(trade.date), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             // The total sits at the bottom, however much text there is above it.
             Spacer(Modifier.weight(1f))
@@ -268,11 +282,7 @@ internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Uni
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     StatusBadge(stringResource(trade.kind.labelRes), trade.kind.color)
-                    Text(
-                        tradeDetail(trade),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    TradeDetail(trade)
                 }
                 Text(
                     formatDate(trade.date),

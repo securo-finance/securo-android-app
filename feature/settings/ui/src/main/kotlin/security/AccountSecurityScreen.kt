@@ -18,6 +18,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -232,7 +234,14 @@ private fun AccessLogRow(entry: AccessLogEntry, myEmail: String) {
             Text(stringResource(entry.action.titleRes), style = MaterialTheme.typography.bodyLarge)
             Text(entry.reason, style = MaterialTheme.typography.bodyMedium)
             for (line in detailLines(entry, myEmail)) {
-                Text(line, style = MaterialTheme.typography.bodySmall, color = secondary, overflow = TextOverflow.Ellipsis)
+                // "Address a@x.com → b@x.com" is heard "Address a@x.com to b@x.com", not "right arrow".
+                Text(
+                    line,
+                    modifier = Modifier.readAs(spokenArrows(line)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = secondary,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

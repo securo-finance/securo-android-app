@@ -24,6 +24,8 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.core.ui.format.formatChange
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.reports.repositoryapi.Part
@@ -211,7 +213,8 @@ private fun ValueLine(
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
         color?.let { Dot(it) }
-        Text(label, style = style, modifier = Modifier.weight(1f))
+        // A flow's "Salary → Savings" is heard "Salary to Savings", not "right arrow".
+        Text(label, style = style, modifier = Modifier.weight(1f).readAs(spokenArrows(label)))
         if (value != null) PluginValue(value, format, currency, style) else Text("—", style = style)
     }
 }
