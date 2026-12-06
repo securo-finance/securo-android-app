@@ -11,6 +11,7 @@ import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
 import com.usesecuro.feature.connections.testing.FakeConnectionsRepository
+import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository
 import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
@@ -50,12 +51,14 @@ class DashboardUiTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     private val transactions = FakeTransactionsRepository()
     private val connections = FakeConnectionsRepository()
+    private val accounts = FakeAccountsRepository()
 
     private fun viewModel() = DashboardViewModel(
         repository,
         budgets,
         transactions,
         connections,
+        accounts,
         UnconfinedTestDispatcher(),
         { LocalDate(2026, 9, 15) }) { september }
 

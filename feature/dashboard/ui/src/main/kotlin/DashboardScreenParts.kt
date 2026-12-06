@@ -90,6 +90,7 @@ internal fun MonthContent(
                 shortcuts = shortcuts,
                 recent = recent,
                 attention = uiState.attention,
+                cards = uiState.cards,
             )
         } else {
             val listState = rememberLazyListState()
@@ -116,6 +117,7 @@ internal fun MonthContent(
                         shortcuts = shortcuts,
                         recent = recent,
                         attention = uiState.attention,
+                        cards = uiState.cards,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -149,6 +151,7 @@ private fun DashboardColumns(
     shortcuts: HomeShortcutActions,
     recent: List<Transaction>,
     attention: HomeAttention,
+    cards: HomeCards?,
 ) {
     val dims = MaterialTheme.dims
     val gridState = rememberLazyStaggeredGridState()
@@ -166,12 +169,12 @@ private fun DashboardColumns(
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention).forEach { card ->
+        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null).forEach { card ->
             item(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention, cards)
             }
         }
     }
@@ -213,9 +216,10 @@ internal fun LazyListScope.dashboardItems(
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
     recent: List<Transaction> = emptyList(),
     attention: HomeAttention = HomeAttention(),
+    cards: HomeCards? = null,
 ) {
-    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention) }
+    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null).forEach { card ->
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention, cards) }
     }
 }
 
@@ -230,6 +234,7 @@ private fun DashboardCardFor(
     shortcuts: HomeShortcutActions,
     recent: List<Transaction>,
     attention: HomeAttention,
+    cards: HomeCards?,
 ) {
     when (card) {
         DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
@@ -258,6 +263,9 @@ private fun DashboardCardFor(
 
         DashBoardItemsKeys.CATEGORIES -> SpendingCard(p, onOpenChart = onOpenChart)
         DashBoardItemsKeys.BUDGETS -> budgets?.let { BudgetsCard(it) }
+        DashBoardItemsKeys.CARDS -> cards?.let {
+            CreditCardsCard(it, onOpenCard = shortcuts.onOpenAccount, onViewAll = shortcuts.onViewAllAccounts)
+        }
         DashBoardItemsKeys.TREND -> TrendCard(p)
         DashBoardItemsKeys.RECENT -> RecentTransactionsCard(
             recent,
@@ -274,7 +282,8 @@ private fun DashboardCardFor(
  * shortcuts (on every month: they act now), what needs attention ([attention] and the month's
  * transactions without a category; left out when there are none), spending by category with the
  * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
- * income and expenses; the others show only when they have something to say.
+ * income and expenses; the others show only when they have something to say. The credit cards'
+ * debt ([hasCards]) follows the budgets: both are about what's left to spend.
  */
 internal fun dashboardCards(
     p: DashboardPresentation,
@@ -282,6 +291,7 @@ internal fun dashboardCards(
     showTrend: Boolean = true,
     hasRecent: Boolean = false,
     attention: HomeAttention = HomeAttention(),
+    hasCards: Boolean = false,
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
@@ -290,6 +300,7 @@ internal fun dashboardCards(
     add(DashBoardItemsKeys.CATEGORIES)
     if (hasRecent) add(DashBoardItemsKeys.RECENT)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)
+    if (hasCards) add(DashBoardItemsKeys.CARDS)
     if (showTrend && p.trend.isNotEmpty()) add(DashBoardItemsKeys.TREND)
     if (p.upcoming.isNotEmpty()) add(DashBoardItemsKeys.UPCOMING)
 }
@@ -301,6 +312,7 @@ enum class DashBoardItemsKeys(val key: String) {
     ATTENTION("attention"),
     CATEGORIES("categories"),
     BUDGETS("budgets"),
+    CARDS("credit-cards"),
     TREND("trend"),
     RECENT("transactions"),
     UPCOMING("upcoming"),

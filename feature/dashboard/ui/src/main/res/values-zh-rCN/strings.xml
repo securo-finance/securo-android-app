@@ -18,6 +18,8 @@
     <string name="feature_dashboard_ui_trend_note">本月数据也包含待入账和未来日期的交易。</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">近 6 个月每月的收入和支出</string>
     <string name="feature_dashboard_ui_upcoming">本月即将发生</string>
+    <string name="feature_dashboard_ui_cards_title">信用卡</string>
+    <string name="feature_dashboard_ui_cards_after_paying">还清后剩余 %1$s</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="other">%,d 笔交易未分类</item>
     </plurals>

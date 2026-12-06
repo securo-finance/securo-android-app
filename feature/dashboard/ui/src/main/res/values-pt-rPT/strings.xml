@@ -20,6 +20,8 @@
     <string name="feature_dashboard_ui_trend_note">Este mês também inclui transações pendentes e futuras.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Receitas e despesas por mês nos últimos 6 meses</string>
     <string name="feature_dashboard_ui_upcoming">Ainda este mês</string>
+    <string name="feature_dashboard_ui_cards_title">Cartões de crédito</string>
+    <string name="feature_dashboard_ui_cards_after_paying">%1$s sobram depois de pagar</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transação não tem categoria</item>
         <item quantity="many">%,d de transações não têm categoria</item>

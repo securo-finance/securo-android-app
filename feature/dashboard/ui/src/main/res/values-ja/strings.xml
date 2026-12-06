@@ -18,6 +18,8 @@
     <string name="feature_dashboard_ui_trend_note">今月は保留中と将来日付の取引も含みます。</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">過去 6 か月の月ごとの収入と支出</string>
     <string name="feature_dashboard_ui_upcoming">今月の予定</string>
+    <string name="feature_dashboard_ui_cards_title">クレジットカード</string>
+    <string name="feature_dashboard_ui_cards_after_paying">支払い後の残り %1$s</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="other">カテゴリのない取引が %,d 件あります</item>
     </plurals>
