@@ -31,6 +31,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s požiadala o počkanie pred ďalšou synchronizáciou, takže neprišlo nič nové</string>
     <string name="feature_connections_ui_disconnected">%1$s odpojené</string>
+    <string name="feature_connections_ui_connected">Banka úspešne prepojená</string>
+    <string name="feature_connections_ui_reconnected">Banka úspešne znovu prepojená</string>
     <string name="feature_connections_ui_no_browser">Stránku nemôže otvoriť žiadny prehliadač v tomto telefóne</string>
     <string name="feature_connections_ui_renew_title">Obnoviť prepojenie</string>
     <string name="feature_connections_ui_choose_provider">Ako sa chcete pripojiť?</string>

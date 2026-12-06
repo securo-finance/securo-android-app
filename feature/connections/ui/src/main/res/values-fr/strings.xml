@@ -29,6 +29,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s a demandé d\'attendre avant la prochaine synchronisation, rien de nouveau n\'est arrivé</string>
     <string name="feature_connections_ui_disconnected">%1$s déconnectée</string>
+    <string name="feature_connections_ui_connected">Banque connectée avec succès</string>
+    <string name="feature_connections_ui_reconnected">Banque reconnectée avec succès</string>
     <string name="feature_connections_ui_no_browser">Aucun navigateur de ce téléphone ne peut ouvrir la page</string>
     <string name="feature_connections_ui_renew_title">Renouveler la connexion</string>
     <string name="feature_connections_ui_choose_provider">Comment voulez-vous vous connecter ?</string>

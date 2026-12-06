@@ -122,12 +122,14 @@ internal fun RecurringScreen(
         uiState.error != null -> stringResource(uiState.error.messageRes)
         else -> null
     }
+    // Generated transactions are done, not a failure.
+    val tone = if (uiState.generated != null) SnackbarTone.Success else SnackbarTone.Error
     // The banner says the server can't be reached; this screen says it only once per outage.
     val offlineNotice = LocalOfflineNotice.current
     val offlineText = stringResource(R.string.feature_recurring_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, SnackbarTone.Error)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, tone)
             onDismissMessage()
         }
     }

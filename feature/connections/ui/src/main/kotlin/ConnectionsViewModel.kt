@@ -52,6 +52,27 @@ internal sealed interface ConnectionsMessage {
 
     /** No browser on the phone to open the page in. */
     data object NoBrowser : ConnectionsMessage
+
+    /** A bank that wasn't on the list came in (connected in the browser or with a token). */
+    data object Connected : ConnectionsMessage
+
+    /** A connection that needed reconnecting works again. */
+    data object Reconnected : ConnectionsMessage
+}
+
+/**
+ * What a new load brought compared with the list on screen: the web says "Bank connected
+ * successfully" (or reconnected) at that moment, so the app does too. Nothing on the first load.
+ */
+internal fun arrivalMessage(before: List<BankConnection>?, after: List<BankConnection>): ConnectionsMessage? {
+    if (before == null) return null
+    val known = before.associateBy(BankConnection::id)
+    return when {
+        after.any { it.id !in known } -> ConnectionsMessage.Connected
+        after.any { now -> known[now.id]?.status?.needsReconnect == true && !now.status.needsReconnect } ->
+            ConnectionsMessage.Reconnected
+        else -> null
+    }
 }
 
 /** The workspace's bank connections, read from Securo each time (online only). */
@@ -107,7 +128,8 @@ internal class ConnectionsViewModel @Inject constructor(
                     it.copy(
                         connections = result.value,
                         isRefreshing = false,
-                        error = null
+                        error = null,
+                        message = arrivalMessage(it.connections, result.value) ?: it.message,
                     )
                 }
 

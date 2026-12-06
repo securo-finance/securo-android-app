@@ -27,6 +27,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s bat um eine Pause vor der nächsten Synchronisierung, daher kam nichts Neues</string>
     <string name="feature_connections_ui_disconnected">%1$s getrennt</string>
+    <string name="feature_connections_ui_connected">Bank erfolgreich verbunden</string>
+    <string name="feature_connections_ui_reconnected">Bank erfolgreich erneut verbunden</string>
     <string name="feature_connections_ui_no_browser">Kein Browser auf diesem Telefon kann die Seite öffnen</string>
     <string name="feature_connections_ui_renew_title">Verbindung erneuern</string>
     <string name="feature_connections_ui_choose_provider">Wie möchtest du dich verbinden?</string>

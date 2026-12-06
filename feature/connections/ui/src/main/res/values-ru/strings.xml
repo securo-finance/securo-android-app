@@ -31,6 +31,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s попросил подождать до следующей синхронизации, поэтому ничего нового не пришло</string>
     <string name="feature_connections_ui_disconnected">%1$s отключён</string>
+    <string name="feature_connections_ui_connected">Банк успешно подключён</string>
+    <string name="feature_connections_ui_reconnected">Банк успешно переподключён</string>
     <string name="feature_connections_ui_no_browser">Ни один браузер на этом телефоне не может открыть страницу</string>
     <string name="feature_connections_ui_renew_title">Обновить подключение</string>
     <string name="feature_connections_ui_choose_provider">Как вы хотите подключиться?</string>

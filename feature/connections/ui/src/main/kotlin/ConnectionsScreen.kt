@@ -112,12 +112,13 @@ internal fun ConnectionsScreen(
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
     val message = uiState.message?.let { messageText(it) }
+    val tone = uiState.message?.tone ?: SnackbarTone.Neutral
     // The banner says the server can't be reached; this screen says it only once per outage.
     val offlineNotice = LocalOfflineNotice.current
     val offlineText = stringResource(R.string.feature_connections_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, SnackbarTone.Error)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, tone)
             onDismissMessage()
         }
     }
@@ -275,7 +276,21 @@ private fun messageText(message: ConnectionsMessage): String = when (message) {
 
     is ConnectionsMessage.Failed -> connectionsErrorText(message.error, message.detail)
     ConnectionsMessage.NoBrowser -> stringResource(R.string.feature_connections_ui_no_browser)
+    ConnectionsMessage.Connected -> stringResource(R.string.feature_connections_ui_connected)
+    ConnectionsMessage.Reconnected -> stringResource(R.string.feature_connections_ui_reconnected)
 }
+
+/** Done gets the check, a failure the error mark; a sync the bank put off is plain news. */
+internal val ConnectionsMessage.tone: SnackbarTone
+    get() = when (this) {
+        is ConnectionsMessage.Failed, ConnectionsMessage.NoBrowser -> SnackbarTone.Error
+        is ConnectionsMessage.Synced -> if (rateLimited) SnackbarTone.Neutral else SnackbarTone.Success
+        is ConnectionsMessage.Disconnected,
+        is ConnectionsMessage.SettingsSaved,
+        ConnectionsMessage.Connected,
+        ConnectionsMessage.Reconnected,
+        -> SnackbarTone.Success
+    }
 
 /** This file's fixed list rows, by key. */
 private enum class ConnectionsScreenItem(val key: String) {

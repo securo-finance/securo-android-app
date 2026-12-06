@@ -25,6 +25,8 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s から次の同期まで待つよう求められたため、新しいデータはありません</string>
     <string name="feature_connections_ui_disconnected">%1$s の連携を解除しました</string>
+    <string name="feature_connections_ui_connected">銀行を接続しました</string>
+    <string name="feature_connections_ui_reconnected">銀行に再接続しました</string>
     <string name="feature_connections_ui_no_browser">このスマートフォンにはページを開けるブラウザがありません</string>
     <string name="feature_connections_ui_renew_title">連携を更新</string>
     <string name="feature_connections_ui_choose_provider">連携方法を選んでください</string>
