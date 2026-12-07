@@ -100,4 +100,5 @@
     <string name="feature_goals_ui_chart_note_currency">Το ιστορικό δεν είναι διαθέσιμο στο νόμισμα αυτού του στόχου. Η πρόβλεψη χρησιμοποιεί το τρέχον ποσό του στόχου· δεν υποτίθεται καμία συναλλαγματική ισοτιμία.</string>
     <string name="feature_goals_ui_moved_to">Μετακινήθηκε σε: %1$s</string>
     <string name="feature_goals_ui_undo">Αναίρεση</string>
+    <string name="feature_goals_ui_to_go">απομένουν %1$s</string>
 </resources>

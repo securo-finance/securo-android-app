@@ -100,4 +100,5 @@
     <string name="feature_goals_ui_chart_note_currency">History is unavailable in this goal’s currency. The forecast uses the goal’s current amount; no exchange rate is assumed.</string>
     <string name="feature_goals_ui_moved_to">Moved to %1$s</string>
     <string name="feature_goals_ui_undo">Undo</string>
+    <string name="feature_goals_ui_to_go">%1$s to go</string>
 </resources>

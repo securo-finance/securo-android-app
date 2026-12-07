@@ -104,4 +104,5 @@
     <string name="feature_goals_ui_chart_note_currency">История недоступна в валюте этой цели. Прогноз основан на текущей сумме цели; курс обмена не предполагается.</string>
     <string name="feature_goals_ui_moved_to">Перемещено в раздел «%1$s»</string>
     <string name="feature_goals_ui_undo">Отменить</string>
+    <string name="feature_goals_ui_to_go">осталось %1$s</string>
 </resources>

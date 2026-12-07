@@ -154,4 +154,20 @@ class GoalsUiTest {
         assertEquals("w1", draft.assetGroupId)
         assertEquals(null, draft.assetId)
     }
+
+    @Test
+    fun onlyAnOpenGoalPastHalfwaySaysWhatIsLeft() {
+        // Early on, the saved amount is what motivates: nothing extra.
+        assertEquals(null, goal(target = "8000", current = "3999.99").amountToGo())
+        // From halfway, what's left to the end.
+        assertEquals(BigDecimal("4000.00"), goal(target = "8000", current = "4000").amountToGo()?.amount)
+        assertEquals(
+            BigDecimal("3000.00"),
+            goal(target = "8000", current = "5000", status = GoalStatus.PAUSED).amountToGo()?.amount,
+        )
+        // Reached, completed or archived: nothing is left to save.
+        assertEquals(null, goal(target = "8000", current = "8200").amountToGo())
+        assertEquals(null, goal(target = "8000", current = "6000", status = GoalStatus.COMPLETED).amountToGo())
+        assertEquals(null, goal(target = "8000", current = "6000", status = GoalStatus.ARCHIVED).amountToGo())
+    }
 }
