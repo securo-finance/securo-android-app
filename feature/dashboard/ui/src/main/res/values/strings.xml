@@ -14,6 +14,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Spending by category</string>
     <string name="feature_dashboard_ui_no_spending">No spending this month.</string>
     <string name="feature_dashboard_ui_other">Other</string>
+    <string name="feature_dashboard_ui_no_category">Uncategorized</string>
     <string name="feature_dashboard_ui_total">Total</string>
     <string name="feature_dashboard_ui_trend">Income and expenses, last 6 months</string>
     <string name="feature_dashboard_ui_trend_note">This month also counts pending and future-dated transactions.</string>

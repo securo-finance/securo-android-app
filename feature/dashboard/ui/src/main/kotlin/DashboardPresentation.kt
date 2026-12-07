@@ -96,7 +96,20 @@ internal data class CategoryShare(
     val share: Double,
     /** The categories in the slice (several for "Other"; a `null` id is uncategorized spending). */
     val categoryIds: Set<String?> = emptySet(),
-)
+) {
+    /**
+     * Spending with no category. The server names it in its own language ("Sem categoria"), so the
+     * phone shows its own word for it instead.
+     */
+    val isUncategorized: Boolean get() = name != null && categoryIds == setOf(null)
+
+    /** The slice's name: the category's, or the phone's word for "Other" or "Uncategorized". */
+    fun label(other: String, uncategorized: String): String = when {
+        name == null -> other
+        isUncategorized -> uncategorized
+        else -> name
+    }
+}
 
 internal const val MAX_CATEGORIES = 5
 

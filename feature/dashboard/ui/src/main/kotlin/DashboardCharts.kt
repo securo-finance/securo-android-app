@@ -99,6 +99,7 @@ internal fun SpendingCard(p: DashboardPresentation, onOpenChart: ((slice: Int?) 
         } else {
             val colors = rememberCategoryColors(p)
             val otherLabel = stringResource(R.string.feature_dashboard_ui_other)
+            val uncategorizedLabel = stringResource(R.string.feature_dashboard_ui_no_category)
             // A slice or legend row opens the full screen with it picked; without a destination
             // (previews) it's picked here instead.
             var selected by remember(p.categories) { mutableIntStateOf(NO_SLICE) }
@@ -137,7 +138,7 @@ internal fun SpendingCard(p: DashboardPresentation, onOpenChart: ((slice: Int?) 
                         ) {
                             Dot(colors[index])
                             Text(
-                                share.name ?: otherLabel,
+                                share.label(otherLabel, uncategorizedLabel),
                                 style = MaterialTheme.typography.bodyMedium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -195,6 +196,7 @@ internal fun SpendingDonut(
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val otherLabel = stringResource(R.string.feature_dashboard_ui_other)
+    val uncategorizedLabel = stringResource(R.string.feature_dashboard_ui_no_category)
     val hideAmounts = LocalHideAmounts.current
     val pie = rememberPieChart(
         sliceProvider = remember(colors) {
@@ -207,7 +209,7 @@ internal fun SpendingDonut(
         PieChartModel(FloatArray(p.categories.size) { p.categories[it].share.toFloat() })
     }
     val description = p.categories.joinToString { share ->
-        "${share.name ?: otherLabel} ${
+        "${share.label(otherLabel, uncategorizedLabel)} ${
             formatPercent(
                 share.share,
                 locale
@@ -229,7 +231,7 @@ internal fun SpendingDonut(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = share?.let { it.name ?: otherLabel }
+                text = share?.label(otherLabel, uncategorizedLabel)
                     ?: stringResource(R.string.feature_dashboard_ui_total),
                 style = if (large) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

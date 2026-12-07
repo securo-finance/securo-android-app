@@ -14,6 +14,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Ausgaben nach Kategorie</string>
     <string name="feature_dashboard_ui_no_spending">Keine Ausgaben in diesem Monat.</string>
     <string name="feature_dashboard_ui_other">Sonstiges</string>
+    <string name="feature_dashboard_ui_no_category">Ohne Kategorie</string>
     <string name="feature_dashboard_ui_total">Gesamt</string>
     <string name="feature_dashboard_ui_trend">Einnahmen und Ausgaben, letzte 6 Monate</string>
     <string name="feature_dashboard_ui_trend_note">Der aktuelle Monat enthält auch ausstehende und zukünftige Buchungen.</string>

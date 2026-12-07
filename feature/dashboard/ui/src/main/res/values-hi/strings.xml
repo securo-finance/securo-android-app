@@ -14,6 +14,7 @@
     <string name="feature_dashboard_ui_spending_by_category">श्रेणी के अनुसार खर्च</string>
     <string name="feature_dashboard_ui_no_spending">इस महीने कोई खर्च नहीं।</string>
     <string name="feature_dashboard_ui_other">अन्य</string>
+    <string name="feature_dashboard_ui_no_category">बिना श्रेणी</string>
     <string name="feature_dashboard_ui_total">कुल</string>
     <string name="feature_dashboard_ui_trend">आय और खर्च, पिछले 6 महीने</string>
     <string name="feature_dashboard_ui_trend_note">इस महीने में लंबित और आगे की तारीख वाले लेन-देन भी गिने जाते हैं।</string>

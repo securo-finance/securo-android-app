@@ -16,6 +16,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Výdavky podľa kategórií</string>
     <string name="feature_dashboard_ui_no_spending">Tento mesiac žiadne výdavky.</string>
     <string name="feature_dashboard_ui_other">Ostatné</string>
+    <string name="feature_dashboard_ui_no_category">Bez kategórie</string>
     <string name="feature_dashboard_ui_total">Spolu</string>
     <string name="feature_dashboard_ui_trend">Príjmy a výdavky za posledných 6 mesiacov</string>
     <string name="feature_dashboard_ui_trend_note">Aktuálny mesiac zahŕňa aj čakajúce a budúce transakcie.</string>

@@ -13,6 +13,7 @@
     <string name="feature_dashboard_ui_spending_by_category">分类支出</string>
     <string name="feature_dashboard_ui_no_spending">本月暂无支出。</string>
     <string name="feature_dashboard_ui_other">其他</string>
+    <string name="feature_dashboard_ui_no_category">未分类</string>
     <string name="feature_dashboard_ui_total">总计</string>
     <string name="feature_dashboard_ui_trend">近 6 个月收支</string>
     <string name="feature_dashboard_ui_trend_note">本月数据也包含待入账和未来日期的交易。</string>

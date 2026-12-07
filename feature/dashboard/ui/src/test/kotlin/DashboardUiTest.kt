@@ -92,6 +92,28 @@ class DashboardUiTest {
     }
 
     @Test
+    fun uncategorizedSpendingUsesThePhonesOwnWord() {
+        // The server names spending without a category in its own language.
+        val categories = listOf(
+            spending("Rent", "500"),
+            CategorySpending(null, "Sem categoria", "#6B7280", money("300"), 0.0),
+        )
+        val (rent, uncategorized) = snapshot(spending = categories).toPresentation().categories
+
+        assertEquals("Rent", rent.label(other = "Other", uncategorized = "Uncategorized"))
+        assertEquals("Uncategorized", uncategorized.label(other = "Other", uncategorized = "Uncategorized"))
+    }
+
+    @Test
+    fun otherKeepsItsOwnWordEvenWithUncategorizedInside() {
+        val categories = (1..6).map { spending("C$it", (70 - it * 10).toString()) } +
+            CategorySpending(null, "Sem categoria", "#6B7280", money("5"), 0.0)
+        val other = snapshot(spending = categories).toPresentation().categories.last()
+
+        assertEquals("Other", other.label(other = "Other", uncategorized = "Uncategorized"))
+    }
+
+    @Test
     fun donutTotalAddsUpItsSlicesNotSettledExpenses() {
         // Slices count pending and projected spending, so they can exceed the settled expenses.
         val categories = listOf(spending("Rent", "447.38"), spending("Food", "135.86"))

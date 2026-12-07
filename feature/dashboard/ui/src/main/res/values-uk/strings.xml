@@ -16,6 +16,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Витрати за категоріями</string>
     <string name="feature_dashboard_ui_no_spending">Цього місяця витрат немає.</string>
     <string name="feature_dashboard_ui_other">Інше</string>
+    <string name="feature_dashboard_ui_no_category">Без категорії</string>
     <string name="feature_dashboard_ui_total">Усього</string>
     <string name="feature_dashboard_ui_trend">Доходи й витрати за останні 6 місяців</string>
     <string name="feature_dashboard_ui_trend_note">Поточний місяць враховує також очікувані та майбутні операції.</string>
