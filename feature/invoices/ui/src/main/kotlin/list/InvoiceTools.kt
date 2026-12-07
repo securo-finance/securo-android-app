@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -37,8 +38,9 @@ private fun invoiceTools(actions: InvoicesActions): List<InvoiceTool> = listOf(
         stringResource(R.string.feature_invoices_ui_products_title),
         actions.onProducts,
     ),
+    // The gear, like every other settings entry: the sliders are the filter glyph (Tune).
     InvoiceTool(
-        painterResource(SecuroIcons.Settings),
+        rememberVectorPainter(Icons.Rounded.Settings),
         stringResource(R.string.feature_invoices_ui_settings_title),
         actions.onSettings,
     ),
