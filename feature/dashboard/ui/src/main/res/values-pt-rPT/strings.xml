@@ -132,4 +132,7 @@
         <item quantity="many">%d ligações bancárias</item>
         <item quantity="other">%d ligações bancárias</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">Personalizar painel</string>
+    <string name="feature_dashboard_ui_personalize_note">Escolha os cartões que mostra. O resumo e os alertas aparecem sempre.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Atalhos</string>
 </resources>

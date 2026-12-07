@@ -121,4 +121,7 @@
         <item quantity="one">%d बैंक कनेक्शन</item>
         <item quantity="other">%d बैंक कनेक्शन</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">डैशबोर्ड अनुकूलित करें</string>
+    <string name="feature_dashboard_ui_personalize_note">चुनें कि कौन से कार्ड दिखें। सारांश और सूचनाएँ हमेशा दिखती हैं।</string>
+    <string name="feature_dashboard_ui_card_shortcuts">शॉर्टकट</string>
 </resources>

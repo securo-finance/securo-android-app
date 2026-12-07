@@ -121,4 +121,7 @@
         <item quantity="one">%d Bankverbindung</item>
         <item quantity="other">%d Bankverbindungen</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">Übersicht anpassen</string>
+    <string name="feature_dashboard_ui_personalize_note">Wähle die Karten, die sie zeigt. Zusammenfassung und Hinweise sind immer da.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Schnellzugriffe</string>
 </resources>
