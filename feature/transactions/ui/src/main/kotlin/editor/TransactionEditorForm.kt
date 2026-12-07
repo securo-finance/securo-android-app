@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -220,10 +221,16 @@ internal fun DescriptionSection(
                     R.string.feature_transactions_ui_error_description
                 ),
                 singleLine = true,
+                // Next goes straight to the amount, the field every entry still needs: the thumb is
+                // already on the keyboard, and Done would close it only to reopen it as numeric.
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Next
                 ),
+                keyboardActions = KeyboardActions(onNext = {
+                    onDismissSuggestions()
+                    amountFocus.requestFocus()
+                }),
                 modifier = Modifier
                     .focusRequester(autoFocus)
                     .fillMaxWidth()
