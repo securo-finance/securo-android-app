@@ -2,12 +2,14 @@ package com.usesecuro.feature.agents.testing
 
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentActivity
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.Conversation
+import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asFlow
@@ -71,5 +73,19 @@ class FakeAgentsRepository(
         deleted += conversationId
         conversationList.removeAll { it.id == conversationId }
         return failure
+    }
+
+    val applied = MutableStateFlow<Set<String>>(emptySet())
+
+    /** What the next [applyProposal] gives; [ProposalOutcome.Applied] marks it applied. */
+    var applyOutcome: ProposalOutcome = ProposalOutcome.Applied
+    val appliedProposals = mutableListOf<AgentProposal>()
+
+    override fun appliedProposals(): Flow<Set<String>> = applied
+
+    override suspend fun applyProposal(proposal: AgentProposal): ProposalOutcome {
+        appliedProposals += proposal
+        if (applyOutcome == ProposalOutcome.Applied) applied.value += proposal.key
+        return applyOutcome
     }
 }

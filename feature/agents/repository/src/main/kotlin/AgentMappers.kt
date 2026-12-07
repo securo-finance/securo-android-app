@@ -2,16 +2,19 @@ package com.usesecuro.feature.agents.repository
 
 import com.usesecuro.feature.agents.data.remote.ActiveRunDto
 import com.usesecuro.feature.agents.data.remote.AgentDto
+import com.usesecuro.feature.agents.data.remote.AnswerCards
 import com.usesecuro.feature.agents.data.remote.ConversationDto
 import com.usesecuro.feature.agents.data.remote.MessageDto
 import com.usesecuro.feature.agents.data.remote.UnreadItemDto
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentRun
+import com.usesecuro.feature.agents.repositoryapi.AnswerCard
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.Conversation
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
 import com.usesecuro.feature.agents.repositoryapi.UnreadAnswer
+import kotlinx.serialization.json.Json
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
@@ -48,23 +51,31 @@ internal fun String.toRunActivity(): RunActivity = when {
 /**
  * The stored messages as the chat shows them. The server keeps each model turn and each tool's
  * result as its own row; one answer is every agent row between two of the person's messages: their
- * texts joined, and the tools they called. Tool results and system rows are the agent's working
- * notes and don't show.
+ * texts joined, the tools they called, and the cards their results make (proposals). Other tool
+ * results and system rows are the agent's working notes and don't show.
  */
-internal fun List<MessageDto>.toChatMessages(): List<ChatMessage> {
+internal fun List<MessageDto>.toChatMessages(json: Json): List<ChatMessage> {
     val chat = mutableListOf<ChatMessage>()
     var answerId: String? = null
     val text = StringBuilder()
     val tools = mutableListOf<String>()
+    val cards = mutableListOf<AnswerCard>()
 
     fun closeAnswer() {
         val id = answerId ?: return
-        if (text.isNotBlank() || tools.isNotEmpty()) {
-            chat += ChatMessage(id = id, role = ChatRole.AGENT, text = text.toString().trim(), tools = tools.toList())
+        if (text.isNotBlank() || tools.isNotEmpty() || cards.isNotEmpty()) {
+            chat += ChatMessage(
+                id = id,
+                role = ChatRole.AGENT,
+                text = text.toString().trim(),
+                tools = tools.toList(),
+                cards = cards.toList(),
+            )
         }
         answerId = null
         text.clear()
         tools.clear()
+        cards.clear()
     }
 
     for (message in sortedBy { it.ordinal }) {
@@ -80,6 +91,11 @@ internal fun List<MessageDto>.toChatMessages(): List<ChatMessage> {
                     text.append(part.trim())
                 }
                 message.toolCalls.orEmpty().mapTo(tools) { it.name }
+            }
+            "tool" -> {
+                if (answerId == null) answerId = message.id
+                val result = message.toolResult ?: continue
+                AnswerCards.of(result.name, result.data, json)?.let(cards::add)
             }
             else -> Unit
         }

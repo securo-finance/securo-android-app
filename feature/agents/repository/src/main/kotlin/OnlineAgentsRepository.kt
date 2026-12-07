@@ -4,12 +4,18 @@ import com.usesecuro.feature.agents.data.remote.AgentsFetch
 import com.usesecuro.feature.agents.data.remote.AgentsRemoteDataSource
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentActivity
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.Conversation
+import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
+import com.usesecuro.core.datastore.UserPreferencesDataSource
+import com.usesecuro.core.syncapi.SyncRequester
+import kotlinx.serialization.json.Json
+import kotlinx.coroutines.flow.map
 import com.usesecuro.core.common.network.di.ApplicationScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.BufferOverflow
@@ -31,6 +37,9 @@ import javax.inject.Singleton
 @Singleton
 internal class OnlineAgentsRepository @Inject constructor(
     private val remote: AgentsRemoteDataSource,
+    private val preferences: UserPreferencesDataSource,
+    private val syncRequester: SyncRequester,
+    private val json: Json,
     @ApplicationScope scope: CoroutineScope,
 ) : AgentsRepository {
 
@@ -96,7 +105,7 @@ internal class OnlineAgentsRepository @Inject constructor(
         remote.conversations().map { list -> list.map { it.toModel() }.sortedByDescending { it.updatedAtEpochMillis } }
 
     override suspend fun messages(conversationId: String): AgentsResult<List<ChatMessage>> =
-        remote.messages(conversationId).map { it.toChatMessages() }
+        remote.messages(conversationId).map { it.toChatMessages(json) }
 
     override suspend fun activeRun(conversationId: String): String? =
         (remote.conversationRun(conversationId) as? AgentsFetch.Success)?.value?.runId
@@ -113,6 +122,23 @@ internal class OnlineAgentsRepository @Inject constructor(
 
     override suspend fun deleteConversation(conversationId: String): AgentsError? =
         remote.deleteConversation(conversationId).also { refreshActivity() }
+
+    override fun appliedProposals(): Flow<Set<String>> =
+        preferences.preferences.map { it.appliedAgentProposals.toSet() }.distinctUntilChanged()
+
+    override suspend fun applyProposal(proposal: AgentProposal): ProposalOutcome {
+        val outcome = remote.apply(proposal)
+        if (outcome is ProposalOutcome.Failed) return outcome
+        if (outcome == ProposalOutcome.Applied) {
+            preferences.update { prefs ->
+                val keys = (prefs.appliedAgentProposals - proposal.key + proposal.key).takeLast(APPLIED_KEPT)
+                prefs.copy(appliedAgentProposals = keys)
+            }
+        }
+        // The change was made on the server: the screens behind the chat catch up.
+        syncRequester.requestSync()
+        return outcome
+    }
 
     private fun <T, R> AgentsFetch<T>.map(transform: (T) -> R): AgentsResult<R> = when (this) {
         is AgentsFetch.Success -> AgentsResult.Success(transform(value))
@@ -136,5 +162,8 @@ internal class OnlineAgentsRepository @Inject constructor(
 
         /** A server without agents is asked again rarely: it changes only when its admin turns them on. */
         const val UNAVAILABLE_POLL_MILLIS = 300_000L
+
+        /** The latest applied proposals remembered; older cards are rarely opened again. */
+        const val APPLIED_KEPT = 300
     }
 }

@@ -58,6 +58,7 @@ import com.usesecuro.core.ui.snackbar.SnackbarTone
 import com.usesecuro.core.ui.snackbar.showSnackbar
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.ui.R
 
@@ -97,7 +98,12 @@ internal fun AgentChatScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.error?.let { error ->
-        uiState.errorMessage?.takeIf { error == AgentsError.SERVER_ERROR } ?: stringResource(error.messageRes)
+        uiState.errorMessage?.takeIf { error == AgentsError.SERVER_ERROR }
+            ?: if (uiState.errorFromApply && error == AgentsError.SERVER_ERROR) {
+                stringResource(R.string.feature_agents_ui_proposal_apply_failed)
+            } else {
+                stringResource(error.messageRes)
+            }
     }
     val offlineNotice = LocalOfflineNotice.current
     val offlineText = stringResource(R.string.feature_agents_ui_error_offline)
@@ -138,7 +144,7 @@ internal fun AgentChatScreen(
                     uiState.isLoading -> ShimmerList()
                     uiState.blocked != null -> Blocked(uiState.blocked, onRetry = { onAction(AgentChatAction.Retry) })
                     uiState.isNewConversation -> Welcome(uiState.agent?.description, onAsk = { onAction(AgentChatAction.Ask(it)) })
-                    else -> Conversation(uiState)
+                    else -> Conversation(uiState, onApply = { onAction(AgentChatAction.ApplyProposal(it)) })
                 }
             }
             if (uiState.agent != null) Composer(uiState, onAction)
@@ -147,7 +153,7 @@ internal fun AgentChatScreen(
 }
 
 @Composable
-private fun Conversation(uiState: AgentChatUiState) {
+private fun Conversation(uiState: AgentChatUiState, onApply: (AgentProposal) -> Unit) {
     val dims = MaterialTheme.dims
     val listState = rememberLazyListState()
     // Reversed, the list starts at its bottom and stays there as an answer grows; scrolled up to
@@ -160,8 +166,8 @@ private fun Conversation(uiState: AgentChatUiState) {
         contentPadding = PaddingValues(horizontal = dims.spacing.l, vertical = dims.spacing.m),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.l, Alignment.Bottom),
     ) {
-        uiState.answer?.let { answer -> item(key = STREAMING_KEY) { StreamingBubble(answer) } }
-        items(items, key = { it.id }) { message -> MessageBubble(message) }
+        uiState.answer?.let { answer -> item(key = STREAMING_KEY) { StreamingBubble(answer, uiState.proposals, onApply) } }
+        items(items, key = { it.id }) { message -> MessageBubble(message, uiState.proposals, onApply) }
     }
 }
 

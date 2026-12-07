@@ -2,7 +2,9 @@ package com.usesecuro.feature.agents.ui.chat
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
+import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
@@ -47,6 +49,11 @@ internal class AgentChatViewModel @AssistedInject constructor(
 
     init {
         load()
+        viewModelScope.launch {
+            repository.appliedProposals().collect { applied ->
+                _uiState.update { it.copy(proposals = it.proposals.copy(applied = applied)) }
+            }
+        }
     }
 
     fun onAction(action: AgentChatAction) {
@@ -57,8 +64,31 @@ internal class AgentChatViewModel @AssistedInject constructor(
             AgentChatAction.Stop -> stop()
             AgentChatAction.Retry -> load()
             AgentChatAction.NewConversation -> newConversation()
-            AgentChatAction.DismissError -> _uiState.update { it.copy(error = null, errorMessage = null) }
+            AgentChatAction.DismissError -> _uiState.update { it.copy(error = null, errorMessage = null, errorFromApply = false) }
+            is AgentChatAction.ApplyProposal -> apply(action.proposal)
         }
+    }
+
+    private fun apply(proposal: AgentProposal) {
+        val key = proposal.key
+        if (_uiState.value.proposals.stateOf(key) != ProposalState.PENDING) return
+        updateProposals { it.copy(applying = it.applying + key) }
+        viewModelScope.launch {
+            val outcome = repository.applyProposal(proposal)
+            updateProposals { it.copy(applying = it.applying - key) }
+            when (outcome) {
+                // The repository records it; its flow marks the card applied.
+                ProposalOutcome.Applied -> Unit
+                is ProposalOutcome.Stale -> updateProposals { it.copy(stale = it.stale + (key to outcome)) }
+                is ProposalOutcome.Failed -> _uiState.update {
+                    it.copy(error = outcome.error, errorMessage = outcome.message, errorFromApply = true)
+                }
+            }
+        }
+    }
+
+    private fun updateProposals(transform: (ProposalsUi) -> ProposalsUi) {
+        _uiState.update { it.copy(proposals = transform(it.proposals)) }
     }
 
     private fun load() {
@@ -125,7 +155,7 @@ internal class AgentChatViewModel @AssistedInject constructor(
             }
             is ChatEvent.TextDelta -> updateAnswer { it.copy(text = it.text + event.text, activity = RunActivity.Writing) }
             is ChatEvent.ToolCall -> updateAnswer { it.copy(activity = RunActivity.Tool(event.name), tools = it.tools + event.name) }
-            is ChatEvent.ToolResult -> updateAnswer { it.copy(activity = RunActivity.Thinking) }
+            is ChatEvent.ToolResult -> updateAnswer { it.copy(activity = RunActivity.Thinking, cards = it.cards + listOfNotNull(event.card)) }
             is ChatEvent.Failed -> onFailed(event, question)
             ChatEvent.Done -> Unit
         }
@@ -133,7 +163,7 @@ internal class AgentChatViewModel @AssistedInject constructor(
 
     private fun onFailed(event: ChatEvent.Failed, question: String?) {
         if (event.error == AgentsError.STOPPED) return
-        val answered = _uiState.value.answer?.let { it.text.isNotBlank() || it.tools.isNotEmpty() } == true
+        val answered = _uiState.value.answer?.hasContent == true
         _uiState.update { state ->
             // Refused before any answer (read-only, a limit, offline): the question goes back to
             // the field, so nothing typed is lost and sending again is one tap.
@@ -161,8 +191,14 @@ internal class AgentChatViewModel @AssistedInject constructor(
         val answer = _uiState.value.answer ?: return
         runId = null
         _uiState.update { state ->
-            val done = answer.takeIf { it.text.isNotBlank() || it.tools.isNotEmpty() }?.let {
-                ChatMessage(id = "$LOCAL_ID_PREFIX${localIds++}", role = ChatRole.AGENT, text = it.text.trim(), tools = it.tools)
+            val done = answer.takeIf { it.hasContent }?.let {
+                ChatMessage(
+                    id = "$LOCAL_ID_PREFIX${localIds++}",
+                    role = ChatRole.AGENT,
+                    text = it.text.trim(),
+                    tools = it.tools,
+                    cards = it.cards,
+                )
             }
             state.copy(messages = state.messages + listOfNotNull(done), answer = null)
         }
