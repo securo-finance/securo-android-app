@@ -196,7 +196,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s は添付されませんでした: Securo が受け付けませんでした。</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s は添付されませんでした: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s は添付されませんでした: このデバイスに保存したコピーが読み取れなくなりました。</string>
-    <string name="feature_transactions_ui_attachments_loading">添付ファイルを読み込み中…</string>
     <string name="feature_transactions_ui_attachments_load_failed">添付ファイルを読み込めませんでした。</string>
     <string name="feature_transactions_ui_attachments_retry">再試行</string>
     <string name="feature_transactions_ui_attachments_add_first">タップしてファイルを追加</string>

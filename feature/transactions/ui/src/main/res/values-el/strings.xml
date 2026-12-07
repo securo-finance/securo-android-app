@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">Το %1$s δεν επισυνάφθηκε: το Securo δεν το δέχτηκε.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">Το %1$s δεν επισυνάφθηκε: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">Το %1$s δεν επισυνάφθηκε: το αντίγραφο σε αυτή τη συσκευή δεν διαβαζόταν πια.</string>
-    <string name="feature_transactions_ui_attachments_loading">Φόρτωση συνημμένων…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Δεν ήταν δυνατή η φόρτωση των συνημμένων.</string>
     <string name="feature_transactions_ui_attachments_retry">Επανάληψη</string>
     <string name="feature_transactions_ui_attachments_add_first">Πατήστε για προσθήκη αρχείων</string>

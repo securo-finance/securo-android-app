@@ -204,7 +204,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s wasn\'t attached: Securo didn\'t accept it.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s wasn\'t attached: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s wasn\'t attached: the copy kept on this device could no longer be read.</string>
-    <string name="feature_transactions_ui_attachments_loading">Loading attachments…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Attachments couldn\'t be loaded.</string>
     <string name="feature_transactions_ui_attachments_retry">Try again</string>
     <string name="feature_transactions_ui_attachments_add_first">Tap to add files</string>

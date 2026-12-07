@@ -200,7 +200,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s n\'a pas été joint : Securo ne l\'a pas accepté.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s n\'a pas été joint : %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s n\'a pas été joint : la copie conservée sur cet appareil n\'était plus lisible.</string>
-    <string name="feature_transactions_ui_attachments_loading">Chargement des pièces jointes…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Les pièces jointes n\'ont pas pu être chargées.</string>
     <string name="feature_transactions_ui_attachments_retry">Réessayer</string>
     <string name="feature_transactions_ui_attachments_add_first">Appuyez pour ajouter des fichiers</string>

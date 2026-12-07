@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s nem lett csatolva: a Securo nem fogadta el.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s nem lett csatolva: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s nem lett csatolva: az eszközön tárolt másolat már nem olvasható.</string>
-    <string name="feature_transactions_ui_attachments_loading">Mellékletek betöltése…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Nem sikerült betölteni a mellékleteket.</string>
     <string name="feature_transactions_ui_attachments_retry">Újra</string>
     <string name="feature_transactions_ui_attachments_add_first">Koppints fájlok hozzáadásához</string>

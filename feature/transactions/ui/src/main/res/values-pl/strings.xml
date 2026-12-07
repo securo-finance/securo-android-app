@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">Nie dołączono %1$s: Securo go nie zaakceptowało.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">Nie dołączono %1$s: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">Nie dołączono %1$s: kopii zapisanej na tym urządzeniu nie dało się już odczytać.</string>
-    <string name="feature_transactions_ui_attachments_loading">Wczytywanie załączników…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Nie udało się wczytać załączników.</string>
     <string name="feature_transactions_ui_attachments_retry">Spróbuj ponownie</string>
     <string name="feature_transactions_ui_attachments_add_first">Stuknij, aby dodać pliki</string>

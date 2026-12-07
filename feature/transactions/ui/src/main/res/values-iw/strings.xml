@@ -206,7 +206,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s לא צורף: Securo לא קיבל אותו.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s לא צורף: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s לא צורף: כבר לא ניתן לקרוא את העותק שנשמר במכשיר.</string>
-    <string name="feature_transactions_ui_attachments_loading">טוען קבצים מצורפים…</string>
     <string name="feature_transactions_ui_attachments_load_failed">לא ניתן היה לטעון את הקבצים המצורפים.</string>
     <string name="feature_transactions_ui_attachments_retry">ניסיון חוזר</string>
     <string name="feature_transactions_ui_attachments_add_first">הקישו כדי להוסיף קבצים</string>

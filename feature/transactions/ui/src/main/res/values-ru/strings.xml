@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s не прикреплён: Securo его не принял.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s не прикреплён: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s не прикреплён: копию на этом устройстве больше нельзя прочитать.</string>
-    <string name="feature_transactions_ui_attachments_loading">Загрузка вложений…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Не удалось загрузить вложения.</string>
     <string name="feature_transactions_ui_attachments_retry">Повторить</string>
     <string name="feature_transactions_ui_attachments_add_first">Нажмите, чтобы добавить файлы</string>

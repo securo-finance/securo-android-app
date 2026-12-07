@@ -104,7 +104,7 @@ internal fun AttachmentsField(
         if (transaction == null || transaction.syncState == SyncState.PENDING_CREATE) {
             QueuedAttachmentsRoute(queued, queuedActions, canAdd = true)
         } else {
-            AttachmentsRoute(transaction.id)
+            AttachmentsRoute(transaction.id, expected = transaction.attachmentCount)
             // Files queued before the transaction synced that haven't gone up yet, or that Securo refused.
             if (queued.files.isNotEmpty() || queued.refusals.isNotEmpty()) QueuedAttachmentsRoute(
                 queued,
@@ -118,6 +118,7 @@ internal fun AttachmentsField(
 @Composable
 private fun ColumnScope.AttachmentsRoute(
     transactionId: String,
+    expected: Int,
     viewModel: AttachmentsViewModel = hiltViewModel<AttachmentsViewModel, AttachmentsViewModel.Factory>(
         key = "attachments/$transactionId",
         creationCallback = { factory -> factory.create(transactionId) },
@@ -145,6 +146,7 @@ private fun ColumnScope.AttachmentsRoute(
     }
     AttachmentsContent(
         uiState = uiState,
+        expected = expected,
         onPick = { picker.launch(pickerTypes(uiState.rules.extensions)) },
         onRetry = viewModel::load,
         onPreview = { attachment -> viewModel.openPreview(attachment, previewWidth) },
@@ -162,6 +164,7 @@ private fun ColumnScope.AttachmentsRoute(
 @Composable
 private fun ColumnScope.AttachmentsContent(
     uiState: AttachmentsUiState,
+    expected: Int,
     onPick: () -> Unit,
     onRetry: () -> Unit,
     onPreview: (TransactionAttachment) -> Unit,
@@ -184,16 +187,7 @@ private fun ColumnScope.AttachmentsContent(
             TextButton(onClick = onRetry) { Text(stringResource(R.string.feature_transactions_ui_attachments_retry)) }
         }
 
-        uiState.attachments == null -> Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
-        ) {
-            CircularProgressIndicator(
-                Modifier.size(dims.progress.small),
-                strokeWidth = dims.progress.stroke
-            )
-            Note(R.string.feature_transactions_ui_attachments_loading)
-        }
+        uiState.attachments == null -> AttachmentsSkeleton(expected, uiState.rules.maxPerTransaction)
 
         uiState.count == 0 -> AddTile(uiState.rules, wide = true, onClick = pick)
         else -> BoxWithConstraints(Modifier.fillMaxWidth()) {

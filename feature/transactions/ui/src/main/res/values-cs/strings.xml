@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s nebyl připojen: Securo ho nepřijalo.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s nebyl připojen: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s nebyl připojen: kopii uloženou v tomto zařízení už nelze přečíst.</string>
-    <string name="feature_transactions_ui_attachments_loading">Načítání příloh…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Přílohy se nepodařilo načíst.</string>
     <string name="feature_transactions_ui_attachments_retry">Zkusit znovu</string>
     <string name="feature_transactions_ui_attachments_add_first">Klepnutím přidáte soubory</string>

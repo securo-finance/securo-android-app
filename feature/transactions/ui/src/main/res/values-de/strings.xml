@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s wurde nicht angehängt: Securo hat die Datei nicht akzeptiert.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s wurde nicht angehängt: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s wurde nicht angehängt: Die auf diesem Gerät gespeicherte Kopie war nicht mehr lesbar.</string>
-    <string name="feature_transactions_ui_attachments_loading">Anhänge werden geladen…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Anhänge konnten nicht geladen werden.</string>
     <string name="feature_transactions_ui_attachments_retry">Erneut versuchen</string>
     <string name="feature_transactions_ui_attachments_add_first">Tippen, um Dateien hinzuzufügen</string>

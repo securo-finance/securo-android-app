@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s अटैच नहीं हुआ: Securo ने इसे स्वीकार नहीं किया।</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s अटैच नहीं हुआ: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s अटैच नहीं हुआ: इस डिवाइस पर रखी कॉपी अब पढ़ी नहीं जा सकी।</string>
-    <string name="feature_transactions_ui_attachments_loading">अटैचमेंट लोड हो रहे हैं…</string>
     <string name="feature_transactions_ui_attachments_load_failed">अटैचमेंट लोड नहीं हो सके।</string>
     <string name="feature_transactions_ui_attachments_retry">फिर से कोशिश करें</string>
     <string name="feature_transactions_ui_attachments_add_first">फ़ाइलें जोड़ने के लिए टैप करें</string>

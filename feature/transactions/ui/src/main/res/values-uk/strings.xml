@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s не вкладено: Securo його не прийняв.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s не вкладено: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s не вкладено: копію на цьому пристрої більше неможливо прочитати.</string>
-    <string name="feature_transactions_ui_attachments_loading">Завантаження вкладень…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Не вдалося завантажити вкладення.</string>
     <string name="feature_transactions_ui_attachments_retry">Повторити</string>
     <string name="feature_transactions_ui_attachments_add_first">Торкніться, щоб додати файли</string>

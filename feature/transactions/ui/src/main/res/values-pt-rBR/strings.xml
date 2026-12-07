@@ -200,7 +200,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s não foi anexado: o Securo não o aceitou.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s não foi anexado: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s não foi anexado: a cópia guardada neste dispositivo não pôde mais ser lida.</string>
-    <string name="feature_transactions_ui_attachments_loading">Carregando anexos…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Não foi possível carregar os anexos.</string>
     <string name="feature_transactions_ui_attachments_retry">Tentar novamente</string>
     <string name="feature_transactions_ui_attachments_add_first">Toque para adicionar arquivos</string>
