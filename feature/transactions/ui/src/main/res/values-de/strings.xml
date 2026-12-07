@@ -457,4 +457,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Als geprüft markieren</string>
     <string name="feature_transactions_ui_date_today">Heute</string>
     <string name="feature_transactions_ui_date_yesterday">Gestern</string>
+    <string name="feature_transactions_ui_bulk_total">Summe</string>
 </resources>

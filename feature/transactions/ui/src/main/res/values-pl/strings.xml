@@ -489,4 +489,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Oznacz jako sprawdzoną</string>
     <string name="feature_transactions_ui_date_today">Dzisiaj</string>
     <string name="feature_transactions_ui_date_yesterday">Wczoraj</string>
+    <string name="feature_transactions_ui_bulk_total">Suma</string>
 </resources>

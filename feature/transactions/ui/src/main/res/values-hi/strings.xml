@@ -457,4 +457,5 @@
     <string name="feature_transactions_ui_mark_reviewed">समीक्षित चिह्नित करें</string>
     <string name="feature_transactions_ui_date_today">आज</string>
     <string name="feature_transactions_ui_date_yesterday">कल</string>
+    <string name="feature_transactions_ui_bulk_total">कुल</string>
 </resources>

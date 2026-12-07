@@ -473,4 +473,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Segna come rivista</string>
     <string name="feature_transactions_ui_date_today">Oggi</string>
     <string name="feature_transactions_ui_date_yesterday">Ieri</string>
+    <string name="feature_transactions_ui_bulk_total">Totale</string>
 </resources>
