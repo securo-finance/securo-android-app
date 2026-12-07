@@ -13,7 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.res.stringResource
+import com.usesecuro.core.ui.R
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -51,10 +56,13 @@ fun SheetTitle(
     action: (@Composable () -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
+    val close = LocalSheetClose.current
     Row(
         modifier
             .fillMaxWidth()
-            .padding(horizontal = dims.spacing.xl, vertical = dims.spacing.s),
+            // The Close button's icon ends on the sheet's side margin: its 48 dp target overhangs it.
+            .padding(start = dims.spacing.xl, end = if (close != null) dims.spacing.m else dims.spacing.xl)
+            .padding(vertical = dims.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
@@ -74,6 +82,11 @@ fun SheetTitle(
             }
         }
         action?.invoke()
+        close?.let {
+            IconButton(onClick = it) {
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.core_ui_close))
+            }
+        }
     }
 }
 

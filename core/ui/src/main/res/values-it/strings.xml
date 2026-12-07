@@ -206,4 +206,5 @@
     <string name="core_ui_show_amounts">Mostra importi</string>
     <string name="core_ui_notifications_unread">Notifiche, %1$d da leggere</string>
     <string name="core_ui_arrow_to">a</string>
+    <string name="core_ui_close">Chiudi</string>
 </resources>

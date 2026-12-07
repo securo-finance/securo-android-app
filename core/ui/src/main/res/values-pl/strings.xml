@@ -206,4 +206,5 @@
     <string name="core_ui_show_amounts">Pokaż kwoty</string>
     <string name="core_ui_notifications_unread">Powiadomienia, nieprzeczytane: %1$d</string>
     <string name="core_ui_arrow_to">na</string>
+    <string name="core_ui_close">Zamknij</string>
 </resources>
