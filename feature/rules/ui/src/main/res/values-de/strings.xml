@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Noch keine Regeln</string>
     <string name="feature_rules_ui_empty_body">Regeln kategorisieren, benennen und taggen Buchungen beim Eingang. Füge eine hinzu oder installiere ein Paket über das Menü.</string>
     <string name="feature_rules_ui_no_match">Keine Regel passt zu diesen Filtern</string>
+    <string name="feature_rules_ui_clear_filters">Filter zurücksetzen</string>
     <string name="feature_rules_ui_inactive">Inaktiv</string>
     <string name="feature_rules_ui_turn_on">Einschalten</string>
     <string name="feature_rules_ui_turn_off">Ausschalten</string>

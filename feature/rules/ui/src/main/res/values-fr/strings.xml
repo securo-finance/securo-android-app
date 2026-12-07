@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Aucune règle pour l\'instant</string>
     <string name="feature_rules_ui_empty_body">Les règles catégorisent, renomment et étiquettent les opérations dès leur arrivée. Ajoutez-en une, ou installez un pack depuis le menu.</string>
     <string name="feature_rules_ui_no_match">Aucune règle ne correspond à ces filtres</string>
+    <string name="feature_rules_ui_clear_filters">Effacer les filtres</string>
     <string name="feature_rules_ui_inactive">Inactive</string>
     <string name="feature_rules_ui_turn_on">Activer</string>
     <string name="feature_rules_ui_turn_off">Désactiver</string>

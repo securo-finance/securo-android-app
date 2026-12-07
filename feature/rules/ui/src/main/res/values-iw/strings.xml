@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">אין עדיין כללים</string>
     <string name="feature_rules_ui_empty_body">כללים מסווגים תנועות, משנים את שמן ומוסיפים להן תגיות ברגע שהן מגיעות. הוסיפו כלל, או התקינו חבילה מהתפריט.</string>
     <string name="feature_rules_ui_no_match">אין כללים שתואמים למסננים האלה</string>
+    <string name="feature_rules_ui_clear_filters">ניקוי מסננים</string>
     <string name="feature_rules_ui_inactive">לא פעיל</string>
     <string name="feature_rules_ui_turn_on">הפעלה</string>
     <string name="feature_rules_ui_turn_off">כיבוי</string>

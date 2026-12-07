@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Nog geen regels</string>
     <string name="feature_rules_ui_empty_body">Regels categoriseren, hernoemen en taggen transacties zodra ze binnenkomen. Voeg er een toe, of installeer een pakket via het menu.</string>
     <string name="feature_rules_ui_no_match">Geen regel voldoet aan deze filters</string>
+    <string name="feature_rules_ui_clear_filters">Filters wissen</string>
     <string name="feature_rules_ui_inactive">Inactief</string>
     <string name="feature_rules_ui_turn_on">Aanzetten</string>
     <string name="feature_rules_ui_turn_off">Uitzetten</string>

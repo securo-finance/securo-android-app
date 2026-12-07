@@ -4,6 +4,7 @@ import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.activity.compose.BackHandler
 import com.usesecuro.core.designsystem.component.emptyStateItem
+import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.wideContentWidth
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -318,23 +319,16 @@ internal fun RulesScreen(
                                 when {
                                     rules == null -> item(key = RulesScreenItem.LOADING.key) { RulesLoading(twoColumns) }
                                     rules.isEmpty() -> emptyStateItem(key = RulesScreenItem.EMPTY.key) {
-                                        Column(
-                                            Modifier.contentWidth().padding(dims.spacing.xxl),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
-                                        ) {
-                                            Text(
-                                                stringResource(if (uiState.filters.isFiltering) R.string.feature_rules_ui_no_match else R.string.feature_rules_ui_empty),
-                                                style = MaterialTheme.typography.titleMedium,
-                                            )
-                                            if (!uiState.filters.isFiltering) {
-                                                Text(
-                                                    stringResource(R.string.feature_rules_ui_empty_body),
-                                                    style = MaterialTheme.typography.bodyMedium,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                        }
+                                        // Filters that match nothing aren't a dead end: one tap
+                                        // brings every rule back, like the web's "Clear filters".
+                                        val filtering = uiState.filters.isFiltering
+                                        EmptyState(
+                                            message = stringResource(if (filtering) R.string.feature_rules_ui_no_match else R.string.feature_rules_ui_empty_body),
+                                            modifier = Modifier.contentWidth().padding(dims.spacing.xxl),
+                                            title = if (filtering) null else stringResource(R.string.feature_rules_ui_empty),
+                                            actionText = stringResource(R.string.feature_rules_ui_clear_filters).takeIf { filtering },
+                                            onAction = { actions.onFiltersChange(uiState.filters.cleared()) },
+                                        )
                                     }
 
                                     // Rows, or cards two to a line on wide windows.

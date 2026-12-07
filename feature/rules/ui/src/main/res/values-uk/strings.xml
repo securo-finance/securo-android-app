@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Правил ще немає</string>
     <string name="feature_rules_ui_empty_body">Правила призначають категорії, перейменовують і позначають тегами операції, щойно вони надходять. Додайте правило або встановіть набір із меню.</string>
     <string name="feature_rules_ui_no_match">Жодне правило не відповідає цим фільтрам</string>
+    <string name="feature_rules_ui_clear_filters">Скинути фільтри</string>
     <string name="feature_rules_ui_inactive">Неактивне</string>
     <string name="feature_rules_ui_turn_on">Увімкнути</string>
     <string name="feature_rules_ui_turn_off">Вимкнути</string>
