@@ -30,8 +30,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FileUpload
 import com.usesecuro.core.ui.progress.WorkingBar
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
@@ -70,6 +68,9 @@ import com.usesecuro.feature.accounts.ui.component.errorMessageRes
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlinx.datetime.toJavaLocalDate
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 @Composable
 internal fun AccountDetailRoute(
@@ -143,7 +144,7 @@ internal fun AccountDetailScreen(
                 if (canImport) {
                     IconButton(onClick = onImportStatement) {
                         Icon(
-                            Icons.Rounded.FileUpload,
+                            ImageVector.vectorResource(SecuroIcons.Import),
                             contentDescription = stringResource(R.string.feature_accounts_ui_import_statement)
                         )
                     }

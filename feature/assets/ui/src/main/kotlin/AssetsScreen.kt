@@ -21,10 +21,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.CircularProgressIndicator
@@ -69,6 +67,9 @@ import com.usesecuro.feature.assets.ui.performance.PerformanceRoute
 import com.usesecuro.feature.assets.ui.trades.TradesUiState
 import com.usesecuro.feature.assets.ui.trades.TradesViewModel
 import kotlinx.coroutines.launch
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 @Composable
 internal fun AssetsRoute(
@@ -221,7 +222,7 @@ internal fun AssetsScreen(
                     if (!canWrite) {
                         IconButton(onClick = { onNavigate(AssetImportKey) }) {
                             Icon(
-                                Icons.Rounded.FileUpload,
+                                ImageVector.vectorResource(SecuroIcons.Import),
                                 stringResource(R.string.feature_assets_ui_import)
                             )
                         }

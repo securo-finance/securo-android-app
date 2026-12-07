@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +33,9 @@ import com.usesecuro.feature.accounts.ui.R
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import androidx.compose.ui.platform.LocalLocale
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * The account's latest transactions saved on the device, newest first; a tap opens one. With
@@ -64,7 +65,7 @@ internal fun LatestTransactionsCard(
             onImport?.let { import ->
                 OutlinedButton(onClick = import, modifier = Modifier.fillMaxWidth()) {
                     Icon(
-                        Icons.Rounded.FileUpload,
+                        ImageVector.vectorResource(SecuroIcons.Import),
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.IconSize),
                     )
