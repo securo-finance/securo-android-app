@@ -11,6 +11,9 @@ import com.usesecuro.core.network.asServerMessage
 import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
+import com.usesecuro.feature.agents.repositoryapi.MemoryChange
+import com.usesecuro.feature.agents.repositoryapi.MemoryOp
+import com.usesecuro.feature.agents.repositoryapi.MemoryUndo
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ProposalKind
@@ -74,6 +77,41 @@ class AgentsRemoteDataSource @Inject constructor(
     suspend fun deleteConversation(conversationId: String): AgentsError? = send { it.deleteConversation(conversationId) }
 
     suspend fun cancelRun(runId: String): AgentsError? = send { it.cancelRun(runId) }
+
+    /**
+     * Undoes a memory receipt as the web does: last change first, an addition forgotten, an update
+     * put back only if the entry still says what the agent wrote, a removal added again.
+     */
+    suspend fun undoMemory(agentId: String, changes: List<MemoryChange>): MemoryUndo = withContext(ioDispatcher) {
+        val api = api() ?: return@withContext MemoryUndo.Failed(AgentsError.OFFLINE)
+        var changedSince = false
+        for (change in changes.asReversed()) {
+            val response = try {
+                undoCall(api, agentId, change) ?: continue
+            } catch (exception: IOException) {
+                return@withContext MemoryUndo.Failed(exception.toError())
+            }
+            when {
+                // Gone already (undone before, or forgotten on the web): nothing to undo.
+                response.isSuccessful || response.code() == HttpStatus.NOT_FOUND -> Unit
+                response.code() == HttpStatus.CONFLICT -> changedSince = true
+                else -> return@withContext MemoryUndo.Failed(
+                    statusError(response.code(), response.errorBody()?.string().orEmpty()),
+                )
+            }
+        }
+        MemoryUndo.Undone(changedSince)
+    }
+
+    private suspend fun undoCall(api: AgentsApi, agentId: String, change: MemoryChange): retrofit2.Response<Unit>? =
+        when (change.op) {
+            MemoryOp.ADD -> api.forgetMemory(change.id)
+            MemoryOp.UPDATE -> change.previous?.let { api.editMemory(change.id, MemoryEditDto(it, expected = change.content)) }
+            MemoryOp.REMOVE -> change.previous?.let {
+                val scope = if (change.forEveryone) MemoryChange.SCOPE_GENERAL else MemoryChange.SCOPE_PERSON
+                api.addMemory(MemoryCreateDto(agentId, scope, it, change.agentOnly))
+            }
+        }
 
     /** `false` also when the server can't say (no agents, an older version, offline): no microphone then. */
     suspend fun voiceInputEnabled(): Boolean =

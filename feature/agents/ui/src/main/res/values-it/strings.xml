@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Impossibile aprire il microfono. Potrebbe essere in uso da una chiamata o da un\'altra app.</string>
     <string name="feature_agents_ui_voice_permission_title">Consentire il microfono?</string>
     <string name="feature_agents_ui_voice_permission_rationale">L\'assistente ti ascolta solo mentre registri un messaggio. La registrazione diventa testo nel campo da controllare e non viene conservata.</string>
+    <string name="feature_agents_ui_memory_add">Ricordato:</string>
+    <string name="feature_agents_ui_memory_update">Aggiornato:</string>
+    <string name="feature_agents_ui_memory_remove">Dimenticato:</string>
+    <string name="feature_agents_ui_memory_everyone">per tutti</string>
+    <string name="feature_agents_ui_memory_full">La memoria è piena, quindi questo non è stato salvato. Apri la scheda Conoscenza per unire o eliminare voci.</string>
+    <string name="feature_agents_ui_memory_this_agent">Questo agente</string>
+    <string name="feature_agents_ui_memory_undo">Annulla</string>
+    <string name="feature_agents_ui_memory_undone">Annullato</string>
+    <string name="feature_agents_ui_memory_undo_failed">Impossibile annullare</string>
+    <string name="feature_agents_ui_memory_changed_since">Non annullato: hai modificato quella voce nel frattempo.</string>
 </resources>

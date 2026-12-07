@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">माइक्रोफ़ोन नहीं खुल सका। हो सकता है कोई कॉल या दूसरा ऐप उसे इस्तेमाल कर रहा हो।</string>
     <string name="feature_agents_ui_voice_permission_title">माइक्रोफ़ोन की अनुमति दें?</string>
     <string name="feature_agents_ui_voice_permission_rationale">असिस्टेंट आपको सिर्फ़ तब सुनता है जब आप संदेश रिकॉर्ड करते हैं। रिकॉर्डिंग फ़ील्ड में टेक्स्ट बन जाती है ताकि आप उसे जाँच सकें, और रखी नहीं जाती।</string>
+    <string name="feature_agents_ui_memory_add">याद रखा:</string>
+    <string name="feature_agents_ui_memory_update">अपडेट किया:</string>
+    <string name="feature_agents_ui_memory_remove">भूल गया:</string>
+    <string name="feature_agents_ui_memory_everyone">सभी के लिए</string>
+    <string name="feature_agents_ui_memory_full">मेमोरी भरी है, इसलिए यह सहेजा नहीं गया। प्रविष्टियाँ मिलाने या हटाने के लिए ज्ञान टैब खोलें।</string>
+    <string name="feature_agents_ui_memory_this_agent">यह एजेंट</string>
+    <string name="feature_agents_ui_memory_undo">पूर्ववत करें</string>
+    <string name="feature_agents_ui_memory_undone">पूर्ववत किया गया</string>
+    <string name="feature_agents_ui_memory_undo_failed">पूर्ववत नहीं हो सका</string>
+    <string name="feature_agents_ui_memory_changed_since">पूर्ववत नहीं हुआ: आपने उस प्रविष्टि को बाद में बदला है।</string>
 </resources>

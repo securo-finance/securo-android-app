@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Mikrofón sa nepodarilo otvoriť. Možno ho používa hovor alebo iná aplikácia.</string>
     <string name="feature_agents_ui_voice_permission_title">Povoliť mikrofón?</string>
     <string name="feature_agents_ui_voice_permission_rationale">Asistent vás počuje len počas nahrávania správy. Nahrávka sa zmení na text v poli, ktorý si skontrolujete, a neukladá sa.</string>
+    <string name="feature_agents_ui_memory_add">Zapamätané:</string>
+    <string name="feature_agents_ui_memory_update">Aktualizované:</string>
+    <string name="feature_agents_ui_memory_remove">Zabudnuté:</string>
+    <string name="feature_agents_ui_memory_everyone">pre všetkých</string>
+    <string name="feature_agents_ui_memory_full">Pamäť je plná, takže sa to neuložilo. Otvorte kartu Znalosti a zlúčte alebo zmažte záznamy.</string>
+    <string name="feature_agents_ui_memory_this_agent">Tento agent</string>
+    <string name="feature_agents_ui_memory_undo">Späť</string>
+    <string name="feature_agents_ui_memory_undone">Vrátené</string>
+    <string name="feature_agents_ui_memory_undo_failed">Nepodarilo sa vrátiť</string>
+    <string name="feature_agents_ui_memory_changed_since">Nevrátené: záznam ste medzitým zmenili.</string>
 </resources>

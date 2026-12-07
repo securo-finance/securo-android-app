@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">No se pudo abrir el micrófono. Puede que lo esté usando una llamada u otra app.</string>
     <string name="feature_agents_ui_voice_permission_title">¿Permitir el micrófono?</string>
     <string name="feature_agents_ui_voice_permission_rationale">El asistente solo te escucha mientras grabas un mensaje. La grabación se convierte en texto en el campo para que lo revises y no se guarda.</string>
+    <string name="feature_agents_ui_memory_add">Recordé:</string>
+    <string name="feature_agents_ui_memory_update">Actualicé:</string>
+    <string name="feature_agents_ui_memory_remove">Olvidé:</string>
+    <string name="feature_agents_ui_memory_everyone">para todos</string>
+    <string name="feature_agents_ui_memory_full">La memoria está llena, así que esto no se guardó. Abre la pestaña Conocimiento para unir o borrar entradas.</string>
+    <string name="feature_agents_ui_memory_this_agent">Este agente</string>
+    <string name="feature_agents_ui_memory_undo">Deshacer</string>
+    <string name="feature_agents_ui_memory_undone">Deshecho</string>
+    <string name="feature_agents_ui_memory_undo_failed">No se pudo deshacer</string>
+    <string name="feature_agents_ui_memory_changed_since">No se deshizo: cambiaste esa entrada después.</string>
 </resources>

@@ -58,6 +58,12 @@ interface AgentsRepository {
     suspend fun applyProposal(proposal: AgentProposal): ProposalOutcome
 
     /**
+     * Puts the agent's memory back as it was before [changes], last change first, with the calls
+     * the web's Undo makes. An entry already gone counts as undone; one edited since stays as edited.
+     */
+    suspend fun undoMemory(agentId: String, changes: List<MemoryChange>): MemoryUndo
+
+    /**
      * Whether the chat shows the microphone: a workspace owner picked a transcription provider on
      * the web. `false` when it is off, or the server has no voice input.
      */

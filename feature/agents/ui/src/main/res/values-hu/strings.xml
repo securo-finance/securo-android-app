@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Nem sikerült megnyitni a mikrofont. Lehet, hogy egy hívás vagy egy másik alkalmazás használja.</string>
     <string name="feature_agents_ui_voice_permission_title">Engedélyezed a mikrofont?</string>
     <string name="feature_agents_ui_voice_permission_rationale">Az asszisztens csak akkor hall, amikor üzenetet veszel fel. A felvételből szöveg lesz a mezőben, amit ellenőrizhetsz, és nem kerül mentésre.</string>
+    <string name="feature_agents_ui_memory_add">Megjegyeztem:</string>
+    <string name="feature_agents_ui_memory_update">Frissítettem:</string>
+    <string name="feature_agents_ui_memory_remove">Elfelejtettem:</string>
+    <string name="feature_agents_ui_memory_everyone">mindenkinek</string>
+    <string name="feature_agents_ui_memory_full">A memória megtelt, ezért ez nem mentődött. Nyisd meg a Tudás fület, és vonj össze vagy törölj bejegyzéseket.</string>
+    <string name="feature_agents_ui_memory_this_agent">Ez az ügynök</string>
+    <string name="feature_agents_ui_memory_undo">Visszavonás</string>
+    <string name="feature_agents_ui_memory_undone">Visszavonva</string>
+    <string name="feature_agents_ui_memory_undo_failed">Nem sikerült visszavonni</string>
+    <string name="feature_agents_ui_memory_changed_since">Nem vontuk vissza: azóta módosítottad a bejegyzést.</string>
 </resources>

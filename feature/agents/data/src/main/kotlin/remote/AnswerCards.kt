@@ -8,6 +8,8 @@ import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AnswerCard
 import com.usesecuro.feature.agents.repositoryapi.ChangeValue
 import com.usesecuro.feature.agents.repositoryapi.FieldChange
+import com.usesecuro.feature.agents.repositoryapi.MemoryChange
+import com.usesecuro.feature.agents.repositoryapi.MemoryOp
 import com.usesecuro.feature.agents.repositoryapi.ProposalKind
 import com.usesecuro.feature.agents.repositoryapi.ProposalSummary
 import com.usesecuro.feature.agents.repositoryapi.SplitPart
@@ -34,6 +36,7 @@ object AnswerCards {
     /** The card for tool [name]'s result [data], or `null` when it shows none. */
     fun of(name: String, data: JsonElement?, json: Json): AnswerCard? {
         val result = data as? JsonObject ?: return null
+        memoryOf(name, result)?.let { return it }
         val kind = ProposalKind.fromWire(result.text("kind"))
         val error = result.text("error")?.takeIf(String::isNotBlank)
         return when {
@@ -44,6 +47,25 @@ object AnswerCards {
             }
             else -> null
         }
+    }
+
+    /** A `remember` round (`lib/agent-memory.ts`): one quiet receipt with Undo, not a tool line. */
+    private fun memoryOf(name: String, data: JsonObject): AnswerCard.Memory? {
+        if (name != REMEMBER || data.text("kind") != MEMORY || data["changes"] !is JsonArray) return null
+        val changes = data.array("changes").mapNotNull { element ->
+            val change = element as? JsonObject ?: return@mapNotNull null
+            MemoryChange(
+                op = MemoryOp.fromWire(change.text("op")) ?: return@mapNotNull null,
+                id = change.text("id") ?: return@mapNotNull null,
+                content = change.text("content"),
+                previous = change.text("previous"),
+                forEveryone = change.text("scope") == MemoryChange.SCOPE_GENERAL,
+                agentOnly = change.bool("agent_only") == true,
+            )
+        }
+        val full = data.bool("full") == true
+        if (changes.isEmpty() && !full) return null
+        return AnswerCard.Memory(keyOf(data), changes, full)
     }
 
     /**
@@ -276,6 +298,8 @@ object AnswerCards {
 
     private val EMPTY = JsonObject(emptyMap())
     private const val PROPOSE = "propose_"
+    private const val REMEMBER = "remember"
+    private const val MEMORY = "memory"
     private const val UNKNOWN = "?"
     private const val INCOME = "income"
     private const val DEBIT = "debit"

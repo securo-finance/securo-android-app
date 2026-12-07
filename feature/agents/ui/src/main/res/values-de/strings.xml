@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Das Mikrofon konnte nicht geöffnet werden. Vielleicht wird es von einem Anruf oder einer anderen App verwendet.</string>
     <string name="feature_agents_ui_voice_permission_title">Mikrofon erlauben?</string>
     <string name="feature_agents_ui_voice_permission_rationale">Der Assistent hört nur zu, während du eine Nachricht aufnimmst. Die Aufnahme wird zu Text im Feld, den du prüfen kannst, und wird nicht gespeichert.</string>
+    <string name="feature_agents_ui_memory_add">Gemerkt:</string>
+    <string name="feature_agents_ui_memory_update">Aktualisiert:</string>
+    <string name="feature_agents_ui_memory_remove">Vergessen:</string>
+    <string name="feature_agents_ui_memory_everyone">für alle</string>
+    <string name="feature_agents_ui_memory_full">Das Gedächtnis ist voll, daher wurde das nicht gespeichert. Öffne den Tab Wissen, um Einträge zusammenzufassen oder zu löschen.</string>
+    <string name="feature_agents_ui_memory_this_agent">Dieser Agent</string>
+    <string name="feature_agents_ui_memory_undo">Rückgängig</string>
+    <string name="feature_agents_ui_memory_undone">Rückgängig gemacht</string>
+    <string name="feature_agents_ui_memory_undo_failed">Konnte nicht rückgängig gemacht werden</string>
+    <string name="feature_agents_ui_memory_changed_since">Nicht rückgängig gemacht: Du hast den Eintrag seitdem geändert.</string>
 </resources>

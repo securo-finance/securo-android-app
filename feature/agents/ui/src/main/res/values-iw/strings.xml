@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">לא ניתן היה לפתוח את המיקרופון. ייתכן ששיחה או אפליקציה אחרת משתמשת בו.</string>
     <string name="feature_agents_ui_voice_permission_title">לאשר גישה למיקרופון?</string>
     <string name="feature_agents_ui_voice_permission_rationale">העוזר שומע אותך רק בזמן הקלטת הודעה. ההקלטה הופכת לטקסט בשדה כדי שתבדקו אותו, והיא לא נשמרת.</string>
+    <string name="feature_agents_ui_memory_add">זכרתי:</string>
+    <string name="feature_agents_ui_memory_update">עדכנתי:</string>
+    <string name="feature_agents_ui_memory_remove">שכחתי:</string>
+    <string name="feature_agents_ui_memory_everyone">לכולם</string>
+    <string name="feature_agents_ui_memory_full">הזיכרון מלא, ולכן זה לא נשמר. פתח/י את לשונית הידע כדי למזג או למחוק פריטים.</string>
+    <string name="feature_agents_ui_memory_this_agent">הסוכן הזה</string>
+    <string name="feature_agents_ui_memory_undo">ביטול</string>
+    <string name="feature_agents_ui_memory_undone">בוטל</string>
+    <string name="feature_agents_ui_memory_undo_failed">לא ניתן לבטל</string>
+    <string name="feature_agents_ui_memory_changed_since">לא בוטל: שינית את הפריט מאז.</string>
 </resources>

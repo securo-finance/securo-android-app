@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">The microphone couldn\'t be opened. It may be in use by a call or another app.</string>
     <string name="feature_agents_ui_voice_permission_title">Allow the microphone?</string>
     <string name="feature_agents_ui_voice_permission_rationale">The assistant hears you only while you record a message. The recording becomes text in the field for you to check, and isn\'t kept.</string>
+    <string name="feature_agents_ui_memory_add">Remembered:</string>
+    <string name="feature_agents_ui_memory_update">Updated:</string>
+    <string name="feature_agents_ui_memory_remove">Forgot:</string>
+    <string name="feature_agents_ui_memory_everyone">for everyone</string>
+    <string name="feature_agents_ui_memory_full">Memory is full, so this wasn\'t saved. Open the Knowledge tab to merge or remove entries.</string>
+    <string name="feature_agents_ui_memory_this_agent">This agent</string>
+    <string name="feature_agents_ui_memory_undo">Undo</string>
+    <string name="feature_agents_ui_memory_undone">Undone</string>
+    <string name="feature_agents_ui_memory_undo_failed">Couldn\'t undo that</string>
+    <string name="feature_agents_ui_memory_changed_since">Not undone: you changed that entry since.</string>
 </resources>

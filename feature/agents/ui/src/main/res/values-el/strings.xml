@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Δεν ήταν δυνατό να ανοίξει το μικρόφωνο. Ίσως το χρησιμοποιεί μια κλήση ή άλλη εφαρμογή.</string>
     <string name="feature_agents_ui_voice_permission_title">Να επιτραπεί το μικρόφωνο;</string>
     <string name="feature_agents_ui_voice_permission_rationale">Ο βοηθός σε ακούει μόνο όσο ηχογραφείς ένα μήνυμα. Η ηχογράφηση γίνεται κείμενο στο πεδίο για να το ελέγξεις και δεν αποθηκεύεται.</string>
+    <string name="feature_agents_ui_memory_add">Θυμάμαι:</string>
+    <string name="feature_agents_ui_memory_update">Ενημέρωσα:</string>
+    <string name="feature_agents_ui_memory_remove">Ξέχασα:</string>
+    <string name="feature_agents_ui_memory_everyone">για όλους</string>
+    <string name="feature_agents_ui_memory_full">Η μνήμη είναι γεμάτη, οπότε αυτό δεν αποθηκεύτηκε. Ανοίξτε την καρτέλα Γνώση για να συγχωνεύσετε ή να διαγράψετε εγγραφές.</string>
+    <string name="feature_agents_ui_memory_this_agent">Αυτός ο πράκτορας</string>
+    <string name="feature_agents_ui_memory_undo">Αναίρεση</string>
+    <string name="feature_agents_ui_memory_undone">Αναιρέθηκε</string>
+    <string name="feature_agents_ui_memory_undo_failed">Δεν ήταν δυνατή η αναίρεση</string>
+    <string name="feature_agents_ui_memory_changed_since">Δεν αναιρέθηκε: αλλάξατε την εγγραφή στο μεταξύ.</string>
 </resources>
