@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.detail
 
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.foundation.layout.Box
 import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -29,7 +31,6 @@ import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -134,20 +135,13 @@ internal fun AssetDetailScreen(
                 onBack = onBack,
                 actions = {
                     if (canWrite && asset?.valuationMethod == ValuationMethod.MARKET_PRICE) {
-                        if (uiState.isRefreshingPrice) {
-                            CircularProgressIndicator(
-                                Modifier
-                                    .size(dims.progress.medium)
-                                    .padding(end = dims.spacing.xs),
-                                strokeWidth = dims.progress.stroke
+                        // Stays in its place while the price loads (the line under the bar shows the work), so
+                        // Move and Edit never slide under a thumb heading for them.
+                        IconButton(onClick = onRefreshPrice, enabled = !uiState.isRefreshingPrice) {
+                            Icon(
+                                Icons.Rounded.Refresh,
+                                stringResource(R.string.feature_assets_ui_refresh_price)
                             )
-                        } else {
-                            IconButton(onClick = onRefreshPrice) {
-                                Icon(
-                                    Icons.Rounded.Refresh,
-                                    stringResource(R.string.feature_assets_ui_refresh_price)
-                                )
-                            }
                         }
                     }
                     if (canWrite && asset != null) {
@@ -169,180 +163,183 @@ internal fun AssetDetailScreen(
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        SecuroPullToRefreshBox(
-            isRefreshing = uiState.isRefreshing,
-            onRefresh = onRefresh,
-            modifier = Modifier.fillMaxSize().padding(padding)
-        ) {
-            if (asset == null) {
-                AssetDetailLoading()
-            } else {
-                // The ledger (market prices) or the value history, under the cards or beside them.
-                val history: LazyListScope.() -> Unit = {
-                    if (asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
-                        item(key = AssetDetailScreenItem.TRADES_HEADER.key) {
-                            // As tall as the Add button even before it shows, so the heading stays put.
-                            Row(
-                                Modifier.contentWidth()
-                                    .padding(
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            SecuroPullToRefreshBox(
+                isRefreshing = uiState.isRefreshing,
+                onRefresh = onRefresh,
+                modifier = Modifier.fillMaxSize()
+            ) {
+                if (asset == null) {
+                    AssetDetailLoading()
+                } else {
+                    // The ledger (market prices) or the value history, under the cards or beside them.
+                    val history: LazyListScope.() -> Unit = {
+                        if (asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
+                            item(key = AssetDetailScreenItem.TRADES_HEADER.key) {
+                                // As tall as the Add button even before it shows, so the heading stays put.
+                                Row(
+                                    Modifier.contentWidth()
+                                        .padding(
+                                            start = dims.spacing.l,
+                                            end = dims.spacing.l,
+                                            top = dims.spacing.s
+                                        )
+                                        .heightIn(min = dims.layout.minTouchTarget),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    // Like "Value history": a section heading with a text button.
+                                    SectionHeading(
+                                        stringResource(R.string.feature_assets_ui_ledger),
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    if (canWrite && !asset.isSynced && uiState.trades != null) {
+                                        TextButton(onClick = { onOpenTrade(null) }) {
+                                            Icon(
+                                                Icons.Rounded.Add,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(dims.icon.medium)
+                                            )
+                                            Text(
+                                                stringResource(R.string.feature_assets_ui_add_trade),
+                                                modifier = Modifier.padding(start = dims.spacing.xs)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            val trades = uiState.trades
+                            when {
+                                // While they load, rows shaped like the real ones; the trades fade in over them.
+                                trades == null && !uiState.tradesFailed -> item(key = AssetDetailScreenItem.TRADES_LOADING.key) {
+                                    LedgerSkeleton(listItemMotion())
+                                }
+
+                                uiState.tradesFailed || trades == null -> item(key = AssetDetailScreenItem.TRADES_NOTE.key) {
+                                    Text(
+                                        stringResource(R.string.feature_assets_ui_ledger_offline),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = listItemMotion().contentWidth()
+                                            .padding(horizontal = dims.spacing.l),
+                                    )
+                                }
+
+                                trades.isEmpty() -> item(key = AssetDetailScreenItem.TRADES_EMPTY.key) {
+                                    Text(
+                                        stringResource(R.string.feature_assets_ui_ledger_empty),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = listItemMotion().contentWidth()
+                                            .padding(horizontal = dims.spacing.l),
+                                    )
+                                }
+
+                                else -> items(trades, key = { "trade-" + it.id }) { trade ->
+                                    TradeRow(
+                                        trade,
+                                        showAsset = false,
+                                        // A synced holding's trades come from the bank: a row that opens
+                                        // nothing isn't tappable (and grows nothing).
+                                        onClick = if (canWrite && !asset.isSynced) {
+                                            { onOpenTrade(trade.id) }
+                                        } else null,
+                                        // A trade added or deleted fades in and the others glide.
+                                        modifier = listItemMotion(),
+                                    )
+                                }
+                            }
+                        } else {
+                            item(key = AssetDetailScreenItem.VALUES_HEADER.key) {
+                                Row(
+                                    Modifier.contentWidth().padding(
                                         start = dims.spacing.l,
                                         end = dims.spacing.l,
                                         top = dims.spacing.s
+                                    ), verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    SectionHeading(
+                                        stringResource(R.string.feature_assets_ui_history),
+                                        modifier = Modifier.weight(1f)
                                     )
-                                    .heightIn(min = dims.layout.minTouchTarget),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                // Like "Value history": a section heading with a text button.
-                                SectionHeading(
-                                    stringResource(R.string.feature_assets_ui_ledger),
-                                    modifier = Modifier.weight(1f)
-                                )
-                                if (canWrite && !asset.isSynced && uiState.trades != null) {
-                                    TextButton(onClick = { onOpenTrade(null) }) {
-                                        Icon(
-                                            Icons.Rounded.Add,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(dims.icon.medium)
-                                        )
-                                        Text(
-                                            stringResource(R.string.feature_assets_ui_add_trade),
-                                            modifier = Modifier.padding(start = dims.spacing.xs)
-                                        )
+                                    // Market-priced holdings are valued from the price; the web edits their buys instead.
+                                    // A text button in the heading row, like a group's "Add member".
+                                    if (canWrite && !asset.isSynced) {
+                                        TextButton(onClick = { addingValue = true }) {
+                                            Icon(
+                                                Icons.Rounded.Add,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(dims.icon.medium)
+                                            )
+                                            Text(
+                                                stringResource(R.string.feature_assets_ui_add_value),
+                                                modifier = Modifier.padding(start = dims.spacing.xs)
+                                            )
+                                        }
                                     }
                                 }
                             }
-                        }
-                        val trades = uiState.trades
-                        when {
-                            // While they load, rows shaped like the real ones; the trades fade in over them.
-                            trades == null && !uiState.tradesFailed -> item(key = AssetDetailScreenItem.TRADES_LOADING.key) {
-                                LedgerSkeleton(listItemMotion())
-                            }
-
-                            uiState.tradesFailed || trades == null -> item(key = AssetDetailScreenItem.TRADES_NOTE.key) {
-                                Text(
-                                    stringResource(R.string.feature_assets_ui_ledger_offline),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = listItemMotion().contentWidth()
-                                        .padding(horizontal = dims.spacing.l),
-                                )
-                            }
-
-                            trades.isEmpty() -> item(key = AssetDetailScreenItem.TRADES_EMPTY.key) {
-                                Text(
-                                    stringResource(R.string.feature_assets_ui_ledger_empty),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = listItemMotion().contentWidth()
-                                        .padding(horizontal = dims.spacing.l),
-                                )
-                            }
-
-                            else -> items(trades, key = { "trade-" + it.id }) { trade ->
-                                TradeRow(
-                                    trade,
-                                    showAsset = false,
-                                    // A synced holding's trades come from the bank: a row that opens
-                                    // nothing isn't tappable (and grows nothing).
-                                    onClick = if (canWrite && !asset.isSynced) {
-                                        { onOpenTrade(trade.id) }
-                                    } else null,
-                                    // A trade added or deleted fades in and the others glide.
-                                    modifier = listItemMotion(),
-                                )
-                            }
-                        }
-                    } else {
-                        item(key = AssetDetailScreenItem.VALUES_HEADER.key) {
-                            Row(
-                                Modifier.contentWidth().padding(
-                                    start = dims.spacing.l,
-                                    end = dims.spacing.l,
-                                    top = dims.spacing.s
-                                ), verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                SectionHeading(
-                                    stringResource(R.string.feature_assets_ui_history),
-                                    modifier = Modifier.weight(1f)
-                                )
-                                // Market-priced holdings are valued from the price; the web edits their buys instead.
-                                // A text button in the heading row, like a group's "Add member".
-                                if (canWrite && !asset.isSynced) {
-                                    TextButton(onClick = { addingValue = true }) {
-                                        Icon(
-                                            Icons.Rounded.Add,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(dims.icon.medium)
-                                        )
-                                        Text(
-                                            stringResource(R.string.feature_assets_ui_add_value),
-                                            modifier = Modifier.padding(start = dims.spacing.xs)
-                                        )
-                                    }
+                            if (uiState.values.isEmpty()) {
+                                item(key = AssetDetailScreenItem.VALUES_EMPTY.key) {
+                                    Text(
+                                        stringResource(R.string.feature_assets_ui_history_empty),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.contentWidth()
+                                            .padding(horizontal = dims.spacing.l),
+                                    )
                                 }
                             }
-                        }
-                        if (uiState.values.isEmpty()) {
-                            item(key = AssetDetailScreenItem.VALUES_EMPTY.key) {
-                                Text(
-                                    stringResource(R.string.feature_assets_ui_history_empty),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.contentWidth()
-                                        .padding(horizontal = dims.spacing.l),
+                            val values = uiState.values
+                            items(values, key = { it.id }) { value ->
+                                val previous = values.getOrNull(values.indexOf(value) + 1)
+                                ValueRow(
+                                    value,
+                                    previous,
+                                    canDelete = canWrite && !asset.isSynced,
+                                    onDelete = { onDeleteValue(value.id) }
                                 )
                             }
-                        }
-                        val values = uiState.values
-                        items(values, key = { it.id }) { value ->
-                            val previous = values.getOrNull(values.indexOf(value) + 1)
-                            ValueRow(
-                                value,
-                                previous,
-                                canDelete = canWrite && !asset.isSynced,
-                                onDelete = { onDeleteValue(value.id) }
-                            )
                         }
                     }
-                }
-                BoxWithConstraints(Modifier.fillMaxSize()) {
-                    if (maxWidth >= dims.layout.twoColumnMinWidth) {
-                        // Wide windows (a tablet in landscape): the cards on the left, the history beside them.
-                        Row(Modifier.fillMaxSize()) {
-                            Column(
-                                Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
-                                    .padding(bottom = dims.spacing.xxl),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-                            ) {
-                                HeroCard(asset, uiState.wallet?.name)
-                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades, loading = !uiState.ledgerLoaded)
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        if (maxWidth >= dims.layout.twoColumnMinWidth) {
+                            // Wide windows (a tablet in landscape): the cards on the left, the history beside them.
+                            Row(Modifier.fillMaxSize()) {
+                                Column(
+                                    Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState())
+                                        .padding(bottom = dims.spacing.xxl),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+                                ) {
+                                    HeroCard(asset, uiState.wallet?.name)
+                                    ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades, loading = !uiState.ledgerLoaded)
+                                }
+                                LazyColumn(
+                                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                                    contentPadding = PaddingValues(bottom = dims.spacing.xxl),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+                                    content = history,
+                                )
                             }
+                        } else {
                             LazyColumn(
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                                modifier = Modifier.fillMaxSize(),
                                 contentPadding = PaddingValues(bottom = dims.spacing.xxl),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-                                content = history,
-                            )
-                        }
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(bottom = dims.spacing.xxl),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-                        ) {
-                            item(key = AssetDetailScreenItem.HERO.key) { HeroCard(asset, uiState.wallet?.name) }
-                            item(key = AssetDetailScreenItem.CHART.key) {
-                                ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades, loading = !uiState.ledgerLoaded)
+                            ) {
+                                item(key = AssetDetailScreenItem.HERO.key) { HeroCard(asset, uiState.wallet?.name) }
+                                item(key = AssetDetailScreenItem.CHART.key) {
+                                    ValueChartCard(asset, uiState.values, uiState.trend, uiState.trades, loading = !uiState.ledgerLoaded)
+                                }
+                                history()
                             }
-                            history()
                         }
                     }
                 }
             }
+            WorkingBar(uiState.isRefreshingPrice, Modifier.align(Alignment.TopCenter))
         }
     }
     if (moving && asset != null) {

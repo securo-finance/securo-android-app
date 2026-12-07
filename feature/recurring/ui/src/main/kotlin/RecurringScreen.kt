@@ -1,6 +1,7 @@
 package com.usesecuro.feature.recurring.ui
 
 import androidx.compose.foundation.layout.Box
+import com.usesecuro.core.ui.progress.WorkingBar
 import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -28,7 +29,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
@@ -38,7 +38,6 @@ import androidx.compose.material.icons.rounded.Bolt
 import com.usesecuro.feature.recurring.ui.calendar.UpcomingActions
 import com.usesecuro.feature.recurring.ui.calendar.UpcomingPane
 import androidx.compose.material.icons.rounded.EventRepeat
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -152,16 +151,6 @@ internal fun RecurringScreen(
                 SecuroTopAppBar(
                     title = stringResource(R.string.feature_recurring_ui_title),
                     onBack = onBack,
-                    actions = {
-                        // "Generate now" lives in the FAB menu; this shows it working.
-                        if (uiState.isGenerating) {
-                            CircularProgressIndicator(
-                                Modifier
-                                    .size(dims.icon.large)
-                                    .padding(end = dims.spacing.xs), strokeWidth = dims.progress.stroke
-                            )
-                        }
-                    },
                 )
             }
         },
@@ -189,36 +178,41 @@ internal fun RecurringScreen(
         val presentation = uiState.presentation
         val hasRules =
             presentation != null && (presentation.active.isNotEmpty() || presentation.inactive.isNotEmpty())
-        Column(
+        // "Generate now" lives in the FAB menu; the line over the content's top edge shows it working, in
+        // Plan's pane (no bar of its own) as on the standalone screen, and takes no room.
+        Box(
             Modifier
                 .fillMaxSize()
-                .padding(padding), horizontalAlignment = Alignment.CenterHorizontally
+                .padding(padding)
         ) {
-            // [List | Calendar] tabs over pages, like the Dashboard's, once there is something to show in either.
-            if (hasRules) {
-                ViewPager(uiState.view, onSelectView, Modifier.weight(1f)) { view ->
-                    when (view) {
-                        RecurringView.LIST -> RulesList(
-                            uiState,
-                            onRefresh,
-                            onDiscard,
-                            onOpenEditor,
-                            onSelectTypeFilter
-                        )
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // [List | Calendar] tabs over pages, like the Dashboard's, once there is something to show in either.
+                if (hasRules) {
+                    ViewPager(uiState.view, onSelectView, Modifier.weight(1f)) { view ->
+                        when (view) {
+                            RecurringView.LIST -> RulesList(
+                                uiState,
+                                onRefresh,
+                                onDiscard,
+                                onOpenEditor,
+                                onSelectTypeFilter
+                            )
 
-                        RecurringView.CALENDAR -> UpcomingPane(uiState, upcomingActions)
+                            RecurringView.CALENDAR -> UpcomingPane(uiState, upcomingActions)
+                        }
                     }
+                } else {
+                    RulesList(
+                        uiState,
+                        onRefresh,
+                        onDiscard,
+                        onOpenEditor,
+                        onSelectTypeFilter,
+                        Modifier.weight(1f)
+                    )
                 }
-            } else {
-                RulesList(
-                    uiState,
-                    onRefresh,
-                    onDiscard,
-                    onOpenEditor,
-                    onSelectTypeFilter,
-                    Modifier.weight(1f)
-                )
             }
+            WorkingBar(uiState.isGenerating, Modifier.align(Alignment.TopCenter))
         }
     }
 }
