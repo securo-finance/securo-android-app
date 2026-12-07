@@ -4,8 +4,7 @@ import com.usesecuro.core.designsystem.theme.CappedFontScale
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PowerOff
@@ -29,6 +28,9 @@ import com.usesecuro.core.ui.topbar.SecuroSelectionTopAppBar
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.feature.rules.navigation.RuleSearchKey
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * The Rules screen's top bar: search and the menu (packs, reapply, export, import) on the Rules
@@ -123,7 +125,7 @@ internal fun RulesTopBar(
                                 }
                                 MenuItem(
                                     R.string.feature_rules_ui_export,
-                                    Icons.Rounded.FileDownload,
+                                    Icons.Rounded.Download,
                                     enabled = !uiState.isWorking
                                 ) {
                                     menuOpen = false
@@ -132,7 +134,7 @@ internal fun RulesTopBar(
                                 if (canWrite) {
                                     MenuItem(
                                         R.string.feature_rules_ui_import,
-                                        Icons.Rounded.FileUpload,
+                                        ImageVector.vectorResource(SecuroIcons.Import),
                                         enabled = !uiState.isWorking
                                     ) {
                                         menuOpen = false

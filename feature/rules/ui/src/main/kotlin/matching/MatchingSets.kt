@@ -28,8 +28,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.AssistChip
@@ -62,6 +61,8 @@ import com.usesecuro.feature.rules.repositoryapi.MatchRule
 import com.usesecuro.feature.rules.repositoryapi.MatchingSet
 import com.usesecuro.feature.rules.ui.R
 import com.usesecuro.feature.rules.ui.RuleNames
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
 
 internal class MatchingSetActions(
     val onOpen: (node: String, ruleId: String?) -> Unit = { _, _ -> },
@@ -185,12 +186,12 @@ private fun SetHeader(set: MatchingSet, actions: MatchingSetActions, wide: Boole
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 // A window of its own: cap the text like the main window (MainActivity's CappedFontScale).
                 CappedFontScale {
-                    Item(R.string.feature_rules_ui_export, Icons.Rounded.FileDownload) {
+                    Item(R.string.feature_rules_ui_export, Icons.Rounded.Download) {
                         menu = false
                         actions.onExport(set.node)
                     }
                     if (canWrite) {
-                        Item(R.string.feature_rules_ui_import, Icons.Rounded.FileUpload) {
+                        Item(R.string.feature_rules_ui_import, ImageVector.vectorResource(SecuroIcons.Import)) {
                             menu = false
                             actions.onImport(set.node)
                         }

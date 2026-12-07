@@ -8,7 +8,6 @@ import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.ui.fab.ExpandableFabState
 import com.usesecuro.core.ui.fab.ExpandableFab
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.AddChart
 import com.usesecuro.feature.assets.ui.shared.TesouroDireto
@@ -89,6 +88,8 @@ import com.usesecuro.feature.assets.repositoryapi.AssetsError
 import com.usesecuro.feature.assets.repositoryapi.ValuationMethod
 import com.usesecuro.core.ui.sheet.SheetTitle
 import com.usesecuro.core.ui.sheet.SheetAction
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 internal fun LazyListScope.assetRows(
     assets: List<Asset>,
@@ -494,7 +495,7 @@ internal fun HoldingsFabMenu(
         modifier = modifier,
         actions = listOf(
             // Top to bottom: the main action, Add asset, sits next to the button.
-            FabAction(Icons.Rounded.FileUpload, stringResource(R.string.feature_assets_ui_import), onImport),
+            FabAction(ImageVector.vectorResource(SecuroIcons.Import), stringResource(R.string.feature_assets_ui_import), onImport),
             FabAction(Icons.Rounded.Refresh, stringResource(R.string.feature_assets_ui_refresh_all), onRefreshAllPrices),
             FabAction(Icons.Rounded.AddChart, stringResource(R.string.feature_assets_ui_add), onAddAsset),
         ),

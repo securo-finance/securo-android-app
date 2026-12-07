@@ -36,7 +36,10 @@ object SecuroIcons {
     /** A gem: things of value you own. Never Home's house, which read as "go Home" on Wealth. */
     @DrawableRes val Assets = R.drawable.core_designsystem_ic_assets
 
-    /** A page with an up arrow: statement import. */
+    /**
+     * A page with an up arrow: bringing a file in (statements, buys and sells, rules). Every import
+     * uses it, so the same action never shows two glyphs; saving a file out is `Icons.Rounded.Download`.
+     */
     @DrawableRes val Import = R.drawable.core_designsystem_ic_import
 
     /** A bank building: bank connections. */
