@@ -442,4 +442,5 @@
     <string name="feature_transactions_ui_date_today">今日</string>
     <string name="feature_transactions_ui_date_yesterday">昨日</string>
     <string name="feature_transactions_ui_bulk_total">合計</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">%1$s とのリンクを解除しました</string>
 </resources>

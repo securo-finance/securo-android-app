@@ -490,4 +490,5 @@
     <string name="feature_transactions_ui_date_today">Сьогодні</string>
     <string name="feature_transactions_ui_date_yesterday">Учора</string>
     <string name="feature_transactions_ui_bulk_total">Разом</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Звʼязок із %1$s видалено</string>
 </resources>

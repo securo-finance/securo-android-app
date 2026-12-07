@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
@@ -18,7 +19,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarVisuals
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +82,7 @@ internal fun ReimbursementsRoute(
             onCancelPick = viewModel::cancelPick,
             onLinkPicked = viewModel::linkPicked,
             onUnlinkAnchor = viewModel::unlinkAnchor,
+            onUndoUnlink = viewModel::undoUnlink,
             onRetry = viewModel::load,
             onDismissMessage = viewModel::dismissMessage,
         ),
@@ -97,6 +102,7 @@ internal data class ReimbursementsActions(
     val onCancelPick: () -> Unit = {},
     val onLinkPicked: () -> Unit = {},
     val onUnlinkAnchor: (anchorId: String) -> Unit = {},
+    val onUndoUnlink: (ReimbursementMessage.Unlinked) -> Unit = {},
     val onRetry: () -> Unit = {},
     val onDismissMessage: () -> Unit = {},
 )
@@ -115,10 +121,20 @@ internal fun ReimbursementsScreen(
 ) {
     val dims = MaterialTheme.dims
     val snackbar = remember { SnackbarHostState() }
-    val message = uiState.message?.let { messageText(it) }
+    val message = uiState.message
+    val text = message?.let { messageText(it) }
+    val undo = stringResource(R.string.feature_transactions_ui_undo)
     LaunchedEffect(message) {
-        if (message != null) {
-            snackbar.showSnackbar(message)
+        if (message == null || text == null) return@LaunchedEffect
+        if (message is ReimbursementMessage.Unlinked) {
+            // Long: the time the accessibility settings ask for, so nobody loses the way back.
+            val result = snackbar.showSnackbar(
+                SecuroSnackbarVisuals(text, actionLabel = undo, duration = SnackbarDuration.Long, icon = Icons.Rounded.LinkOff),
+            )
+            actions.onDismissMessage()
+            if (result == SnackbarResult.ActionPerformed) actions.onUndoUnlink(message)
+        } else {
+            snackbar.showSnackbar(text)
             actions.onDismissMessage()
         }
     }
@@ -309,6 +325,7 @@ private fun Muted(text: String, modifier: Modifier = Modifier) {
 @ReadOnlyComposable
 private fun messageText(message: ReimbursementMessage): String = when (message) {
     ReimbursementMessage.Saved -> stringResource(R.string.feature_transactions_ui_reimbursement_saved)
+    is ReimbursementMessage.Unlinked -> stringResource(R.string.feature_transactions_ui_reimbursement_unlinked, message.description)
     is ReimbursementMessage.Failed -> reimbursementErrorRes(message.detail)?.let { stringResource(it) }
         ?: message.detail.takeIf { message.error == TransactionsError.REJECTED }
         ?: stringResource(message.error.messageRes)

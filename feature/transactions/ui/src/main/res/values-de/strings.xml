@@ -458,4 +458,5 @@
     <string name="feature_transactions_ui_date_today">Heute</string>
     <string name="feature_transactions_ui_date_yesterday">Gestern</string>
     <string name="feature_transactions_ui_bulk_total">Summe</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Verknüpfung mit %1$s aufgehoben</string>
 </resources>

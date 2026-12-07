@@ -490,4 +490,5 @@
     <string name="feature_transactions_ui_date_today">Dzisiaj</string>
     <string name="feature_transactions_ui_date_yesterday">Wczoraj</string>
     <string name="feature_transactions_ui_bulk_total">Suma</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Odłączono od %1$s</string>
 </resources>
