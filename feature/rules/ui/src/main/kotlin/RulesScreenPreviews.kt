@@ -193,6 +193,23 @@ private fun RulesScreenEmptyPreview() {
 
 @PreviewLightDark
 @Composable
+private fun RulesScreenNoMatchPreview() {
+    SecuroTheme {
+        RulesScreen(
+            uiState = RulesUiState(
+                rules = emptyList(),
+                names = PreviewRuleNames,
+                filters = RuleFilters(action = ActionOp.SET_CATEGORY, categoryId = PreviewGroceries.id),
+            ),
+            actions = RulesActions(),
+            onNavigate = {},
+            onBack = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
 private fun RulesScreenLoadingPreview() {
     SecuroTheme {
         RulesScreen(

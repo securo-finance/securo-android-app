@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">अभी कोई नियम नहीं</string>
     <string name="feature_rules_ui_empty_body">नियम आने वाले लेन-देन की श्रेणी तय करते हैं, नाम बदलते हैं और टैग लगाते हैं। एक जोड़ें, या मेन्यू से कोई पैक इंस्टॉल करें।</string>
     <string name="feature_rules_ui_no_match">इन फ़िल्टर से कोई नियम मेल नहीं खाता</string>
+    <string name="feature_rules_ui_clear_filters">फ़िल्टर हटाएँ</string>
     <string name="feature_rules_ui_inactive">निष्क्रिय</string>
     <string name="feature_rules_ui_turn_on">चालू करें</string>
     <string name="feature_rules_ui_turn_off">बंद करें</string>

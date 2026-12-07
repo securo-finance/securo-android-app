@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">暂无规则</string>
     <string name="feature_rules_ui_empty_body">规则会在交易到达时自动分类、重命名并添加标签。添加一条规则，或从菜单中安装规则包。</string>
     <string name="feature_rules_ui_no_match">没有符合筛选条件的规则</string>
+    <string name="feature_rules_ui_clear_filters">清除筛选</string>
     <string name="feature_rules_ui_inactive">已停用</string>
     <string name="feature_rules_ui_turn_on">启用</string>
     <string name="feature_rules_ui_turn_off">停用</string>

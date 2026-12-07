@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Δεν υπάρχουν ακόμα κανόνες</string>
     <string name="feature_rules_ui_empty_body">Οι κανόνες κατηγοριοποιούν, μετονομάζουν και προσθέτουν ετικέτες στις συναλλαγές καθώς φτάνουν. Προσθέστε έναν ή εγκαταστήστε ένα πακέτο από το μενού.</string>
     <string name="feature_rules_ui_no_match">Κανένας κανόνας δεν ταιριάζει με αυτά τα φίλτρα</string>
+    <string name="feature_rules_ui_clear_filters">Εκκαθάριση φίλτρων</string>
     <string name="feature_rules_ui_inactive">Ανενεργός</string>
     <string name="feature_rules_ui_turn_on">Ενεργοποίηση</string>
     <string name="feature_rules_ui_turn_off">Απενεργοποίηση</string>

@@ -22,6 +22,9 @@ internal data class RuleFilters(
     val ascending: Boolean = true,
 ) {
     val isFiltering: Boolean get() = query.isNotBlank() || action != null || categoryId != null
+
+    /** The web's "Clear filters": search, action and category go; the sort stays. */
+    fun cleared(): RuleFilters = copy(query = "", action = null, categoryId = null)
 }
 
 /** The category a rule assigns, if any. */

@@ -61,6 +61,8 @@ import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.text.style.TextAlign
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -599,6 +601,36 @@ internal fun RulesLoading(twoColumns: Boolean) {
         ShimmerColumns(listOf(cards, cards), Modifier.wideContentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s))
     } else {
         ShimmerList()
+    }
+}
+
+/**
+ * No rules yet, or none for these filters. Filters that match nothing aren't a dead end: one tap
+ * brings every rule back, like the web's "Clear filters", and the "no match" line keeps its title
+ * weight so it reads at once as the answer.
+ */
+@Composable
+internal fun RulesEmptyState(filtering: Boolean, onClearFilters: () -> Unit) {
+    val dims = MaterialTheme.dims
+    Column(
+        Modifier.contentWidth().padding(dims.spacing.xxl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        Text(
+            stringResource(if (filtering) R.string.feature_rules_ui_no_match else R.string.feature_rules_ui_empty),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        if (filtering) {
+            OutlinedButton(onClick = onClearFilters) { Text(stringResource(R.string.feature_rules_ui_clear_filters)) }
+        } else {
+            Text(
+                stringResource(R.string.feature_rules_ui_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

@@ -62,6 +62,16 @@ class RulesUiTest {
     }
 
     @Test
+    fun clearingFiltersBringsEveryRuleBackButKeepsTheSort() {
+        val narrowed = RuleFilters(query = "nothing", action = ActionOp.APPEND_NOTES, categoryId = "food", sort = RuleSort.NAME, ascending = false)
+        assertTrue(rules.filteredBy(narrowed, names).isEmpty())
+        val cleared = narrowed.cleared()
+        assertFalse(cleared.isFiltering)
+        assertEquals(RuleFilters(sort = RuleSort.NAME, ascending = false), cleared)
+        assertEquals(rules.size, rules.filteredBy(cleared, names).size)
+    }
+
+    @Test
     fun changingTheFieldResetsOperatorAndValue() {
         val condition = RuleCondition("description", "regex", "UBER.*")
 

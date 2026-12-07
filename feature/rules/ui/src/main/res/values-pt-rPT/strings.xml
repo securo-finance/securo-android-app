@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Ainda não há regras</string>
     <string name="feature_rules_ui_empty_body">As regras categorizam, mudam o nome e etiquetam as transações à medida que chegam. Adicione uma, ou instale um pacote a partir do menu.</string>
     <string name="feature_rules_ui_no_match">Nenhuma regra corresponde a estes filtros</string>
+    <string name="feature_rules_ui_clear_filters">Limpar filtros</string>
     <string name="feature_rules_ui_inactive">Inativa</string>
     <string name="feature_rules_ui_turn_on">Ativar</string>
     <string name="feature_rules_ui_turn_off">Desativar</string>

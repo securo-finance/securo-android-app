@@ -318,23 +318,10 @@ internal fun RulesScreen(
                                 when {
                                     rules == null -> item(key = RulesScreenItem.LOADING.key) { RulesLoading(twoColumns) }
                                     rules.isEmpty() -> emptyStateItem(key = RulesScreenItem.EMPTY.key) {
-                                        Column(
-                                            Modifier.contentWidth().padding(dims.spacing.xxl),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
-                                        ) {
-                                            Text(
-                                                stringResource(if (uiState.filters.isFiltering) R.string.feature_rules_ui_no_match else R.string.feature_rules_ui_empty),
-                                                style = MaterialTheme.typography.titleMedium,
-                                            )
-                                            if (!uiState.filters.isFiltering) {
-                                                Text(
-                                                    stringResource(R.string.feature_rules_ui_empty_body),
-                                                    style = MaterialTheme.typography.bodyMedium,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                        }
+                                        RulesEmptyState(
+                                            filtering = uiState.filters.isFiltering,
+                                            onClearFilters = { actions.onFiltersChange(uiState.filters.cleared()) },
+                                        )
                                     }
 
                                     // Rows, or cards two to a line on wide windows.

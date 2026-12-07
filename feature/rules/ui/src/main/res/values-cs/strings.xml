@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Zatím žádná pravidla</string>
     <string name="feature_rules_ui_empty_body">Pravidla kategorizují, přejmenovávají a označují transakce, jakmile dorazí. Přidejte nějaké, nebo nainstalujte balíček z nabídky.</string>
     <string name="feature_rules_ui_no_match">Těmto filtrům neodpovídá žádné pravidlo</string>
+    <string name="feature_rules_ui_clear_filters">Zrušit filtry</string>
     <string name="feature_rules_ui_inactive">Neaktivní</string>
     <string name="feature_rules_ui_turn_on">Zapnout</string>
     <string name="feature_rules_ui_turn_off">Vypnout</string>
