@@ -1,6 +1,9 @@
 package com.usesecuro.feature.transactions.ui.editor
 
 import com.usesecuro.core.model.SyncState
+import com.usesecuro.core.ui.account.AccountKind
+import com.usesecuro.feature.accounts.repositoryapi.AccountType
+import com.usesecuro.feature.accounts.repositoryapi.Account
 import com.usesecuro.feature.groups.repositoryapi.SplitGroup
 import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.ui.form.CreateStatus
@@ -165,6 +168,24 @@ internal data class AccountOption(
     /** [balance] in the primary currency, when the account uses another (its implied exchange rate). */
     val balanceInPrimary: Money? = null,
     val isLoan: Boolean = false,
+    /** Its kind and bank logo, so the picker shows the mark Accounts gives it. */
+    val kind: AccountKind? = null,
+    val logoUrl: String? = null,
+)
+
+/** An account as the form's picker shows it, with the mark Accounts gives it. */
+internal fun Account.toEditorOption() = AccountOption(
+    id,
+    name,
+    currency.value,
+    currentBalance,
+    institutionName,
+    // Credit cards only: their details carry the cycle.
+    billing = creditCard?.let { BillingCycle(it.statementCloseDay, it.paymentDueDay) },
+    balanceInPrimary = balanceInPrimaryCurrency,
+    isLoan = type == AccountType.LOAN,
+    kind = AccountKind.fromName(type.name),
+    logoUrl = institutionLogoUrl,
 )
 
 /** A credit card's statement close day and payment due day (either may be unset). */

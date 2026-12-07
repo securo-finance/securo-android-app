@@ -2,7 +2,9 @@ package com.usesecuro.feature.accounts.ui
 
 import com.usesecuro.core.ui.category.categoryIcon
 import com.usesecuro.feature.accounts.repositoryapi.AccountType
+import com.usesecuro.core.ui.account.AccountKind
 import com.usesecuro.feature.accounts.ui.component.iconName
+import com.usesecuro.feature.accounts.ui.component.kind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
@@ -21,6 +23,13 @@ class AccountTypeIconTest {
             AccountType.WALLET to "wallet",
         )
         assertEquals(expected, AccountType.entries.associateWith { it.iconName })
+    }
+
+    /** Pickers in other features look the kind up by the type's name: it must find the same one. */
+    @Test
+    fun everyTypeIsFoundByNameAsItsOwnKind() {
+        AccountType.entries.forEach { assertEquals(it.kind, AccountKind.fromName(it.name)) }
+        assertEquals(AccountType.entries.size, AccountKind.entries.size)
     }
 
     @Test

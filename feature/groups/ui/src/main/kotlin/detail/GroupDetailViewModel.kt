@@ -1,6 +1,7 @@
 package com.usesecuro.feature.groups.ui.detail
 
 import com.usesecuro.feature.groups.ui.settle.GroupEvents
+import com.usesecuro.core.ui.account.AccountKind
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.ui.account.AccountOption
@@ -81,7 +82,9 @@ internal class GroupDetailViewModel @AssistedInject constructor(
                         it.name,
                         it.currency.value,
                         it.currentBalance,
-                        it.institutionName
+                        it.institutionName,
+                        kind = AccountKind.fromName(it.type.name),
+                        logoUrl = it.institutionLogoUrl,
                     )
                 },
         )

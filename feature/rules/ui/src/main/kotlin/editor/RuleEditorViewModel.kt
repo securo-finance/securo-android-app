@@ -166,15 +166,7 @@ internal class RuleEditorViewModel @AssistedInject constructor(
             val accounts = accountsRepository.observeAccounts().first()
                 .filter { !it.isClosed || it.id in referenced }
                 .sortedBy { it.name.lowercase() }
-                .map {
-                    AccountOption(
-                        it.id,
-                        it.name,
-                        it.currency.value,
-                        it.currentBalance,
-                        it.institutionName
-                    )
-                }
+                .map { it.toPickerOption() }
             _uiState.update { state ->
                 state.copy(
                     isLoading = false,

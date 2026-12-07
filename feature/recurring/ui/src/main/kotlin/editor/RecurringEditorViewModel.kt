@@ -1,6 +1,7 @@
 package com.usesecuro.feature.recurring.ui.editor
 
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistory
+import com.usesecuro.core.ui.account.AccountKind
 import com.usesecuro.core.common.unit.DAYS_OF_MONTH
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -138,7 +139,9 @@ internal class RecurringEditorViewModel @AssistedInject constructor(
                         it.name,
                         it.currency.value,
                         it.currentBalance,
-                        it.institutionName
+                        it.institutionName,
+                        kind = AccountKind.fromName(it.type.name),
+                        logoUrl = it.institutionLogoUrl,
                     )
                 }
             val groups = categoriesRepository.observeGroups().first().associate { it.id to it.name }

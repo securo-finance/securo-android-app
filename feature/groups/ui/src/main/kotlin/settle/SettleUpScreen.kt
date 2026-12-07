@@ -1,6 +1,7 @@
 package com.usesecuro.feature.groups.ui.settle
 
 import androidx.compose.runtime.mutableStateOf
+import com.usesecuro.core.ui.account.AccountKind
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.form.DiscardChangesGuard
@@ -105,7 +106,9 @@ internal class SettleUpViewModel @AssistedInject constructor(
                         it.name,
                         it.currency.value,
                         it.currentBalance,
-                        it.institutionName
+                        it.institutionName,
+                        kind = AccountKind.fromName(it.type.name),
+                        logoUrl = it.institutionLogoUrl,
                     )
                 },
         )
