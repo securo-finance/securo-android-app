@@ -99,7 +99,8 @@ internal fun SummaryCard(
                     MoneyText(
                         p.monthlyExpenses,
                         style = MaterialTheme.typography.titleLarge,
-                        color = SecuroTheme.extendedColors.expense
+                        color = SecuroTheme.extendedColors.expense,
+                        rollOnChange = true,
                     )
                 }
                 Column(Modifier.weight(1f)) {
@@ -111,7 +112,8 @@ internal fun SummaryCard(
                     MoneyText(
                         p.monthlyIncome,
                         style = MaterialTheme.typography.titleLarge,
-                        color = SecuroTheme.extendedColors.income
+                        color = SecuroTheme.extendedColors.income,
+                        rollOnChange = true,
                     )
                 }
             }

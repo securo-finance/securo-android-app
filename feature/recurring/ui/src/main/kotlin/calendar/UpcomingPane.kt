@@ -202,7 +202,8 @@ internal fun MonthTotals(upcoming: UpcomingPresentation, fillWidth: Boolean = fa
                     MoneyText(
                         upcoming.bills,
                         style = MaterialTheme.typography.titleLarge,
-                        color = SecuroTheme.extendedColors.expense
+                        color = SecuroTheme.extendedColors.expense,
+                        rollOnChange = true,
                     )
                 }
                 Column(Modifier.weight(1f)) {
@@ -214,7 +215,8 @@ internal fun MonthTotals(upcoming: UpcomingPresentation, fillWidth: Boolean = fa
                     MoneyText(
                         upcoming.income,
                         style = MaterialTheme.typography.titleLarge,
-                        color = SecuroTheme.extendedColors.income
+                        color = SecuroTheme.extendedColors.income,
+                        rollOnChange = true,
                     )
                 }
             }
@@ -229,7 +231,8 @@ internal fun MonthTotals(upcoming: UpcomingPresentation, fillWidth: Boolean = fa
                 MoneyText(
                     net,
                     style = MaterialTheme.typography.titleLarge,
-                    color = if (net.amount.signum() < 0) SecuroTheme.extendedColors.expense else SecuroTheme.extendedColors.income
+                    color = if (net.amount.signum() < 0) SecuroTheme.extendedColors.expense else SecuroTheme.extendedColors.income,
+                    rollOnChange = true,
                 )
             }
             if (upcoming.unconverted > 0) {
