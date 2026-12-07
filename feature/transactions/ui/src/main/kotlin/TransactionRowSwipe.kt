@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -219,7 +219,7 @@ private fun SwipeBackground(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            if (isDelete) Icons.Rounded.DeleteOutline else Icons.Rounded.DoneAll,
+            if (isDelete) Icons.Rounded.Delete else Icons.Rounded.DoneAll,
             contentDescription = null,
             tint = onContainer,
             modifier = Modifier.graphicsLayer {

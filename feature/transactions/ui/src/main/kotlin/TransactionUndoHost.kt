@@ -2,7 +2,7 @@ package com.usesecuro.feature.transactions.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.SnackbarDuration
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarVisuals
@@ -81,7 +81,7 @@ internal fun TransactionUndoSnackbar(
         val delete = pending ?: return@LaunchedEffect
         // Long: the time the accessibility settings ask for, so nobody loses the way back.
         val result = host.showSnackbar(
-            SecuroSnackbarVisuals(message, actionLabel = undo, duration = SnackbarDuration.Long, icon = Icons.Rounded.DeleteOutline),
+            SecuroSnackbarVisuals(message, actionLabel = undo, duration = SnackbarDuration.Long, icon = Icons.Rounded.Delete),
         )
         if (result == SnackbarResult.ActionPerformed) currentOnUndo(delete) else currentOnGone(delete)
     }
@@ -98,7 +98,7 @@ private fun TransactionUndoSnackbarPreview() {
     SecuroTheme {
         SnackbarCard(
             message = stringResource(deletedMessage(isTransfer = false)),
-            icon = Icons.Rounded.DeleteOutline,
+            icon = Icons.Rounded.Delete,
             actionLabel = stringResource(R.string.feature_transactions_ui_undo),
         )
     }
