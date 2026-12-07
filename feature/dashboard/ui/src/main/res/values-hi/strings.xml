@@ -19,6 +19,7 @@
     <string name="feature_dashboard_ui_trend_note">इस महीने में लंबित और आगे की तारीख वाले लेन-देन भी गिने जाते हैं।</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">पिछले 6 महीनों की हर महीने की आय और खर्च</string>
     <string name="feature_dashboard_ui_upcoming">इस महीने आने वाले</string>
+    <string name="feature_dashboard_ui_upcoming_bills">बिल</string>
     <string name="feature_dashboard_ui_cards_title">क्रेडिट कार्ड</string>
     <string name="feature_dashboard_ui_cards_after_paying">भुगतान के बाद %1$s बचेंगे</string>
     <string name="feature_dashboard_ui_cards_overdue">बकाया</string>

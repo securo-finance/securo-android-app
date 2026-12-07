@@ -20,6 +20,7 @@ import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSummary
 import com.usesecuro.feature.dashboard.repositoryapi.MonthTotals
+import com.usesecuro.feature.dashboard.repositoryapi.UpcomingTransaction
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -76,6 +77,26 @@ class DashboardUiTest {
     }
 
     // --- Presentation ---
+
+    @Test
+    fun upcomingTotalsAddUpEveryRowNotOnlyTheThreeShown() {
+        val brl = CurrencyCode("BRL")
+        fun row(amount: String, income: Boolean = false, currency: CurrencyCode = brl) = UpcomingTransaction(
+            description = "x",
+            amount = Money(BigDecimal(amount), currency),
+            isIncome = income,
+            date = LocalDate(2026, 9, 20),
+            categoryName = null,
+            categoryColor = null,
+        )
+        val bills = listOf(row("100.00"), row("49.90"), row("12.10"), row("800.00"))
+
+        assertEquals(Money(BigDecimal("962.00"), brl), bills.total())
+        assertEquals(Money(BigDecimal("5000.00"), brl), listOf(row("5000.00", income = true)).total())
+        assertNull(emptyList<UpcomingTransaction>().total())
+        // Not added across currencies: a wrong figure is worse than none.
+        assertNull(listOf(row("10.00"), row("10.00", currency = CurrencyCode("USD"))).total())
+    }
 
     @Test
     fun smallCategoriesAreGroupedAsOther() {

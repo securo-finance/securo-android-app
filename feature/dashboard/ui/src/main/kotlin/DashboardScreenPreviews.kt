@@ -77,6 +77,9 @@ internal val PreviewDashboardPresentation = DashboardPresentation(
             categoryColor = null
         ),
     ),
+    // Every bill and income of the month still to come, more than the three rows shown.
+    upcomingBills = usd("2183.49"),
+    upcomingIncome = usd("2600.00"),
     uncategorizedCount = 3,
     uncategorizedAmount = usd("84.20"),
     fetchedAtEpochMillis = 1_790_000_000_000L,

@@ -20,6 +20,7 @@
     <string name="feature_dashboard_ui_trend_note">החודש הנוכחי כולל גם תנועות ממתינות ועתידיות.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">הכנסות והוצאות לפי חודש ב-6 החודשים האחרונים</string>
     <string name="feature_dashboard_ui_upcoming">צפוי החודש</string>
+    <string name="feature_dashboard_ui_upcoming_bills">חיובים</string>
     <string name="feature_dashboard_ui_cards_title">כרטיסי אשראי</string>
     <string name="feature_dashboard_ui_cards_after_paying">יישארו %1$s אחרי התשלום</string>
     <string name="feature_dashboard_ui_cards_overdue">באיחור</string>

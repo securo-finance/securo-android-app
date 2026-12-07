@@ -36,6 +36,13 @@ internal data class DashboardPresentation(
     val categories: List<CategoryShare>,
     val trend: List<MonthTotals>,
     val upcoming: List<UpcomingTransaction>,
+    /**
+     * Every bill still to come this month, added up (not only the [upcoming] rows shown), so the
+     * month's fixed commitment reads at a glance; `null` when there are none or their currencies differ.
+     */
+    val upcomingBills: Money? = null,
+    /** The same for income still to come; `null` when there is none. */
+    val upcomingIncome: Money? = null,
     val uncategorizedCount: Int,
     val uncategorizedAmount: Money,
     val fetchedAtEpochMillis: Long,
@@ -112,6 +119,8 @@ internal fun DashboardSnapshot.toPresentation(today: LocalDate? = null): Dashboa
         categories = spendingByCategory.topWithOther(summary.expenses),
         trend = monthlyTrend,
         upcoming = upcoming.take(MAX_UPCOMING),
+        upcomingBills = upcoming.filterNot { it.isIncome }.total(),
+        upcomingIncome = upcoming.filter { it.isIncome }.total(),
         uncategorizedCount = summary.uncategorizedCount,
         uncategorizedAmount = summary.uncategorizedAmount,
         fetchedAtEpochMillis = fetchedAtEpochMillis,
@@ -171,6 +180,13 @@ internal fun owedLine(balance: Money, pending: Money?): OwedLine? {
 }
 
 private val MIN_PENDING = BigDecimal("0.01")
+
+/** The rows' amounts added up; `null` for none, or when they aren't all in one currency. */
+internal fun List<UpcomingTransaction>.total(): Money? {
+    val currency = firstOrNull()?.amount?.currency ?: return null
+    if (any { it.amount.currency != currency }) return null
+    return Money(sumOf { it.amount.amount }, currency)
+}
 
 /** The next bills only: the rest is one tap away in Recurring. */
 private const val MAX_UPCOMING = 3

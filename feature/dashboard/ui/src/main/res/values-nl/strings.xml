@@ -19,6 +19,7 @@
     <string name="feature_dashboard_ui_trend_note">Deze maand telt ook openstaande en toekomstige transacties mee.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Inkomsten en uitgaven per maand over de laatste 6 maanden</string>
     <string name="feature_dashboard_ui_upcoming">Komt nog deze maand</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Rekeningen</string>
     <string name="feature_dashboard_ui_cards_title">Creditcards</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s over na betaling</string>
     <string name="feature_dashboard_ui_cards_overdue">Achterstallig</string>

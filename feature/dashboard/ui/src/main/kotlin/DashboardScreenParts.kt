@@ -1,6 +1,8 @@
 package com.usesecuro.feature.dashboard.ui
 
 import com.usesecuro.core.ui.money.AmountSign
+import com.usesecuro.core.ui.money.MoneyText
+import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.money.signedAmount
 import com.usesecuro.core.designsystem.theme.contentWidth
 import kotlinx.datetime.minus
@@ -364,6 +366,9 @@ internal fun UpcomingCard(p: DashboardPresentation, onViewAll: () -> Unit = {}) 
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
     DashboardCard(title = R.string.feature_dashboard_ui_upcoming, action = { ViewAllButton(onViewAll) }) {
+        // What the month already owes, before the next few rows: every bill still to come, not
+        // only the three shown, in the Recurring calendar's words.
+        UpcomingTotals(p)
         p.upcoming.forEach { item ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -399,6 +404,35 @@ internal fun UpcomingCard(p: DashboardPresentation, onViewAll: () -> Unit = {}) 
                 )
             }
         }
+    }
+}
+
+/** The month's bills (and income, when some is due) still to come, side by side. */
+@Composable
+private fun UpcomingTotals(p: DashboardPresentation) {
+    val bills = p.upcomingBills
+    val income = p.upcomingIncome
+    if (bills == null && income == null) return
+    val dims = MaterialTheme.dims
+    Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.xl)) {
+        bills?.let {
+            UpcomingTotal(R.string.feature_dashboard_ui_upcoming_bills, it, SecuroTheme.extendedColors.expense, Modifier.weight(1f))
+        }
+        income?.let {
+            UpcomingTotal(R.string.feature_dashboard_ui_income, it, SecuroTheme.extendedColors.income, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun UpcomingTotal(label: Int, amount: Money, color: Color, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(
+            stringResource(label),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        MoneyText(amount, style = MaterialTheme.typography.titleLarge, color = color, rollOnChange = true)
     }
 }
 
