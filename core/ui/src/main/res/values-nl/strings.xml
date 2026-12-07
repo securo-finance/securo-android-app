@@ -206,4 +206,5 @@
     <string name="core_ui_show_amounts">Bedragen tonen</string>
     <string name="core_ui_notifications_unread">Meldingen, %1$d ongelezen</string>
     <string name="core_ui_arrow_to">naar</string>
+    <string name="core_ui_close">Sluiten</string>
 </resources>

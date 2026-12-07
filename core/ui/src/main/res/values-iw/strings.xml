@@ -206,4 +206,5 @@
     <string name="core_ui_show_amounts">הצגת סכומים</string>
     <string name="core_ui_notifications_unread">התראות, %1$d שלא נקראו</string>
     <string name="core_ui_arrow_to">אל</string>
+    <string name="core_ui_close">סגירה</string>
 </resources>
