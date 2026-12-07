@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.entryProvider
 import com.usesecuro.core.navigation.AppNavigator
 import com.usesecuro.feature.settings.navigation.PrivacyInfoKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
+import com.usesecuro.feature.settings.navigation.SettingsPageKey
 import com.usesecuro.feature.settings.navigation.TwoFactorKey
 import org.junit.Assert.assertNotNull
 import org.junit.Test
@@ -17,6 +18,7 @@ class SettingsNavigationModuleTest {
         val provider = entryProvider<NavKey> { install(NoNavigation) }
         listOf<NavKey>(
             SettingsKey,
+            SettingsPageKey("APPEARANCE"),
             PrivacyInfoKey,
             TwoFactorKey,
         // The provider throws for a key nobody registered.

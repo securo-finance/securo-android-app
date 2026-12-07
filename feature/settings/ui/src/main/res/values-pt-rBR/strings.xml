@@ -255,4 +255,11 @@
     <string name="feature_settings_ui_organize_import_body">Extratos bancários: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Conexões bancárias</string>
     <string name="feature_settings_ui_organize_connections_body">Bancos que sincronizam contas e transações</string>
+    <string name="feature_settings_ui_page_account_body">Workspace, moeda, servidor, sair</string>
+    <string name="feature_settings_ui_page_organize_body">Categorias, favorecidos, regras, importar</string>
+    <string name="feature_settings_ui_page_appearance_body">Tema, cores, cor do workspace</string>
+    <string name="feature_settings_ui_page_privacy_body">Ocultar valores, capturas de tela, logos</string>
+    <string name="feature_settings_ui_page_security_body">Digital, senha, verificação em duas etapas</string>
+    <string name="feature_settings_ui_page_transactions_body">Impostos e taxas, anexos</string>
+    <string name="feature_settings_ui_page_data_body">Cópia offline, backups, exportar</string>
 </resources>

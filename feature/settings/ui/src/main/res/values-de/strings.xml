@@ -253,4 +253,11 @@
     <string name="feature_settings_ui_organize_import_body">Kontoauszüge: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Bankverbindungen</string>
     <string name="feature_settings_ui_organize_connections_body">Banken, die Konten und Buchungen synchronisieren</string>
+    <string name="feature_settings_ui_page_account_body">Arbeitsbereich, Währung, Server, Abmelden</string>
+    <string name="feature_settings_ui_page_organize_body">Kategorien, Empfänger, Regeln, Import</string>
+    <string name="feature_settings_ui_page_appearance_body">Design, Farben, Akzentfarbe</string>
+    <string name="feature_settings_ui_page_privacy_body">Beträge ausblenden, Screenshots, Logos</string>
+    <string name="feature_settings_ui_page_security_body">Fingerabdruck, Passwort, Zwei-Faktor</string>
+    <string name="feature_settings_ui_page_transactions_body">Steuern &amp; Gebühren, Anhänge</string>
+    <string name="feature_settings_ui_page_data_body">Offline-Kopie, Backups, Export</string>
 </resources>

@@ -253,4 +253,11 @@
     <string name="feature_settings_ui_organize_import_body">Αντίγραφα κίνησης: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Συνδέσεις τραπεζών</string>
     <string name="feature_settings_ui_organize_connections_body">Τράπεζες που συγχρονίζουν λογαριασμούς και συναλλαγές</string>
+    <string name="feature_settings_ui_page_account_body">Χώρος εργασίας, νόμισμα, διακομιστής, αποσύνδεση</string>
+    <string name="feature_settings_ui_page_organize_body">Κατηγορίες, δικαιούχοι, κανόνες, εισαγωγή</string>
+    <string name="feature_settings_ui_page_appearance_body">Θέμα, χρώματα, χρώμα χώρου</string>
+    <string name="feature_settings_ui_page_privacy_body">Απόκρυψη ποσών, στιγμιότυπα, λογότυπα</string>
+    <string name="feature_settings_ui_page_security_body">Δακτυλικό αποτύπωμα, κωδικός, επαλήθευση δύο βημάτων</string>
+    <string name="feature_settings_ui_page_transactions_body">Φόροι &amp; Τέλη, συνημμένα</string>
+    <string name="feature_settings_ui_page_data_body">Αντίγραφο εκτός σύνδεσης, αντίγραφα ασφαλείας, εξαγωγή</string>
 </resources>

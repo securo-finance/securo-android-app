@@ -251,4 +251,11 @@
     <string name="feature_settings_ui_organize_import_body">銀行の明細書: CSV、OFX、QIF、CAMT</string>
     <string name="feature_settings_ui_organize_connections">銀行連携</string>
     <string name="feature_settings_ui_organize_connections_body">口座と取引を同期する銀行</string>
+    <string name="feature_settings_ui_page_account_body">ワークスペース、通貨、サーバー、ログアウト</string>
+    <string name="feature_settings_ui_page_organize_body">カテゴリ、支払先、ルール、インポート</string>
+    <string name="feature_settings_ui_page_appearance_body">テーマ、色、ワークスペースの色</string>
+    <string name="feature_settings_ui_page_privacy_body">金額を隠す、スクリーンショット、ロゴ</string>
+    <string name="feature_settings_ui_page_security_body">指紋、パスワード、2段階認証</string>
+    <string name="feature_settings_ui_page_transactions_body">税金と手数料、添付ファイル</string>
+    <string name="feature_settings_ui_page_data_body">オフラインコピー、バックアップ、エクスポート</string>
 </resources>

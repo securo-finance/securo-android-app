@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.painter.Painter
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.theme.SECTION_TILE_TINT_ALPHA
 import com.usesecuro.core.designsystem.theme.dims
@@ -88,11 +89,9 @@ internal val OrganizeItems = listOf(
     ),
 )
 
-/** The Organize section: the items the workspace [shows], or nothing when it shows none. */
+/** Preferences › Organize: the items the workspace [shows]. */
 internal fun LazyListScope.organizeSection(shows: (String) -> Boolean, onOpen: (NavKey) -> Unit) {
     val shown = OrganizeItems.filter { shows(it.module) }
-    if (shown.isEmpty()) return
-    item { SectionTitle(R.string.feature_settings_ui_section_organize) }
     shown.forEach { entry ->
         item(key = entry.title) {
             OrganizeRow(entry) { onOpen(entry.key) }
@@ -107,6 +106,21 @@ internal fun LazyListScope.organizeSection(shows: (String) -> Boolean, onOpen: (
  */
 @Composable
 private fun OrganizeRow(item: OrganizeItem, onClick: () -> Unit) {
+    NavigationRow(
+        icon = painterResource(item.icon),
+        title = stringResource(item.title),
+        body = stringResource(item.body),
+        onClick = onClick,
+    )
+}
+
+/**
+ * A row that opens a screen: its glyph on a tinted tile, the name and what's inside, and a
+ * chevron. Organize's destinations and Preferences' groups share it, so every row that leads
+ * somewhere reads the same.
+ */
+@Composable
+internal fun NavigationRow(icon: Painter, title: String, body: String, onClick: () -> Unit) {
     val dims = MaterialTheme.dims
     val tint = MaterialTheme.colorScheme.primary
     Row(
@@ -122,11 +136,11 @@ private fun OrganizeRow(item: OrganizeItem, onClick: () -> Unit) {
                 .size(dims.avatar.large)
                 .background(tint.copy(alpha = SECTION_TILE_TINT_ALPHA), RoundedCornerShape(dims.corner.mediumLarge)),
             contentAlignment = Alignment.Center,
-        ) { Icon(painterResource(item.icon), contentDescription = null, tint = tint) }
+        ) { Icon(icon, contentDescription = null, tint = tint) }
         Column(Modifier.weight(1f)) {
-            Text(stringResource(item.title), style = MaterialTheme.typography.bodyLarge)
+            Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(
-                stringResource(item.body),
+                body,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

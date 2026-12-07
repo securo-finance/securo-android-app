@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.window.core.layout.WindowSizeClass
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import com.usesecuro.feature.settings.navigation.SettingsKey
+import com.usesecuro.feature.settings.navigation.SettingsPageKey
 import com.usesecuro.feature.settings.navigation.PrivacyInfoKey
 import com.usesecuro.feature.settings.navigation.LicensesKey
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
@@ -42,6 +43,8 @@ private val Panes: Map<KClass<out NavKey>, Map<String, Any>> = buildMap {
         DashboardChartKey::class,
         PrivacyInfoKey::class,
         LicensesKey::class,
+        // A group of Preferences opens beside the list of groups.
+        SettingsPageKey::class,
     ).forEach { put(it, detail) }
 }
 

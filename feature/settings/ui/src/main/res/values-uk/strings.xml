@@ -257,4 +257,11 @@
     <string name="feature_settings_ui_organize_import_body">Банківські виписки: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Підключення банків</string>
     <string name="feature_settings_ui_organize_connections_body">Банки, що синхронізують рахунки та операції</string>
+    <string name="feature_settings_ui_page_account_body">Простір, валюта, сервер, вихід</string>
+    <string name="feature_settings_ui_page_organize_body">Категорії, отримувачі, правила, імпорт</string>
+    <string name="feature_settings_ui_page_appearance_body">Тема, кольори, колір простору</string>
+    <string name="feature_settings_ui_page_privacy_body">Приховування сум, знімки екрана, логотипи</string>
+    <string name="feature_settings_ui_page_security_body">Відбиток, пароль, двоетапна перевірка</string>
+    <string name="feature_settings_ui_page_transactions_body">Податки та комісії, вкладення</string>
+    <string name="feature_settings_ui_page_data_body">Офлайн-копія, резервні копії, експорт</string>
 </resources>
