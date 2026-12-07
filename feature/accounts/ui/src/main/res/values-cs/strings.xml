@@ -143,4 +143,5 @@
     <string name="feature_accounts_ui_never_synced">Zatím nesynchronizováno</string>
     <string name="feature_accounts_ui_reconnect">Znovu propojit</string>
     <string name="feature_accounts_ui_reconnect_needed">Znovu připojte, aby synchronizace pokračovala</string>
+    <string name="feature_accounts_ui_utilization">Využití</string>
 </resources>

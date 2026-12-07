@@ -139,4 +139,5 @@
     <string name="feature_accounts_ui_never_synced">Δεν έχει συγχρονιστεί ακόμη</string>
     <string name="feature_accounts_ui_reconnect">Επανασύνδεση</string>
     <string name="feature_accounts_ui_reconnect_needed">Συνδέστε ξανά για να συνεχιστεί ο συγχρονισμός</string>
+    <string name="feature_accounts_ui_utilization">Χρησιμοποίηση</string>
 </resources>

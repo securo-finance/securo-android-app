@@ -137,4 +137,5 @@
     <string name="feature_accounts_ui_never_synced">まだ同期していません</string>
     <string name="feature_accounts_ui_reconnect">再連携</string>
     <string name="feature_accounts_ui_reconnect_needed">同期を続けるには再接続してください</string>
+    <string name="feature_accounts_ui_utilization">利用率</string>
 </resources>

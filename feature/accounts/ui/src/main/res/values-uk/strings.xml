@@ -143,4 +143,5 @@
     <string name="feature_accounts_ui_never_synced">Ще не синхронізовано</string>
     <string name="feature_accounts_ui_reconnect">Перепідключити</string>
     <string name="feature_accounts_ui_reconnect_needed">Перепідключіть, щоб синхронізація тривала</string>
+    <string name="feature_accounts_ui_utilization">Використання</string>
 </resources>

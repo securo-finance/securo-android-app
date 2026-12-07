@@ -143,4 +143,5 @@
     <string name="feature_accounts_ui_never_synced">Jeszcze nie zsynchronizowano</string>
     <string name="feature_accounts_ui_reconnect">Połącz ponownie</string>
     <string name="feature_accounts_ui_reconnect_needed">Połącz ponownie, aby kontynuować synchronizację</string>
+    <string name="feature_accounts_ui_utilization">Wykorzystanie</string>
 </resources>

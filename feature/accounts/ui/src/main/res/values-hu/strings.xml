@@ -139,4 +139,5 @@
     <string name="feature_accounts_ui_never_synced">Még nincs szinkronizálva</string>
     <string name="feature_accounts_ui_reconnect">Újrakapcsolás</string>
     <string name="feature_accounts_ui_reconnect_needed">Csatlakoztassa újra a szinkronizálás folytatásához</string>
+    <string name="feature_accounts_ui_utilization">Kihasználtság</string>
 </resources>
