@@ -1,6 +1,8 @@
 package com.usesecuro.feature.dashboard.ui.chart
 
 import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.feature.dashboard.ui.selection.deletedMessage
 import com.usesecuro.feature.dashboard.ui.selection.DeleteSelectionBar
 import com.usesecuro.feature.dashboard.ui.selection.DeleteSelectionActions
@@ -359,6 +361,11 @@ private fun LazyListScope.sliceTransactions(
             selected = transaction.id in rowSelection.selected,
             onLongClick = toggle?.let { { it(transaction) } },
             onSetCategory = setCategory?.let { cb -> { cb(transaction) } },
+            // The transaction's form grows out of its row (not while selecting).
+            modifier = containerTransformSource(
+                ContainerTransform.transaction(transaction.id),
+                enabled = rowSelection.selected.isEmpty(),
+            ),
         )
     }
 }

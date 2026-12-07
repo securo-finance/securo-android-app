@@ -1,5 +1,6 @@
 package com.usesecuro.feature.dashboard.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +33,8 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import java.time.format.DateTimeFormatter
@@ -63,8 +66,13 @@ private fun RecentRow(transaction: Transaction, onClick: () -> Unit) {
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
     val isIncome = transaction.type == TransactionType.CREDIT
+    // The transaction's form grows out of this row, as it does from the Transactions list. The row
+    // carries the card's color so, while it grows, it covers what it passes over instead of
+    // drawing its text on top of the card's title.
     Row(
         Modifier
+            .then(containerTransformSource(ContainerTransform.transaction(transaction.id)))
+            .background(MaterialTheme.colorScheme.surface)
             .fillMaxWidth()
             .heightIn(min = dims.layout.minTouchTarget)
             .clip(MaterialTheme.shapes.small)
