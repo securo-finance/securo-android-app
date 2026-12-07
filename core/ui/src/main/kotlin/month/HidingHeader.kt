@@ -3,18 +3,18 @@ package com.usesecuro.core.ui.month
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -36,10 +36,15 @@ internal class HidingHeaderState {
     var offsetPx by mutableFloatStateOf(0f)
         private set
 
+    /** Off, the header stays put and the content scrolls on its own (set by [HidingHeader]). */
+    var enabled by mutableStateOf(true)
+        internal set
+
     private val settle = Animatable(0f)
 
     /** Moves the header by [delta] pixels within its range and returns how much it took. */
     fun slideBy(delta: Float): Float {
+        if (!enabled) return 0f
         val before = offsetPx
         offsetPx = (offsetPx + delta).coerceIn(-heightPx, 0f)
         return offsetPx - before
@@ -47,7 +52,7 @@ internal class HidingHeaderState {
 
     /** Slides the header in or out in full, whichever end is nearer. */
     suspend fun settle() {
-        if (offsetPx == 0f || offsetPx == -heightPx) return
+        if (!enabled || offsetPx == 0f || offsetPx == -heightPx) return
         animateTo(if (offsetPx < -heightPx / 2) -heightPx else 0f)
     }
 
@@ -78,7 +83,8 @@ internal fun rememberHidingHeaderState(): HidingHeaderState = remember { HidingH
 /**
  * A [header] over [content] that slides up out of the way while the content is read down and comes
  * back as soon as it's scrolled up: the content gets the header's height back, and the header is a
- * short scroll away rather than a fixed band. Without [enabled] it's a plain column.
+ * short scroll away rather than a fixed band. Without [enabled] the header stays in place; [enabled]
+ * may change while the screen is open (the header slides back in), and the content keeps its state.
  */
 @Composable
 internal fun HidingHeader(
@@ -88,16 +94,15 @@ internal fun HidingHeader(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    if (!enabled) {
-        Column(modifier) {
-            header()
-            Box(Modifier.fillMaxWidth().weight(1f)) { content() }
-        }
-        return
-    }
+    // The same layout either way: switching it on and off never rebuilds the content (its scroll).
+    SideEffect { state.enabled = enabled }
+    LaunchedEffect(enabled) { if (!enabled) state.show() }
     Layout(
         contents = listOf(header, content),
-        modifier = modifier.clipToBounds().nestedScroll(state.connection),
+        modifier = modifier
+            // Clips only while the header is off its place, so a header in place draws as before.
+            .graphicsLayer { clip = state.offsetPx != 0f }
+            .nestedScroll(state.connection),
     ) { (headerMeasurables, contentMeasurables), constraints ->
         val loose = constraints.copy(minHeight = 0)
         val headerPlaceables = headerMeasurables.map { it.measure(loose.copy(maxHeight = Constraints.Infinity)) }
