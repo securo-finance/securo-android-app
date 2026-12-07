@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -19,13 +18,11 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -440,39 +437,6 @@ private fun LazyListScope.previewItems(
             onToggle = { actions.onToggleRow(index) },
             onPickCategory = { onPickCategory(index) },
         )
-    }
-}
-
-/** "Import N transactions" under the list, with progress while it runs. */
-@Composable
-private fun ImportBar(uiState: StatementImportUiState, onImport: () -> Unit) {
-    val dims = MaterialTheme.dims
-    Surface(tonalElevation = dims.layout.floatingNavBarTonalElevation) {
-        Column(
-            Modifier.fillMaxWidth().navigationBarsPadding()
-                .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
-        ) {
-            if (uiState.isImporting) LinearProgressIndicator(
-                Modifier.fillMaxWidth().padding(bottom = dims.spacing.s)
-            )
-            Button(
-                onClick = onImport,
-                enabled = uiState.canImport,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    if (uiState.isImporting) {
-                        stringResource(R.string.feature_imports_ui_importing)
-                    } else {
-                        pluralStringResource(
-                            R.plurals.feature_imports_ui_import,
-                            uiState.includedCount,
-                            uiState.includedCount
-                        )
-                    },
-                )
-            }
-        }
     }
 }
 
