@@ -3,10 +3,13 @@ package com.usesecuro.core.ui.transition
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import com.usesecuro.core.designsystem.component.isWideWindow
 import com.usesecuro.core.designsystem.theme.EffectsMotion
 import com.usesecuro.core.designsystem.theme.dims
@@ -122,6 +126,10 @@ fun containerTransformSource(key: String, enabled: Boolean = true): Modifier {
 /**
  * The modifier for the surface of a screen that grows out of the source sharing [key]: while it
  * grows, its corners go from the button's to square, so the button visibly becomes the screen.
+ *
+ * The sheet itself never fades: a half-transparent sheet over the list mixes the form's title and
+ * the list's rows into one unreadable frame. It grows solid, covering the row at once, and only
+ * what is on it fades in ([containerTransformContent]) once it has room, Material's "fade through".
  */
 @Composable
 fun containerTransformTarget(key: String): Modifier {
@@ -137,14 +145,40 @@ fun containerTransformTarget(key: String): Modifier {
         Modifier.sharedBounds(
             sharedContentState = rememberSharedContentState(key),
             animatedVisibilityScope = scope.screen,
-            enter = fadeIn(EffectsMotion.fade),
-            exit = fadeOut(EffectsMotion.fadeOut),
+            enter = EnterTransition.None,
+            exit = ExitTransition.None,
             boundsTransform = containerBounds,
             resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
             clipInOverlayDuringTransition = OverlayClip(shape),
         )
     }
 }
+
+/**
+ * The modifier for what sits on a growing screen's sheet (not the sheet): it shows only once the
+ * sheet has grown past the row, so the form is never seen squeezed into a row's height, and it goes
+ * first when the sheet shrinks back, so the row reappears clean.
+ */
+@Composable
+fun containerTransformContent(): Modifier {
+    val scope = LocalContainerTransformScope.current ?: return Modifier
+    val shown by scope.screen.transition.animateFloat(
+        transitionSpec = {
+            if (targetState == EnterExitState.Visible) {
+                tween(CONTENT_FADE_IN_MILLIS, delayMillis = CONTENT_FADE_IN_DELAY_MILLIS)
+            } else {
+                tween(CONTENT_FADE_OUT_MILLIS)
+            }
+        },
+        label = "containerContent",
+    ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
+    return Modifier.graphicsLayer { alpha = shown }
+}
+
+/** The content fades in over the second half of the growth and out at once on the way back. */
+private const val CONTENT_FADE_IN_DELAY_MILLIS = 120
+private const val CONTENT_FADE_IN_MILLIS = 200
+private const val CONTENT_FADE_OUT_MILLIS = 90
 
 // Material 3 standard motion scheme (androidx StandardMotionTokens).
 private const val SPATIAL_DAMPING = 0.9f
