@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">למחוק את השיחה?</string>
     <string name="feature_agents_ui_delete_body">\"%1$s\" תימחק כאן ובאתר.</string>
     <string name="feature_agents_ui_delete_confirm">מחיקה</string>
+    <string name="feature_agents_ui_chart">תרשים</string>
+    <string name="feature_agents_ui_chart_no_data">אין נתונים לתרשים</string>
 </resources>

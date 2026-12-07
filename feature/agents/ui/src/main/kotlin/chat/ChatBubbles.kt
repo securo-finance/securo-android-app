@@ -180,17 +180,25 @@ internal fun AgentMarkdown(text: String, modifier: Modifier = Modifier) {
                     Text(block.marker, style = typography.bodyLarge, modifier = Modifier.widthIn(min = dims.spacing.lPlus))
                     Text(inlineMarkdown(block.text, styles), style = typography.bodyLarge)
                 }
-                is MarkdownBlock.Code -> Surface(color = colors.surfaceContainerHigh, shape = MaterialTheme.shapes.medium) {
-                    Text(
-                        block.text,
-                        style = typography.bodyMedium.merge(TextStyle(fontFamily = FontFamily.Monospace)),
-                        modifier = Modifier.horizontalScroll(rememberScrollState()).padding(dims.spacing.m),
-                    )
-                }
+                is MarkdownBlock.Code -> CodeBlock(block.text)
+                is MarkdownBlock.Chart -> AgentChartBlock(block.json) { CodeBlock(it) }
+                MarkdownBlock.ChartPending -> ChartPlaceholder()
                 is MarkdownBlock.Table -> MarkdownTable(block, styles)
                 MarkdownBlock.Rule -> HorizontalDivider(Modifier.padding(vertical = dims.spacing.xs))
             }
         }
+    }
+}
+
+/** Code keeps its lines: it scrolls sideways instead of wrapping. */
+@Composable
+private fun CodeBlock(text: String) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium) {
+        Text(
+            text,
+            style = MaterialTheme.typography.bodyMedium.merge(TextStyle(fontFamily = FontFamily.Monospace)),
+            modifier = Modifier.horizontalScroll(rememberScrollState()).padding(MaterialTheme.dims.spacing.m),
+        )
     }
 }
 

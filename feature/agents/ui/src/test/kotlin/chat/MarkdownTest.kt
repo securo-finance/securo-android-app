@@ -55,6 +55,18 @@ class MarkdownTest {
     }
 
     @Test
+    fun aChartBlockIsAChartOnceClosedAndAPlaceholderWhileStreaming() {
+        val json = """{"type":"bar","data":[{"x":"Food","y":500}]}"""
+
+        assertEquals(
+            listOf(MarkdownBlock.Paragraph("Here:"), MarkdownBlock.Chart(json), MarkdownBlock.Paragraph("Done.")),
+            parseMarkdown("Here:\n```securo-chart\n$json\n```\nDone."),
+        )
+        assertEquals(listOf(MarkdownBlock.ChartPending), parseMarkdown("```securo-chart\n{\"type\":\"ba"))
+        assertEquals(listOf(MarkdownBlock.Code("{}")), parseMarkdown("```json\n{}\n```"))
+    }
+
+    @Test
     fun boldItalicCodeAndLinksLoseTheirMarks() {
         val text = inlineMarkdown("**Bold**, *italic*, _also_, `code` and [Securo](https://usesecuro.com)", styles)
 

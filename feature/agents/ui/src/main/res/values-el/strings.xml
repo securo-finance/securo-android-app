@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Διαγραφή συνομιλίας;</string>
     <string name="feature_agents_ui_delete_body">Η «%1$s» διαγράφεται εδώ και στο web.</string>
     <string name="feature_agents_ui_delete_confirm">Διαγραφή</string>
+    <string name="feature_agents_ui_chart">Γράφημα</string>
+    <string name="feature_agents_ui_chart_no_data">Δεν υπάρχουν δεδομένα για γράφημα</string>
 </resources>

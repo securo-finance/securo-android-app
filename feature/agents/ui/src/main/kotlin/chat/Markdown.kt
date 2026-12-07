@@ -22,6 +22,12 @@ internal sealed interface MarkdownBlock {
 
     data class Code(val text: String) : MarkdownBlock
 
+    /** A `securo-chart` block: its JSON, drawn as a chart (see [decodeAgentChart]). */
+    data class Chart(val json: String) : MarkdownBlock
+
+    /** A `securo-chart` block still streaming: a placeholder until it closes. */
+    data object ChartPending : MarkdownBlock
+
     data class Table(val header: List<String>, val rows: List<List<String>>) : MarkdownBlock
 
     data object Rule : MarkdownBlock
@@ -43,10 +49,16 @@ internal fun parseMarkdown(markdown: String): List<MarkdownBlock> {
         when {
             trimmed.startsWith(FENCE) -> {
                 flush()
+                val language = trimmed.removePrefix(FENCE).trim().lowercase()
                 val code = mutableListOf<String>()
                 i++
                 while (i < lines.size && !lines[i].trim().startsWith(FENCE)) code += lines[i++]
-                blocks += MarkdownBlock.Code(code.joinToString("\n").trimEnd())
+                val text = code.joinToString("\n").trimEnd()
+                blocks += when {
+                    language != CHART_LANGUAGE -> MarkdownBlock.Code(text)
+                    i < lines.size -> MarkdownBlock.Chart(text)
+                    else -> MarkdownBlock.ChartPending
+                }
             }
             trimmed.isEmpty() -> flush()
             RULE.matches(trimmed) -> {
@@ -161,6 +173,9 @@ private fun isEmphasisUnderscore(text: String, i: Int, open: Boolean): Boolean {
 internal data class InlineStyles(val code: SpanStyle, val link: SpanStyle)
 
 private const val FENCE = "```"
+
+/** The fence language the web draws as a chart. */
+private const val CHART_LANGUAGE = "securo-chart"
 private const val BULLET = "•"
 
 /** Spaces a nested list item is indented by, per level. */

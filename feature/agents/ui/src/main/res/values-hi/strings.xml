@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">बातचीत हटाएँ?</string>
     <string name="feature_agents_ui_delete_body">\"%1$s\" यहाँ और वेब पर हटा दी जाएगी।</string>
     <string name="feature_agents_ui_delete_confirm">हटाएँ</string>
+    <string name="feature_agents_ui_chart">चार्ट</string>
+    <string name="feature_agents_ui_chart_no_data">चार्ट बनाने के लिए कोई डेटा नहीं</string>
 </resources>

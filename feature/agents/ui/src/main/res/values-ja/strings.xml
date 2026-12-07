@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">会話を削除しますか？</string>
     <string name="feature_agents_ui_delete_body">「%1$s」はここと Web から削除されます。</string>
     <string name="feature_agents_ui_delete_confirm">削除</string>
+    <string name="feature_agents_ui_chart">グラフ</string>
+    <string name="feature_agents_ui_chart_no_data">グラフ化するデータがありません</string>
 </resources>
