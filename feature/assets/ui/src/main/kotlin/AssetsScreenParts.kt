@@ -136,7 +136,8 @@ internal fun SummaryCard(holdings: Holdings, modifier: Modifier = Modifier, fill
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            MoneyText(holdings.total, style = MaterialTheme.typography.headlineMedium)
+            // A price refresh, a sync or a trade saved elsewhere rolls the digits that moved.
+            MoneyText(holdings.total, style = MaterialTheme.typography.headlineMedium, rollOnChange = true)
             Text(
                 pluralStringResource(
                     R.plurals.feature_assets_ui_holdings_count,

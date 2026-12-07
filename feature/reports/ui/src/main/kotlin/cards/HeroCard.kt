@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,7 +43,11 @@ internal fun HeroCard(p: ReportPresentation, type: ReportType, title: Int = type
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            MoneyText(p.primaryValue, style = MaterialTheme.typography.headlineMedium)
+            // Another period rolls the digits that moved; another report is a different figure, so
+            // it starts fresh instead of rolling from the last report's value.
+            key(type) {
+                MoneyText(p.primaryValue, style = MaterialTheme.typography.headlineMedium, rollOnChange = true)
+            }
             FlowRow(
                 itemVerticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
