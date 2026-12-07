@@ -459,4 +459,5 @@
     <string name="feature_transactions_ui_date_yesterday">Tegnap</string>
     <string name="feature_transactions_ui_bulk_total">Összesen</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">Leválasztva: %1$s</string>
+    <string name="feature_transactions_ui_set_category">Kategória beállítása</string>
 </resources>

@@ -491,4 +491,5 @@
     <string name="feature_transactions_ui_date_yesterday">Včera</string>
     <string name="feature_transactions_ui_bulk_total">Celkem</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">Odpojeno od %1$s</string>
+    <string name="feature_transactions_ui_set_category">Nastavit kategorii</string>
 </resources>

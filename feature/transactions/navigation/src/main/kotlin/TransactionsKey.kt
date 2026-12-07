@@ -60,3 +60,10 @@ data class ReimbursementsKey(val transactionId: String, val asReimbursement: Boo
  */
 @Serializable
 data object FlaggedTransactionsKey : NavKey
+
+/**
+ * Opens the search showing only transactions with no category yet, of every month on the device:
+ * Home's "Needs attention" counts them across every month, as Securo's dashboard does.
+ */
+@Serializable
+data object UncategorizedTransactionsKey : NavKey

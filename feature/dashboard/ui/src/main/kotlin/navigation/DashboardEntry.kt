@@ -14,6 +14,7 @@ import com.usesecuro.feature.transactions.navigation.FlaggedTransactionsKey
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKey
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
+import com.usesecuro.feature.transactions.navigation.UncategorizedTransactionsKey
 import com.usesecuro.feature.recurring.navigation.RecurringKey
 import kotlinx.datetime.LocalDate
 
@@ -38,6 +39,7 @@ internal fun EntryProviderScope<NavKey>.dashboardEntry(
                 onViewAllTransactions = { month -> navigate(TransactionsFilterKey(month.toString())) },
                 onViewAllUpcoming = { navigate(RecurringKey) },
                 onOpenFlagged = { navigate(FlaggedTransactionsKey) },
+                onOpenUncategorized = { navigate(UncategorizedTransactionsKey) },
                 onOpenConnections = { navigate(ConnectionsKey) },
                 onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
                 onViewAllAccounts = { navigate(AccountsKey) },

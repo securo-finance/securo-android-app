@@ -56,6 +56,8 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.Sell
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -435,6 +437,8 @@ internal fun TransactionRow(
     selecting: Boolean = false,
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
+    /** When set, a trailing button gives the row a category in place (a list of uncategorized rows). */
+    onSetCategory: (() -> Unit)? = null,
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
@@ -494,6 +498,11 @@ internal fun TransactionRow(
                 Badges(transaction)
             }
             if (!stacked) RowAmount(transaction, Alignment.End)
+            onSetCategory?.let { onSet ->
+                IconButton(onClick = onSet) {
+                    Icon(Icons.Rounded.Sell, contentDescription = stringResource(R.string.feature_transactions_ui_set_category))
+                }
+            }
         }
         SyncNote(transaction, onDiscard)
         HorizontalDivider(

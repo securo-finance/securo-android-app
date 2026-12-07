@@ -459,4 +459,5 @@
     <string name="feature_transactions_ui_date_yesterday">Χθες</string>
     <string name="feature_transactions_ui_bulk_total">Σύνολο</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">Αποσυνδέθηκε από %1$s</string>
+    <string name="feature_transactions_ui_set_category">Ορισμός κατηγορίας</string>
 </resources>

@@ -17,9 +17,11 @@ import com.usesecuro.feature.transactions.ui.loan.LoanPaymentRoute
 import com.usesecuro.feature.transactions.ui.reimbursements.ReimbursementsRoute
 import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
 import com.usesecuro.feature.transactions.navigation.TransactionsKey
+import com.usesecuro.feature.transactions.navigation.UncategorizedTransactionsKey
 import com.usesecuro.feature.transactions.ui.TransactionFilters
 import com.usesecuro.feature.transactions.ui.TransactionsRoute
 import com.usesecuro.feature.transactions.ui.editor.TransactionEditorRoute
+import com.usesecuro.feature.transactions.ui.search.SearchOnly
 import com.usesecuro.feature.transactions.ui.search.TransactionSearchRoute
 import kotlinx.datetime.LocalDate
 
@@ -65,7 +67,15 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
             onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
             onBack = back,
             onCreateRule = createRule,
-            flaggedOnly = true,
+            openOnly = SearchOnly.FLAGGED,
+        )
+    }
+    entry<UncategorizedTransactionsKey> {
+        TransactionSearchRoute(
+            onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
+            onBack = back,
+            onCreateRule = createRule,
+            openOnly = SearchOnly.UNCATEGORIZED,
         )
     }
     // A new transaction's form grows out of the "add" button that opened it, and a saved

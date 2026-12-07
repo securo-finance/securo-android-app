@@ -4,6 +4,9 @@ package com.usesecuro.feature.transactions.ui.search
 
 import com.usesecuro.feature.groups.testing.FakeGroupsRepository
 import com.usesecuro.core.model.CurrencyCode
+import com.usesecuro.core.model.Money
+import com.usesecuro.feature.transactions.repositoryapi.CategoryLine
+import java.math.BigDecimal
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.core.testing.files.FakeDocumentFiles
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsError
@@ -87,15 +90,38 @@ class TransactionSearchViewModelTest {
         transactions.transactions.value = transactions.transactions.value.map { if (it.id == "1" || it.id == "3") it.copy(isFlagged = true) else it }
         val viewModel = viewModel()
 
-        viewModel.openFlaggedOnly(true)
+        viewModel.openOnly(SearchOnly.FLAGGED)
         advanceUntilIdle()
         assertEquals(listOf("1", "3"), viewModel.results.value!!.transactions.map { it.id })
 
-        viewModel.setFlaggedOnly(false)
+        viewModel.clearOnly()
         // Opening again (a rotation) doesn't bring the filter back.
-        viewModel.openFlaggedOnly(true)
+        viewModel.openOnly(SearchOnly.FLAGGED)
         advanceUntilIdle()
         assertEquals(3, viewModel.results.value!!.transactions.size)
+    }
+
+    @Test
+    fun openedForNoCategoryListsEveryMonthsUncategorizedButNotSplitsIgnoredOrTransfers() = runTest {
+        transactions.transactions.value = listOf(
+            transaction(id = "this-month", categoryId = null, categoryName = null, date = LocalDate(2026, 12, 3)),
+            transaction(id = "last-year", categoryId = null, categoryName = null, date = LocalDate(2025, 4, 9)),
+            transaction(id = "food", date = LocalDate(2026, 12, 4)),
+            transaction(id = "ignored", categoryId = null, categoryName = null, isIgnored = true),
+            transaction(id = "split", categoryId = null, categoryName = null).copy(
+                categoryLines = listOf(CategoryLine("food", "Food", Money(BigDecimal("10.00"), CurrencyCode("BRL")))),
+            ),
+        )
+        val viewModel = viewModel()
+
+        viewModel.openOnly(SearchOnly.UNCATEGORIZED)
+        advanceUntilIdle()
+        assertEquals(listOf("this-month", "last-year"), viewModel.results.value!!.transactions.map { it.id })
+
+        // Given a category in place, a row leaves the list: it drains as the person works through it.
+        viewModel.setCategory("this-month", "food")
+        advanceUntilIdle()
+        assertEquals(listOf("last-year"), viewModel.results.value!!.transactions.map { it.id })
     }
 
     @Test

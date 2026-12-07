@@ -58,6 +58,8 @@ internal class HomeShortcutActions(
     val onViewAllUpcoming: () -> Unit = {},
     /** Flagged transactions, from "Needs attention". */
     val onOpenFlagged: () -> Unit = {},
+    /** Every transaction with no category yet, from "Needs attention". */
+    val onOpenUncategorized: () -> Unit = {},
     /** Bank connections, from a broken one in "Needs attention". */
     val onOpenConnections: () -> Unit = {},
     /** An account by id, from a credit card on Home. */
