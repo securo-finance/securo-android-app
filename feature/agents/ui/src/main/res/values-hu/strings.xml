@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Egyéb</string>
     <string name="feature_agents_ui_proposal_type_income">Bevétel</string>
     <string name="feature_agents_ui_proposal_type_expense">Kiadás</string>
+    <string name="feature_agents_ui_attach">Fotó vagy PDF csatolása</string>
+    <string name="feature_agents_ui_attach_camera">Fotó készítése</string>
+    <string name="feature_agents_ui_attach_gallery">Választás a galériából</string>
+    <string name="feature_agents_ui_attach_pdf">PDF kiválasztása</string>
+    <string name="feature_agents_ui_attach_list">Csatolt fájlok</string>
+    <string name="feature_agents_ui_attach_remove">%1$s eltávolítása</string>
+    <string name="feature_agents_ui_attach_error_type">Csak fotók (PNG, JPEG, WebP) és PDF-ek csatolhatók.</string>
+    <string name="feature_agents_ui_attach_error_count">Egyszerre legfeljebb 3 fájlt csatolj.</string>
+    <string name="feature_agents_ui_attach_error_size">A fájlok túl nagyok. Összesen maradj 10 MB alatt.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Az egyik fájlt nem sikerült beolvasni.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Ezen a telefonon nincs kameraalkalmazás.</string>
 </resources>

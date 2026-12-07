@@ -282,6 +282,10 @@ data class ComponentSizes(
     val iconGridCell: Dp = 56.dp,
     val attachmentCardHeight: Dp = 168.dp,
     val attachmentAddTileHeight: Dp = 120.dp,
+    /** A photo attached to a chat message, in the field and in its bubble. */
+    val chatPhoto: Dp = 72.dp,
+    /** Widest a file's name runs on a chat file chip before it is shortened in the middle. */
+    val chatFileNameWidth: Dp = 160.dp,
     val priorityFieldWidth: Dp = 112.dp,
     val splitPartWidth: Dp = 140.dp,
     val segmentedFieldWidth: Dp = 144.dp,

@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Jiné</string>
     <string name="feature_agents_ui_proposal_type_income">Příjem</string>
     <string name="feature_agents_ui_proposal_type_expense">Výdaj</string>
+    <string name="feature_agents_ui_attach">Připojit fotku nebo PDF</string>
+    <string name="feature_agents_ui_attach_camera">Vyfotit</string>
+    <string name="feature_agents_ui_attach_gallery">Vybrat z galerie</string>
+    <string name="feature_agents_ui_attach_pdf">Vybrat PDF</string>
+    <string name="feature_agents_ui_attach_list">Připojené soubory</string>
+    <string name="feature_agents_ui_attach_remove">Odebrat %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Připojit lze jen fotky (PNG, JPEG, WebP) a PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Připojte najednou nejvýše 3 soubory.</string>
+    <string name="feature_agents_ui_attach_error_size">Soubory jsou příliš velké. Celkem musí být pod 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Jeden ze souborů se nepodařilo přečíst.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">V tomto telefonu není žádná aplikace fotoaparátu.</string>
 </resources>

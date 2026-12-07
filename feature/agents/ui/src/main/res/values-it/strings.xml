@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Altro</string>
     <string name="feature_agents_ui_proposal_type_income">Entrata</string>
     <string name="feature_agents_ui_proposal_type_expense">Spesa</string>
+    <string name="feature_agents_ui_attach">Allega foto o PDF</string>
+    <string name="feature_agents_ui_attach_camera">Scatta una foto</string>
+    <string name="feature_agents_ui_attach_gallery">Scegli dalla galleria</string>
+    <string name="feature_agents_ui_attach_pdf">Scegli un PDF</string>
+    <string name="feature_agents_ui_attach_list">File allegati</string>
+    <string name="feature_agents_ui_attach_remove">Rimuovi %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Si possono allegare solo foto (PNG, JPEG, WebP) e PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Allega fino a 3 file alla volta.</string>
+    <string name="feature_agents_ui_attach_error_size">I file sono troppo grandi. Resta sotto i 10 MB in totale.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Impossibile leggere uno dei file.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Su questo telefono non c\'è nessuna app fotocamera.</string>
 </resources>

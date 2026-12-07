@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Інше</string>
     <string name="feature_agents_ui_proposal_type_income">Надходження</string>
     <string name="feature_agents_ui_proposal_type_expense">Витрата</string>
+    <string name="feature_agents_ui_attach">Прикріпити фото або PDF</string>
+    <string name="feature_agents_ui_attach_camera">Зробити фото</string>
+    <string name="feature_agents_ui_attach_gallery">Вибрати з галереї</string>
+    <string name="feature_agents_ui_attach_pdf">Вибрати PDF</string>
+    <string name="feature_agents_ui_attach_list">Прикріплені файли</string>
+    <string name="feature_agents_ui_attach_remove">Прибрати %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Можна прикріплювати лише фото (PNG, JPEG, WebP) і PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Прикріплюйте не більше 3 файлів за раз.</string>
+    <string name="feature_agents_ui_attach_error_size">Файли завеликі. Загальний розмір має бути менше 10 МБ.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Не вдалося прочитати один із файлів.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">На цьому телефоні немає застосунку камери.</string>
 </resources>

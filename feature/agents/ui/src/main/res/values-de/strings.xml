@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Sonstiges</string>
     <string name="feature_agents_ui_proposal_type_income">Einnahme</string>
     <string name="feature_agents_ui_proposal_type_expense">Ausgabe</string>
+    <string name="feature_agents_ui_attach">Foto oder PDF anhängen</string>
+    <string name="feature_agents_ui_attach_camera">Foto aufnehmen</string>
+    <string name="feature_agents_ui_attach_gallery">Aus der Galerie wählen</string>
+    <string name="feature_agents_ui_attach_pdf">PDF auswählen</string>
+    <string name="feature_agents_ui_attach_list">Angehängte Dateien</string>
+    <string name="feature_agents_ui_attach_remove">%1$s entfernen</string>
+    <string name="feature_agents_ui_attach_error_type">Nur Fotos (PNG, JPEG, WebP) und PDFs können angehängt werden.</string>
+    <string name="feature_agents_ui_attach_error_count">Hänge bis zu 3 Dateien auf einmal an.</string>
+    <string name="feature_agents_ui_attach_error_size">Die Dateien sind zu groß. Bleib insgesamt unter 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Eine Datei konnte nicht gelesen werden.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Auf diesem Telefon ist keine Kamera-App verfügbar.</string>
 </resources>

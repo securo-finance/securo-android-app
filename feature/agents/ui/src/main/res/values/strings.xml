@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Other</string>
     <string name="feature_agents_ui_proposal_type_income">Income</string>
     <string name="feature_agents_ui_proposal_type_expense">Expense</string>
+    <string name="feature_agents_ui_attach">Attach a photo or PDF</string>
+    <string name="feature_agents_ui_attach_camera">Take a photo</string>
+    <string name="feature_agents_ui_attach_gallery">Choose from gallery</string>
+    <string name="feature_agents_ui_attach_pdf">Choose a PDF</string>
+    <string name="feature_agents_ui_attach_list">Attached files</string>
+    <string name="feature_agents_ui_attach_remove">Remove %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Only photos (PNG, JPEG, WebP) and PDFs can be attached.</string>
+    <string name="feature_agents_ui_attach_error_count">Attach up to 3 files at a time.</string>
+    <string name="feature_agents_ui_attach_error_size">The files are too large. Keep them under 10 MB together.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">A file could not be read.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">No camera app is available on this phone.</string>
 </resources>

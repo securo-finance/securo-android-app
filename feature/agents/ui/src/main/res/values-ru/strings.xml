@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Другое</string>
     <string name="feature_agents_ui_proposal_type_income">Приход</string>
     <string name="feature_agents_ui_proposal_type_expense">Расход</string>
+    <string name="feature_agents_ui_attach">Прикрепить фото или PDF</string>
+    <string name="feature_agents_ui_attach_camera">Сделать фото</string>
+    <string name="feature_agents_ui_attach_gallery">Выбрать из галереи</string>
+    <string name="feature_agents_ui_attach_pdf">Выбрать PDF</string>
+    <string name="feature_agents_ui_attach_list">Прикреплённые файлы</string>
+    <string name="feature_agents_ui_attach_remove">Убрать %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Можно прикреплять только фото (PNG, JPEG, WebP) и PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Прикрепляйте не больше 3 файлов за раз.</string>
+    <string name="feature_agents_ui_attach_error_size">Файлы слишком большие. Общий размер должен быть меньше 10 МБ.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Не удалось прочитать один из файлов.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">На этом телефоне нет приложения камеры.</string>
 </resources>

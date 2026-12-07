@@ -10,7 +10,11 @@ import com.usesecuro.feature.agents.repositoryapi.AgentsResult
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
+import com.usesecuro.feature.agents.ui.chat.attach.ChatFiles
+import com.usesecuro.feature.agents.ui.chat.attach.PreparedFile
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -23,6 +27,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.UUID
 
 /**
  * One conversation with the workspace's default agent. Opening one reads it from the server and,
@@ -33,6 +38,7 @@ import kotlinx.coroutines.launch
 internal class AgentChatViewModel @AssistedInject constructor(
     @Assisted private val openedConversationId: String?,
     private val repository: AgentsRepository,
+    private val chatFiles: ChatFiles,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -46,6 +52,10 @@ internal class AgentChatViewModel @AssistedInject constructor(
     private var runId: String? = null
     private var stream: Job? = null
     private var localIds = 0
+
+    /** The bytes of the files in the field, by id; the state holds only what is shown. */
+    private val outgoing = LinkedHashMap<String, OutgoingAttachment>()
+    private var attaching: Job? = null
 
     init {
         load()
@@ -66,7 +76,60 @@ internal class AgentChatViewModel @AssistedInject constructor(
             AgentChatAction.NewConversation -> newConversation()
             AgentChatAction.DismissError -> _uiState.update { it.copy(error = null, errorMessage = null, errorFromApply = false) }
             is AgentChatAction.ApplyProposal -> apply(action.proposal)
+            is AgentChatAction.Attach -> attach(action.uris)
+            is AgentChatAction.Detach -> detach(action.id)
+            is AgentChatAction.ReportAttachProblem -> _uiState.update { it.copy(attachProblem = action.problem) }
+            AgentChatAction.DismissAttachProblem -> _uiState.update { it.copy(attachProblem = null) }
         }
+    }
+
+    /** Where the camera app writes a photo for the next message; `null` when it can't be made. */
+    suspend fun cameraTarget(): String? = chatFiles.cameraTarget()
+
+    /**
+     * Reads the picked files in order, each shrunk and checked against the server's limits (three
+     * files, 10 MB together), so a refusal comes now, by the file, not after Send.
+     */
+    private fun attach(uris: List<String>) {
+        if (uris.isEmpty()) return
+        val room = OutgoingAttachment.MAX_FILES - _uiState.value.files.size - _uiState.value.preparing
+        val taken = uris.take(room.coerceAtLeast(0))
+        if (taken.size < uris.size) _uiState.update { it.copy(attachProblem = AttachProblem.COUNT) }
+        if (taken.isEmpty()) return
+        _uiState.update { it.copy(preparing = it.preparing + taken.size) }
+        val previous = attaching
+        attaching = viewModelScope.launch {
+            previous?.join()
+            taken.forEach { uri ->
+                val prepared = chatFiles.prepare(uri)
+                _uiState.update { it.copy(preparing = it.preparing - 1) }
+                when (prepared) {
+                    is PreparedFile.Refused -> _uiState.update { it.copy(attachProblem = prepared.problem) }
+                    is PreparedFile.Ready -> add(prepared)
+                }
+            }
+        }
+    }
+
+    private fun add(file: PreparedFile.Ready) {
+        val total = outgoing.values.sumOf { it.bytes.size.toLong() } + file.bytes.size
+        if (total > OutgoingAttachment.MAX_TOTAL_BYTES) {
+            _uiState.update { it.copy(attachProblem = AttachProblem.SIZE) }
+            return
+        }
+        val attachment = OutgoingAttachment(UUID.randomUUID().toString(), file.name, file.mediaType, file.bytes)
+        outgoing[attachment.id] = attachment
+        _uiState.update { state ->
+            state.copy(
+                files = state.files + attachment.meta,
+                thumbnails = file.thumbnail?.let { state.thumbnails + (attachment.id to it) } ?: state.thumbnails,
+            )
+        }
+    }
+
+    private fun detach(id: String) {
+        outgoing.remove(id)
+        _uiState.update { state -> state.copy(files = state.files.filterNot { it.id == id }, thumbnails = state.thumbnails - id) }
     }
 
     private fun apply(proposal: AgentProposal) {
@@ -126,26 +189,34 @@ internal class AgentChatViewModel @AssistedInject constructor(
         val content = text.trim()
         val state = _uiState.value
         val agent = state.agent ?: return
-        if (content.isEmpty() || state.isWorking) return
-        val question = ChatMessage(id = "$LOCAL_ID_PREFIX${localIds++}", role = ChatRole.USER, text = content)
-        _uiState.update { it.copy(messages = it.messages + question, draft = "", answer = StreamingAnswer()) }
-        stream(repository.send(agent.id, content, state.conversationId), restoreDraftOnFailure = content)
+        val files = outgoing.values.toList()
+        if ((content.isEmpty() && files.isEmpty()) || state.isWorking || state.preparing > 0) return
+        val question = ChatMessage(
+            id = "$LOCAL_ID_PREFIX${localIds++}",
+            role = ChatRole.USER,
+            text = content,
+            attachments = files.map { it.meta },
+        )
+        outgoing.clear()
+        // The thumbnails stay: the bubble shows the photos it carried.
+        _uiState.update { it.copy(messages = it.messages + question, draft = "", files = emptyList(), answer = StreamingAnswer()) }
+        stream(repository.send(agent.id, content, state.conversationId, files), restoreOnFailure = Question(content, files))
     }
 
     private fun follow(run: String) {
         runId = run
         _uiState.update { it.copy(answer = StreamingAnswer()) }
-        stream(repository.follow(run), restoreDraftOnFailure = null)
+        stream(repository.follow(run), restoreOnFailure = null)
     }
 
-    private fun stream(events: Flow<ChatEvent>, restoreDraftOnFailure: String?) {
+    private fun stream(events: Flow<ChatEvent>, restoreOnFailure: Question?) {
         stream = viewModelScope.launch {
-            events.takeWhile { it !is ChatEvent.Done }.collect { event -> onEvent(event, restoreDraftOnFailure) }
+            events.takeWhile { it !is ChatEvent.Done }.collect { event -> onEvent(event, restoreOnFailure) }
             finishAnswer()
         }
     }
 
-    private fun onEvent(event: ChatEvent, question: String?) {
+    private fun onEvent(event: ChatEvent, question: Question?) {
         when (event) {
             is ChatEvent.ConversationStarted -> _uiState.update { it.copy(conversationId = event.conversationId) }
             is ChatEvent.RunStarted -> {
@@ -161,18 +232,21 @@ internal class AgentChatViewModel @AssistedInject constructor(
         }
     }
 
-    private fun onFailed(event: ChatEvent.Failed, question: String?) {
+    private fun onFailed(event: ChatEvent.Failed, question: Question?) {
         if (event.error == AgentsError.STOPPED) return
         val answered = _uiState.value.answer?.hasContent == true
+        // Refused before any answer (read-only, a limit, offline, a file the server won't read):
+        // the question and its files go back to the field, so nothing is lost and sending again is one tap.
+        val returned = question != null && !answered
+        val filesBack = returned && outgoing.isEmpty() && _uiState.value.files.isEmpty()
+        if (filesBack) question.files.forEach { outgoing[it.id] = it }
         _uiState.update { state ->
-            // Refused before any answer (read-only, a limit, offline): the question goes back to
-            // the field, so nothing typed is lost and sending again is one tap.
-            val returned = question != null && !answered
             state.copy(
                 error = event.error,
                 errorMessage = event.message,
                 messages = if (returned) state.messages.dropLast(1) else state.messages,
-                draft = if (returned && state.draft.isEmpty()) question else state.draft,
+                draft = if (returned && state.draft.isEmpty()) question.text else state.draft,
+                files = if (filesBack) question.files.map { it.meta } else state.files,
             )
         }
     }
@@ -209,12 +283,27 @@ internal class AgentChatViewModel @AssistedInject constructor(
 
     private fun newConversation() {
         if (_uiState.value.isWorking) return
-        _uiState.update { it.copy(conversationId = null, messages = emptyList(), draft = "", error = null, errorMessage = null) }
+        attaching?.cancel()
+        outgoing.clear()
+        _uiState.update {
+            it.copy(
+                conversationId = null,
+                messages = emptyList(),
+                draft = "",
+                files = emptyList(),
+                preparing = 0,
+                error = null,
+                errorMessage = null,
+            )
+        }
     }
 
     private fun updateAnswer(transform: (StreamingAnswer) -> StreamingAnswer) {
         _uiState.update { state -> state.copy(answer = transform(state.answer ?: StreamingAnswer())) }
     }
+
+    /** What was sent, to put back in the field if the server refuses it before answering. */
+    private class Question(val text: String, val files: List<OutgoingAttachment>)
 
     companion object {
         /** The server's own limit for one message (`SendMessageRequest.content`). */

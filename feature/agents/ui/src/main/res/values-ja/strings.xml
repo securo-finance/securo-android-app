@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">その他</string>
     <string name="feature_agents_ui_proposal_type_income">収入</string>
     <string name="feature_agents_ui_proposal_type_expense">支出</string>
+    <string name="feature_agents_ui_attach">写真または PDF を添付</string>
+    <string name="feature_agents_ui_attach_camera">写真を撮る</string>
+    <string name="feature_agents_ui_attach_gallery">ギャラリーから選ぶ</string>
+    <string name="feature_agents_ui_attach_pdf">PDF を選ぶ</string>
+    <string name="feature_agents_ui_attach_list">添付ファイル</string>
+    <string name="feature_agents_ui_attach_remove">%1$s を削除</string>
+    <string name="feature_agents_ui_attach_error_type">添付できるのは写真（PNG、JPEG、WebP）と PDF だけです。</string>
+    <string name="feature_agents_ui_attach_error_count">一度に添付できるのは 3 ファイルまでです。</string>
+    <string name="feature_agents_ui_attach_error_size">ファイルが大きすぎます。合計 10 MB 未満にしてください。</string>
+    <string name="feature_agents_ui_attach_error_unreadable">ファイルを読み取れませんでした。</string>
+    <string name="feature_agents_ui_attach_error_no_camera">この端末にはカメラアプリがありません。</string>
 </resources>

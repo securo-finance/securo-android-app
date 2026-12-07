@@ -2,6 +2,7 @@ package com.usesecuro.feature.agents.repository
 
 import com.usesecuro.feature.agents.data.remote.AgentsFetch
 import com.usesecuro.feature.agents.data.remote.AgentsRemoteDataSource
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentActivity
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
@@ -110,8 +111,12 @@ internal class OnlineAgentsRepository @Inject constructor(
     override suspend fun activeRun(conversationId: String): String? =
         (remote.conversationRun(conversationId) as? AgentsFetch.Success)?.value?.runId
 
-    override fun send(agentId: String, content: String, conversationId: String?): Flow<ChatEvent> =
-        remote.chat(agentId, content, conversationId)
+    override fun send(
+        agentId: String,
+        content: String,
+        conversationId: String?,
+        attachments: List<OutgoingAttachment>,
+    ): Flow<ChatEvent> = remote.chat(agentId, content, conversationId, attachments)
 
     override fun follow(runId: String): Flow<ChatEvent> = remote.follow(runId)
 

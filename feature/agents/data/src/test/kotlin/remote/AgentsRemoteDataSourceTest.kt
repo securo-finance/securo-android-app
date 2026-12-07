@@ -12,6 +12,7 @@ import com.usesecuro.feature.agents.repositoryapi.ProposalKind
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.ProposalSummary
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
@@ -110,6 +111,29 @@ class AgentsRemoteDataSourceTest {
         // The phone's own channel: the web-only "navigate" tool stays off.
         assertTrue(body, body.contains("\"channel\":\"android\""))
         assertTrue(body, body.contains("\"content\":\"How much?\""))
+    }
+
+    @Test
+    fun sendsAttachedFilesAsTheWebDoes() = runTest {
+        server.enqueue(MockResponse(body = "event: done\ndata: {}\n\n"))
+        val receipt = OutgoingAttachment("f1", "receipt.jpg", "image/jpeg", byteArrayOf(1, 2, 3))
+
+        dataSource.chat("agent-1", "", null, listOf(receipt)).toList()
+
+        val body = server.takeRequest().body!!.utf8()
+        // Securo's `ChatAttachment`: the app's id, the name, the type and the bytes in base64.
+        assertTrue(body, body.contains("""{"id":"f1","name":"receipt.jpg","media_type":"image/jpeg","data":"AQID"}"""))
+        assertTrue(body, body.contains("\"content\":\"\""))
+    }
+
+    @Test
+    fun aRefusedFileKeepsTheServersWords() = runTest {
+        server.enqueue(MockResponse(code = 422, body = """{"detail":"This PDF is password protected."}"""))
+        val pdf = OutgoingAttachment("f1", "statement.pdf", OutgoingAttachment.PDF_MEDIA_TYPE, byteArrayOf(1))
+
+        val events = dataSource.chat("agent-1", "What is this?", null, listOf(pdf)).toList()
+
+        assertEquals(listOf(ChatEvent.Failed(AgentsError.SERVER_ERROR, "This PDF is password protected.")), events)
     }
 
     @Test

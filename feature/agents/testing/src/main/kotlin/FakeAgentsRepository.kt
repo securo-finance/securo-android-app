@@ -1,5 +1,6 @@
 package com.usesecuro.feature.agents.testing
 
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentActivity
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
@@ -30,6 +31,8 @@ class FakeAgentsRepository(
     var followed: List<ChatEvent> = emptyList()
 
     val sent = mutableListOf<Pair<String, String?>>()
+    /** The files sent with each message, by name. */
+    val sentFiles = mutableListOf<List<String>>()
     val stopped = mutableListOf<String>()
     val read = mutableListOf<String>()
     val deleted = mutableListOf<String>()
@@ -52,8 +55,14 @@ class FakeAgentsRepository(
 
     override suspend fun activeRun(conversationId: String): String? = runningByConversation[conversationId]
 
-    override fun send(agentId: String, content: String, conversationId: String?): Flow<ChatEvent> {
+    override fun send(
+        agentId: String,
+        content: String,
+        conversationId: String?,
+        attachments: List<OutgoingAttachment>,
+    ): Flow<ChatEvent> {
         sent += content to conversationId
+        sentFiles += attachments.map { it.name }
         return answer.asFlow()
     }
 

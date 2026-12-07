@@ -76,6 +76,17 @@ data class MessageDto(
     @SerialName("tool_calls") val toolCalls: List<ToolCallDto>? = null,
     /** On a `tool` row: what the tool gave (`{tool_call_id, name, data, ok}`). */
     @SerialName("tool_result") val toolResult: ToolResultDto? = null,
+    /** On a `user` row: the files sent with it (`{id?, name, kind, size}`); the files themselves aren't kept. */
+    val attachments: List<AttachmentMetaDto>? = null,
+)
+
+@Serializable
+data class AttachmentMetaDto(
+    val id: String? = null,
+    val name: String = "",
+    /** `image` or `pdf`. */
+    val kind: String = "image",
+    val size: Long = 0,
 )
 
 @Serializable
@@ -120,12 +131,23 @@ data class SendMessageDto(
     @SerialName("conversation_id") val conversationId: String? = null,
     /** Without a default on purpose: the app's JSON leaves defaults out, and the server's own is "web". */
     val channel: String,
+    /** Up to three files (Securo's `ChatAttachment`), read for this request and never stored. */
+    val attachments: List<ChatAttachmentDto> = emptyList(),
 ) {
     companion object {
         /** How the conversations started on the phone are marked on the server. */
         const val CHANNEL = "android"
     }
 }
+
+@Serializable
+data class ChatAttachmentDto(
+    val id: String,
+    val name: String,
+    @SerialName("media_type") val mediaType: String,
+    /** The file, base64 encoded. */
+    val data: String,
+)
 
 /** An error body's `detail` (string or object). */
 @Serializable

@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Inne</string>
     <string name="feature_agents_ui_proposal_type_income">Przychód</string>
     <string name="feature_agents_ui_proposal_type_expense">Wydatek</string>
+    <string name="feature_agents_ui_attach">Załącz zdjęcie lub PDF</string>
+    <string name="feature_agents_ui_attach_camera">Zrób zdjęcie</string>
+    <string name="feature_agents_ui_attach_gallery">Wybierz z galerii</string>
+    <string name="feature_agents_ui_attach_pdf">Wybierz PDF</string>
+    <string name="feature_agents_ui_attach_list">Załączone pliki</string>
+    <string name="feature_agents_ui_attach_remove">Usuń %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Można załączać tylko zdjęcia (PNG, JPEG, WebP) i pliki PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Załącz maksymalnie 3 pliki naraz.</string>
+    <string name="feature_agents_ui_attach_error_size">Pliki są za duże. Łącznie nie mogą przekraczać 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Nie udało się odczytać jednego z plików.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Na tym telefonie nie ma aplikacji aparatu.</string>
 </resources>

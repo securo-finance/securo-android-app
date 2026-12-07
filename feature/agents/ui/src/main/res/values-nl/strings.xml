@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Anders</string>
     <string name="feature_agents_ui_proposal_type_income">Inkomen</string>
     <string name="feature_agents_ui_proposal_type_expense">Kosten</string>
+    <string name="feature_agents_ui_attach">Foto of PDF bijvoegen</string>
+    <string name="feature_agents_ui_attach_camera">Foto maken</string>
+    <string name="feature_agents_ui_attach_gallery">Kiezen uit galerij</string>
+    <string name="feature_agents_ui_attach_pdf">Pdf kiezen</string>
+    <string name="feature_agents_ui_attach_list">Bijgevoegde bestanden</string>
+    <string name="feature_agents_ui_attach_remove">%1$s verwijderen</string>
+    <string name="feature_agents_ui_attach_error_type">Alleen foto\'s (PNG, JPEG, WebP) en pdf\'s kunnen worden bijgevoegd.</string>
+    <string name="feature_agents_ui_attach_error_count">Voeg maximaal 3 bestanden tegelijk toe.</string>
+    <string name="feature_agents_ui_attach_error_size">De bestanden zijn te groot. Blijf samen onder 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Een bestand kon niet worden gelezen.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Er is geen camera-app op deze telefoon.</string>
 </resources>

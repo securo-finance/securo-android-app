@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Autre</string>
     <string name="feature_agents_ui_proposal_type_income">Revenu</string>
     <string name="feature_agents_ui_proposal_type_expense">Dépense</string>
+    <string name="feature_agents_ui_attach">Joindre une photo ou un PDF</string>
+    <string name="feature_agents_ui_attach_camera">Prendre une photo</string>
+    <string name="feature_agents_ui_attach_gallery">Choisir dans la galerie</string>
+    <string name="feature_agents_ui_attach_pdf">Choisir un PDF</string>
+    <string name="feature_agents_ui_attach_list">Fichiers joints</string>
+    <string name="feature_agents_ui_attach_remove">Retirer %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Seuls les photos (PNG, JPEG, WebP) et les PDF peuvent être joints.</string>
+    <string name="feature_agents_ui_attach_error_count">Joignez jusqu\'à 3 fichiers à la fois.</string>
+    <string name="feature_agents_ui_attach_error_size">Les fichiers sont trop volumineux. Restez sous 10 Mo au total.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Un fichier n\'a pas pu être lu.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Aucune application d\'appareil photo n\'est disponible sur ce téléphone.</string>
 </resources>

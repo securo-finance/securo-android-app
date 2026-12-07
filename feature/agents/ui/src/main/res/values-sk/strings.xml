@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Iné</string>
     <string name="feature_agents_ui_proposal_type_income">Príjem</string>
     <string name="feature_agents_ui_proposal_type_expense">Výdavok</string>
+    <string name="feature_agents_ui_attach">Pripojiť fotku alebo PDF</string>
+    <string name="feature_agents_ui_attach_camera">Odfotiť</string>
+    <string name="feature_agents_ui_attach_gallery">Vybrať z galérie</string>
+    <string name="feature_agents_ui_attach_pdf">Vybrať PDF</string>
+    <string name="feature_agents_ui_attach_list">Pripojené súbory</string>
+    <string name="feature_agents_ui_attach_remove">Odstrániť %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Pripojiť sa dajú len fotky (PNG, JPEG, WebP) a PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Pripojte naraz najviac 3 súbory.</string>
+    <string name="feature_agents_ui_attach_error_size">Súbory sú príliš veľké. Spolu musia byť pod 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Jeden zo súborov sa nepodarilo prečítať.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">V tomto telefóne nie je žiadna aplikácia fotoaparátu.</string>
 </resources>
