@@ -253,4 +253,11 @@
     <string name="feature_settings_ui_organize_import_body">Bankszámlakivonatok: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Bankkapcsolatok</string>
     <string name="feature_settings_ui_organize_connections_body">Bankok, amelyek szinkronizálják a számlákat és tranzakciókat</string>
+    <string name="feature_settings_ui_page_account_body">Munkaterület, pénznem, szerver, kijelentkezés</string>
+    <string name="feature_settings_ui_page_organize_body">Kategóriák, kedvezményezettek, szabályok, importálás</string>
+    <string name="feature_settings_ui_page_appearance_body">Téma, színek, munkaterület színe</string>
+    <string name="feature_settings_ui_page_privacy_body">Összegek elrejtése, képernyőképek, logók</string>
+    <string name="feature_settings_ui_page_security_body">Ujjlenyomat, jelszó, kétlépcsős azonosítás</string>
+    <string name="feature_settings_ui_page_transactions_body">Adók és díjak, mellékletek</string>
+    <string name="feature_settings_ui_page_data_body">Offline másolat, biztonsági mentések, exportálás</string>
 </resources>

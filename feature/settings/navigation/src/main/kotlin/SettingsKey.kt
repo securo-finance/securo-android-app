@@ -30,3 +30,10 @@ data class BackupRestoreKey(val backupId: String? = null) : NavKey
 /** Account security: a change of login address an administrator asked for, and the access log. */
 @Serializable
 data object AccountSecurityKey : NavKey
+
+/**
+ * One group of Preferences on its own screen ([page] is the group's name: `ACCOUNT`, `APPEARANCE`,
+ * ...), so the first screen stays a short list of groups.
+ */
+@Serializable
+data class SettingsPageKey(val page: String) : NavKey

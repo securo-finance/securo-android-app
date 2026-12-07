@@ -269,4 +269,12 @@
     <string name="feature_settings_ui_organize_import_body">Bank statements: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Bank connections</string>
     <string name="feature_settings_ui_organize_connections_body">Banks that sync accounts and transactions</string>
+    <!-- Preferences' first screen: each group of settings opens its own screen; the line under its name says what's inside. -->
+    <string name="feature_settings_ui_page_account_body">Workspace, currency, server, sign out</string>
+    <string name="feature_settings_ui_page_organize_body">Categories, payees, rules, import</string>
+    <string name="feature_settings_ui_page_appearance_body">Theme, colors, workspace accent</string>
+    <string name="feature_settings_ui_page_privacy_body">Hide amounts, screenshots, logos</string>
+    <string name="feature_settings_ui_page_security_body">Fingerprint, password, two-step verification</string>
+    <string name="feature_settings_ui_page_transactions_body">Taxes &amp; Fees, attachments</string>
+    <string name="feature_settings_ui_page_data_body">Offline copy, backups, export</string>
 </resources>

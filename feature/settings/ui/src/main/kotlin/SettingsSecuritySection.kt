@@ -14,7 +14,6 @@ internal fun LazyListScope.securitySection(
     onOpenTwoFactor: () -> Unit,
     onOpenAccountSecurity: () -> Unit,
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_security) }
     item {
         SwitchRow(
             title = R.string.feature_settings_ui_fingerprint,

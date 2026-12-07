@@ -251,4 +251,11 @@
     <string name="feature_settings_ui_organize_import_body">银行对账单：CSV、OFX、QIF、CAMT</string>
     <string name="feature_settings_ui_organize_connections">银行连接</string>
     <string name="feature_settings_ui_organize_connections_body">同步账户和交易的银行</string>
+    <string name="feature_settings_ui_page_account_body">工作区、货币、服务器、退出登录</string>
+    <string name="feature_settings_ui_page_organize_body">类别、收款人、规则、导入</string>
+    <string name="feature_settings_ui_page_appearance_body">主题、颜色、工作区颜色</string>
+    <string name="feature_settings_ui_page_privacy_body">隐藏金额、截图、标志</string>
+    <string name="feature_settings_ui_page_security_body">指纹、密码、两步验证</string>
+    <string name="feature_settings_ui_page_transactions_body">税费、附件</string>
+    <string name="feature_settings_ui_page_data_body">离线副本、备份、导出</string>
 </resources>

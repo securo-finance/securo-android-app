@@ -253,4 +253,11 @@
     <string name="feature_settings_ui_organize_import_body">बैंक स्टेटमेंट: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">बैंक कनेक्शन</string>
     <string name="feature_settings_ui_organize_connections_body">खाते और लेन-देन सिंक करने वाले बैंक</string>
+    <string name="feature_settings_ui_page_account_body">वर्कस्पेस, मुद्रा, सर्वर, साइन आउट</string>
+    <string name="feature_settings_ui_page_organize_body">श्रेणियाँ, प्राप्तकर्ता, नियम, इम्पोर्ट</string>
+    <string name="feature_settings_ui_page_appearance_body">थीम, रंग, वर्कस्पेस रंग</string>
+    <string name="feature_settings_ui_page_privacy_body">राशि छिपाएँ, स्क्रीनशॉट, लोगो</string>
+    <string name="feature_settings_ui_page_security_body">फ़िंगरप्रिंट, पासवर्ड, दो-चरणीय सत्यापन</string>
+    <string name="feature_settings_ui_page_transactions_body">कर और शुल्क, अटैचमेंट</string>
+    <string name="feature_settings_ui_page_data_body">ऑफ़लाइन कॉपी, बैकअप, एक्सपोर्ट</string>
 </resources>

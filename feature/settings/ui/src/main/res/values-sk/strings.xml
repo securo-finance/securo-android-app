@@ -257,4 +257,11 @@
     <string name="feature_settings_ui_organize_import_body">Bankové výpisy: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">Bankové pripojenia</string>
     <string name="feature_settings_ui_organize_connections_body">Banky, ktoré synchronizujú účty a transakcie</string>
+    <string name="feature_settings_ui_page_account_body">Pracovný priestor, mena, server, odhlásenie</string>
+    <string name="feature_settings_ui_page_organize_body">Kategórie, príjemcovia, pravidlá, import</string>
+    <string name="feature_settings_ui_page_appearance_body">Motív, farby, farba priestoru</string>
+    <string name="feature_settings_ui_page_privacy_body">Skrytie súm, snímky obrazovky, logá</string>
+    <string name="feature_settings_ui_page_security_body">Odtlačok prsta, heslo, dvojstupňové overenie</string>
+    <string name="feature_settings_ui_page_transactions_body">Dane a poplatky, prílohy</string>
+    <string name="feature_settings_ui_page_data_body">Offline kópia, zálohy, export</string>
 </resources>

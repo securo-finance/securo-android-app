@@ -263,4 +263,11 @@
     <string name="feature_settings_ui_organize_import_body">דפי חשבון: CSV, OFX, QIF, CAMT</string>
     <string name="feature_settings_ui_organize_connections">חיבורי בנק</string>
     <string name="feature_settings_ui_organize_connections_body">בנקים שמסנכרנים חשבונות ותנועות</string>
+    <string name="feature_settings_ui_page_account_body">סביבת עבודה, מטבע, שרת, התנתקות</string>
+    <string name="feature_settings_ui_page_organize_body">קטגוריות, מוטבים, כללים, ייבוא</string>
+    <string name="feature_settings_ui_page_appearance_body">ערכת נושא, צבעים, צבע סביבת העבודה</string>
+    <string name="feature_settings_ui_page_privacy_body">הסתרת סכומים, צילומי מסך, לוגואים</string>
+    <string name="feature_settings_ui_page_security_body">טביעת אצבע, סיסמה, אימות דו־שלבי</string>
+    <string name="feature_settings_ui_page_transactions_body">מסים ועמלות, קבצים מצורפים</string>
+    <string name="feature_settings_ui_page_data_body">עותק לא מקוון, גיבויים, ייצוא</string>
 </resources>

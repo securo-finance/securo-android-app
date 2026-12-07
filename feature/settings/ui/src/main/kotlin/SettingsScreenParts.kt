@@ -476,7 +476,6 @@ internal fun LazyListScope.appearanceSection(
     onAction: (SettingsAction) -> Unit,
     onOpenTheme: () -> Unit
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_appearance) }
     item {
         ActionRow(
             title = R.string.feature_settings_ui_theme,
@@ -512,7 +511,6 @@ internal fun LazyListScope.privacySection(
     onAllowScreenshots: () -> Unit,
     onOpenPrivacy: () -> Unit,
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_privacy) }
     item {
         SwitchRow(
             title = R.string.feature_settings_ui_hide_amounts,
@@ -564,7 +562,6 @@ internal fun LazyListScope.transactionsAndAttachmentsSections(
     onAction: (SettingsAction) -> Unit,
     onOpenAttachmentSize: () -> Unit,
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_transactions) }
     item {
         FeeCategoryLockRow(preferences.lockFeeCategory) {
             onAction(SettingsAction.SetLockFeeCategory(it))
