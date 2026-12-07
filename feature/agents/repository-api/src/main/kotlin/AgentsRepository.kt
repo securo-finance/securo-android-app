@@ -42,6 +42,12 @@ interface AgentsRepository {
     suspend fun markRead(conversationId: String): AgentsError?
 
     suspend fun deleteConversation(conversationId: String): AgentsError?
+
+    /** The [AgentProposal.key]s applied from this phone, so their cards show as done. */
+    fun appliedProposals(): Flow<Set<String>>
+
+    /** Makes the change the agent proposed, through the same endpoint the web uses, and refreshes the app's data. */
+    suspend fun applyProposal(proposal: AgentProposal): ProposalOutcome
 }
 
 /** The agent button's state: answers being worked on, and finished ones not seen yet. */
@@ -96,6 +102,8 @@ data class ChatMessage(
     val text: String,
     /** The tools the agent used for this answer, in order. */
     val tools: List<String> = emptyList(),
+    /** What the answer brought besides its text (proposals to apply), in order. */
+    val cards: List<AnswerCard> = emptyList(),
 )
 
 enum class ChatRole { USER, AGENT }
@@ -112,7 +120,8 @@ sealed interface ChatEvent {
 
     data class ToolCall(val name: String) : ChatEvent
 
-    data class ToolResult(val name: String, val ok: Boolean) : ChatEvent
+    /** A tool finished; [card] when its result shows in the chat (a proposal). */
+    data class ToolResult(val name: String, val ok: Boolean, val card: AnswerCard? = null) : ChatEvent
 
     /** The answer failed; [message] is the server's own text, already sanitized, when it has one. */
     data class Failed(val error: AgentsError, val message: String? = null) : ChatEvent

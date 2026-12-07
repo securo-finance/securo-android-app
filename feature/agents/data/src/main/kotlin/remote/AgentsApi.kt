@@ -74,6 +74,15 @@ data class MessageDto(
     val ordinal: Int = 0,
     val content: String? = null,
     @SerialName("tool_calls") val toolCalls: List<ToolCallDto>? = null,
+    /** On a `tool` row: what the tool gave (`{tool_call_id, name, data, ok}`). */
+    @SerialName("tool_result") val toolResult: ToolResultDto? = null,
+)
+
+@Serializable
+data class ToolResultDto(
+    val name: String = "",
+    val ok: Boolean = true,
+    val data: JsonElement? = null,
 )
 
 @Serializable

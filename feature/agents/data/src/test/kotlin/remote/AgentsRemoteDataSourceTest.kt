@@ -5,7 +5,12 @@ import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.SecuroTls
 import com.usesecuro.core.network.auth.SessionTokenProvider
 import com.usesecuro.core.testing.datastore.FakeServerConfigDataSource
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
+import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.ProposalKind
+import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
+import com.usesecuro.feature.agents.repositoryapi.ProposalSummary
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.toList
@@ -153,6 +158,69 @@ class AgentsRemoteDataSourceTest {
         assertEquals("tool:list_transactions", runs.single().activity)
         assertEquals("/api/agents/runs/active", server.takeRequest().url.encodedPath)
     }
+
+    @Test
+    fun aProposalInTheStreamIsACard() = runTest {
+        server.enqueue(
+            MockResponse(
+                body = "event: tool_result\ndata: {\"tool_name\":\"propose_create_goal\",\"tool_result\":{\"ok\":true," +
+                    "\"data\":{\"kind\":\"create_goal\",\"proposed\":{\"name\":\"Trip\",\"target_amount\":5000,\"currency\":\"BRL\"}}}}\n\n",
+            ),
+        )
+
+        val event = dataSource.follow("r1").toList().single() as ChatEvent.ToolResult
+
+        val card = event.card as AnswerCard.Proposal
+        assertEquals(ProposalKind.CREATE_GOAL, card.proposal.kind)
+    }
+
+    @Test
+    fun appliesAProposalWithTheWebsRequest() = runTest {
+        server.enqueue(MockResponse(body = """{"updated":2}"""))
+
+        val outcome = dataSource.apply(
+            proposal(
+                ProposalKind.CATEGORIZE,
+                """{"kind":"categorize","affected":[{"id":"t1"},{"id":"t2"}],"target_category":{"id":"c9","name":"Food"}}""",
+            ),
+        )
+
+        assertEquals(ProposalOutcome.Applied, outcome)
+        val request = server.takeRequest()
+        assertEquals("PATCH", request.method)
+        assertEquals("/api/transactions/bulk-categorize", request.url.encodedPath)
+        assertEquals("""{"transaction_ids":["t1","t2"],"category_id":"c9"}""", request.body!!.utf8())
+    }
+
+    @Test
+    fun aRefusedProposalKeepsTheServersWords() = runTest {
+        server.enqueue(MockResponse(code = 400, body = """{"detail":"Budget already exists for this month"}"""))
+
+        val outcome = dataSource.apply(
+            proposal(ProposalKind.DELETE_BUDGET, """{"kind":"delete_budget","target":{"id":"b1"}}"""),
+        )
+
+        assertEquals(ProposalOutcome.Failed(AgentsError.SERVER_ERROR, "Budget already exists for this month"), outcome)
+        assertEquals("DELETE", server.takeRequest().method)
+    }
+
+    @Test
+    fun archivingAssetsGoneElsewhereIsStale() = runTest {
+        server.enqueue(MockResponse(body = """{"updated_count":1,"missing_ids":["a2"]}"""))
+
+        val outcome = dataSource.apply(
+            proposal(ProposalKind.ARCHIVE_ASSETS, """{"kind":"archive_assets","asset_ids":["a1","a2"],"is_archived":true}"""),
+        )
+
+        assertEquals(ProposalOutcome.Stale(updated = 1, missing = 1), outcome)
+    }
+
+    private fun proposal(kind: ProposalKind, payload: String) = AgentProposal(
+        key = "k",
+        kind = kind,
+        summary = ProposalSummary.Named("?"),
+        payload = payload,
+    )
 
     private object SignedIn : SessionTokenProvider {
         override fun currentToken(): String = "jwt"

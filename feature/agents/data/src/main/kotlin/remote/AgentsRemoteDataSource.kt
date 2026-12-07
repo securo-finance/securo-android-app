@@ -9,8 +9,11 @@ import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.asServerMessage
 import com.usesecuro.core.network.toNetworkFailure
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
+import com.usesecuro.feature.agents.repositoryapi.ProposalKind
+import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -129,6 +132,60 @@ class AgentsRemoteDataSource @Inject constructor(
         }
     }.flowOn(ioDispatcher)
 
+    /**
+     * Applies a proposal ([AgentProposal.payload]) with the requests the web makes for it, in order;
+     * the first that fails stops the rest.
+     */
+    suspend fun apply(proposal: AgentProposal): ProposalOutcome = withContext(ioDispatcher) {
+        val data = try {
+            json.parseToJsonElement(proposal.payload) as? JsonObject
+        } catch (_: SerializationException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        } ?: return@withContext ProposalOutcome.Failed(AgentsError.SERVER_ERROR)
+        val calls = when (val plan = ProposalRequests.plan(proposal.kind, data)) {
+            is ProposalPlan.Calls -> plan.calls
+            is ProposalPlan.NameTaken, ProposalPlan.Invalid -> return@withContext ProposalOutcome.Failed(AgentsError.SERVER_ERROR)
+        }
+        val config = serverConfigDataSource.serverConfig.first()
+        val baseUrl = config?.baseUrl?.toHttpUrlOrNull() ?: return@withContext ProposalOutcome.Failed(AgentsError.OFFLINE)
+        val client = clientFactory.okHttpClient(authenticated = true, serverHost = baseUrl.host)
+        var lastBody = ""
+        for (call in calls) {
+            val url = baseUrl.resolve(call.path) ?: return@withContext ProposalOutcome.Failed(AgentsError.SERVER_ERROR)
+            val body = call.body?.let { json.encodeToString(JsonObject.serializer(), it).toRequestBody(JSON_MEDIA_TYPE) }
+            val request = Request.Builder().url(url).method(call.method, body).build()
+            try {
+                client.newCall(request).execute().use { response ->
+                    val text = response.body.string()
+                    if (!response.isSuccessful) {
+                        val message = stringDetail(text)?.asServerMessage()?.takeIf { it.isNotBlank() }
+                        return@withContext ProposalOutcome.Failed(statusError(response.code, text), message)
+                    }
+                    lastBody = text
+                }
+            } catch (exception: IOException) {
+                return@withContext ProposalOutcome.Failed(exception.toError())
+            }
+        }
+        if (proposal.kind == ProposalKind.ARCHIVE_ASSETS) archiveOutcome(data, lastBody) else ProposalOutcome.Applied
+    }
+
+    /** Assets gone since the proposal (archived or deleted elsewhere) make it stale: the rest was applied. */
+    private fun archiveOutcome(data: JsonObject, body: String): ProposalOutcome {
+        val result = try {
+            json.parseToJsonElement(body) as? JsonObject
+        } catch (_: SerializationException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        val missing = ProposalRequests.knownMissing(data) + (result?.let(ProposalRequests::knownMissing) ?: emptySet())
+        val updated = (result?.get("updated_count") as? JsonPrimitive)?.contentOrNull?.toIntOrNull() ?: 0
+        return if (missing.isEmpty()) ProposalOutcome.Applied else ProposalOutcome.Stale(updated, missing.size)
+    }
+
     /** One event of the run's stream, as the app understands it; `null` for kinds it doesn't show. */
     internal fun parse(event: ServerSentEvent): ChatEvent? {
         val data = try {
@@ -144,8 +201,9 @@ class AgentsRemoteDataSource @Inject constructor(
             "text_delta" -> data.text("text")?.let(ChatEvent::TextDelta)
             "tool_call" -> data.text("tool_name")?.let(ChatEvent::ToolCall)
             "tool_result" -> data.text("tool_name")?.let { name ->
-                val ok = (data["tool_result"] as? JsonObject)?.get("ok")?.jsonPrimitive?.booleanOrNull ?: true
-                ChatEvent.ToolResult(name, ok)
+                val result = data["tool_result"] as? JsonObject
+                val ok = result?.get("ok")?.jsonPrimitive?.booleanOrNull ?: true
+                ChatEvent.ToolResult(name, ok, AnswerCards.of(name, result?.get("data"), json))
             }
             "error" -> errorEvent(data)
             "done" -> ChatEvent.Done
@@ -171,6 +229,15 @@ class AgentsRemoteDataSource @Inject constructor(
         message
     } catch (_: IllegalArgumentException) {
         message
+    }
+
+    /** An error body's `detail` when it is a sentence (a validation error's list is not shown). */
+    private fun stringDetail(body: String): String? = try {
+        (json.parseToJsonElement(body) as? JsonObject)?.text("detail")
+    } catch (_: SerializationException) {
+        null
+    } catch (_: IllegalArgumentException) {
+        null
     }
 
     private fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull

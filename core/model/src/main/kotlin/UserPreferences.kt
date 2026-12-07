@@ -54,6 +54,11 @@ data class UserPreferences(
      * springs back), or the person swiped a row on their own. A device tip: kept across sign-outs.
      */
     val swipeHintShown: Boolean = false,
+    /**
+     * The agent's proposals applied from this phone (their keys, latest last), so their cards show as
+     * done when the conversation opens again. The user's own: cleared on sign-out.
+     */
+    val appliedAgentProposals: List<String> = emptyList(),
 )
 
 /**

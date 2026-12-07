@@ -2,6 +2,8 @@ package com.usesecuro.feature.agents.ui.chat
 
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
+import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
@@ -158,5 +160,72 @@ class AgentChatViewModelTest {
     fun theWorkingLineFollowsTheAgent() {
         val answer = StreamingAnswer()
         assertEquals(RunActivity.Thinking, answer.activity)
+    }
+
+    @Test
+    fun aProposalShowsUnderItsAnswerAndAppliesOnce() = runTest {
+        repository.answer = listOf(
+            ChatEvent.ToolCall("propose_create_budget"),
+            ChatEvent.ToolResult("propose_create_budget", ok = true, card = AnswerCard.Proposal(previewBudgetProposal)),
+            ChatEvent.ToolResult("list_budgets", ok = true),
+            ChatEvent.Done,
+        )
+        val viewModel = AgentChatViewModel(null, repository)
+        viewModel.onAction(AgentChatAction.Ask("A budget for restaurants"))
+
+        val answer = viewModel.uiState.value.messages.last()
+        assertEquals(listOf(AnswerCard.Proposal(previewBudgetProposal)), answer.cards)
+
+        viewModel.onAction(AgentChatAction.ApplyProposal(previewBudgetProposal))
+        viewModel.onAction(AgentChatAction.ApplyProposal(previewBudgetProposal))
+
+        assertEquals(listOf(previewBudgetProposal), repository.appliedProposals)
+        assertEquals(ProposalState.APPLIED, viewModel.uiState.value.proposals.stateOf(previewBudgetProposal.key))
+    }
+
+    @Test
+    fun aProposalAloneIsStillAnAnswer() = runTest {
+        // Cut before any text: the card stays, and the question isn't sent back to the field.
+        repository.answer = listOf(
+            ChatEvent.ToolResult("propose_categorize", ok = true, card = AnswerCard.Proposal(previewCategorizeProposal)),
+            ChatEvent.Failed(AgentsError.OFFLINE),
+        )
+        val viewModel = AgentChatViewModel(null, repository)
+        viewModel.onAction(AgentChatAction.Ask("Categorize Uber"))
+
+        val state = viewModel.uiState.value
+        assertEquals("", state.draft)
+        assertEquals(listOf(AnswerCard.Proposal(previewCategorizeProposal)), state.messages.last().cards)
+    }
+
+    @Test
+    fun aRefusedProposalSaysWhyAndCanBeTriedAgain() = runTest {
+        repository.applyOutcome = ProposalOutcome.Failed(AgentsError.SERVER_ERROR, "Budget already exists")
+        val viewModel = AgentChatViewModel(null, repository)
+
+        viewModel.onAction(AgentChatAction.ApplyProposal(previewBudgetProposal))
+
+        val state = viewModel.uiState.value
+        assertEquals("Budget already exists", state.errorMessage)
+        assertEquals(ProposalState.PENDING, state.proposals.stateOf(previewBudgetProposal.key))
+    }
+
+    @Test
+    fun anOutOfDateProposalIsMarkedStale() = runTest {
+        repository.applyOutcome = ProposalOutcome.Stale(updated = 1, missing = 1)
+        val viewModel = AgentChatViewModel(null, repository)
+
+        viewModel.onAction(AgentChatAction.ApplyProposal(previewBudgetProposal))
+
+        assertEquals(ProposalState.STALE, viewModel.uiState.value.proposals.stateOf(previewBudgetProposal.key))
+    }
+
+    @Test
+    fun proposalsAppliedBeforeShowApplied() = runTest {
+        repository.applied.value = setOf(previewBudgetProposal.key)
+
+        val viewModel = AgentChatViewModel(null, repository)
+
+        assertEquals(ProposalState.APPLIED, viewModel.uiState.value.proposals.stateOf(previewBudgetProposal.key))
     }
 }

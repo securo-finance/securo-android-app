@@ -2,6 +2,13 @@ package com.usesecuro.feature.agents.repository
 
 import com.usesecuro.feature.agents.data.remote.MessageDto
 import com.usesecuro.feature.agents.data.remote.ToolCallDto
+import com.usesecuro.feature.agents.data.remote.ToolResultDto
+import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.ProposalKind
+import com.usesecuro.feature.agents.repositoryapi.ProposalSummary
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
@@ -10,6 +17,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class AgentMappersTest {
+    private val json = Json { ignoreUnknownKeys = true }
 
     @Test
     fun oneAnswerIsEveryAgentRowBetweenTwoQuestions() {
@@ -28,7 +36,7 @@ class AgentMappersTest {
                 ChatMessage(id = "m2", role = ChatRole.AGENT, text = "You spent R$ 10.", tools = listOf("list_transactions")),
                 ChatMessage(id = "m5", role = ChatRole.USER, text = "Thanks"),
             ),
-            stored.toChatMessages(),
+            stored.toChatMessages(json),
         )
     }
 
@@ -42,8 +50,29 @@ class AgentMappersTest {
 
         assertEquals(
             listOf(ChatMessage(id = "a", role = ChatRole.AGENT, text = "First part\n\nSecond part")),
-            stored.toChatMessages(),
+            stored.toChatMessages(json),
         )
+    }
+
+    @Test
+    fun aProposalsResultIsACardOfItsAnswer() {
+        val data = json.parseToJsonElement(
+            """{"kind":"create_goal","proposed":{"name":"Trip","target_amount":"5000.00","currency":"BRL"}}""",
+        ).jsonObject
+        val stored = listOf(
+            MessageDto(id = "m1", role = "user", ordinal = 0, content = "A goal for my trip"),
+            MessageDto(id = "m2", role = "assistant", ordinal = 1, toolCalls = listOf(ToolCallDto("propose_create_goal"))),
+            MessageDto(id = "m3", role = "tool", ordinal = 2, toolResult = ToolResultDto("propose_create_goal", data = data)),
+            MessageDto(id = "m4", role = "tool", ordinal = 3, toolResult = ToolResultDto("list_goals", data = data.minus("kind").let(::JsonObject))),
+            MessageDto(id = "m5", role = "assistant", ordinal = 4, content = "Here it is."),
+        )
+
+        val answer = stored.toChatMessages(json).last()
+
+        val card = answer.cards.single() as AnswerCard.Proposal
+        assertEquals("Here it is.", answer.text)
+        assertEquals(ProposalKind.CREATE_GOAL, card.proposal.kind)
+        assertEquals("Trip", (card.proposal.summary as ProposalSummary.NewGoal).name)
     }
 
     @Test

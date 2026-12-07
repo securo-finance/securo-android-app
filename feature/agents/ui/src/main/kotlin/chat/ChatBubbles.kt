@@ -43,16 +43,23 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.feature.agents.repositoryapi.AgentProposal
+import com.usesecuro.feature.agents.repositoryapi.AnswerCard
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
 import com.usesecuro.feature.agents.ui.R
 
 @Composable
-internal fun MessageBubble(message: ChatMessage, modifier: Modifier = Modifier) {
+internal fun MessageBubble(
+    message: ChatMessage,
+    proposals: ProposalsUi,
+    onApply: (AgentProposal) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     when (message.role) {
         ChatRole.USER -> QuestionBubble(message.text, modifier)
-        ChatRole.AGENT -> Answer(message.text, message.tools, modifier)
+        ChatRole.AGENT -> Answer(message.text, message.tools, message.cards, proposals, onApply, modifier)
     }
 }
 
@@ -81,23 +88,38 @@ private fun QuestionBubble(text: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** The agent's answer: its text across the width, selectable, and the tools it looked at. */
+/** The agent's answer: its text across the width, selectable, the tools it looked at, and what it proposes. */
 @Composable
-private fun Answer(text: String, tools: List<String>, modifier: Modifier = Modifier) {
+private fun Answer(
+    text: String,
+    tools: List<String>,
+    cards: List<AnswerCard>,
+    proposals: ProposalsUi,
+    onApply: (AgentProposal) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val dims = MaterialTheme.dims
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
         if (tools.isNotEmpty()) ToolsUsed(tools)
         if (text.isNotBlank()) SelectionContainer { AgentMarkdown(text) }
+        cards.forEach { AnswerCardView(it, proposals, onApply) }
     }
 }
 
 /** The answer being written: what came so far, and a line saying what the agent is doing now. */
 @Composable
-internal fun StreamingBubble(answer: StreamingAnswer, modifier: Modifier = Modifier) {
+internal fun StreamingBubble(
+    answer: StreamingAnswer,
+    proposals: ProposalsUi,
+    onApply: (AgentProposal) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val dims = MaterialTheme.dims
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
         if (answer.tools.isNotEmpty()) ToolsUsed(answer.tools)
         if (answer.text.isNotBlank()) AgentMarkdown(answer.text)
+        // A proposal can be applied while the agent is still writing: it is ready once it shows.
+        answer.cards.forEach { AnswerCardView(it, proposals, onApply) }
         WorkingLine(answer.activity)
     }
 }

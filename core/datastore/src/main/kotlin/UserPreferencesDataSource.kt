@@ -42,6 +42,7 @@ internal data class StoredUserPreferences(
     val budgetAlertsMonth: String? = null,
     val budgetAlertKeys: List<String> = emptyList(),
     val swipeHintShown: Boolean = false,
+    val appliedAgentProposals: List<String> = emptyList(),
 )
 
 @Serializable
@@ -115,6 +116,7 @@ internal class EncryptedUserPreferencesDataSource @Inject constructor(
         budgetNotifications = budgetNotifications,
         budgetAlertsSent = BudgetAlertsSent(budgetAlertsMonth, budgetAlertKeys.toSet()),
         swipeHintShown = swipeHintShown,
+        appliedAgentProposals = appliedAgentProposals,
     )
 
     private fun UserPreferences.toStored() = StoredUserPreferences(
@@ -154,5 +156,6 @@ internal class EncryptedUserPreferencesDataSource @Inject constructor(
         budgetAlertsMonth = budgetAlertsSent.month,
         budgetAlertKeys = budgetAlertsSent.keys.sorted(),
         swipeHintShown = swipeHintShown,
+        appliedAgentProposals = appliedAgentProposals,
     )
 }
