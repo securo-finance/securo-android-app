@@ -2,18 +2,14 @@ package com.usesecuro.securoapp.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,16 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.material3.Text
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.designsystem.theme.SectionMotion
-import com.usesecuro.core.designsystem.theme.contentWidth
-import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.core.ui.form.checklessSegmentColors
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceModules
@@ -46,7 +37,7 @@ import com.usesecuro.securoapp.R
 /**
  * The panes of the Plan section, in the order of the weekly review: am I on budget, what is due,
  * how are my goals; then, in business workspaces, who owes what ([INVOICES]). Each segment is
- * named after what it opens: a "More" segment would hide a single destination behind a vague word.
+ * named after what it opens: a "More" tab would hide a single destination behind a vague word.
  * A pane shows while the workspace has any of its [modules].
  */
 internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>) {
@@ -67,7 +58,7 @@ internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>
 }
 
 /**
- * Plan's first screen: a switch over its panes instead of a list of links, so the weekly review
+ * Plan's first screen: tabs over its panes instead of a list of links, so the weekly review
  * (budgets, then what is due, then goals) is one tap per step and never a back-and-forth. Each pane
  * keeps its scroll position and month while another one is open.
  */
@@ -105,60 +96,33 @@ internal fun PlanSectionScreen(
 }
 
 /**
- * The panes as segments: all visible at once (no hidden tab to discover), under the title and
- * within thumb reach of the content. The filled segment marks the choice, so no check icon takes
- * room from the labels. Every label shares one size: when the longest one (a long translation, large
- * text) doesn't fit, all of them shrink together instead of one segment reading smaller.
+ * The panes as tabs, like Wealth's assets screen: two sections that both switch between views of
+ * the same subject now do it the same way, so what was learned in one works in the other. All panes
+ * stay visible at once (no hidden tab to discover), under the title and within thumb reach of the
+ * content; the indicator under the chosen one marks the choice. A long label wraps to a second line
+ * inside its tab rather than shrinking.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PlanSwitch(panes: List<PlanPane>, selected: PlanPane, onSelect: (PlanPane) -> Unit) {
-    val dims = MaterialTheme.dims
     val haptics = LocalHapticFeedback.current
-    val labels = panes.map { stringResource(it.label) }
-    val style = MaterialTheme.typography.labelLarge
-    val measurer = rememberTextMeasurer()
-    BoxWithConstraints(
-        Modifier
-            .fillMaxWidth()
-            .wrapContentWidth()
-            .contentWidth()
-            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
-    ) {
-        val room = with(LocalDensity.current) {
-            (maxWidth / panes.size - dims.spacing.m * 2).roundToPx()
-        }
-        val widest = labels.maxOf { measurer.measure(it, style, maxLines = 1).size.width }
-        val scale = (room.toFloat() / widest).coerceIn(MIN_LABEL_SCALE, 1f)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            panes.forEachIndexed { index, pane ->
-                SegmentedButton(
-                    selected = pane == selected,
-                    onClick = {
-                        if (pane != selected) {
-                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            onSelect(pane)
-                        }
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index, panes.size),
-                    colors = checklessSegmentColors(),
-                    icon = {},
-                ) {
-                    Text(
-                        labels[index],
-                        style = style,
-                        fontSize = style.fontSize * scale,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+    PrimaryTabRow(selectedTabIndex = panes.indexOf(selected).coerceAtLeast(0)) {
+        panes.forEach { pane ->
+            Tab(
+                selected = pane == selected,
+                // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                onClick = {
+                    if (pane != selected) {
+                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onSelect(pane)
+                    }
+                },
+                text = { Text(stringResource(pane.label), textAlign = TextAlign.Center) },
+            )
         }
     }
 }
-
-/** How far the segment labels may shrink together before the longest one ends in an ellipsis. */
-private const val MIN_LABEL_SCALE = 0.7f
 
 @Composable
 private fun DefaultPlanPane(pane: PlanPane, navigate: (NavKey) -> Unit) {
