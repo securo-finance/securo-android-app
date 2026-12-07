@@ -36,6 +36,8 @@ internal data class DashboardPresentation(
     val categories: List<CategoryShare>,
     val trend: List<MonthTotals>,
     val upcoming: List<UpcomingTransaction>,
+    /** What every recurring row still to come this month adds up to, not only the ones shown. */
+    val upcomingTotals: UpcomingTotals? = null,
     val uncategorizedCount: Int,
     val uncategorizedAmount: Money,
     val fetchedAtEpochMillis: Long,
@@ -112,6 +114,7 @@ internal fun DashboardSnapshot.toPresentation(today: LocalDate? = null): Dashboa
         categories = spendingByCategory.topWithOther(summary.expenses),
         trend = monthlyTrend,
         upcoming = upcoming.take(MAX_UPCOMING),
+        upcomingTotals = upcomingTotals(upcoming),
         uncategorizedCount = summary.uncategorizedCount,
         uncategorizedAmount = summary.uncategorizedAmount,
         fetchedAtEpochMillis = fetchedAtEpochMillis,
@@ -171,6 +174,26 @@ internal fun owedLine(balance: Money, pending: Money?): OwedLine? {
 }
 
 private val MIN_PENDING = BigDecimal("0.01")
+
+/**
+ * The month's fixed commitment: bills and income still to come. A side is `null` when it has no
+ * rows (the card shows only the other).
+ */
+@Immutable
+internal data class UpcomingTotals(val bills: Money?, val income: Money?)
+
+/**
+ * Sums every row in [upcoming], split into bills and income; `null` when there are none or when
+ * they are in more than one currency (an amount the server couldn't convert), so no wrong total
+ * is ever shown.
+ */
+internal fun upcomingTotals(upcoming: List<UpcomingTransaction>): UpcomingTotals? {
+    if (upcoming.isEmpty() || upcoming.map { it.amount.currency }.distinct().size > 1) return null
+    fun List<UpcomingTransaction>.total(): Money? =
+        if (isEmpty()) null else Money(sumOf { it.amount.amount }, first().amount.currency)
+    val (income, bills) = upcoming.partition { it.isIncome }
+    return UpcomingTotals(bills = bills.total(), income = income.total())
+}
 
 /** The next bills only: the rest is one tap away in Recurring. */
 private const val MAX_UPCOMING = 3

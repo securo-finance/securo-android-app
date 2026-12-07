@@ -364,6 +364,7 @@ internal fun UpcomingCard(p: DashboardPresentation, onViewAll: () -> Unit = {}) 
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
     DashboardCard(title = R.string.feature_dashboard_ui_upcoming, action = { ViewAllButton(onViewAll) }) {
+        p.upcomingTotals?.let { UpcomingTotalsRow(it) }
         p.upcoming.forEach { item ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,

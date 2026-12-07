@@ -19,6 +19,8 @@
     <string name="feature_dashboard_ui_trend_note">Ο τρέχων μήνας περιλαμβάνει και εκκρεμείς και μελλοντικές συναλλαγές.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Έσοδα και έξοδα ανά μήνα για τους τελευταίους 6 μήνες</string>
     <string name="feature_dashboard_ui_upcoming">Επερχόμενα αυτόν τον μήνα</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Λογαριασμοί πληρωμής</string>
+    <string name="feature_dashboard_ui_upcoming_income">Έσοδα</string>
     <string name="feature_dashboard_ui_cards_title">Πιστωτικές κάρτες</string>
     <string name="feature_dashboard_ui_cards_after_paying">Μένουν %1$s μετά την εξόφληση</string>
     <string name="feature_dashboard_ui_cards_overdue">Ληξιπρόθεσμο</string>

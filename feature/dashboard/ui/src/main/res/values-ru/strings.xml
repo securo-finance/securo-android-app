@@ -21,6 +21,8 @@
     <string name="feature_dashboard_ui_trend_note">Текущий месяц учитывает и ожидающие, и будущие операции.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Доходы и расходы по месяцам за последние 6 месяцев</string>
     <string name="feature_dashboard_ui_upcoming">Предстоит в этом месяце</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Счета</string>
+    <string name="feature_dashboard_ui_upcoming_income">Доход</string>
     <string name="feature_dashboard_ui_cards_title">Кредитные карты</string>
     <string name="feature_dashboard_ui_cards_after_paying">После оплаты останется %1$s</string>
     <string name="feature_dashboard_ui_cards_overdue">Просрочено</string>

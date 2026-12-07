@@ -19,6 +19,8 @@
     <string name="feature_dashboard_ui_trend_note">Der aktuelle Monat enthält auch ausstehende und zukünftige Buchungen.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Einnahmen und Ausgaben pro Monat der letzten 6 Monate</string>
     <string name="feature_dashboard_ui_upcoming">Demnächst in diesem Monat</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Rechnungen</string>
+    <string name="feature_dashboard_ui_upcoming_income">Einnahmen</string>
     <string name="feature_dashboard_ui_cards_title">Kreditkarten</string>
     <string name="feature_dashboard_ui_cards_after_paying">%1$s bleiben nach dem Bezahlen</string>
     <string name="feature_dashboard_ui_cards_overdue">Überfällig</string>

@@ -21,6 +21,8 @@
     <string name="feature_dashboard_ui_trend_note">Bieżący miesiąc obejmuje też transakcje oczekujące i przyszłe.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Przychody i wydatki w poszczególnych miesiącach z ostatnich 6 miesięcy</string>
     <string name="feature_dashboard_ui_upcoming">Nadchodzące w tym miesiącu</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Rachunki</string>
+    <string name="feature_dashboard_ui_upcoming_income">Przychody</string>
     <string name="feature_dashboard_ui_cards_title">Karty kredytowe</string>
     <string name="feature_dashboard_ui_cards_after_paying">Po spłacie zostanie %1$s</string>
     <string name="feature_dashboard_ui_cards_overdue">Po terminie</string>
