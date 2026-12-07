@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
+import androidx.compose.animation.Crossfade
 import com.usesecuro.core.designsystem.theme.CappedFontScale
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
@@ -42,6 +43,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.LoadingDialog
 import com.usesecuro.core.designsystem.component.ShimmerForm
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import com.usesecuro.feature.rules.navigation.RuleFromTransaction
@@ -319,7 +321,9 @@ internal fun TransactionEditorScreen(
             )
         },
     ) { padding ->
-        if (uiState.isLoading) {
+        // The placeholder dissolves into the form instead of being swapped for it in one frame.
+        Crossfade(targetState = uiState.isLoading, animationSpec = EffectsMotion.fade, label = "editorLoaded") { loading ->
+        if (loading) {
             ShimmerForm(Modifier.fillMaxSize().padding(padding))
         } else {
             Box(
@@ -349,6 +353,7 @@ internal fun TransactionEditorScreen(
                     accountCollections = accountCollections,
                 )
             }
+        }
         }
     }
 

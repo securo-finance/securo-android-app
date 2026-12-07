@@ -22,6 +22,7 @@ import com.usesecuro.feature.dashboard.repositoryapi.DashboardSummary
 import com.usesecuro.feature.dashboard.repositoryapi.MonthTotals
 import com.usesecuro.feature.dashboard.repositoryapi.UpcomingTransaction
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
+import com.usesecuro.feature.settings.testing.FakeSettingsRepository
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -53,6 +54,7 @@ class DashboardUiTest {
     private val transactions = FakeTransactionsRepository()
     private val connections = FakeConnectionsRepository()
     private val accounts = FakeAccountsRepository()
+    private val settings = FakeSettingsRepository()
 
     private fun viewModel() = DashboardViewModel(
         repository,
@@ -60,6 +62,7 @@ class DashboardUiTest {
         transactions,
         connections,
         accounts,
+        settings,
         UnconfinedTestDispatcher(),
         { LocalDate(2026, 9, 15) }) { september }
 
@@ -671,4 +674,37 @@ class DashboardUiTest {
         warningCount = 0,
         budgetCount = 1,
     )
+
+    @Test
+    fun aCardTurnedOffLeavesHomeAndComesBack() = runTest {
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+
+        viewModel.setCardShown(DashBoardItemsKeys.CARDS, shown = false)
+        advanceUntilIdle()
+        assertEquals(setOf(DashBoardItemsKeys.CARDS), viewModel.uiState.value.hiddenCards)
+        assertEquals(setOf("credit-cards"), settings.preferences.value.hiddenHomeCards)
+
+        viewModel.setCardShown(DashBoardItemsKeys.CARDS, shown = true)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.hiddenCards.isEmpty())
+    }
+
+    @Test
+    fun theSummaryCannotBeTurnedOff() = runTest {
+        val viewModel = viewModel()
+        viewModel.setCardShown(DashBoardItemsKeys.SUMMARY, shown = false)
+        advanceUntilIdle()
+        assertTrue(settings.preferences.value.hiddenHomeCards.isEmpty())
+    }
+
+    @Test
+    fun hiddenCardsLeaveTheListInTheSameOrder() {
+        val hidden = hiddenHomeCards(setOf("credit-cards", "shortcuts", "summary", "a-card-from-an-older-version"))
+        assertEquals(setOf(DashBoardItemsKeys.CARDS, DashBoardItemsKeys.SHORTCUTS), hidden)
+
+        val all = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
+        val shown = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true, hidden = hidden)
+        assertEquals(all - hidden, shown)
+    }
 }

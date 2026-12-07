@@ -14,6 +14,7 @@ import com.usesecuro.feature.accounts.testing.FakeAccountsRepository.Companion.u
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository
 import com.usesecuro.feature.connections.testing.FakeConnectionsRepository
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
+import com.usesecuro.feature.settings.testing.FakeSettingsRepository
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository
 import java.math.BigDecimal
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -111,6 +112,7 @@ class HomeCreditCardsTest {
             FakeTransactionsRepository(),
             FakeConnectionsRepository(),
             accounts,
+            FakeSettingsRepository(),
             UnconfinedTestDispatcher(),
             { today },
         ) { LocalDate(2026, 9, 1) }

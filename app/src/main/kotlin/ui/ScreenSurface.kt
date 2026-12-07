@@ -15,6 +15,7 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.ContainerTransformScope
 import com.usesecuro.core.ui.transition.LocalContainerTransformScope
+import com.usesecuro.core.ui.transition.containerTransformContent
 import com.usesecuro.core.ui.transition.containerTransformTarget
 
 /**
@@ -36,8 +37,9 @@ internal fun rememberScreenSurfaceDecorator(shared: SharedTransitionScope): NavE
                 CompositionLocalProvider(LocalContainerTransformScope provides scope) {
                     val growsFrom = entry.metadata[ContainerTransform.METADATA_KEY] as? String
                     val grows = if (growsFrom != null) containerTransformTarget(growsFrom) else Modifier
+                    val content = if (growsFrom != null) containerTransformContent() else Modifier
                     Box(grows.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                        entry.Content()
+                        Box(content.fillMaxSize()) { entry.Content() }
                     }
                 }
             },

@@ -59,6 +59,11 @@ data class UserPreferences(
      * done when the conversation opens again. The user's own: cleared on sign-out.
      */
     val appliedAgentProposals: List<String> = emptyList(),
+    /**
+     * Home's optional cards turned off in "Personalize Home", by their stable keys. The order stays
+     * the app's; only whether each shows is the person's. A device layout choice: kept across sign-outs.
+     */
+    val hiddenHomeCards: Set<String> = emptySet(),
 )
 
 /**

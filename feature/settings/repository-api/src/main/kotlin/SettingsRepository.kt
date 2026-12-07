@@ -130,6 +130,9 @@ interface SettingsRepository {
     /** The transaction list's one-time swipe hint ran, or a row was swiped: it doesn't run again. */
     suspend fun markSwipeHintShown()
 
+    /** Shows or hides one of Home's optional cards, by its stable key ("Personalize Home"). */
+    suspend fun setHomeCardShown(card: String, shown: Boolean)
+
     /** Host of the configured server, e.g. `securo.example.com`. */
     val serverHost: Flow<String?>
 
