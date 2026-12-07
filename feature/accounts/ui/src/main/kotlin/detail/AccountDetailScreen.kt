@@ -236,17 +236,9 @@ internal fun AccountDetailScreen(
 @Composable
 private fun CreditCardCard(card: CreditCardDetails) {
     DetailCard(title = stringResource(R.string.feature_accounts_ui_card_details)) {
-        val limit = card.creditLimit
-        val available = card.availableCredit
-        if (limit != null && available != null && limit.amount.signum() > 0) {
-            val used = (limit.amount - available.amount).toFloat() / limit.amount.toFloat()
-            LinearProgressIndicator(
-                progress = { used.coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-        Fact(R.string.feature_accounts_ui_credit_limit, limit)
-        Fact(R.string.feature_accounts_ui_available_credit, available)
+        utilizationOf(card.creditLimit, card.availableCredit)?.let { CreditUtilization(it) }
+        Fact(R.string.feature_accounts_ui_credit_limit, card.creditLimit)
+        Fact(R.string.feature_accounts_ui_available_credit, card.availableCredit)
         Fact(R.string.feature_accounts_ui_minimum_payment, card.minimumPayment)
         DateFact(R.string.feature_accounts_ui_next_close, card.nextCloseDate?.toJavaLocalDate())
         DateFact(R.string.feature_accounts_ui_next_due, card.nextDueDate?.toJavaLocalDate())

@@ -139,4 +139,5 @@
     <string name="feature_accounts_ui_never_synced">Nog niet gesynchroniseerd</string>
     <string name="feature_accounts_ui_reconnect">Opnieuw koppelen</string>
     <string name="feature_accounts_ui_reconnect_needed">Maak opnieuw verbinding om te blijven synchroniseren</string>
+    <string name="feature_accounts_ui_utilization">Gebruik</string>
 </resources>

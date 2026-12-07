@@ -145,4 +145,5 @@
     <string name="feature_accounts_ui_never_synced">עדיין לא סונכרן</string>
     <string name="feature_accounts_ui_reconnect">חיבור מחדש</string>
     <string name="feature_accounts_ui_reconnect_needed">יש להתחבר מחדש כדי להמשיך בסנכרון</string>
+    <string name="feature_accounts_ui_utilization">ניצול</string>
 </resources>
