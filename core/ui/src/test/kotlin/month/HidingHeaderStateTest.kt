@@ -40,4 +40,15 @@ class HidingHeaderStateTest {
         assertEquals(0f, taken.y, 0f)
         assertEquals(0f, state.offsetPx, 0f)
     }
+
+    @Test
+    fun aHeaderTurnedOffStaysPutAndTheListGetsTheWholeScroll() {
+        // While selecting or filtering, Transactions keeps its header in place.
+        val state = header(height = 120f).apply { enabled = false }
+
+        val taken = state.connection.onPreScroll(Offset(0f, -200f), NestedScrollSource.UserInput)
+
+        assertEquals(0f, taken.y, 0f)
+        assertEquals(0f, state.offsetPx, 0f)
+    }
 }
