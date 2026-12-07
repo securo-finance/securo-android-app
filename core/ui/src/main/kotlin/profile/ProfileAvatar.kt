@@ -45,6 +45,8 @@ data class ProfileAvatarState(
     val shownInRail: Boolean = false,
     /** The notifications bell beside the avatar; `null` when the server has no notifications (before 0.23). */
     val notificationBell: NotificationBellState? = null,
+    /** The agent button beside the bell; `null` when the server runs without agents. */
+    val agentButton: AgentButtonState? = null,
     val onClick: () -> Unit,
 )
 

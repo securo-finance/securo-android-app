@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Βοηθός</string>
+    <string name="feature_agents_ui_history">Συνομιλίες</string>
+    <string name="feature_agents_ui_new_conversation">Νέα συνομιλία</string>
+    <string name="feature_agents_ui_placeholder">Ρωτήστε για τα χρήματά σας</string>
+    <string name="feature_agents_ui_send">Αποστολή</string>
+    <string name="feature_agents_ui_stop">Διακοπή</string>
+    <string name="feature_agents_ui_thinking">Σκέφτεται…</string>
+    <string name="feature_agents_ui_writing">Γράφει…</string>
+    <string name="feature_agents_ui_using_tool">Χρησιμοποιεί %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Χρησιμοποίησε: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">Πώς μπορώ να βοηθήσω;</string>
+    <string name="feature_agents_ui_welcome_body">Ρωτήστε για τα έξοδα, τους προϋπολογισμούς και τους λογαριασμούς σας. Οι απαντήσεις χρησιμοποιούν τα δεδομένα αυτού του χώρου εργασίας.</string>
+    <string name="feature_agents_ui_suggestion_spending">Πόσα ξόδεψα αυτόν τον μήνα;</string>
+    <string name="feature_agents_ui_suggestion_expenses">Ποια είναι τα μεγαλύτερα έξοδά μου;</string>
+    <string name="feature_agents_ui_suggestion_budgets">Είμαι εντός των προϋπολογισμών μου;</string>
+    <string name="feature_agents_ui_error_offline">Είστε εκτός σύνδεσης. Συνδεθείτε για να μιλήσετε με τον βοηθό.</string>
+    <string name="feature_agents_ui_error_certificate">Αυτό το τηλέφωνο δεν εμπιστεύεται πλέον το πιστοποιητικό του διακομιστή.</string>
+    <string name="feature_agents_ui_error_server">Ο διακομιστής είχε πρόβλημα. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="feature_agents_ui_error_read_only">Μπορείτε μόνο να βλέπετε αυτόν τον χώρο εργασίας, οπότε δεν μπορείτε να ρωτήσετε τον βοηθό εδώ.</string>
+    <string name="feature_agents_ui_error_limited">Ο βοηθός έφτασε το όριό του προς το παρόν. Δοκιμάστε αργότερα.</string>
+    <string name="feature_agents_ui_no_agent_title">Δεν υπάρχει βοηθός ακόμα</string>
+    <string name="feature_agents_ui_no_agent">Ρυθμίστε έναν βοηθό στο Securo στο web για να του μιλάτε εδώ.</string>
+    <string name="feature_agents_ui_unavailable_title">Οι βοηθοί είναι ανενεργοί</string>
+    <string name="feature_agents_ui_unavailable">Αυτός ο διακομιστής δεν έχει ενεργοποιημένους βοηθούς.</string>
+    <string name="feature_agents_ui_retry">Δοκιμάστε ξανά</string>
+    <string name="feature_agents_ui_history_empty_title">Δεν υπάρχουν συνομιλίες ακόμα</string>
+    <string name="feature_agents_ui_history_empty">Οι συνομιλίες σας με τον βοηθό εμφανίζονται εδώ, και αυτές από το web.</string>
+    <string name="feature_agents_ui_untitled">Νέα συνομιλία</string>
+    <string name="feature_agents_ui_delete">Διαγραφή συνομιλίας</string>
+    <string name="feature_agents_ui_delete_title">Διαγραφή συνομιλίας;</string>
+    <string name="feature_agents_ui_delete_body">Η «%1$s» διαγράφεται εδώ και στο web.</string>
+    <string name="feature_agents_ui_delete_confirm">Διαγραφή</string>
+</resources>

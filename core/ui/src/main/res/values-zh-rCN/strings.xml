@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">到</string>
     <string name="core_ui_close">关闭</string>
     <string name="core_ui_show_months">显示月份</string>
+    <string name="core_ui_agent">智能助手</string>
+    <string name="core_ui_agent_working">智能助手，正在回答</string>
+    <string name="core_ui_agent_unread">智能助手，%1$d 条新回答</string>
 </resources>

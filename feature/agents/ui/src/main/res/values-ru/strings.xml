@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Агент</string>
+    <string name="feature_agents_ui_history">Беседы</string>
+    <string name="feature_agents_ui_new_conversation">Новая беседа</string>
+    <string name="feature_agents_ui_placeholder">Спросите о своих деньгах</string>
+    <string name="feature_agents_ui_send">Отправить</string>
+    <string name="feature_agents_ui_stop">Остановить</string>
+    <string name="feature_agents_ui_thinking">Думает…</string>
+    <string name="feature_agents_ui_writing">Пишет…</string>
+    <string name="feature_agents_ui_using_tool">Использует %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Использовано: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">Чем могу помочь?</string>
+    <string name="feature_agents_ui_welcome_body">Спрашивайте о расходах, бюджетах и счетах. Ответы используют данные этого рабочего пространства.</string>
+    <string name="feature_agents_ui_suggestion_spending">Сколько я потратил в этом месяце?</string>
+    <string name="feature_agents_ui_suggestion_expenses">Какие у меня самые большие расходы?</string>
+    <string name="feature_agents_ui_suggestion_budgets">Укладываюсь ли я в бюджеты?</string>
+    <string name="feature_agents_ui_error_offline">Нет подключения. Подключитесь, чтобы поговорить с агентом.</string>
+    <string name="feature_agents_ui_error_certificate">Этот телефон больше не доверяет сертификату сервера.</string>
+    <string name="feature_agents_ui_error_server">На сервере произошла ошибка. Попробуйте ещё раз через минуту.</string>
+    <string name="feature_agents_ui_error_read_only">Вы можете только просматривать это рабочее пространство, поэтому здесь нельзя спрашивать агента.</string>
+    <string name="feature_agents_ui_error_limited">Агент пока исчерпал свой лимит. Попробуйте позже.</string>
+    <string name="feature_agents_ui_no_agent_title">Агента пока нет</string>
+    <string name="feature_agents_ui_no_agent">Настройте агента в веб-версии Securo, чтобы общаться с ним здесь.</string>
+    <string name="feature_agents_ui_unavailable_title">Агенты выключены</string>
+    <string name="feature_agents_ui_unavailable">На этом сервере агенты не включены.</string>
+    <string name="feature_agents_ui_retry">Повторить</string>
+    <string name="feature_agents_ui_history_empty_title">Бесед пока нет</string>
+    <string name="feature_agents_ui_history_empty">Здесь появляются ваши беседы с агентом, в том числе из веб-версии.</string>
+    <string name="feature_agents_ui_untitled">Новая беседа</string>
+    <string name="feature_agents_ui_delete">Удалить беседу</string>
+    <string name="feature_agents_ui_delete_title">Удалить беседу?</string>
+    <string name="feature_agents_ui_delete_body">«%1$s» будет удалена здесь и в веб-версии.</string>
+    <string name="feature_agents_ui_delete_confirm">Удалить</string>
+</resources>

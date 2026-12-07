@@ -70,6 +70,9 @@ import com.usesecuro.core.network.ServerReachability
 import com.usesecuro.core.designsystem.component.FloatingNavItem
 import com.usesecuro.core.designsystem.component.FloatingNavBarHost
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
+import com.usesecuro.core.ui.profile.AgentButton
+import com.usesecuro.core.ui.profile.AgentButtonState
+import com.usesecuro.feature.agents.navigation.AgentChatKey
 import com.usesecuro.core.ui.profile.NotificationBellButton
 import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
@@ -187,15 +190,27 @@ private fun MainSections(
     val openNotifications by rememberUpdatedState {
         if (stack.lastOrNull() != NotificationsKey) stack.add(NotificationsKey)
     }
+    // The agent button beside it opens the chat: the answer being written or the newest one not
+    // seen yet, else a new conversation (the history is one tap away there).
+    val agentActivity by profile.agentActivity.collectAsStateWithLifecycle()
+    val openAgent by rememberUpdatedState {
+        val activity = agentActivity
+        val conversation = activity?.runs?.firstNotNullOfOrNull { it.conversationId }
+            ?: activity?.unread?.maxByOrNull { it.answeredAtEpochMillis ?: 0L }?.conversationId
+        if (stack.lastOrNull() !is AgentChatKey) stack.add(AgentChatKey(conversation))
+    }
     val workspaceRing by profile.workspaceRing.collectAsStateWithLifecycle()
     val workspaceName by profile.workspaceName.collectAsStateWithLifecycle()
     val unreadNotifications by profile.notificationBell.collectAsStateWithLifecycle()
-    val avatar = remember(initials, workspaceRing, workspaceName, unreadNotifications) {
+    val avatar = remember(initials, workspaceRing, workspaceName, unreadNotifications, agentActivity) {
         ProfileAvatarState(
             initials,
             ring = workspaceRing?.let(::parseHexColor),
             workspaceName = workspaceName,
             notificationBell = unreadNotifications?.let { unread -> NotificationBellState(unread) { openNotifications() } },
+            agentButton = agentActivity?.let { activity ->
+                AgentButtonState(working = activity.isWorking, unreadCount = activity.unread.size) { openAgent() }
+            },
         ) { openPreferences() }
     }
 
@@ -340,6 +355,7 @@ private fun MainSections(
                             onSelect = selectSection,
                             header = {
                                 ProfileAvatarButton(inRail = true)
+                                AgentButton(inRail = true)
                                 NotificationBellButton(inRail = true)
                             },
                         )

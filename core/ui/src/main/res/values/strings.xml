@@ -209,4 +209,7 @@
     <string name="core_ui_arrow_to">to</string>
     <string name="core_ui_close">Close</string>
     <string name="core_ui_show_months">Show months</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, answering now</string>
+    <string name="core_ui_agent_unread">Agent, %1$d new answers</string>
 </resources>

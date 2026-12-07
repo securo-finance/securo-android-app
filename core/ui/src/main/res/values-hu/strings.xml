@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">majd</string>
     <string name="core_ui_close">Bezárás</string>
     <string name="core_ui_show_months">Hónapok megjelenítése</string>
+    <string name="core_ui_agent">Ügynök</string>
+    <string name="core_ui_agent_working">Ügynök, éppen válaszol</string>
+    <string name="core_ui_agent_unread">Ügynök, %1$d új válasz</string>
 </resources>

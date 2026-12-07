@@ -57,6 +57,7 @@ include(":sync:work")
 val securoFeatures = listOf(
     // v1 Securo modules
     "accounts",
+    "agents",
     "assets",
     "budgets",
     "categories",

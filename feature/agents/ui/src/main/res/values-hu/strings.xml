@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Ügynök</string>
+    <string name="feature_agents_ui_history">Beszélgetések</string>
+    <string name="feature_agents_ui_new_conversation">Új beszélgetés</string>
+    <string name="feature_agents_ui_placeholder">Kérdezz a pénzedről</string>
+    <string name="feature_agents_ui_send">Küldés</string>
+    <string name="feature_agents_ui_stop">Leállítás</string>
+    <string name="feature_agents_ui_thinking">Gondolkodik…</string>
+    <string name="feature_agents_ui_writing">Ír…</string>
+    <string name="feature_agents_ui_using_tool">Használja: %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Használta: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">Miben segíthetek?</string>
+    <string name="feature_agents_ui_welcome_body">Kérdezz a kiadásaidról, költségkereteidről és számláidról. A válaszok ennek a munkaterületnek az adatait használják.</string>
+    <string name="feature_agents_ui_suggestion_spending">Mennyit költöttem ebben a hónapban?</string>
+    <string name="feature_agents_ui_suggestion_expenses">Mik a legnagyobb kiadásaim?</string>
+    <string name="feature_agents_ui_suggestion_budgets">Tartom a költségkereteimet?</string>
+    <string name="feature_agents_ui_error_offline">Offline vagy. Csatlakozz, hogy beszélhess az ügynökkel.</string>
+    <string name="feature_agents_ui_error_certificate">Ez a telefon már nem bízik a szerver tanúsítványában.</string>
+    <string name="feature_agents_ui_error_server">A szerveren hiba történt. Próbáld újra egy perc múlva.</string>
+    <string name="feature_agents_ui_error_read_only">Ezt a munkaterületet csak megtekintheted, ezért itt nem kérdezheted az ügynököt.</string>
+    <string name="feature_agents_ui_error_limited">Az ügynök egyelőre elérte a korlátját. Próbáld később.</string>
+    <string name="feature_agents_ui_no_agent_title">Még nincs ügynök</string>
+    <string name="feature_agents_ui_no_agent">Állíts be egy ügynököt a Securo webes felületén, hogy itt beszélhess vele.</string>
+    <string name="feature_agents_ui_unavailable_title">Az ügynökök ki vannak kapcsolva</string>
+    <string name="feature_agents_ui_unavailable">Ezen a szerveren nincsenek bekapcsolva az ügynökök.</string>
+    <string name="feature_agents_ui_retry">Újra</string>
+    <string name="feature_agents_ui_history_empty_title">Még nincsenek beszélgetések</string>
+    <string name="feature_agents_ui_history_empty">Az ügynökkel folytatott beszélgetéseid itt jelennek meg, a webesek is.</string>
+    <string name="feature_agents_ui_untitled">Új beszélgetés</string>
+    <string name="feature_agents_ui_delete">Beszélgetés törlése</string>
+    <string name="feature_agents_ui_delete_title">Törlöd a beszélgetést?</string>
+    <string name="feature_agents_ui_delete_body">A(z) „%1$s” törlődik itt és a weben is.</string>
+    <string name="feature_agents_ui_delete_confirm">Törlés</string>
+</resources>

@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">na</string>
     <string name="core_ui_close">Zavrieť</string>
     <string name="core_ui_show_months">Zobraziť mesiace</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, práve odpovedá</string>
+    <string name="core_ui_agent_unread">Agent, nové odpovede: %1$d</string>
 </resources>

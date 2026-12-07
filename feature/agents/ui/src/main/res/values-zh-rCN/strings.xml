@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">智能助手</string>
+    <string name="feature_agents_ui_history">对话</string>
+    <string name="feature_agents_ui_new_conversation">新对话</string>
+    <string name="feature_agents_ui_placeholder">询问您的财务情况</string>
+    <string name="feature_agents_ui_send">发送</string>
+    <string name="feature_agents_ui_stop">停止</string>
+    <string name="feature_agents_ui_thinking">思考中…</string>
+    <string name="feature_agents_ui_writing">正在写…</string>
+    <string name="feature_agents_ui_using_tool">正在使用 %1$s…</string>
+    <string name="feature_agents_ui_tools_used">已使用：%1$s</string>
+    <string name="feature_agents_ui_welcome_title">有什么可以帮您？</string>
+    <string name="feature_agents_ui_welcome_body">可询问支出、预算和账户。回答会使用此工作区的数据。</string>
+    <string name="feature_agents_ui_suggestion_spending">我这个月花了多少钱？</string>
+    <string name="feature_agents_ui_suggestion_expenses">我最大的支出有哪些？</string>
+    <string name="feature_agents_ui_suggestion_budgets">我有没有超出预算？</string>
+    <string name="feature_agents_ui_error_offline">您已离线。连接网络后即可与智能助手对话。</string>
+    <string name="feature_agents_ui_error_certificate">此手机已不再信任服务器的证书。</string>
+    <string name="feature_agents_ui_error_server">服务器出现问题，请稍后再试。</string>
+    <string name="feature_agents_ui_error_read_only">您只能查看此工作区，因此无法在这里向智能助手提问。</string>
+    <string name="feature_agents_ui_error_limited">智能助手暂时已达到上限，请稍后再试。</string>
+    <string name="feature_agents_ui_no_agent_title">还没有智能助手</string>
+    <string name="feature_agents_ui_no_agent">请在网页版 Securo 中设置智能助手，即可在这里与它对话。</string>
+    <string name="feature_agents_ui_unavailable_title">智能助手已关闭</string>
+    <string name="feature_agents_ui_unavailable">此服务器未开启智能助手。</string>
+    <string name="feature_agents_ui_retry">重试</string>
+    <string name="feature_agents_ui_history_empty_title">还没有对话</string>
+    <string name="feature_agents_ui_history_empty">您与智能助手的对话会显示在这里，包括网页版中的对话。</string>
+    <string name="feature_agents_ui_untitled">新对话</string>
+    <string name="feature_agents_ui_delete">删除对话</string>
+    <string name="feature_agents_ui_delete_title">删除对话？</string>
+    <string name="feature_agents_ui_delete_body">“%1$s”将在这里和网页版中删除。</string>
+    <string name="feature_agents_ui_delete_confirm">删除</string>
+</resources>

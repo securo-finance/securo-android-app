@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Agent</string>
+    <string name="feature_agents_ui_history">Konverzácie</string>
+    <string name="feature_agents_ui_new_conversation">Nová konverzácia</string>
+    <string name="feature_agents_ui_placeholder">Opýtajte sa na svoje peniaze</string>
+    <string name="feature_agents_ui_send">Odoslať</string>
+    <string name="feature_agents_ui_stop">Zastaviť</string>
+    <string name="feature_agents_ui_thinking">Premýšľa…</string>
+    <string name="feature_agents_ui_writing">Píše…</string>
+    <string name="feature_agents_ui_using_tool">Používa %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Použité: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">Ako môžem pomôcť?</string>
+    <string name="feature_agents_ui_welcome_body">Pýtajte sa na výdavky, rozpočty a účty. Odpovede používajú údaje tohto pracovného priestoru.</string>
+    <string name="feature_agents_ui_suggestion_spending">Koľko som minul tento mesiac?</string>
+    <string name="feature_agents_ui_suggestion_expenses">Aké sú moje najväčšie výdavky?</string>
+    <string name="feature_agents_ui_suggestion_budgets">Dodržiavam svoje rozpočty?</string>
+    <string name="feature_agents_ui_error_offline">Ste offline. Pripojte sa, aby ste mohli hovoriť s agentom.</string>
+    <string name="feature_agents_ui_error_certificate">Tento telefón už nedôveruje certifikátu servera.</string>
+    <string name="feature_agents_ui_error_server">Server mal problém. Skúste to o chvíľu znova.</string>
+    <string name="feature_agents_ui_error_read_only">Tento pracovný priestor môžete len prezerať, preto sa tu agenta nemôžete pýtať.</string>
+    <string name="feature_agents_ui_error_limited">Agent zatiaľ dosiahol svoj limit. Skúste to neskôr.</string>
+    <string name="feature_agents_ui_no_agent_title">Zatiaľ žiadny agent</string>
+    <string name="feature_agents_ui_no_agent">Nastavte agenta v Securo na webe a hovorte s ním tu.</string>
+    <string name="feature_agents_ui_unavailable_title">Agenti sú vypnutí</string>
+    <string name="feature_agents_ui_unavailable">Tento server nemá zapnutých agentov.</string>
+    <string name="feature_agents_ui_retry">Skúsiť znova</string>
+    <string name="feature_agents_ui_history_empty_title">Zatiaľ žiadne konverzácie</string>
+    <string name="feature_agents_ui_history_empty">Vaše konverzácie s agentom sa zobrazujú tu, aj tie z webu.</string>
+    <string name="feature_agents_ui_untitled">Nová konverzácia</string>
+    <string name="feature_agents_ui_delete">Odstrániť konverzáciu</string>
+    <string name="feature_agents_ui_delete_title">Odstrániť konverzáciu?</string>
+    <string name="feature_agents_ui_delete_body">„%1$s“ sa odstráni tu aj na webe.</string>
+    <string name="feature_agents_ui_delete_confirm">Odstrániť</string>
+</resources>

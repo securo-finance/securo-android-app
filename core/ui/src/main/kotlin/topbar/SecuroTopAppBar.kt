@@ -3,6 +3,7 @@ package com.usesecuro.core.ui.topbar
 import androidx.compose.ui.platform.LocalDensity
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
+import com.usesecuro.core.ui.profile.AgentButton
 import com.usesecuro.core.ui.profile.NotificationBellButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.RowScope
@@ -78,6 +79,7 @@ fun SecuroTopAppBar(
         actions()
         // The eye stays in the bar on wide windows too: it isn't part of the profile.
         if (showProfile) HideAmountsButton()
+        if (showProfile) AgentButton()
         if (showProfile) NotificationBellButton()
         if (showProfile) ProfileAvatarButton()
     }

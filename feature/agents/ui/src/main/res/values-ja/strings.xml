@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">エージェント</string>
+    <string name="feature_agents_ui_history">会話</string>
+    <string name="feature_agents_ui_new_conversation">新しい会話</string>
+    <string name="feature_agents_ui_placeholder">お金について質問</string>
+    <string name="feature_agents_ui_send">送信</string>
+    <string name="feature_agents_ui_stop">停止</string>
+    <string name="feature_agents_ui_thinking">考え中…</string>
+    <string name="feature_agents_ui_writing">書いています…</string>
+    <string name="feature_agents_ui_using_tool">%1$s を使用中…</string>
+    <string name="feature_agents_ui_tools_used">使用: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">何をお手伝いしましょうか？</string>
+    <string name="feature_agents_ui_welcome_body">支出、予算、口座について質問できます。回答はこのワークスペースのデータを使います。</string>
+    <string name="feature_agents_ui_suggestion_spending">今月はいくら使った？</string>
+    <string name="feature_agents_ui_suggestion_expenses">大きな支出は何？</string>
+    <string name="feature_agents_ui_suggestion_budgets">予算内に収まっている？</string>
+    <string name="feature_agents_ui_error_offline">オフラインです。エージェントと話すには接続してください。</string>
+    <string name="feature_agents_ui_error_certificate">この端末はサーバーの証明書を信頼しなくなりました。</string>
+    <string name="feature_agents_ui_error_server">サーバーで問題が発生しました。しばらくしてからもう一度お試しください。</string>
+    <string name="feature_agents_ui_error_read_only">このワークスペースは閲覧のみのため、ここではエージェントに質問できません。</string>
+    <string name="feature_agents_ui_error_limited">エージェントは現在上限に達しています。後でもう一度お試しください。</string>
+    <string name="feature_agents_ui_no_agent_title">エージェントがまだありません</string>
+    <string name="feature_agents_ui_no_agent">ここで話すには、Web 版 Securo でエージェントを設定してください。</string>
+    <string name="feature_agents_ui_unavailable_title">エージェントはオフです</string>
+    <string name="feature_agents_ui_unavailable">このサーバーではエージェントが有効になっていません。</string>
+    <string name="feature_agents_ui_retry">再試行</string>
+    <string name="feature_agents_ui_history_empty_title">まだ会話はありません</string>
+    <string name="feature_agents_ui_history_empty">エージェントとの会話がここに表示されます。Web での会話も含まれます。</string>
+    <string name="feature_agents_ui_untitled">新しい会話</string>
+    <string name="feature_agents_ui_delete">会話を削除</string>
+    <string name="feature_agents_ui_delete_title">会話を削除しますか？</string>
+    <string name="feature_agents_ui_delete_body">「%1$s」はここと Web から削除されます。</string>
+    <string name="feature_agents_ui_delete_confirm">削除</string>
+</resources>
