@@ -442,4 +442,5 @@
     <string name="feature_transactions_ui_date_today">今天</string>
     <string name="feature_transactions_ui_date_yesterday">昨天</string>
     <string name="feature_transactions_ui_bulk_total">合计</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">已取消与 %1$s 的关联</string>
 </resources>

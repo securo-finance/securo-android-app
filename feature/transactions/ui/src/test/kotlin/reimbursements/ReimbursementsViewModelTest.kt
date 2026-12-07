@@ -109,6 +109,34 @@ class ReimbursementsViewModelTest {
     }
 
     @Test
+    fun anUnlinkSaysWhatWentAndUndoLinksTheSamePartBack() = runTest {
+        repository.reimbursementLinks["dinner"] = listOf(
+            ReimbursementDraft("refund", BigDecimal("50.00")),
+            ReimbursementDraft("pix", BigDecimal("80.00")),
+        )
+        val viewModel = ReimbursementsViewModel("pix", asReimbursement = true, repository, accounts)
+        advanceUntilIdle()
+
+        viewModel.unlinkAnchor("dinner")
+        advanceUntilIdle()
+        val unlinked = viewModel.uiState.value.message as ReimbursementMessage.Unlinked
+        assertEquals("Row dinner", unlinked.description)
+        assertEquals(emptyList<String>(), viewModel.uiState.value.links?.anchors?.map { it.anchorId })
+
+        viewModel.dismissMessage()
+        viewModel.undoUnlink(unlinked)
+        advanceUntilIdle()
+
+        // The same 80, beside the anchor's other counterpart, and the card is back.
+        assertEquals(
+            listOf(ReimbursementDraft("refund", BigDecimal("50.00")), ReimbursementDraft("pix", BigDecimal("80.00"))),
+            repository.reimbursementLinks["dinner"],
+        )
+        assertEquals(listOf("dinner"), viewModel.uiState.value.links?.anchors?.map { it.anchorId })
+        assertEquals(ReimbursementMessage.Saved, viewModel.uiState.value.message)
+    }
+
+    @Test
     fun searchingAsksSecuro() = runTest {
         val viewModel = ReimbursementsViewModel("dinner", asReimbursement = false, repository, accounts)
         advanceUntilIdle()

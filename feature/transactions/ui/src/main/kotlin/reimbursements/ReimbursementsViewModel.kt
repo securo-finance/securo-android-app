@@ -46,6 +46,12 @@ internal data class PickedAnchor(val row: LinkedTransaction, val amount: String)
 internal sealed interface ReimbursementMessage {
     data object Saved : ReimbursementMessage
 
+    /**
+     * This row no longer pays back [description]: saved at once from an X at the card's edge, where a
+     * thumb misses most, so the snackbar offers to link it again for the same [amount].
+     */
+    data class Unlinked(val anchorId: String, val amount: BigDecimal, val description: String) : ReimbursementMessage
+
     /** Securo's [detail] says why, when it does (a transfer can't be linked…). */
     data class Failed(val error: TransactionsError, val detail: String?) : ReimbursementMessage
 }
@@ -201,12 +207,23 @@ internal class ReimbursementsViewModel @AssistedInject constructor(
         saveOnAnchor(picked.row.id, parseAmount(picked.amount))
     }
 
-    fun unlinkAnchor(anchorId: String) = saveOnAnchor(anchorId, amount = null)
+    fun unlinkAnchor(anchorId: String) {
+        val anchor = _uiState.value.links?.anchors.orEmpty().firstOrNull { it.anchorId == anchorId }
+        val done = anchor?.let { ReimbursementMessage.Unlinked(anchorId, it.amount, it.transaction.description) }
+        saveOnAnchor(anchorId, amount = null, done = done ?: ReimbursementMessage.Saved)
+    }
+
+    /** Links this row again to what it stopped paying back, for the part it paid before. */
+    fun undoUnlink(unlinked: ReimbursementMessage.Unlinked) = saveOnAnchor(unlinked.anchorId, unlinked.amount)
 
     fun dismissMessage() = _uiState.update { it.copy(message = null) }
 
     /** The link lives on the anchor: its other counterparts go back with this row's new part (or without it). */
-    private fun saveOnAnchor(anchorId: String, amount: BigDecimal?) = work {
+    private fun saveOnAnchor(
+        anchorId: String,
+        amount: BigDecimal?,
+        done: ReimbursementMessage = ReimbursementMessage.Saved,
+    ) = work(done) {
         when (val current = repository.reimbursements(anchorId)) {
             is TransactionsResult.Failure -> current
             is TransactionsResult.Success -> {
@@ -218,13 +235,13 @@ internal class ReimbursementsViewModel @AssistedInject constructor(
         }
     }
 
-    private fun work(call: suspend () -> TransactionsResult<*>) {
+    private fun work(done: ReimbursementMessage = ReimbursementMessage.Saved, call: suspend () -> TransactionsResult<*>) {
         if (_uiState.value.isWorking) return
         viewModelScope.launch {
             _uiState.update { it.copy(isWorking = true) }
             when (val result = call()) {
                 is TransactionsResult.Success -> {
-                    _uiState.update { it.copy(isWorking = false, picked = null, message = ReimbursementMessage.Saved) }
+                    _uiState.update { it.copy(isWorking = false, picked = null, message = done) }
                     // This row's links, and what is left of the candidates, changed.
                     load()
                 }

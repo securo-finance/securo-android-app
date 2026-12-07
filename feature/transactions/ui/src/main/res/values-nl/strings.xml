@@ -458,4 +458,5 @@
     <string name="feature_transactions_ui_date_today">Vandaag</string>
     <string name="feature_transactions_ui_date_yesterday">Gisteren</string>
     <string name="feature_transactions_ui_bulk_total">Totaal</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Ontkoppeld van %1$s</string>
 </resources>

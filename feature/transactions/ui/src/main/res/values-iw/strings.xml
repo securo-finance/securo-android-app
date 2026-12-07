@@ -480,4 +480,5 @@
     <string name="feature_transactions_ui_date_today">היום</string>
     <string name="feature_transactions_ui_date_yesterday">אתמול</string>
     <string name="feature_transactions_ui_bulk_total">סה״כ</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">הקישור אל %1$s בוטל</string>
 </resources>
