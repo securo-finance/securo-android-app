@@ -12,6 +12,7 @@ import com.usesecuro.feature.documentai.repositoryapi.ReceiptExtraction
 import com.usesecuro.feature.documentai.repositoryapi.ReceiptFields
 import com.usesecuro.feature.documentai.repositoryapi.ReceiptTransactionDraft
 import com.usesecuro.feature.documentai.repositoryapi.StatementExtraction
+import kotlinx.coroutines.CompletableDeferred
 
 /** Reads whatever [nextRead] is set to; [failNext] makes the next call fail. */
 class FakeDocumentAiRepository : DocumentAiRepository, DocumentAiSettingsRepository {
@@ -57,6 +58,9 @@ class FakeDocumentAiRepository : DocumentAiRepository, DocumentAiSettingsReposit
     val attached = mutableListOf<Pair<String, String>>()
     val created = mutableListOf<ReceiptTransactionDraft>()
     val discarded = mutableListOf<String>()
+
+    /** When set, a receipt read waits for it: a slow server read, to test giving up on it. */
+    var readGate: CompletableDeferred<Unit>? = null
     private var nextId = 1
 
     override suspend fun status(): DocumentAiStatus = status
@@ -65,7 +69,10 @@ class FakeDocumentAiRepository : DocumentAiRepository, DocumentAiSettingsReposit
         filename: String,
         contentType: String,
         bytes: ByteArray,
-    ): DocumentAiResult<ReceiptExtraction> = result { nextRead }
+    ): DocumentAiResult<ReceiptExtraction> {
+        readGate?.await()
+        return result { nextRead }
+    }
 
     override suspend fun attachReceipt(
         extractionId: String,

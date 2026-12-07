@@ -14,6 +14,7 @@ import com.usesecuro.feature.documentai.repositoryapi.DocumentAiRepository
 import com.usesecuro.feature.documentai.repositoryapi.DocumentAiResult
 import com.usesecuro.feature.documentai.repositoryapi.ReceiptTransactionDraft
 import com.usesecuro.feature.transactions.ui.R
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +38,8 @@ internal class ReceiptReaderViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(ReceiptReaderUiState())
     val uiState: StateFlow<ReceiptReaderUiState> = _uiState.asStateFlow()
 
+    private var readJob: Job? = null
+
     init {
         viewModelScope.launch {
             _uiState.update { it.copy(status = documentAi.status()) }
@@ -54,7 +57,7 @@ internal class ReceiptReaderViewModel @Inject constructor(
         val status = _uiState.value.status
         if (!status.canUse || _uiState.value.reading) return
         _uiState.update { it.copy(reading = true, errorRes = null) }
-        viewModelScope.launch {
+        readJob = viewModelScope.launch {
             val rules = PickRules(
                 receiptExtensions(status.canReadImages),
                 status.maxFileSizeBytes,
@@ -65,6 +68,17 @@ internal class ReceiptReaderViewModel @Inject constructor(
                 is PickedFile.Accepted -> read(picked)
             }
         }
+    }
+
+    /**
+     * Stops a read in progress (the dialog's Cancel, or Back): a server read can take up to a
+     * minute, and nobody should be held by it. The server's half-done read is dropped by the data
+     * source when its wait is cancelled.
+     */
+    fun cancelReading() {
+        readJob?.cancel()
+        readJob = null
+        _uiState.update { it.copy(reading = false) }
     }
 
     private fun PickProblem.toErrorRes(): Int = when (this) {
