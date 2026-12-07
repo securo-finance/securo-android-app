@@ -30,7 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -247,10 +247,10 @@ private fun TypeChips(selected: AccountType, onSelect: (AccountType) -> Unit) {
         listOf(first, second).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                 row.forEach { type ->
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = type == selected,
                         onClick = { onSelect(type) },
-                        label = { Text(stringResource(type.labelRes)) },
+                        label = stringResource(type.labelRes),
                     )
                 }
             }

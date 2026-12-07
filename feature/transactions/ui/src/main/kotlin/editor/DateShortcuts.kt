@@ -3,18 +3,12 @@ package com.usesecuro.feature.transactions.ui.editor
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Done
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import com.usesecuro.feature.transactions.ui.R
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -48,17 +42,10 @@ internal fun DateShortcutChips(
     val chosen = DateShortcut.of(date, today)
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
         DateShortcut.entries.forEach { shortcut ->
-            val selected = shortcut == chosen
-            FilterChip(
-                selected = selected,
+            SecuroFilterChip(
+                selected = shortcut == chosen,
                 onClick = { onPick(shortcut.date(today)) },
-                label = { Text(stringResource(shortcut.label)) },
-                // The check is the second cue next to the fill, as Material's filter chips do.
-                leadingIcon = if (selected) {
-                    { Icon(Icons.Rounded.Done, null, Modifier.size(FilterChipDefaults.IconSize)) }
-                } else {
-                    null
-                },
+                label = stringResource(shortcut.label),
             )
         }
     }
