@@ -21,6 +21,8 @@
     <string name="feature_dashboard_ui_trend_note">Aktuálny mesiac zahŕňa aj čakajúce a budúce transakcie.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Príjmy a výdavky po mesiacoch za posledných 6 mesiacov</string>
     <string name="feature_dashboard_ui_upcoming">Tento mesiac ešte príde</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Platby</string>
+    <string name="feature_dashboard_ui_upcoming_income">Príjmy</string>
     <string name="feature_dashboard_ui_cards_title">Kreditné karty</string>
     <string name="feature_dashboard_ui_cards_after_paying">Po zaplatení zostane %1$s</string>
     <string name="feature_dashboard_ui_cards_overdue">Po splatnosti</string>

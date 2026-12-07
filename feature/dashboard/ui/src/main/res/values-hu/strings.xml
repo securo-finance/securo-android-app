@@ -19,6 +19,8 @@
     <string name="feature_dashboard_ui_trend_note">Az aktuális hónap a függő és jövőbeli tranzakciókat is tartalmazza.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Havi bevételek és kiadások az utolsó 6 hónapban</string>
     <string name="feature_dashboard_ui_upcoming">Még ebben a hónapban</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Számlák</string>
+    <string name="feature_dashboard_ui_upcoming_income">Bevétel</string>
     <string name="feature_dashboard_ui_cards_title">Hitelkártyák</string>
     <string name="feature_dashboard_ui_cards_after_paying">Kifizetés után %1$s marad</string>
     <string name="feature_dashboard_ui_cards_overdue">Lejárt</string>

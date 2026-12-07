@@ -77,6 +77,8 @@ internal val PreviewDashboardPresentation = DashboardPresentation(
             categoryColor = null
         ),
     ),
+    // Every bill still due this month, not only the three listed.
+    upcomingTotals = UpcomingTotals(bills = usd("2186.48"), income = usd("2600.00")),
     uncategorizedCount = 3,
     uncategorizedAmount = usd("84.20"),
     fetchedAtEpochMillis = 1_790_000_000_000L,

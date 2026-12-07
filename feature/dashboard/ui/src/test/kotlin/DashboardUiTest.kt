@@ -20,6 +20,7 @@ import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSummary
 import com.usesecuro.feature.dashboard.repositoryapi.MonthTotals
+import com.usesecuro.feature.dashboard.repositoryapi.UpcomingTransaction
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -121,6 +122,44 @@ class DashboardUiTest {
         assertEquals(Tone.GOOD, changeTone(-0.8, inProgress = false, isGood = spendingIsLower))
         assertEquals(Tone.BAD, changeTone(0.1, inProgress = false, isGood = spendingIsLower))
     }
+
+    @Test
+    fun comingUpTotalsCountEveryRowNotOnlyTheListedOnes() {
+        val rows = listOf("1200", "150.50", "89.90", "39.90", "300").mapIndexed { day, amount ->
+            upcoming(amount, isIncome = false, day = day + 1)
+        } + upcoming("5000", isIncome = true, day = 30)
+
+        val totals = upcomingTotals(rows)!!
+
+        assertEquals(money("1780.30"), totals.bills)
+        assertEquals(money("5000"), totals.income)
+    }
+
+    @Test
+    fun comingUpTotalsLeaveOutASideWithNoRows() {
+        val totals = upcomingTotals(listOf(upcoming("100", isIncome = false, day = 5)))!!
+
+        assertEquals(money("100"), totals.bills)
+        assertNull(totals.income)
+        assertNull(upcomingTotals(emptyList()))
+    }
+
+    @Test
+    fun comingUpTotalsAreNotShownAcrossCurrencies() {
+        val unconverted = upcoming("10", isIncome = false, day = 3)
+            .copy(amount = Money(BigDecimal("10.00"), CurrencyCode("USD")))
+
+        assertNull(upcomingTotals(listOf(upcoming("100", isIncome = false, day = 5), unconverted)))
+    }
+
+    private fun upcoming(amount: String, isIncome: Boolean, day: Int) = UpcomingTransaction(
+        description = "Row $day",
+        amount = money(amount),
+        isIncome = isIncome,
+        date = LocalDate(2026, 9, day),
+        categoryName = null,
+        categoryColor = null,
+    )
 
     @Test
     fun noPreviousMonthMeansNoChange() {
