@@ -17,13 +17,15 @@ object SecuroIcons {
     @DrawableRes val DashboardOutlined = R.drawable.core_designsystem_ic_dashboard_outlined
     @DrawableRes val AccountsOutlined = R.drawable.core_designsystem_ic_accounts_outlined
     @DrawableRes val BudgetsOutlined = R.drawable.core_designsystem_ic_budgets_outlined
-    @DrawableRes val Settings = R.drawable.core_designsystem_ic_settings
     @DrawableRes val Add = R.drawable.core_designsystem_ic_add
     @DrawableRes val Repeat = R.drawable.core_designsystem_ic_repeat
     @DrawableRes val More = R.drawable.core_designsystem_ic_more
     @DrawableRes val Reports = R.drawable.core_designsystem_ic_reports
 
-    /** Sliders: the Setup section (budgets, recurring, categories…). */
+    /**
+     * Sliders: the old Setup section, and the same shape as the filter glyph (`Tune`). Never a
+     * settings action: settings are the gear (`Icons.Rounded.Settings`, `Preferences`).
+     */
     @DrawableRes val Setup = R.drawable.core_designsystem_ic_settings
 
     /** Gear: preferences and profile. */
