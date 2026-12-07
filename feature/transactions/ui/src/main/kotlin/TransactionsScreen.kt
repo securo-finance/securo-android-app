@@ -238,6 +238,7 @@ internal fun TransactionsScreen(
             else -> ToggleableState.Off
         }
     }
+    val selectionTotal = remember(uiState.selection.rows) { selectionNet(uiState.selection.rows.values) }
 
     Scaffold(
         modifier = modifier,
@@ -318,6 +319,7 @@ internal fun TransactionsScreen(
                     TransactionsHeader(
                         selecting = selecting,
                         allState = allState,
+                        total = selectionTotal,
                         onToggleAll = {
                             if (allState == ToggleableState.On) selection.onClear() else selection.onSelectAll()
                         },

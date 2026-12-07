@@ -473,4 +473,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Marcar como revisada</string>
     <string name="feature_transactions_ui_date_today">Hoje</string>
     <string name="feature_transactions_ui_date_yesterday">Ontem</string>
+    <string name="feature_transactions_ui_bulk_total">Total</string>
 </resources>

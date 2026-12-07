@@ -457,4 +457,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Markeren als nagekeken</string>
     <string name="feature_transactions_ui_date_today">Vandaag</string>
     <string name="feature_transactions_ui_date_yesterday">Gisteren</string>
+    <string name="feature_transactions_ui_bulk_total">Totaal</string>
 </resources>

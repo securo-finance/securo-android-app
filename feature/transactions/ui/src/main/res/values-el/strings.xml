@@ -457,4 +457,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Σήμανση ως ελεγμένη</string>
     <string name="feature_transactions_ui_date_today">Σήμερα</string>
     <string name="feature_transactions_ui_date_yesterday">Χθες</string>
+    <string name="feature_transactions_ui_bulk_total">Σύνολο</string>
 </resources>

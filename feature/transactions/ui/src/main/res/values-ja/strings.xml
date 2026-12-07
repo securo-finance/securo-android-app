@@ -441,4 +441,5 @@
     <string name="feature_transactions_ui_mark_reviewed">確認済みにする</string>
     <string name="feature_transactions_ui_date_today">今日</string>
     <string name="feature_transactions_ui_date_yesterday">昨日</string>
+    <string name="feature_transactions_ui_bulk_total">合計</string>
 </resources>

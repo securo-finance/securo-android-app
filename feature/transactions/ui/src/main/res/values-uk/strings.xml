@@ -489,4 +489,5 @@
     <string name="feature_transactions_ui_mark_reviewed">Позначити як переглянуту</string>
     <string name="feature_transactions_ui_date_today">Сьогодні</string>
     <string name="feature_transactions_ui_date_yesterday">Учора</string>
+    <string name="feature_transactions_ui_bulk_total">Разом</string>
 </resources>
