@@ -29,7 +29,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -330,17 +330,11 @@ internal fun MatchRuleEditorScreen(
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                                 AccountTypes.forEach { type ->
                                     val on = type in form.accountTypes
-                                    FilterChip(
+                                    SecuroFilterChip(
                                         selected = on,
                                         onClick = { onFormChange(form.copy(accountTypes = if (on) form.accountTypes - type else form.accountTypes + type)) },
                                         // Lowercase for the rule's summary sentence; a chip starts with a capital.
-                                        label = {
-                                            Text(stringResource(accountTypeRes(type)).replaceFirstChar {
-                                                it.titlecase(
-                                                    locale
-                                                )
-                                            })
-                                        },
+                                        label = stringResource(accountTypeRes(type)).replaceFirstChar { it.titlecase(locale) },
                                     )
                                 }
                             }

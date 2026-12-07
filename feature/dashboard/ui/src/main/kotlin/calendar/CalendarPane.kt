@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -386,25 +387,21 @@ private fun FlowSheet(
         SheetBody {
             SheetChipGroup(stringResource(R.string.feature_dashboard_ui_calendar_type)) {
                 // "All types" clears the type: selecting the chosen one again turns it off.
-                FilterChip(
+                SecuroFilterChip(
                     selected = selected == null,
                     onClick = { selected?.let(onFlow) },
-                    label = { Text(stringResource(R.string.feature_dashboard_ui_calendar_all_types)) },
+                    label = stringResource(R.string.feature_dashboard_ui_calendar_all_types),
                 )
                 CalendarFlow.entries.forEach { flow ->
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = selected == flow,
                         onClick = { if (selected != flow) onFlow(flow) },
-                        label = {
-                            Text(
-                                stringResource(
-                                    when (flow) {
-                                        CalendarFlow.INCOME -> R.string.feature_dashboard_ui_income
-                                        CalendarFlow.EXPENSES -> R.string.feature_dashboard_ui_expenses
-                                    },
-                                ),
-                            )
-                        },
+                        label = stringResource(
+                            when (flow) {
+                                CalendarFlow.INCOME -> R.string.feature_dashboard_ui_income
+                                CalendarFlow.EXPENSES -> R.string.feature_dashboard_ui_expenses
+                            },
+                        ),
                     )
                 }
             }

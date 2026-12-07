@@ -17,7 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Settings
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
-import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -264,10 +264,10 @@ private fun KindChoice(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
         Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
             WorkspaceKind.entries.forEach { option ->
-                FilterChip(
+                SecuroFilterChip(
                     selected = option == kind,
                     onClick = { onKindChange(option) },
-                    label = { Text(stringResource(option.labelRes)) },
+                    label = stringResource(option.labelRes),
                 )
             }
         }

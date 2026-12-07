@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.EmptyState
@@ -385,22 +386,18 @@ internal fun TypeFilterChips(
             SheetBody {
                 SheetChipGroup(stringResource(R.string.feature_recurring_ui_filter_type)) {
                     // "All types" clears the type: choosing the selected one again turns it off.
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = selected == null,
                         onClick = { selected?.let(onSelect) },
-                        label = { Text(stringResource(R.string.feature_recurring_ui_filter_all_types)) },
+                        label = stringResource(R.string.feature_recurring_ui_filter_all_types),
                     )
                     TypeFilterChipOrder.forEach { type ->
-                        FilterChip(
+                        SecuroFilterChip(
                             selected = type == selected,
                             onClick = { if (type != selected) onSelect(type) },
-                            label = {
-                                Text(
-                                    stringResource(
-                                        if (type == RecurringType.INCOME) R.string.feature_recurring_ui_filter_income else R.string.feature_recurring_ui_filter_expenses,
-                                    ),
-                                )
-                            },
+                            label = stringResource(
+                                if (type == RecurringType.INCOME) R.string.feature_recurring_ui_filter_income else R.string.feature_recurring_ui_filter_expenses,
+                            ),
                         )
                     }
                 }

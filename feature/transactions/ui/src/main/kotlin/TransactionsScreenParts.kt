@@ -8,6 +8,7 @@ import com.usesecuro.core.ui.category.TransferAvatar
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
 import com.usesecuro.core.ui.sheet.SheetChipGroup
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import com.usesecuro.core.ui.sheet.SheetAction
 import com.usesecuro.core.ui.sheet.SheetBody
 import com.usesecuro.core.ui.sheet.SheetChoice
@@ -276,49 +277,49 @@ private fun MoreFiltersSheet(
         )
         SheetBody {
             SheetChipGroup(stringResource(R.string.feature_transactions_ui_filter_status_title)) {
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.pendingOnly,
                     onClick = { onFiltersChange(filters.copy(pendingOnly = !filters.pendingOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_filter_pending)) },
+                    label = stringResource(R.string.feature_transactions_ui_filter_pending),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.hideIgnored,
                     onClick = { onFiltersChange(filters.copy(hideIgnored = !filters.hideIgnored)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_filter_hide_ignored)) },
+                    label = stringResource(R.string.feature_transactions_ui_filter_hide_ignored),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.flaggedOnly,
                     onClick = { onFiltersChange(filters.copy(flaggedOnly = !filters.flaggedOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_flagged)) },
+                    label = stringResource(R.string.feature_transactions_ui_flagged),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.unpaidOnly,
                     onClick = { onFiltersChange(filters.copy(unpaidOnly = !filters.unpaidOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_badge_unpaid)) },
+                    label = stringResource(R.string.feature_transactions_ui_badge_unpaid),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.unreadOnly,
                     onClick = { onFiltersChange(filters.copy(unreadOnly = !filters.unreadOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_filter_unreviewed)) },
+                    label = stringResource(R.string.feature_transactions_ui_filter_unreviewed),
                 )
             }
             SheetChipGroup(stringResource(R.string.feature_transactions_ui_filter_type_title)) {
                 TypeFilter.entries.forEach { type ->
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = filters.type == type,
                         onClick = { onFiltersChange(filters.copy(type = type)) },
-                        label = { Text(stringResource(type.labelRes)) },
+                        label = stringResource(type.labelRes),
                     )
                 }
             }
             if (showReimbursements) {
                 SheetChipGroup(stringResource(R.string.feature_transactions_ui_reimbursement_filter)) {
                     ReimbursementFilter.entries.forEach { option ->
-                        FilterChip(
+                        SecuroFilterChip(
                             selected = filters.reimbursement == option,
                             // One at a time; tapping the chosen one again shows every row.
                             onClick = { onFiltersChange(filters.copy(reimbursement = option.takeIf { filters.reimbursement != it })) },
-                            label = { Text(stringResource(option.labelRes)) },
+                            label = stringResource(option.labelRes),
                         )
                     }
                 }
