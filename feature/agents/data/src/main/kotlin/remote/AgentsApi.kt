@@ -45,6 +45,10 @@ internal interface AgentsApi {
     @POST("api/agents/runs/{id}/cancel")
     suspend fun cancelRun(@Path("id") runId: String, @Body body: JsonObject = JsonObject(emptyMap())): Response<Unit>
 
+    /** Whether voice input is on in this workspace; a server before it answers 404. */
+    @GET("api/agents/voice-input/status")
+    suspend fun voiceInputStatus(): VoiceInputStatusDto
+
     companion object {
         /** The web's own page size for the conversation list. */
         const val CONVERSATIONS_LIMIT = 50
@@ -148,6 +152,12 @@ data class ChatAttachmentDto(
     /** The file, base64 encoded. */
     val data: String,
 )
+
+@Serializable
+data class VoiceInputStatusDto(val enabled: Boolean = false)
+
+@Serializable
+data class TranscriptionDto(val text: String = "")
 
 /** An error body's `detail` (string or object). */
 @Serializable

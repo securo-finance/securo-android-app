@@ -15,6 +15,7 @@ import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ProposalKind
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
+import com.usesecuro.feature.agents.repositoryapi.Transcription
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -73,6 +74,46 @@ class AgentsRemoteDataSource @Inject constructor(
     suspend fun deleteConversation(conversationId: String): AgentsError? = send { it.deleteConversation(conversationId) }
 
     suspend fun cancelRun(runId: String): AgentsError? = send { it.cancelRun(runId) }
+
+    /** `false` also when the server can't say (no agents, an older version, offline): no microphone then. */
+    suspend fun voiceInputEnabled(): Boolean =
+        (call { it.voiceInputStatus() } as? AgentsFetch.Success)?.value?.enabled == true
+
+    /**
+     * `POST /api/agents/transcriptions`, the clip as the raw body typed by its media type, as the web
+     * sends it (the server keeps it in memory only). A refused clip says why in the server's words.
+     */
+    suspend fun transcribe(clip: ByteArray, mediaType: String): Transcription = withContext(ioDispatcher) {
+        val config = serverConfigDataSource.serverConfig.first()
+        val baseUrl = config?.baseUrl?.toHttpUrlOrNull() ?: return@withContext Transcription.Failed(AgentsError.OFFLINE)
+        val url = baseUrl.resolve("api/agents/transcriptions") ?: return@withContext Transcription.Failed(AgentsError.SERVER_ERROR)
+        val client = clientFactory.okHttpClient(authenticated = true, serverHost = baseUrl.host)
+            .newBuilder()
+            .readTimeout(TRANSCRIBE_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build()
+        val request = Request.Builder().url(url).post(clip.toRequestBody(mediaType.toMediaType())).build()
+        try {
+            client.newCall(request).execute().use { response ->
+                val text = response.body.string()
+                if (response.isSuccessful) {
+                    val transcript = try {
+                        json.decodeFromString(TranscriptionDto.serializer(), text).text
+                    } catch (_: SerializationException) {
+                        return@use Transcription.Failed(AgentsError.SERVER_ERROR)
+                    } catch (_: IllegalArgumentException) {
+                        return@use Transcription.Failed(AgentsError.SERVER_ERROR)
+                    }
+                    // The person's own words, into their own field: kept whole (a long clip is long text).
+                    Transcription.Text(transcript.trim())
+                } else {
+                    val message = if (response.code in TRANSCRIPTION_REASONS) stringDetail(text)?.asServerMessage()?.takeIf { it.isNotBlank() } else null
+                    Transcription.Failed(statusError(response.code, text), message)
+                }
+            }
+        } catch (exception: IOException) {
+            Transcription.Failed(exception.toError())
+        }
+    }
 
     /** `POST /api/agents/{id}/chat`: the answer as it is written. The files are encoded off the main thread. */
     fun chat(
@@ -328,5 +369,11 @@ class AgentsRemoteDataSource @Inject constructor(
 
         /** Longest wait for the next event of an answer: a tool reading a whole year can take a while. */
         const val STREAM_READ_TIMEOUT_SECONDS = 120L
+
+        /** A two-minute clip can take the provider a while to read. */
+        const val TRANSCRIBE_READ_TIMEOUT_SECONDS = 90L
+
+        /** Refusals whose words are the person's to read: too long, a format the server can't read, the provider failing. */
+        val TRANSCRIPTION_REASONS = setOf(HttpStatus.PAYLOAD_TOO_LARGE, HttpStatus.UNPROCESSABLE_ENTITY, HttpStatus.BAD_GATEWAY)
     }
 }

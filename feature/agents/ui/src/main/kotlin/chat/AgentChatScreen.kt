@@ -1,5 +1,16 @@
 package com.usesecuro.feature.agents.ui.chat
 
+import android.Manifest
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import com.usesecuro.core.ui.permission.PermissionDialogs
+import com.usesecuro.core.ui.permission.rememberPermissionState
+import com.usesecuro.feature.agents.ui.chat.voice.MicButton
+import com.usesecuro.feature.agents.ui.chat.voice.VoicePhase
+import com.usesecuro.feature.agents.ui.chat.voice.VoiceRow
+import com.usesecuro.feature.agents.ui.chat.voice.messageRes
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -103,9 +114,20 @@ internal fun AgentChatRoute(
         photoTarget = null
         if (taken && target != null) attach(listOf(target.toUri()))
     }
+    val microphone = rememberPermissionState(Manifest.permission.RECORD_AUDIO) { granted ->
+        if (granted) viewModel.onAction(AgentChatAction.StartVoice)
+    }
+    PermissionDialogs(
+        microphone,
+        title = stringResource(R.string.feature_agents_ui_voice_permission_title),
+        rationale = stringResource(R.string.feature_agents_ui_voice_permission_rationale),
+    )
+    // Leaving the app mid-sentence keeps what was said: it becomes text, like tapping done.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onAction(AgentChatAction.StopVoice) }
     AgentChatScreen(
         uiState = uiState,
         onAction = viewModel::onAction,
+        onSpeak = { if (microphone.isGranted) viewModel.onAction(AgentChatAction.StartVoice) else microphone.request() },
         onBack = onBack,
         onOpenHistory = onOpenHistory,
         onPickFiles = { source ->
@@ -148,8 +170,16 @@ internal fun AgentChatScreen(
     onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
     onPickFiles: (AttachSource) -> Unit = {},
+    onSpeak: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val voiceProblemText = uiState.voiceProblem?.let { stringResource(it.messageRes) }
+    LaunchedEffect(voiceProblemText) {
+        if (voiceProblemText != null) {
+            snackbarHostState.showSnackbar(voiceProblemText, SnackbarTone.Error)
+            onAction(AgentChatAction.DismissVoiceProblem)
+        }
+    }
     val attachProblemText = uiState.attachProblem?.let { stringResource(it.messageRes) }
     LaunchedEffect(attachProblemText) {
         if (attachProblemText != null) {
@@ -207,7 +237,7 @@ internal fun AgentChatScreen(
                     else -> Conversation(uiState, onApply = { onAction(AgentChatAction.ApplyProposal(it)) })
                 }
             }
-            if (uiState.agent != null) Composer(uiState, onAction, onPickFiles)
+            if (uiState.agent != null) Composer(uiState, onAction, onPickFiles, onSpeak)
         }
     }
 }
@@ -304,7 +334,12 @@ private fun Blocked(error: AgentsError, onRetry: () -> Unit) {
  * attaches a photo or PDF; what is attached waits above the field, where it can still be taken back.
  */
 @Composable
-private fun Composer(uiState: AgentChatUiState, onAction: (AgentChatAction) -> Unit, onPickFiles: (AttachSource) -> Unit) {
+private fun Composer(
+    uiState: AgentChatUiState,
+    onAction: (AgentChatAction) -> Unit,
+    onPickFiles: (AttachSource) -> Unit,
+    onSpeak: () -> Unit,
+) {
     val dims = MaterialTheme.dims
     var choosing by rememberSaveable { mutableStateOf(false) }
     if (choosing) {
@@ -333,13 +368,27 @@ private fun Composer(uiState: AgentChatUiState, onAction: (AgentChatAction) -> U
                     modifier = Modifier.padding(start = dims.spacing.l, end = dims.spacing.l, top = dims.spacing.s),
                 )
             }
-            ComposerRow(uiState, onAction, onAttach = { choosing = true })
+            VoiceHaptics(uiState.voice.phase)
+            if (uiState.voice.isBusy) {
+                VoiceRow(
+                    voice = uiState.voice,
+                    onStop = { onAction(AgentChatAction.StopVoice) },
+                    onCancel = { onAction(AgentChatAction.CancelVoice) },
+                )
+            } else {
+                ComposerRow(uiState, onAction, onAttach = { choosing = true }, onSpeak = onSpeak)
+            }
         }
     }
 }
 
 @Composable
-private fun ComposerRow(uiState: AgentChatUiState, onAction: (AgentChatAction) -> Unit, onAttach: () -> Unit) {
+private fun ComposerRow(
+    uiState: AgentChatUiState,
+    onAction: (AgentChatAction) -> Unit,
+    onAttach: () -> Unit,
+    onSpeak: () -> Unit,
+) {
     val dims = MaterialTheme.dims
     Row(
         Modifier
@@ -361,6 +410,13 @@ private fun ComposerRow(uiState: AgentChatUiState, onAction: (AgentChatAction) -
             maxLines = COMPOSER_MAX_LINES,
             shape = MaterialTheme.shapes.extraLarge,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Default),
+            // Inside the field, as keyboards place it: speaking is another way to fill it, and what is
+            // said lands here to be read before Send.
+            trailingIcon = if (uiState.voice.available) {
+                { MicButton(onClick = onSpeak) }
+            } else {
+                null
+            },
         )
         Box(Modifier.padding(start = dims.spacing.xs, bottom = dims.spacing.xs)) {
             if (uiState.isWorking) {
@@ -373,6 +429,20 @@ private fun ComposerRow(uiState: AgentChatUiState, onAction: (AgentChatAction) -
                 }
             }
         }
+    }
+}
+
+/** A light tick when the microphone opens and when it closes: the screen may not be looked at. */
+@Composable
+private fun VoiceHaptics(phase: VoicePhase) {
+    val haptics = LocalHapticFeedback.current
+    var previous by remember { mutableStateOf(phase) }
+    LaunchedEffect(phase) {
+        when {
+            phase == VoicePhase.RECORDING -> haptics.performHapticFeedback(HapticFeedbackType.ToggleOn)
+            previous == VoicePhase.RECORDING -> haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
+        }
+        previous = phase
     }
 }
 

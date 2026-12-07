@@ -11,6 +11,7 @@ import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.Conversation
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
+import com.usesecuro.feature.agents.repositoryapi.Transcription
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asFlow
@@ -96,5 +97,18 @@ class FakeAgentsRepository(
         appliedProposals += proposal
         if (applyOutcome == ProposalOutcome.Applied) applied.value += proposal.key
         return applyOutcome
+    }
+
+    var voiceInput = false
+
+    /** What the next [transcribe] gives. */
+    var transcription: Transcription = Transcription.Text("")
+    val clips = mutableListOf<Pair<Int, String>>()
+
+    override suspend fun voiceInputEnabled(): Boolean = voiceInput
+
+    override suspend fun transcribe(clip: ByteArray, mediaType: String): Transcription {
+        clips += clip.size to mediaType
+        return transcription
     }
 }

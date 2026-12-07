@@ -11,6 +11,8 @@ import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment.Companion.M
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
 import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
+import com.usesecuro.feature.agents.ui.chat.voice.VoiceProblem
+import com.usesecuro.feature.agents.ui.chat.voice.VoiceUi
 
 /** The chat with the workspace's agent, one conversation at a time. */
 @Immutable
@@ -41,9 +43,13 @@ internal data class AgentChatUiState(
     val thumbnails: Map<String, ImageBitmap> = emptyMap(),
     /** Why a picked file wasn't attached, shown once. */
     val attachProblem: AttachProblem? = null,
+    /** The microphone: shown when voice input is on in the workspace, and the clip being recorded. */
+    val voice: VoiceUi = VoiceUi(),
+    /** Why a spoken message didn't become text, shown once. */
+    val voiceProblem: VoiceProblem? = null,
 ) {
     val isWorking: Boolean get() = answer != null
-    val canSend: Boolean get() = agent != null && !isWorking && preparing == 0 && (draft.isNotBlank() || files.isNotEmpty())
+    val canSend: Boolean get() = agent != null && !isWorking && preparing == 0 && !voice.isBusy && (draft.isNotBlank() || files.isNotEmpty())
 
     /** Another file fits: the server takes three a message. */
     val canAttach: Boolean get() = agent != null && files.size + preparing < MAX_FILES
@@ -92,4 +98,14 @@ internal sealed interface AgentChatAction {
     data class ReportAttachProblem(val problem: AttachProblem) : AgentChatAction
 
     data object DismissAttachProblem : AgentChatAction
+
+    /** The microphone was tapped (and is allowed): recording starts. */
+    data object StartVoice : AgentChatAction
+
+    /** Done speaking: the clip becomes text in the field. Also when the app leaves the screen. */
+    data object StopVoice : AgentChatAction
+
+    data object CancelVoice : AgentChatAction
+
+    data object DismissVoiceProblem : AgentChatAction
 }

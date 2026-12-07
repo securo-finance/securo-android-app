@@ -136,4 +136,14 @@
     <string name="feature_agents_ui_attach_error_size">Les fichiers sont trop volumineux. Restez sous 10 Mo au total.</string>
     <string name="feature_agents_ui_attach_error_unreadable">Un fichier n\'a pas pu être lu.</string>
     <string name="feature_agents_ui_attach_error_no_camera">Aucune application d\'appareil photo n\'est disponible sur ce téléphone.</string>
+    <string name="feature_agents_ui_voice_start">Dicter votre message</string>
+    <string name="feature_agents_ui_voice_stop">Arrêter et transcrire</string>
+    <string name="feature_agents_ui_voice_cancel">Supprimer l\'enregistrement</string>
+    <string name="feature_agents_ui_voice_transcribing">Transcription…</string>
+    <string name="feature_agents_ui_voice_empty">Aucune parole n\'a été captée. Réessayez.</string>
+    <string name="feature_agents_ui_voice_failed">Impossible de transcrire l\'enregistrement. Réessayez.</string>
+    <string name="feature_agents_ui_voice_off">La saisie vocale n\'est pas activée dans cet espace de travail.</string>
+    <string name="feature_agents_ui_voice_no_microphone">Impossible d\'ouvrir le micro. Il est peut-être utilisé par un appel ou une autre app.</string>
+    <string name="feature_agents_ui_voice_permission_title">Autoriser le micro ?</string>
+    <string name="feature_agents_ui_voice_permission_rationale">L\'assistant ne vous écoute que pendant l\'enregistrement d\'un message. L\'enregistrement devient du texte dans le champ, à relire, et n\'est pas conservé.</string>
 </resources>

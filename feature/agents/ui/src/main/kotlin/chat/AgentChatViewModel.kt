@@ -15,6 +15,8 @@ import com.usesecuro.feature.agents.repositoryapi.RunActivity
 import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
 import com.usesecuro.feature.agents.ui.chat.attach.ChatFiles
 import com.usesecuro.feature.agents.ui.chat.attach.PreparedFile
+import com.usesecuro.feature.agents.ui.chat.voice.VoiceInput
+import com.usesecuro.feature.agents.ui.chat.voice.VoiceRecorder
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -39,6 +41,7 @@ internal class AgentChatViewModel @AssistedInject constructor(
     @Assisted private val openedConversationId: String?,
     private val repository: AgentsRepository,
     private val chatFiles: ChatFiles,
+    recorder: VoiceRecorder,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -57,8 +60,19 @@ internal class AgentChatViewModel @AssistedInject constructor(
     private val outgoing = LinkedHashMap<String, OutgoingAttachment>()
     private var attaching: Job? = null
 
+    private val voice = VoiceInput(
+        scope = viewModelScope,
+        recorder = recorder,
+        repository = repository,
+        update = { transform -> _uiState.update { it.copy(voice = transform(it.voice)) } },
+        onText = ::appendTranscript,
+        onProblem = { problem -> _uiState.update { it.copy(voiceProblem = problem) } },
+        onFailed = { failed -> _uiState.update { it.copy(error = failed.error, errorMessage = failed.message) } },
+    )
+
     init {
         load()
+        voice.check()
         viewModelScope.launch {
             repository.appliedProposals().collect { applied ->
                 _uiState.update { it.copy(proposals = it.proposals.copy(applied = applied)) }
@@ -80,7 +94,25 @@ internal class AgentChatViewModel @AssistedInject constructor(
             is AgentChatAction.Detach -> detach(action.id)
             is AgentChatAction.ReportAttachProblem -> _uiState.update { it.copy(attachProblem = action.problem) }
             AgentChatAction.DismissAttachProblem -> _uiState.update { it.copy(attachProblem = null) }
+            AgentChatAction.StartVoice -> voice.start()
+            AgentChatAction.StopVoice -> voice.stop()
+            AgentChatAction.CancelVoice -> voice.cancel()
+            AgentChatAction.DismissVoiceProblem -> _uiState.update { it.copy(voiceProblem = null) }
         }
+    }
+
+    /** The spoken text joins what was already typed, as on the web, to be read before sending. */
+    private fun appendTranscript(text: String) {
+        _uiState.update { state ->
+            val typed = state.draft.trimEnd()
+            val draft = if (typed.isEmpty()) text else "$typed $text"
+            state.copy(draft = draft.take(MAX_MESSAGE_LENGTH))
+        }
+    }
+
+    override fun onCleared() {
+        // The microphone never stays on after the chat is gone.
+        voice.cancel()
     }
 
     /** Where the camera app writes a photo for the next message; `null` when it can't be made. */

@@ -14,6 +14,7 @@ import com.usesecuro.feature.agents.repositoryapi.AttachmentKind
 import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
 import com.usesecuro.feature.agents.ui.chat.attach.FakeChatFiles
 import com.usesecuro.feature.agents.ui.chat.attach.PreparedFile
+import com.usesecuro.feature.agents.ui.chat.voice.FakeVoiceRecorder
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -29,10 +30,11 @@ class AgentChatViewModelTest {
 
     private val repository = FakeAgentsRepository()
     private val files = FakeChatFiles()
+    private val recorder = FakeVoiceRecorder()
 
     @Test
     fun aNewChatOpensEmptyWithTheAgent() = runTest {
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         val state = viewModel.uiState.value
         assertEquals("Securo", state.agent?.name)
@@ -51,7 +53,7 @@ class AgentChatViewModelTest {
             ChatEvent.TextDelta("R$ 10."),
             ChatEvent.Done,
         )
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Draft("  How much?  "))
         viewModel.onAction(AgentChatAction.Send)
@@ -72,7 +74,7 @@ class AgentChatViewModelTest {
 
     @Test
     fun aStarterQuestionIsSentAsIs() = runTest {
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Ask("Am I within my budgets?"))
 
@@ -82,7 +84,7 @@ class AgentChatViewModelTest {
     @Test
     fun aRefusedQuestionGoesBackToTheField() = runTest {
         repository.answer = listOf(ChatEvent.Failed(AgentsError.READ_ONLY))
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Draft("Categorize Uber"))
         viewModel.onAction(AgentChatAction.Send)
@@ -98,7 +100,7 @@ class AgentChatViewModelTest {
     fun aFirstQuestionThatFailsBringsTheStarterQuestionsBack() = runTest {
         // The server opens the conversation before the model fails: the screen is still empty.
         repository.answer = listOf(ChatEvent.ConversationStarted("c1"), ChatEvent.Failed(AgentsError.UNAVAILABLE))
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Ask("How much did I spend this month?"))
 
@@ -114,7 +116,7 @@ class AgentChatViewModelTest {
             ChatMessage(id = "1", role = ChatRole.USER, text = "Hi"),
             ChatMessage(id = "2", role = ChatRole.AGENT, text = "Hello"),
         )
-        val viewModel = AgentChatViewModel("c1", repository, files)
+        val viewModel = AgentChatViewModel("c1", repository, files, recorder)
 
         assertEquals(2, viewModel.uiState.value.messages.size)
         assertEquals(listOf("c1"), repository.read)
@@ -126,7 +128,7 @@ class AgentChatViewModelTest {
         repository.runningByConversation["c1"] = "r9"
         repository.followed = listOf(ChatEvent.TextDelta("Hello from the web"), ChatEvent.Done)
 
-        val viewModel = AgentChatViewModel("c1", repository, files)
+        val viewModel = AgentChatViewModel("c1", repository, files, recorder)
 
         assertEquals("Hello from the web", viewModel.uiState.value.messages.last().text)
     }
@@ -135,7 +137,7 @@ class AgentChatViewModelTest {
     fun noAgentBlocksTheChat() = runTest {
         repository.agent = AgentsResult.Failure(AgentsError.NO_AGENT)
 
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         val state = viewModel.uiState.value
         assertEquals(AgentsError.NO_AGENT, state.blocked)
@@ -145,7 +147,7 @@ class AgentChatViewModelTest {
     @Test
     fun aNewConversationLeavesTheCurrentOne() = runTest {
         repository.messagesByConversation["c1"] = listOf(ChatMessage(id = "1", role = ChatRole.USER, text = "Hi"))
-        val viewModel = AgentChatViewModel("c1", repository, files)
+        val viewModel = AgentChatViewModel("c1", repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.NewConversation)
 
@@ -154,7 +156,7 @@ class AgentChatViewModelTest {
 
     @Test
     fun theMessageIsCutAtTheServersLimit() = runTest {
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Draft("a".repeat(AgentChatViewModel.MAX_MESSAGE_LENGTH + 10)))
 
@@ -175,7 +177,7 @@ class AgentChatViewModelTest {
             ChatEvent.ToolResult("list_budgets", ok = true),
             ChatEvent.Done,
         )
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
         viewModel.onAction(AgentChatAction.Ask("A budget for restaurants"))
 
         val answer = viewModel.uiState.value.messages.last()
@@ -195,7 +197,7 @@ class AgentChatViewModelTest {
             ChatEvent.ToolResult("propose_categorize", ok = true, card = AnswerCard.Proposal(previewCategorizeProposal)),
             ChatEvent.Failed(AgentsError.OFFLINE),
         )
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
         viewModel.onAction(AgentChatAction.Ask("Categorize Uber"))
 
         val state = viewModel.uiState.value
@@ -206,7 +208,7 @@ class AgentChatViewModelTest {
     @Test
     fun aRefusedProposalSaysWhyAndCanBeTriedAgain() = runTest {
         repository.applyOutcome = ProposalOutcome.Failed(AgentsError.SERVER_ERROR, "Budget already exists")
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.ApplyProposal(previewBudgetProposal))
 
@@ -218,7 +220,7 @@ class AgentChatViewModelTest {
     @Test
     fun anOutOfDateProposalIsMarkedStale() = runTest {
         repository.applyOutcome = ProposalOutcome.Stale(updated = 1, missing = 1)
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.ApplyProposal(previewBudgetProposal))
 
@@ -229,7 +231,7 @@ class AgentChatViewModelTest {
     fun proposalsAppliedBeforeShowApplied() = runTest {
         repository.applied.value = setOf(previewBudgetProposal.key)
 
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         assertEquals(ProposalState.APPLIED, viewModel.uiState.value.proposals.stateOf(previewBudgetProposal.key))
     }
@@ -237,7 +239,7 @@ class AgentChatViewModelTest {
     @Test
     fun anAttachedFileGoesWithTheQuestion() = runTest {
         files.ready("content://receipt", "receipt.jpg", size = 1_000)
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Attach(listOf("content://receipt")))
         // A file alone can be sent: the question is optional.
@@ -254,7 +256,7 @@ class AgentChatViewModelTest {
     @Test
     fun aFourthFileIsRefused() = runTest {
         (1..4).forEach { files.ready("content://$it", "$it.pdf", size = 10) }
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Attach((1..4).map { "content://$it" }))
 
@@ -268,7 +270,7 @@ class AgentChatViewModelTest {
     fun filesOverTheServersTotalAreRefused() = runTest {
         files.ready("content://a", "a.pdf", size = SIX_MB)
         files.ready("content://b", "b.pdf", size = SIX_MB)
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Attach(listOf("content://a", "content://b")))
 
@@ -280,7 +282,7 @@ class AgentChatViewModelTest {
     @Test
     fun aFileTheServerDoesNotReadIsRefusedRightAway() = runTest {
         files.prepared["content://gif"] = PreparedFile.Refused(AttachProblem.TYPE)
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Attach(listOf("content://gif")))
 
@@ -292,7 +294,7 @@ class AgentChatViewModelTest {
     @Test
     fun aRemovedFileDoesNotGo() = runTest {
         files.ready("content://a", "a.pdf", size = 10)
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
         viewModel.onAction(AgentChatAction.Attach(listOf("content://a")))
 
         viewModel.onAction(AgentChatAction.Detach(viewModel.uiState.value.files.single().id!!))
@@ -306,7 +308,7 @@ class AgentChatViewModelTest {
     fun filesRefusedByTheServerComeBackToTheField() = runTest {
         repository.answer = listOf(ChatEvent.Failed(AgentsError.SERVER_ERROR, "This PDF is password protected."))
         files.ready("content://a", "statement.pdf", size = 10)
-        val viewModel = AgentChatViewModel(null, repository, files)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
 
         viewModel.onAction(AgentChatAction.Attach(listOf("content://a")))
         viewModel.onAction(AgentChatAction.Draft("What is this?"))
