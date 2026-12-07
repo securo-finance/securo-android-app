@@ -121,4 +121,7 @@
         <item quantity="one">%d τραπεζική σύνδεση</item>
         <item quantity="other">%d τραπεζικές συνδέσεις</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">Προσαρμογή επισκόπησης</string>
+    <string name="feature_dashboard_ui_personalize_note">Επιλέξτε τις κάρτες που εμφανίζει. Η σύνοψη και οι ειδοποιήσεις εμφανίζονται πάντα.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Συντομεύσεις</string>
 </resources>

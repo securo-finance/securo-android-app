@@ -15,6 +15,7 @@ import com.usesecuro.feature.connections.repositoryapi.ConnectionsRepository
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardRepository
+import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.repositoryapi.TransactionsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -64,6 +65,8 @@ internal data class DashboardUiState(
     val attention: HomeAttention = HomeAttention(),
     /** What the open credit cards owe, from the device's copy; `null` when none owes anything. */
     val cards: HomeCards? = null,
+    /** Optional cards turned off in "Personalize Home"; the others show when they have something to say. */
+    val hiddenCards: Set<DashBoardItemsKeys> = emptySet(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -74,6 +77,7 @@ internal class DashboardViewModel @Inject constructor(
     transactionsRepository: TransactionsRepository,
     private val connectionsRepository: ConnectionsRepository,
     private val accountsRepository: AccountsRepository,
+    private val settingsRepository: SettingsRepository,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
     private val dayClock: DayClock,
     private val clock: MonthClock,
@@ -109,8 +113,9 @@ internal class DashboardViewModel @Inject constructor(
             combine(accountsRepository.observeAccounts(), accountsRepository.primaryCurrency) { accounts, primary ->
                 homeCards(accounts, primary, today = dayClock.today())
             },
-        ) { recent, overdue, broken, cards ->
-            HomeLists(recent.first, recent.second, HomeAttention(overdue, broken), cards)
+            settingsRepository.preferences.map { prefs -> hiddenHomeCards(prefs.hiddenHomeCards) },
+        ) { recent, overdue, broken, cards, hidden ->
+            HomeLists(recent.first, recent.second, HomeAttention(overdue, broken), cards, hidden)
         }
             .flowOn(defaultDispatcher),
     ) { month, presentation, refresh, (budgetMonth, budgets), lists ->
@@ -127,6 +132,7 @@ internal class DashboardViewModel @Inject constructor(
             attention = lists.attention.takeIf { month >= currentMonth() } ?: HomeAttention(),
             // What's owed now: like "Needs attention", only on the current month.
             cards = lists.cards.takeIf { month >= currentMonth() },
+            hiddenCards = lists.hidden,
         )
     }.stateIn(
         viewModelScope,
@@ -197,6 +203,12 @@ internal class DashboardViewModel @Inject constructor(
 
     fun dismissError() = refresh.update { it.copy(error = null) }
 
+    /** "Personalize Home": shows or hides one optional [card]; Home updates as the switch moves. */
+    fun setCardShown(card: DashBoardItemsKeys, shown: Boolean) {
+        if (card !in DashBoardItemsKeys.optional) return
+        viewModelScope.launch { settingsRepository.setHomeCardShown(card.key, shown) }
+    }
+
     private val _view = MutableStateFlow(DashboardView.STATS)
 
     /** Stats or Calendar; kept while the Dashboard is (it's retained across sections). */
@@ -212,6 +224,7 @@ internal class DashboardViewModel @Inject constructor(
         val recent: List<Transaction>,
         val attention: HomeAttention,
         val cards: HomeCards?,
+        val hidden: Set<DashBoardItemsKeys>,
     )
 
     private data class RefreshState(

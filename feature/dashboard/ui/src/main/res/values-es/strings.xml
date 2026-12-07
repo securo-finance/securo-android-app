@@ -132,4 +132,7 @@
         <item quantity="many">%d conexiones bancarias</item>
         <item quantity="other">%d conexiones bancarias</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">Personalizar panel</string>
+    <string name="feature_dashboard_ui_personalize_note">Elige las tarjetas que muestra. El resumen y los avisos se muestran siempre.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Accesos directos</string>
 </resources>
