@@ -318,6 +318,8 @@ internal fun TransactionsScreen(
                 // scroll up. They stay while selecting ("Select all" is there) and while a filter is
                 // on, so a filtered list never shows without saying what it's filtered by.
                 hidesHeaderOnScroll = !selecting && !uiState.filters.isActive,
+                // Its pinned day headers ("Monday, 7 December") already say the month on top.
+                namesMonthWhenHidden = false,
                 // The month strip over the filters; while selecting, "Select all" in the same space.
                 header = { months, shown, show ->
                     TransactionsHeader(

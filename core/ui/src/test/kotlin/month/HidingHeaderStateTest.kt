@@ -3,6 +3,8 @@ package com.usesecuro.core.ui.month
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HidingHeaderStateTest {
@@ -50,5 +52,30 @@ class HidingHeaderStateTest {
 
         assertEquals(0f, taken.y, 0f)
         assertEquals(0f, state.offsetPx, 0f)
+    }
+
+    @Test
+    fun theMonthPillShowsOnlyOnceMostOfTheHeaderIsGone() {
+        val state = header(height = 120f)
+
+        state.slideBy(-50f)
+        assertFalse(state.mostlyHidden)
+
+        state.slideBy(-50f)
+        assertTrue(state.mostlyHidden)
+
+        // Any scroll back that shows most of the header takes the pill away again.
+        state.slideBy(60f)
+        assertFalse(state.mostlyHidden)
+    }
+
+    @Test
+    fun aHeaderThatCantHideNeverShowsThePill() {
+        val off = header(height = 120f).apply { enabled = false }
+        off.slideBy(-120f)
+        assertFalse(off.mostlyHidden)
+
+        // Before it's measured, an empty header isn't "hidden" either.
+        assertFalse(header(height = 0f).mostlyHidden)
     }
 }

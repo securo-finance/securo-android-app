@@ -207,4 +207,5 @@
     <string name="core_ui_notifications_unread">Benachrichtigungen, %1$d ungelesen</string>
     <string name="core_ui_arrow_to">zu</string>
     <string name="core_ui_close">Schließen</string>
+    <string name="core_ui_show_months">Monate anzeigen</string>
 </resources>

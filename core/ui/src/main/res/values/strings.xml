@@ -208,4 +208,5 @@
     <string name="core_ui_notifications_unread">Notifications, %1$d unread</string>
     <string name="core_ui_arrow_to">to</string>
     <string name="core_ui_close">Close</string>
+    <string name="core_ui_show_months">Show months</string>
 </resources>
