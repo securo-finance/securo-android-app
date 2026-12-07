@@ -33,6 +33,7 @@ object SecuroIcons {
     @DrawableRes val Payees = R.drawable.core_designsystem_ic_payees
     @DrawableRes val Groups = R.drawable.core_designsystem_ic_groups
     @DrawableRes val Rules = R.drawable.core_designsystem_ic_rules
+    /** A gem: things of value you own. Never Home's house, which read as "go Home" on Wealth. */
     @DrawableRes val Assets = R.drawable.core_designsystem_ic_assets
 
     /** A page with an up arrow: statement import. */
