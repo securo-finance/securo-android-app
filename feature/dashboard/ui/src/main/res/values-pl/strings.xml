@@ -16,6 +16,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Wydatki według kategorii</string>
     <string name="feature_dashboard_ui_no_spending">Brak wydatków w tym miesiącu.</string>
     <string name="feature_dashboard_ui_other">Inne</string>
+    <string name="feature_dashboard_ui_no_category">Bez kategorii</string>
     <string name="feature_dashboard_ui_total">Razem</string>
     <string name="feature_dashboard_ui_trend">Przychody i wydatki, ostatnie 6 miesięcy</string>
     <string name="feature_dashboard_ui_trend_note">Bieżący miesiąc obejmuje też transakcje oczekujące i przyszłe.</string>

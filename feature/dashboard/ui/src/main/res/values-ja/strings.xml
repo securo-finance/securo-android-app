@@ -13,6 +13,7 @@
     <string name="feature_dashboard_ui_spending_by_category">カテゴリ別の支出</string>
     <string name="feature_dashboard_ui_no_spending">今月の支出はありません。</string>
     <string name="feature_dashboard_ui_other">その他</string>
+    <string name="feature_dashboard_ui_no_category">未分類</string>
     <string name="feature_dashboard_ui_total">合計</string>
     <string name="feature_dashboard_ui_trend">収入と支出 (過去 6 か月)</string>
     <string name="feature_dashboard_ui_trend_note">今月は保留中と将来日付の取引も含みます。</string>

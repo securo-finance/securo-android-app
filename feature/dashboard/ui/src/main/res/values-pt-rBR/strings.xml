@@ -15,6 +15,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Gastos por categoria</string>
     <string name="feature_dashboard_ui_no_spending">Nenhum gasto neste mês.</string>
     <string name="feature_dashboard_ui_other">Outros</string>
+    <string name="feature_dashboard_ui_no_category">Sem categoria</string>
     <string name="feature_dashboard_ui_total">Total</string>
     <string name="feature_dashboard_ui_trend">Receitas e despesas, últimos 6 meses</string>
     <string name="feature_dashboard_ui_trend_note">Este mês também conta transações pendentes e futuras.</string>

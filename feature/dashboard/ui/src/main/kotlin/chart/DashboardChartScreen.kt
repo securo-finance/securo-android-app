@@ -273,6 +273,7 @@ private fun Legend(
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val otherLabel = stringResource(R.string.feature_dashboard_ui_other)
+    val uncategorizedLabel = stringResource(R.string.feature_dashboard_ui_no_category)
     FlowRow(
         Modifier.padding(horizontal = dims.spacing.l, vertical = dims.spacing.l)
             .widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth(),
@@ -292,7 +293,7 @@ private fun Legend(
             ) {
                 Dot(colors[index])
                 Text(
-                    "${share.name ?: otherLabel} ${formatPercent(share.share, locale)}",
+                    "${share.label(otherLabel, uncategorizedLabel)} ${formatPercent(share.share, locale)}",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = if (isSelected) FontWeight.Bold else null,
                     color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -329,7 +330,10 @@ private fun LazyListScope.sliceTransactions(
                 ) {
                     color?.let { Dot(it) }
                     Text(
-                        slice.name ?: stringResource(R.string.feature_dashboard_ui_other),
+                        slice.label(
+                            other = stringResource(R.string.feature_dashboard_ui_other),
+                            uncategorized = stringResource(R.string.feature_dashboard_ui_no_category),
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.semantics { heading() },
                     )

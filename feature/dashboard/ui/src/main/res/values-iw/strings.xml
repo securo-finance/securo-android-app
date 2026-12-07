@@ -15,6 +15,7 @@
     <string name="feature_dashboard_ui_spending_by_category">הוצאות לפי קטגוריה</string>
     <string name="feature_dashboard_ui_no_spending">אין הוצאות החודש.</string>
     <string name="feature_dashboard_ui_other">אחר</string>
+    <string name="feature_dashboard_ui_no_category">ללא קטגוריה</string>
     <string name="feature_dashboard_ui_total">סה״כ</string>
     <string name="feature_dashboard_ui_trend">הכנסות והוצאות, 6 החודשים האחרונים</string>
     <string name="feature_dashboard_ui_trend_note">החודש הנוכחי כולל גם תנועות ממתינות ועתידיות.</string>

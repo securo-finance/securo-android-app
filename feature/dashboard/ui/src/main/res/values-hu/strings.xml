@@ -14,6 +14,7 @@
     <string name="feature_dashboard_ui_spending_by_category">Kiadások kategóriánként</string>
     <string name="feature_dashboard_ui_no_spending">Ebben a hónapban nincs kiadás.</string>
     <string name="feature_dashboard_ui_other">Egyéb</string>
+    <string name="feature_dashboard_ui_no_category">Kategória nélkül</string>
     <string name="feature_dashboard_ui_total">Összesen</string>
     <string name="feature_dashboard_ui_trend">Bevételek és kiadások, utolsó 6 hónap</string>
     <string name="feature_dashboard_ui_trend_note">Az aktuális hónap a függő és jövőbeli tranzakciókat is tartalmazza.</string>
