@@ -251,17 +251,15 @@ private fun DashboardCardFor(
 
         DashBoardItemsKeys.SHORTCUTS -> HomeShortcuts(shortcuts)
 
-        // Opens the spending chart full screen on the slice with the uncategorized spending, whose
-        // transactions it lists (no slice when it's only income).
+        // The count is of every month (Securo's), so the row opens that same list, not this
+        // month's chart slice: the number promised is the number found.
         DashBoardItemsKeys.ATTENTION -> NeedsAttentionCard(
             attention = attention,
             onOpenConnections = shortcuts.onOpenConnections,
             uncategorizedCount = p.uncategorizedCount,
             uncategorizedAmount = p.uncategorizedAmount,
             onOpenFlagged = shortcuts.onOpenFlagged,
-            onOpenUncategorized = {
-                onOpenChart(p.categories.indexOfFirst { null in it.categoryIds }.takeIf { it >= 0 })
-            },
+            onOpenUncategorized = shortcuts.onOpenUncategorized,
         )
 
         DashBoardItemsKeys.CATEGORIES -> SpendingCard(p, onOpenChart = onOpenChart)

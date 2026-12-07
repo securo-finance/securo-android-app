@@ -161,7 +161,8 @@ private fun Transaction.matches(filters: TransactionFilters, needle: String): Bo
     if (filters.accountId != null && accountId != filters.accountId && transfer?.counterpartAccountId != filters.accountId) return false
     when (filters.categoryId) {
         null -> Unit
-        TransactionFilters.UNCATEGORIZED -> if (categoryId != null || transfer != null) return false
+        // A split has no category of its own, but every part has one (Securo doesn't count it either).
+        TransactionFilters.UNCATEGORIZED -> if (categoryId != null || transfer != null || isSplitByCategory) return false
         else -> if (categoryId != filters.categoryId) return false
     }
     when (filters.type) {

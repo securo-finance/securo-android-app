@@ -475,4 +475,5 @@
     <string name="feature_transactions_ui_date_yesterday">Ayer</string>
     <string name="feature_transactions_ui_bulk_total">Total</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">Desvinculado de %1$s</string>
+    <string name="feature_transactions_ui_set_category">Asignar categoría</string>
 </resources>

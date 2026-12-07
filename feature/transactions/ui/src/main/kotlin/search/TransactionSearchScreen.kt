@@ -53,6 +53,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.usesecuro.core.designsystem.component.ShimmerList
+import com.usesecuro.core.ui.category.CategoryListScreen
 import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.feature.transactions.ui.R
@@ -72,12 +73,12 @@ internal fun TransactionSearchRoute(
     onOpenTransaction: (String) -> Unit,
     onBack: () -> Unit,
     onCreateRule: ((RuleFromTransaction) -> Unit)? = null,
-    flaggedOnly: Boolean = false,
+    openOnly: SearchOnly? = null,
     viewModel: TransactionSearchViewModel = hiltViewModel(),
 ) {
-    viewModel.openFlaggedOnly(flaggedOnly)
+    viewModel.openOnly(openOnly)
     val query by viewModel.query.collectAsStateWithLifecycle()
-    val onlyFlagged by viewModel.flaggedOnly.collectAsStateWithLifecycle()
+    val only by viewModel.only.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val selection by viewModel.selection.state.collectAsStateWithLifecycle()
     val categories by viewModel.categoryOptions.collectAsStateWithLifecycle()
@@ -120,8 +121,9 @@ internal fun TransactionSearchRoute(
         categories = categories,
         groups = groups,
         selectionActions = actions,
-        flaggedOnly = onlyFlagged,
-        onFlaggedOnlyChange = viewModel::setFlaggedOnly,
+        only = only,
+        onClearOnly = viewModel::clearOnly,
+        onSetCategory = viewModel::setCategory,
     )
 }
 
@@ -141,10 +143,13 @@ internal fun TransactionSearchScreen(
     categories: List<CategoryOption> = emptyList(),
     groups: List<SplitGroupOption> = emptyList(),
     selectionActions: SelectionActions = SelectionActions(),
-    flaggedOnly: Boolean = false,
-    onFlaggedOnlyChange: (Boolean) -> Unit = {},
+    only: SearchOnly? = null,
+    onClearOnly: () -> Unit = {},
+    onSetCategory: (transactionId: String, categoryId: String) -> Unit = { _, _ -> },
 ) {
     val dims = MaterialTheme.dims
+    // The uncategorized row whose category picker is open, if any.
+    var categorizing by remember { mutableStateOf<String?>(null) }
     val focusManager = LocalFocusManager.current
     val snackbarHostState = remember { SnackbarHostState() }
     val outcomeText = selection.outcome?.let { bulkOutcomeMessage(it) }
@@ -179,8 +184,8 @@ internal fun TransactionSearchScreen(
                         val focusRequester = remember { FocusRequester() }
                         val transition = LocalNavAnimatedContentScope.current.transition
                         LaunchedEffect(transition) {
-                            // Opened to show the flags, not to type: no keyboard over them.
-                            if (focused || flaggedOnly) return@LaunchedEffect
+                            // Opened to show a list, not to type: no keyboard over it.
+                            if (focused || only != null) return@LaunchedEffect
                             snapshotFlow { transition.isSettledOnScreen }.first { it }
                             focusRequester.requestFocus()
                             focused = true
@@ -237,13 +242,22 @@ internal fun TransactionSearchScreen(
                     contentPadding = PaddingValues(bottom = dims.spacing.l),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    if (flaggedOnly) {
-                        // Opened for the flags: the chip shows it, and turns it off.
-                        item(key = "flagged", contentType = "flagged") {
+                    if (only != null) {
+                        // Opened for one list: the chip names it, and turns it off.
+                        item(key = "only", contentType = "only") {
                             FilterChip(
                                 selected = true,
-                                onClick = { onFlaggedOnlyChange(false) },
-                                label = { Text(stringResource(R.string.feature_transactions_ui_flagged)) },
+                                onClick = onClearOnly,
+                                label = {
+                                    Text(
+                                        stringResource(
+                                            when (only) {
+                                                SearchOnly.FLAGGED -> R.string.feature_transactions_ui_flagged
+                                                SearchOnly.UNCATEGORIZED -> R.string.feature_transactions_ui_uncategorized
+                                            },
+                                        ),
+                                    )
+                                },
                             )
                         }
                     }
@@ -300,6 +314,10 @@ internal fun TransactionSearchScreen(
                             selecting = selecting,
                             selected = selecting && transaction.id in selection.selected,
                             onLongClick = { selectionActions.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared },
+                            // In the list of rows with no category, each one gets it in place, as on Home's chart.
+                            onSetCategory = { categorizing = transaction.id }.takeIf {
+                                only == SearchOnly.UNCATEGORIZED && canWrite && !selecting && !transaction.isShared
+                            },
                         )
                     }
                     if (query.isNotBlank() && !selecting) {
@@ -316,6 +334,20 @@ internal fun TransactionSearchScreen(
                 }
             }
         }
+    }
+    categorizing?.let { id ->
+        CategoryListScreen(
+            selectedId = null,
+            options = categories,
+            onSelect = { option ->
+                categorizing = null
+                option?.let { onSetCategory(id, it.id) }
+            },
+            onDismiss = { categorizing = null },
+            searchHint = stringResource(R.string.feature_transactions_ui_category_search),
+            emptyText = stringResource(R.string.feature_transactions_ui_category_none),
+            title = stringResource(R.string.feature_transactions_ui_set_category),
+        )
     }
 }
 

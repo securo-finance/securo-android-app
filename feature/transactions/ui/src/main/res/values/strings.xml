@@ -469,4 +469,5 @@
     <string name="feature_transactions_ui_date_yesterday">Yesterday</string>
     <string name="feature_transactions_ui_bulk_total">Total</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">Unlinked from %1$s</string>
+    <string name="feature_transactions_ui_set_category">Set category</string>
 </resources>

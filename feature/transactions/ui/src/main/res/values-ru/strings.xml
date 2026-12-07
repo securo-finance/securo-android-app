@@ -491,4 +491,5 @@
     <string name="feature_transactions_ui_date_yesterday">Вчера</string>
     <string name="feature_transactions_ui_bulk_total">Итого</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">Связь с %1$s удалена</string>
+    <string name="feature_transactions_ui_set_category">Задать категорию</string>
 </resources>

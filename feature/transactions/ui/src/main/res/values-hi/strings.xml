@@ -459,4 +459,5 @@
     <string name="feature_transactions_ui_date_yesterday">कल</string>
     <string name="feature_transactions_ui_bulk_total">कुल</string>
     <string name="feature_transactions_ui_reimbursement_unlinked">%1$s से लिंक हटाया गया</string>
+    <string name="feature_transactions_ui_set_category">श्रेणी सेट करें</string>
 </resources>
