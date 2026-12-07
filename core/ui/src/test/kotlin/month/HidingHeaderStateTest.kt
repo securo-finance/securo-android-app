@@ -1,0 +1,43 @@
+package com.usesecuro.core.ui.month
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class HidingHeaderStateTest {
+
+    private fun header(height: Float) = HidingHeaderState().apply { heightPx = height }
+
+    @Test
+    fun readingDownSlidesTheHeaderAwayBeforeTheListMoves() {
+        val state = header(height = 120f)
+
+        // The first 120 px of the drag go to the header; the list only gets the rest.
+        val taken = state.connection.onPreScroll(Offset(0f, -200f), NestedScrollSource.UserInput)
+
+        assertEquals(-120f, taken.y, 0f)
+        assertEquals(-120f, state.offsetPx, 0f)
+    }
+
+    @Test
+    fun anyScrollBackUpBringsItBackFirst() {
+        val state = header(height = 120f)
+        state.slideBy(-120f)
+
+        val taken = state.connection.onPreScroll(Offset(0f, 50f), NestedScrollSource.UserInput)
+
+        assertEquals(50f, taken.y, 0f)
+        assertEquals(-70f, state.offsetPx, 0f)
+    }
+
+    @Test
+    fun aShownHeaderLeavesAnUpwardScrollToTheList() {
+        val state = header(height = 120f)
+
+        val taken = state.connection.onPreScroll(Offset(0f, 80f), NestedScrollSource.UserInput)
+
+        assertEquals(0f, taken.y, 0f)
+        assertEquals(0f, state.offsetPx, 0f)
+    }
+}

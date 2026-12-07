@@ -39,6 +39,30 @@ private fun MonthPagerPreview() {
     }
 }
 
+/** The month strip over a month, in the frame that slides it away while Home is read down. */
+@PreviewLightDark
+@Composable
+private fun HidingHeaderPreview() {
+    SecuroTheme {
+        Surface {
+            val dims = MaterialTheme.dims
+            val state = rememberHidingHeaderState()
+            HidingHeader(
+                state = state,
+                enabled = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dims.chart.donutMaxWidth),
+                header = { MonthStrip(months = listOf(SampleMonth), selected = SampleMonth, onSelect = {}) },
+            ) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("September 2026", style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+    }
+}
+
 @PreviewLightDark
 @Composable
 private fun MonthPagePlaceholderPreview() {

@@ -265,6 +265,8 @@ internal fun DashboardScreen(
                             modifier = Modifier.fillMaxSize(),
                             parentPagerMoving = tabsMoving,
                             monthsBack = MONTHS_BACK,
+                            // Home is several screens long: reading down, the strip gives its height back.
+                            hidesHeaderOnScroll = true,
                             // The strip, and a way back to the latest month once another one is open (like Transactions).
                             header = { months, shown, show ->
                                 Column(

@@ -1,5 +1,7 @@
 package com.usesecuro.core.ui.month
 
+import com.usesecuro.core.ui.layout.LocalSectionReselections
+import com.usesecuro.core.ui.layout.taps
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.animation.core.Spring
@@ -7,9 +9,7 @@ import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.spring
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.dims
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
@@ -72,6 +72,11 @@ fun MonthPager(
      * already hold carries on, so swiping past the latest month into the next tab still works.
      */
     parentPagerMoving: Boolean = false,
+    /**
+     * The header slides away while a month is read down and returns on any scroll back up, on a new
+     * month and on a tap of the section that's open: a long month gets the header's height back.
+     */
+    hidesHeaderOnScroll: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     // The range changes only when the last month does, or when the month falls outside it.
@@ -105,17 +110,31 @@ fun MonthPager(
         )
     }
 
-    Column(modifier) {
-        // The shown month changes mid-swipe: read it in its own scope, so only the header recomposes.
-        PagerHeader(header, months, shownMonth = { shownMonth }) { target ->
-            val page = currentMonths.indexOf(target)
-            if (page >= 0) scope.launch { pagerState.animateScrollToPage(page) }
-        }
+    val headerState = rememberHidingHeaderState()
+    val reselections = LocalSectionReselections.current
+    if (hidesHeaderOnScroll) {
+        // Each month opens at its top, so its header comes back with it.
+        LaunchedEffect(month) { headerState.show() }
+        // So does a tap on the open section, which takes the month back to its top.
+        LaunchedEffect(reselections) { reselections?.taps()?.collect { headerState.show() } }
+    }
+
+    HidingHeader(
+        state = headerState,
+        enabled = hidesHeaderOnScroll,
+        modifier = modifier,
+        header = {
+            // The shown month changes mid-swipe: read it in its own scope, so only the header recomposes.
+            PagerHeader(header, months, shownMonth = { shownMonth }) { target ->
+                val page = currentMonths.indexOf(target)
+                if (page >= 0) scope.launch { pagerState.animateScrollToPage(page) }
+            }
+        },
+    ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
+                .fillMaxSize()
                 .settleOnWholePage(pagerState),
             userScrollEnabled = !parentPagerMoving || dragged,
             key = { currentMonths[it].toEpochDays() },
