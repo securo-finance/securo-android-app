@@ -207,4 +207,5 @@
     <string name="core_ui_notifications_unread">Notificações, %1$d por ler</string>
     <string name="core_ui_arrow_to">para</string>
     <string name="core_ui_close">Fechar</string>
+    <string name="core_ui_show_months">Mostrar meses</string>
 </resources>

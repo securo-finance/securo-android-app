@@ -1,6 +1,15 @@
 package com.usesecuro.core.ui.month
 
+import com.usesecuro.core.ui.R
 import com.usesecuro.core.ui.layout.LocalSectionReselections
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import com.usesecuro.core.ui.layout.taps
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
@@ -77,6 +86,11 @@ fun MonthPager(
      * month and on a tap of the section that's open: a long month gets the header's height back.
      */
     hidesHeaderOnScroll: Boolean = false,
+    /**
+     * While the header is hidden, a small pill names the month being read. Off for a screen whose
+     * content already says it on top (Transactions' pinned day headers).
+     */
+    namesMonthWhenHidden: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     // The range changes only when the last month does, or when the month falls outside it.
@@ -130,6 +144,12 @@ fun MonthPager(
                 if (page >= 0) scope.launch { pagerState.animateScrollToPage(page) }
             }
         },
+        // With the strip gone, the month still shows: a small pill that brings the strip back.
+        collapsed = if (namesMonthWhenHidden) {
+            { MonthPill(month = shownMonth, onClick = { scope.launch { headerState.show() } }) }
+        } else {
+            null
+        },
     ) {
         HorizontalPager(
             state = pagerState,
@@ -162,6 +182,33 @@ private fun PagerHeader(
     showMonth: (LocalDate) -> Unit,
 ) {
     header(months, shownMonth(), showMonth)
+}
+
+/**
+ * The month being read, in a small floating pill, while the month strip is hidden: a list read far
+ * down still says which month its numbers belong to. A tap brings the strip back.
+ */
+@Composable
+internal fun MonthPill(month: LocalDate, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val dims = MaterialTheme.dims
+    val locale = LocalLocale.current.platformLocale
+    val label = stringResource(R.string.core_ui_show_months)
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.primary,
+        shadowElevation = dims.component.snackbarShadowElevation,
+        // TalkBack says what the tap does: "December 2026, double-tap to show months".
+        modifier = modifier.semantics { onClick(label = label) { onClick(); true } },
+    ) {
+        Text(
+            text = formatMonthYear(month, locale),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+        )
+    }
 }
 
 /** A month's content while pages slide: shimmering rows, cheap to draw (the sweep only redraws). */

@@ -19,6 +19,14 @@ private val SampleMonth = LocalDate(2026, 9, 1)
 
 @PreviewLightDark
 @Composable
+private fun MonthPillPreview() {
+    SecuroTheme {
+        MonthPill(month = SampleMonth, onClick = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
 private fun MonthPagerPreview() {
     SecuroTheme {
         Surface {

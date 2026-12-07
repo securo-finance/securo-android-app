@@ -207,4 +207,5 @@
     <string name="core_ui_notifications_unread">Upozornenia, neprečítané: %1$d</string>
     <string name="core_ui_arrow_to">na</string>
     <string name="core_ui_close">Zavrieť</string>
+    <string name="core_ui_show_months">Zobraziť mesiace</string>
 </resources>
