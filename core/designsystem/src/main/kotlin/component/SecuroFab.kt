@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -19,8 +22,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 /**
- * A screen's "create" button with a label [text] and an optional [icon] before it; Material's
- * medium extended FAB on wide windows, where the standard one looks small.
+ * A screen's "create" button with a label [text] and an [icon] before it; Material's medium
+ * extended FAB on wide windows, where the standard one looks small.
+ *
+ * The icon defaults to the plus: a tinted pill with only a word reads as a chip or a filter, and
+ * the plus is the glyph people already know for "create". Pass another icon only when the action
+ * isn't "add" (settling up in a group).
  *
  * Built on the extended FAB's content form (a row we fill): with its `text` / `icon` slots,
  * Material 3 1.5.0-rc01 leaves the text out of the accessibility tree, so screen readers announced
@@ -33,15 +40,13 @@ fun SecuroExtendedFab(
     text: String,
     modifier: Modifier = Modifier,
     visible: Boolean = true,
-    icon: (@Composable () -> Unit)? = null,
+    icon: @Composable () -> Unit = { Icon(Icons.Rounded.Add, contentDescription = null) },
 ) {
     // Shrinks into its corner when [visible] turns false (see FabScrollVisibility).
     val fabModifier = modifier.animateFloatingActionButton(visible, Alignment.BottomEnd)
     val content: @Composable RowScope.() -> Unit = {
-        if (icon != null) {
-            icon()
-            Spacer(Modifier.width(MaterialTheme.dims.spacing.m))
-        }
+        icon()
+        Spacer(Modifier.width(MaterialTheme.dims.spacing.m))
         Text(text)
     }
     if (isWideWindow()) {
