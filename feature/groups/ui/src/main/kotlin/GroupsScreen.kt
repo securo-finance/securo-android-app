@@ -40,7 +40,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
@@ -63,7 +62,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import com.usesecuro.core.ui.state.EmptyStateIcon
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -200,12 +202,7 @@ internal fun GroupsScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
                         ) {
-                            Icon(
-                                Icons.Rounded.Groups,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(dims.avatar.large)
-                            )
+                            EmptyStateIcon(painterResource(SecuroIcons.Groups))
                             Text(
                                 stringResource(R.string.feature_groups_ui_empty_title),
                                 style = MaterialTheme.typography.titleMedium
@@ -324,7 +321,7 @@ internal fun GroupAvatar(color: String, size: Dp = MaterialTheme.dims.avatar.med
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            Icons.Rounded.Groups,
+            painterResource(SecuroIcons.Groups),
             contentDescription = null,
             tint = tint,
             modifier = Modifier.size(size * AVATAR_ICON_RATIO)

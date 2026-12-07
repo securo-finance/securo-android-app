@@ -5,18 +5,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.EventBusy
 import androidx.compose.material.icons.rounded.Flag
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Payments
-import androidx.compose.material.icons.rounded.Receipt
-import androidx.compose.material.icons.rounded.Savings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
@@ -144,18 +143,22 @@ internal class NotificationTextWriter(
             .format(Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()))
 }
 
-internal val NotificationDetails.icon: ImageVector
-    get() = when (this) {
-        is NotificationDetails.ConnectionError -> Icons.Rounded.LinkOff
-        is NotificationDetails.RecurringFailed -> Icons.Rounded.EventBusy
-        is NotificationDetails.BudgetThreshold -> Icons.Rounded.Savings
-        is NotificationDetails.FlagsOverdue -> Icons.Rounded.Flag
-        is NotificationDetails.ReconciliationPending -> Icons.Rounded.Link
-        is NotificationDetails.InvoiceOverdue -> Icons.Rounded.Receipt
-        is NotificationDetails.GroupExpense -> Icons.Rounded.Groups
-        is NotificationDetails.GroupSettlement -> Icons.Rounded.Payments
-        is NotificationDetails.BackupFailed -> Icons.Rounded.CloudOff
-        NotificationDetails.Unknown -> Icons.Rounded.Notifications
+/**
+ * The row's glyph is the one the app already draws for the place the notification is about (a budget
+ * alert shows Budgets' glyph, never the piggy bank of savings), so it can be read before the sentence.
+ * States with no place of their own keep their state glyph, the same as Home's "Needs attention".
+ */
+internal val NotificationDetails.icon: Painter
+    @Composable get() = when (this) {
+        is NotificationDetails.ConnectionError -> rememberVectorPainter(Icons.Rounded.LinkOff)
+        is NotificationDetails.RecurringFailed -> rememberVectorPainter(Icons.Rounded.EventBusy)
+        is NotificationDetails.BudgetThreshold -> painterResource(SecuroIcons.Budgets)
+        is NotificationDetails.FlagsOverdue -> rememberVectorPainter(Icons.Rounded.Flag)
+        is NotificationDetails.ReconciliationPending -> rememberVectorPainter(Icons.Rounded.Link)
+        is NotificationDetails.InvoiceOverdue -> painterResource(SecuroIcons.Invoices)
+        is NotificationDetails.GroupExpense, is NotificationDetails.GroupSettlement -> painterResource(SecuroIcons.Groups)
+        is NotificationDetails.BackupFailed -> rememberVectorPainter(Icons.Rounded.CloudOff)
+        NotificationDetails.Unknown -> rememberVectorPainter(Icons.Rounded.Notifications)
     }
 
 /**
