@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Outro</string>
     <string name="feature_agents_ui_proposal_type_income">Receita</string>
     <string name="feature_agents_ui_proposal_type_expense">Despesa</string>
+    <string name="feature_agents_ui_attach">Anexar foto ou PDF</string>
+    <string name="feature_agents_ui_attach_camera">Tirar fotografia</string>
+    <string name="feature_agents_ui_attach_gallery">Escolher da galeria</string>
+    <string name="feature_agents_ui_attach_pdf">Escolher um PDF</string>
+    <string name="feature_agents_ui_attach_list">Ficheiros anexados</string>
+    <string name="feature_agents_ui_attach_remove">Remover %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Só é possível anexar fotos (PNG, JPEG, WebP) e PDFs.</string>
+    <string name="feature_agents_ui_attach_error_count">Anexe até 3 ficheiros de cada vez.</string>
+    <string name="feature_agents_ui_attach_error_size">Os ficheiros são demasiado grandes. Mantenha o total abaixo de 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Não foi possível ler um dos ficheiros.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Nenhuma aplicação de câmara disponível neste telemóvel.</string>
 </resources>

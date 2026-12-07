@@ -9,6 +9,7 @@ import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.asServerMessage
 import com.usesecuro.core.network.toNetworkFailure
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
@@ -36,6 +37,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import retrofit2.HttpException
 import java.io.IOException
+import java.util.Base64
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -72,9 +74,17 @@ class AgentsRemoteDataSource @Inject constructor(
 
     suspend fun cancelRun(runId: String): AgentsError? = send { it.cancelRun(runId) }
 
-    /** `POST /api/agents/{id}/chat`: the answer as it is written. */
-    fun chat(agentId: String, content: String, conversationId: String?): Flow<ChatEvent> = stream { baseUrl ->
-        val body = json.encodeToString(SendMessageDto.serializer(), SendMessageDto(content, conversationId, SendMessageDto.CHANNEL))
+    /** `POST /api/agents/{id}/chat`: the answer as it is written. The files are encoded off the main thread. */
+    fun chat(
+        agentId: String,
+        content: String,
+        conversationId: String?,
+        attachments: List<OutgoingAttachment> = emptyList(),
+    ): Flow<ChatEvent> = stream { baseUrl ->
+        val files = attachments.map { file ->
+            ChatAttachmentDto(id = file.id, name = file.name, mediaType = file.mediaType, data = Base64.getEncoder().encodeToString(file.bytes))
+        }
+        val body = json.encodeToString(SendMessageDto.serializer(), SendMessageDto(content, conversationId, SendMessageDto.CHANNEL, files))
         Request.Builder()
             .url(baseUrl.resolve("api/agents/$agentId/chat") ?: return@stream null)
             .header(ACCEPT, EVENT_STREAM)
@@ -108,7 +118,7 @@ class AgentsRemoteDataSource @Inject constructor(
         try {
             call.execute().use { response ->
                 if (!response.isSuccessful) {
-                    emit(ChatEvent.Failed(response.toError()))
+                    emit(response.toFailure())
                     return@use
                 }
                 val source = response.body.source()
@@ -242,13 +252,19 @@ class AgentsRemoteDataSource @Inject constructor(
 
     private fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
 
-    private fun Response.toError(): AgentsError {
+    /** A refused message; a refused file (too large, wrong type, a locked PDF) says why in the server's words. */
+    private fun Response.toFailure(): ChatEvent.Failed {
         val detail = try {
             body.string()
         } catch (_: IOException) {
             ""
         }
-        return statusError(code, detail)
+        val message = if (code == HttpStatus.PAYLOAD_TOO_LARGE || code == HttpStatus.UNPROCESSABLE_ENTITY) {
+            stringDetail(detail)?.asServerMessage()?.takeIf { it.isNotBlank() }
+        } else {
+            null
+        }
+        return ChatEvent.Failed(statusError(code, detail), message)
     }
 
     private fun statusError(code: Int, detail: String): AgentsError = when (code) {

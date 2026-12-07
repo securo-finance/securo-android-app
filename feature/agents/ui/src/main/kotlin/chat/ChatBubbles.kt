@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -42,33 +43,54 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Dp
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.ChatAttachment
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
 import com.usesecuro.feature.agents.ui.R
+import com.usesecuro.feature.agents.ui.chat.attach.SentFiles
 
 @Composable
 internal fun MessageBubble(
     message: ChatMessage,
     proposals: ProposalsUi,
     onApply: (AgentProposal) -> Unit,
+    thumbnails: Map<String, ImageBitmap>,
     modifier: Modifier = Modifier,
 ) {
     when (message.role) {
-        ChatRole.USER -> QuestionBubble(message.text, modifier)
+        ChatRole.USER -> QuestionBubble(message.text, message.attachments, thumbnails, modifier)
         ChatRole.AGENT -> Answer(message.text, message.tools, message.cards, proposals, onApply, modifier)
     }
 }
 
-/** The person's question: a bubble at the end side, hugging its text up to four fifths of the width. */
+/**
+ * The person's question: a bubble at the end side, hugging its text up to four fifths of the width.
+ * The files it carried sit just above it, at the same side: photos as pictures, PDFs by name.
+ */
 @Composable
-private fun QuestionBubble(text: String, modifier: Modifier = Modifier) {
+private fun QuestionBubble(
+    text: String,
+    files: List<ChatAttachment>,
+    thumbnails: Map<String, ImageBitmap>,
+    modifier: Modifier = Modifier,
+) {
     val dims = MaterialTheme.dims
     val corner = dims.corner.bubble
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+        if (files.isNotEmpty()) SentFiles(files, thumbnails)
+        if (text.isNotBlank()) QuestionText(text, corner)
+    }
+}
+
+@Composable
+private fun QuestionText(text: String, corner: Dp) {
+    val dims = MaterialTheme.dims
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         Spacer(Modifier.weight(1f - QUESTION_WIDTH))
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer,

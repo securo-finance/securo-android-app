@@ -1,12 +1,16 @@
 package com.usesecuro.feature.agents.ui.chat
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.ImageBitmap
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AnswerCard
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
+import com.usesecuro.feature.agents.repositoryapi.ChatAttachment
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment.Companion.MAX_FILES
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
 
 /** The chat with the workspace's agent, one conversation at a time. */
 @Immutable
@@ -29,9 +33,20 @@ internal data class AgentChatUiState(
     val errorFromApply: Boolean = false,
     /** Which of the agent's proposals were applied, are being applied, or came back out of date. */
     val proposals: ProposalsUi = ProposalsUi(),
+    /** Files ready to go with the next message, in the order they were picked. */
+    val files: List<ChatAttachment> = emptyList(),
+    /** Files being read and shrunk: a placeholder each, and Send waits for them. */
+    val preparing: Int = 0,
+    /** Small pictures of the photos sent from this phone, by file id, for the field and the bubbles. */
+    val thumbnails: Map<String, ImageBitmap> = emptyMap(),
+    /** Why a picked file wasn't attached, shown once. */
+    val attachProblem: AttachProblem? = null,
 ) {
     val isWorking: Boolean get() = answer != null
-    val canSend: Boolean get() = agent != null && !isWorking && draft.isNotBlank()
+    val canSend: Boolean get() = agent != null && !isWorking && preparing == 0 && (draft.isNotBlank() || files.isNotEmpty())
+
+    /** Another file fits: the server takes three a message. */
+    val canAttach: Boolean get() = agent != null && files.size + preparing < MAX_FILES
     val isNewConversation: Boolean get() = messages.isEmpty() && answer == null
 }
 
@@ -66,4 +81,15 @@ internal sealed interface AgentChatAction {
 
     /** Makes the change the agent proposed, with the same request the web sends. */
     data class ApplyProposal(val proposal: AgentProposal) : AgentChatAction
+
+    /** Photos or PDFs picked (or a photo just taken), as `content://` addresses, to go with the next message. */
+    data class Attach(val uris: List<String>) : AgentChatAction
+
+    /** Takes a file back off the next message. */
+    data class Detach(val id: String) : AgentChatAction
+
+    /** A file couldn't be picked at all (no camera app): said like a refused file. */
+    data class ReportAttachProblem(val problem: AttachProblem) : AgentChatAction
+
+    data object DismissAttachProblem : AgentChatAction
 }

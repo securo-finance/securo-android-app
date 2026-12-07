@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">Άλλο</string>
     <string name="feature_agents_ui_proposal_type_income">Έσοδο</string>
     <string name="feature_agents_ui_proposal_type_expense">Έξοδο</string>
+    <string name="feature_agents_ui_attach">Επισύναψη φωτογραφίας ή PDF</string>
+    <string name="feature_agents_ui_attach_camera">Λήψη φωτογραφίας</string>
+    <string name="feature_agents_ui_attach_gallery">Επιλογή από τη συλλογή</string>
+    <string name="feature_agents_ui_attach_pdf">Επιλογή PDF</string>
+    <string name="feature_agents_ui_attach_list">Συνημμένα αρχεία</string>
+    <string name="feature_agents_ui_attach_remove">Αφαίρεση %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">Μπορείς να επισυνάψεις μόνο φωτογραφίες (PNG, JPEG, WebP) και PDF.</string>
+    <string name="feature_agents_ui_attach_error_count">Επισύναψε έως 3 αρχεία τη φορά.</string>
+    <string name="feature_agents_ui_attach_error_size">Τα αρχεία είναι πολύ μεγάλα. Κράτησε το σύνολο κάτω από 10 MB.</string>
+    <string name="feature_agents_ui_attach_error_unreadable">Ένα αρχείο δεν ήταν δυνατό να διαβαστεί.</string>
+    <string name="feature_agents_ui_attach_error_no_camera">Δεν υπάρχει εφαρμογή κάμερας σε αυτό το τηλέφωνο.</string>
 </resources>

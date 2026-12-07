@@ -3,12 +3,15 @@ package com.usesecuro.feature.agents.repository
 import com.usesecuro.feature.agents.data.remote.ActiveRunDto
 import com.usesecuro.feature.agents.data.remote.AgentDto
 import com.usesecuro.feature.agents.data.remote.AnswerCards
+import com.usesecuro.feature.agents.data.remote.AttachmentMetaDto
 import com.usesecuro.feature.agents.data.remote.ConversationDto
 import com.usesecuro.feature.agents.data.remote.MessageDto
 import com.usesecuro.feature.agents.data.remote.UnreadItemDto
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentRun
 import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.AttachmentKind
+import com.usesecuro.feature.agents.repositoryapi.ChatAttachment
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.Conversation
@@ -82,7 +85,12 @@ internal fun List<MessageDto>.toChatMessages(json: Json): List<ChatMessage> {
         when (message.role) {
             "user" -> {
                 closeAnswer()
-                chat += ChatMessage(id = message.id, role = ChatRole.USER, text = message.content.orEmpty())
+                chat += ChatMessage(
+                    id = message.id,
+                    role = ChatRole.USER,
+                    text = message.content.orEmpty(),
+                    attachments = message.attachments.orEmpty().map { it.toModel() },
+                )
             }
             "assistant" -> {
                 if (answerId == null) answerId = message.id
@@ -117,3 +125,13 @@ internal fun String.toEpochMillis(): Long? = try {
 
 private const val TOOL_PREFIX = "tool:"
 private const val PARAGRAPH = "\n\n"
+
+/** A file the message was sent with; the server's kind is `image` or `pdf`. */
+internal fun AttachmentMetaDto.toModel(): ChatAttachment = ChatAttachment(
+    id = id,
+    name = name.ifBlank { UNNAMED_FILE },
+    kind = if (kind == "pdf") AttachmentKind.PDF else AttachmentKind.IMAGE,
+    sizeBytes = size,
+)
+
+private const val UNNAMED_FILE = "file"

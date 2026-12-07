@@ -1,5 +1,10 @@
 package com.usesecuro.feature.agents.ui.chat
 
+import android.content.ActivityNotFoundException
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.AddComment
+import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.SmartToy
 import androidx.compose.material.icons.rounded.Stop
@@ -37,7 +43,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -45,6 +55,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
@@ -60,7 +71,14 @@ import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
+import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.ui.R
+import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
+import com.usesecuro.feature.agents.ui.chat.attach.AttachSheet
+import com.usesecuro.feature.agents.ui.chat.attach.AttachSource
+import com.usesecuro.feature.agents.ui.chat.attach.PendingFiles
+import com.usesecuro.feature.agents.ui.chat.attach.messageRes
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun AgentChatRoute(
@@ -74,11 +92,45 @@ internal fun AgentChatRoute(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    val attach = { uris: List<Uri> -> if (uris.isNotEmpty()) viewModel.onAction(AgentChatAction.Attach(uris.map(Uri::toString))) }
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(OutgoingAttachment.MAX_FILES)) { attach(it) }
+    val pdfs = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { attach(it) }
+    // Where the camera writes, kept across the app being stopped while the camera is open.
+    var photoTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+        val target = photoTarget
+        photoTarget = null
+        if (taken && target != null) attach(listOf(target.toUri()))
+    }
     AgentChatScreen(
         uiState = uiState,
         onAction = viewModel::onAction,
         onBack = onBack,
         onOpenHistory = onOpenHistory,
+        onPickFiles = { source ->
+            try {
+                when (source) {
+                    AttachSource.GALLERY -> gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    AttachSource.PDF -> pdfs.launch(arrayOf(OutgoingAttachment.PDF_MEDIA_TYPE))
+                    AttachSource.CAMERA -> scope.launch {
+                        val target = viewModel.cameraTarget()
+                        if (target == null) {
+                            viewModel.onAction(AgentChatAction.ReportAttachProblem(AttachProblem.UNREADABLE))
+                            return@launch
+                        }
+                        photoTarget = target
+                        try {
+                            camera.launch(target.toUri())
+                        } catch (_: ActivityNotFoundException) {
+                            viewModel.onAction(AgentChatAction.ReportAttachProblem(AttachProblem.NO_CAMERA))
+                        }
+                    }
+                }
+            } catch (_: ActivityNotFoundException) {
+                viewModel.onAction(AgentChatAction.ReportAttachProblem(AttachProblem.UNREADABLE))
+            }
+        },
         modifier = modifier,
     )
 }
@@ -95,8 +147,16 @@ internal fun AgentChatScreen(
     onBack: () -> Unit,
     onOpenHistory: () -> Unit,
     modifier: Modifier = Modifier,
+    onPickFiles: (AttachSource) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val attachProblemText = uiState.attachProblem?.let { stringResource(it.messageRes) }
+    LaunchedEffect(attachProblemText) {
+        if (attachProblemText != null) {
+            snackbarHostState.showSnackbar(attachProblemText, SnackbarTone.Error)
+            onAction(AgentChatAction.DismissAttachProblem)
+        }
+    }
     val errorText = uiState.error?.let { error ->
         uiState.errorMessage?.takeIf { error == AgentsError.SERVER_ERROR }
             ?: if (uiState.errorFromApply && error == AgentsError.SERVER_ERROR) {
@@ -147,7 +207,7 @@ internal fun AgentChatScreen(
                     else -> Conversation(uiState, onApply = { onAction(AgentChatAction.ApplyProposal(it)) })
                 }
             }
-            if (uiState.agent != null) Composer(uiState, onAction)
+            if (uiState.agent != null) Composer(uiState, onAction, onPickFiles)
         }
     }
 }
@@ -167,7 +227,7 @@ private fun Conversation(uiState: AgentChatUiState, onApply: (AgentProposal) -> 
         verticalArrangement = Arrangement.spacedBy(dims.spacing.l, Alignment.Bottom),
     ) {
         uiState.answer?.let { answer -> item(key = STREAMING_KEY) { StreamingBubble(answer, uiState.proposals, onApply) } }
-        items(items, key = { it.id }) { message -> MessageBubble(message, uiState.proposals, onApply) }
+        items(items, key = { it.id }) { message -> MessageBubble(message, uiState.proposals, onApply, uiState.thumbnails) }
     }
 }
 
@@ -239,38 +299,77 @@ private fun Blocked(error: AgentsError, onRetry: () -> Unit) {
     }
 }
 
-/** The field and Send, which turns into Stop while the agent answers. */
+/**
+ * The field and Send, which turns into Stop while the agent answers. The paperclip at its start
+ * attaches a photo or PDF; what is attached waits above the field, where it can still be taken back.
+ */
 @Composable
-private fun Composer(uiState: AgentChatUiState, onAction: (AgentChatAction) -> Unit) {
+private fun Composer(uiState: AgentChatUiState, onAction: (AgentChatAction) -> Unit, onPickFiles: (AttachSource) -> Unit) {
     val dims = MaterialTheme.dims
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    if (choosing) {
+        AttachSheet(
+            onPick = { source ->
+                choosing = false
+                onPickFiles(source)
+            },
+            onDismiss = { choosing = false },
+        )
+    }
     Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = dims.spacing.none) {
-        Row(
+        Column(
             Modifier
                 .fillMaxWidth()
                 .contentWidth()
-                .navigationBarsPadding()
-                .padding(start = dims.spacing.l, end = dims.spacing.s, top = dims.spacing.s, bottom = dims.spacing.s),
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+                .navigationBarsPadding(),
         ) {
-            SecuroTextField(
-                value = uiState.draft,
-                onValueChange = { onAction(AgentChatAction.Draft(it)) },
-                modifier = Modifier.weight(1f),
-                placeholder = { Text(stringResource(R.string.feature_agents_ui_placeholder)) },
-                maxLines = COMPOSER_MAX_LINES,
-                shape = MaterialTheme.shapes.extraLarge,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Default),
-            )
-            Box(Modifier.padding(bottom = dims.spacing.xs)) {
-                if (uiState.isWorking) {
-                    FilledTonalIconButton(onClick = { onAction(AgentChatAction.Stop) }) {
-                        Icon(Icons.Rounded.Stop, contentDescription = stringResource(R.string.feature_agents_ui_stop))
-                    }
-                } else {
-                    FilledIconButton(onClick = { onAction(AgentChatAction.Send) }, enabled = uiState.canSend) {
-                        Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = stringResource(R.string.feature_agents_ui_send))
-                    }
+            if (uiState.files.isNotEmpty() || uiState.preparing > 0) {
+                PendingFiles(
+                    files = uiState.files,
+                    preparing = uiState.preparing,
+                    thumbnails = uiState.thumbnails,
+                    onRemove = { onAction(AgentChatAction.Detach(it)) },
+                    // Starts under the paperclip's glyph, so the files line up with what added them.
+                    modifier = Modifier.padding(start = dims.spacing.l, end = dims.spacing.l, top = dims.spacing.s),
+                )
+            }
+            ComposerRow(uiState, onAction, onAttach = { choosing = true })
+        }
+    }
+}
+
+@Composable
+private fun ComposerRow(uiState: AgentChatUiState, onAction: (AgentChatAction) -> Unit, onAttach: () -> Unit) {
+    val dims = MaterialTheme.dims
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = dims.spacing.xs, end = dims.spacing.s, top = dims.spacing.s, bottom = dims.spacing.s),
+        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs),
+    ) {
+        Box(Modifier.padding(bottom = dims.spacing.xs)) {
+            IconButton(onClick = onAttach, enabled = uiState.canAttach && !uiState.isWorking) {
+                Icon(Icons.Rounded.AttachFile, contentDescription = stringResource(R.string.feature_agents_ui_attach))
+            }
+        }
+        SecuroTextField(
+            value = uiState.draft,
+            onValueChange = { onAction(AgentChatAction.Draft(it)) },
+            modifier = Modifier.weight(1f),
+            placeholder = { Text(stringResource(R.string.feature_agents_ui_placeholder)) },
+            maxLines = COMPOSER_MAX_LINES,
+            shape = MaterialTheme.shapes.extraLarge,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Default),
+        )
+        Box(Modifier.padding(start = dims.spacing.xs, bottom = dims.spacing.xs)) {
+            if (uiState.isWorking) {
+                FilledTonalIconButton(onClick = { onAction(AgentChatAction.Stop) }) {
+                    Icon(Icons.Rounded.Stop, contentDescription = stringResource(R.string.feature_agents_ui_stop))
+                }
+            } else {
+                FilledIconButton(onClick = { onAction(AgentChatAction.Send) }, enabled = uiState.canSend) {
+                    Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = stringResource(R.string.feature_agents_ui_send))
                 }
             }
         }

@@ -125,4 +125,15 @@
     <string name="feature_agents_ui_proposal_asset_type_other">其他</string>
     <string name="feature_agents_ui_proposal_type_income">收入</string>
     <string name="feature_agents_ui_proposal_type_expense">支出</string>
+    <string name="feature_agents_ui_attach">附加照片或 PDF</string>
+    <string name="feature_agents_ui_attach_camera">拍照</string>
+    <string name="feature_agents_ui_attach_gallery">从图库选择</string>
+    <string name="feature_agents_ui_attach_pdf">选择 PDF</string>
+    <string name="feature_agents_ui_attach_list">已附加的文件</string>
+    <string name="feature_agents_ui_attach_remove">移除 %1$s</string>
+    <string name="feature_agents_ui_attach_error_type">只能附加照片（PNG、JPEG、WebP）和 PDF。</string>
+    <string name="feature_agents_ui_attach_error_count">一次最多附加 3 个文件。</string>
+    <string name="feature_agents_ui_attach_error_size">文件太大。总大小请保持在 10 MB 以下。</string>
+    <string name="feature_agents_ui_attach_error_unreadable">无法读取其中一个文件。</string>
+    <string name="feature_agents_ui_attach_error_no_camera">此手机上没有可用的相机应用。</string>
 </resources>

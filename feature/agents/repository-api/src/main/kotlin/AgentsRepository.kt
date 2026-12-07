@@ -29,8 +29,16 @@ interface AgentsRepository {
     /** The run still writing an answer in this conversation, to follow it; `null` when none. */
     suspend fun activeRun(conversationId: String): String?
 
-    /** Sends [content] to the agent and streams its answer; a new conversation when [conversationId] is `null`. */
-    fun send(agentId: String, content: String, conversationId: String?): Flow<ChatEvent>
+    /**
+     * Sends [content] and up to three [attachments] (photos or PDFs, read for this request only and
+     * never stored) to the agent, and streams its answer; a new conversation when [conversationId] is `null`.
+     */
+    fun send(
+        agentId: String,
+        content: String,
+        conversationId: String?,
+        attachments: List<OutgoingAttachment> = emptyList(),
+    ): Flow<ChatEvent>
 
     /** Follows a run that is already going, from its start. */
     fun follow(runId: String): Flow<ChatEvent>
@@ -104,6 +112,8 @@ data class ChatMessage(
     val tools: List<String> = emptyList(),
     /** What the answer brought besides its text (proposals to apply), in order. */
     val cards: List<AnswerCard> = emptyList(),
+    /** The files sent with the person's message: only their names, kinds and sizes stay. */
+    val attachments: List<ChatAttachment> = emptyList(),
 )
 
 enum class ChatRole { USER, AGENT }
