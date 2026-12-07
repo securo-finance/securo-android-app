@@ -26,7 +26,7 @@ internal data class AgentChatUiState(
 ) {
     val isWorking: Boolean get() = answer != null
     val canSend: Boolean get() = agent != null && !isWorking && draft.isNotBlank()
-    val isNewConversation: Boolean get() = conversationId == null && messages.isEmpty() && answer == null
+    val isNewConversation: Boolean get() = messages.isEmpty() && answer == null
 }
 
 /** The answer as it streams in: its text so far, what the agent is doing, and the tools it used. */

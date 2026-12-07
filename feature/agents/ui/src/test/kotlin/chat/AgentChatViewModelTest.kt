@@ -88,6 +88,20 @@ class AgentChatViewModelTest {
     }
 
     @Test
+    fun aFirstQuestionThatFailsBringsTheStarterQuestionsBack() = runTest {
+        // The server opens the conversation before the model fails: the screen is still empty.
+        repository.answer = listOf(ChatEvent.ConversationStarted("c1"), ChatEvent.Failed(AgentsError.UNAVAILABLE))
+        val viewModel = AgentChatViewModel(null, repository)
+
+        viewModel.onAction(AgentChatAction.Ask("How much did I spend this month?"))
+
+        val state = viewModel.uiState.value
+        assertEquals("c1", state.conversationId)
+        assertTrue(state.isNewConversation)
+        assertEquals("How much did I spend this month?", state.draft)
+    }
+
+    @Test
     fun openingAConversationReadsItAndMarksItSeen() = runTest {
         repository.messagesByConversation["c1"] = listOf(
             ChatMessage(id = "1", role = ChatRole.USER, text = "Hi"),
