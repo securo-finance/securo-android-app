@@ -32,7 +32,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FileUpload
-import androidx.compose.material3.LinearProgressIndicator
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -161,11 +162,10 @@ internal fun AccountDetailScreen(
                     dims.skeleton.chart
                 )
             )
-        } else {
+        } else Box(Modifier.fillMaxSize().padding(padding)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
                     .verticalScroll(rememberScrollState())
                     // Centered, at most the content width, on tablets; the whole width still scrolls.
                     .wrapContentWidth()
@@ -173,7 +173,6 @@ internal fun AccountDetailScreen(
                     .padding(dims.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
             ) {
-                if (uiState.isWorking) LinearProgressIndicator(Modifier.fillMaxWidth())
                 if (account.syncState == SyncState.CONFLICT) ConflictCard(account, onAction)
                 BalanceCard(account, uiState.loanSchedule)
                 // Securo 0.20: bring the loan in line with what the lender says is owed.
@@ -204,6 +203,8 @@ internal fun AccountDetailScreen(
                     onEdit = onEdit
                 )
             }
+            // Over the content's top edge, so it never pushes the buttons the thumb is reaching for.
+            WorkingBar(uiState.isWorking, Modifier.align(Alignment.TopCenter))
         }
     }
 
