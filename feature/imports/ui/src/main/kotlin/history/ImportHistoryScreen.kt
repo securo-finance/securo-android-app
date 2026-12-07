@@ -43,6 +43,7 @@ import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.money.MoneyText
@@ -163,6 +164,8 @@ internal fun ImportHistoryScreen(
                                 canUndo = canWrite,
                                 isUndoing = uiState.undoing == log.id,
                                 onUndo = { confirmUndo = log.id },
+                                // An undone import leaves and the cards below glide up into its place.
+                                modifier = listItemMotion(),
                             )
                         }
                     }
