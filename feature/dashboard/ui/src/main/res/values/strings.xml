@@ -123,4 +123,8 @@
         <item quantity="one">%d bank connection</item>
         <item quantity="other">%d bank connections</item>
     </plurals>
+    <!-- "Customize dashboard": optional cards turned on and off from a sheet. -->
+    <string name="feature_dashboard_ui_personalize">Customize dashboard</string>
+    <string name="feature_dashboard_ui_personalize_note">Choose the cards it shows. The summary and alerts always show.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Shortcuts</string>
 </resources>

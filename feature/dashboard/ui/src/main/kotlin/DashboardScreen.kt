@@ -55,6 +55,9 @@ import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
@@ -115,6 +118,7 @@ internal fun DashboardRoute(
         onRefresh = { viewModel.refresh(showProgress = true) },
         onRetry = { viewModel.refresh() },
         onDismissError = viewModel::dismissError,
+        onCardShownChange = viewModel::setCardShown,
         modifier = modifier,
     )
 }
@@ -137,8 +141,10 @@ internal fun DashboardScreen(
     calendarActions: CalendarActions = CalendarActions(),
     calendarSelection: DeleteSelection = DeleteSelection(),
     selectionActions: DeleteSelectionActions = DeleteSelectionActions(),
+    onCardShownChange: (DashBoardItemsKeys, Boolean) -> Unit = { _, _ -> },
 ) {
     val dims = MaterialTheme.dims
+    var personalizing by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     // Viewers can't delete, so there's no selection; while one is on, its bar replaces the top bar and the tabs.
     val canWrite = LocalWorkspaceAccess.current.canWrite
@@ -298,7 +304,7 @@ internal fun DashboardScreen(
                             ) {
                                 // The shortcut row reports here, so the + button steps aside while it shows.
                                 CompositionLocalProvider(LocalShortcutsInView provides shortcutsInView) {
-                                    MonthContent(uiState, onRetry, onOpenChart, shortcuts)
+                                    MonthContent(uiState, onRetry, onOpenChart, shortcuts, onPersonalize = { personalizing = true })
                                 }
                             }
                         }
@@ -316,6 +322,14 @@ internal fun DashboardScreen(
                 }
             }
         }
+    }
+
+    if (personalizing) {
+        PersonalizeHomeSheet(
+            hidden = uiState.hiddenCards,
+            onShownChange = onCardShownChange,
+            onDismiss = { personalizing = false },
+        )
     }
 
     if (view == DashboardView.CALENDAR && calendar.pickingCategory) {
