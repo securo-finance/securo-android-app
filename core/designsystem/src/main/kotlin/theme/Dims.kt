@@ -286,6 +286,10 @@ data class ComponentSizes(
     val chatPhoto: Dp = 72.dp,
     /** Widest a file's name runs on a chat file chip before it is shortened in the middle. */
     val chatFileNameWidth: Dp = 160.dp,
+    /** The live level of a voice message being recorded. */
+    val voiceWaveHeight: Dp = 24.dp,
+    /** The red dot that says the microphone is on. */
+    val voiceDot: Dp = 8.dp,
     val priorityFieldWidth: Dp = 112.dp,
     val splitPartWidth: Dp = 140.dp,
     val segmentedFieldWidth: Dp = 144.dp,

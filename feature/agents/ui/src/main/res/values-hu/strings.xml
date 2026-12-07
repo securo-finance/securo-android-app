@@ -136,4 +136,14 @@
     <string name="feature_agents_ui_attach_error_size">A fájlok túl nagyok. Összesen maradj 10 MB alatt.</string>
     <string name="feature_agents_ui_attach_error_unreadable">Az egyik fájlt nem sikerült beolvasni.</string>
     <string name="feature_agents_ui_attach_error_no_camera">Ezen a telefonon nincs kameraalkalmazás.</string>
+    <string name="feature_agents_ui_voice_start">Üzenet bediktálása</string>
+    <string name="feature_agents_ui_voice_stop">Leállítás és átírás</string>
+    <string name="feature_agents_ui_voice_cancel">Felvétel elvetése</string>
+    <string name="feature_agents_ui_voice_transcribing">Átírás…</string>
+    <string name="feature_agents_ui_voice_empty">Nem sikerült beszédet érzékelni. Próbáld újra.</string>
+    <string name="feature_agents_ui_voice_failed">A felvételt nem sikerült átírni. Próbáld újra.</string>
+    <string name="feature_agents_ui_voice_off">A hangbevitel nincs bekapcsolva ebben a munkaterületben.</string>
+    <string name="feature_agents_ui_voice_no_microphone">Nem sikerült megnyitni a mikrofont. Lehet, hogy egy hívás vagy egy másik alkalmazás használja.</string>
+    <string name="feature_agents_ui_voice_permission_title">Engedélyezed a mikrofont?</string>
+    <string name="feature_agents_ui_voice_permission_rationale">Az asszisztens csak akkor hall, amikor üzenetet veszel fel. A felvételből szöveg lesz a mezőben, amit ellenőrizhetsz, és nem kerül mentésre.</string>
 </resources>

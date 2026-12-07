@@ -136,4 +136,14 @@
     <string name="feature_agents_ui_attach_error_size">Файли завеликі. Загальний розмір має бути менше 10 МБ.</string>
     <string name="feature_agents_ui_attach_error_unreadable">Не вдалося прочитати один із файлів.</string>
     <string name="feature_agents_ui_attach_error_no_camera">На цьому телефоні немає застосунку камери.</string>
+    <string name="feature_agents_ui_voice_start">Надиктувати повідомлення</string>
+    <string name="feature_agents_ui_voice_stop">Зупинити й розшифрувати</string>
+    <string name="feature_agents_ui_voice_cancel">Видалити запис</string>
+    <string name="feature_agents_ui_voice_transcribing">Розшифровка…</string>
+    <string name="feature_agents_ui_voice_empty">Мовлення не розпізнано. Спробуйте ще раз.</string>
+    <string name="feature_agents_ui_voice_failed">Не вдалося розшифрувати запис. Спробуйте ще раз.</string>
+    <string name="feature_agents_ui_voice_off">Голосове введення не ввімкнено в цьому робочому просторі.</string>
+    <string name="feature_agents_ui_voice_no_microphone">Не вдалося відкрити мікрофон. Можливо, його використовує дзвінок або інший застосунок.</string>
+    <string name="feature_agents_ui_voice_permission_title">Дозволити мікрофон?</string>
+    <string name="feature_agents_ui_voice_permission_rationale">Асистент чує вас лише під час запису повідомлення. Запис стає текстом у полі, який можна перевірити, і не зберігається.</string>
 </resources>

@@ -13,6 +13,7 @@ import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.ProposalSummary
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
+import com.usesecuro.feature.agents.repositoryapi.Transcription
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
@@ -24,6 +25,7 @@ import okhttp3.tls.HandshakeCertificates
 import okhttp3.tls.HeldCertificate
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -237,6 +239,50 @@ class AgentsRemoteDataSourceTest {
         )
 
         assertEquals(ProposalOutcome.Stale(updated = 1, missing = 1), outcome)
+    }
+
+    @Test
+    fun voiceInputFollowsTheWorkspaceSetting() = runTest {
+        server.enqueue(MockResponse(body = """{"enabled":true,"connection_name":"OpenAI","model":"whisper-1"}"""))
+        server.enqueue(MockResponse(code = 500))
+
+        assertTrue(dataSource.voiceInputEnabled())
+        assertEquals("/api/agents/voice-input/status", server.takeRequest().url.encodedPath)
+        // A server that can't say hides the microphone rather than offering one that fails.
+        assertFalse(dataSource.voiceInputEnabled())
+    }
+
+    @Test
+    fun aClipIsSentAsItIsAndComesBackAsText() = runTest {
+        server.enqueue(MockResponse(body = """{"text":"  How much on restaurants?  "}"""))
+        val clip = byteArrayOf(1, 2, 3, 4)
+
+        val result = dataSource.transcribe(clip, Transcription.MEDIA_TYPE)
+
+        assertEquals(Transcription.Text("How much on restaurants?"), result)
+        val request = server.takeRequest()
+        assertEquals("POST", request.method)
+        assertEquals("/api/agents/transcriptions", request.url.encodedPath)
+        assertEquals(Transcription.MEDIA_TYPE, request.headers["Content-Type"])
+        assertEquals(clip.toList(), request.body!!.toByteArray().toList())
+    }
+
+    @Test
+    fun aClipTooLongSaysWhy() = runTest {
+        server.enqueue(MockResponse(code = 413, body = """{"detail":"Audio file is too large (max 10 MB)."}"""))
+
+        val result = dataSource.transcribe(byteArrayOf(1), Transcription.MEDIA_TYPE)
+
+        assertEquals(Transcription.Failed(AgentsError.SERVER_ERROR, "Audio file is too large (max 10 MB)."), result)
+    }
+
+    @Test
+    fun voiceTurnedOffIsUnavailable() = runTest {
+        server.enqueue(MockResponse(code = 404, body = """{"detail":"Voice input is not enabled in this workspace"}"""))
+
+        val result = dataSource.transcribe(byteArrayOf(1), Transcription.MEDIA_TYPE)
+
+        assertEquals(AgentsError.UNAVAILABLE, (result as Transcription.Failed).error)
     }
 
     private fun proposal(kind: ProposalKind, payload: String) = AgentProposal(

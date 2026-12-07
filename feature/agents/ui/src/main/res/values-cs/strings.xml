@@ -136,4 +136,14 @@
     <string name="feature_agents_ui_attach_error_size">Soubory jsou příliš velké. Celkem musí být pod 10 MB.</string>
     <string name="feature_agents_ui_attach_error_unreadable">Jeden ze souborů se nepodařilo přečíst.</string>
     <string name="feature_agents_ui_attach_error_no_camera">V tomto telefonu není žádná aplikace fotoaparátu.</string>
+    <string name="feature_agents_ui_voice_start">Nadiktovat zprávu</string>
+    <string name="feature_agents_ui_voice_stop">Zastavit a přepsat</string>
+    <string name="feature_agents_ui_voice_cancel">Zahodit nahrávku</string>
+    <string name="feature_agents_ui_voice_transcribing">Přepisuji…</string>
+    <string name="feature_agents_ui_voice_empty">Nebyla zachycena žádná řeč. Zkuste to znovu.</string>
+    <string name="feature_agents_ui_voice_failed">Nahrávku se nepodařilo přepsat. Zkuste to znovu.</string>
+    <string name="feature_agents_ui_voice_off">Hlasový vstup není v tomto pracovním prostoru zapnutý.</string>
+    <string name="feature_agents_ui_voice_no_microphone">Mikrofon se nepodařilo otevřít. Možná ho používá hovor nebo jiná aplikace.</string>
+    <string name="feature_agents_ui_voice_permission_title">Povolit mikrofon?</string>
+    <string name="feature_agents_ui_voice_permission_rationale">Asistent vás slyší jen během nahrávání zprávy. Nahrávka se změní na text v poli, který si zkontrolujete, a neukládá se.</string>
 </resources>

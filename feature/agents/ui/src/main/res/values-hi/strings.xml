@@ -136,4 +136,14 @@
     <string name="feature_agents_ui_attach_error_size">फ़ाइलें बहुत बड़ी हैं। कुल आकार 10 MB से कम रखें।</string>
     <string name="feature_agents_ui_attach_error_unreadable">एक फ़ाइल पढ़ी नहीं जा सकी।</string>
     <string name="feature_agents_ui_attach_error_no_camera">इस फ़ोन पर कोई कैमरा ऐप उपलब्ध नहीं है।</string>
+    <string name="feature_agents_ui_voice_start">अपना संदेश बोलें</string>
+    <string name="feature_agents_ui_voice_stop">रोकें और लिखें</string>
+    <string name="feature_agents_ui_voice_cancel">रिकॉर्डिंग हटाएँ</string>
+    <string name="feature_agents_ui_voice_transcribing">लिखा जा रहा है…</string>
+    <string name="feature_agents_ui_voice_empty">कोई आवाज़ नहीं मिली। फिर से कोशिश करें।</string>
+    <string name="feature_agents_ui_voice_failed">रिकॉर्डिंग को लिखा नहीं जा सका। फिर से कोशिश करें।</string>
+    <string name="feature_agents_ui_voice_off">इस वर्कस्पेस में वॉइस इनपुट चालू नहीं है।</string>
+    <string name="feature_agents_ui_voice_no_microphone">माइक्रोफ़ोन नहीं खुल सका। हो सकता है कोई कॉल या दूसरा ऐप उसे इस्तेमाल कर रहा हो।</string>
+    <string name="feature_agents_ui_voice_permission_title">माइक्रोफ़ोन की अनुमति दें?</string>
+    <string name="feature_agents_ui_voice_permission_rationale">असिस्टेंट आपको सिर्फ़ तब सुनता है जब आप संदेश रिकॉर्ड करते हैं। रिकॉर्डिंग फ़ील्ड में टेक्स्ट बन जाती है ताकि आप उसे जाँच सकें, और रखी नहीं जाती।</string>
 </resources>

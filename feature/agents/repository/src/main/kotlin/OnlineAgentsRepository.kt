@@ -13,6 +13,7 @@ import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.Conversation
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
+import com.usesecuro.feature.agents.repositoryapi.Transcription
 import com.usesecuro.core.datastore.UserPreferencesDataSource
 import com.usesecuro.core.syncapi.SyncRequester
 import kotlinx.serialization.json.Json
@@ -144,6 +145,10 @@ internal class OnlineAgentsRepository @Inject constructor(
         syncRequester.requestSync()
         return outcome
     }
+
+    override suspend fun voiceInputEnabled(): Boolean = remote.voiceInputEnabled()
+
+    override suspend fun transcribe(clip: ByteArray, mediaType: String): Transcription = remote.transcribe(clip, mediaType)
 
     private fun <T, R> AgentsFetch<T>.map(transform: (T) -> R): AgentsResult<R> = when (this) {
         is AgentsFetch.Success -> AgentsResult.Success(transform(value))

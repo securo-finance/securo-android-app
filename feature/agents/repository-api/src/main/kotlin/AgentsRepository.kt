@@ -56,6 +56,15 @@ interface AgentsRepository {
 
     /** Makes the change the agent proposed, through the same endpoint the web uses, and refreshes the app's data. */
     suspend fun applyProposal(proposal: AgentProposal): ProposalOutcome
+
+    /**
+     * Whether the chat shows the microphone: a workspace owner picked a transcription provider on
+     * the web. `false` when it is off, or the server has no voice input.
+     */
+    suspend fun voiceInputEnabled(): Boolean
+
+    /** Turns a recorded clip into text with the workspace's provider. Nothing is stored on the server. */
+    suspend fun transcribe(clip: ByteArray, mediaType: String): Transcription
 }
 
 /** The agent button's state: answers being worked on, and finished ones not seen yet. */
