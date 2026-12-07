@@ -40,6 +40,13 @@ class ArrowsTest {
     }
 
     @Test
+    fun isolatedNamesAreHeardWithoutTheirMarks() {
+        val shown = "\u200F${isolate("משכורת")} ← ${isolate("Savings")}"
+        assertEquals("משכורת אל Savings", speakArrows(shown, "אל"))
+        assertEquals("\u2068Salary\u2069", isolate("Salary"))
+    }
+
+    @Test
     fun textWithoutArrowsIsUnchanged() {
         val text = "Groceries · Checking"
         assertSame(text, speakArrows(text, "to"))

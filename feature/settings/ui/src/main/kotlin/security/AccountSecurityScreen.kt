@@ -18,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import com.usesecuro.core.ui.format.isolate
 import com.usesecuro.core.ui.format.readAs
 import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
@@ -255,7 +256,7 @@ private fun detailLines(entry: AccessLogEntry, myEmail: String): List<String> = 
         add(stringResource(R.string.feature_settings_ui_access_log_target, entry.targetEmail))
     }
     entry.emailChange?.let { change ->
-        val line = stringResource(R.string.feature_settings_ui_access_log_email, change.from, change.to)
+        val line = stringResource(R.string.feature_settings_ui_access_log_email, isolate(change.from), isolate(change.to))
         add(if (change.pending) "$line · ${stringResource(R.string.feature_settings_ui_access_log_email_pending)}" else line)
     }
     if (entry.otherChanges.isNotEmpty()) {

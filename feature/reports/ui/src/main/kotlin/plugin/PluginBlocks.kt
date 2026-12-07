@@ -24,6 +24,8 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.core.ui.format.formatChange
+import com.usesecuro.core.ui.format.inLayoutDirection
+import com.usesecuro.core.ui.format.isolate
 import com.usesecuro.core.ui.format.readAs
 import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.ui.money.LocalHideAmounts
@@ -51,7 +53,12 @@ internal fun PluginBlockCard(block: ReportBlock, currency: String, modifier: Mod
             }
             is ReportBlock.Parts -> PartLines(block.items, block.format, currency, indented = false)
             is ReportBlock.Flows -> block.flows.forEach { flow ->
-                ValueLine(stringResource(R.string.feature_reports_ui_plugin_flow, flow.from, flow.to), flow.value, block.format, currency)
+                ValueLine(
+                    inLayoutDirection(stringResource(R.string.feature_reports_ui_plugin_flow, isolate(flow.from), isolate(flow.to))),
+                    flow.value,
+                    block.format,
+                    currency,
+                )
             }
             is ReportBlock.Text -> Text(block.text, style = MaterialTheme.typography.bodyMedium)
             is ReportBlock.Unsupported -> Text(
