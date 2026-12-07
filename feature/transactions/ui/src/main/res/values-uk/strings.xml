@@ -408,6 +408,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Вкажіть, скільки заплатив кожен, у межах отриманої суми.</string>
     <string name="feature_transactions_ui_receipt_read">Прочитати чек</string>
     <string name="feature_transactions_ui_receipt_reading">Читання чека…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Ще читаємо. Це може зайняти хвилину.</string>
     <string name="feature_transactions_ui_receipt_title">Чек</string>
     <string name="feature_transactions_ui_receipt_matches">Збіги</string>
     <string name="feature_transactions_ui_receipt_attach">Прикріпити</string>

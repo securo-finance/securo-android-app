@@ -360,6 +360,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">请输入每人还款金额，总额不超过到账金额。</string>
     <string name="feature_transactions_ui_receipt_read">识别收据</string>
     <string name="feature_transactions_ui_receipt_reading">正在识别收据…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">仍在识别，可能需要一分钟。</string>
     <string name="feature_transactions_ui_receipt_title">收据</string>
     <string name="feature_transactions_ui_receipt_matches">匹配项</string>
     <string name="feature_transactions_ui_receipt_attach">附加</string>

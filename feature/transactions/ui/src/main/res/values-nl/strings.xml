@@ -376,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Voer in hoeveel elke persoon betaalde, binnen het ontvangen bedrag.</string>
     <string name="feature_transactions_ui_receipt_read">Bon lezen</string>
     <string name="feature_transactions_ui_receipt_reading">Bon wordt gelezen…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Nog bezig met lezen. Dit kan een minuut duren.</string>
     <string name="feature_transactions_ui_receipt_title">Bon</string>
     <string name="feature_transactions_ui_receipt_matches">Overeenkomsten</string>
     <string name="feature_transactions_ui_receipt_attach">Koppelen</string>

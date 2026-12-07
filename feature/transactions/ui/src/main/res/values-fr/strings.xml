@@ -392,6 +392,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Indiquez combien chaque personne a payé, dans la limite du montant reçu.</string>
     <string name="feature_transactions_ui_receipt_read">Lire le reçu</string>
     <string name="feature_transactions_ui_receipt_reading">Lecture du reçu…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Lecture en cours. Cela peut prendre une minute.</string>
     <string name="feature_transactions_ui_receipt_title">Reçu</string>
     <string name="feature_transactions_ui_receipt_matches">Correspondances</string>
     <string name="feature_transactions_ui_receipt_attach">Joindre</string>

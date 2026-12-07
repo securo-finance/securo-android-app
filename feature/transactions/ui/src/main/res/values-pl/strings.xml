@@ -408,6 +408,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Podaj, ile każda osoba zapłaciła, w ramach otrzymanej kwoty.</string>
     <string name="feature_transactions_ui_receipt_read">Odczytaj paragon</string>
     <string name="feature_transactions_ui_receipt_reading">Odczytywanie paragonu…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Wciąż odczytujemy. To może potrwać minutę.</string>
     <string name="feature_transactions_ui_receipt_title">Paragon</string>
     <string name="feature_transactions_ui_receipt_matches">Dopasowania</string>
     <string name="feature_transactions_ui_receipt_attach">Dołącz</string>

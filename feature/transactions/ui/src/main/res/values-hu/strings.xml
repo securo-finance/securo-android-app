@@ -376,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Add meg, ki mennyit fizetett, a kapott összegen belül.</string>
     <string name="feature_transactions_ui_receipt_read">Nyugta beolvasása</string>
     <string name="feature_transactions_ui_receipt_reading">Nyugta beolvasása…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Még olvassuk. Ez egy percig is eltarthat.</string>
     <string name="feature_transactions_ui_receipt_title">Nyugta</string>
     <string name="feature_transactions_ui_receipt_matches">Találatok</string>
     <string name="feature_transactions_ui_receipt_attach">Csatolás</string>

@@ -221,6 +221,7 @@ internal fun TransactionEditorRoute(
             text = stringResource(R.string.feature_transactions_ui_receipt_reading),
             cancelText = stringResource(R.string.feature_transactions_ui_cancel),
             onCancel = receiptViewModel::cancelReading,
+            slowText = stringResource(R.string.feature_transactions_ui_receipt_reading_slow),
         )
     }
     if (receiptState.result != null) {

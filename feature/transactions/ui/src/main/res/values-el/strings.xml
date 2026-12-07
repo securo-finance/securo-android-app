@@ -376,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Εισαγάγετε πόσα πλήρωσε ο καθένας, εντός του ποσού που λάβατε.</string>
     <string name="feature_transactions_ui_receipt_read">Ανάγνωση απόδειξης</string>
     <string name="feature_transactions_ui_receipt_reading">Ανάγνωση απόδειξης…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Η ανάγνωση συνεχίζεται. Μπορεί να πάρει ένα λεπτό.</string>
     <string name="feature_transactions_ui_receipt_title">Απόδειξη</string>
     <string name="feature_transactions_ui_receipt_matches">Αντιστοιχίες</string>
     <string name="feature_transactions_ui_receipt_attach">Επισύναψη</string>
