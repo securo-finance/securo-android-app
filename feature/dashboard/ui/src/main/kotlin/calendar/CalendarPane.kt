@@ -12,6 +12,8 @@ import androidx.compose.material.icons.rounded.Tune
 import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -261,7 +263,9 @@ private fun LazyListScope.dayListItems(
                 color = category?.color,
                 selected = transaction.id in selected,
                 onLongClick = toggle?.let { { it(transaction) } },
-                modifier = listItemMotion(),
+                // The transaction's form grows out of its row (not while selecting).
+                modifier = listItemMotion()
+                    .then(containerTransformSource(ContainerTransform.transaction(transaction.id), enabled = selected.isEmpty())),
             )
         }
     }

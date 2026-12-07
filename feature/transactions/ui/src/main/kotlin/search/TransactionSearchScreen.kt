@@ -4,6 +4,8 @@ import com.usesecuro.core.ui.form.SecuroFilledTextField
 import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.transition.isSettledOnScreen
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -291,7 +293,9 @@ internal fun TransactionSearchScreen(
                             onDiscard = { onDiscard(transaction.id) },
                             // Results narrow as the query grows: rows leave and close ranks
                             // instead of the list redrawing in one jump.
-                            modifier = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut),
+                            // and the transaction's form grows out of its row (not while selecting).
+                            modifier = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
+                                .then(containerTransformSource(ContainerTransform.transaction(transaction.id), enabled = !selecting)),
                             showDate = true,
                             selecting = selecting,
                             selected = selecting && transaction.id in selection.selected,

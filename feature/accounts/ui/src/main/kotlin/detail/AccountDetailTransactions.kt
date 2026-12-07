@@ -1,5 +1,6 @@
 package com.usesecuro.feature.accounts.ui.detail
 
+import androidx.compose.foundation.background
 import com.usesecuro.core.ui.category.TransferAvatar
 import com.usesecuro.core.ui.category.CategoryAvatar
 import com.usesecuro.core.ui.money.AmountSign
@@ -24,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlinx.datetime.toJavaLocalDate
@@ -80,8 +83,12 @@ internal fun LatestTransactionsCard(
                 transaction.type == TransactionType.CREDIT -> AmountSign.IN
                 else -> AmountSign.OUT
             }
+            // The transaction's form grows out of this row, as it does from the Transactions list,
+            // in the card's color so it covers what it passes over while it grows.
             Row(
                 modifier
+                    .then(containerTransformSource(ContainerTransform.transaction(transaction.id)))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .fillMaxWidth()
                     .clickable { onOpen(transaction.id) }
                     .padding(vertical = dims.spacing.xs),
