@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">マイクを開けませんでした。通話や別のアプリが使用中の可能性があります。</string>
     <string name="feature_agents_ui_voice_permission_title">マイクを許可しますか？</string>
     <string name="feature_agents_ui_voice_permission_rationale">アシスタントが聞くのはメッセージを録音している間だけです。録音は入力欄のテキストになり、確認してから送信できます。録音は保存されません。</string>
+    <string name="feature_agents_ui_memory_add">覚えました:</string>
+    <string name="feature_agents_ui_memory_update">更新しました:</string>
+    <string name="feature_agents_ui_memory_remove">忘れました:</string>
+    <string name="feature_agents_ui_memory_everyone">全員向け</string>
+    <string name="feature_agents_ui_memory_full">メモリーがいっぱいのため保存されませんでした。ナレッジタブで項目をまとめるか削除してください。</string>
+    <string name="feature_agents_ui_memory_this_agent">このエージェント</string>
+    <string name="feature_agents_ui_memory_undo">元に戻す</string>
+    <string name="feature_agents_ui_memory_undone">元に戻しました</string>
+    <string name="feature_agents_ui_memory_undo_failed">元に戻せませんでした</string>
+    <string name="feature_agents_ui_memory_changed_since">元に戻せません: その項目はその後変更されています。</string>
 </resources>

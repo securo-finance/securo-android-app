@@ -3,6 +3,7 @@ package com.usesecuro.feature.agents.ui.chat
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.MemoryUndo
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
@@ -188,6 +189,50 @@ class AgentChatViewModelTest {
 
         assertEquals(listOf(previewBudgetProposal), repository.appliedProposals)
         assertEquals(ProposalState.APPLIED, viewModel.uiState.value.proposals.stateOf(previewBudgetProposal.key))
+    }
+
+    @Test
+    fun aMemoryReceiptShowsUnderItsAnswerAndUndoesOnce() = runTest {
+        repository.answer = listOf(
+            ChatEvent.ToolCall("remember"),
+            ChatEvent.ToolResult("remember", ok = true, card = previewMemoryReceipt),
+            ChatEvent.Done,
+        )
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
+        viewModel.onAction(AgentChatAction.Ask("I get paid on the 5th"))
+        assertEquals(listOf<AnswerCard>(previewMemoryReceipt), viewModel.uiState.value.messages.last().cards)
+
+        viewModel.onAction(AgentChatAction.UndoMemory(previewMemoryReceipt))
+        viewModel.onAction(AgentChatAction.UndoMemory(previewMemoryReceipt))
+
+        assertEquals(listOf(previewMemoryReceipt.changes), repository.undoneMemory)
+        val state = viewModel.uiState.value
+        assertEquals(MemoryState.UNDONE, state.proposals.memoryStateOf(previewMemoryReceipt.key))
+        assertEquals(null, state.memoryNotice)
+    }
+
+    @Test
+    fun undoingAnEntryEditedSinceSaysSo() = runTest {
+        repository.memoryUndo = MemoryUndo.Undone(changedSince = true)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
+
+        viewModel.onAction(AgentChatAction.UndoMemory(previewMemoryReceipt))
+
+        assertEquals(MemoryNotice.CHANGED_SINCE, viewModel.uiState.value.memoryNotice)
+        viewModel.onAction(AgentChatAction.DismissMemoryNotice)
+        assertEquals(null, viewModel.uiState.value.memoryNotice)
+    }
+
+    @Test
+    fun aFailedUndoKeepsTheReceiptToTryAgain() = runTest {
+        repository.memoryUndo = MemoryUndo.Failed(AgentsError.OFFLINE)
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
+
+        viewModel.onAction(AgentChatAction.UndoMemory(previewMemoryReceipt))
+
+        val state = viewModel.uiState.value
+        assertEquals(MemoryNotice.FAILED, state.memoryNotice)
+        assertEquals(MemoryState.KEPT, state.proposals.memoryStateOf(previewMemoryReceipt.key))
     }
 
     @Test

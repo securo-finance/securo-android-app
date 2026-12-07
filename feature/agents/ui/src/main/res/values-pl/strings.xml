@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Nie udało się otworzyć mikrofonu. Może używa go rozmowa lub inna aplikacja.</string>
     <string name="feature_agents_ui_voice_permission_title">Zezwolić na mikrofon?</string>
     <string name="feature_agents_ui_voice_permission_rationale">Asystent słyszy Cię tylko podczas nagrywania wiadomości. Nagranie zamienia się w tekst w polu do sprawdzenia i nie jest przechowywane.</string>
+    <string name="feature_agents_ui_memory_add">Zapamiętano:</string>
+    <string name="feature_agents_ui_memory_update">Zaktualizowano:</string>
+    <string name="feature_agents_ui_memory_remove">Zapomniano:</string>
+    <string name="feature_agents_ui_memory_everyone">dla wszystkich</string>
+    <string name="feature_agents_ui_memory_full">Pamięć jest pełna, więc tego nie zapisano. Otwórz kartę Wiedza, aby połączyć lub usunąć wpisy.</string>
+    <string name="feature_agents_ui_memory_this_agent">Ten agent</string>
+    <string name="feature_agents_ui_memory_undo">Cofnij</string>
+    <string name="feature_agents_ui_memory_undone">Cofnięto</string>
+    <string name="feature_agents_ui_memory_undo_failed">Nie udało się cofnąć</string>
+    <string name="feature_agents_ui_memory_changed_since">Nie cofnięto: zmieniłeś ten wpis w międzyczasie.</string>
 </resources>

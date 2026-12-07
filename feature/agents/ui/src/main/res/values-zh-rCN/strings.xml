@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">无法打开麦克风，可能正被通话或其他应用占用。</string>
     <string name="feature_agents_ui_voice_permission_title">允许使用麦克风？</string>
     <string name="feature_agents_ui_voice_permission_rationale">助手只在你录制消息时收听。录音会转成输入框中的文字供你检查，且不会被保存。</string>
+    <string name="feature_agents_ui_memory_add">已记住：</string>
+    <string name="feature_agents_ui_memory_update">已更新：</string>
+    <string name="feature_agents_ui_memory_remove">已忘记：</string>
+    <string name="feature_agents_ui_memory_everyone">所有人可见</string>
+    <string name="feature_agents_ui_memory_full">记忆已满，因此未保存。打开“知识”标签页合并或删除条目。</string>
+    <string name="feature_agents_ui_memory_this_agent">此智能体</string>
+    <string name="feature_agents_ui_memory_undo">撤销</string>
+    <string name="feature_agents_ui_memory_undone">已撤销</string>
+    <string name="feature_agents_ui_memory_undo_failed">无法撤销</string>
+    <string name="feature_agents_ui_memory_changed_since">未撤销：该条目之后已被修改。</string>
 </resources>

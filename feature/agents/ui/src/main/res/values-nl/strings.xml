@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">De microfoon kon niet worden geopend. Misschien gebruikt een gesprek of een andere app hem.</string>
     <string name="feature_agents_ui_voice_permission_title">Microfoon toestaan?</string>
     <string name="feature_agents_ui_voice_permission_rationale">De assistent luistert alleen terwijl je een bericht opneemt. De opname wordt tekst in het veld die je kunt nakijken, en wordt niet bewaard.</string>
+    <string name="feature_agents_ui_memory_add">Onthouden:</string>
+    <string name="feature_agents_ui_memory_update">Bijgewerkt:</string>
+    <string name="feature_agents_ui_memory_remove">Vergeten:</string>
+    <string name="feature_agents_ui_memory_everyone">voor iedereen</string>
+    <string name="feature_agents_ui_memory_full">Het geheugen is vol, dus dit is niet opgeslagen. Open het tabblad Kennis om items samen te voegen of te verwijderen.</string>
+    <string name="feature_agents_ui_memory_this_agent">Deze agent</string>
+    <string name="feature_agents_ui_memory_undo">Ongedaan maken</string>
+    <string name="feature_agents_ui_memory_undone">Ongedaan gemaakt</string>
+    <string name="feature_agents_ui_memory_undo_failed">Kon niet ongedaan maken</string>
+    <string name="feature_agents_ui_memory_changed_since">Niet ongedaan gemaakt: je hebt dat item intussen gewijzigd.</string>
 </resources>

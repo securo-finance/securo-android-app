@@ -6,6 +6,8 @@ import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentActivity
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
+import com.usesecuro.feature.agents.repositoryapi.MemoryChange
+import com.usesecuro.feature.agents.repositoryapi.MemoryUndo
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
@@ -131,6 +133,9 @@ internal class OnlineAgentsRepository @Inject constructor(
 
     override fun appliedProposals(): Flow<Set<String>> =
         preferences.preferences.map { it.appliedAgentProposals.toSet() }.distinctUntilChanged()
+
+    override suspend fun undoMemory(agentId: String, changes: List<MemoryChange>): MemoryUndo =
+        remote.undoMemory(agentId, changes)
 
     override suspend fun applyProposal(proposal: AgentProposal): ProposalOutcome {
         val outcome = remote.apply(proposal)

@@ -44,7 +44,7 @@ internal enum class ProposalState { PENDING, APPLYING, APPLIED, STALE }
 internal fun AnswerCardView(
     card: AnswerCard,
     proposals: ProposalsUi,
-    onApply: (AgentProposal) -> Unit,
+    onCard: (AgentChatAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (card) {
@@ -52,10 +52,16 @@ internal fun AnswerCardView(
             proposal = card.proposal,
             state = proposals.stateOf(card.proposal.key),
             stale = proposals.stale[card.proposal.key],
-            onApply = { onApply(card.proposal) },
+            onApply = { onCard(AgentChatAction.ApplyProposal(card.proposal)) },
             modifier = modifier,
         )
         is AnswerCard.ProposalError -> ProposalErrorCard(card.message, modifier)
+        is AnswerCard.Memory -> MemoryReceipt(
+            card = card,
+            state = proposals.memoryStateOf(card.key),
+            onUndo = { onCard(AgentChatAction.UndoMemory(card)) },
+            modifier = modifier,
+        )
     }
 }
 
@@ -171,13 +177,24 @@ private fun CardIcon(icon: ImageVector, tint: Color) {
     TintedAvatar(icon, tint, size = MaterialTheme.dims.avatar.small)
 }
 
-/** The proposals of the conversation as this device knows them: which were applied, which are on their way. */
+/**
+ * The cards of the conversation as this device knows them: which proposals were applied or are on
+ * their way, and which memory receipts were undone.
+ */
 @Immutable
 internal data class ProposalsUi(
     val applied: Set<String> = emptySet(),
     val applying: Set<String> = emptySet(),
     val stale: Map<String, ProposalOutcome.Stale> = emptyMap(),
+    val undone: Set<String> = emptySet(),
+    val undoing: Set<String> = emptySet(),
 ) {
+    fun memoryStateOf(key: String): MemoryState = when (key) {
+        in undone -> MemoryState.UNDONE
+        in undoing -> MemoryState.UNDOING
+        else -> MemoryState.KEPT
+    }
+
     fun stateOf(key: String): ProposalState = when (key) {
         in applied -> ProposalState.APPLIED
         in stale -> ProposalState.STALE

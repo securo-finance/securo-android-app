@@ -3,6 +3,8 @@ package com.usesecuro.feature.agents.ui.chat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
+import com.usesecuro.feature.agents.repositoryapi.AnswerCard
+import com.usesecuro.feature.agents.repositoryapi.MemoryUndo
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
@@ -98,6 +100,8 @@ internal class AgentChatViewModel @AssistedInject constructor(
             AgentChatAction.StopVoice -> voice.stop()
             AgentChatAction.CancelVoice -> voice.cancel()
             AgentChatAction.DismissVoiceProblem -> _uiState.update { it.copy(voiceProblem = null) }
+            is AgentChatAction.UndoMemory -> undoMemory(action.card)
+            AgentChatAction.DismissMemoryNotice -> _uiState.update { it.copy(memoryNotice = null) }
         }
     }
 
@@ -178,6 +182,24 @@ internal class AgentChatViewModel @AssistedInject constructor(
                 is ProposalOutcome.Failed -> _uiState.update {
                     it.copy(error = outcome.error, errorMessage = outcome.message, errorFromApply = true)
                 }
+            }
+        }
+    }
+
+    private fun undoMemory(card: AnswerCard.Memory) {
+        val agent = _uiState.value.agent ?: return
+        val key = card.key
+        if (_uiState.value.proposals.memoryStateOf(key) != MemoryState.KEPT) return
+        updateProposals { it.copy(undoing = it.undoing + key) }
+        viewModelScope.launch {
+            val outcome = repository.undoMemory(agent.id, card.changes)
+            updateProposals { it.copy(undoing = it.undoing - key) }
+            when (outcome) {
+                is MemoryUndo.Undone -> {
+                    updateProposals { it.copy(undone = it.undone + key) }
+                    if (outcome.changedSince) _uiState.update { it.copy(memoryNotice = MemoryNotice.CHANGED_SINCE) }
+                }
+                is MemoryUndo.Failed -> _uiState.update { it.copy(memoryNotice = MemoryNotice.FAILED) }
             }
         }
     }

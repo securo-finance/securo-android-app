@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Impossible d\'ouvrir le micro. Il est peut-être utilisé par un appel ou une autre app.</string>
     <string name="feature_agents_ui_voice_permission_title">Autoriser le micro ?</string>
     <string name="feature_agents_ui_voice_permission_rationale">L\'assistant ne vous écoute que pendant l\'enregistrement d\'un message. L\'enregistrement devient du texte dans le champ, à relire, et n\'est pas conservé.</string>
+    <string name="feature_agents_ui_memory_add">Mémorisé :</string>
+    <string name="feature_agents_ui_memory_update">Mis à jour :</string>
+    <string name="feature_agents_ui_memory_remove">Oublié :</string>
+    <string name="feature_agents_ui_memory_everyone">pour tous</string>
+    <string name="feature_agents_ui_memory_full">La mémoire est pleine, ceci n\'a donc pas été enregistré. Ouvrez l\'onglet Connaissances pour fusionner ou supprimer des entrées.</string>
+    <string name="feature_agents_ui_memory_this_agent">Cet agent</string>
+    <string name="feature_agents_ui_memory_undo">Annuler</string>
+    <string name="feature_agents_ui_memory_undone">Annulé</string>
+    <string name="feature_agents_ui_memory_undo_failed">Annulation impossible</string>
+    <string name="feature_agents_ui_memory_changed_since">Non annulé : vous avez modifié cette entrée depuis.</string>
 </resources>

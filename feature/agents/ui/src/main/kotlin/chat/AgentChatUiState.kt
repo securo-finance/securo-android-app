@@ -47,6 +47,8 @@ internal data class AgentChatUiState(
     val voice: VoiceUi = VoiceUi(),
     /** Why a spoken message didn't become text, shown once. */
     val voiceProblem: VoiceProblem? = null,
+    /** How undoing a memory receipt went, when it needs saying: shown once. */
+    val memoryNotice: MemoryNotice? = null,
 ) {
     val isWorking: Boolean get() = answer != null
     val canSend: Boolean get() = agent != null && !isWorking && preparing == 0 && !voice.isBusy && (draft.isNotBlank() || files.isNotEmpty())
@@ -88,6 +90,9 @@ internal sealed interface AgentChatAction {
     /** Makes the change the agent proposed, with the same request the web sends. */
     data class ApplyProposal(val proposal: AgentProposal) : AgentChatAction
 
+    /** Undo under a memory receipt: the agent's memory goes back to how it was. */
+    data class UndoMemory(val card: AnswerCard.Memory) : AgentChatAction
+
     /** Photos or PDFs picked (or a photo just taken), as `content://` addresses, to go with the next message. */
     data class Attach(val uris: List<String>) : AgentChatAction
 
@@ -108,4 +113,9 @@ internal sealed interface AgentChatAction {
     data object CancelVoice : AgentChatAction
 
     data object DismissVoiceProblem : AgentChatAction
+
+    data object DismissMemoryNotice : AgentChatAction
 }
+
+/** Undo went only part of the way (an entry edited since, kept as edited), or not at all. */
+internal enum class MemoryNotice { CHANGED_SINCE, FAILED }

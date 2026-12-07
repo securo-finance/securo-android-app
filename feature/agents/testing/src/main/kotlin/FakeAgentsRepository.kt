@@ -4,6 +4,8 @@ import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentActivity
 import com.usesecuro.feature.agents.repositoryapi.AgentProposal
+import com.usesecuro.feature.agents.repositoryapi.MemoryChange
+import com.usesecuro.feature.agents.repositoryapi.MemoryUndo
 import com.usesecuro.feature.agents.repositoryapi.AgentsError
 import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.agents.repositoryapi.AgentsResult
@@ -97,6 +99,15 @@ class FakeAgentsRepository(
         appliedProposals += proposal
         if (applyOutcome == ProposalOutcome.Applied) applied.value += proposal.key
         return applyOutcome
+    }
+
+    /** What the next [undoMemory] gives, and the receipts undone. */
+    var memoryUndo: MemoryUndo = MemoryUndo.Undone()
+    val undoneMemory = mutableListOf<List<MemoryChange>>()
+
+    override suspend fun undoMemory(agentId: String, changes: List<MemoryChange>): MemoryUndo {
+        undoneMemory += changes
+        return memoryUndo
     }
 
     var voiceInput = false

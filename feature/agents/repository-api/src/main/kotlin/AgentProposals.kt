@@ -11,6 +11,13 @@ sealed interface AnswerCard {
 
     /** A proposal the server refused to build (it checked the agent's input); [message] is its own words. */
     data class ProposalError(val message: String) : AnswerCard
+
+    /**
+     * What the agent saved to, changed in or removed from its memory while answering (the
+     * `remember` tool): a quiet receipt with Undo, as on the web. [full] when nothing was saved
+     * because memory is full. [key] is the same in the streamed answer and the stored conversation.
+     */
+    data class Memory(val key: String, val changes: List<MemoryChange>, val full: Boolean = false) : AnswerCard
 }
 
 /**

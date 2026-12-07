@@ -8,6 +8,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -48,6 +49,16 @@ internal interface AgentsApi {
     /** Whether voice input is on in this workspace; a server before it answers 404. */
     @GET("api/agents/voice-input/status")
     suspend fun voiceInputStatus(): VoiceInputStatusDto
+
+    /** The memory routes the web's Undo under a memory receipt calls. */
+    @DELETE("api/agents/memory/{id}")
+    suspend fun forgetMemory(@Path("id") memoryId: String): Response<Unit>
+
+    @PATCH("api/agents/memory/{id}")
+    suspend fun editMemory(@Path("id") memoryId: String, @Body body: MemoryEditDto): Response<Unit>
+
+    @POST("api/agents/memory")
+    suspend fun addMemory(@Body body: MemoryCreateDto): Response<Unit>
 
     companion object {
         /** The web's own page size for the conversation list. */
@@ -162,3 +173,15 @@ data class TranscriptionDto(val text: String = "")
 /** An error body's `detail` (string or object). */
 @Serializable
 data class ErrorDto(val detail: JsonElement? = null)
+
+/** `PATCH /api/agents/memory/{id}`: [expected] is the text Undo last saw, refused with 409 if it changed since. */
+@Serializable
+data class MemoryEditDto(val content: String, val expected: String? = null)
+
+@Serializable
+data class MemoryCreateDto(
+    @SerialName("agent_id") val agentId: String,
+    val scope: String,
+    val content: String,
+    @SerialName("agent_only") val agentOnly: Boolean,
+)

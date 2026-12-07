@@ -12,6 +12,9 @@ import com.usesecuro.feature.agents.repositoryapi.ProposalKind
 import com.usesecuro.feature.agents.repositoryapi.ProposalOutcome
 import com.usesecuro.feature.agents.repositoryapi.ProposalSummary
 import com.usesecuro.feature.agents.repositoryapi.ChatEvent
+import com.usesecuro.feature.agents.repositoryapi.MemoryChange
+import com.usesecuro.feature.agents.repositoryapi.MemoryOp
+import com.usesecuro.feature.agents.repositoryapi.MemoryUndo
 import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.Transcription
 import kotlinx.coroutines.Dispatchers
@@ -198,6 +201,81 @@ class AgentsRemoteDataSourceTest {
 
         val card = event.card as AnswerCard.Proposal
         assertEquals(ProposalKind.CREATE_GOAL, card.proposal.kind)
+    }
+
+    @Test
+    fun aRememberRoundIsAMemoryReceipt() = runTest {
+        server.enqueue(
+            MockResponse(
+                body = "event: tool_result\ndata: {\"tool_name\":\"remember\",\"tool_result\":{\"ok\":true,\"data\":{\"kind\":\"memory\"," +
+                    "\"changes\":[{\"op\":\"add\",\"scope\":\"person\",\"agent_only\":true,\"id\":\"m1\",\"content\":\"Paid on the 5th\"}," +
+                    "{\"op\":\"remove\",\"scope\":\"general\",\"agent_only\":false,\"id\":\"m2\",\"previous\":\"Trip in July\"}]}}}\n\n",
+            ),
+        )
+
+        val event = dataSource.follow("r1").toList().single() as ChatEvent.ToolResult
+
+        val card = event.card as AnswerCard.Memory
+        assertEquals(
+            listOf(
+                MemoryChange(MemoryOp.ADD, "m1", content = "Paid on the 5th", agentOnly = true),
+                MemoryChange(MemoryOp.REMOVE, "m2", previous = "Trip in July", forEveryone = true),
+            ),
+            card.changes,
+        )
+        assertFalse(card.full)
+    }
+
+    @Test
+    fun undoingMemoryReplaysTheChangesBackwards() = runTest {
+        server.enqueue(MockResponse(code = 201, body = "{}"))
+        server.enqueue(MockResponse(body = "{}"))
+        server.enqueue(MockResponse(code = 204))
+
+        val outcome = dataSource.undoMemory(
+            "agent-1",
+            listOf(
+                MemoryChange(MemoryOp.ADD, "m1", content = "Paid on the 5th"),
+                MemoryChange(MemoryOp.UPDATE, "m2", content = "Budget 1200", previous = "Budget 1000"),
+                MemoryChange(MemoryOp.REMOVE, "m3", previous = "Trip in July", forEveryone = true, agentOnly = true),
+            ),
+        )
+
+        assertEquals(MemoryUndo.Undone(), outcome)
+        val restored = server.takeRequest()
+        assertEquals("POST" to "/api/agents/memory", restored.method to restored.url.encodedPath)
+        assertEquals("""{"agent_id":"agent-1","scope":"general","content":"Trip in July","agent_only":true}""", restored.body!!.utf8())
+        val edit = server.takeRequest()
+        assertEquals("PATCH" to "/api/agents/memory/m2", edit.method to edit.url.encodedPath)
+        assertEquals("""{"content":"Budget 1000","expected":"Budget 1200"}""", edit.body!!.utf8())
+        val forget = server.takeRequest()
+        assertEquals("DELETE" to "/api/agents/memory/m1", forget.method to forget.url.encodedPath)
+    }
+
+    @Test
+    fun undoingSkipsWhatIsGoneAndKeepsWhatWasEditedSince() = runTest {
+        server.enqueue(MockResponse(code = 409, body = """{"detail":"changed"}"""))
+        server.enqueue(MockResponse(code = 404, body = """{"detail":"Not found"}"""))
+
+        val outcome = dataSource.undoMemory(
+            "agent-1",
+            listOf(
+                MemoryChange(MemoryOp.ADD, "m1", content = "Paid on the 5th"),
+                MemoryChange(MemoryOp.UPDATE, "m2", content = "Budget 1200", previous = "Budget 1000"),
+            ),
+        )
+
+        assertEquals(MemoryUndo.Undone(changedSince = true), outcome)
+        assertEquals(2, server.requestCount)
+    }
+
+    @Test
+    fun undoingStopsAtAServerError() = runTest {
+        server.enqueue(MockResponse(code = 500, body = "{}"))
+
+        val outcome = dataSource.undoMemory("agent-1", listOf(MemoryChange(MemoryOp.ADD, "m1", content = "x")))
+
+        assertTrue(outcome is MemoryUndo.Failed)
     }
 
     @Test

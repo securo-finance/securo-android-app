@@ -45,7 +45,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.feature.agents.repositoryapi.AgentProposal
 import com.usesecuro.feature.agents.repositoryapi.AnswerCard
 import com.usesecuro.feature.agents.repositoryapi.ChatAttachment
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
@@ -58,13 +57,13 @@ import com.usesecuro.feature.agents.ui.chat.attach.SentFiles
 internal fun MessageBubble(
     message: ChatMessage,
     proposals: ProposalsUi,
-    onApply: (AgentProposal) -> Unit,
+    onCard: (AgentChatAction) -> Unit,
     thumbnails: Map<String, ImageBitmap>,
     modifier: Modifier = Modifier,
 ) {
     when (message.role) {
         ChatRole.USER -> QuestionBubble(message.text, message.attachments, thumbnails, modifier)
-        ChatRole.AGENT -> Answer(message.text, message.tools, message.cards, proposals, onApply, modifier)
+        ChatRole.AGENT -> Answer(message.text, message.tools, message.cards, proposals, onCard, modifier)
     }
 }
 
@@ -117,14 +116,15 @@ private fun Answer(
     tools: List<String>,
     cards: List<AnswerCard>,
     proposals: ProposalsUi,
-    onApply: (AgentProposal) -> Unit,
+    onCard: (AgentChatAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
-        if (tools.isNotEmpty()) ToolsUsed(tools)
+        val shownTools = tools.visibleTools()
+        if (shownTools.isNotEmpty()) ToolsUsed(shownTools)
         if (text.isNotBlank()) SelectionContainer { AgentMarkdown(text) }
-        cards.forEach { AnswerCardView(it, proposals, onApply) }
+        cards.forEach { AnswerCardView(it, proposals, onCard) }
     }
 }
 
@@ -133,15 +133,16 @@ private fun Answer(
 internal fun StreamingBubble(
     answer: StreamingAnswer,
     proposals: ProposalsUi,
-    onApply: (AgentProposal) -> Unit,
+    onCard: (AgentChatAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
-        if (answer.tools.isNotEmpty()) ToolsUsed(answer.tools)
+        val shownTools = answer.tools.visibleTools()
+        if (shownTools.isNotEmpty()) ToolsUsed(shownTools)
         if (answer.text.isNotBlank()) AgentMarkdown(answer.text)
         // A proposal can be applied while the agent is still writing: it is ready once it shows.
-        answer.cards.forEach { AnswerCardView(it, proposals, onApply) }
+        answer.cards.forEach { AnswerCardView(it, proposals, onCard) }
         WorkingLine(answer.activity)
     }
 }
@@ -194,6 +195,9 @@ private fun ToolsUsed(tools: List<String>) {
         )
     }
 }
+
+/** The tools listed above an answer: saving to memory shows as its own receipt instead, as on the web. */
+private fun List<String>.visibleTools(): List<String> = filterNot { it == MEMORY_TOOL }
 
 /** A tool's name as words: `list_transactions` reads "list transactions". */
 internal fun String.toolLabel(): String = replace('_', ' ').replace('.', ' ').trim()
@@ -266,3 +270,5 @@ private fun MarkdownTable(table: MarkdownBlock.Table, styles: InlineStyles) {
 private const val QUESTION_WIDTH = 0.8f
 private const val PULSE_MIN_ALPHA = 0.3f
 private const val PULSE_MILLIS = 700
+
+private const val MEMORY_TOOL = "remember"

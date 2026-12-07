@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Não foi possível abrir o microfone. Pode estar a ser usado por uma chamada ou outra app.</string>
     <string name="feature_agents_ui_voice_permission_title">Permitir o microfone?</string>
     <string name="feature_agents_ui_voice_permission_rationale">O assistente só ouve enquanto grava uma mensagem. A gravação passa a texto no campo para rever e não é guardada.</string>
+    <string name="feature_agents_ui_memory_add">Lembrei:</string>
+    <string name="feature_agents_ui_memory_update">Atualizei:</string>
+    <string name="feature_agents_ui_memory_remove">Esqueci:</string>
+    <string name="feature_agents_ui_memory_everyone">para todos</string>
+    <string name="feature_agents_ui_memory_full">A memória está cheia, por isso isto não foi guardado. Abra o separador Conhecimento para juntar ou apagar itens.</string>
+    <string name="feature_agents_ui_memory_this_agent">Este agente</string>
+    <string name="feature_agents_ui_memory_undo">Anular</string>
+    <string name="feature_agents_ui_memory_undone">Anulado</string>
+    <string name="feature_agents_ui_memory_undo_failed">Não foi possível anular</string>
+    <string name="feature_agents_ui_memory_changed_since">Não anulado: alterou esse item depois.</string>
 </resources>

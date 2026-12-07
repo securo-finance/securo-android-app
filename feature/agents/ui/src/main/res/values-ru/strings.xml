@@ -146,4 +146,14 @@
     <string name="feature_agents_ui_voice_no_microphone">Не удалось открыть микрофон. Возможно, он занят звонком или другим приложением.</string>
     <string name="feature_agents_ui_voice_permission_title">Разрешить доступ к микрофону?</string>
     <string name="feature_agents_ui_voice_permission_rationale">Ассистент слышит вас только во время записи сообщения. Запись превращается в текст в поле, который можно проверить, и не сохраняется.</string>
+    <string name="feature_agents_ui_memory_add">Запомнил:</string>
+    <string name="feature_agents_ui_memory_update">Обновил:</string>
+    <string name="feature_agents_ui_memory_remove">Забыл:</string>
+    <string name="feature_agents_ui_memory_everyone">для всех</string>
+    <string name="feature_agents_ui_memory_full">Память заполнена, поэтому это не сохранено. Откройте вкладку «Знания», чтобы объединить или удалить записи.</string>
+    <string name="feature_agents_ui_memory_this_agent">Этот агент</string>
+    <string name="feature_agents_ui_memory_undo">Отменить</string>
+    <string name="feature_agents_ui_memory_undone">Отменено</string>
+    <string name="feature_agents_ui_memory_undo_failed">Не удалось отменить</string>
+    <string name="feature_agents_ui_memory_changed_since">Не отменено: вы изменили эту запись после этого.</string>
 </resources>
