@@ -1,6 +1,7 @@
 package com.usesecuro.feature.goals.ui.editor
 
 import com.usesecuro.feature.goals.repositoryapi.GoalsResult
+import com.usesecuro.core.ui.account.AccountKind
 import com.usesecuro.core.common.time.DayClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -123,7 +124,9 @@ internal class GoalEditorViewModel @AssistedInject constructor(
                         it.name,
                         it.currency.value,
                         it.currentBalance,
-                        it.institutionName
+                        it.institutionName,
+                        kind = AccountKind.fromName(it.type.name),
+                        logoUrl = it.institutionLogoUrl,
                     )
                 }
             // Archived assets only when the goal already follows one.

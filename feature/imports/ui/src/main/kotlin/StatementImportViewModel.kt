@@ -1,6 +1,7 @@
 package com.usesecuro.feature.imports.ui
 
 import androidx.lifecycle.ViewModel
+import com.usesecuro.core.ui.account.AccountKind
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.files.FileBytes
@@ -285,7 +286,15 @@ internal const val AMOUNT_FIELD = "amount"
 private fun AccountsRepository.openAccounts(): Flow<List<AccountOption>> = observeAccounts().map { accounts ->
     accounts.filter { !it.isClosed && it.syncState != SyncState.PENDING_CREATE }
         .sortedBy { it.name.lowercase() }
-        .map { AccountOption(it.id, it.name, it.currency.value, it.currentBalance, it.institutionName) }
+        .map { AccountOption(
+                it.id,
+                it.name,
+                it.currency.value,
+                it.currentBalance,
+                it.institutionName,
+                kind = AccountKind.fromName(it.type.name),
+                logoUrl = it.institutionLogoUrl,
+            ) }
 }
 
 /** Visible categories, under their group's name. */
