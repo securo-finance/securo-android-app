@@ -217,7 +217,11 @@ internal fun TransactionEditorRoute(
         )
     }
     if (receiptState.reading) {
-        LoadingDialog(text = stringResource(R.string.feature_transactions_ui_receipt_reading))
+        LoadingDialog(
+            text = stringResource(R.string.feature_transactions_ui_receipt_reading),
+            cancelText = stringResource(R.string.feature_transactions_ui_cancel),
+            onCancel = receiptViewModel::cancelReading,
+        )
     }
     if (receiptState.result != null) {
         ReceiptResultSheet(

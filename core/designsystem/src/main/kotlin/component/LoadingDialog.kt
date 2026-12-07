@@ -11,6 +11,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -73,16 +74,25 @@ fun ContentLoadingProgressIndicator(
 }
 
 /**
- * A small modal the size of its progress indicator. It can't be dismissed: Back and taps outside
- * are ignored until the caller stops showing it.
+ * A small modal the size of its progress indicator. Taps outside are ignored until the caller stops
+ * showing it.
+ *
+ * @param cancelText when set, a button with this label (and Back) calls [onCancel]. Give it to work
+ * that can run past ~10 s, so nobody is held by a wait they can't leave. Without it, Back is ignored.
  */
 @Composable
-fun LoadingDialog(modifier: Modifier = Modifier, text: String? = null) {
+fun LoadingDialog(
+    modifier: Modifier = Modifier,
+    text: String? = null,
+    cancelText: String? = null,
+    onCancel: () -> Unit = {},
+) {
     val dims = MaterialTheme.dims
+    val cancellable = cancelText != null
     Dialog(
-        onDismissRequest = {},
+        onDismissRequest = { if (cancellable) onCancel() },
         // securePolicy keeps its default (inherit), so FLAG_SECURE also covers the dialog window.
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
+        properties = DialogProperties(dismissOnBackPress = cancellable, dismissOnClickOutside = false),
     ) {
         // A window of its own: cap the text like the main window (MainActivity's CappedFontScale).
         CappedFontScale {
@@ -105,6 +115,11 @@ fun LoadingDialog(modifier: Modifier = Modifier, text: String? = null) {
                         text = text,
                         modifier = Modifier.padding(end = dims.spacing.s)
                     )
+                    if (cancelText != null) {
+                        TextButton(onClick = onCancel, modifier = Modifier.padding(top = dims.spacing.s)) {
+                            Text(cancelText)
+                        }
+                    }
                 }
             }
         }
@@ -165,6 +180,12 @@ private fun LoadingDialogPreview() {
 @Composable
 private fun LoadingDialogWithTextPreview() {
     SecuroTheme { LoadingDialog(text = "Saving…") }
+}
+
+@Preview
+@Composable
+private fun LoadingDialogCancellablePreview() {
+    SecuroTheme { LoadingDialog(text = "Reading the receipt…", cancelText = "Cancel") }
 }
 
 @Preview(showBackground = true)

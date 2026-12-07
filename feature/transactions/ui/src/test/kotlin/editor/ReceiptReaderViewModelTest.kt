@@ -6,10 +6,12 @@ import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
 import com.usesecuro.feature.documentai.repositoryapi.DocumentAiStatus
 import com.usesecuro.feature.documentai.repositoryapi.ReceiptTransactionDraft
 import com.usesecuro.feature.documentai.testing.FakeDocumentAiRepository
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -38,6 +40,24 @@ class ReceiptReaderViewModelTest {
         advanceUntilIdle()
 
         assertEquals(documentAi.nextRead, viewModel.uiState.value.result)
+    }
+
+    @Test
+    fun aSlowReadCanBeLeft() = runTest {
+        files.put("content://receipt", "receipt.pdf", pdf)
+        documentAi.readGate = CompletableDeferred()
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        viewModel.readReceipt("content://receipt")
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.reading)
+
+        viewModel.cancelReading()
+        documentAi.readGate?.complete(Unit)
+        advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.reading)
+        assertNull(viewModel.uiState.value.result)
     }
 
     @Test

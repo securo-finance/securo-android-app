@@ -28,7 +28,9 @@ import com.usesecuro.feature.documentai.repositoryapi.ReceiptMatch
 import com.usesecuro.feature.documentai.repositoryapi.ReceiptTransactionDraft
 import com.usesecuro.feature.documentai.repositoryapi.StatementExtraction
 import com.usesecuro.feature.documentai.repositoryapi.StatementRow
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -77,14 +79,7 @@ class DocumentAiRemoteDataSource @Inject constructor(
     ): DocumentAiResult<ReceiptExtraction> = call { api ->
         val part = filePart(bytes, filename, contentType, fallbackName = RECEIPT_NAME)
         val kind = RECEIPT_KIND.toRequestBody(TEXT_PLAIN)
-        var read = api.createExtraction(part, kind)
-        var attempts = 0
-        while (read.status.toStatus().isPending() && attempts < POLL_ATTEMPTS) {
-            delay(POLL_INTERVAL_MS)
-            read = api.extraction(read.id)
-            attempts++
-        }
-        read.toModel()
+        api.awaitRead(api.createExtraction(part, kind)).toModel()
     }
 
     /** Uploads a statement and polls until the server has read it into rows (or it fails). */
@@ -95,14 +90,38 @@ class DocumentAiRemoteDataSource @Inject constructor(
     ): DocumentAiResult<StatementExtraction> = call { api ->
         val part = filePart(bytes, filename, contentType, fallbackName = STATEMENT_NAME)
         val kind = STATEMENT_KIND.toRequestBody(TEXT_PLAIN)
-        var read = api.createExtraction(part, kind)
+        api.awaitRead(api.createExtraction(part, kind)).toStatementModel()
+    }
+
+    /**
+     * Polls [first] until the server has read it, fails, or time runs out. When the wait is
+     * cancelled (the person gave up), the half-done read and its stored file are dropped, so a
+     * cancelled read leaves nothing behind on the server.
+     */
+    private suspend fun DocumentAiApi.awaitRead(first: DocumentExtractionDto): DocumentExtractionDto {
+        var read = first
         var attempts = 0
-        while (read.status.toStatus().isPending() && attempts < POLL_ATTEMPTS) {
-            delay(POLL_INTERVAL_MS)
-            read = api.extraction(read.id)
-            attempts++
+        try {
+            while (read.status.toStatus().isPending() && attempts < POLL_ATTEMPTS) {
+                delay(POLL_INTERVAL_MS)
+                read = extraction(read.id)
+                attempts++
+            }
+        } catch (cancelled: CancellationException) {
+            withContext(NonCancellable) { dropQuietly(first.id) }
+            throw cancelled
         }
-        read.toStatementModel()
+        return read
+    }
+
+    private suspend fun DocumentAiApi.dropQuietly(extractionId: String) {
+        try {
+            deleteExtraction(extractionId)
+        } catch (_: HttpException) {
+            // Best effort: an undiscarded read is harmless.
+        } catch (_: IOException) {
+            // Offline: leave it.
+        }
     }
 
     suspend fun attachReceipt(
