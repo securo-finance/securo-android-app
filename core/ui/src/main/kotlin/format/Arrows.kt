@@ -14,6 +14,30 @@ import com.usesecuro.core.ui.R
 private const val FORWARD = "→"
 private const val BACKWARD = "←"
 private val ARROW = Regex("\\s*[$FORWARD$BACKWARD]\\s*")
+private const val FIRST_STRONG_ISOLATE = '\u2068'
+private const val POP_DIRECTIONAL_ISOLATE = '\u2069'
+private const val LEFT_TO_RIGHT_MARK = '\u200E'
+private const val RIGHT_TO_LEFT_MARK = '\u200F'
+private val DIRECTION_MARKS =
+    Regex("[$FIRST_STRONG_ISOLATE$POP_DIRECTIONAL_ISOLATE$LEFT_TO_RIGHT_MARK$RIGHT_TO_LEFT_MARK]")
+
+/**
+ * [text] (a name the user typed, an email) set apart so its own direction can't move what is
+ * around it. Without it, the arrow in "%1$s → %2$s" joins two Hebrew names and is drawn between
+ * them in their order, pointing at the first one: "Salary → Savings" read as money into Salary.
+ * Inside the isolates the name keeps its own direction; the arrow follows the screen's.
+ */
+fun isolate(text: String): String = "$FIRST_STRONG_ISOLATE$text$POP_DIRECTIONAL_ISOLATE"
+
+/**
+ * [text] laid out in the screen's direction, whatever its first letter is. A line that starts with
+ * a name ("%1$s → %2$s") otherwise takes the name's direction: a Hebrew name on an English screen
+ * turned the whole line, arrow included, right to left. Use with [isolate] on the names.
+ */
+@Composable
+@ReadOnlyComposable
+fun inLayoutDirection(text: String): String =
+    (if (LocalLayoutDirection.current == LayoutDirection.Rtl) RIGHT_TO_LEFT_MARK else LEFT_TO_RIGHT_MARK) + text
 
 /**
  * The arrow from one item to the next in reading order ("A → B", "1 → 4"): "←" in a right-to-left
@@ -50,9 +74,11 @@ fun spokenArrows(text: String): String = speakArrows(text, arrowWord())
 fun Modifier.readAs(spoken: String): Modifier = clearAndSetSemantics { text = AnnotatedString(spoken) }
 
 /** Replaces each arrow in [text] with [word], one space on each side; no arrow leaves it as is. */
-fun speakArrows(text: String, word: String): String =
-    if (!text.contains(FORWARD) && !text.contains(BACKWARD)) {
-        text
+fun speakArrows(text: String, word: String): String {
+    val plain = text.replace(DIRECTION_MARKS, "")
+    return if (!plain.contains(FORWARD) && !plain.contains(BACKWARD)) {
+        plain
     } else {
-        text.replace(ARROW, " $word ").trim()
+        plain.replace(ARROW, " $word ").trim()
     }
+}

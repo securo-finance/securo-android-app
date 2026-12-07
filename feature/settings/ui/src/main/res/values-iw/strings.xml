@@ -248,7 +248,7 @@
     <string name="feature_settings_ui_access_log_ip">IP %1$s</string>
     <string name="feature_settings_ui_access_log_load_more">טען עוד</string>
     <string name="feature_settings_ui_access_log_error">לא ניתן לטעון את יומן הגישה.</string>
-    <string name="feature_settings_ui_access_log_email">כתובת %1$s → %2$s</string>
+    <string name="feature_settings_ui_access_log_email">כתובת %1$s ← %2$s</string>
     <string name="feature_settings_ui_access_log_email_pending">ממתין לאישור בעל החשבון</string>
     <string name="feature_settings_ui_access_log_other_changes">שונה גם: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">השרת שלך עדיין לא שומר יומן גישה. נדרש Securo 0.23 ומעלה.</string>

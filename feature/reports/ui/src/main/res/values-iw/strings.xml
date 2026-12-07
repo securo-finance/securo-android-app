@@ -124,5 +124,5 @@
     <string name="feature_reports_ui_plugin_block_web">החלק הזה בדוח מוצג ב-Securo באתר.</string>
     <string name="feature_reports_ui_plugin_none_installed">אף תוסף בשרת שלך לא מוסיף דוח.</string>
     <string name="feature_reports_ui_plugin_empty">אין בדוח הזה נתונים לתקופה הזו.</string>
-    <string name="feature_reports_ui_plugin_flow">%1$s → %2$s</string>
+    <string name="feature_reports_ui_plugin_flow">%1$s ← %2$s</string>
 </resources>
