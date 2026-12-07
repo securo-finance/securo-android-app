@@ -100,6 +100,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     private val creation =
         PickerCreation(categoriesRepository, payeesRepository, _uiState, viewModelScope)
     private var suggestionSearch: Job? = null
+    private val autoFill = DescriptionAutoFill()
 
     /** Files picked before Securo has the transaction; the section's state. */
     val queuedAttachments = QueuedAttachments(
@@ -283,17 +284,21 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         suggestionSearch = viewModelScope.launch {
             delay(SUGGESTION_DEBOUNCE_MILLIS.milliseconds)
             val found = suggestions.search(query)
-            _uiState.update { it.copy(suggestions = found) }
+            val same = suggestions.exact(query)
+            val state = _uiState.value
+            val form = autoFill.apply(state.form, same, state.accounts, state.categories)
+            _uiState.update { it.copy(suggestions = found, form = form) }
         }
     }
 
     /**
-     * Fills the form from a past transaction: everything but the amount (left empty), its fee
-     * (off) and the date (today). An account, a second account or a category that's no longer
+     * Fills the form from a past transaction: everything but its fee (off) and the date (today);
+     * an amount already typed stays. An account, a second account or a category that's no longer
      * offered keeps what the form had.
      */
     fun pickSuggestion(transaction: Transaction) {
         suggestionSearch?.cancel()
+        autoFill.forget()
         _uiState.update { state -> state.withCopied(state.form.copiedFrom(transaction, today())) }
     }
 

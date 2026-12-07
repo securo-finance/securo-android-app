@@ -737,6 +737,55 @@ class TransactionsUiTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
+    fun aDescriptionTypedInFullFillsAccountAndCategoryAndKeepsTheAmount() = runTest {
+        accounts.accounts.value = listOf(account(id = "wallet"), account(id = "bank"))
+        categories.categories.value = listOf(category("food"))
+        repository.transactions.value =
+            listOf(transaction("g", description = "Mercado", accountId = "bank", categoryId = "food"))
+        val viewModel = editor()
+        advanceUntilIdle()
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(amount = "30", description = "mercado"))
+        advanceUntilIdle()
+
+        val form = viewModel.uiState.value.form
+        assertEquals("bank", form.accountId)
+        assertEquals("food", form.categoryId)
+        assertEquals("30", form.amount)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun aLongerDescriptionReplacesWhatTheShorterOneFilledInButNotWhatWasChosenByHand() = runTest {
+        accounts.accounts.value = listOf(account(id = "wallet"), account(id = "bank"))
+        categories.categories.value = listOf(category("car"), category("food"))
+        repository.transactions.value = listOf(
+            transaction("u", description = "Uber", accountId = "bank", categoryId = "car"),
+            transaction("e", description = "Uber Eats", accountId = "wallet", categoryId = "food"),
+        )
+        val viewModel = editor()
+        advanceUntilIdle()
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(description = "Uber"))
+        advanceUntilIdle()
+        assertEquals("car", viewModel.uiState.value.form.categoryId)
+
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(description = "Uber Eats"))
+        advanceUntilIdle()
+        assertEquals("food", viewModel.uiState.value.form.categoryId)
+        assertEquals("wallet", viewModel.uiState.value.form.accountId)
+
+        // No past match any more: the form goes back to empty, as before typing.
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(description = "Uber Eats tip"))
+        advanceUntilIdle()
+        assertEquals(null, viewModel.uiState.value.form.categoryId)
+
+        // A category picked by hand is never touched by typing.
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(categoryId = "food", description = "Uber"))
+        advanceUntilIdle()
+        assertEquals("food", viewModel.uiState.value.form.categoryId)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
     fun aDuplicateCopiesTheAmountAndWhatASuggestionCopies() = runTest {
         accounts.accounts.value = listOf(account(id = "wallet"), account(id = "bank"))
         categories.categories.value = listOf(category("food"))

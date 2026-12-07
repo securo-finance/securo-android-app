@@ -35,6 +35,15 @@ internal class TransactionSuggestions(private val dispatcher: CoroutineDispatche
         return withContext(dispatcher) { search(query.searchKey(), entries) }
     }
 
+    /** The latest past transaction described exactly as [query] (ignoring case and accents), if any. */
+    suspend fun exact(query: String): Transaction? {
+        val entries = history
+        return withContext(dispatcher) {
+            val needle = query.searchKey()
+            if (needle.length < SUGGEST_FROM) null else entries.firstOrNull { it.key == needle }?.transaction
+        }
+    }
+
     private fun search(needle: String, entries: List<Entry>): List<Transaction> {
         if (needle.length < SUGGEST_FROM) return emptyList()
         val matches = entries.filter { it.key.contains(needle) && it.key != needle }
