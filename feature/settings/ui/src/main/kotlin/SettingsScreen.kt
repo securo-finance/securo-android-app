@@ -14,7 +14,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -22,7 +21,8 @@ import androidx.compose.material.icons.rounded.BrightnessMedium
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.ui.Alignment
 import androidx.compose.material3.Scaffold
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -232,8 +232,6 @@ internal fun SettingsScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = side, end = side, bottom = dims.spacing.xxl),
             ) {
-                if (uiState.isWorking) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-
                 if (uiState.serverUsesUserCa) item { UserCaWarning() }
                 if (uiState.deviceHasNoLock) item { DeviceLockWarning() }
                 item { SectionTitle(R.string.feature_settings_ui_section_account) }
@@ -360,6 +358,8 @@ internal fun SettingsScreen(
 
                 aboutSection(onOpenLicenses = onOpenLicenses)
             }
+            // Over the list's top edge, so it never pushes the rows down while the server answers.
+            WorkingBar(uiState.isWorking, Modifier.align(Alignment.TopCenter))
         }
     }
 
