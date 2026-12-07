@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">σε</string>
     <string name="core_ui_close">Κλείσιμο</string>
     <string name="core_ui_show_months">Εμφάνιση μηνών</string>
+    <string name="core_ui_agent">Βοηθός</string>
+    <string name="core_ui_agent_working">Βοηθός, απαντά τώρα</string>
+    <string name="core_ui_agent_unread">Βοηθός, %1$d νέες απαντήσεις</string>
 </resources>

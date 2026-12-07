@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">אל</string>
     <string name="core_ui_close">סגירה</string>
     <string name="core_ui_show_months">הצגת החודשים</string>
+    <string name="core_ui_agent">סוכן</string>
+    <string name="core_ui_agent_working">סוכן, עונה עכשיו</string>
+    <string name="core_ui_agent_unread">סוכן, %1$d תשובות חדשות</string>
 </resources>

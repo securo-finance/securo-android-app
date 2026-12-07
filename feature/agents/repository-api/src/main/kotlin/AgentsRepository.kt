@@ -1,0 +1,148 @@
+package com.usesecuro.feature.agents.repositoryapi
+
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Securo's agents (`/api/agents`, enabled per server with `AGENTS_ENABLED`): talking to the
+ * workspace's agent and following what it is doing. Only using an agent lives in the app; creating
+ * one, its model, provider, keys and knowledge are set up on the web.
+ */
+interface AgentsRepository {
+    /**
+     * What the agent button shows, checked again while collected (more often while an answer is
+     * being written). `null` while unknown or when the server has no agents, which hides the button.
+     */
+    fun observeActivity(): Flow<AgentActivity?>
+
+    /** Checks the activity again now: after sending, stopping or reading an answer. */
+    fun refreshActivity()
+
+    /** The workspace's default agent; [AgentsError.NO_AGENT] when none was set up on the web. */
+    suspend fun defaultAgent(): AgentsResult<Agent>
+
+    /** The person's conversations in this workspace, latest first. */
+    suspend fun conversations(): AgentsResult<List<Conversation>>
+
+    /** A conversation's messages as the chat shows them: the person's and the agent's answers. */
+    suspend fun messages(conversationId: String): AgentsResult<List<ChatMessage>>
+
+    /** The run still writing an answer in this conversation, to follow it; `null` when none. */
+    suspend fun activeRun(conversationId: String): String?
+
+    /** Sends [content] to the agent and streams its answer; a new conversation when [conversationId] is `null`. */
+    fun send(agentId: String, content: String, conversationId: String?): Flow<ChatEvent>
+
+    /** Follows a run that is already going, from its start. */
+    fun follow(runId: String): Flow<ChatEvent>
+
+    /** Asks the server to stop a run; what was written so far stays. */
+    suspend fun stop(runId: String): AgentsError?
+
+    /** The person has seen this conversation's answers: they leave the button's count. */
+    suspend fun markRead(conversationId: String): AgentsError?
+
+    suspend fun deleteConversation(conversationId: String): AgentsError?
+}
+
+/** The agent button's state: answers being worked on, and finished ones not seen yet. */
+data class AgentActivity(
+    val runs: List<AgentRun> = emptyList(),
+    val unread: List<UnreadAnswer> = emptyList(),
+) {
+    val isWorking: Boolean get() = runs.isNotEmpty()
+}
+
+data class AgentRun(
+    val runId: String,
+    val conversationId: String?,
+    /** The question being answered, as the server labels the run. */
+    val label: String,
+    val activity: RunActivity,
+)
+
+/** What a run is doing right now. */
+sealed interface RunActivity {
+    data object Thinking : RunActivity
+
+    data object Writing : RunActivity
+
+    /** Running a tool; [name] is the server's tool name (`list_transactions`). */
+    data class Tool(val name: String) : RunActivity
+}
+
+data class UnreadAnswer(
+    val conversationId: String,
+    val title: String?,
+    val answeredAtEpochMillis: Long?,
+)
+
+data class Agent(
+    val id: String,
+    val name: String,
+    val description: String?,
+)
+
+data class Conversation(
+    val id: String,
+    val agentId: String,
+    val title: String?,
+    val updatedAtEpochMillis: Long,
+)
+
+data class ChatMessage(
+    val id: String,
+    val role: ChatRole,
+    /** Markdown, as the agent wrote it. */
+    val text: String,
+    /** The tools the agent used for this answer, in order. */
+    val tools: List<String> = emptyList(),
+)
+
+enum class ChatRole { USER, AGENT }
+
+/** One step of an answer as it streams. */
+sealed interface ChatEvent {
+    /** The conversation the answer belongs to (a new one on the first message). */
+    data class ConversationStarted(val conversationId: String) : ChatEvent
+
+    /** The run writing the answer: it goes on if the phone leaves, and can be stopped. */
+    data class RunStarted(val runId: String) : ChatEvent
+
+    data class TextDelta(val text: String) : ChatEvent
+
+    data class ToolCall(val name: String) : ChatEvent
+
+    data class ToolResult(val name: String, val ok: Boolean) : ChatEvent
+
+    /** The answer failed; [message] is the server's own text, already sanitized, when it has one. */
+    data class Failed(val error: AgentsError, val message: String? = null) : ChatEvent
+
+    data object Done : ChatEvent
+}
+
+enum class AgentsError {
+    OFFLINE,
+    SERVER_ERROR,
+    UNTRUSTED_CERTIFICATE,
+
+    /** Read-only members can't chat: the agent can write on the person's behalf. */
+    READ_ONLY,
+
+    /** No agent was set up in this workspace (that happens on the web). */
+    NO_AGENT,
+
+    /** Too many messages in a short time, or a usage limit filled. */
+    LIMITED,
+
+    /** The server has no agents (`AGENTS_ENABLED` off, or a version before them). */
+    UNAVAILABLE,
+
+    /** The run was stopped before it finished. */
+    STOPPED,
+}
+
+sealed interface AgentsResult<out T> {
+    data class Success<T>(val value: T) : AgentsResult<T>
+
+    data class Failure(val error: AgentsError) : AgentsResult<Nothing>
+}

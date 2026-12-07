@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">एजेंट</string>
+    <string name="feature_agents_ui_history">बातचीत</string>
+    <string name="feature_agents_ui_new_conversation">नई बातचीत</string>
+    <string name="feature_agents_ui_placeholder">अपने पैसों के बारे में पूछें</string>
+    <string name="feature_agents_ui_send">भेजें</string>
+    <string name="feature_agents_ui_stop">रोकें</string>
+    <string name="feature_agents_ui_thinking">सोच रहा है…</string>
+    <string name="feature_agents_ui_writing">लिख रहा है…</string>
+    <string name="feature_agents_ui_using_tool">%1$s का उपयोग कर रहा है…</string>
+    <string name="feature_agents_ui_tools_used">उपयोग किया: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">मैं कैसे मदद करूँ?</string>
+    <string name="feature_agents_ui_welcome_body">अपने खर्च, बजट और खातों के बारे में पूछें। जवाब इस वर्कस्पेस के डेटा का उपयोग करते हैं।</string>
+    <string name="feature_agents_ui_suggestion_spending">इस महीने मैंने कितना खर्च किया?</string>
+    <string name="feature_agents_ui_suggestion_expenses">मेरे सबसे बड़े खर्च कौन से हैं?</string>
+    <string name="feature_agents_ui_suggestion_budgets">क्या मैं अपने बजट में हूँ?</string>
+    <string name="feature_agents_ui_error_offline">आप ऑफ़लाइन हैं। एजेंट से बात करने के लिए कनेक्ट करें।</string>
+    <string name="feature_agents_ui_error_certificate">यह फ़ोन अब सर्वर के प्रमाणपत्र पर भरोसा नहीं करता।</string>
+    <string name="feature_agents_ui_error_server">सर्वर में समस्या हुई। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="feature_agents_ui_error_read_only">आप इस वर्कस्पेस को केवल देख सकते हैं, इसलिए यहाँ एजेंट से नहीं पूछ सकते।</string>
+    <string name="feature_agents_ui_error_limited">एजेंट अभी अपनी सीमा तक पहुँच गया है। बाद में कोशिश करें।</string>
+    <string name="feature_agents_ui_no_agent_title">अभी कोई एजेंट नहीं</string>
+    <string name="feature_agents_ui_no_agent">यहाँ बात करने के लिए वेब पर Securo में एक एजेंट सेट करें।</string>
+    <string name="feature_agents_ui_unavailable_title">एजेंट बंद हैं</string>
+    <string name="feature_agents_ui_unavailable">इस सर्वर पर एजेंट चालू नहीं हैं।</string>
+    <string name="feature_agents_ui_retry">फिर कोशिश करें</string>
+    <string name="feature_agents_ui_history_empty_title">अभी कोई बातचीत नहीं</string>
+    <string name="feature_agents_ui_history_empty">एजेंट के साथ आपकी बातचीत यहाँ दिखती है, वेब वाली भी।</string>
+    <string name="feature_agents_ui_untitled">नई बातचीत</string>
+    <string name="feature_agents_ui_delete">बातचीत हटाएँ</string>
+    <string name="feature_agents_ui_delete_title">बातचीत हटाएँ?</string>
+    <string name="feature_agents_ui_delete_body">\"%1$s\" यहाँ और वेब पर हटा दी जाएगी।</string>
+    <string name="feature_agents_ui_delete_confirm">हटाएँ</string>
+</resources>

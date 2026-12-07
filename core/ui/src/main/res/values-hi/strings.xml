@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">से</string>
     <string name="core_ui_close">बंद करें</string>
     <string name="core_ui_show_months">महीने दिखाएँ</string>
+    <string name="core_ui_agent">एजेंट</string>
+    <string name="core_ui_agent_working">एजेंट, अभी जवाब दे रहा है</string>
+    <string name="core_ui_agent_unread">एजेंट, %1$d नए जवाब</string>
 </resources>

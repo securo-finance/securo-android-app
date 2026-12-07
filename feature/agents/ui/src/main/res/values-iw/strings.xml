@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">סוכן</string>
+    <string name="feature_agents_ui_history">שיחות</string>
+    <string name="feature_agents_ui_new_conversation">שיחה חדשה</string>
+    <string name="feature_agents_ui_placeholder">שאלו על הכסף שלכם</string>
+    <string name="feature_agents_ui_send">שליחה</string>
+    <string name="feature_agents_ui_stop">עצירה</string>
+    <string name="feature_agents_ui_thinking">חושב…</string>
+    <string name="feature_agents_ui_writing">כותב…</string>
+    <string name="feature_agents_ui_using_tool">משתמש ב%1$s…</string>
+    <string name="feature_agents_ui_tools_used">השתמש ב: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">איך אפשר לעזור?</string>
+    <string name="feature_agents_ui_welcome_body">שאלו על ההוצאות, התקציבים והחשבונות שלכם. התשובות משתמשות בנתונים של סביבת העבודה הזו.</string>
+    <string name="feature_agents_ui_suggestion_spending">כמה הוצאתי החודש?</string>
+    <string name="feature_agents_ui_suggestion_expenses">מהן ההוצאות הגדולות שלי?</string>
+    <string name="feature_agents_ui_suggestion_budgets">האם אני עומד בתקציבים?</string>
+    <string name="feature_agents_ui_error_offline">אין חיבור. התחברו כדי לדבר עם הסוכן.</string>
+    <string name="feature_agents_ui_error_certificate">הטלפון הזה כבר לא סומך על האישור של השרת.</string>
+    <string name="feature_agents_ui_error_server">הייתה בעיה בשרת. נסו שוב בעוד רגע.</string>
+    <string name="feature_agents_ui_error_read_only">אפשר רק לצפות בסביבת העבודה הזו, ולכן אי אפשר לשאול כאן את הסוכן.</string>
+    <string name="feature_agents_ui_error_limited">הסוכן הגיע למגבלה שלו כרגע. נסו מאוחר יותר.</string>
+    <string name="feature_agents_ui_no_agent_title">עדיין אין סוכן</string>
+    <string name="feature_agents_ui_no_agent">הגדירו סוכן ב-Securo באתר כדי לדבר איתו כאן.</string>
+    <string name="feature_agents_ui_unavailable_title">הסוכנים כבויים</string>
+    <string name="feature_agents_ui_unavailable">בשרת הזה הסוכנים לא מופעלים.</string>
+    <string name="feature_agents_ui_retry">ניסיון חוזר</string>
+    <string name="feature_agents_ui_history_empty_title">עדיין אין שיחות</string>
+    <string name="feature_agents_ui_history_empty">השיחות שלכם עם הסוכן מופיעות כאן, כולל אלה מהאתר.</string>
+    <string name="feature_agents_ui_untitled">שיחה חדשה</string>
+    <string name="feature_agents_ui_delete">מחיקת השיחה</string>
+    <string name="feature_agents_ui_delete_title">למחוק את השיחה?</string>
+    <string name="feature_agents_ui_delete_body">\"%1$s\" תימחק כאן ובאתר.</string>
+    <string name="feature_agents_ui_delete_confirm">מחיקה</string>
+</resources>

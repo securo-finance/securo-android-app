@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Agent</string>
+    <string name="feature_agents_ui_history">Gesprekken</string>
+    <string name="feature_agents_ui_new_conversation">Nieuw gesprek</string>
+    <string name="feature_agents_ui_placeholder">Vraag iets over je geld</string>
+    <string name="feature_agents_ui_send">Versturen</string>
+    <string name="feature_agents_ui_stop">Stoppen</string>
+    <string name="feature_agents_ui_thinking">Denkt na…</string>
+    <string name="feature_agents_ui_writing">Schrijft…</string>
+    <string name="feature_agents_ui_using_tool">Gebruikt %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Gebruikt: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">Waarmee kan ik helpen?</string>
+    <string name="feature_agents_ui_welcome_body">Vraag naar je uitgaven, budgetten en rekeningen. Antwoorden gebruiken de gegevens van deze werkruimte.</string>
+    <string name="feature_agents_ui_suggestion_spending">Hoeveel heb ik deze maand uitgegeven?</string>
+    <string name="feature_agents_ui_suggestion_expenses">Wat zijn mijn grootste uitgaven?</string>
+    <string name="feature_agents_ui_suggestion_budgets">Blijf ik binnen mijn budgetten?</string>
+    <string name="feature_agents_ui_error_offline">Je bent offline. Maak verbinding om met de agent te praten.</string>
+    <string name="feature_agents_ui_error_certificate">Deze telefoon vertrouwt het certificaat van de server niet meer.</string>
+    <string name="feature_agents_ui_error_server">De server had een probleem. Probeer het zo opnieuw.</string>
+    <string name="feature_agents_ui_error_read_only">Je kunt deze werkruimte alleen bekijken, dus je kunt de agent hier niets vragen.</string>
+    <string name="feature_agents_ui_error_limited">De agent heeft zijn limiet voorlopig bereikt. Probeer het later.</string>
+    <string name="feature_agents_ui_no_agent_title">Nog geen agent</string>
+    <string name="feature_agents_ui_no_agent">Stel in Securo op het web een agent in om hier met hem te praten.</string>
+    <string name="feature_agents_ui_unavailable_title">Agents staan uit</string>
+    <string name="feature_agents_ui_unavailable">Deze server heeft agents niet aangezet.</string>
+    <string name="feature_agents_ui_retry">Opnieuw proberen</string>
+    <string name="feature_agents_ui_history_empty_title">Nog geen gesprekken</string>
+    <string name="feature_agents_ui_history_empty">Je gesprekken met de agent verschijnen hier, ook die van het web.</string>
+    <string name="feature_agents_ui_untitled">Nieuw gesprek</string>
+    <string name="feature_agents_ui_delete">Gesprek verwijderen</string>
+    <string name="feature_agents_ui_delete_title">Gesprek verwijderen?</string>
+    <string name="feature_agents_ui_delete_body">\"%1$s\" wordt hier en op het web verwijderd.</string>
+    <string name="feature_agents_ui_delete_confirm">Verwijderen</string>
+</resources>

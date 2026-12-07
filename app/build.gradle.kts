@@ -112,6 +112,9 @@ dependencies {
     implementation(projects.feature.settings.repositoryApi)
     // The bell beside the avatar: its unread count, and whether the server has notifications.
     implementation(projects.feature.notifications.repositoryApi)
+    // The agent button beside the bell: whether the agent is answering, and answers not seen yet.
+    implementation(projects.feature.agents.repositoryApi)
+    implementation(projects.feature.agents.navigation)
     // The active workspace's color on the profile avatar.
     implementation(projects.feature.workspaces.repositoryApi)
 

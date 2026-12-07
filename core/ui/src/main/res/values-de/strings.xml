@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">zu</string>
     <string name="core_ui_close">Schließen</string>
     <string name="core_ui_show_months">Monate anzeigen</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, antwortet gerade</string>
+    <string name="core_ui_agent_unread">Agent, %1$d neue Antworten</string>
 </resources>

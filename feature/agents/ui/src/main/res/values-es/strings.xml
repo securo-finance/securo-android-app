@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Agente</string>
+    <string name="feature_agents_ui_history">Conversaciones</string>
+    <string name="feature_agents_ui_new_conversation">Nueva conversación</string>
+    <string name="feature_agents_ui_placeholder">Pregunta sobre tu dinero</string>
+    <string name="feature_agents_ui_send">Enviar</string>
+    <string name="feature_agents_ui_stop">Detener</string>
+    <string name="feature_agents_ui_thinking">Pensando…</string>
+    <string name="feature_agents_ui_writing">Escribiendo…</string>
+    <string name="feature_agents_ui_using_tool">Usando %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Usó: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">¿Cómo puedo ayudarte?</string>
+    <string name="feature_agents_ui_welcome_body">Pregunta sobre tus gastos, presupuestos y cuentas. Las respuestas usan los datos de este espacio de trabajo.</string>
+    <string name="feature_agents_ui_suggestion_spending">¿Cuánto gasté este mes?</string>
+    <string name="feature_agents_ui_suggestion_expenses">¿Cuáles son mis mayores gastos?</string>
+    <string name="feature_agents_ui_suggestion_budgets">¿Estoy dentro de mis presupuestos?</string>
+    <string name="feature_agents_ui_error_offline">Estás sin conexión. Conéctate para hablar con el agente.</string>
+    <string name="feature_agents_ui_error_certificate">Este teléfono ya no confía en el certificado del servidor.</string>
+    <string name="feature_agents_ui_error_server">El servidor tuvo un problema. Inténtalo de nuevo en un momento.</string>
+    <string name="feature_agents_ui_error_read_only">Solo puedes ver este espacio de trabajo, así que no puedes preguntar al agente aquí.</string>
+    <string name="feature_agents_ui_error_limited">El agente alcanzó su límite por ahora. Inténtalo más tarde.</string>
+    <string name="feature_agents_ui_no_agent_title">Aún no hay agente</string>
+    <string name="feature_agents_ui_no_agent">Configura un agente en Securo en la web para hablar con él aquí.</string>
+    <string name="feature_agents_ui_unavailable_title">Agentes desactivados</string>
+    <string name="feature_agents_ui_unavailable">Este servidor no tiene los agentes activados.</string>
+    <string name="feature_agents_ui_retry">Reintentar</string>
+    <string name="feature_agents_ui_history_empty_title">Aún no hay conversaciones</string>
+    <string name="feature_agents_ui_history_empty">Tus conversaciones con el agente aparecen aquí, también las de la web.</string>
+    <string name="feature_agents_ui_untitled">Nueva conversación</string>
+    <string name="feature_agents_ui_delete">Eliminar conversación</string>
+    <string name="feature_agents_ui_delete_title">¿Eliminar conversación?</string>
+    <string name="feature_agents_ui_delete_body">\"%1$s\" se elimina aquí y en la web.</string>
+    <string name="feature_agents_ui_delete_confirm">Eliminar</string>
+</resources>

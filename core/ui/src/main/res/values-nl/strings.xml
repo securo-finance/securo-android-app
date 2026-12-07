@@ -208,4 +208,7 @@
     <string name="core_ui_arrow_to">naar</string>
     <string name="core_ui_close">Sluiten</string>
     <string name="core_ui_show_months">Maanden tonen</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, antwoordt nu</string>
+    <string name="core_ui_agent_unread">Agent, %1$d nieuwe antwoorden</string>
 </resources>

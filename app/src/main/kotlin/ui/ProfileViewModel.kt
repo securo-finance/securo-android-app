@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.model.SessionState
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.ui.profile.initialsOf
+import com.usesecuro.feature.agents.repositoryapi.AgentActivity
+import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
@@ -22,6 +24,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -38,6 +42,7 @@ class ProfileViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val workspacesRepository: WorkspacesRepository,
     notificationsRepository: NotificationsRepository,
+    private val agentsRepository: AgentsRepository,
 ) : ViewModel() {
 
     /** The day the operator closes the account, as last read from the server; `null` for none. */
@@ -116,6 +121,23 @@ class ProfileViewModel @Inject constructor(
     ) { available, unread -> unread.takeIf { available } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /**
+     * The agent button's state: the answers being written and the ones not seen yet, in the active
+     * workspace; `null` signed out or on a server without agents, which hides the button. Asked
+     * only while a screen shows it (the app in the foreground), anew when the workspace changes.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val agentActivity: StateFlow<AgentActivity?> = combine(
+        sessionManager.state,
+        workspacesRepository.activeWorkspace.map { it?.workspace?.id }.distinctUntilChanged(),
+    ) { session, workspace -> workspace?.takeIf { session == SessionState.SignedIn } }
+        .distinctUntilChanged()
+        .flatMapLatest { workspace -> if (workspace != null) agentsRepository.observeActivity() else flowOf(null) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(AGENT_STOP_MILLIS), null)
+
+    /** Asks the agent's state again now, e.g. after a chat closes. */
+    fun refreshAgent() = agentsRepository.refreshActivity()
+
     /** The active workspace's color for the avatar's ring, once the user has more than one. */
     val workspaceRing: StateFlow<String?> = workspacesRepository.activeWorkspace
         .map { active -> active?.takeIf { it.count > 1 }?.workspace?.avatarColor }
@@ -172,6 +194,9 @@ class ProfileViewModel @Inject constructor(
 
 /** The web app reads the account again on its tab at most this often. */
 private val ACCOUNT_REFRESH = 1.minutes
+
+/** A rotation or a short trip away doesn't restart the agent's polling. */
+private const val AGENT_STOP_MILLIS = 5_000L
 
 /** The main screens' accent: [color] is `#RRGGBB`, or `null` for the app's own indigo. */
 data class AccentChoice(val color: String?)

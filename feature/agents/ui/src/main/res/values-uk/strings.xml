@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_agents_ui_title">Агент</string>
+    <string name="feature_agents_ui_history">Розмови</string>
+    <string name="feature_agents_ui_new_conversation">Нова розмова</string>
+    <string name="feature_agents_ui_placeholder">Запитайте про свої гроші</string>
+    <string name="feature_agents_ui_send">Надіслати</string>
+    <string name="feature_agents_ui_stop">Зупинити</string>
+    <string name="feature_agents_ui_thinking">Думає…</string>
+    <string name="feature_agents_ui_writing">Пише…</string>
+    <string name="feature_agents_ui_using_tool">Використовує %1$s…</string>
+    <string name="feature_agents_ui_tools_used">Використано: %1$s</string>
+    <string name="feature_agents_ui_welcome_title">Чим можу допомогти?</string>
+    <string name="feature_agents_ui_welcome_body">Питайте про витрати, бюджети й рахунки. Відповіді використовують дані цього робочого простору.</string>
+    <string name="feature_agents_ui_suggestion_spending">Скільки я витратив цього місяця?</string>
+    <string name="feature_agents_ui_suggestion_expenses">Які мої найбільші витрати?</string>
+    <string name="feature_agents_ui_suggestion_budgets">Чи вкладаюся я в бюджети?</string>
+    <string name="feature_agents_ui_error_offline">Немає з\'єднання. Підключіться, щоб поговорити з агентом.</string>
+    <string name="feature_agents_ui_error_certificate">Цей телефон більше не довіряє сертифікату сервера.</string>
+    <string name="feature_agents_ui_error_server">На сервері сталася помилка. Спробуйте ще раз за хвилину.</string>
+    <string name="feature_agents_ui_error_read_only">Ви можете лише переглядати цей робочий простір, тому тут не можна питати агента.</string>
+    <string name="feature_agents_ui_error_limited">Агент поки вичерпав свій ліміт. Спробуйте пізніше.</string>
+    <string name="feature_agents_ui_no_agent_title">Агента ще немає</string>
+    <string name="feature_agents_ui_no_agent">Налаштуйте агента у вебверсії Securo, щоб спілкуватися з ним тут.</string>
+    <string name="feature_agents_ui_unavailable_title">Агенти вимкнені</string>
+    <string name="feature_agents_ui_unavailable">На цьому сервері агенти не ввімкнені.</string>
+    <string name="feature_agents_ui_retry">Повторити</string>
+    <string name="feature_agents_ui_history_empty_title">Розмов ще немає</string>
+    <string name="feature_agents_ui_history_empty">Тут з\'являються ваші розмови з агентом, зокрема з вебверсії.</string>
+    <string name="feature_agents_ui_untitled">Нова розмова</string>
+    <string name="feature_agents_ui_delete">Видалити розмову</string>
+    <string name="feature_agents_ui_delete_title">Видалити розмову?</string>
+    <string name="feature_agents_ui_delete_body">«%1$s» буде видалено тут і у вебверсії.</string>
+    <string name="feature_agents_ui_delete_confirm">Видалити</string>
+</resources>
