@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Gesprek verwijderen?</string>
     <string name="feature_agents_ui_delete_body">\"%1$s\" wordt hier en op het web verwijderd.</string>
     <string name="feature_agents_ui_delete_confirm">Verwijderen</string>
+    <string name="feature_agents_ui_chart">Grafiek</string>
+    <string name="feature_agents_ui_chart_no_data">Geen gegevens om in kaart te brengen</string>
 </resources>

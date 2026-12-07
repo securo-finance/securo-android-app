@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Удалить беседу?</string>
     <string name="feature_agents_ui_delete_body">«%1$s» будет удалена здесь и в веб-версии.</string>
     <string name="feature_agents_ui_delete_confirm">Удалить</string>
+    <string name="feature_agents_ui_chart">Диаграмма</string>
+    <string name="feature_agents_ui_chart_no_data">Нет данных для диаграммы</string>
 </resources>

@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">删除对话？</string>
     <string name="feature_agents_ui_delete_body">“%1$s”将在这里和网页版中删除。</string>
     <string name="feature_agents_ui_delete_confirm">删除</string>
+    <string name="feature_agents_ui_chart">图表</string>
+    <string name="feature_agents_ui_chart_no_data">暂无可绘制的数据</string>
 </resources>

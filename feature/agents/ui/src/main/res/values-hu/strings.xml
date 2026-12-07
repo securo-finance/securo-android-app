@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Törlöd a beszélgetést?</string>
     <string name="feature_agents_ui_delete_body">A(z) „%1$s” törlődik itt és a weben is.</string>
     <string name="feature_agents_ui_delete_confirm">Törlés</string>
+    <string name="feature_agents_ui_chart">Diagram</string>
+    <string name="feature_agents_ui_chart_no_data">Nincs megjeleníthető adat</string>
 </resources>

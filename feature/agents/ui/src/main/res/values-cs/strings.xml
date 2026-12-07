@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Smazat konverzaci?</string>
     <string name="feature_agents_ui_delete_body">„%1$s“ bude smazána zde i na webu.</string>
     <string name="feature_agents_ui_delete_confirm">Smazat</string>
+    <string name="feature_agents_ui_chart">Graf</string>
+    <string name="feature_agents_ui_chart_no_data">Žádná data pro graf</string>
 </resources>

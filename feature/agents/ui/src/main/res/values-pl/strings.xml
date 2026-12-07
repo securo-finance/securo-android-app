@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Usunąć rozmowę?</string>
     <string name="feature_agents_ui_delete_body">„%1$s” zostanie usunięta tutaj i w przeglądarce.</string>
     <string name="feature_agents_ui_delete_confirm">Usuń</string>
+    <string name="feature_agents_ui_chart">Wykres</string>
+    <string name="feature_agents_ui_chart_no_data">Brak danych do wykresu</string>
 </resources>

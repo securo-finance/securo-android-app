@@ -32,4 +32,6 @@
     <string name="feature_agents_ui_delete_title">Eliminare la conversazione?</string>
     <string name="feature_agents_ui_delete_body">\"%1$s\" viene eliminata qui e sul web.</string>
     <string name="feature_agents_ui_delete_confirm">Elimina</string>
+    <string name="feature_agents_ui_chart">Grafico</string>
+    <string name="feature_agents_ui_chart_no_data">Nessun dato da rappresentare</string>
 </resources>
