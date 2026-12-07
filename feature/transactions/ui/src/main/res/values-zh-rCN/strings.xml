@@ -196,7 +196,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s 未能附加：Securo 不接受该文件。</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s 未能附加：%2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s 未能附加：此设备上保存的副本已无法读取。</string>
-    <string name="feature_transactions_ui_attachments_loading">正在加载附件…</string>
     <string name="feature_transactions_ui_attachments_load_failed">无法加载附件。</string>
     <string name="feature_transactions_ui_attachments_retry">重试</string>
     <string name="feature_transactions_ui_attachments_add_first">点按以添加文件</string>

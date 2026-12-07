@@ -200,7 +200,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s non è stato allegato: Securo non l\'ha accettato.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s non è stato allegato: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s non è stato allegato: la copia salvata su questo dispositivo non era più leggibile.</string>
-    <string name="feature_transactions_ui_attachments_loading">Caricamento allegati…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Impossibile caricare gli allegati.</string>
     <string name="feature_transactions_ui_attachments_retry">Riprova</string>
     <string name="feature_transactions_ui_attachments_add_first">Tocca per aggiungere file</string>

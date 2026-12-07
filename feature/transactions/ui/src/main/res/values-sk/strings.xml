@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s sa nepripojil: Securo ho neprijalo.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s sa nepripojil: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s sa nepripojil: kópiu uloženú v tomto zariadení sa už nepodarilo prečítať.</string>
-    <string name="feature_transactions_ui_attachments_loading">Načítavajú sa prílohy…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Prílohy sa nepodarilo načítať.</string>
     <string name="feature_transactions_ui_attachments_retry">Skúsiť znova</string>
     <string name="feature_transactions_ui_attachments_add_first">Klepnutím pridáte súbory</string>

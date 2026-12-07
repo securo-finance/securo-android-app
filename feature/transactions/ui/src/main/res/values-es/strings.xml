@@ -200,7 +200,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s no se adjuntó: Securo no lo aceptó.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s no se adjuntó: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s no se adjuntó: ya no se pudo leer la copia guardada en este dispositivo.</string>
-    <string name="feature_transactions_ui_attachments_loading">Cargando adjuntos…</string>
     <string name="feature_transactions_ui_attachments_load_failed">No se pudieron cargar los adjuntos.</string>
     <string name="feature_transactions_ui_attachments_retry">Reintentar</string>
     <string name="feature_transactions_ui_attachments_add_first">Toca para añadir archivos</string>
