@@ -113,7 +113,7 @@ internal fun CreditCardsCard(cards: HomeCards, onOpenCard: (String) -> Unit, onV
     val dims = MaterialTheme.dims
     DashboardCard(title = R.string.feature_dashboard_ui_cards_title, action = { ViewAllButton(onViewAll) }) {
         Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xxs)) {
-            MoneyText(cards.owed, style = MaterialTheme.typography.headlineSmall)
+            MoneyText(cards.owed, style = MaterialTheme.typography.headlineSmall, rollOnChange = true)
             cards.afterPaying?.let {
                 Text(
                     stringResource(R.string.feature_dashboard_ui_cards_after_paying, hiddenOr(it)),

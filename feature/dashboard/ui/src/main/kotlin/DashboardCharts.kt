@@ -378,7 +378,8 @@ internal fun BudgetsCard(summary: BudgetSummary) {
             itemVerticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus)
         ) {
-            MoneyText(summary.totalSpent, style = MaterialTheme.typography.headlineSmall)
+            // Rolls like the Summary above it: an expense changes both, and both should be seen moving.
+            MoneyText(summary.totalSpent, style = MaterialTheme.typography.headlineSmall, rollOnChange = true)
             Text(
                 stringResource(
                     R.string.feature_dashboard_ui_budgets_of,
