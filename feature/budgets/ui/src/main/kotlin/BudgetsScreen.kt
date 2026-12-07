@@ -171,6 +171,9 @@ internal fun BudgetsScreen(
             ),
             onMonthChange = onSelectMonth,
             modifier = Modifier.fillMaxSize().padding(padding),
+            // Under Plan's bar and switch, a month of budgets is longer than the screen: reading down,
+            // the strip gives its height back to the rows, and any scroll up brings it back.
+            hidesHeaderOnScroll = true,
             header = { months, shown, show ->
                 MonthHeader(
                     months,
