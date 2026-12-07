@@ -386,6 +386,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Enter how much each person paid, within the amount received.</string>
     <string name="feature_transactions_ui_receipt_read">Read receipt</string>
     <string name="feature_transactions_ui_receipt_reading">Reading the receipt…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Still reading. This can take a minute.</string>
     <string name="feature_transactions_ui_receipt_title">Receipt</string>
     <string name="feature_transactions_ui_receipt_matches">Matches</string>
     <string name="feature_transactions_ui_receipt_attach">Attach</string>

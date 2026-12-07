@@ -376,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Gib an, wie viel jede Person gezahlt hat, innerhalb des erhaltenen Betrags.</string>
     <string name="feature_transactions_ui_receipt_read">Beleg einlesen</string>
     <string name="feature_transactions_ui_receipt_reading">Beleg wird gelesen…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Wird noch gelesen. Das kann eine Minute dauern.</string>
     <string name="feature_transactions_ui_receipt_title">Beleg</string>
     <string name="feature_transactions_ui_receipt_matches">Treffer</string>
     <string name="feature_transactions_ui_receipt_attach">Anhängen</string>

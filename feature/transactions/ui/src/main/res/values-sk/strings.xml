@@ -408,6 +408,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Zadajte, koľko každý zaplatil, v rámci prijatej sumy.</string>
     <string name="feature_transactions_ui_receipt_read">Načítať účtenku</string>
     <string name="feature_transactions_ui_receipt_reading">Načítavanie účtenky…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Stále načítavame. Môže to trvať minútu.</string>
     <string name="feature_transactions_ui_receipt_title">Účtenka</string>
     <string name="feature_transactions_ui_receipt_matches">Zhody</string>
     <string name="feature_transactions_ui_receipt_attach">Priložiť</string>

@@ -398,6 +398,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">הזינו כמה כל אחד שילם, בגבולות הסכום שהתקבל.</string>
     <string name="feature_transactions_ui_receipt_read">קריאת קבלה</string>
     <string name="feature_transactions_ui_receipt_reading">קורא את הקבלה…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">עדיין קורא. זה יכול לקחת דקה.</string>
     <string name="feature_transactions_ui_receipt_title">קבלה</string>
     <string name="feature_transactions_ui_receipt_matches">התאמות</string>
     <string name="feature_transactions_ui_receipt_attach">צירוף</string>

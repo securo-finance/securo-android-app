@@ -360,6 +360,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">受け取った金額の範囲で、各人の支払額を入力してください。</string>
     <string name="feature_transactions_ui_receipt_read">レシートを読み取る</string>
     <string name="feature_transactions_ui_receipt_reading">レシートを読み取っています…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">まだ読み取っています。1分ほどかかることがあります。</string>
     <string name="feature_transactions_ui_receipt_title">レシート</string>
     <string name="feature_transactions_ui_receipt_matches">一致</string>
     <string name="feature_transactions_ui_receipt_attach">添付</string>
