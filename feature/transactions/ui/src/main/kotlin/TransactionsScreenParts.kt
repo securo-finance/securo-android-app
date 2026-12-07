@@ -195,7 +195,8 @@ internal fun FilterBar(
             )
         }
         // The daily triage (what came in from sync or import and wasn't looked at yet) one tap away,
-        // not two levels down in the sheet; the sheet keeps the same switch and "Mark all reviewed".
+        // not two levels down in the sheet. It lives only here: the same switch in two places reads
+        // as two different filters. The sheet keeps "Mark all reviewed" while it is on.
         FilterChip(
             selected = filters.unreadOnly,
             onClick = { onFiltersChange(filters.copy(unreadOnly = !filters.unreadOnly)) },
@@ -249,7 +250,7 @@ internal fun FilterBar(
 }
 
 /**
- * The filter chip's sheet: Status (pending, hide ignored) and Type, each as chips that apply at
+ * The filter chip's sheet: Status (pending, hide ignored, flagged, unpaid) and Type, each as chips that apply at
  * once; while any filter is on, "Clear filters" (every filter, the account and category too) sits
  * at the end of the title's line.
  */
@@ -298,11 +299,6 @@ private fun MoreFiltersSheet(
                     selected = filters.unpaidOnly,
                     onClick = { onFiltersChange(filters.copy(unpaidOnly = !filters.unpaidOnly)) },
                     label = stringResource(R.string.feature_transactions_ui_badge_unpaid),
-                )
-                SecuroFilterChip(
-                    selected = filters.unreadOnly,
-                    onClick = { onFiltersChange(filters.copy(unreadOnly = !filters.unreadOnly)) },
-                    label = stringResource(R.string.feature_transactions_ui_filter_unreviewed),
                 )
             }
             SheetChipGroup(stringResource(R.string.feature_transactions_ui_filter_type_title)) {

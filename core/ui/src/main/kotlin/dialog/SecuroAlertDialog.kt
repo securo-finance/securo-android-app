@@ -156,13 +156,19 @@ private fun DialogCard(content: @Composable ColumnScope.() -> Unit) {
 /**
  * The title, under a mark in a tinted circle (the error color when the action destroys, the income
  * green when a long job worked): stacked, so a two-line title keeps the card's full width instead
- * of wrapping beside the mark.
+ * of wrapping beside the mark. With a mark, both sit on the card's center line (Material 3's
+ * dialog with an icon): the mark is the first thing the eye lands on and the title reads as its
+ * caption. Without one, the title starts at the edge, like the text under it.
  */
 @Composable
 private fun DialogHeader(title: String, icon: ImageVector?, tone: DialogTone) {
     val dims = MaterialTheme.dims
     val colors = MaterialTheme.colorScheme
-    Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.l)) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
+        horizontalAlignment = if (icon != null) Alignment.CenterHorizontally else Alignment.Start,
+    ) {
         if (icon != null) {
             val (container, tint) = when (tone) {
                 DialogTone.DESTRUCTIVE -> colors.errorContainer to colors.error
@@ -196,6 +202,7 @@ private fun DialogHeader(title: String, icon: ImageVector?, tone: DialogTone) {
             title,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
+            textAlign = if (icon != null) TextAlign.Center else TextAlign.Start,
             modifier = Modifier.semantics { heading() },
         )
     }

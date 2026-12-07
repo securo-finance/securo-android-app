@@ -143,4 +143,7 @@
         <item quantity="many">%d połączeń bankowych</item>
         <item quantity="other">%d połączenia bankowego</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">Dostosuj pulpit</string>
+    <string name="feature_dashboard_ui_personalize_note">Wybierz karty, które ma pokazywać. Podsumowanie i alerty są zawsze widoczne.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Skróty</string>
 </resources>

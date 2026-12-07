@@ -131,4 +131,7 @@
         <item quantity="two">%d חיבורים בנקאיים</item>
         <item quantity="other">%d חיבורים בנקאיים</item>
     </plurals>
+    <string name="feature_dashboard_ui_personalize">התאמה אישית של לוח הבקרה</string>
+    <string name="feature_dashboard_ui_personalize_note">בחרו אילו כרטיסים יוצגו. הסיכום וההתראות מוצגים תמיד.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">קיצורי דרך</string>
 </resources>

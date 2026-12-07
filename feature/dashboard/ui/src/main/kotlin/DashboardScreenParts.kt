@@ -72,6 +72,7 @@ internal fun MonthContent(
     onRetry: () -> Unit,
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit,
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
+    onPersonalize: (() -> Unit)? = null,
 ) {
     val recent = uiState.recent
     val dims = MaterialTheme.dims
@@ -93,6 +94,8 @@ internal fun MonthContent(
                 recent = recent,
                 attention = uiState.attention,
                 cards = uiState.cards,
+                hidden = uiState.hiddenCards,
+                onPersonalize = onPersonalize,
             )
         } else {
             val listState = rememberLazyListState()
@@ -120,6 +123,8 @@ internal fun MonthContent(
                         recent = recent,
                         attention = uiState.attention,
                         cards = uiState.cards,
+                        hidden = uiState.hiddenCards,
+                        onPersonalize = onPersonalize,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -154,6 +159,8 @@ private fun DashboardColumns(
     recent: List<Transaction>,
     attention: HomeAttention,
     cards: HomeCards?,
+    hidden: Set<DashBoardItemsKeys>,
+    onPersonalize: (() -> Unit)?,
 ) {
     val dims = MaterialTheme.dims
     val gridState = rememberLazyStaggeredGridState()
@@ -171,13 +178,16 @@ private fun DashboardColumns(
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null).forEach { card ->
+        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null, hidden = hidden).forEach { card ->
             item(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
                 DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention, cards)
             }
+        }
+        onPersonalize?.let { open ->
+            item(key = PERSONALIZE_HOME_KEY, span = StaggeredGridItemSpan.FullLine) { PersonalizeHomeButton(open) }
         }
     }
 }
@@ -219,10 +229,13 @@ internal fun LazyListScope.dashboardItems(
     recent: List<Transaction> = emptyList(),
     attention: HomeAttention = HomeAttention(),
     cards: HomeCards? = null,
+    hidden: Set<DashBoardItemsKeys> = emptySet(),
+    onPersonalize: (() -> Unit)? = null,
 ) {
-    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null).forEach { card ->
+    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null, hidden = hidden).forEach { card ->
         item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention, cards) }
     }
+    onPersonalize?.let { open -> item(key = PERSONALIZE_HOME_KEY) { PersonalizeHomeButton(open) } }
 }
 
 /** One of the Stats view's [card]s, in a list or a column. */
@@ -284,7 +297,8 @@ private fun DashboardCardFor(
  * transactions without a category; left out when there are none), spending by category with the
  * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
  * income and expenses; the others show only when they have something to say. The credit cards'
- * debt ([hasCards]) follows the budgets: both are about what's left to spend.
+ * debt ([hasCards]) follows the budgets: both are about what's left to spend. Cards the person
+ * turned off in "Personalize Home" ([hidden]) are left out; the order stays the same.
  */
 internal fun dashboardCards(
     p: DashboardPresentation,
@@ -293,6 +307,7 @@ internal fun dashboardCards(
     hasRecent: Boolean = false,
     attention: HomeAttention = HomeAttention(),
     hasCards: Boolean = false,
+    hidden: Set<DashBoardItemsKeys> = emptySet(),
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
@@ -304,7 +319,7 @@ internal fun dashboardCards(
     if (hasCards) add(DashBoardItemsKeys.CARDS)
     if (showTrend && p.trend.isNotEmpty()) add(DashBoardItemsKeys.TREND)
     if (p.upcoming.isNotEmpty()) add(DashBoardItemsKeys.UPCOMING)
-}
+}.filterNot { it in hidden }
 
 enum class DashBoardItemsKeys(val key: String) {
     UPDATED("updated"),
@@ -317,7 +332,21 @@ enum class DashBoardItemsKeys(val key: String) {
     TREND("trend"),
     RECENT("transactions"),
     UPCOMING("upcoming"),
+    ;
+
+    companion object {
+        /**
+         * The cards "Personalize Home" can turn off, in Home's order. The "Updated" line and the
+         * summary always show (they are what Home answers), and so does "Needs attention", which
+         * shows only when something needs a person and must not be silenced by an old choice.
+         */
+        val optional: List<DashBoardItemsKeys> = listOf(SHORTCUTS, CATEGORIES, RECENT, BUDGETS, CARDS, TREND, UPCOMING)
+    }
 }
+
+/** The stored keys of the cards turned off, as cards; keys of cards that no longer exist are ignored. */
+internal fun hiddenHomeCards(keys: Set<String>): Set<DashBoardItemsKeys> =
+    DashBoardItemsKeys.optional.filterTo(mutableSetOf()) { it.key in keys }
 
 /**
  * When the copy shown was downloaded, counting up while the screen stays open. After a failed
