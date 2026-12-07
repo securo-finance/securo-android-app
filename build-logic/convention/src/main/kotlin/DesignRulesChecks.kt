@@ -36,10 +36,20 @@ private val OtherIconFamily = Regex(
 )
 
 /**
+ * Rounded glyphs retired because the action already has the app's one glyph (one action, one
+ * glyph): a filter opens on `Tune`, never `FilterList`; bringing a file in is `SecuroIcons.Import`,
+ * never `FileUpload`.
+ */
+private val RetiredGlyph = Regex(
+    """Icons\.(?:AutoMirrored\.)?Rounded\.(?:FilterList|FileUpload)\b|""" +
+        """material\.icons\.(?:automirrored\.)?rounded\.(?:FilterList|FileUpload)\b""",
+)
+
+/**
  * Design rule 7: one glyph family. Every Material icon is from the Rounded set (`Icons.Rounded`,
  * `Icons.AutoMirrored.Rounded`), like the drawables in `SecuroIcons`; an outline is the Rounded
  * set's own outline glyph (`NotificationsNone`, `DeleteOutline`). Fails on Default, Filled,
- * Outlined, Sharp or TwoTone; `// icon-ok: why` allows one.
+ * Outlined, Sharp or TwoTone, and on a [RetiredGlyph]; `// icon-ok: why` allows one.
  */
 private fun Project.registerIconFamilyCheck() {
     tasks.register("checkIconFamily") {
@@ -53,10 +63,15 @@ private fun Project.registerIconFamilyCheck() {
                 file.readLines().withIndex()
                     .filter { (_, line) -> "// icon-ok" !in line }
                     .flatMap { (index, line) ->
-                        OtherIconFamily.findAll(line).map { "${file.relativeTo(root)}:${index + 1}  ${it.value}" }.toList()
+                        (OtherIconFamily.findAll(line) + RetiredGlyph.findAll(line))
+                            .map { "${file.relativeTo(root)}:${index + 1}  ${it.value}" }.toList()
                     }
             }
-            failWith("Use the Rounded icon family (Icons.Rounded / Icons.AutoMirrored.Rounded):", findings)
+            failWith(
+                "Use the Rounded icon family (Icons.Rounded / Icons.AutoMirrored.Rounded) and the action's one glyph " +
+                    "(filter: Tune; import: SecuroIcons.Import):",
+                findings,
+            )
         }
     }
 }
