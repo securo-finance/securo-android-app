@@ -102,4 +102,5 @@
     <string name="feature_goals_ui_chart_note_currency">אין היסטוריה במטבע של היעד הזה. התחזית מבוססת על הסכום הנוכחי של היעד; לא מניחים שער חליפין.</string>
     <string name="feature_goals_ui_moved_to">הועבר אל %1$s</string>
     <string name="feature_goals_ui_undo">ביטול</string>
+    <string name="feature_goals_ui_to_go">נותרו %1$s</string>
 </resources>

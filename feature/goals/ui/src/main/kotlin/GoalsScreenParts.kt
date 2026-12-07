@@ -212,11 +212,16 @@ internal fun Badges(goal: Goal) {
     }
 }
 
-/** "5,000.00 / 8,000.00", then "428.57/mo · 210 days left · Nubank" on its own line. */
+/** "5,000.00 / 8,000.00 · 3,000.00 to go" (past halfway), then "428.57/mo · 210 days left · Nubank" on its own line. */
 @Composable
 internal fun Details(goal: Goal) {
     val today = remember { java.time.LocalDate.now().toKotlinLocalDate() }
-    val amounts = hiddenOr(goal.current) + " / " + hiddenOr(goal.target)
+    val saved = hiddenOr(goal.current) + " / " + hiddenOr(goal.target)
+    // Past halfway the row also says what's left: the end is what motivates from there. Non-breaking
+    // spaces keep "3,000.00 to go" whole, so a long line wraps at the dot instead.
+    val amounts = goal.amountToGo()?.let {
+        saved + "  ·  " + stringResource(R.string.feature_goals_ui_to_go, hiddenOr(it)).replace(' ', ' ')
+    } ?: saved
     val parts = buildList {
         goal.monthlyContribution?.takeIf { it.amount.signum() > 0 && goal.status == GoalStatus.ACTIVE }
             ?.let {

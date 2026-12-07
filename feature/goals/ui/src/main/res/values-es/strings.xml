@@ -102,4 +102,5 @@
     <string name="feature_goals_ui_chart_note_currency">El historial no está disponible en la moneda de esta meta. La previsión usa el importe actual de la meta; no se supone ningún tipo de cambio.</string>
     <string name="feature_goals_ui_moved_to">Meta movida a %1$s</string>
     <string name="feature_goals_ui_undo">Deshacer</string>
+    <string name="feature_goals_ui_to_go">faltan %1$s</string>
 </resources>

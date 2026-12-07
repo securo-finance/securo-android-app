@@ -102,4 +102,5 @@
     <string name="feature_goals_ui_chart_note_currency">O histórico não está disponível na moeda desta meta. A projeção usa o valor atual da meta; nenhuma taxa de câmbio é presumida.</string>
     <string name="feature_goals_ui_moved_to">Meta movida para %1$s</string>
     <string name="feature_goals_ui_undo">Desfazer</string>
+    <string name="feature_goals_ui_to_go">faltam %1$s</string>
 </resources>
