@@ -435,11 +435,13 @@ internal fun TransactionRow(
     onLongClick: (() -> Unit)? = null,
     /** When set, a trailing button gives the row a category in place (a list of uncategorized rows). */
     onSetCategory: (() -> Unit)? = null,
+    /** A card in a two-column grid (wide windows), with no divider; see [ListItemContainer]. */
+    asCard: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
     val stacked = stacksRowAmounts()
-    ListItemContainer(asCard = false, modifier = modifier) {
+    ListItemContainer(asCard = asCard, modifier = modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -501,10 +503,12 @@ internal fun TransactionRow(
             }
         }
         SyncNote(transaction, onDiscard)
-        HorizontalDivider(
-            Modifier.padding(start = dims.layout.dividerInset),
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-        )
+        if (!asCard) {
+            HorizontalDivider(
+                Modifier.padding(start = dims.layout.dividerInset),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+            )
+        }
     }
 }
 

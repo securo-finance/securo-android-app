@@ -1,5 +1,12 @@
 package com.usesecuro.feature.budgets.ui
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.EditCalendar
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -134,8 +141,9 @@ internal fun BudgetsScreen(
 
     // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
     val fab = rememberFabScrollVisibility()
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier.nestedScroll(fab.connection),
+        modifier = modifier.nestedScroll(fab.connection).closesFabMenuOnOutsideTap(fabMenu),
         // Embedded under the host's bar, which already handles the system bars.
         contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
@@ -149,7 +157,24 @@ internal fun BudgetsScreen(
             }
         },
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            val canWrite = LocalWorkspaceAccess.current.canWrite
+            if (embedded) {
+                // In Plan: the section's menu, with the agent.
+                val add = stringResource(R.string.feature_budgets_ui_add)
+                val planNext = stringResource(R.string.feature_budgets_ui_plan_next_month)
+                val nextMonth = uiState.currentMonth.plus(1, DateTimeUnit.MONTH)
+                SectionFabMenu(
+                    // Under the agent: next month's budgets, then Add budget nearest the button.
+                    actions = listOfNotNull(
+                        FabAction(Icons.Rounded.EditCalendar, planNext) { onSelectMonth(nextMonth) }
+                            .takeIf { uiState.month != nextMonth },
+                        FabAction(Icons.Rounded.Add, add) { onOpenEditor(BudgetEditorKey(month)) }.takeIf { canWrite },
+                    ),
+                    state = fabMenu,
+                    visible = fab.visible,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canWrite) {
                 SecuroExtendedFab(
                     visible = fab.visible,
                     modifier = Modifier.floatingNavBarPadding(),
@@ -163,12 +188,10 @@ internal fun BudgetsScreen(
         // Months are pages, as on the Dashboard: a swipe changes the month; the strip follows it.
         MonthPager(
             month = uiState.month,
-            // Next month is always there: "Copy to next month" and budgets planned ahead are seen and
-            // edited where they apply.
-            lastMonth = if (SHOW_FUTURE_MONTHS) uiState.lastMonth else uiState.currentMonth.plus(
-                1,
-                DateTimeUnit.MONTH
-            ),
+            // The strip ends at the current month, like Home's and Transactions'. Next month joins it
+            // only while it's open ("Plan next month" in Plan's FAB menu), so budgets planned ahead
+            // are seen and edited where they apply.
+            lastMonth = if (SHOW_FUTURE_MONTHS) uiState.lastMonth else maxOf(uiState.currentMonth, uiState.month),
             onMonthChange = onSelectMonth,
             modifier = Modifier.fillMaxSize().padding(padding),
             // Under Plan's bar and switch, a month of budgets is longer than the screen: reading down,

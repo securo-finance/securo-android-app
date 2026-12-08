@@ -1,5 +1,13 @@
 package com.usesecuro.feature.transactions.ui.search
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import com.usesecuro.core.designsystem.component.fullLineItem
+import com.usesecuro.core.designsystem.component.listColumnGap
+import com.usesecuro.core.designsystem.component.listColumns
+import com.usesecuro.core.designsystem.component.listSidePadding
 import com.usesecuro.core.ui.form.SecuroFilledTextField
 import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
@@ -8,7 +16,6 @@ import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.transition.isSettledOnScreen
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,8 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -40,7 +46,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -238,13 +243,22 @@ internal fun TransactionSearchScreen(
             if (results == null) {
                 ShimmerList()
             } else {
-                LazyColumn(
-                    contentPadding = PaddingValues(bottom = dims.spacing.l),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                // One column of rows on phones; two columns of cards on wide windows (a tablet in
+                // landscape), centered, as the app's other lists.
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                val columns = dims.listColumns(maxWidth)
+                val side = dims.listSidePadding(maxWidth, columns)
+                val gap = dims.listColumnGap(columns)
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(columns),
+                    contentPadding = PaddingValues(start = side, end = side, bottom = dims.spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(gap),
+                    verticalArrangement = Arrangement.spacedBy(gap),
                 ) {
-                    if (only != null) {
-                        // Opened for one list: the chip names it, and turns it off.
-                        item(key = "only", contentType = "only") {
+                    // Opened for flagged rows: the chip names the list, and turns it off. The list of
+                    // rows with no category (from Home's "Needs attention") says so on every row.
+                    if (only == SearchOnly.FLAGGED) {
+                        fullLineItem(key = "only", contentType = "only") {
                             FilterChip(
                                 selected = true,
                                 onClick = onClearOnly,
@@ -261,7 +275,7 @@ internal fun TransactionSearchScreen(
                             )
                         }
                     }
-                    item(key = TransactionSearchScreenItem.COUNT.key, contentType = "count") {
+                    fullLineItem(key = TransactionSearchScreenItem.COUNT.key, contentType = "count") {
                         val text = when {
                             results.transactions.isNotEmpty() ->
                                 pluralStringResource(
@@ -318,19 +332,20 @@ internal fun TransactionSearchScreen(
                             onSetCategory = { categorizing = transaction.id }.takeIf {
                                 only == SearchOnly.UNCATEGORIZED && canWrite && !selecting && !transaction.isShared
                             },
+                            asCard = columns > 1,
                         )
                     }
                     if (query.isNotBlank() && !selecting) {
-                        item(key = TransactionSearchScreenItem.SERVER.key, contentType = "server") {
+                        // Follows the rows above it instead of jumping over them (moving).
+                        fullLineItem(key = TransactionSearchScreenItem.SERVER.key, contentType = "server", moving = true) {
                             ServerSearchFooter(
                                 server = results.server,
                                 query = query.trim(),
                                 onSearch = onSearchServer,
-                                // Follows the rows above it instead of jumping over them.
-                                modifier = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut),
                             )
                         }
                     }
+                }
                 }
             }
         }

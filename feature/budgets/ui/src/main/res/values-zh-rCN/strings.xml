@@ -100,4 +100,5 @@
     <string name="feature_budgets_ui_copy_none">该月没有可复制的预算</string>
     <string name="feature_budgets_ui_context_past">当月支出：%1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">当月支出：%1$s · 前一个月：%2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">规划下个月</string>
 </resources>

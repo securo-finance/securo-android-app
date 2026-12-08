@@ -292,8 +292,8 @@ private fun DashboardCardFor(
 }
 
 /**
- * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
- * shortcuts (on every month: they act now), what needs attention ([attention] and the month's
+ * The Stats view's cards, in order: under the "Updated" line, the summary leads, then what needs
+ * attention (Expense, Income and Transfer are in the FAB menu, not a row of cards) ([attention] and the month's
  * transactions without a category; left out when there are none), spending by category with the
  * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
  * income and expenses; the others show only when they have something to say. The credit cards'
@@ -311,7 +311,6 @@ internal fun dashboardCards(
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
-    add(DashBoardItemsKeys.SHORTCUTS)
     if (p.uncategorizedCount > 0 || !attention.isEmpty) add(DashBoardItemsKeys.ATTENTION)
     add(DashBoardItemsKeys.CATEGORIES)
     if (hasRecent) add(DashBoardItemsKeys.RECENT)
@@ -340,7 +339,7 @@ enum class DashBoardItemsKeys(val key: String) {
          * summary always show (they are what Home answers), and so does "Needs attention", which
          * shows only when something needs a person and must not be silenced by an old choice.
          */
-        val optional: List<DashBoardItemsKeys> = listOf(SHORTCUTS, CATEGORIES, RECENT, BUDGETS, CARDS, TREND, UPCOMING)
+        val optional: List<DashBoardItemsKeys> = listOf(CATEGORIES, RECENT, BUDGETS, CARDS, TREND, UPCOMING)
     }
 }
 

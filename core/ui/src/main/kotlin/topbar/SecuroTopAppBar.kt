@@ -3,7 +3,7 @@ package com.usesecuro.core.ui.topbar
 import androidx.compose.ui.platform.LocalDensity
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.profile.LocalProfileAvatar
-import com.usesecuro.core.ui.profile.AgentButton
+import com.usesecuro.core.ui.money.HideAmountsButton
 import com.usesecuro.core.ui.profile.NotificationBellButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.RowScope
@@ -26,12 +26,12 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.R
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
-import com.usesecuro.core.ui.money.HideAmountsButton
 
 /**
  * The app's top bar, used by every screen instead of Material's `TopAppBar`:
- * - a section root: [title], [actions], then the hide-amounts eye, the bell and the profile avatar
- *   ([showProfile]);
+ * - a section root ([showProfile]): the profile avatar, [title], [actions], then the eye that hides
+ *   amounts, Search ([showSearch]: transaction search, where it applies) and the bell. The agent is
+ *   in each section's FAB menu ([com.usesecuro.core.ui.fab.SectionFabMenu]);
  * - a pushed screen: the back arrow ([onBack]), [title] and [actions].
  *
  * The title is one line, cut with an ellipsis.
@@ -42,6 +42,7 @@ fun SecuroTopAppBar(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     showProfile: Boolean = false,
+    showSearch: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     SecuroTopAppBar(
@@ -49,6 +50,7 @@ fun SecuroTopAppBar(
         modifier = modifier,
         onBack = onBack,
         showProfile = showProfile,
+        showSearch = showSearch,
         actions = actions,
     )
 }
@@ -61,6 +63,7 @@ fun SecuroTopAppBar(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     showProfile: Boolean = false,
+    showSearch: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     // Beside a list (an expanded window's side panel) there's no back arrow: see [LocalSidePane].
@@ -73,15 +76,16 @@ fun SecuroTopAppBar(
                     contentDescription = stringResource(R.string.core_ui_back)
                 )
             }
+        } else if (showProfile) {
+            // A section's bar starts with the avatar (on wide windows it's in the rail instead).
+            ProfileAvatarButton()
         }
     }
     val allActions: @Composable RowScope.() -> Unit = {
         actions()
-        // The eye stays in the bar on wide windows too: it isn't part of the profile.
         if (showProfile) HideAmountsButton()
-        if (showProfile) AgentButton()
+        if (showProfile && showSearch) TransactionSearchButton()
         if (showProfile) NotificationBellButton()
-        if (showProfile) ProfileAvatarButton()
     }
     // A section's bar says which workspace it shows, under the title (Dashboard / Personal). Only
     // then the subtitle variant: an empty subtitle still takes its line and pushes the title above
@@ -114,6 +118,15 @@ fun SecuroTopAppBar(
             navigationIcon = navigationIcon,
             actions = allActions
         )
+    }
+}
+
+/** Search in a section's bar: transaction search, from the app shell ([ProfileAvatarState.onSearch]). */
+@Composable
+private fun TransactionSearchButton() {
+    val onSearch = LocalProfileAvatar.current?.onSearch ?: return
+    IconButton(onClick = onSearch) {
+        Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.core_ui_search))
     }
 }
 

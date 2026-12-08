@@ -47,6 +47,8 @@ data class ProfileAvatarState(
     val notificationBell: NotificationBellState? = null,
     /** The agent button beside the bell; `null` when the server runs without agents. */
     val agentButton: AgentButtonState? = null,
+    /** Opens transaction search from a section bar's Search button; `null` hides the button. */
+    val onSearch: (() -> Unit)? = null,
     val onClick: () -> Unit,
 )
 

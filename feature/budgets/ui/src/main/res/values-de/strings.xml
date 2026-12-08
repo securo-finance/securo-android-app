@@ -106,4 +106,5 @@
     <string name="feature_budgets_ui_copy_none">Dieser Monat hat keine Budgets zum Kopieren</string>
     <string name="feature_budgets_ui_context_past">In diesem Monat ausgegeben: %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">In diesem Monat ausgegeben: %1$s · Monat davor: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Nächsten Monat planen</string>
 </resources>

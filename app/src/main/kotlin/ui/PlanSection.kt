@@ -1,9 +1,17 @@
 package com.usesecuro.securoapp.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
+import com.usesecuro.core.ui.pager.settleOnWholePage
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -14,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +31,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation3.runtime.NavKey
-import com.usesecuro.core.designsystem.theme.SectionMotion
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceModules
@@ -59,8 +65,8 @@ internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>
 
 /**
  * Plan's first screen: tabs over its panes instead of a list of links, so the weekly review
- * (budgets, then what is due, then goals) is one tap per step and never a back-and-forth. Each pane
- * keeps its scroll position and month while another one is open.
+ * (budgets, then what is due, then goals) is one tap or swipe per step and never a back-and-forth.
+ * Each pane keeps its scroll position and month while another one is open.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,27 +79,53 @@ internal fun PlanSectionScreen(
     val offered = PlanPane.shown(access::shows)
     var chosen by rememberSaveable { mutableStateOf(PlanPane.BUDGETS) }
     val selected = PlanPane.selected(chosen, offered)
-    val panesState = rememberSaveableStateHolder()
     Scaffold(
         modifier = modifier,
         topBar = { SecuroTopAppBar(title = stringResource(R.string.app_nav_plan), showProfile = true) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            // One pane needs no switch.
-            if (offered.size > 1) PlanSwitch(offered, selected, onSelect = { chosen = it })
-            AnimatedContent(
-                targetState = selected,
-                // Panes are siblings too: the same fade through as switching sections.
-                transitionSpec = { SectionMotion.transition() },
-                contentAlignment = Alignment.TopCenter,
-                label = "planPane",
-                modifier = Modifier.weight(1f),
-            ) { shown ->
-                panesState.SaveableStateProvider(shown.name) { pane(shown) }
+            if (offered.isEmpty()) {
+                pane(selected)
+                return@Column
             }
+            // The panes are pages, like Home's Dashboard and Calendar: a swipe moves between them. In
+            // Budgets the month pager takes the swipe first; past its last month it reaches this one.
+            val pagerState = rememberPagerState(initialPage = offered.indexOf(selected).coerceAtLeast(0)) { offered.size }
+            val scope = rememberCoroutineScope()
+            LaunchedEffect(pagerState, offered) {
+                snapshotFlow { pagerState.settledPage }.collect { page -> offered.getOrNull(page)?.let { chosen = it } }
+            }
+            // A workspace with other modules moves the pages: stay on the chosen pane.
+            LaunchedEffect(offered) {
+                val page = offered.indexOf(selected)
+                if (page >= 0 && pagerState.settledPage != page) pagerState.scrollToPage(page)
+            }
+            // One pane needs no switch.
+            if (offered.size > 1) {
+                PlanSwitch(
+                    offered,
+                    offered.getOrElse(pagerState.currentPage) { selected },
+                    onSelect = { pane -> scope.launch { pagerState.animateScrollToPage(offered.indexOf(pane)) } },
+                )
+            }
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.weight(1f).fillMaxWidth().settleOnWholePage(pagerState),
+                // The next pane is built ahead, so a swipe doesn't build it mid-slide.
+                beyondViewportPageCount = 1,
+                flingBehavior = PagerDefaults.flingBehavior(
+                    state = pagerState,
+                    snapPositionalThreshold = PAGE_SNAP_THRESHOLD,
+                ),
+                verticalAlignment = Alignment.Top,
+                key = { offered[it].name },
+            ) { page -> pane(offered[page]) }
         }
     }
 }
+
+/** How far a swipe must go before the next pane snaps in: short, as on Home, to avoid gesture collisions. */
+private const val PAGE_SNAP_THRESHOLD = 0.1f
 
 /**
  * The panes as tabs, like Wealth's assets screen: two sections that both switch between views of
