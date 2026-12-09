@@ -32,6 +32,7 @@ import com.usesecuro.core.ui.profile.ProfileAvatarButton
  * - a section root ([showProfile]): the profile avatar, [title], [actions], then the eye that hides
  *   amounts, Search ([showSearch]: transaction search, where it applies) and the bell. The agent is
  *   in each section's FAB menu ([com.usesecuro.core.ui.fab.SectionFabMenu]);
+ * - Home ([brandLogo]): the Securo mark in place of the avatar, opening the profile the same way;
  * - a pushed screen: the back arrow ([onBack]), [title] and [actions].
  *
  * The title is one line, cut with an ellipsis.
@@ -64,6 +65,7 @@ fun SecuroTopAppBar(
     onBack: (() -> Unit)? = null,
     showProfile: Boolean = false,
     showSearch: Boolean = false,
+    brandLogo: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     // Beside a list (an expanded window's side panel) there's no back arrow: see [LocalSidePane].
@@ -76,6 +78,9 @@ fun SecuroTopAppBar(
                     contentDescription = stringResource(R.string.core_ui_back)
                 )
             }
+        } else if (showProfile && brandLogo) {
+            // Home starts with the Securo mark, which opens the profile like the avatar does.
+            SecuroLogoButton()
         } else if (showProfile) {
             // A section's bar starts with the avatar (on wide windows it's in the rail instead).
             ProfileAvatarButton()

@@ -184,6 +184,7 @@ internal fun DashboardScreen(
                     title = { SecuroBrandTitle(screenTitle = title) },
                     showProfile = true,
                     showSearch = true,
+                    brandLogo = true,
                 )
             }
         },
