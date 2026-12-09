@@ -83,6 +83,7 @@ import com.usesecuro.core.ui.layout.LocalSectionReselections
 import com.usesecuro.core.ui.layout.SectionReselections
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.feature.notifications.navigation.NotificationsKey
+import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.core.notifications.SECTION_NOTIFICATIONS
 import com.usesecuro.feature.settings.navigation.AccountSecurityKey
 import com.usesecuro.feature.settings.navigation.SettingsKey
@@ -199,6 +200,10 @@ private fun MainSections(
             ?: activity?.unread?.maxByOrNull { it.answeredAtEpochMillis ?: 0L }?.conversationId
         if (stack.lastOrNull() !is AgentChatKey) stack.add(AgentChatKey(conversation))
     }
+    // Search in Home's and Transactions' bars: transaction search on the section's own stack.
+    val openSearch by rememberUpdatedState {
+        if (stack.lastOrNull() != TransactionSearchKey) stack.add(TransactionSearchKey)
+    }
     val workspaceRing by profile.workspaceRing.collectAsStateWithLifecycle()
     val workspaceName by profile.workspaceName.collectAsStateWithLifecycle()
     val unreadNotifications by profile.notificationBell.collectAsStateWithLifecycle()
@@ -211,6 +216,7 @@ private fun MainSections(
             agentButton = agentActivity?.let { activity ->
                 AgentButtonState(working = activity.isWorking, unreadCount = activity.unread.size) { openAgent() }
             },
+            onSearch = { openSearch() },
         ) { openPreferences() }
     }
 

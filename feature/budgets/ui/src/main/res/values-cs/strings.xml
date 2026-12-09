@@ -118,4 +118,5 @@
     <string name="feature_budgets_ui_copy_none">Tento měsíc nemá rozpočty ke zkopírování</string>
     <string name="feature_budgets_ui_context_past">Utraceno v tom měsíci: %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">Utraceno v tom měsíci: %1$s · Měsíc předtím: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Naplánovat další měsíc</string>
 </resources>

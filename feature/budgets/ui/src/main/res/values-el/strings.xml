@@ -106,4 +106,5 @@
     <string name="feature_budgets_ui_copy_none">Αυτός ο μήνας δεν έχει προϋπολογισμούς για αντιγραφή</string>
     <string name="feature_budgets_ui_context_past">Δαπάνες εκείνου του μήνα: %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">Δαπάνες εκείνου του μήνα: %1$s · Προηγούμενος μήνας: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Σχεδιασμός επόμενου μήνα</string>
 </resources>

@@ -28,10 +28,9 @@ internal fun EntryProviderScope<NavKey>.dashboardEntry(
 ) {
     entry<DashboardKey> {
         DashboardRoute(
-            onAddTransaction = { navigate(TransactionEditorKey()) },
             onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
             onOpenChart = { month, slice -> navigate(DashboardChartKey(month.toString(), slice)) },
-            // The row under the summary: the form already in that kind, or the search.
+            // The FAB menu opens the form already in that kind; the cards lead to their lists.
             shortcuts = HomeShortcutActions(
                 onNewTransaction = { kind -> navigate(TransactionEditorKey(kind = kind)) },
                 onSearch = { navigate(TransactionSearchKey) },

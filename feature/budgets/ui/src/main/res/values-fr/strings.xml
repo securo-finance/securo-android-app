@@ -112,4 +112,5 @@
     <string name="feature_budgets_ui_copy_none">Aucun budget à copier pour ce mois</string>
     <string name="feature_budgets_ui_context_past">Dépensé ce mois-là : %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">Dépensé ce mois-là : %1$s · Mois précédent : %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Planifier le mois prochain</string>
 </resources>

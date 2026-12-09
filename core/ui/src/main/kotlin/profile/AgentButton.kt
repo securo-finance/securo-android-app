@@ -35,6 +35,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.R
+import com.usesecuro.core.ui.fab.FabAction
 
 /** The agent button beside the bell: whether the agent is answering now, and answers not seen yet. */
 @Immutable
@@ -77,6 +78,20 @@ fun AgentButton(modifier: Modifier = Modifier, inRail: Boolean = false) {
             }
         }
     }
+}
+
+/**
+ * The agent as an item of a section's FAB menu ([com.usesecuro.core.ui.fab.SectionFabMenu]): opens the
+ * chat like [AgentButton]. Null when the server runs without agents, and on wide windows, where
+ * the rail shows the agent.
+ */
+@Composable
+fun agentFabAction(): FabAction? {
+    val avatar = LocalProfileAvatar.current ?: return null
+    // On wide windows (tablets) the rail already shows the agent ([AgentButton] with inRail).
+    if (avatar.shownInRail) return null
+    val state = avatar.agentButton ?: return null
+    return FabAction(Icons.Rounded.SmartToy, stringResource(R.string.core_ui_agent), state.onClick)
 }
 
 /** A short arc turning around the robot; with animations off it stays still, still saying "at work". */

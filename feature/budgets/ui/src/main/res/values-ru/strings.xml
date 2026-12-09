@@ -118,4 +118,5 @@
     <string name="feature_budgets_ui_copy_none">В этом месяце нет бюджетов для копирования</string>
     <string name="feature_budgets_ui_context_past">Потрачено в том месяце: %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">Потрачено в том месяце: %1$s · Месяцем ранее: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Спланировать следующий месяц</string>
 </resources>

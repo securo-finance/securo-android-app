@@ -61,6 +61,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.ui.fab.ExpandableFab
+import com.usesecuro.core.ui.fab.SectionFabMenu
 import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.feature.recurring.navigation.RecurringEditorKey
 
@@ -155,22 +156,22 @@ internal fun RecurringScreen(
             }
         },
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
-                val generate = stringResource(R.string.feature_recurring_ui_generate)
-                val add = stringResource(R.string.feature_recurring_ui_add)
-                ExpandableFab(
-                    state = fabState,
-                    actions = listOf(
-                        FabAction(
-                            Icons.Rounded.Bolt,
-                            generate
-                        ) { if (!uiState.isGenerating) onGenerate() },
-                        FabAction(
-                            Icons.Rounded.EventRepeat,
-                            add
-                        ) { onOpenEditor(RecurringEditorKey()) },
-                    ),
+            val canWrite = LocalWorkspaceAccess.current.canWrite
+            val generate = stringResource(R.string.feature_recurring_ui_generate)
+            val add = stringResource(R.string.feature_recurring_ui_add)
+            val actions = if (canWrite) {
+                listOf(
+                    FabAction(Icons.Rounded.Bolt, generate) { if (!uiState.isGenerating) onGenerate() },
+                    FabAction(Icons.Rounded.EventRepeat, add) { onOpenEditor(RecurringEditorKey()) },
                 )
+            } else {
+                emptyList()
+            }
+            // In Plan: the section's menu, with the agent.
+            if (embedded) {
+                SectionFabMenu(actions = actions, state = fabState)
+            } else if (canWrite) {
+                ExpandableFab(state = fabState, actions = actions)
             }
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },

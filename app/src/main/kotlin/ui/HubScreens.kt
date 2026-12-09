@@ -40,7 +40,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -263,7 +262,7 @@ internal fun TransactionsSectionScreen(
             navigate,
             onSelectingChange = onSelectingChange,
             onSelectionBar = onSelectionBar,
-            // An empty month offers "Import a statement", the same screen as the bar's icon.
+            // The FAB menu and an empty month offer "Import a statement".
             onImport = { navigate(StatementImportKey()) },
         )
     },
@@ -286,21 +285,8 @@ internal fun TransactionsSectionScreen(
                 if (showSelection && bar != null) bar() else SecuroTopAppBar(
                     title = stringResource(R.string.app_nav_transactions),
                     showProfile = true,
-                    actions = {
-                        // Getting a statement in is a recurring step next to the list it fills,
-                        // as on the web, not a setting. An import writes, so a view-only
-                        // workspace (or an account being closed) doesn't offer it.
-                        val access = LocalWorkspaceAccess.current
-                        if (access.canWrite && access.shows(WorkspaceModules.IMPORT)) {
-                            IconButton(onClick = { navigate(StatementImportKey()) }) {
-                                Icon(
-                                    painterResource(SecuroIcons.Import),
-                                    contentDescription = stringResource(R.string.app_transactions_import)
-                                )
-                            }
-                        }
-                        // Search sits in view at the top of the list (the pane's own field), not here.
-                    },
+                    showSearch = true,
+                    // Import, add and the agent are in the list's FAB menu.
                 )
             }
         },

@@ -195,7 +195,7 @@ class DashboardUiTest {
     }
 
     @Test
-    fun theSummaryLeadsThenShortcutsThenWhatNeedsAttentionThenSpending() {
+    fun theSummaryLeadsThenWhatNeedsAttentionThenSpending() {
         val all =
             dashboardCards(snapshot(uncategorized = 2).toPresentation(), budgets = budgetSummary())
 
@@ -203,7 +203,6 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
-                DashBoardItemsKeys.SHORTCUTS,
                 DashBoardItemsKeys.ATTENTION,
                 DashBoardItemsKeys.CATEGORIES,
                 DashBoardItemsKeys.BUDGETS,
@@ -216,10 +215,9 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
-                DashBoardItemsKeys.SHORTCUTS,
                 DashBoardItemsKeys.CATEGORIES
             ),
-            plain.take(4),
+            plain.take(3),
         )
         assertFalse(DashBoardItemsKeys.BUDGETS in plain)
     }
@@ -589,7 +587,7 @@ class DashboardUiTest {
         assertFalse(DashBoardItemsKeys.ATTENTION in nothing)
 
         val flags = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(overdueFlags = 1))
-        assertEquals(DashBoardItemsKeys.SHORTCUTS, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
+        assertEquals(DashBoardItemsKeys.SUMMARY, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
 
         val broken = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(brokenConnections = listOf("Nubank")))
         assertTrue(DashBoardItemsKeys.ATTENTION in broken)
@@ -700,8 +698,9 @@ class DashboardUiTest {
 
     @Test
     fun hiddenCardsLeaveTheListInTheSameOrder() {
-        val hidden = hiddenHomeCards(setOf("credit-cards", "shortcuts", "summary", "a-card-from-an-older-version"))
-        assertEquals(setOf(DashBoardItemsKeys.CARDS, DashBoardItemsKeys.SHORTCUTS), hidden)
+        // The shortcut row moved into the FAB menu: an old choice to hide it is ignored.
+        val hidden = hiddenHomeCards(setOf("credit-cards", "trend", "shortcuts", "summary", "a-card-from-an-older-version"))
+        assertEquals(setOf(DashBoardItemsKeys.CARDS, DashBoardItemsKeys.TREND), hidden)
 
         val all = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
         val shown = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true, hidden = hidden)

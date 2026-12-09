@@ -40,6 +40,7 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.BADGE_TINT_ALPHA
+import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
@@ -104,6 +105,27 @@ internal fun HomeShortcuts(actions: HomeShortcutActions, modifier: Modifier = Mo
             }
         }
     }
+}
+
+/**
+ * Home's FAB menu: Transfer, Income and Expense, each opening the form already in that kind, with
+ * Expense (the most frequent) nearest the button and the thumb. Empty in a view-only workspace,
+ * which can't add transactions.
+ */
+@Composable
+internal fun homeFabActions(canWrite: Boolean, actions: HomeShortcutActions): List<FabAction> {
+    if (!canWrite) return emptyList()
+    return listOf(
+        FabAction(Icons.Rounded.SwapHoriz, stringResource(R.string.feature_dashboard_ui_shortcut_transfer)) {
+            actions.onNewTransaction(TransactionEditorKind.TRANSFER)
+        },
+        FabAction(Icons.Rounded.ArrowDownward, stringResource(R.string.feature_dashboard_ui_shortcut_income)) {
+            actions.onNewTransaction(TransactionEditorKind.INCOME)
+        },
+        FabAction(Icons.Rounded.ArrowUpward, stringResource(R.string.feature_dashboard_ui_shortcut_expense)) {
+            actions.onNewTransaction(TransactionEditorKind.EXPENSE)
+        },
+    )
 }
 
 /** One shortcut's look and action. */

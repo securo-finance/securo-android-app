@@ -1,5 +1,11 @@
 package com.usesecuro.feature.invoices.ui.list
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -132,8 +138,9 @@ internal fun InvoicesScreen(
     val canCreate = LocalWorkspaceAccess.current.canWrite && !uiState.isNotAvailable
     val listState = rememberLazyListState()
     if (embedded) ScrollToTopOnReselect(listState)
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.closesFabMenuOnOutsideTap(fabMenu),
         // Embedded under the host's bar, which already handles the system bars.
         contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
@@ -148,7 +155,15 @@ internal fun InvoicesScreen(
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
         floatingActionButton = {
-            if (canCreate) {
+            if (embedded) {
+                // In Plan: the section's menu, with the agent.
+                val create = stringResource(R.string.feature_invoices_ui_new)
+                SectionFabMenu(
+                    actions = listOfNotNull(FabAction(Icons.Rounded.Add, create, actions.onCreate).takeIf { canCreate }),
+                    state = fabMenu,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canCreate) {
                 SecuroExtendedFab(
                     // Over the floating section bar when embedded in Plan.
                     modifier = if (embedded) Modifier.floatingNavBarPadding() else Modifier,

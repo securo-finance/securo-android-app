@@ -1,7 +1,5 @@
 package com.usesecuro.feature.dashboard.ui
 
-import com.usesecuro.core.ui.transition.ContainerTransform
-import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.graphics.graphicsLayer
@@ -22,13 +20,9 @@ import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.usesecuro.core.designsystem.component.SecuroFab
 import com.usesecuro.core.designsystem.component.rememberFabScrollVisibility
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import com.usesecuro.core.ui.snackbar.SnackbarTone
@@ -64,6 +58,9 @@ import androidx.compose.ui.semantics.onClick
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.floatingNavBarPadding
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import com.usesecuro.core.ui.month.MonthPager
 import com.usesecuro.feature.dashboard.ui.calendar.CalendarActions
 import com.usesecuro.feature.dashboard.ui.calendar.CalendarPane
@@ -74,7 +71,6 @@ import kotlinx.datetime.LocalDate
 
 @Composable
 internal fun DashboardRoute(
-    onAddTransaction: () -> Unit,
     onOpenTransaction: (String) -> Unit,
     modifier: Modifier = Modifier,
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit = { _, _ -> },
@@ -90,7 +86,6 @@ internal fun DashboardRoute(
     LaunchedEffect(uiState.month) { calendarViewModel.showMonth(uiState.month) }
     DashboardScreen(
         uiState = uiState,
-        onAddTransaction = onAddTransaction,
         onOpenChart = onOpenChart,
         shortcuts = shortcuts,
         view = view,
@@ -132,7 +127,6 @@ internal fun DashboardScreen(
     onDismissError: () -> Unit,
     modifier: Modifier = Modifier,
     onRetry: () -> Unit = onRefresh,
-    onAddTransaction: () -> Unit = {},
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit = { _, _ -> },
     shortcuts: HomeShortcutActions = HomeShortcutActions(),
     view: DashboardView = DashboardView.STATS,
@@ -170,12 +164,12 @@ internal fun DashboardScreen(
         }
     }
 
-    // The FAB steps aside while the content scrolls down, so it doesn't cover amounts, and while the
-    // shortcut row is on screen, which already has Expense one tap away.
+    // The FAB menu steps aside while the content scrolls down, so it doesn't cover amounts.
     val fab = rememberFabScrollVisibility()
+    val fabMenu = rememberExpandableFabState()
     val shortcutsInView = remember { ShortcutsInView() }
     Scaffold(
-        modifier = modifier.nestedScroll(fab.connection),
+        modifier = modifier.nestedScroll(fab.connection).closesFabMenuOnOutsideTap(fabMenu),
         topBar = {
             if (selecting) {
                 DeleteSelectionBar(
@@ -188,27 +182,21 @@ internal fun DashboardScreen(
                 val title = stringResource(R.string.feature_dashboard_ui_title)
                 SecuroTopAppBar(
                     title = { SecuroBrandTitle(screenTitle = title) },
-                    showProfile = true
+                    showProfile = true,
+                    showSearch = true,
                 )
             }
         },
         floatingActionButton = {
-            // A view-only workspace can't add transactions.
-            if (canWrite && !selecting) {
-                val fabVisible = fab.visible && !shortcutsInView.any
-                SecuroFab(
-                    visible = fabVisible,
-                    onClick = onAddTransaction,
-                    // The form grows out of this button, only while it shows.
-                    modifier = Modifier.floatingNavBarPadding()
-                        .then(containerTransformSource(ContainerTransform.NEW_TRANSACTION, enabled = fabVisible))
-                ) { iconModifier ->
-                    Icon(
-                        Icons.Rounded.Add,
-                        contentDescription = stringResource(R.string.feature_dashboard_ui_add_transaction),
-                        modifier = iconModifier,
-                    )
-                }
+            // Home's actions in one menu over the thumb: the agent, then the three kinds of
+            // transaction (a view-only workspace can't add one), Expense nearest the button.
+            if (!selecting) {
+                SectionFabMenu(
+                    actions = homeFabActions(canWrite, shortcuts),
+                    state = fabMenu,
+                    visible = fab.visible,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
             }
         },
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },

@@ -118,4 +118,5 @@
     <string name="feature_budgets_ui_copy_none">לאותו חודש אין תקציבים להעתקה</string>
     <string name="feature_budgets_ui_context_past">הוצא באותו חודש: %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">הוצא באותו חודש: %1$s · בחודש שלפניו: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">תכנון החודש הבא</string>
 </resources>

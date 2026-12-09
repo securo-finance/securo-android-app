@@ -1,5 +1,11 @@
 package com.usesecuro.feature.goals.ui
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -134,8 +140,9 @@ internal fun GoalsScreen(
         }
     }
 
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.closesFabMenuOnOutsideTap(fabMenu),
         // Embedded under the host's bar, which already handles the system bars.
         contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
@@ -147,7 +154,16 @@ internal fun GoalsScreen(
             }
         },
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            val canWrite = LocalWorkspaceAccess.current.canWrite
+            if (embedded) {
+                // In Plan: the section's menu, with the agent.
+                val add = stringResource(R.string.feature_goals_ui_add)
+                SectionFabMenu(
+                    actions = listOfNotNull(FabAction(Icons.Rounded.Add, add) { onOpenEditor(GoalEditorKey()) }.takeIf { canWrite }),
+                    state = fabMenu,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canWrite) {
                 SecuroExtendedFab(
                     // Over the floating section bar when embedded in Plan.
                     modifier = if (embedded) Modifier.floatingNavBarPadding() else Modifier,

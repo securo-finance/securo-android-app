@@ -29,7 +29,7 @@ import com.usesecuro.core.ui.R
 val LocalHideAmountsToggle = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
 
 /**
- * The eye beside the bell: one tap hides every amount (or shows them again), as the web's eye in
+ * An eye button: one tap hides every amount (or shows them again), as the web's eye in
  * its header does. It reads its state from [LocalHideAmounts], so it always says what a tap will
  * do, and TalkBack announces it as a switch that's on while amounts are hidden.
  */

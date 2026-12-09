@@ -1,5 +1,11 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
 import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.ShimmerTiles
@@ -131,8 +137,9 @@ internal fun AccountsScreen(
 
     // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
     val fab = rememberFabScrollVisibility()
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier.nestedScroll(fab.connection),
+        modifier = modifier.nestedScroll(fab.connection).closesFabMenuOnOutsideTap(fabMenu),
         topBar = {
             if (showTopBar) {
                 SecuroTopAppBar(
@@ -147,7 +154,17 @@ internal fun AccountsScreen(
         ),
         floatingActionButton = {
             // With no accounts yet, the empty state offers "Add account" beside "Connect a bank".
-            if (LocalWorkspaceAccess.current.canWrite && !uiState.isEmpty) {
+            val canAdd = LocalWorkspaceAccess.current.canWrite && !uiState.isEmpty
+            if (!showTopBar) {
+                // Wealth's first screen: the section's menu, with the agent.
+                val add = stringResource(R.string.feature_accounts_ui_add)
+                SectionFabMenu(
+                    actions = listOfNotNull(FabAction(Icons.Rounded.Add, add, onAddAccount).takeIf { canAdd }),
+                    state = fabMenu,
+                    visible = fab.visible,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canAdd) {
                 SecuroExtendedFab(
                     visible = fab.visible,
                     onClick = onAddAccount,

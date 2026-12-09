@@ -35,8 +35,8 @@ import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.dims
 
 /**
- * Home while a month loads, in the shape of what comes: the "Updated" line, the Summary card, the
- * row of round shortcuts and the spending card with its donut. Each card keeps its surface and only
+ * Home while a month loads, in the shape of what comes: the "Updated" line, the Summary card and
+ * the spending card with its donut. Each card keeps its surface and only
  * the text and chart shapes shimmer, so when the data lands every piece is already where it will
  * be (no jump), and the eye has started reading the page before it fills in.
  */
@@ -77,28 +77,9 @@ private fun HomeSkeletonLayer(bones: Boolean) {
                 }
             }
         }
-        ShortcutsBones(bones)
         SkeletonCard(bones) {
             TextBone(bones, skeleton.headlineWidth, type.titleMedium)
             Box(Modifier.fillMaxWidth(), Alignment.Center) { DonutBone(bones) }
-        }
-    }
-}
-
-/** The shortcuts' row: four round buttons over their labels, with the same padding as the real ones. */
-@Composable
-private fun ShortcutsBones(bones: Boolean) {
-    val dims = MaterialTheme.dims
-    Row(Modifier.contentWidth(), horizontalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
-        repeat(HOME_SHORTCUTS) {
-            Column(
-                Modifier.weight(1f).padding(horizontal = dims.spacing.xs, vertical = dims.spacing.s),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(dims.spacing.xs),
-            ) {
-                Bone(bones, Modifier.size(dims.layout.minTouchTarget), CircleShape)
-                TextBone(bones, dims.skeleton.amountWidth, MaterialTheme.typography.labelMedium, Alignment.Center)
-            }
         }
     }
 }
@@ -146,9 +127,6 @@ private fun Bone(
 ) {
     if (bones) ShimmerBlock(modifier, shape) else Spacer(modifier)
 }
-
-/** Expense, income, transfer and search, as [HomeShortcuts] shows them. */
-private const val HOME_SHORTCUTS = 4
 
 /** A text bar's height against the font size: about the height of its letters, not the whole line. */
 private const val LETTER_HEIGHT = 0.7f

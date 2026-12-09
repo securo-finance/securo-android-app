@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceModules
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
@@ -240,8 +242,9 @@ internal fun TransactionsScreen(
     }
     val selectionTotal = remember(uiState.selection.rows) { selectionNet(uiState.selection.rows.values) }
 
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.closesFabMenuOnOutsideTap(fabMenu),
         // Embedded under a host's own bar, which already handles the system bars.
         contentWindowInsets = if (showTopBar) ScaffoldDefaults.contentWindowInsets else WindowInsets(
             0
@@ -289,8 +292,17 @@ internal fun TransactionsScreen(
             }
         },
         floatingActionButton = {
-            if (canWrite && !selecting) {
-                SecuroExtendedFab(
+            when {
+                selecting -> Unit
+                // The section's first screen (it passes Search): import and add in one menu.
+                onOpenSearch != null -> TransactionsSectionFab(
+                    state = fabMenu,
+                    modifier = Modifier.floatingNavBarPadding(),
+                    onAdd = { onOpenEditor(TransactionEditorKey(accountId = uiState.filters.accountId)) }
+                        .takeIf { canWrite },
+                    onImport = onImport.takeIf { canWrite && LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT) },
+                )
+                canWrite -> SecuroExtendedFab(
                     // The form grows out of this button.
                     modifier = Modifier.floatingNavBarPadding()
                         .then(containerTransformSource(ContainerTransform.NEW_TRANSACTION)),
@@ -330,7 +342,6 @@ internal fun TransactionsScreen(
                             if (allState == ToggleableState.On) selection.onClear() else selection.onSelectAll()
                         },
                     ) {
-                        onOpenSearch?.let { TransactionsSearchEntry(onClick = it) }
                         MonthHeader(months, shown, uiState.month, uiState.currentMonth, show)
                         FilterBar(uiState, onFiltersChange, onClearFilters, onMarkAllReviewed)
                     }

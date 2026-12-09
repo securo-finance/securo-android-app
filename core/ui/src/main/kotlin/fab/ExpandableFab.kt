@@ -25,6 +25,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
+import androidx.compose.material3.animateFloatingActionButton
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.derivedStateOf
@@ -107,6 +109,8 @@ private fun ExpandableFabState.isInMenu(position: Offset): Boolean {
  * Material 3's FAB menu (`FloatingActionButtonMenu`): an "add" toggle button that morphs into
  * "close" and opens [actions] above it, each with its label. Choosing one, Back, or (with
  * [closesFabMenuOnOutsideTap] on the screen, sharing [state]) a tap outside it closes it.
+ * Like the other FABs, the button shrinks into its corner when [visible] turns false (see
+ * `FabScrollVisibility`); an open menu keeps it.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -114,6 +118,7 @@ fun ExpandableFab(
     actions: List<FabAction>,
     modifier: Modifier = Modifier,
     state: ExpandableFabState = rememberExpandableFabState(),
+    visible: Boolean = true,
 ) {
     var expanded by state::expanded
     BackHandler(enabled = expanded) { expanded = false }
@@ -134,7 +139,9 @@ fun ExpandableFab(
             ToggleFloatingActionButton(
                 checked = expanded,
                 onCheckedChange = { expanded = it },
-                modifier = Modifier.semantics {
+                modifier = Modifier
+                    .animateFloatingActionButton(visible || expanded, Alignment.BottomEnd)
+                    .semantics {
                     contentDescription = if (expanded) closeLabel else openLabel
                 },
                 containerSize = if (wide) {

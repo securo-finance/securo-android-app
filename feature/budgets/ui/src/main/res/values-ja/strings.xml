@@ -100,4 +100,5 @@
     <string name="feature_budgets_ui_copy_none">その月にはコピーできる予算がありません</string>
     <string name="feature_budgets_ui_context_past">その月の支出: %1$s</string>
     <string name="feature_budgets_ui_context_past_with_previous">その月の支出: %1$s · その前月: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">来月の計画</string>
 </resources>
