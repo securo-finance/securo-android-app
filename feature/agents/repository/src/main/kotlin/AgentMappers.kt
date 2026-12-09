@@ -2,10 +2,10 @@ package com.usesecuro.feature.agents.repository
 
 import com.usesecuro.feature.agents.data.remote.ActiveRunDto
 import com.usesecuro.feature.agents.data.remote.AgentDto
-import com.usesecuro.feature.agents.data.remote.AnswerCards
 import com.usesecuro.feature.agents.data.remote.AttachmentMetaDto
 import com.usesecuro.feature.agents.data.remote.ConversationDto
 import com.usesecuro.feature.agents.data.remote.MessageDto
+import com.usesecuro.feature.agents.data.remote.ToolResults
 import com.usesecuro.feature.agents.data.remote.UnreadItemDto
 import com.usesecuro.feature.agents.repositoryapi.Agent
 import com.usesecuro.feature.agents.repositoryapi.AgentRun
@@ -16,6 +16,9 @@ import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.Conversation
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.repositoryapi.ToolStep
+import com.usesecuro.feature.agents.repositoryapi.ended
+import com.usesecuro.feature.agents.repositoryapi.settle
 import com.usesecuro.feature.agents.repositoryapi.UnreadAnswer
 import kotlinx.serialization.json.Json
 import java.time.LocalDateTime
@@ -61,7 +64,7 @@ internal fun List<MessageDto>.toChatMessages(json: Json): List<ChatMessage> {
     val chat = mutableListOf<ChatMessage>()
     var answerId: String? = null
     val text = StringBuilder()
-    val tools = mutableListOf<String>()
+    var tools = listOf<ToolStep>()
     val cards = mutableListOf<AnswerCard>()
 
     fun closeAnswer() {
@@ -71,13 +74,13 @@ internal fun List<MessageDto>.toChatMessages(json: Json): List<ChatMessage> {
                 id = id,
                 role = ChatRole.AGENT,
                 text = text.toString().trim(),
-                tools = tools.toList(),
+                tools = tools.ended(),
                 cards = cards.toList(),
             )
         }
         answerId = null
         text.clear()
-        tools.clear()
+        tools = emptyList()
         cards.clear()
     }
 
@@ -98,12 +101,14 @@ internal fun List<MessageDto>.toChatMessages(json: Json): List<ChatMessage> {
                     if (text.isNotEmpty()) text.append(PARAGRAPH)
                     text.append(part.trim())
                 }
-                message.toolCalls.orEmpty().mapTo(tools) { it.name }
+                tools = tools + message.toolCalls.orEmpty().map { ToolStep(it.name) }
             }
             "tool" -> {
                 if (answerId == null) answerId = message.id
                 val result = message.toolResult ?: continue
-                AnswerCards.of(result.name, result.data, json)?.let(cards::add)
+                val event = ToolResults.event(result.name, result.ok, result.data, json)
+                event.card?.let(cards::add)
+                tools = tools.settle(event)
             }
             else -> Unit
         }

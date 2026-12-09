@@ -292,7 +292,7 @@ class AgentsRemoteDataSource @Inject constructor(
             "tool_result" -> data.text("tool_name")?.let { name ->
                 val result = data["tool_result"] as? JsonObject
                 val ok = result?.get("ok")?.jsonPrimitive?.booleanOrNull ?: true
-                ChatEvent.ToolResult(name, ok, AnswerCards.of(name, result?.get("data"), json))
+                ToolResults.event(name, ok, result?.get("data"), json)
             }
             "error" -> errorEvent(data)
             "done" -> ChatEvent.Done

@@ -12,6 +12,8 @@ import kotlinx.serialization.json.jsonObject
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.repositoryapi.StepOutcome
+import com.usesecuro.feature.agents.repositoryapi.ToolStep
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -33,7 +35,7 @@ class AgentMappersTest {
         assertEquals(
             listOf(
                 ChatMessage(id = "m1", role = ChatRole.USER, text = "Groceries?"),
-                ChatMessage(id = "m2", role = ChatRole.AGENT, text = "You spent R$ 10.", tools = listOf("list_transactions")),
+                ChatMessage(id = "m2", role = ChatRole.AGENT, text = "You spent R$ 10.", tools = listOf(ToolStep("list_transactions", StepOutcome.DONE))),
                 ChatMessage(id = "m5", role = ChatRole.USER, text = "Thanks"),
             ),
             stored.toChatMessages(json),
@@ -73,6 +75,40 @@ class AgentMappersTest {
         assertEquals("Here it is.", answer.text)
         assertEquals(ProposalKind.CREATE_GOAL, card.proposal.kind)
         assertEquals("Trip", (card.proposal.summary as ProposalSummary.NewGoal).name)
+    }
+
+    @Test
+    fun aStoredResultSettlesItsStepWithWhatItFound() {
+        val found = Json.parseToJsonElement(
+            """{"items":[{"id":"c1","content":"Policy  period:\n March 12.","score":0.9},{"id":"c2","content":"Renewal 30 days before."}],"total":2}""",
+        )
+        val stored = listOf(
+            MessageDto(id = "m1", role = "user", ordinal = 0, content = "Insurance?"),
+            MessageDto(
+                id = "m2",
+                role = "assistant",
+                ordinal = 1,
+                toolCalls = listOf(ToolCallDto("securo__search_knowledge_base"), ToolCallDto("securo__list_budgets")),
+            ),
+            MessageDto(id = "m3", role = "tool", ordinal = 2, toolResult = ToolResultDto("securo__search_knowledge_base", data = found)),
+            MessageDto(id = "m4", role = "tool", ordinal = 3, toolResult = ToolResultDto("securo__list_budgets", ok = false)),
+            MessageDto(id = "m5", role = "assistant", ordinal = 4, content = "March 12."),
+        )
+
+        val steps = stored.toChatMessages(json).last().tools
+
+        assertEquals(
+            listOf(
+                ToolStep(
+                    "securo__search_knowledge_base",
+                    StepOutcome.DONE,
+                    count = 2,
+                    excerpts = listOf("Policy period: March 12.", "Renewal 30 days before."),
+                ),
+                ToolStep("securo__list_budgets", StepOutcome.FAILED),
+            ),
+            steps,
+        )
     }
 
     @Test
