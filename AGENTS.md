@@ -21,7 +21,7 @@ section before changing a feature.
 ./gradlew preCommit                             # code + design + stability rules in every module
 ./gradlew spotlessApply                         # format: unused imports, trailing spaces, final newlines (LF)
 ./gradlew validateDebugScreenshotTest           # compare main screens to reference images
-./gradlew updateDebugScreenshotTest             # re-record references after an intended UI change (review before committing)
+./gradlew updateDebugScreenshotTest             # re-record references locally to review a UI change (commit CI's Linux ones, below)
 ```
 
 Lint must end with **0 errors**. `testing` modules are JVM modules — use
@@ -85,12 +85,17 @@ checksums (`gradle/verification-metadata.xml`):
 - **`dependency-graph.yml`** sends `main`'s dependencies to GitHub for Dependabot alerts.
 - **Screenshot tests** render in dark mode at the six sizes of `@ScreenshotPreviews` (`:core:ui`
   `preview/`), in UTC and US English on every machine (root `build.gradle.kts`), so times in
-  the references match CI. macOS and Linux render up to 1 pixel differently, which the 0.001%
-  difference threshold (same file) allows, so references can be recorded on either. The test
-  files have no package and `@file:JvmName("Screenshots")`, an exception to the package rule:
-  both are part of each image's path (`reference/Screenshots/Dashboard_phone_<hash>_0.png`). `screenshots.yml` (run by hand) re-records the references
-  on CI's Linux runner; review the images in its artifact before committing them. A failed CI
-  run uploads the rendered images and their diffs (`test-reports` artifact).
+  the references match CI. The test files have no package and `@file:JvmName("Screenshots")`,
+  an exception to the package rule: both are part of each image's path
+  (`reference/Screenshots/Dashboard_phone_<hash>_0.png`).
+- **Commit references recorded on Linux only.** macOS renders text differently from CI's Linux
+  runner, typically 0.1–0.2% of an image's pixels, far over the 0.001% difference threshold (root
+  `build.gradle.kts`): references recorded on a Mac pass locally and fail CI. After an intended
+  UI change, record locally only to look at it, then run Actions → "Record screenshots"
+  (`screenshots.yml`) on your branch, review the images in its `screenshot-references` artifact,
+  and copy in only the modules your change touched. With Linux references, `validateDebugScreenshotTest`
+  fails on a Mac for those modules; CI's result is the one that counts. A failed CI run uploads
+  the rendered images and their diffs (`test-reports` artifact).
 
 ## Architecture
 
