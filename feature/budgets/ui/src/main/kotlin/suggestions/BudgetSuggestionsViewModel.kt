@@ -74,7 +74,8 @@ internal class BudgetSuggestionsViewModel @AssistedInject constructor(
      */
     fun addPicked() {
         val state = _uiState.value
-        if (state.isRefreshing || state.isLoading) return
+        // After a failed load the rows on screen belong to the period before it, not the chosen one.
+        if (state.isRefreshing || state.isLoading || state.error != null) return
         viewModelScope.launch {
             state.suggestions.filter { it.categoryId in state.picked && it.amount.amount.signum() > 0 }.forEach { suggestion ->
                 repository.create(

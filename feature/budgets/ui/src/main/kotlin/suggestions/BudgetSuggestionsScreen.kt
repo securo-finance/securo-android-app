@@ -111,7 +111,7 @@ internal fun BudgetSuggestionsScreen(
                 onBack = actions.onBack
             )
         },
-        bottomBar = { AddPickedButton(uiState.picked.size, enabled = !uiState.isRefreshing, onAdd = actions.onAdd) },
+        bottomBar = { AddPickedButton(uiState.picked.size, enabled = !uiState.isRefreshing && uiState.error == null, onAdd = actions.onAdd) },
     ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding),

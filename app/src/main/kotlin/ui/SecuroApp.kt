@@ -255,7 +255,10 @@ private fun MainSections(
             ?: return@LaunchedEffect
         requests.done()
         if (target !in shownSections) return@LaunchedEffect
-        stacks[target.ordinal].openRequested(screen)
+        // A shortcut this workspace doesn't allow (the tile's New expense for a viewer) only shows
+        // Home: what is open there stays, as it would for an allowed one.
+        val refusedShortcut = screen == null && LauncherShortcut.forRequest(requested) != null
+        if (!refusedShortcut) stacks[target.ordinal].openRequested(screen)
         sectionIndex = target.ordinal
     }
 

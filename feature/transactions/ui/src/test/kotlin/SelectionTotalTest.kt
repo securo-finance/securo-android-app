@@ -2,6 +2,9 @@ package com.usesecuro.feature.transactions.ui
 
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
+import com.usesecuro.feature.transactions.repositoryapi.SplitMethod
+import com.usesecuro.feature.transactions.repositoryapi.SplitShare
+import com.usesecuro.feature.transactions.repositoryapi.TransactionSplit
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import com.usesecuro.feature.transactions.repositoryapi.TransferInfo
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository.Companion.transaction
@@ -63,5 +66,13 @@ class SelectionTotalTest {
         )
 
         assertEquals(brl("-21.00"), selectionNet(rows))
+    }
+
+    @Test
+    fun aSplitExpenseCountsYourShareAsTheMonthsTotalsDo() {
+        val split = TransactionSplit(SplitMethod.EXACT, listOf(SplitShare("m-you", BigDecimal("50.00")), SplitShare("m-a", BigDecimal("50.00"))))
+        val rows = listOf(transaction(id = "dinner", amount = "100.00").copy(split = split))
+
+        assertEquals(brl("-50.00"), selectionNet(rows, selfMemberIds = setOf("m-you")))
     }
 }

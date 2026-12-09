@@ -204,7 +204,9 @@ internal fun ServerSearch.Found.within(all: List<Transaction>, filters: Transact
         .flatMap { it.transactions }
         .mapTo(HashSet()) { it.id }
     val inList = ids.filter { it in kept }
-    return copy(ids = inList, total = inList.size)
+    // Securo sent only its newest matches: more of this list's may be among the rest, so the
+    // footer keeps saying only the newest are shown.
+    return copy(ids = inList, total = if (total > ids.size) total else inList.size)
 }
 
 internal fun withServerMatches(

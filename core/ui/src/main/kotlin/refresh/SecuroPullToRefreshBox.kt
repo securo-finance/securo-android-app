@@ -33,6 +33,7 @@ import com.usesecuro.core.designsystem.theme.ConfirmMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SECURO_MARK_ASPECT
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 
 /**
@@ -89,8 +90,11 @@ fun SecuroRefreshIndicator(
 
     LaunchedEffect(state, isRefreshing) {
         if (isRefreshing) return@LaunchedEffect
+        // Only a pull crossing the threshold ticks. Right after a refresh ends the indicator is
+        // still at full distance for a frame: that first reading isn't a crossing.
         snapshotFlow { state.distanceFraction >= 1f }
             .distinctUntilChanged()
+            .drop(1)
             .filter { it }
             .collect { haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
     }

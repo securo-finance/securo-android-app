@@ -99,6 +99,8 @@ internal data class TransactionsPresentation(
     val net: Money,
     /** The rows come from a server that links reimbursements (Securo 0.24): its filter is offered. */
     val reimbursementsSupported: Boolean = false,
+    /** The user's member ids across their groups: a split row counts their share ([Transaction.shareFor]). */
+    val selfMemberIds: Set<String> = emptySet(),
 )
 
 internal fun buildPresentation(
@@ -137,6 +139,7 @@ internal fun buildPresentation(
         expense = money(expense),
         net = money(income - expense),
         reimbursementsSupported = all.any { it.reimbursementsSupported },
+        selfMemberIds = selfMemberIds,
     )
 }
 

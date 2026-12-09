@@ -104,6 +104,19 @@ class LauncherShortcutTest {
     }
 
     @Test
+    fun alternatingShortcutsMoveTheirScreenUpInsteadOfCopyingIt() {
+        val expense = TransactionEditorKey(kind = TransactionEditorKind.EXPENSE)
+        val stack = mutableListOf<NavKey>(DashboardKey, expense)
+
+        repeat(3) {
+            stack.openRequested(TransactionSearchKey)
+            stack.openRequested(expense)
+        }
+
+        assertEquals(listOf(DashboardKey, TransactionSearchKey, expense), stack)
+    }
+
+    @Test
     fun aSectionAskedForByNameGoesBackToItsRoot() {
         val stack = mutableListOf<NavKey>(DashboardKey, TransactionSearchKey)
 

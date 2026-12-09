@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.feature.transactions.repositoryapi.TransactionsError
 import com.usesecuro.feature.transactions.ui.editor.TransactionForm
 import com.usesecuro.feature.transactions.testing.FakeAttachmentQueue
 import com.usesecuro.feature.transactions.testing.FakeTransactionAttachmentsRepository
@@ -1278,6 +1279,31 @@ class TransactionsUiTest {
             listOf("food"),
             state.presentation!!.days.flatMap { day -> day.transactions.map { it.id } })
         assertEquals(LocalDate(2026, 6, 1), repository.refreshedMonths.last())
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun reviewingOfflineSaysWhyTheRowSprangBack() = runTest {
+        accounts.primaryCurrency.value = brl
+        val fresh = transaction("new", date = LocalDate(2026, 9, 3)).copy(isRead = false)
+        repository.transactions.value = listOf(fresh)
+        repository.markReviewedFailure = TransactionsError.OFFLINE
+        val viewModel = TransactionsViewModel(
+            repository,
+            accounts,
+            categories,
+            FakeGroupsRepository(),
+            FakeDocumentFiles(),
+            UnconfinedTestDispatcher(),
+            settings = FakeSettingsRepository(),
+        ) { september }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        viewModel.markReviewed(fresh)
+        advanceUntilIdle()
+
+        assertEquals(TransactionsError.OFFLINE, viewModel.uiState.value.error)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

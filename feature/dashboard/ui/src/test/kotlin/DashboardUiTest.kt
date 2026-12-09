@@ -556,6 +556,21 @@ class DashboardUiTest {
     }
 
     @Test
+    fun aTransferWhoseMoneyOutSideIsStillToComeShowsItsOtherSide() {
+        val today = LocalDate(2026, 9, 15)
+        val out = FakeTransactionsRepository.transaction(
+            id = "out", type = TransactionType.DEBIT, accountId = "checking", date = LocalDate(2026, 9, 20),
+            transfer = TransferInfo(pairId = "p1", counterpartAccountId = "savings", counterpartAccountName = "Savings"),
+        )
+        val into = FakeTransactionsRepository.transaction(
+            id = "in", type = TransactionType.CREDIT, accountId = "savings", date = LocalDate(2026, 9, 14),
+            transfer = TransferInfo(pairId = "p1", counterpartAccountId = "checking", counterpartAccountName = "Checking"),
+        )
+
+        assertEquals(listOf("in"), recentTransactions(listOf(out, into), today).map { it.id })
+    }
+
+    @Test
     fun recentSitsRightUnderSpendingAndOnlyWithTransactions() {
         val cards = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
         assertEquals(cards.indexOf(DashBoardItemsKeys.CATEGORIES) + 1, cards.indexOf(DashBoardItemsKeys.RECENT))

@@ -134,14 +134,19 @@ enum class TopLevelDestination(
 /**
  * Opens a requested [screen] (a launcher shortcut's or the Quick Settings tile's form or search) on
  * this section's stack. It goes over what is open, so a half-filled form underneath isn't thrown
- * away without its "Discard changes?" (that prompt only answers Back): Back returns to it. The same
- * screen already on top stays as it is. Without a screen (a section asked for by name), the
- * section goes back to its root, as before.
+ * away without its "Discard changes?" (that prompt only answers Back): Back returns to it. A screen
+ * already in the stack comes to the top as it is instead of a second copy (two copies would share
+ * one form state, and taps between two shortcuts would grow the stack without end). Without a
+ * screen (a section asked for by name), the section goes back to its root, as before.
  */
 internal fun MutableList<NavKey>.openRequested(screen: NavKey?) {
     if (screen == null) {
         while (size > 1) removeAt(lastIndex)
-    } else if (lastOrNull() != screen) {
-        add(screen)
+        return
     }
+    if (lastOrNull() == screen) return
+    // The root is never moved: it is the section itself.
+    val existing = indexOf(screen)
+    if (existing > 0) removeAt(existing)
+    add(screen)
 }

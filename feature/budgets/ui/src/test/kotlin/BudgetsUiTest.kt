@@ -1,6 +1,7 @@
 package com.usesecuro.feature.budgets.ui
 
 import com.usesecuro.core.model.Money
+import com.usesecuro.feature.budgets.repositoryapi.BudgetsError
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsResult
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSuggestion
 import com.usesecuro.feature.budgets.ui.suggestions.BudgetSuggestionsViewModel
@@ -452,5 +453,24 @@ class BudgetsUiTest {
         viewModel.addPicked()
         advanceUntilIdle()
         assertEquals(listOf(BigDecimal("90.00")), repository.created.map { it.amount })
+    }
+
+    @Test
+    fun afterAFailedLoadAddingDoesNothing() = runTest {
+        val november = LocalDate(2026, 11, 1)
+        repository.suggestionsResult = BudgetsResult.Success(
+            listOf(BudgetSuggestion("food", "food", "tag", "#6366F1", Money(BigDecimal("120.00"), CurrencyCode("USD")), false)),
+        )
+        val viewModel = BudgetSuggestionsViewModel(november, repository)
+        advanceUntilIdle()
+
+        // 12 months can't load (offline): the 3-month rows still on screen aren't the chosen period's.
+        repository.suggestionsResult = BudgetsResult.Failure(BudgetsError.OFFLINE)
+        viewModel.selectMonths(12)
+        advanceUntilIdle()
+        viewModel.addPicked()
+        advanceUntilIdle()
+
+        assertTrue(repository.created.isEmpty())
     }
 }

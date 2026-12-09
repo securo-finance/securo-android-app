@@ -143,18 +143,21 @@ internal fun ViewAllButton(onClick: () -> Unit) {
  * after [today] are still to come: the Upcoming card has them. A transfer is one row, its
  * money-out side, as in the Transactions list: both sides would read as an expense and an income.
  */
-internal fun recentTransactions(month: List<Transaction>, today: LocalDate): List<Transaction> =
-    month.asSequence()
-        .filter { it.date <= today }
+internal fun recentTransactions(month: List<Transaction>, today: LocalDate): List<Transaction> {
+    // Sides still to come are left out first, so a transfer whose money-out side is dated later
+    // still shows its side that already happened.
+    val happened = month.filter { it.date <= today }
+    return happened.asSequence()
         .filter { transaction ->
             val pairId = transaction.transfer?.pairId ?: return@filter true
-            val sides = month.filter { it.transfer?.pairId == pairId }
+            val sides = happened.filter { it.transfer?.pairId == pairId }
             // A side whose counterpart isn't in the month stays.
             sides.size < 2 || (sides.firstOrNull { it.type == TransactionType.DEBIT } ?: sides.first()).id == transaction.id
         }
         .sortedByDescending { it.date }
         .take(MAX_RECENT)
         .toList()
+}
 
 /** Enough to recognize the last few days at a glance; the rest is one tap away. */
 internal const val MAX_RECENT = 5

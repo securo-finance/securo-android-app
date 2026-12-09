@@ -211,7 +211,11 @@ class FakeTransactionsRepository : TransactionsRepository {
     var markAllReviewedCount = 0
         private set
 
+    /** When set, [markReviewed] answers it (e.g. offline) and changes nothing. */
+    var markReviewedFailure: TransactionsError? = null
+
     override suspend fun markReviewed(id: String): TransactionsResult<Unit> {
+        markReviewedFailure?.let { return TransactionsResult.Failure(it) }
         reviewed += id
         transactions.value = transactions.value.map { if (it.id == id) it.copy(isRead = true) else it }
         return TransactionsResult.Success(Unit)
