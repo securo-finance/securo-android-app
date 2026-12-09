@@ -10,6 +10,8 @@ import com.usesecuro.feature.agents.repositoryapi.ChatEvent
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.repositoryapi.StepOutcome
+import com.usesecuro.feature.agents.repositoryapi.ToolStep
 import com.usesecuro.feature.agents.testing.FakeAgentsRepository
 import com.usesecuro.feature.agents.repositoryapi.AttachmentKind
 import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
@@ -49,7 +51,7 @@ class AgentChatViewModelTest {
             ChatEvent.ConversationStarted("c1"),
             ChatEvent.RunStarted("r1"),
             ChatEvent.ToolCall("list_transactions"),
-            ChatEvent.ToolResult("list_transactions", ok = true),
+            ChatEvent.ToolResult("list_transactions", ok = true, count = 3),
             ChatEvent.TextDelta("You spent "),
             ChatEvent.TextDelta("R$ 10."),
             ChatEvent.Done,
@@ -68,9 +70,27 @@ class AgentChatViewModelTest {
             listOf(ChatRole.USER to "How much?", ChatRole.AGENT to "You spent R$ 10."),
             state.messages.map { it.role to it.text },
         )
-        assertEquals(listOf("list_transactions"), state.messages.last().tools)
+        assertEquals(listOf(ToolStep("list_transactions", StepOutcome.DONE, count = 3)), state.messages.last().tools)
         // Seen as it was written: it doesn't come back as a new answer on the button.
         assertEquals(listOf("c1"), repository.read)
+    }
+
+    @Test
+    fun textWrittenAfterAToolStartsItsOwnParagraph() = runTest {
+        repository.answer = listOf(
+            ChatEvent.ConversationStarted("c1"),
+            ChatEvent.TextDelta("I'll check "),
+            ChatEvent.TextDelta("your documents."),
+            ChatEvent.ToolCall("search_knowledge_base"),
+            ChatEvent.ToolResult("search_knowledge_base", ok = true),
+            ChatEvent.TextDelta("From your policy:"),
+            ChatEvent.Done,
+        )
+        val viewModel = AgentChatViewModel(null, repository, files, recorder)
+
+        viewModel.onAction(AgentChatAction.Ask("What does my policy cover?"))
+
+        assertEquals("I'll check your documents.\n\nFrom your policy:", viewModel.uiState.value.messages.last().text)
     }
 
     @Test

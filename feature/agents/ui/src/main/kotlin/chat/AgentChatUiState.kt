@@ -10,6 +10,7 @@ import com.usesecuro.feature.agents.repositoryapi.ChatAttachment
 import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment.Companion.MAX_FILES
 import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.repositoryapi.ToolStep
 import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
 import com.usesecuro.feature.agents.ui.chat.voice.VoiceProblem
 import com.usesecuro.feature.agents.ui.chat.voice.VoiceUi
@@ -63,7 +64,7 @@ internal data class AgentChatUiState(
 internal data class StreamingAnswer(
     val text: String = "",
     val activity: RunActivity = RunActivity.Thinking,
-    val tools: List<String> = emptyList(),
+    val tools: List<ToolStep> = emptyList(),
     /** Proposals (and refused ones) the agent made so far, in order. */
     val cards: List<AnswerCard> = emptyList(),
 ) {

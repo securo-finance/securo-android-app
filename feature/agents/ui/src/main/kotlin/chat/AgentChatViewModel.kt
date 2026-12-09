@@ -14,6 +14,9 @@ import com.usesecuro.feature.agents.repositoryapi.ChatMessage
 import com.usesecuro.feature.agents.repositoryapi.ChatRole
 import com.usesecuro.feature.agents.repositoryapi.OutgoingAttachment
 import com.usesecuro.feature.agents.repositoryapi.RunActivity
+import com.usesecuro.feature.agents.repositoryapi.ToolStep
+import com.usesecuro.feature.agents.repositoryapi.ended
+import com.usesecuro.feature.agents.repositoryapi.settle
 import com.usesecuro.feature.agents.ui.chat.attach.AttachProblem
 import com.usesecuro.feature.agents.ui.chat.attach.ChatFiles
 import com.usesecuro.feature.agents.ui.chat.attach.PreparedFile
@@ -278,9 +281,17 @@ internal class AgentChatViewModel @AssistedInject constructor(
                 // The button's ring turns while this answer is written, also once the chat is closed.
                 repository.refreshActivity()
             }
-            is ChatEvent.TextDelta -> updateAnswer { it.copy(text = it.text + event.text, activity = RunActivity.Writing) }
-            is ChatEvent.ToolCall -> updateAnswer { it.copy(activity = RunActivity.Tool(event.name), tools = it.tools + event.name) }
-            is ChatEvent.ToolResult -> updateAnswer { it.copy(activity = RunActivity.Thinking, cards = it.cards + listOfNotNull(event.card)) }
+            is ChatEvent.TextDelta -> updateAnswer {
+                // Text written after a tool ran is a new model turn: it starts its own paragraph, as
+                // the stored answer joins its turns, instead of running on ("for that.From").
+                val newTurn = it.activity != RunActivity.Writing && it.text.isNotBlank()
+                val text = if (newTurn) it.text.trimEnd() + PARAGRAPH + event.text.trimStart() else it.text + event.text
+                it.copy(text = text, activity = RunActivity.Writing)
+            }
+            is ChatEvent.ToolCall -> updateAnswer { it.copy(activity = RunActivity.Tool(event.name), tools = it.tools + ToolStep(event.name)) }
+            is ChatEvent.ToolResult -> updateAnswer {
+                it.copy(activity = RunActivity.Thinking, tools = it.tools.settle(event), cards = it.cards + listOfNotNull(event.card))
+            }
             is ChatEvent.Failed -> onFailed(event, question)
             ChatEvent.Done -> Unit
         }
@@ -324,7 +335,7 @@ internal class AgentChatViewModel @AssistedInject constructor(
                     id = "$LOCAL_ID_PREFIX${localIds++}",
                     role = ChatRole.AGENT,
                     text = it.text.trim(),
-                    tools = it.tools,
+                    tools = it.tools.ended(),
                     cards = it.cards,
                 )
             }
@@ -365,3 +376,5 @@ internal class AgentChatViewModel @AssistedInject constructor(
         private const val LOCAL_ID_PREFIX = "local-"
     }
 }
+
+private const val PARAGRAPH = "\n\n"
