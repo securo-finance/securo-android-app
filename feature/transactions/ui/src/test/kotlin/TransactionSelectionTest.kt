@@ -5,6 +5,7 @@ package com.usesecuro.feature.transactions.ui
 import com.usesecuro.core.testing.files.FakeDocumentFiles
 
 import com.usesecuro.feature.groups.testing.FakeGroupsRepository
+import com.usesecuro.feature.settings.testing.FakeSettingsRepository
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
@@ -68,7 +69,10 @@ class TransactionSelectionTest {
 
     private fun TestScope.viewModel(): TransactionsViewModel {
         repository.transactions.value = listOf(market, shared, transfer, fee)
-        val viewModel = TransactionsViewModel(repository, accounts, categories, groups, files, UnconfinedTestDispatcher(testScheduler)) { september }
+        val viewModel = TransactionsViewModel(
+            repository, accounts, categories, groups, files, UnconfinedTestDispatcher(testScheduler),
+            settings = FakeSettingsRepository(),
+        ) { september }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
         return viewModel

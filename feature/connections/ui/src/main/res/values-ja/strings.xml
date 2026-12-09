@@ -25,11 +25,11 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s から次の同期まで待つよう求められたため、新しいデータはありません</string>
     <string name="feature_connections_ui_disconnected">%1$s の連携を解除しました</string>
+    <string name="feature_connections_ui_connected">銀行を接続しました</string>
+    <string name="feature_connections_ui_reconnected">銀行に再接続しました</string>
     <string name="feature_connections_ui_no_browser">このスマートフォンにはページを開けるブラウザがありません</string>
     <string name="feature_connections_ui_renew_title">連携を更新</string>
     <string name="feature_connections_ui_choose_provider">連携方法を選んでください</string>
-    <string name="feature_connections_ui_no_providers_title">銀行プロバイダがありません</string>
-    <string name="feature_connections_ui_no_providers">このサーバーには銀行プロバイダがまだ設定されていません。管理者がサーバーの設定で追加できます。</string>
     <string name="feature_connections_ui_flow_token">セットアップトークンをここに貼り付け</string>
     <string name="feature_connections_ui_flow_oauth">銀行を選び、ブラウザで承認</string>
     <string name="feature_connections_ui_flow_web">Web 版 Securo からのみ</string>
@@ -60,7 +60,6 @@
     <string name="feature_connections_ui_error_no_accounts">銀行が口座を共有しませんでした。もう一度連携し、少なくとも 1 つ選んでください。</string>
     <string name="feature_connections_ui_error_token_used">そのセットアップトークンは使用済みです。新しいものを作成して貼り付けてください。</string>
     <string name="feature_connections_ui_error_session_expired">銀行のセッションが切れました。最初からやり直してください。</string>
-    <string name="feature_connections_ui_error_not_configured">このプロバイダはサーバーで設定されなくなりました。</string>
     <string name="feature_connections_ui_settings_title">連携の設定</string>
     <string name="feature_connections_ui_settings_name">名前</string>
     <string name="feature_connections_ui_settings_name_hint">空欄にすると銀行名を使います。</string>
@@ -85,4 +84,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s を更新しました</string>
     <string name="feature_connections_ui_beta">ベータ</string>
     <string name="feature_connections_ui_beta_note">ベータ版：接続はこのアプリではなく Securo のウェブアプリで完了するため、ブラウザでのサインインが必要です。</string>
+    <string name="feature_connections_ui_unavailable">銀行の連携はまだ利用できません。</string>
 </resources>

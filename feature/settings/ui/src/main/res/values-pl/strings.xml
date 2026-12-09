@@ -246,4 +246,22 @@
     <string name="feature_settings_ui_access_log_email_pending">czeka na potwierdzenie właściciela konta</string>
     <string name="feature_settings_ui_access_log_other_changes">Zmieniono także: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Twój serwer nie prowadzi jeszcze dziennika dostępu. Wymaga to Securo 0.23 lub nowszego.</string>
+    <string name="feature_settings_ui_section_organize">Porządkowanie</string>
+    <string name="feature_settings_ui_organize_categories">Kategorie</string>
+    <string name="feature_settings_ui_organize_categories_body">Nazwy, kolory i grupy Twoich wydatków</string>
+    <string name="feature_settings_ui_organize_payees">Odbiorcy</string>
+    <string name="feature_settings_ui_organize_payees_body">Osoby i firmy, którym płacisz</string>
+    <string name="feature_settings_ui_organize_rules">Reguły</string>
+    <string name="feature_settings_ui_organize_rules_body">Automatyczne kategorie i opisy</string>
+    <string name="feature_settings_ui_organize_import">Import</string>
+    <string name="feature_settings_ui_organize_import_body">Wyciągi bankowe: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Połączenia z bankami</string>
+    <string name="feature_settings_ui_organize_connections_body">Banki synchronizujące konta i transakcje</string>
+    <string name="feature_settings_ui_page_account_body">Przestrzeń, waluta, serwer, wyloguj</string>
+    <string name="feature_settings_ui_page_organize_body">Kategorie, odbiorcy, reguły, import</string>
+    <string name="feature_settings_ui_page_appearance_body">Motyw, kolory, kolor przestrzeni</string>
+    <string name="feature_settings_ui_page_privacy_body">Ukrywanie kwot, zrzuty ekranu, logo</string>
+    <string name="feature_settings_ui_page_security_body">Odcisk palca, hasło, weryfikacja dwuetapowa</string>
+    <string name="feature_settings_ui_page_transactions_body">Podatki i opłaty, załączniki</string>
+    <string name="feature_settings_ui_page_data_body">Kopia offline, kopie zapasowe, eksport</string>
 </resources>

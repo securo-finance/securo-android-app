@@ -16,6 +16,7 @@ import java.io.IOException
 import java.io.OutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -74,6 +75,15 @@ class SettingsRemoteDataSourceTest {
 
         val user = (dataSource.signedInUser() as SettingsResult.Success).value
         assertEquals("alex.new@example.com", user.pendingEmail)
+    }
+
+    @Test
+    fun readsTheDayTheAccountCloses() = runTest {
+        server.enqueue(MockResponse(body = """{"id":"u1","email":"alex@example.com","closing_on":"2026-12-20"}"""))
+        server.enqueue(MockResponse(body = """{"id":"u1","email":"alex@example.com","closing_on":null}"""))
+
+        assertEquals(LocalDate(2026, 12, 20), (dataSource.signedInUser() as SettingsResult.Success).value.closingOn)
+        assertEquals(null, (dataSource.signedInUser() as SettingsResult.Success).value.closingOn)
     }
 
     @Test

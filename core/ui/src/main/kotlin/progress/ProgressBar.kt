@@ -1,7 +1,5 @@
 package com.usesecuro.core.ui.progress
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,8 +12,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.LayoutDirection
 
 /**
- * A horizontal share bar (0 to 1), e.g. part of expenses or budget used. The fill animates to new
- * values; the animated value is read only while drawing, so it never recomposes.
+ * A horizontal share bar (0 to 1), e.g. part of expenses or budget used. The fill grows from empty
+ * the first time the bar shows and animates to new values ([rememberFirstShowFill]); the animated
+ * value is read only while drawing, so it never recomposes.
  */
 @Composable
 fun ProgressBar(
@@ -24,7 +23,7 @@ fun ProgressBar(
     trackColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    val animated by animateFloatAsState(fraction.coerceIn(0f, 1f), tween(ANIMATION_MILLIS), label = "progress")
+    val animated by rememberFirstShowFill(fraction.coerceIn(0f, 1f))
     Spacer(
         modifier = modifier.drawBehind {
             val radius = CornerRadius(size.height / 2f, size.height / 2f)
@@ -38,5 +37,3 @@ fun ProgressBar(
         },
     )
 }
-
-private const val ANIMATION_MILLIS = 600

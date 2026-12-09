@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.model.SessionState
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.ui.profile.initialsOf
+import com.usesecuro.feature.agents.repositoryapi.AgentActivity
+import com.usesecuro.feature.agents.repositoryapi.AgentsRepository
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
@@ -22,28 +24,63 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
+import kotlinx.datetime.LocalDate
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /** Initials for the avatar in the section top bars. */
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    sessionManager: SessionManager,
-    settingsRepository: SettingsRepository,
+    private val sessionManager: SessionManager,
+    private val settingsRepository: SettingsRepository,
     private val workspacesRepository: WorkspacesRepository,
     notificationsRepository: NotificationsRepository,
+    private val agentsRepository: AgentsRepository,
 ) : ViewModel() {
 
+    /** The day the operator closes the account, as last read from the server; `null` for none. */
+    private val closingOn = MutableStateFlow<LocalDate?>(null)
+
+    /** When [refreshAccount] last read the account; the sign-in read counts too. */
+    private var lastAccountRead: TimeMark? = null
+
     /** What the active workspace lets the user do and which modules it shows (spec rules 12, 13). */
-    val workspaceAccess: StateFlow<WorkspaceAccess> = workspacesRepository.activeWorkspace
-        .map { active ->
-            val workspace = active?.workspace
-            // A viewer, or a suspended workspace (Securo 0.24): everything reads, nothing changes.
-            WorkspaceAccess(canWrite = workspace?.canWrite ?: true, modules = workspace?.enabledModules)
+    val workspaceAccess: StateFlow<WorkspaceAccess> = combine(workspacesRepository.activeWorkspace, closingOn) { active, closing ->
+        val workspace = active?.workspace
+        // A viewer, a suspended workspace (Securo 0.24), or an account being closed, which
+        // writes in no workspace (like the web app's canWrite): everything reads, nothing changes.
+        WorkspaceAccess(
+            canWrite = (workspace?.canWrite ?: true) && closing == null,
+            modules = workspace?.enabledModules,
+            closingOn = closing,
+        )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, WorkspaceAccess())
+
+    /**
+     * Back in the app, the account is read again at most once a minute (like the web app on its
+     * tab), so a closing the operator scheduled or undid while the session stayed open shows up.
+     */
+    fun refreshAccount() {
+        val last = lastAccountRead
+        if (sessionManager.state.value != SessionState.SignedIn ||
+            (last != null && last.elapsedNow() < ACCOUNT_REFRESH)
+        ) {
+            return
         }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, WorkspaceAccess())
+        lastAccountRead = TimeSource.Monotonic.markNow()
+        viewModelScope.launch {
+            (settingsRepository.signedInUser() as? SettingsResult.Success)?.value?.let { user ->
+                if (sessionManager.state.value == SessionState.SignedIn) closingOn.value = user.closingOn
+            }
+        }
+    }
 
     /** The active workspace's name under each section's title, once the user has more than one. */
     val workspaceName: StateFlow<String?> = workspacesRepository.activeWorkspace
@@ -84,6 +121,23 @@ class ProfileViewModel @Inject constructor(
     ) { available, unread -> unread.takeIf { available } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /**
+     * The agent button's state: the answers being written and the ones not seen yet, in the active
+     * workspace; `null` signed out or on a server without agents, which hides the button. Asked
+     * only while a screen shows it (the app in the foreground), anew when the workspace changes.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val agentActivity: StateFlow<AgentActivity?> = combine(
+        sessionManager.state,
+        workspacesRepository.activeWorkspace.map { it?.workspace?.id }.distinctUntilChanged(),
+    ) { session, workspace -> workspace?.takeIf { session == SessionState.SignedIn } }
+        .distinctUntilChanged()
+        .flatMapLatest { workspace -> if (workspace != null) agentsRepository.observeActivity() else flowOf(null) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(AGENT_STOP_MILLIS), null)
+
+    /** Asks the agent's state again now, e.g. after a chat closes. */
+    fun refreshAgent() = agentsRepository.refreshActivity()
+
     /** The active workspace's color for the avatar's ring, once the user has more than one. */
     val workspaceRing: StateFlow<String?> = workspacesRepository.activeWorkspace
         .map { active -> active?.takeIf { it.count > 1 }?.workspace?.avatarColor }
@@ -120,12 +174,16 @@ class ProfileViewModel @Inject constructor(
             when {
                 signedOut -> {
                     pendingEmail.value = null
+                    closingOn.value = null
+                    lastAccountRead = null
                     emit(null)
                 }
                 signedIn -> {
                     workspacesRepository.refreshActive()
+                    lastAccountRead = TimeSource.Monotonic.markNow()
                     (settingsRepository.signedInUser() as? SettingsResult.Success)?.value?.let { user ->
                         pendingEmail.value = user.pendingEmail
+                        closingOn.value = user.closingOn
                         emit(initialsOf(user.name, user.email))
                     }
                 }
@@ -133,6 +191,12 @@ class ProfileViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 }
+
+/** The web app reads the account again on its tab at most this often. */
+private val ACCOUNT_REFRESH = 1.minutes
+
+/** A rotation or a short trip away doesn't restart the agent's polling. */
+private const val AGENT_STOP_MILLIS = 5_000L
 
 /** The main screens' accent: [color] is `#RRGGBB`, or `null` for the app's own indigo. */
 data class AccentChoice(val color: String?)

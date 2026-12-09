@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">Még nincsenek szabályok</string>
     <string name="feature_rules_ui_empty_body">A szabályok érkezéskor kategorizálják, átnevezik és címkézik a tranzakciókat. Adj hozzá egyet, vagy telepíts egy csomagot a menüből.</string>
     <string name="feature_rules_ui_no_match">Egy szabály sem felel meg ezeknek a szűrőknek</string>
+    <string name="feature_rules_ui_clear_filters">Szűrők törlése</string>
     <string name="feature_rules_ui_inactive">Inaktív</string>
     <string name="feature_rules_ui_turn_on">Bekapcsolás</string>
     <string name="feature_rules_ui_turn_off">Kikapcsolás</string>

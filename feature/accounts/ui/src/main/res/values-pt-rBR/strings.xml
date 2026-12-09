@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Contas</string>
     <string name="feature_accounts_ui_add">Adicionar conta</string>
+    <string name="feature_accounts_ui_connect_bank">Conectar um banco</string>
     <string name="feature_accounts_ui_manual_accounts">Contas manuais</string>
     <string name="feature_accounts_ui_connected_accounts">Contas conectadas</string>
     <string name="feature_accounts_ui_show_closed">Mostrar contas encerradas (%1$d)</string>
@@ -136,4 +137,9 @@
     <string name="feature_accounts_ui_loan_balance_matches">O saldo do app já confere. Nada foi registrado.</string>
     <string name="feature_accounts_ui_latest_transactions">Últimas transações</string>
     <string name="feature_accounts_ui_latest_transactions_empty">Nenhuma transação desta conta salva neste aparelho.</string>
+    <string name="feature_accounts_ui_synced_ago">Sincronizada %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Ainda não sincronizada</string>
+    <string name="feature_accounts_ui_reconnect">Reconectar</string>
+    <string name="feature_accounts_ui_reconnect_needed">Reconecte para continuar sincronizando</string>
+    <string name="feature_accounts_ui_utilization">Utilização</string>
 </resources>

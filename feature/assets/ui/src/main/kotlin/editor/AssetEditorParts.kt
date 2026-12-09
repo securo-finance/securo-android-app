@@ -1,14 +1,14 @@
 package com.usesecuro.feature.assets.ui.editor
 
 import com.usesecuro.feature.assets.ui.shared.TesouroDireto
-import com.usesecuro.core.designsystem.theme.centeredScroll
 import com.usesecuro.feature.assets.ui.shared.displaySymbol
 
 import com.usesecuro.core.ui.form.SegmentedLabel
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import com.usesecuro.core.ui.form.FormSectionTitle
-import com.usesecuro.core.ui.form.SaveButton
+import com.usesecuro.core.ui.form.PinnedSaveForm
+import androidx.compose.runtime.LaunchedEffect
 import com.usesecuro.core.ui.form.AmountInput
 import com.usesecuro.core.ui.form.NoLeadingZeros
 import com.usesecuro.core.ui.form.SecuroTextField
@@ -21,9 +21,7 @@ import com.usesecuro.core.ui.money.unitPriceDecimals
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -97,13 +95,30 @@ internal fun EditorContent(
     val errors = uiState.errors
     val newMarket = uiState.isNew && form.method == ValuationMethod.MARKET_PRICE
     val editable = !uiState.isMarketPriced && !uiState.isSynced && !newMarket
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val scroll = rememberScrollState()
+    val saveFailure = uiState.saveError ?: uiState.saveFailed
+    // The save error card sits at the top, far from the pinned Save: bring it into view.
+    LaunchedEffect(saveFailure) {
+        if (saveFailure != null) scroll.animateScrollTo(0)
+    }
+    // Save is pinned above the keyboard: a growth rule's rate, dates and prices no longer hide it.
+    PinnedSaveForm(
+        saveText = if (canWrite) stringResource(R.string.feature_assets_ui_save) else null,
+        onSave = onSave,
+        missing = uiState.missingFields.map {
+            stringResource(
+                when (it) {
+                    AssetField.NAME -> R.string.feature_assets_ui_name
+                    AssetField.TICKER -> R.string.feature_assets_ui_ticker
+                    AssetField.QUANTITY -> R.string.feature_assets_ui_quantity
+                    AssetField.RATE -> R.string.feature_assets_ui_growth_rate
+                    AssetField.PURCHASE_PRICE -> R.string.feature_assets_ui_purchase_price
+                }
+            )
+        },
+        saveEnabled = !uiState.isSaving,
+        scrollState = scroll,
     ) {
         val saveError =
             uiState.saveError ?: uiState.saveFailed?.let { stringResource(it.messageRes) }
@@ -301,24 +316,7 @@ internal fun EditorContent(
             }
         }
 
-        if (LocalWorkspaceAccess.current.canWrite) {
-            SaveButton(
-                text = stringResource(R.string.feature_assets_ui_save),
-                missing = uiState.missingFields.map {
-                    stringResource(
-                        when (it) {
-                            AssetField.NAME -> R.string.feature_assets_ui_name
-                            AssetField.TICKER -> R.string.feature_assets_ui_ticker
-                            AssetField.QUANTITY -> R.string.feature_assets_ui_quantity
-                            AssetField.RATE -> R.string.feature_assets_ui_growth_rate
-                            AssetField.PURCHASE_PRICE -> R.string.feature_assets_ui_purchase_price
-                        }
-                    )
-                },
-                onSave = onSave,
-                enabled = !uiState.isSaving,
-                modifier = Modifier.padding(top = dims.spacing.s),
-            )
+        if (canWrite) {
             if (!uiState.isNew && !uiState.isSynced) {
                 OutlinedButton(
                     onClick = onDelete,

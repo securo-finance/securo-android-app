@@ -1,5 +1,9 @@
 package com.usesecuro.feature.rules.ui
 
+import com.usesecuro.core.ui.layout.SortDirectionArrow
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import android.net.Uri
@@ -22,6 +26,8 @@ import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.file.fileProblemText
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.StatusBadge
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -55,6 +61,8 @@ import com.usesecuro.core.designsystem.component.TileCard
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.text.style.TextAlign
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.theme.SecuroTheme
@@ -111,12 +119,22 @@ internal fun FilterRow(uiState: RulesUiState, onOpen: (FilterSheet) -> Unit) {
         FilterChip(
             selected = filters.sort != RuleSort.PRIORITY || !filters.ascending,
             onClick = { onOpen(FilterSheet.SORT) },
-            label = { Text(stringResource(filters.sort.labelRes) + if (filters.ascending) " ↑" else " ↓") },
+            label = { Text(stringResource(filters.sort.labelRes)) },
             leadingIcon = {
                 Icon(
                     Icons.AutoMirrored.Rounded.Sort,
                     contentDescription = null,
                     modifier = Modifier.size(dims.icon.medium)
+                )
+            },
+            // The arrow turns when the order flips; TalkBack hears "ascending"/"descending", not "arrow".
+            trailingIcon = {
+                SortDirectionArrow(
+                    filters.ascending,
+                    contentDescription = stringResource(
+                        if (filters.ascending) R.string.feature_rules_ui_ascending else R.string.feature_rules_ui_descending,
+                    ),
+                    modifier = Modifier.size(dims.icon.medium),
                 )
             },
         )
@@ -166,7 +184,9 @@ internal fun RuleRow(
         }
         return
     }
-    Column(modifier.contentWidth()) {
+    // The rule's editor grows out of its row (not while picking rows).
+    val growsFrom = containerTransformSource(ContainerTransform.rule(rule.id), enabled = !selecting)
+    Column(modifier.then(growsFrom).contentWidth()) {
         RuleRowContent(rule, names, onClick, enabled, onToggle, selecting, selected, onLongClick, card = false)
         HorizontalDivider(
             Modifier.padding(start = dims.spacing.l),
@@ -241,8 +261,11 @@ private fun RuleRowContent(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            val actions = actionsSummary(rule, names)
             Text(
-                actionsSummary(rule, names),
+                actions,
+                // "→ Groceries" is heard "to Groceries", not "right arrow Groceries".
+                Modifier.readAs(spokenArrows(actions)),
                 style = MaterialTheme.typography.bodySmall,
                 color = SecuroTheme.extendedColors.income,
                 maxLines = 2,
@@ -544,11 +567,11 @@ internal fun LazyListScope.ruleItems(
     row: @Composable (rule: Rule, modifier: Modifier, card: Boolean) -> Unit,
 ) {
     if (!twoColumns) {
-        items(rules, key = { it.id }) { rule -> row(rule, Modifier, false) }
+        items(rules, key = { it.id }) { rule -> row(rule, listItemMotion(), false) }
         return
     }
     items(rules.chunked(2), key = { pair -> "pair-" + pair.first().id }) { pair ->
-        CardLine {
+        CardLine(listItemMotion()) {
             pair.forEach { rule -> row(rule, Modifier.weight(1f).fillMaxHeight(), true) }
             if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
@@ -560,10 +583,10 @@ internal fun LazyListScope.ruleItems(
  * the cards like the other grids of cards.
  */
 @Composable
-internal fun CardLine(content: @Composable RowScope.() -> Unit) {
+internal fun CardLine(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     val dims = MaterialTheme.dims
     Row(
-        Modifier.wideContentWidth().height(IntrinsicSize.Min).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+        modifier.wideContentWidth().height(IntrinsicSize.Min).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
         content = content,
     )
@@ -578,6 +601,36 @@ internal fun RulesLoading(twoColumns: Boolean) {
         ShimmerColumns(listOf(cards, cards), Modifier.wideContentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.s))
     } else {
         ShimmerList()
+    }
+}
+
+/**
+ * No rules yet, or none for these filters. Filters that match nothing aren't a dead end: one tap
+ * brings every rule back, like the web's "Clear filters", and the "no match" line keeps its title
+ * weight so it reads at once as the answer.
+ */
+@Composable
+internal fun RulesEmptyState(filtering: Boolean, onClearFilters: () -> Unit) {
+    val dims = MaterialTheme.dims
+    Column(
+        Modifier.contentWidth().padding(dims.spacing.xxl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        Text(
+            stringResource(if (filtering) R.string.feature_rules_ui_no_match else R.string.feature_rules_ui_empty),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        if (filtering) {
+            OutlinedButton(onClick = onClearFilters) { Text(stringResource(R.string.feature_rules_ui_clear_filters)) }
+        } else {
+            Text(
+                stringResource(R.string.feature_rules_ui_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

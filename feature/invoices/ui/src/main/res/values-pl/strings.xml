@@ -561,4 +561,5 @@
         <item quantity="many">%d po terminie</item>
         <item quantity="other">%d po terminie</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">Więcej opcji</string>
 </resources>

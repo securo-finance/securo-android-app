@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui.matching
 
+import com.usesecuro.core.designsystem.theme.MovingItem
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
@@ -33,7 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,7 +78,7 @@ internal fun QueuePane(
 ) {
     val dims = MaterialTheme.dims
     var open by rememberSaveable { mutableStateOf<String?>(null) }
-    PullToRefreshBox(
+    SecuroPullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
         onRefresh = onRefresh,
         modifier = modifier.fillMaxSize()
@@ -112,16 +113,19 @@ internal fun QueuePane(
                     )
                 }
 
+                // An answered suggestion leaves and the rest glide up into its place.
                 else -> items(suggestions, key = { it.id }) { suggestion ->
-                    SuggestionCard(
-                        suggestion = suggestion,
-                        names = names,
-                        expanded = open == suggestion.id,
-                        answering = suggestion.id in uiState.answering,
-                        onToggle = { open = if (open == suggestion.id) null else suggestion.id },
-                        onAccept = { onAccept(suggestion.id) },
-                        onDecline = { onDecline(suggestion.id) },
-                    )
+                    MovingItem {
+                        SuggestionCard(
+                            suggestion = suggestion,
+                            names = names,
+                            expanded = open == suggestion.id,
+                            answering = suggestion.id in uiState.answering,
+                            onToggle = { open = if (open == suggestion.id) null else suggestion.id },
+                            onAccept = { onAccept(suggestion.id) },
+                            onDecline = { onDecline(suggestion.id) },
+                        )
+                    }
                 }
             }
         }

@@ -207,6 +207,9 @@ data class LayoutSizes(
     val floatingNavBarMargin: Dp = 12.dp,
     val floatingNavBarTonalElevation: Dp = 4.dp,
     val floatingNavBarShadowElevation: Dp = 8.dp,
+    /** The pill behind the selected section's icon in the floating bar (Material's active indicator). */
+    val navIndicatorWidth: Dp = 56.dp,
+    val navIndicatorHeight: Dp = 32.dp,
     /** How much the frosted bar blurs the content behind it. */
     val floatingNavBarBlur: Dp = 36.dp,
     /** From this window width (medium: tablets, unfolded foldables) a rail replaces the floating bar. */
@@ -233,6 +236,10 @@ data class SkeletonSizes(
     val shortLine: Dp = 12.dp,
     val textLine: Dp = 14.dp,
     val amountWidth: Dp = 56.dp,
+    /** A short title or label ("Summary", "Total balance"). */
+    val titleWidth: Dp = 72.dp,
+    /** A headline amount or a long card title. */
+    val headlineWidth: Dp = 160.dp,
     val shortLineWidth: Dp = 120.dp,
     val lineWidth: Dp = 200.dp,
     val field: Dp = 56.dp,
@@ -275,10 +282,24 @@ data class ComponentSizes(
     val iconGridCell: Dp = 56.dp,
     val attachmentCardHeight: Dp = 168.dp,
     val attachmentAddTileHeight: Dp = 120.dp,
+    /** A photo attached to a chat message, in the field and in its bubble. */
+    val chatPhoto: Dp = 72.dp,
+    /** Widest a file's name runs on a chat file chip before it is shortened in the middle. */
+    val chatFileNameWidth: Dp = 160.dp,
+    /** The live level of a voice message being recorded. */
+    val voiceWaveHeight: Dp = 24.dp,
+    /** The red dot that says the microphone is on. */
+    val voiceDot: Dp = 8.dp,
     val priorityFieldWidth: Dp = 112.dp,
     val splitPartWidth: Dp = 140.dp,
     val segmentedFieldWidth: Dp = 144.dp,
     val positionColumnWidth: Dp = 20.dp,
+    /** The snackbar's lift off the screen it floats over. */
+    val snackbarShadowElevation: Dp = 6.dp,
+    /** How far a snackbar rises as it comes in. */
+    val snackbarEnterOffset: Dp = 24.dp,
+    /** The dialog's lift off the dimmed screen. */
+    val dialogShadowElevation: Dp = 8.dp,
 )
 
 /** The app's sizes; [SecuroTheme] provides them. */

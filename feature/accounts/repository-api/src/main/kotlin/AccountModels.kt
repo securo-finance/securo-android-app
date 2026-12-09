@@ -59,6 +59,8 @@ data class Account(
     val openBill: Money? = null,
     /** A loan's contract terms (Securo 0.17), as far as they are set. */
     val loan: LoanTerms? = null,
+    /** The bank connection it syncs from (Securo's `connection_id`), `null` for a manual account. */
+    val connectionId: String? = null,
 ) {
     val isManual: Boolean get() = !isBankConnected
 }

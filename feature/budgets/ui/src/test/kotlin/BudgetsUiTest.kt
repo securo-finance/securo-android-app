@@ -17,6 +17,7 @@ import com.usesecuro.feature.budgets.ui.editor.BudgetEditorViewModel
 import com.usesecuro.feature.budgets.ui.editor.BudgetFormError
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository.Companion.category
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -132,7 +133,7 @@ class BudgetsUiTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun opensOnCurrentMonthAndCanPlanAYearAhead() = runTest {
-        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher()) { september }
+        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher(), { september }) { LocalDate(2026, 9, 10) }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
         assertEquals(listOf(september), repository.refreshedMonths)
@@ -146,9 +147,28 @@ class BudgetsUiTest {
         viewModel.selectMonth(LocalDate(2027, 10, 1))
         advanceUntilIdle()
         assertEquals(LocalDate(2027, 9, 1), viewModel.uiState.value.month)
+        // The pace belongs to the current month only.
+        assertNull(viewModel.uiState.value.pace)
         viewModel.selectMonth(september)
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isCurrentMonth)
+        assertEquals(MonthPace(day = 10, days = 30), viewModel.uiState.value.pace)
+    }
+
+    @Test
+    fun paceSplitsWhatIsLeftOverTheDaysLeftCountingToday() {
+        val pace = MonthPace.of(LocalDate(2026, 9, 10))
+        assertEquals(30, pace.days)
+        assertEquals(21, pace.daysLeft)
+        assertEquals(1f / 3f, pace.fraction, 0.0001f)
+        // 100 / 21 = 4.7619…, rounded down so following it never ends over budget.
+        assertEquals(Money.of("4.76", "USD"), pace.perDay(Money.of("100.00", "USD")))
+        assertNull(pace.perDay(Money.of("0.00", "USD")))
+        assertNull(pace.perDay(Money.of("-5.00", "USD")))
+        // On the last day, everything left is today's.
+        val lastDay = MonthPace.of(LocalDate(2028, 2, 29))
+        assertEquals(1, lastDay.daysLeft)
+        assertEquals(Money.of("12.34", "USD"), lastDay.perDay(Money.of("12.34", "USD")))
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -156,7 +176,7 @@ class BudgetsUiTest {
     fun offlineRefreshKeepsTheCachedMonth() = runTest {
         repository.months.value = mapOf(september to month(line(spent = "100")))
         repository.nextRefreshResult = FakeBudgetsRepository.OfflineFailure
-        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher()) { september }
+        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher(), { september }) { LocalDate(2026, 9, 10) }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
 
@@ -171,7 +191,7 @@ class BudgetsUiTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun copyFromMonthCopiesAnEarlierMonthIntoTheShownOne() = runTest {
-        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher()) { september }
+        val viewModel = BudgetsViewModel(repository, UnconfinedTestDispatcher(), { september }) { LocalDate(2026, 9, 10) }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
 
@@ -191,9 +211,17 @@ class BudgetsUiTest {
     private fun editor(
         budgetId: String? = null,
         categoryId: String? = null,
-        month: LocalDate = september
+        month: LocalDate = september,
+        today: LocalDate = september,
     ) =
-        BudgetEditorViewModel(month, budgetId, categoryId, repository, categories)
+        BudgetEditorViewModel(month, budgetId, categoryId, repository, categories) { today }
+
+    @Test
+    fun onlyTodaysMonthReadsAsSoFar() {
+        assertTrue(editor().uiState.value.isCurrentMonth)
+        // An earlier month's spending is final: the form must not call it "this month so far".
+        assertFalse(editor(today = LocalDate(2026, 12, 1)).uiState.value.isCurrentMonth)
+    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
@@ -245,6 +273,7 @@ class BudgetsUiTest {
             ), repository.created
         )
         assertTrue(viewModel.uiState.value.isDone)
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -259,6 +288,27 @@ class BudgetsUiTest {
 
         assertEquals("rent", viewModel.uiState.value.categoryId)
         assertEquals(BigDecimal("1500.00"), viewModel.uiState.value.spent!!.amount)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun pickingACategoryShowsWhatItAlreadySpent() = runTest {
+        categories.categories.value = listOf(category("rent"), category("fun"))
+        val rent = line("rent", budget = null, spent = "1500")
+            .copy(previousMonthSpent = Money(BigDecimal("1400"), CurrencyCode("BRL")))
+        repository.months.value = mapOf(september to month(rent))
+        val viewModel = editor()
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.spent)
+
+        viewModel.onCategorySelected("rent")
+        assertEquals(BigDecimal("1500.00"), viewModel.uiState.value.spent!!.amount)
+        assertEquals(BigDecimal("1400"), viewModel.uiState.value.previousMonthSpent!!.amount)
+
+        // Nothing spent in it this month: no figure left over from the category picked before.
+        viewModel.onCategorySelected("fun")
+        assertNull(viewModel.uiState.value.spent)
+        assertNull(viewModel.uiState.value.previousMonthSpent)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -316,6 +366,9 @@ class BudgetsUiTest {
         deleting.delete()
         advanceUntilIdle()
         assertEquals(listOf("b1"), repository.deleted)
+        // A delete closes the form without the save's check.
+        assertTrue(deleting.uiState.value.isDone)
+        assertEquals(false, deleting.uiState.value.isSaved)
     }
 
     @Test
@@ -340,5 +393,37 @@ class BudgetsUiTest {
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.isDone)
         assertEquals(listOf("food"), repository.created.map { it.categoryId })
+    }
+
+    @Test
+    fun anotherPeriodSwapsTheRowsInPlaceAndKeepsThePersonsPicks() = runTest {
+        val november = LocalDate(2026, 11, 1)
+        fun suggestion(id: String, amount: String = "120.00") =
+            BudgetSuggestion(id, id, "tag", "#6366F1", Money(BigDecimal(amount), CurrencyCode("USD")), false)
+        repository.suggestionsResult =
+            BudgetsResult.Success(listOf(suggestion("food"), suggestion("fun")))
+        val viewModel = BudgetSuggestionsViewModel(november, repository)
+        advanceUntilIdle()
+        viewModel.toggle("fun")
+        assertEquals(setOf("food"), viewModel.uiState.value.picked)
+
+        repository.suggestionsResult =
+            BudgetsResult.Success(listOf(suggestion("food", "90.00"), suggestion("fun"), suggestion("trip")))
+        val gate = CompletableDeferred<Unit>()
+        repository.suggestionsGate = gate
+        viewModel.selectMonths(6)
+        // The 3-month rows stay on screen while 6 months load: no skeleton, no blank list.
+        val loading = viewModel.uiState.value
+        assertFalse(loading.isLoading)
+        assertTrue(loading.isRefreshing)
+        assertEquals(listOf("food", "fun"), loading.suggestions.map { it.categoryId })
+
+        gate.complete(Unit)
+        advanceUntilIdle()
+        val loaded = viewModel.uiState.value
+        assertFalse(loaded.isRefreshing)
+        assertEquals(listOf("food", "fun", "trip"), loaded.suggestions.map { it.categoryId })
+        // "fun" stays unticked as the person left it; "trip" is new and starts picked.
+        assertEquals(setOf("food", "trip"), loaded.picked)
     }
 }

@@ -67,8 +67,8 @@
     <string name="feature_goals_ui_asset_hint">Securo 会跟踪其价值。</string>
     <string name="feature_goals_ui_asset">资产</string>
     <string name="feature_goals_ui_wallet">钱包</string>
-    <string name="feature_goals_ui_no_assets">请先在“配置 › 资产”中添加资产。</string>
-    <string name="feature_goals_ui_no_wallets">请先在“配置 › 资产”中添加钱包。</string>
+    <string name="feature_goals_ui_no_assets">请先在“财富 › 资产”中添加资产。</string>
+    <string name="feature_goals_ui_no_wallets">请先在“财富 › 资产”中添加钱包。</string>
     <string name="feature_goals_ui_icon">图标</string>
     <string name="feature_goals_ui_color">颜色</string>
     <string name="feature_goals_ui_icon_target">目标</string>
@@ -96,4 +96,7 @@
     <string name="feature_goals_ui_chart_current">当前金额</string>
     <string name="feature_goals_ui_chart_note_missing">该时间段内没有可用的历史数据。</string>
     <string name="feature_goals_ui_chart_note_currency">暂无该目标币种的历史数据。预测将基于目标当前金额计算，不进行汇率假设。</string>
+    <string name="feature_goals_ui_moved_to">已移至%1$s</string>
+    <string name="feature_goals_ui_undo">撤销</string>
+    <string name="feature_goals_ui_to_go">还差%1$s</string>
 </resources>

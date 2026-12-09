@@ -1,6 +1,7 @@
 package com.usesecuro.feature.recurring.ui.editor
 
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistory
+import com.usesecuro.core.ui.account.AccountKind
 import com.usesecuro.core.common.unit.DAYS_OF_MONTH
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -77,6 +78,8 @@ internal data class RecurringEditorUiState(
     val priceHistory: PriceHistory? = null,
     val errors: Set<RecurringFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by a save (not a delete): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
     /** The user's main currency: shown until an account is picked. */
     val primaryCurrency: String? = null,
 ) {
@@ -136,7 +139,9 @@ internal class RecurringEditorViewModel @AssistedInject constructor(
                         it.name,
                         it.currency.value,
                         it.currentBalance,
-                        it.institutionName
+                        it.institutionName,
+                        kind = AccountKind.fromName(it.type.name),
+                        logoUrl = it.institutionLogoUrl,
                     )
                 }
             val groups = categoriesRepository.observeGroups().first().associate { it.id to it.name }
@@ -217,7 +222,8 @@ internal class RecurringEditorViewModel @AssistedInject constructor(
             if (result is RecurringResult.Failure && result.error == RecurringError.DUPLICATE) {
                 _uiState.update { it.copy(errors = setOf(RecurringFormError.DUPLICATE)) }
             } else {
-                _uiState.update { it.copy(isDone = true) }
+                // Only a save that landed shows the check; any other failure just closes, as before.
+                _uiState.update { it.copy(isDone = true, isSaved = result !is RecurringResult.Failure) }
             }
         }
     }

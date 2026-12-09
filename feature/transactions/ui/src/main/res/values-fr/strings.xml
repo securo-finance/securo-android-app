@@ -34,6 +34,9 @@
     <string name="feature_transactions_ui_discard">Abandonner</string>
     <string name="feature_transactions_ui_empty_title">Aucune opération ce mois-ci</string>
     <string name="feature_transactions_ui_empty_body">Ajoutez-en une avec le bouton ci-dessous, ou tirez vers le bas pour actualiser.</string>
+    <string name="feature_transactions_ui_empty_body_import">Récupérez tout le mois d’un coup depuis un relevé bancaire, ou ajoutez les opérations une à une.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Les opérations enregistrées ce mois-ci apparaîtront ici.</string>
+    <string name="feature_transactions_ui_empty_import">Importer un relevé</string>
     <string name="feature_transactions_ui_no_match_title">Aucune opération ne correspond</string>
     <string name="feature_transactions_ui_no_match_body">Essayez une autre recherche ou effacez les filtres.</string>
     <string name="feature_transactions_ui_not_cached_title">Ce mois n\'est pas encore sur cet appareil</string>
@@ -89,9 +92,6 @@
     <string name="feature_transactions_ui_exclude">Exclure des rapports</string>
     <string name="feature_transactions_ui_exclude_body">Compte dans les soldes mais pas dans les rapports de revenus et dépenses.</string>
     <string name="feature_transactions_ui_delete">Supprimer</string>
-    <string name="feature_transactions_ui_delete_title">Supprimer l\'opération ?</string>
-    <string name="feature_transactions_ui_delete_body">Cette opération et ses pièces jointes seront supprimées.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Les deux côtés de ce virement seront supprimés.</string>
     <string name="feature_transactions_ui_notice_shared">Partagée par un autre membre d\'un groupe : elle est en lecture seule.</string>
     <string name="feature_transactions_ui_notice_synced">Opération synchronisée depuis la banque : seuls la catégorie, les notes et les options peuvent être modifiés.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Opération synchronisée depuis la banque : le montant, la date et le compte viennent de votre banque. Vous pouvez la renommer ; le texte de la banque est conservé.</string>
@@ -200,7 +200,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s n\'a pas été joint : Securo ne l\'a pas accepté.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s n\'a pas été joint : %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s n\'a pas été joint : la copie conservée sur cet appareil n\'était plus lisible.</string>
-    <string name="feature_transactions_ui_attachments_loading">Chargement des pièces jointes…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Les pièces jointes n\'ont pas pu être chargées.</string>
     <string name="feature_transactions_ui_attachments_retry">Réessayer</string>
     <string name="feature_transactions_ui_attachments_add_first">Appuyez pour ajouter des fichiers</string>
@@ -304,7 +303,7 @@
         <item quantity="other">Partager %1$d opérations</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Chaque opération est partagée avec ces membres. Pour des montants exacts, partagez-les une par une dans leur formulaire.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Vous n\'avez encore aucun groupe avec qui partager. Créez-en un dans Gestion › Groupes.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Vous n\'avez encore aucun groupe avec qui partager. Créez-en un dans Patrimoine › Groupes.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Les virements, frais, paiements en plusieurs fois et opérations déjà partagées restent tels quels.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d opération partagée avec le groupe</item>
@@ -376,7 +375,9 @@
     <string name="feature_transactions_ui_paid">Payé</string>
     <string name="feature_transactions_ui_paid_body">L’argent a été transféré. Désactive pour une facture pas encore payée.</string>
     <string name="feature_transactions_ui_badge_unpaid">Impayé</string>
-    <string name="feature_transactions_ui_extra_options">Options supplémentaires</string>
+    <string name="feature_transactions_ui_more_details">Plus de détails</string>
+    <string name="feature_transactions_ui_save_check">À vérifier : %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Devise, frais, notes et plus</string>
     <string name="feature_transactions_ui_badge_new">Nouveau</string>
     <string name="feature_transactions_ui_filter_unreviewed">Non examiné</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Tout marquer comme examiné</string>
@@ -391,6 +392,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Indiquez combien chaque personne a payé, dans la limite du montant reçu.</string>
     <string name="feature_transactions_ui_receipt_read">Lire le reçu</string>
     <string name="feature_transactions_ui_receipt_reading">Lecture du reçu…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Lecture en cours. Cela peut prendre une minute.</string>
     <string name="feature_transactions_ui_receipt_title">Reçu</string>
     <string name="feature_transactions_ui_receipt_matches">Correspondances</string>
     <string name="feature_transactions_ui_receipt_attach">Joindre</string>
@@ -462,4 +464,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">A des remboursements</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Est un remboursement</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Non liées</string>
+    <string name="feature_transactions_ui_caught_up_title">Tout est à jour !</string>
+    <string name="feature_transactions_ui_caught_up_body">Rien à vérifier</string>
+    <string name="feature_transactions_ui_show_all">Tout afficher</string>
+    <string name="feature_transactions_ui_deleted_undo">Opération supprimée</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Virement supprimé</string>
+    <string name="feature_transactions_ui_undo">Annuler</string>
+    <string name="feature_transactions_ui_mark_reviewed">Marquer comme examinée</string>
+    <string name="feature_transactions_ui_date_today">Aujourd’hui</string>
+    <string name="feature_transactions_ui_date_yesterday">Hier</string>
+    <string name="feature_transactions_ui_bulk_total">Total</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Dissocié de %1$s</string>
+    <string name="feature_transactions_ui_set_category">Définir la catégorie</string>
 </resources>

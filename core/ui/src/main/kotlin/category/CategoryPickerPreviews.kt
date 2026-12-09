@@ -98,6 +98,9 @@ private fun CategoryAvatarPreview() {
                 CategoryAvatar(icon = "🎉", color = "#8B5CF6", size = dims.avatar.xxl)
                 TransferAvatar()
                 TintedAvatar(Icons.Rounded.Flag, Color(0xFF10B981))
+                CategoryTile(Color(0xFFEAB308), dims.avatar.medium) { glyph ->
+                    Text("A", color = glyph)
+                }
             }
         }
     }

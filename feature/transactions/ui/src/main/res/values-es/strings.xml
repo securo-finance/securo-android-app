@@ -34,6 +34,9 @@
     <string name="feature_transactions_ui_discard">Descartar</string>
     <string name="feature_transactions_ui_empty_title">No hay transacciones este mes</string>
     <string name="feature_transactions_ui_empty_body">Añade una con el botón de abajo o desliza hacia abajo para actualizar.</string>
+    <string name="feature_transactions_ui_empty_body_import">Trae todo el mes de una vez desde un extracto bancario o añade transacciones una a una.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Las transacciones registradas este mes aparecerán aquí.</string>
+    <string name="feature_transactions_ui_empty_import">Importar un extracto</string>
     <string name="feature_transactions_ui_no_match_title">Ninguna transacción coincide</string>
     <string name="feature_transactions_ui_no_match_body">Prueba otra búsqueda o borra los filtros.</string>
     <string name="feature_transactions_ui_not_cached_title">Este mes aún no está en este dispositivo</string>
@@ -89,9 +92,6 @@
     <string name="feature_transactions_ui_exclude">Excluir de los informes</string>
     <string name="feature_transactions_ui_exclude_body">Cuenta en los saldos, pero no en los informes de ingresos y gastos.</string>
     <string name="feature_transactions_ui_delete">Eliminar</string>
-    <string name="feature_transactions_ui_delete_title">¿Eliminar transacción?</string>
-    <string name="feature_transactions_ui_delete_body">Se eliminarán esta transacción y sus adjuntos.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Se eliminarán los dos lados de esta transferencia.</string>
     <string name="feature_transactions_ui_notice_shared">Compartida por otro miembro de un grupo: solo se puede ver.</string>
     <string name="feature_transactions_ui_notice_synced">Transacción sincronizada con el banco: solo se pueden cambiar la categoría, las notas y las marcas.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transacción sincronizada con el banco: el importe, la fecha y la cuenta vienen de tu banco. Puedes cambiarle el nombre; el texto del banco se conserva.</string>
@@ -200,7 +200,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s no se adjuntó: Securo no lo aceptó.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s no se adjuntó: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s no se adjuntó: ya no se pudo leer la copia guardada en este dispositivo.</string>
-    <string name="feature_transactions_ui_attachments_loading">Cargando adjuntos…</string>
     <string name="feature_transactions_ui_attachments_load_failed">No se pudieron cargar los adjuntos.</string>
     <string name="feature_transactions_ui_attachments_retry">Reintentar</string>
     <string name="feature_transactions_ui_attachments_add_first">Toca para añadir archivos</string>
@@ -304,7 +303,7 @@
         <item quantity="other">Dividir %1$d transacciones</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Cada transacción se comparte con estos miembros. Para importes exactos, divídelas una a una en su formulario.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Aún no tienes ningún grupo con el que dividir. Crea uno en Gestión › Grupos.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Aún no tienes ningún grupo con el que dividir. Crea uno en Patrimonio › Grupos.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Las transferencias, las comisiones, las series de plazos y las transacciones ya divididas se quedan como están.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transacción dividida con el grupo</item>
@@ -376,7 +375,9 @@
     <string name="feature_transactions_ui_paid">Pagado</string>
     <string name="feature_transactions_ui_paid_body">El dinero ya se movió. Desactívalo para una factura que aún no has pagado.</string>
     <string name="feature_transactions_ui_badge_unpaid">Sin pagar</string>
-    <string name="feature_transactions_ui_extra_options">Opciones adicionales</string>
+    <string name="feature_transactions_ui_more_details">Más detalles</string>
+    <string name="feature_transactions_ui_save_check">Revisa: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Moneda, comisión, notas y más</string>
     <string name="feature_transactions_ui_badge_new">Nuevo</string>
     <string name="feature_transactions_ui_filter_unreviewed">Sin revisar</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Marcar todo como revisado</string>
@@ -391,6 +392,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Indica cuánto pagó cada persona, dentro del importe recibido.</string>
     <string name="feature_transactions_ui_receipt_read">Leer recibo</string>
     <string name="feature_transactions_ui_receipt_reading">Leyendo el recibo…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Seguimos leyendo. Puede tardar un minuto.</string>
     <string name="feature_transactions_ui_receipt_title">Recibo</string>
     <string name="feature_transactions_ui_receipt_matches">Coincidencias</string>
     <string name="feature_transactions_ui_receipt_attach">Adjuntar</string>
@@ -462,4 +464,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Tiene reembolsos</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Es un reembolso</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Sin vincular</string>
+    <string name="feature_transactions_ui_caught_up_title">¡Todo al día!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nada por revisar</string>
+    <string name="feature_transactions_ui_show_all">Mostrar todas</string>
+    <string name="feature_transactions_ui_deleted_undo">Transacción eliminada</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Transferencia eliminada</string>
+    <string name="feature_transactions_ui_undo">Deshacer</string>
+    <string name="feature_transactions_ui_mark_reviewed">Marcar como revisada</string>
+    <string name="feature_transactions_ui_date_today">Hoy</string>
+    <string name="feature_transactions_ui_date_yesterday">Ayer</string>
+    <string name="feature_transactions_ui_bulk_total">Total</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Desvinculado de %1$s</string>
+    <string name="feature_transactions_ui_set_category">Asignar categoría</string>
 </resources>

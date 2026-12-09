@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import com.usesecuro.core.ui.form.SegmentedLabel
+import com.usesecuro.core.ui.form.checklessSegmentColors
 import com.usesecuro.core.ui.form.NoLeadingZeros
 import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.ui.form.CreateFromSearch
@@ -166,6 +167,7 @@ private fun JoinToggle(selected: JoinOp, onSelect: (JoinOp) -> Unit) {
                 selected = op == selected,
                 onClick = { onSelect(op) },
                 shape = SegmentedButtonDefaults.itemShape(index, JoinOp.entries.size),
+                colors = checklessSegmentColors(),
                 icon = {},
             ) { SegmentedLabel(stringResource(op.labelRes)) }
         }

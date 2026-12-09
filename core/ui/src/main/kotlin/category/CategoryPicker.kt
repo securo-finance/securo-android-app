@@ -5,11 +5,8 @@ import androidx.compose.runtime.remember
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.designsystem.theme.AVATAR_ICON_RATIO
 import com.usesecuro.core.ui.color.parseHexColor
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
@@ -24,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -198,7 +194,7 @@ fun CategoryAvatar(
     }
 }
 
-/** An emoji category icon, drawn as text on the same tinted circle as [TintedAvatar]. */
+/** An emoji category icon, drawn as text on the same tile as [TintedAvatar]. */
 @Composable
 private fun EmojiAvatar(
     emoji: String,
@@ -206,12 +202,7 @@ private fun EmojiAvatar(
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium
 ) {
-    Box(
-        modifier = modifier
-            .size(size)
-            .background(color.copy(alpha = AVATAR_TINT_ALPHA), CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
+    CategoryTile(color, size, modifier) {
         Text(
             emoji,
             fontSize = with(LocalDensity.current) { (size * EMOJI_AVATAR_RATIO).toSp() },
@@ -220,8 +211,8 @@ private fun EmojiAvatar(
 }
 
 /**
- * An icon on a tint of [color] in a circle: the look of every list avatar (categories, goals), so
- * a row with its own icon set still matches them.
+ * An icon on a two-tone tile of [color]: the look of every list avatar (categories, goals), so a
+ * row with its own icon set still matches them.
  */
 @Composable
 fun TintedAvatar(
@@ -230,23 +221,15 @@ fun TintedAvatar(
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium
 ) {
-    Box(
-        modifier = modifier
-            .size(size)
-            .background(color.copy(alpha = AVATAR_TINT_ALPHA), CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
+    CategoryTile(color, size, modifier) { glyph ->
         Icon(
             icon,
             contentDescription = null,
-            tint = color,
+            tint = glyph,
             modifier = Modifier.size(size * AVATAR_ICON_RATIO)
         )
     }
 }
-
-/** How strong an avatar's background tint is. */
-private const val AVATAR_TINT_ALPHA = 0.18f
 
 /** Emoji carry internal padding, so they sit a touch larger than a Material icon's ratio. */
 private const val EMOJI_AVATAR_RATIO = 0.62f

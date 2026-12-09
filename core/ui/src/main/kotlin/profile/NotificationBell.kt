@@ -1,7 +1,7 @@
 package com.usesecuro.core.ui.profile
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -48,7 +48,7 @@ fun NotificationBellButton(modifier: Modifier = Modifier, inRail: Boolean = fals
                 if (count > 0) Badge { Text(if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else count.toString()) }
             },
         ) {
-            Icon(Icons.Outlined.Notifications, contentDescription = null)
+            Icon(Icons.Rounded.NotificationsNone, contentDescription = null)
         }
     }
 }

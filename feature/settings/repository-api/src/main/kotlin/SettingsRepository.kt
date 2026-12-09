@@ -19,6 +19,11 @@ data class SignedInUser(
      * until the user accepts it ([SettingsRepository.acceptEmailChange]) or declines it.
      */
     val pendingEmail: String? = null,
+    /**
+     * The day the operator of a managed instance closes this account (`closing_on`). Until then
+     * everything reads and exports, and the server refuses every change, in every workspace.
+     */
+    val closingOn: LocalDate? = null,
 )
 
 /** One page of the account's access log, newest first; [total] counts every page. */
@@ -122,6 +127,11 @@ interface SettingsRepository {
     /** Budget notifications at 80% and 100% (the permission is asked for by the screen). */
     suspend fun setBudgetNotifications(enabled: Boolean)
 
+    /** The transaction list's one-time swipe hint ran, or a row was swiped: it doesn't run again. */
+    suspend fun markSwipeHintShown()
+
+    /** Shows or hides one of Home's optional cards, by its stable key ("Personalize Home"). */
+    suspend fun setHomeCardShown(card: String, shown: Boolean)
 
     /** Host of the configured server, e.g. `securo.example.com`. */
     val serverHost: Flow<String?>

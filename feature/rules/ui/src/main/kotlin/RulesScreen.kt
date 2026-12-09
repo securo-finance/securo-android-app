@@ -24,10 +24,12 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -225,7 +227,7 @@ internal fun RulesScreen(
     val offlineText = stringResource(R.string.feature_rules_ui_error_offline)
     LaunchedEffect(text) {
         if (text != null) {
-            if (offlineNotice.shouldShow(text, offlineText)) snackbarHostState.showSnackbar(text)
+            if (offlineNotice.shouldShow(text, offlineText)) snackbarHostState.showSnackbar(text, SnackbarTone.Error)
             actions.onDismissMessage()
         }
     }
@@ -259,7 +261,7 @@ internal fun RulesScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             RulesTabs(
@@ -289,7 +291,7 @@ internal fun RulesScreen(
                     RulesTab.HISTORY -> HistoryPane(matching, matchingActions.onRefreshHistory)
                     RulesTab.RULES -> Column(Modifier.fillMaxSize()) {
                         FilterRow(uiState, onOpen = { sheet = it })
-                        PullToRefreshBox(
+                        SecuroPullToRefreshBox(
                             isRefreshing = uiState.isRefreshing,
                             onRefresh = {
                                 actions.onRefresh()
@@ -316,23 +318,10 @@ internal fun RulesScreen(
                                 when {
                                     rules == null -> item(key = RulesScreenItem.LOADING.key) { RulesLoading(twoColumns) }
                                     rules.isEmpty() -> emptyStateItem(key = RulesScreenItem.EMPTY.key) {
-                                        Column(
-                                            Modifier.contentWidth().padding(dims.spacing.xxl),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
-                                        ) {
-                                            Text(
-                                                stringResource(if (uiState.filters.isFiltering) R.string.feature_rules_ui_no_match else R.string.feature_rules_ui_empty),
-                                                style = MaterialTheme.typography.titleMedium,
-                                            )
-                                            if (!uiState.filters.isFiltering) {
-                                                Text(
-                                                    stringResource(R.string.feature_rules_ui_empty_body),
-                                                    style = MaterialTheme.typography.bodyMedium,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                        }
+                                        RulesEmptyState(
+                                            filtering = uiState.filters.isFiltering,
+                                            onClearFilters = { actions.onFiltersChange(uiState.filters.cleared()) },
+                                        )
                                     }
 
                                     // Rows, or cards two to a line on wide windows.

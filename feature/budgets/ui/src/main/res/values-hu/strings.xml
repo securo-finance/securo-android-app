@@ -40,6 +40,8 @@
     <string name="feature_budgets_ui_over">%1$s túllépés</string>
     <string name="feature_budgets_ui_used">%1$s felhasználva</string>
     <string name="feature_budgets_ui_includes_projected">Tartalmazza a függő és várható kiadásokat</string>
+    <string name="feature_budgets_ui_per_day">Napi %1$s alatt maradva tartod a költségvetést</string>
+    <string name="feature_budgets_ui_pace_mark">A jelölés azt mutatja, hol tartana ma az egyenletes tempó</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d keret túllépve</item>
         <item quantity="other">%d keret túllépve</item>
@@ -102,4 +104,7 @@
     <string name="feature_budgets_ui_copy_from">Másolás egy korábbi hónapból</string>
     <string name="feature_budgets_ui_copy_from_title">Másolás innen: %1$s</string>
     <string name="feature_budgets_ui_copy_none">Annak a hónapnak nincs másolható költségvetése</string>
+    <string name="feature_budgets_ui_context_past">Abban a hónapban elköltve: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Abban a hónapban elköltve: %1$s · Előző hónap: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Következő hónap tervezése</string>
 </resources>

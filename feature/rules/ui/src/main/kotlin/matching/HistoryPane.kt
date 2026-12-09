@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui.matching
 
+import com.usesecuro.core.designsystem.theme.MovingItem
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.runtime.ReadOnlyComposable
@@ -25,7 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,7 +61,7 @@ internal fun HistoryPane(
 ) {
     val dims = MaterialTheme.dims
     var expanded by rememberSaveable { mutableStateOf(false) }
-    PullToRefreshBox(
+    SecuroPullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
         onRefresh = onRefresh,
         modifier = modifier.fillMaxSize()
@@ -97,9 +98,9 @@ internal fun HistoryPane(
 
                 else -> {
                     val shown = if (expanded) events else events.take(SHOWN_AT_FIRST)
-                    items(shown, key = { it.id }) { EventRow(it) }
+                    items(shown, key = { it.id }) { MovingItem { EventRow(it) } }
                     if (events.size > SHOWN_AT_FIRST) {
-                        item(key = HistoryPaneItem.MORE.key) {
+                        item(key = HistoryPaneItem.MORE.key) { MovingItem {
                             TextButton(onClick = { expanded = !expanded }) {
                                 Text(
                                     if (expanded) stringResource(R.string.feature_rules_ui_history_less)
@@ -110,7 +111,7 @@ internal fun HistoryPane(
                                     ),
                                 )
                             }
-                        }
+                        } }
                     }
                 }
             }

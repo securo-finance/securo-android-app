@@ -89,6 +89,16 @@ class TransactionsUiTest {
     // --- Presentation ---
 
     @Test
+    fun onlyTheUnreviewedFilterCountsAsTheTriage() {
+        assertTrue(TransactionFilters(unreadOnly = true).isOnlyUnreviewed)
+        // With anything else on, an empty list may just be the other filters hiding rows.
+        assertFalse(TransactionFilters(unreadOnly = true, query = "rent").isOnlyUnreviewed)
+        assertFalse(TransactionFilters(unreadOnly = true, accountId = "bank").isOnlyUnreviewed)
+        assertFalse(TransactionFilters(unreadOnly = true, flaggedOnly = true).isOnlyUnreviewed)
+        assertFalse(TransactionFilters().isOnlyUnreviewed)
+    }
+
+    @Test
     fun transfersShowOnceFromTheFilteredAccountsSide() {
         assertEquals(
             listOf("out"),
@@ -270,7 +280,8 @@ class TransactionsUiTest {
             categories,
             FakeGroupsRepository(),
             FakeDocumentFiles(),
-            UnconfinedTestDispatcher()
+            UnconfinedTestDispatcher(),
+            settings = FakeSettingsRepository(),
         ) { september }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         advanceUntilIdle()
@@ -302,6 +313,7 @@ class TransactionsUiTest {
         id: String? = null,
         account: String? = null,
         duplicateOf: String? = null,
+        pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
     ) =
         TransactionEditorViewModel(
             id,
@@ -319,7 +331,8 @@ class TransactionsUiTest {
             Dispatchers.Main,
             attachmentQueue,
             FakeTransactionAttachmentsRepository(),
-            FakeDocumentFiles()
+            FakeDocumentFiles(),
+            pendingDelete,
         )
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -687,6 +700,8 @@ class TransactionsUiTest {
         assertEquals("food", draft.categoryId)
         assertEquals("wallet", draft.accountId)
         assertTrue(viewModel.uiState.value.isDone)
+        // Saving (unlike deleting) shows Save's check before the form closes.
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -718,6 +733,55 @@ class TransactionsUiTest {
         viewModel.pickSuggestion(viewModel.uiState.value.suggestions.single())
 
         assertEquals("bank", viewModel.uiState.value.form.accountId)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun aDescriptionTypedInFullFillsAccountAndCategoryAndKeepsTheAmount() = runTest {
+        accounts.accounts.value = listOf(account(id = "wallet"), account(id = "bank"))
+        categories.categories.value = listOf(category("food"))
+        repository.transactions.value =
+            listOf(transaction("g", description = "Mercado", accountId = "bank", categoryId = "food"))
+        val viewModel = editor()
+        advanceUntilIdle()
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(amount = "30", description = "mercado"))
+        advanceUntilIdle()
+
+        val form = viewModel.uiState.value.form
+        assertEquals("bank", form.accountId)
+        assertEquals("food", form.categoryId)
+        assertEquals("30", form.amount)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun aLongerDescriptionReplacesWhatTheShorterOneFilledInButNotWhatWasChosenByHand() = runTest {
+        accounts.accounts.value = listOf(account(id = "wallet"), account(id = "bank"))
+        categories.categories.value = listOf(category("car"), category("food"))
+        repository.transactions.value = listOf(
+            transaction("u", description = "Uber", accountId = "bank", categoryId = "car"),
+            transaction("e", description = "Uber Eats", accountId = "wallet", categoryId = "food"),
+        )
+        val viewModel = editor()
+        advanceUntilIdle()
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(description = "Uber"))
+        advanceUntilIdle()
+        assertEquals("car", viewModel.uiState.value.form.categoryId)
+
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(description = "Uber Eats"))
+        advanceUntilIdle()
+        assertEquals("food", viewModel.uiState.value.form.categoryId)
+        assertEquals("wallet", viewModel.uiState.value.form.accountId)
+
+        // No past match any more: the form goes back to empty, as before typing.
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(description = "Uber Eats tip"))
+        advanceUntilIdle()
+        assertEquals(null, viewModel.uiState.value.form.categoryId)
+
+        // A category picked by hand is never touched by typing.
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(categoryId = "food", description = "Uber"))
+        advanceUntilIdle()
+        assertEquals("food", viewModel.uiState.value.form.categoryId)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -1035,6 +1099,51 @@ class TransactionsUiTest {
         deleting.delete(SeriesScope.ALL)
         advanceUntilIdle()
         assertEquals(listOf("i" to SeriesScope.ALL), repository.deleted)
+        assertTrue(deleting.uiState.value.isDone)
+        assertFalse(deleting.uiState.value.isSaved)
+        // A series' dialog was the confirmation: nothing waits for Undo.
+        assertTrue(repository.held.value.isEmpty())
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun deletingOneTransactionHoldsItForUndoInsteadOfDeleting() = runTest {
+        repository.transactions.value = listOf(transaction("t"))
+        val pending = PendingTransactionDelete(repository)
+        val viewModel = editor("t", pendingDelete = pending)
+        advanceUntilIdle()
+
+        viewModel.delete()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.isDone)
+        assertEquals(setOf("t"), repository.held.value)
+        assertTrue(repository.deleted.isEmpty())
+        assertEquals(PendingDelete("t", isTransfer = false), pending.pending.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun undoShowsTheTransactionAgainAndTheSnackbarGoingDeletesIt() = runTest {
+        val pending = PendingTransactionDelete(repository)
+
+        pending.hold("a", isTransfer = false)
+        val a = pending.pending.value!!
+        pending.undo(a)
+        assertTrue(repository.held.value.isEmpty())
+        assertTrue(repository.deleted.isEmpty())
+        // A late timeout of the undone snackbar deletes nothing.
+        pending.commit(a)
+        assertTrue(repository.deleted.isEmpty())
+
+        pending.hold("b", isTransfer = true)
+        // A second delete before the first snackbar went: the first is deleted for real.
+        pending.hold("c", isTransfer = false)
+        assertEquals(listOf("b" to SeriesScope.THIS), repository.deleted)
+        assertEquals(setOf("c"), repository.held.value)
+
+        pending.commit(pending.pending.value!!)
+        assertEquals(listOf("b", "c"), repository.deleted.map { it.first })
+        assertNull(pending.pending.value)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -1153,7 +1262,8 @@ class TransactionsUiTest {
             categories,
             FakeGroupsRepository(),
             FakeDocumentFiles(),
-            UnconfinedTestDispatcher()
+            UnconfinedTestDispatcher(),
+            settings = FakeSettingsRepository(),
         ) { september }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
@@ -1168,5 +1278,82 @@ class TransactionsUiTest {
             listOf("food"),
             state.presentation!!.days.flatMap { day -> day.transactions.map { it.id } })
         assertEquals(LocalDate(2026, 6, 1), repository.refreshedMonths.last())
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun swipingARowHoldsItForUndoAndReviewsOnlyNewRows() = runTest {
+        val pending = PendingTransactionDelete(repository)
+        val viewModel = TransactionsViewModel(
+            repository,
+            accounts,
+            categories,
+            FakeGroupsRepository(),
+            FakeDocumentFiles(),
+            UnconfinedTestDispatcher(testScheduler),
+            pending,
+            FakeSettingsRepository(),
+        ) { september }
+        val fresh = transaction("new", isRead = false)
+        val seen = transaction("seen")
+        val series = transaction("series", installment = InstallmentInfo(number = 1, total = 3, seriesId = "s"))
+
+        viewModel.markReviewed(fresh)
+        viewModel.markReviewed(seen)
+        viewModel.swipeDelete(series)
+        advanceUntilIdle()
+        // Only the unreviewed row is sent; a series keeps its dialog, so a swipe can't delete it.
+        assertEquals(listOf("new"), repository.reviewed)
+        assertTrue(repository.held.value.isEmpty())
+
+        viewModel.swipeDelete(seen)
+        // The same swipe reported twice must not commit the first hold behind its own Undo.
+        viewModel.swipeDelete(seen)
+        advanceUntilIdle()
+        assertEquals(setOf("seen"), repository.held.value)
+        assertTrue(repository.deleted.isEmpty())
+        assertEquals(PendingDelete("seen", isTransfer = false), pending.pending.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun theSwipeHintIsOwedUntilItRunsOrARowIsSwiped() = runTest {
+        val settings = FakeSettingsRepository()
+        val viewModel = TransactionsViewModel(
+            repository,
+            accounts,
+            categories,
+            FakeGroupsRepository(),
+            FakeDocumentFiles(),
+            UnconfinedTestDispatcher(testScheduler),
+            settings = settings,
+        ) { september }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.swipeHintOwed.collect {} }
+        advanceUntilIdle()
+        assertTrue(viewModel.swipeHintOwed.value)
+
+        viewModel.swipeHintShown()
+        advanceUntilIdle()
+        assertFalse(viewModel.swipeHintOwed.value)
+        assertTrue(settings.preferences.value.swipeHintShown)
+
+        // A swipe made before the hint ever ran counts as knowing the gesture.
+        settings.preferences.value = settings.preferences.value.copy(swipeHintShown = false)
+        advanceUntilIdle()
+        viewModel.swipeDelete(transaction("by-hand"))
+        advanceUntilIdle()
+        assertFalse(viewModel.swipeHintOwed.value)
+    }
+
+    @Test
+    fun theHintGoesOnTheFirstRowASwipeCanDelete() {
+        val shared = transaction("shared").copy(isShared = true)
+        val series = transaction("series", installment = InstallmentInfo(number = 1, total = 3, seriesId = "s"))
+        val plain = transaction("plain")
+        val days = listOf(listOf(shared, series), listOf(plain))
+
+        assertEquals("plain", swipeHintRowId(days, owed = true))
+        assertNull(swipeHintRowId(days, owed = false))
+        assertNull(swipeHintRowId(listOf(listOf(shared)), owed = true))
     }
 }

@@ -49,6 +49,21 @@ data class UserPreferences(
     val budgetNotifications: Boolean = false,
     /** Which budget alerts were already posted this month. The user's own: cleared on sign-out. */
     val budgetAlertsSent: BudgetAlertsSent = BudgetAlertsSent(),
+    /**
+     * The transaction list already showed, once, that its rows can be swiped (a row peeks open and
+     * springs back), or the person swiped a row on their own. A device tip: kept across sign-outs.
+     */
+    val swipeHintShown: Boolean = false,
+    /**
+     * The agent's proposals applied from this phone (their keys, latest last), so their cards show as
+     * done when the conversation opens again. The user's own: cleared on sign-out.
+     */
+    val appliedAgentProposals: List<String> = emptyList(),
+    /**
+     * Home's optional cards turned off in "Personalize Home", by their stable keys. The order stays
+     * the app's; only whether each shows is the person's. A device layout choice: kept across sign-outs.
+     */
+    val hiddenHomeCards: Set<String> = emptySet(),
 )
 
 /**

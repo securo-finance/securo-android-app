@@ -1,5 +1,6 @@
 package com.usesecuro.feature.payees.ui.navigation
 
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.payees.navigation.PayeeDetailKey
@@ -22,7 +23,10 @@ internal fun EntryProviderScope<NavKey>.payeesEntry(
     entry<PayeesKey> {
         PayeesRoute(onNavigate = navigate, onBack = back)
     }
-    entry<PayeeDetailKey> { key ->
+    // A payee's detail grows out of its row in the list or the search; from anywhere else it slides in.
+    entry<PayeeDetailKey>(
+        metadata = { key -> ContainerTransform.target(ContainerTransform.payee(key.payeeId)) },
+    ) { key ->
         PayeeDetailRoute(payeeId = key.payeeId, onEdit = { navigate(PayeeEditorKey(key.payeeId)) }, onBack = back)
     }
     entry<PayeeEditorKey> { key ->

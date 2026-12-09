@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Рахунки</string>
     <string name="feature_accounts_ui_add">Додати рахунок</string>
+    <string name="feature_accounts_ui_connect_bank">Підключити банк</string>
     <string name="feature_accounts_ui_manual_accounts">Ручні рахунки</string>
     <string name="feature_accounts_ui_connected_accounts">Підключені рахунки</string>
     <string name="feature_accounts_ui_show_closed">Показати закриті рахунки (%1$d)</string>
@@ -138,4 +139,9 @@
     <string name="feature_accounts_ui_loan_balance_matches">Залишок у застосунку вже збігається. Нічого не записано.</string>
     <string name="feature_accounts_ui_latest_transactions">Останні операції</string>
     <string name="feature_accounts_ui_latest_transactions_empty">На цьому пристрої немає збережених операцій за цим рахунком.</string>
+    <string name="feature_accounts_ui_synced_ago">Синхронізовано %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Ще не синхронізовано</string>
+    <string name="feature_accounts_ui_reconnect">Перепідключити</string>
+    <string name="feature_accounts_ui_reconnect_needed">Перепідключіть, щоб синхронізація тривала</string>
+    <string name="feature_accounts_ui_utilization">Використання</string>
 </resources>

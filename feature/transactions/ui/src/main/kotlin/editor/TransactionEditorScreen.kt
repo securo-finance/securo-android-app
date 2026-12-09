@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
+import androidx.compose.animation.Crossfade
 import com.usesecuro.core.designsystem.theme.CappedFontScale
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
@@ -32,16 +33,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import android.widget.Toast
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.usesecuro.core.ui.form.holdSaveConfirmation
+import com.usesecuro.core.ui.snackbar.LocalAppMessages
+import com.usesecuro.core.ui.snackbar.SnackbarTone
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.LoadingDialog
 import com.usesecuro.core.designsystem.component.ShimmerForm
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import com.usesecuro.feature.rules.navigation.RuleFromTransaction
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.repositoryapi.SeriesScope
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.ui.R
@@ -61,15 +67,17 @@ internal fun TransactionEditorRoute(
     onOpenRuleEditor: (ruleId: String?, source: RuleFromTransaction) -> Unit = { _, _ -> },
     onOpenLoanPayment: (transactionId: String) -> Unit = {},
     onOpenReimbursements: (transactionId: String, asReimbursement: Boolean) -> Unit = { _, _ -> },
+    kind: TransactionEditorKind? = null,
     viewModel: TransactionEditorViewModel = hiltViewModel<TransactionEditorViewModel, TransactionEditorViewModel.Factory>(
         key = transactionId ?: duplicateOf?.let { "duplicate/$it" }
-        ?: "new/${date.orEmpty()}/${accountId.orEmpty()}",
+        ?: "new/${date.orEmpty()}/${accountId.orEmpty()}/${kind?.name.orEmpty()}",
         creationCallback = { factory ->
             factory.create(
                 transactionId,
                 date,
                 accountId,
                 duplicateOf,
+                kind,
             )
         },
     ),
@@ -94,18 +102,25 @@ internal fun TransactionEditorRoute(
         }
     }
     val currentOnDone by rememberUpdatedState(onDone)
-    val context = LocalContext.current
+    val appMessages = LocalAppMessages.current
+    val haptics = LocalHapticFeedback.current
     val duplicatedText = stringResource(R.string.feature_transactions_ui_duplicated)
     LaunchedEffect(uiState.isDone) {
         if (!uiState.isDone) return@LaunchedEffect
-        // A toast, not a snackbar: it stays on screen over the transaction this form returns to.
-        if (duplicateOf != null) Toast.makeText(context, duplicatedText, Toast.LENGTH_SHORT).show()
+        // The end of the most frequent task: a confirm haptic and Save turning into a check, held
+        // for a moment so the thumb that pressed it sees it landed, then back to the list.
+        if (uiState.isSaved) {
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+            holdSaveConfirmation()
+        }
+        // The app's message, not this screen's: it stays on screen over the one this form returns to.
+        if (duplicateOf != null) appMessages?.show(duplicatedText, SnackbarTone.Success)
         currentOnDone()
     }
     val recurringCreatedText = stringResource(R.string.feature_transactions_ui_recurring_created)
     LaunchedEffect(uiState.recurringCreated) {
         if (uiState.recurringCreated) {
-            Toast.makeText(context, recurringCreatedText, Toast.LENGTH_SHORT).show()
+            appMessages?.show(recurringCreatedText, SnackbarTone.Success)
             viewModel.dismissRecurringCreated()
         }
     }
@@ -123,14 +138,14 @@ internal fun TransactionEditorRoute(
     receiptState.errorRes?.let { res ->
         val text = stringResource(res)
         LaunchedEffect(res) {
-            Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
+            appMessages?.show(text, SnackbarTone.Error)
             receiptViewModel.clearMessage()
         }
     }
     receiptState.doneRes?.let { res ->
         val text = stringResource(res)
         LaunchedEffect(res) {
-            Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
+            appMessages?.show(text, SnackbarTone.Success)
             receiptViewModel.clearMessage()
         }
     }
@@ -204,7 +219,12 @@ internal fun TransactionEditorRoute(
         )
     }
     if (receiptState.reading) {
-        LoadingDialog(text = stringResource(R.string.feature_transactions_ui_receipt_reading))
+        LoadingDialog(
+            text = stringResource(R.string.feature_transactions_ui_receipt_reading),
+            cancelText = stringResource(R.string.feature_transactions_ui_cancel),
+            onCancel = receiptViewModel::cancelReading,
+            slowText = stringResource(R.string.feature_transactions_ui_receipt_reading_slow),
+        )
     }
     if (receiptState.result != null) {
         ReceiptResultSheet(
@@ -249,9 +269,9 @@ internal fun TransactionEditorScreen(
     /** The collections the saved transaction's account is in (Securo 0.24 shows them above the description). */
     accountCollections: List<CollectionTag> = emptyList(),
 ) {
-    // A series asks which installments to change first; a delete always asks to confirm.
+    // A series asks which installments to change first. One transaction is deleted at once: the
+    // snackbar that follows offers Undo, which a confirmation can't after a slip.
     var askScopeFor by rememberSaveable { mutableStateOf<PendingAction?>(null) }
-    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmDuplicate by rememberSaveable { mutableStateOf(false) }
     var makingRecurring by rememberSaveable { mutableStateOf(false) }
     val save =
@@ -301,7 +321,9 @@ internal fun TransactionEditorScreen(
             )
         },
     ) { padding ->
-        if (uiState.isLoading) {
+        // The placeholder dissolves into the form instead of being swapped for it in one frame.
+        Crossfade(targetState = uiState.isLoading, animationSpec = EffectsMotion.fade, label = "editorLoaded") { loading ->
+        if (loading) {
             ShimmerForm(Modifier.fillMaxSize().padding(padding))
         } else {
             Box(
@@ -314,7 +336,7 @@ internal fun TransactionEditorScreen(
                     onFormChange = onFormChange,
                     onDelete = {
                         if (uiState.isSeries) askScopeFor =
-                            PendingAction.DELETE else confirmDelete = true
+                            PendingAction.DELETE else onDelete(SeriesScope.THIS)
                     },
                     onDiscard = onDiscard,
                     save = save,
@@ -331,6 +353,7 @@ internal fun TransactionEditorScreen(
                     accountCollections = accountCollections,
                 )
             }
+        }
         }
     }
 
@@ -363,22 +386,6 @@ internal fun TransactionEditorScreen(
                 onMakeRecurring(frequency, endDate)
             },
             onDismiss = { makingRecurring = false },
-        )
-    }
-    if (confirmDelete) {
-        SecuroAlertDialog(
-            title = stringResource(R.string.feature_transactions_ui_delete_title),
-            confirmText = stringResource(R.string.feature_transactions_ui_delete),
-            onConfirm = {
-                confirmDelete = false
-                onDelete(SeriesScope.THIS)
-            },
-            onDismiss = { confirmDelete = false },
-            text = stringResource(
-                if (uiState.isTransfer) R.string.feature_transactions_ui_delete_transfer_body else R.string.feature_transactions_ui_delete_body,
-            ),
-            dismissText = stringResource(R.string.feature_transactions_ui_cancel),
-            destructive = true,
         )
     }
 }

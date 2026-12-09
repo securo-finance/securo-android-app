@@ -12,6 +12,8 @@ import androidx.compose.material.icons.rounded.Tune
 import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -33,11 +35,12 @@ import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -55,6 +58,8 @@ import kotlinx.datetime.toJavaLocalDate
 import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.MovingItem
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.calendar.MonthBar
 import com.usesecuro.core.ui.calendar.MonthCalendar
 import com.usesecuro.core.ui.category.CategoryAvatar
@@ -97,7 +102,7 @@ internal fun CalendarPane(
     val dims = MaterialTheme.dims
     // Room for the Add / Ask buttons and the floating bar.
     val bottom = dims.layout.calendarClearance + dims.layout.floatingNavBarClearance
-    PullToRefreshBox(
+    SecuroPullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
         onRefresh = actions.onRefresh,
         modifier = modifier.fillMaxSize()
@@ -205,11 +210,15 @@ private fun LazyListScope.dayListItems(
         if (wide) item(key = CalendarItem.LIST_LOADING.key) { ShimmerList(rows = CALENDAR_LIST_ROWS) }
         return
     }
+    // Tapping a day swaps the rows below the calendar: the rows that stay glide, new ones fade in
+    // (ListMotion), so the eye keeps its place instead of the whole list redrawing in one frame.
     item(key = CalendarItem.LIST_HEADER.key) {
-        ListHeader(
-            uiState.filters.day,
-            presentation.items.size
-        ) { day -> actions.onSelectDay(day) }
+        MovingItem {
+            ListHeader(
+                uiState.filters.day,
+                presentation.items.size
+            ) { day -> actions.onSelectDay(day) }
+        }
     }
     if (presentation.items.isEmpty()) {
         item(key = CalendarItem.EMPTY.key) {
@@ -218,7 +227,7 @@ private fun LazyListScope.dayListItems(
                 stringResource(R.string.feature_dashboard_ui_calendar_empty),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.contentWidth().padding(
+                modifier = listItemMotion().contentWidth().padding(
                     horizontal = dims.spacing.l,
                     vertical = dims.spacing.xl
                 ),
@@ -235,7 +244,8 @@ private fun LazyListScope.dayListItems(
             SectionHeader(
                 title,
                 rows.size,
-                income = header == CalendarItem.INCOME_HEADER
+                income = header == CalendarItem.INCOME_HEADER,
+                modifier = listItemMotion(),
             )
         }
         items(rows, key = { it.id }) { transaction ->
@@ -253,6 +263,9 @@ private fun LazyListScope.dayListItems(
                 color = category?.color,
                 selected = transaction.id in selected,
                 onLongClick = toggle?.let { { it(transaction) } },
+                // The transaction's form grows out of its row (not while selecting).
+                modifier = listItemMotion()
+                    .then(containerTransformSource(ContainerTransform.transaction(transaction.id), enabled = selected.isEmpty())),
             )
         }
     }
@@ -263,7 +276,7 @@ private fun LazyListScope.dayListItems(
                 stringResource(R.string.feature_dashboard_ui_calendar_transfers_hidden),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.contentWidth()
+                modifier = listItemMotion().contentWidth()
                     .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
             )
         }
@@ -378,25 +391,21 @@ private fun FlowSheet(
         SheetBody {
             SheetChipGroup(stringResource(R.string.feature_dashboard_ui_calendar_type)) {
                 // "All types" clears the type: selecting the chosen one again turns it off.
-                FilterChip(
+                SecuroFilterChip(
                     selected = selected == null,
                     onClick = { selected?.let(onFlow) },
-                    label = { Text(stringResource(R.string.feature_dashboard_ui_calendar_all_types)) },
+                    label = stringResource(R.string.feature_dashboard_ui_calendar_all_types),
                 )
                 CalendarFlow.entries.forEach { flow ->
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = selected == flow,
                         onClick = { if (selected != flow) onFlow(flow) },
-                        label = {
-                            Text(
-                                stringResource(
-                                    when (flow) {
-                                        CalendarFlow.INCOME -> R.string.feature_dashboard_ui_income
-                                        CalendarFlow.EXPENSES -> R.string.feature_dashboard_ui_expenses
-                                    },
-                                ),
-                            )
-                        },
+                        label = stringResource(
+                            when (flow) {
+                                CalendarFlow.INCOME -> R.string.feature_dashboard_ui_income
+                                CalendarFlow.EXPENSES -> R.string.feature_dashboard_ui_expenses
+                            },
+                        ),
                     )
                 }
             }

@@ -14,17 +14,31 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 
 /**
+ * How a full-height sheet closes itself, for its [SheetTitle]'s Close button; `null` in a sheet that
+ * opens part way (its scrim stays visible to tap) and outside sheets.
+ */
+internal val LocalSheetClose = staticCompositionLocalOf<(() -> Unit)?> { null }
+
+/**
  * The app's bottom sheet, used instead of Material's `ModalBottomSheet`.
  *
- * - [expandedOnly]: opens at full height and has no half-open stop. Use it for sheets with a list:
+ * - [expandedOnly]: opens at full height and has no half-open stop; its [SheetTitle] shows a Close
+ *   button. Use it for sheets with a list:
  *   with Material 3 1.5 alpha's default state, a sheet dragged from half to full height stops
  *   taking taps, so its rows can't be selected.
  * - [gesturesEnabled] = `false` keeps the sheet still while its content is dragged (a color picker).
@@ -43,6 +57,20 @@ fun SecuroBottomSheet(
     } else {
         rememberBottomSheetState(initialValue = SheetValue.Hidden)
     }
+    // A full-height sheet looks like a page and its handle sits under the status bar, where a drag
+    // down can open the notification shade instead: its title gets a Close button. It slides the
+    // sheet away like a drag does, then reports the dismissal.
+    val scope = rememberCoroutineScope()
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val close: (() -> Unit)? = if (expandedOnly) {
+        {
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                if (!sheetState.isVisible) currentOnDismiss()
+            }
+        }
+    } else {
+        null
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         // The sheet stops below the status bar, and its content keeps only the bottom inset.
@@ -57,9 +85,24 @@ fun SecuroBottomSheet(
         // A window of its own: cap the text like the main window (MainActivity's CappedFontScale).
         content = {
             val column = this
-            CappedFontScale { column.content() }
+            CompositionLocalProvider(LocalSheetClose provides close) {
+                CappedFontScale { column.content() }
+            }
         },
     )
+}
+
+/** A full-height sheet's title, with its Close button. */
+@PreviewLightDark
+@Composable
+private fun SheetTitleClosePreview() {
+    SecuroTheme {
+        Surface {
+            CompositionLocalProvider(LocalSheetClose provides {}) {
+                SheetTitle("Category", supportingText = "Spending categories")
+            }
+        }
+    }
 }
 
 @PreviewLightDark

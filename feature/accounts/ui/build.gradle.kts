@@ -21,8 +21,17 @@ dependencies {
     // An account's detail lists its latest transactions (saved on the device); a tap opens one.
     implementation(projects.feature.transactions.repositoryApi)
     implementation(projects.feature.transactions.navigation)
+    // With no accounts yet, "Connect a bank" opens the bank connection next to "Add account",
+    // offered only when the server has a bank provider to connect with.
+    implementation(projects.feature.connections.navigation)
+    implementation(projects.feature.connections.repositoryApi)
+    // A bank-connected account shows its bank's logo, like the web. Bank providers send SVG.
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.coil.svg)
 
     testImplementation(projects.feature.auth.testing)
+    testImplementation(projects.feature.connections.testing)
     testImplementation(projects.feature.dashboard.testing)
     testImplementation(projects.feature.categories.testing)
 

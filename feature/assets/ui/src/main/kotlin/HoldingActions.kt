@@ -2,8 +2,6 @@ package com.usesecuro.feature.assets.ui
 
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Delete
@@ -15,13 +13,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.sheet.SheetAction
 import com.usesecuro.core.ui.sheet.SheetTitle
 import com.usesecuro.feature.assets.repositoryapi.Asset
@@ -58,7 +56,7 @@ internal fun HoldingActionsSheet(
     when (step) {
         Step.MENU -> SecuroBottomSheet(onDismiss = onDone) {
             SheetTitle(asset.displayName)
-            Column(Modifier.padding(bottom = dims.spacing.l)) {
+            SheetItems {
                 // A synced holding other than a market one is the provider's to change.
                 if (!asset.isSynced || asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
                     SheetAction(Icons.Rounded.Edit, stringResource(R.string.feature_assets_ui_edit), onClick = {

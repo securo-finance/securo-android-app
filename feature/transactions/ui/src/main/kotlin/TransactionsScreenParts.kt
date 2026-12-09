@@ -1,25 +1,42 @@
 package com.usesecuro.feature.transactions.ui
 
+import androidx.compose.ui.res.painterResource
+import androidx.annotation.DrawableRes
+import com.usesecuro.core.ui.state.EmptyStateIcon
 import androidx.compose.ui.layout.layout
 import com.usesecuro.core.ui.category.TransferAvatar
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
 import com.usesecuro.core.ui.sheet.SheetChipGroup
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import com.usesecuro.core.ui.sheet.SheetAction
 import com.usesecuro.core.ui.sheet.SheetBody
 import com.usesecuro.core.ui.sheet.SheetChoice
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.DoneAll
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.core.ui.category.CategoryListScreen
 import com.usesecuro.core.designsystem.component.ListItemContainer
-import com.usesecuro.core.designsystem.component.filterRowArrangement
+import com.usesecuro.core.designsystem.component.isWideWindow
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollState
 import com.usesecuro.core.ui.format.forwardArrow
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.stacksRowAmounts
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
 import androidx.compose.foundation.background
@@ -37,8 +54,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.Sell
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -64,6 +83,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.Money
@@ -123,12 +143,13 @@ internal fun FilterBar(
     val allAccounts = stringResource(R.string.feature_transactions_ui_filter_account)
     val allCategories = stringResource(R.string.feature_transactions_ui_filter_category)
     val uncategorized = stringResource(R.string.feature_transactions_ui_uncategorized)
-    FlowRow(
-        // Close under the month strip: no top padding, and drawn up into the chips' own touch
-        // margin (Material pads a 32 dp chip to 48 dp), so the touch targets keep their size.
-        // The full width: on wide windows the chips center on the screen, like the month strip
-        // above and the tiles below, not in a narrower column hugging the start.
-        modifier = Modifier.fillMaxWidth()
+    // One line that scrolls sideways when the chips don't fit, never a second row: the list keeps
+    // its height and the chips stay in one place. On wide windows the row centers on the screen,
+    // like the month strip above and the tiles below.
+    Box(
+        // Close under the month strip: drawn up into the chips' own touch margin (Material pads a
+        // 32 dp chip to 48 dp), so the touch targets keep their size.
+        Modifier.fillMaxWidth()
             .layout { measurable, constraints ->
                 val lift = (dims.spacing.s).roundToPx()
                 val placeable = measurable.measure(constraints)
@@ -136,17 +157,23 @@ internal fun FilterBar(
                     placeable.place(0, -lift)
                 }
             }
-            .padding(start = dims.spacing.l, end = dims.spacing.l, bottom = dims.spacing.xs),
-
-        horizontalArrangement = filterRowArrangement(dims.spacing.s),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.xs),
+            .padding(bottom = dims.spacing.xs),
+        contentAlignment = if (isWideWindow()) Alignment.Center else Alignment.CenterStart,
     ) {
-        // First: the rest (status and type) behind one filter chip, so the row keeps three chips.
+    Row(
+        Modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = dims.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // First: the rest (status and type) behind one filter chip, so the row stays short.
         var moreOpen by rememberSaveable { mutableStateOf(false) }
         val moreLabel = stringResource(R.string.feature_transactions_ui_filters)
         FilterChip(
+            // "Unreviewed" has its own chip in the row, so it doesn't light this one too.
             selected = filters.type != TypeFilter.ALL || filters.pendingOnly || filters.hideIgnored || filters.flaggedOnly || filters.unpaidOnly ||
-                filters.unreadOnly || filters.reimbursement != null,
+                filters.reimbursement != null,
             onClick = { moreOpen = true },
             label = {
                 Icon(
@@ -167,6 +194,14 @@ internal fun FilterBar(
                 onDismiss = { moreOpen = false },
             )
         }
+        // The daily triage (what came in from sync or import and wasn't looked at yet) one tap away,
+        // not two levels down in the sheet. It lives only here: the same switch in two places reads
+        // as two different filters. The sheet keeps "Mark all reviewed" while it is on.
+        FilterChip(
+            selected = filters.unreadOnly,
+            onClick = { onFiltersChange(filters.copy(unreadOnly = !filters.unreadOnly)) },
+            label = { Text(stringResource(R.string.feature_transactions_ui_filter_unreviewed), maxLines = 1) },
+        )
         MenuChip(
             label = uiState.accounts.firstOrNull { it.id == filters.accountId }?.name
                 ?: allAccounts,
@@ -187,7 +222,7 @@ internal fun FilterBar(
             selected = filters.categoryId != null,
             onClick = { open = true },
             label = { Text(selectedName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) },
+            trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
         )
         if (open) {
             CategoryListScreen(
@@ -211,10 +246,11 @@ internal fun FilterBar(
             )
         }
     }
+    }
 }
 
 /**
- * The filter chip's sheet: Status (pending, hide ignored) and Type, each as chips that apply at
+ * The filter chip's sheet: Status (pending, hide ignored, flagged, unpaid) and Type, each as chips that apply at
  * once; while any filter is on, "Clear filters" (every filter, the account and category too) sits
  * at the end of the title's line.
  */
@@ -244,49 +280,44 @@ private fun MoreFiltersSheet(
         )
         SheetBody {
             SheetChipGroup(stringResource(R.string.feature_transactions_ui_filter_status_title)) {
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.pendingOnly,
                     onClick = { onFiltersChange(filters.copy(pendingOnly = !filters.pendingOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_filter_pending)) },
+                    label = stringResource(R.string.feature_transactions_ui_filter_pending),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.hideIgnored,
                     onClick = { onFiltersChange(filters.copy(hideIgnored = !filters.hideIgnored)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_filter_hide_ignored)) },
+                    label = stringResource(R.string.feature_transactions_ui_filter_hide_ignored),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.flaggedOnly,
                     onClick = { onFiltersChange(filters.copy(flaggedOnly = !filters.flaggedOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_flagged)) },
+                    label = stringResource(R.string.feature_transactions_ui_flagged),
                 )
-                FilterChip(
+                SecuroFilterChip(
                     selected = filters.unpaidOnly,
                     onClick = { onFiltersChange(filters.copy(unpaidOnly = !filters.unpaidOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_badge_unpaid)) },
-                )
-                FilterChip(
-                    selected = filters.unreadOnly,
-                    onClick = { onFiltersChange(filters.copy(unreadOnly = !filters.unreadOnly)) },
-                    label = { Text(stringResource(R.string.feature_transactions_ui_filter_unreviewed)) },
+                    label = stringResource(R.string.feature_transactions_ui_badge_unpaid),
                 )
             }
             SheetChipGroup(stringResource(R.string.feature_transactions_ui_filter_type_title)) {
                 TypeFilter.entries.forEach { type ->
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = filters.type == type,
                         onClick = { onFiltersChange(filters.copy(type = type)) },
-                        label = { Text(stringResource(type.labelRes)) },
+                        label = stringResource(type.labelRes),
                     )
                 }
             }
             if (showReimbursements) {
                 SheetChipGroup(stringResource(R.string.feature_transactions_ui_reimbursement_filter)) {
                     ReimbursementFilter.entries.forEach { option ->
-                        FilterChip(
+                        SecuroFilterChip(
                             selected = filters.reimbursement == option,
                             // One at a time; tapping the chosen one again shows every row.
                             onClick = { onFiltersChange(filters.copy(reimbursement = option.takeIf { filters.reimbursement != it })) },
-                            label = { Text(stringResource(option.labelRes)) },
+                            label = stringResource(option.labelRes),
                         )
                     }
                 }
@@ -320,7 +351,7 @@ internal fun MenuChip(
         selected = selectedId != null,
         onClick = { open = true },
         label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) },
+        trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
     )
     if (open) {
         FilterSheet(
@@ -397,14 +428,20 @@ internal fun TransactionRow(
     transaction: Transaction,
     onClick: () -> Unit,
     onDiscard: () -> Unit,
+    modifier: Modifier = Modifier,
     showDate: Boolean = false,
     selecting: Boolean = false,
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
+    /** When set, a trailing button gives the row a category in place (a list of uncategorized rows). */
+    onSetCategory: (() -> Unit)? = null,
+    /** A card in a two-column grid (wide windows), with no divider; see [ListItemContainer]. */
+    asCard: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val transfer = transaction.transfer
-    ListItemContainer(asCard = false) {
+    val stacked = stacksRowAmounts()
+    ListItemContainer(asCard = asCard, modifier = modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -415,7 +452,8 @@ internal fun TransactionRow(
                     onLongClickLabel = onLongClick?.let { stringResource(R.string.feature_transactions_ui_select) },
                 )
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.sPlus),
-            verticalAlignment = Alignment.CenterVertically,
+            // A tall stacked row keeps its avatar by the description, where the eye starts reading.
+            verticalAlignment = if (stacked) Alignment.Top else Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
         ) {
             if (selecting && !transaction.isShared) {
@@ -442,39 +480,51 @@ internal fun TransactionRow(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                val subtitle = if (showDate) "${shortDate(transaction.listDate)} · ${subtitle(transaction)}" else subtitle(transaction)
                 Text(
-                    text = if (showDate) "${shortDate(transaction.listDate)} · ${
-                        subtitle(
-                            transaction
-                        )
-                    }" else subtitle(transaction),
+                    text = subtitle,
+                    // A transfer's "Checking → Savings" is heard "Checking to Savings", not "right arrow".
+                    modifier = Modifier.readAs(spokenArrows(subtitle)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    // Two lines, so the account isn't lost when the category name is long or text is large.
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                // With large text the amount goes under the description, so neither is squeezed.
+                if (stacked) RowAmount(transaction, Alignment.Start)
                 Badges(transaction)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    amountLabel(transaction),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = amountColor(transaction),
-                )
-                transaction.amountInPrimaryCurrency?.let { primary ->
-                    PrimaryAmount(
-                        primary,
-                        transaction.isFxEstimate
-                    )
+            if (!stacked) RowAmount(transaction, Alignment.End)
+            onSetCategory?.let { onSet ->
+                IconButton(onClick = onSet) {
+                    Icon(Icons.Rounded.Sell, contentDescription = stringResource(R.string.feature_transactions_ui_set_category))
                 }
-                ReimbursementNote(transaction)
             }
         }
         SyncNote(transaction, onDiscard)
-        HorizontalDivider(
-            Modifier.padding(start = dims.layout.dividerInset),
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        if (!asCard) {
+            HorizontalDivider(
+                Modifier.padding(start = dims.layout.dividerInset),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+            )
+        }
+    }
+}
+
+/** The row's amount, its primary-currency amount and reimbursement note, lined up to [alignment]. */
+@Composable
+private fun RowAmount(transaction: Transaction, alignment: Alignment.Horizontal) {
+    Column(horizontalAlignment = alignment) {
+        Text(
+            amountLabel(transaction),
+            style = MaterialTheme.typography.titleSmall,
+            color = amountColor(transaction),
         )
+        transaction.amountInPrimaryCurrency?.let { primary ->
+            PrimaryAmount(primary, transaction.isFxEstimate)
+        }
+        ReimbursementNote(transaction)
     }
 }
 
@@ -535,7 +585,9 @@ internal fun subtitle(transaction: Transaction): String {
         }
 
         transaction.categoryName != null -> "${transaction.categoryName} · $account$card"
-        else -> "$account$card"
+        // Said in words, not only by the "?" avatar: TalkBack can't read the icon, and the word is
+        // the same filter chip people tap to find these rows.
+        else -> "${stringResource(R.string.feature_transactions_ui_uncategorized)} · $account$card"
     }
 }
 
@@ -618,22 +670,65 @@ internal fun SyncNote(transaction: Transaction, onDiscard: () -> Unit, inset: Bo
 }
 
 @Composable
-internal fun MessageState(title: Int, body: Int, action: Int? = null, onAction: () -> Unit = {}) {
+internal fun MessageState(
+    title: Int,
+    body: Int,
+    action: Int? = null,
+    onAction: () -> Unit = {},
+    successIcon: ImageVector? = null,
+    /** The section's own glyph, only while the month has nothing yet (see `EmptyState`). */
+    @DrawableRes sectionIcon: Int? = null,
+) {
     val dims = MaterialTheme.dims
     Column(
         Modifier.contentWidth().padding(horizontal = dims.spacing.l, vertical = dims.spacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
-        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+        successIcon?.let { SuccessMark(it) }
+        sectionIcon?.let { EmptyStateIcon(painterResource(it)) }
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        // Centered like the title, so a two-line body doesn't hang to one side.
         Text(
             stringResource(body),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
         action?.let { OutlinedButton(onClick = onAction) { Text(stringResource(it)) } }
     }
 }
+
+/**
+ * The end of a task (the last unreviewed transaction looked at): a check that settles in with a
+ * small bounce, in the income green the web uses for "All caught up!". Only for real end points,
+ * never for a plain empty list, so it keeps meaning something.
+ */
+@Composable
+private fun SuccessMark(icon: ImageVector) {
+    val dims = MaterialTheme.dims
+    val color = SecuroTheme.extendedColors.income
+    val scale = remember { Animatable(SUCCESS_START_SCALE) }
+    LaunchedEffect(Unit) {
+        scale.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow))
+    }
+    Box(
+        Modifier
+            .padding(bottom = dims.spacing.s)
+            .size(dims.avatar.huge)
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+            }
+            .background(color.copy(alpha = SUCCESS_TINT_ALPHA), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(dims.icon.large))
+    }
+}
+
+private const val SUCCESS_TINT_ALPHA = 0.18f
+private const val SUCCESS_START_SCALE = 0.6f
 
 /** `+R$ 10,00` for income, `−R$ 10,00` for expenses, no sign for transfers; masked in privacy mode. */
 @Composable
@@ -662,6 +757,7 @@ enum class TransactionsScreenKeys(val key: String) {
     OFFLINE("offline"),
     EMPTY("empty"),
     NO_MATCH("no-match"),
+    CAUGHT_UP("caught-up"),
 }
 
 internal val TypeFilter.labelRes: Int

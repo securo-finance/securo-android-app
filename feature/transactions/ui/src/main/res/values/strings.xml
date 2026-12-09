@@ -37,6 +37,9 @@
 
     <string name="feature_transactions_ui_empty_title">No transactions this month</string>
     <string name="feature_transactions_ui_empty_body">Add one with the button below, or pull down to refresh.</string>
+    <string name="feature_transactions_ui_empty_body_import">Bring in the whole month at once from a bank statement, or add transactions one by one.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Transactions recorded this month will show up here.</string>
+    <string name="feature_transactions_ui_empty_import">Import a statement</string>
     <string name="feature_transactions_ui_no_match_title">No transactions match</string>
     <string name="feature_transactions_ui_no_match_body">Try another search or clear the filters.</string>
     <string name="feature_transactions_ui_not_cached_title">This month is not on this device yet</string>
@@ -94,9 +97,6 @@
     <string name="feature_transactions_ui_exclude">Exclude from reports</string>
     <string name="feature_transactions_ui_exclude_body">Counts in balances but not in income and expense reports.</string>
     <string name="feature_transactions_ui_delete">Delete</string>
-    <string name="feature_transactions_ui_delete_title">Delete transaction?</string>
-    <string name="feature_transactions_ui_delete_body">This transaction and its attachments will be deleted.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Both sides of this transfer will be deleted.</string>
     <string name="feature_transactions_ui_notice_shared">Shared by another member of a group: it can only be viewed.</string>
     <string name="feature_transactions_ui_notice_synced">Bank-synced transaction: only category, notes and flags can be changed.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Bank-synced transaction: the amount, date and account come from your bank. You can rename it; the bank\'s text is kept.</string>
@@ -204,7 +204,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s wasn\'t attached: Securo didn\'t accept it.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s wasn\'t attached: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s wasn\'t attached: the copy kept on this device could no longer be read.</string>
-    <string name="feature_transactions_ui_attachments_loading">Loading attachments…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Attachments couldn\'t be loaded.</string>
     <string name="feature_transactions_ui_attachments_retry">Try again</string>
     <string name="feature_transactions_ui_attachments_add_first">Tap to add files</string>
@@ -300,7 +299,7 @@
         <item quantity="other">Split %1$d transactions</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Each transaction is shared with these members. For exact amounts, split them one by one in their form.</string>
-    <string name="feature_transactions_ui_bulk_group_none">You have no group to split with yet. Make one in Setup › Groups.</string>
+    <string name="feature_transactions_ui_bulk_group_none">You have no group to split with yet. Make one in Wealth › Groups.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Transfers, fees, installment series and transactions already split stay as they are.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transaction split with the group</item>
@@ -370,7 +369,9 @@
     <string name="feature_transactions_ui_paid">Paid</string>
     <string name="feature_transactions_ui_paid_body">The money has moved. Turn off for a bill you haven\'t paid yet.</string>
     <string name="feature_transactions_ui_badge_unpaid">Unpaid</string>
-    <string name="feature_transactions_ui_extra_options">Extra options</string>
+    <string name="feature_transactions_ui_more_details">More details</string>
+    <string name="feature_transactions_ui_save_check">Check: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Currency, fee, notes and more</string>
     <string name="feature_transactions_ui_badge_new">New</string>
     <string name="feature_transactions_ui_filter_unreviewed">Unreviewed</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Mark all reviewed</string>
@@ -385,6 +386,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Enter how much each person paid, within the amount received.</string>
     <string name="feature_transactions_ui_receipt_read">Read receipt</string>
     <string name="feature_transactions_ui_receipt_reading">Reading the receipt…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Still reading. This can take a minute.</string>
     <string name="feature_transactions_ui_receipt_title">Receipt</string>
     <string name="feature_transactions_ui_receipt_matches">Matches</string>
     <string name="feature_transactions_ui_receipt_attach">Attach</string>
@@ -456,4 +458,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Has reimbursements</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Is a reimbursement</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Not linked</string>
+    <string name="feature_transactions_ui_caught_up_title">All caught up!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nothing left to review</string>
+    <string name="feature_transactions_ui_show_all">Show all</string>
+    <string name="feature_transactions_ui_deleted_undo">Transaction deleted</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Transfer deleted</string>
+    <string name="feature_transactions_ui_undo">Undo</string>
+    <string name="feature_transactions_ui_mark_reviewed">Mark reviewed</string>
+    <string name="feature_transactions_ui_date_today">Today</string>
+    <string name="feature_transactions_ui_date_yesterday">Yesterday</string>
+    <string name="feature_transactions_ui_bulk_total">Total</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Unlinked from %1$s</string>
+    <string name="feature_transactions_ui_set_category">Set category</string>
 </resources>

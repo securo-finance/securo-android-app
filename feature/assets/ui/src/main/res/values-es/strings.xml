@@ -156,7 +156,6 @@
     <string name="feature_assets_ui_ledger">Compras y ventas</string>
     <string name="feature_assets_ui_add_trade">Añadir</string>
     <string name="feature_assets_ui_ledger_offline">Las compras y ventas necesitan conexión con tu servidor.</string>
-    <string name="feature_assets_ui_ledger_loading">Cargando compras y ventas…</string>
     <string name="feature_assets_ui_ledger_empty">No hay compras registradas. Añade las que hiciste para ver tu precio medio y tu rentabilidad.</string>
     <string name="feature_assets_ui_average_price">Precio medio</string>
     <string name="feature_assets_ui_invested">Invertido</string>
@@ -289,4 +288,5 @@
     <string name="feature_assets_ui_risk_sortino">Sortino</string>
     <string name="feature_assets_ui_risk_calmar">Calmar</string>
     <string name="feature_assets_ui_risk_observations">Rendimientos</string>
+    <string name="feature_assets_ui_moved_to">Movido a %1$s</string>
 </resources>

@@ -1,10 +1,22 @@
 package com.usesecuro.feature.goals.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.format.percentColumnWidth
-import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.text.style.TextAlign
 import com.usesecuro.core.ui.category.TintedAvatar
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.money.hiddenOr
 import com.usesecuro.core.ui.sheet.SheetAction
 import com.usesecuro.core.designsystem.component.ListItemContainer
@@ -16,6 +28,7 @@ import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.badge.BadgeSize
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +48,6 @@ import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Tab
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -71,22 +83,31 @@ import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.ui.sheet.SheetTitle
 
 /**
- * The status filter as tabs; five don't fit a phone's width at a readable size (equal tabs shrank
- * "Completed" to half), so they scroll, as Material 3 does for many tabs.
+ * The status filter as one row of chips, like the web's status pills. Not tabs: under Plan's own
+ * Budgets · Recurring · Goals switch a second tab row read as a second level of navigation, when
+ * it only narrows this list. The row scrolls sideways when the chips don't fit and keeps the
+ * selected one in view (a swipe between pages can select one off screen).
  */
 @Composable
-internal fun FilterTabs(selected: Int, onSelect: (GoalFilter) -> Unit) {
-    PrimaryScrollableTabRow(
-        selectedTabIndex = selected,
-        edgePadding = MaterialTheme.dims.layout.tabEdgePadding,
+internal fun FilterChips(selected: Int, onSelect: (GoalFilter) -> Unit) {
+    val dims = MaterialTheme.dims
+    val listState = rememberLazyListState()
+    LaunchedEffect(selected) { listState.animateScrollToItem(selected) }
+    LazyRow(
+        state = listState,
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = dims.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        GoalFilter.entries.forEach { option ->
-            Tab(
-                selected = selected == option.ordinal,
-                // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
-                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        items(GoalFilter.entries, key = { it.name }) { option ->
+            val isSelected = selected == option.ordinal
+            FilterChip(
+                selected = isSelected,
                 onClick = { onSelect(option) },
-                text = { Text(stringResource(option.labelRes), maxLines = 1) },
+                label = { Text(stringResource(option.labelRes), maxLines = 1) },
+                // One choice at a time: announced as a tab in a set, not a toggle.
+                modifier = Modifier.semantics { role = Role.Tab },
             )
         }
     }
@@ -105,7 +126,8 @@ internal fun GoalRow(
     val color = parseCategoryColor(goal.color ?: DEFAULT_GOAL_COLOR) ?: GoalBlue
     // A long press opens the goal's actions (writers only).
     val canWrite = LocalWorkspaceAccess.current.canWrite
-    ListItemContainer(asCard) {
+    // The goal's editor grows out of this row (or card).
+    ListItemContainer(asCard, containerTransformSource(ContainerTransform.goal(goal.id))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -190,11 +212,16 @@ internal fun Badges(goal: Goal) {
     }
 }
 
-/** "5,000.00 / 8,000.00", then "428.57/mo · 210 days left · Nubank" on its own line. */
+/** "5,000.00 / 8,000.00 · 3,000.00 to go" (past halfway), then "428.57/mo · 210 days left · Nubank" on its own line. */
 @Composable
 internal fun Details(goal: Goal) {
     val today = remember { java.time.LocalDate.now().toKotlinLocalDate() }
-    val amounts = hiddenOr(goal.current) + " / " + hiddenOr(goal.target)
+    val saved = hiddenOr(goal.current) + " / " + hiddenOr(goal.target)
+    // Past halfway the row also says what's left: the end is what motivates from there. Non-breaking
+    // spaces keep "3,000.00 to go" whole, so a long line wraps at the dot instead.
+    val amounts = goal.amountToGo()?.let {
+        saved + "  ·  " + stringResource(R.string.feature_goals_ui_to_go, hiddenOr(it)).replace(' ', ' ')
+    } ?: saved
     val parts = buildList {
         goal.monthlyContribution?.takeIf { it.amount.signum() > 0 && goal.status == GoalStatus.ACTIVE }
             ?.let {
@@ -270,7 +297,7 @@ internal fun GoalActionsSheet(goal: Goal, onAction: (GoalAction) -> Unit, onDism
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(goal.name)
-        Column(Modifier.padding(bottom = dims.spacing.l)) {
+        SheetItems {
             goal.actions().forEach { action ->
                 SheetAction(
                     action.icon,
@@ -307,6 +334,8 @@ internal fun GoalsEmptyState(filter: GoalFilter, onAdd: () -> Unit) {
         onAction = onAdd,
         modifier = Modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.huge),
+        // A filter with nothing to show is "nothing matches", not "nothing yet": no section mark.
+        icon = if (canAdd) painterResource(SecuroIcons.Goals) else null,
     )
 }
 

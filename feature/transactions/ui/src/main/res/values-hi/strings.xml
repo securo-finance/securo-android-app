@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">छोड़ दें</string>
     <string name="feature_transactions_ui_empty_title">इस महीने कोई लेन-देन नहीं</string>
     <string name="feature_transactions_ui_empty_body">नीचे दिए बटन से जोड़ें, या रीफ़्रेश करने के लिए नीचे खींचें।</string>
+    <string name="feature_transactions_ui_empty_body_import">बैंक स्टेटमेंट से पूरा महीना एक साथ लाएँ, या लेन-देन एक-एक करके जोड़ें।</string>
+    <string name="feature_transactions_ui_empty_body_viewer">इस महीने दर्ज लेन-देन यहाँ दिखेंगे।</string>
+    <string name="feature_transactions_ui_empty_import">स्टेटमेंट आयात करें</string>
     <string name="feature_transactions_ui_no_match_title">कोई लेन-देन मेल नहीं खाता</string>
     <string name="feature_transactions_ui_no_match_body">कुछ और खोजें या फ़िल्टर हटाएँ।</string>
     <string name="feature_transactions_ui_not_cached_title">यह महीना अभी इस डिवाइस पर नहीं है</string>
@@ -88,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">रिपोर्ट से बाहर रखें</string>
     <string name="feature_transactions_ui_exclude_body">शेष राशि में गिना जाता है, पर आय और खर्च की रिपोर्ट में नहीं।</string>
     <string name="feature_transactions_ui_delete">हटाएँ</string>
-    <string name="feature_transactions_ui_delete_title">लेन-देन हटाएँ?</string>
-    <string name="feature_transactions_ui_delete_body">यह लेन-देन और इसके अटैचमेंट हटा दिए जाएँगे।</string>
-    <string name="feature_transactions_ui_delete_transfer_body">इस स्थानांतरण के दोनों हिस्से हटा दिए जाएँगे।</string>
     <string name="feature_transactions_ui_notice_shared">किसी समूह के दूसरे सदस्य ने साझा किया है: इसे केवल देखा जा सकता है।</string>
     <string name="feature_transactions_ui_notice_synced">बैंक से सिंक किया गया लेन-देन: केवल श्रेणी, नोट्स और फ़्लैग बदले जा सकते हैं।</string>
     <string name="feature_transactions_ui_notice_synced_rename">बैंक से सिंक किया गया लेन-देन: राशि, तारीख और खाता आपके बैंक से आते हैं। आप इसका नाम बदल सकते हैं; बैंक का टेक्स्ट रखा जाता है।</string>
@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s अटैच नहीं हुआ: Securo ने इसे स्वीकार नहीं किया।</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s अटैच नहीं हुआ: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s अटैच नहीं हुआ: इस डिवाइस पर रखी कॉपी अब पढ़ी नहीं जा सकी।</string>
-    <string name="feature_transactions_ui_attachments_loading">अटैचमेंट लोड हो रहे हैं…</string>
     <string name="feature_transactions_ui_attachments_load_failed">अटैचमेंट लोड नहीं हो सके।</string>
     <string name="feature_transactions_ui_attachments_retry">फिर से कोशिश करें</string>
     <string name="feature_transactions_ui_attachments_add_first">फ़ाइलें जोड़ने के लिए टैप करें</string>
@@ -292,7 +291,7 @@
         <item quantity="other">%1$d लेन-देन बाँटें</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">हर लेन-देन इन सदस्यों के साथ बाँटा जाता है। सटीक राशि के लिए, उन्हें उनके फ़ॉर्म में एक-एक करके बाँटें।</string>
-    <string name="feature_transactions_ui_bulk_group_none">आपके पास बाँटने के लिए अभी कोई समूह नहीं है। प्रबंधन › समूह में एक बनाएँ।</string>
+    <string name="feature_transactions_ui_bulk_group_none">आपके पास बाँटने के लिए अभी कोई समूह नहीं है। संपत्ति › समूह में एक बनाएँ।</string>
     <string name="feature_transactions_ui_bulk_group_skips">स्थानांतरण, शुल्क, किस्तों की शृंखला और पहले से बँटे लेन-देन जैसे हैं वैसे रहते हैं।</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d लेन-देन समूह के साथ बाँटा गया</item>
@@ -360,7 +359,9 @@
     <string name="feature_transactions_ui_paid">भुगतान किया</string>
     <string name="feature_transactions_ui_paid_body">पैसा भेजा जा चुका है। अभी तक न चुकाए गए बिल के लिए इसे बंद करें।</string>
     <string name="feature_transactions_ui_badge_unpaid">बकाया</string>
-    <string name="feature_transactions_ui_extra_options">अतिरिक्त विकल्प</string>
+    <string name="feature_transactions_ui_more_details">अधिक विवरण</string>
+    <string name="feature_transactions_ui_save_check">जाँचें: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">मुद्रा, शुल्क, नोट्स और अधिक</string>
     <string name="feature_transactions_ui_badge_new">नया</string>
     <string name="feature_transactions_ui_filter_unreviewed">अनसमीक्षित</string>
     <string name="feature_transactions_ui_mark_all_reviewed">सभी को समीक्षित चिह्नित करें</string>
@@ -375,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">दर्ज करें कि प्राप्त राशि के भीतर हर व्यक्ति ने कितना भुगतान किया।</string>
     <string name="feature_transactions_ui_receipt_read">रसीद पढ़ें</string>
     <string name="feature_transactions_ui_receipt_reading">रसीद पढ़ी जा रही है…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">अभी भी पढ़ा जा रहा है। इसमें एक मिनट लग सकता है।</string>
     <string name="feature_transactions_ui_receipt_title">रसीद</string>
     <string name="feature_transactions_ui_receipt_matches">मिलान</string>
     <string name="feature_transactions_ui_receipt_attach">संलग्न करें</string>
@@ -446,4 +448,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">प्रतिपूर्ति वाले</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">स्वयं प्रतिपूर्ति</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">जुड़े नहीं</string>
+    <string name="feature_transactions_ui_caught_up_title">सब हो गया!</string>
+    <string name="feature_transactions_ui_caught_up_body">समीक्षा के लिए कुछ नहीं</string>
+    <string name="feature_transactions_ui_show_all">सभी दिखाएं</string>
+    <string name="feature_transactions_ui_deleted_undo">लेन-देन हटाया गया</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">स्थानांतरण हटाया गया</string>
+    <string name="feature_transactions_ui_undo">पहले जैसा करें</string>
+    <string name="feature_transactions_ui_mark_reviewed">समीक्षित चिह्नित करें</string>
+    <string name="feature_transactions_ui_date_today">आज</string>
+    <string name="feature_transactions_ui_date_yesterday">कल</string>
+    <string name="feature_transactions_ui_bulk_total">कुल</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">%1$s से लिंक हटाया गया</string>
+    <string name="feature_transactions_ui_set_category">श्रेणी सेट करें</string>
 </resources>

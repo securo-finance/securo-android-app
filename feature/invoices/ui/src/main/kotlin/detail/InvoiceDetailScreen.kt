@@ -24,9 +24,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -238,9 +238,9 @@ internal fun InvoiceDetailScreen(
     Scaffold(
         modifier = modifier,
         topBar = { SecuroTopAppBar(title = title, onBack = onBack) },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = callbacks.onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)

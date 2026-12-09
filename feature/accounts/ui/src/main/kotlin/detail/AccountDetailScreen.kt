@@ -1,5 +1,7 @@
 package com.usesecuro.feature.accounts.ui.detail
 
+import androidx.compose.animation.Crossfade
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.designsystem.component.SecuroCard
@@ -28,13 +30,14 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FileUpload
-import androidx.compose.material3.LinearProgressIndicator
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,6 +68,9 @@ import com.usesecuro.feature.accounts.ui.component.errorMessageRes
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlinx.datetime.toJavaLocalDate
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 @Composable
 internal fun AccountDetailRoute(
@@ -120,7 +126,7 @@ internal fun AccountDetailScreen(
     val offlineText = stringResource(R.string.feature_accounts_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, SnackbarTone.Error)
             onAction(AccountDetailAction.MessageShown)
         }
     }
@@ -138,14 +144,14 @@ internal fun AccountDetailScreen(
                 if (canImport) {
                     IconButton(onClick = onImportStatement) {
                         Icon(
-                            Icons.Rounded.FileUpload,
+                            ImageVector.vectorResource(SecuroIcons.Import),
                             contentDescription = stringResource(R.string.feature_accounts_ui_import_statement)
                         )
                     }
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         val account = uiState.account
         if (account == null) {
@@ -157,11 +163,10 @@ internal fun AccountDetailScreen(
                     dims.skeleton.chart
                 )
             )
-        } else {
+        } else Box(Modifier.fillMaxSize().padding(padding)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
                     .verticalScroll(rememberScrollState())
                     // Centered, at most the content width, on tablets; the whole width still scrolls.
                     .wrapContentWidth()
@@ -169,7 +174,6 @@ internal fun AccountDetailScreen(
                     .padding(dims.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
             ) {
-                if (uiState.isWorking) LinearProgressIndicator(Modifier.fillMaxWidth())
                 if (account.syncState == SyncState.CONFLICT) ConflictCard(account, onAction)
                 BalanceCard(account, uiState.loanSchedule)
                 // Securo 0.20: bring the loan in line with what the lender says is owed.
@@ -185,7 +189,12 @@ internal fun AccountDetailScreen(
                     uiState.summary,
                     onRetry = { onAction(AccountDetailAction.RetryServerData) })
                 if (account.creditCard != null) BillsCard(uiState.bills)
-                LatestTransactionsCard(uiState.latestTransactions, onOpenTransaction)
+                // A connected bank fills its own history; a hand-made account gets the import.
+                LatestTransactionsCard(
+                    uiState.latestTransactions,
+                    onOpenTransaction,
+                    onImport = onImportStatement.takeIf { canImport && !account.isBankConnected },
+                )
                 if (LocalWorkspaceAccess.current.canWrite) Actions(
                     account = account,
                     enabled = !uiState.isWorking,
@@ -195,6 +204,8 @@ internal fun AccountDetailScreen(
                     onEdit = onEdit
                 )
             }
+            // Over the content's top edge, so it never pushes the buttons the thumb is reaching for.
+            WorkingBar(uiState.isWorking, Modifier.align(Alignment.TopCenter))
         }
     }
 
@@ -227,17 +238,9 @@ internal fun AccountDetailScreen(
 @Composable
 private fun CreditCardCard(card: CreditCardDetails) {
     DetailCard(title = stringResource(R.string.feature_accounts_ui_card_details)) {
-        val limit = card.creditLimit
-        val available = card.availableCredit
-        if (limit != null && available != null && limit.amount.signum() > 0) {
-            val used = (limit.amount - available.amount).toFloat() / limit.amount.toFloat()
-            LinearProgressIndicator(
-                progress = { used.coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-        Fact(R.string.feature_accounts_ui_credit_limit, limit)
-        Fact(R.string.feature_accounts_ui_available_credit, available)
+        utilizationOf(card.creditLimit, card.availableCredit)?.let { CreditUtilization(it) }
+        Fact(R.string.feature_accounts_ui_credit_limit, card.creditLimit)
+        Fact(R.string.feature_accounts_ui_available_credit, card.availableCredit)
         Fact(R.string.feature_accounts_ui_minimum_payment, card.minimumPayment)
         DateFact(R.string.feature_accounts_ui_next_close, card.nextCloseDate?.toJavaLocalDate())
         DateFact(R.string.feature_accounts_ui_next_due, card.nextDueDate?.toJavaLocalDate())
@@ -248,35 +251,15 @@ private fun CreditCardCard(card: CreditCardDetails) {
 @Composable
 private fun SummaryCard(summary: Remote<AccountSummary>, onRetry: () -> Unit) {
     DetailCard(title = stringResource(R.string.feature_accounts_ui_this_month)) {
-        when (summary) {
-            Remote.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            is Remote.Failed -> RemoteError(summary.error, onRetry)
-            is Remote.Loaded -> {
-                Fact(
-                    R.string.feature_accounts_ui_income,
-                    summary.value.income,
-                    SecuroTheme.extendedColors.income
-                )
-                Fact(
-                    R.string.feature_accounts_ui_expenses,
-                    summary.value.expenses,
-                    SecuroTheme.extendedColors.expense
-                )
-                // Securo's expected figures add pending and future-dated rows to the actual ones;
-                // equal to them, they would only repeat the lines above.
-                val s = summary.value
-                if (s.projectedIncome.amount.compareTo(s.income.amount) != 0 || s.projectedExpenses.amount.compareTo(
-                        s.expenses.amount
-                    ) != 0
-                ) {
-                    Fact(
-                        R.string.feature_accounts_ui_projected_income,
-                        summary.value.projectedIncome
-                    )
-                    Fact(
-                        R.string.feature_accounts_ui_projected_expenses,
-                        summary.value.projectedExpenses
-                    )
+        // The figures take their skeleton's place with a fade: same card, same lines, nothing jumps.
+        Crossfade(
+            summary.phase(), animationSpec = EffectsMotion.fade, label = "accountSummary") { shown ->
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
+                when (shown) {
+                    RemotePhase.LOADING -> SummarySkeleton()
+                    // The leaving copy of a phase reads the current value; it renders nothing then.
+                    RemotePhase.FAILED -> (summary as? Remote.Failed)?.let { RemoteError(it.error, onRetry) }
+                    RemotePhase.LOADED -> (summary as? Remote.Loaded)?.let { SummaryLines(it.value) }
                 }
             }
         }
@@ -284,34 +267,62 @@ private fun SummaryCard(summary: Remote<AccountSummary>, onRetry: () -> Unit) {
 }
 
 @Composable
+private fun ColumnScope.SummaryLines(s: AccountSummary) {
+    Fact(R.string.feature_accounts_ui_income, s.income, SecuroTheme.extendedColors.income)
+    Fact(R.string.feature_accounts_ui_expenses, s.expenses, SecuroTheme.extendedColors.expense)
+    // Securo's expected figures add pending and future-dated rows to the actual ones;
+    // equal to them, they would only repeat the lines above.
+    if (s.projectedIncome.amount.compareTo(s.income.amount) != 0 ||
+        s.projectedExpenses.amount.compareTo(s.expenses.amount) != 0
+    ) {
+        Fact(R.string.feature_accounts_ui_projected_income, s.projectedIncome)
+        Fact(R.string.feature_accounts_ui_projected_expenses, s.projectedExpenses)
+    }
+}
+
+@Composable
 private fun BillsCard(bills: Remote<List<CreditCardBill>>) {
     DetailCard(title = stringResource(R.string.feature_accounts_ui_bills)) {
-        when (bills) {
-            Remote.Loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            is Remote.Failed -> Text(
-                stringResource(bills.error.errorMessageRes()),
-                style = MaterialTheme.typography.bodyMedium
-            )
-
-            is Remote.Loaded -> if (bills.value.isEmpty()) {
-                Text(
-                    stringResource(R.string.feature_accounts_ui_no_bills),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                bills.value.forEach { bill ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(
-                            bill.dueDate.toJavaLocalDate().format(DateFormat),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        MoneyText(bill.total, style = MaterialTheme.typography.bodyMedium)
+        Crossfade(
+            bills.phase(), animationSpec = EffectsMotion.fade, label = "accountBills") { shown ->
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.dims.spacing.s)) {
+                when (shown) {
+                    RemotePhase.LOADING -> BillsSkeleton()
+                    RemotePhase.FAILED -> (bills as? Remote.Failed)?.let {
+                        Text(stringResource(it.error.errorMessageRes()), style = MaterialTheme.typography.bodyMedium)
                     }
+
+                    RemotePhase.LOADED -> (bills as? Remote.Loaded)?.value?.let { list -> BillLines(list) }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun ColumnScope.BillLines(list: List<CreditCardBill>) {
+    if (list.isEmpty()) {
+        Text(
+            stringResource(R.string.feature_accounts_ui_no_bills),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    list.forEach { bill ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(bill.dueDate.toJavaLocalDate().format(DateFormat), style = MaterialTheme.typography.bodyMedium)
+            MoneyText(bill.total, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Which of a server answer's states shows: the fade runs between these, not between values. */
+private enum class RemotePhase { LOADING, FAILED, LOADED }
+
+private fun Remote<*>.phase(): RemotePhase = when (this) {
+    Remote.Loading -> RemotePhase.LOADING
+    is Remote.Failed -> RemotePhase.FAILED
+    is Remote.Loaded -> RemotePhase.LOADED
 }
 
 @Composable

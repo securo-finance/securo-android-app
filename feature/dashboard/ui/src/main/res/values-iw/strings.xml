@@ -15,11 +15,24 @@
     <string name="feature_dashboard_ui_spending_by_category">הוצאות לפי קטגוריה</string>
     <string name="feature_dashboard_ui_no_spending">אין הוצאות החודש.</string>
     <string name="feature_dashboard_ui_other">אחר</string>
+    <string name="feature_dashboard_ui_no_category">ללא קטגוריה</string>
     <string name="feature_dashboard_ui_total">סה״כ</string>
     <string name="feature_dashboard_ui_trend">הכנסות והוצאות, 6 החודשים האחרונים</string>
     <string name="feature_dashboard_ui_trend_note">החודש הנוכחי כולל גם תנועות ממתינות ועתידיות.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">הכנסות והוצאות לפי חודש ב-6 החודשים האחרונים</string>
     <string name="feature_dashboard_ui_upcoming">צפוי החודש</string>
+    <string name="feature_dashboard_ui_upcoming_bills">חיובים</string>
+    <string name="feature_dashboard_ui_upcoming_income">הכנסות</string>
+    <string name="feature_dashboard_ui_cards_title">כרטיסי אשראי</string>
+    <string name="feature_dashboard_ui_cards_after_paying">יישארו %1$s אחרי התשלום</string>
+    <string name="feature_dashboard_ui_cards_overdue">באיחור</string>
+    <string name="feature_dashboard_ui_cards_due_today">לתשלום היום</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">לתשלום בעוד %1$d יום</item>
+        <item quantity="two">לתשלום בעוד %1$d ימים</item>
+        <item quantity="other">לתשלום בעוד %1$d ימים</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">מועד התשלום הבא</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d תנועה בלי קטגוריה</item>
         <item quantity="two">%,d תנועות בלי קטגוריה</item>
@@ -103,4 +116,22 @@
     <string name="feature_dashboard_ui_category_search">חיפוש קטגוריות</string>
     <string name="feature_dashboard_ui_category_none">אין עדיין קטגוריות</string>
     <string name="feature_dashboard_ui_categorize_skipped">לא ניתן לשייך עסקה זו לקטגוריה כאן.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">הוצאה</string>
+    <string name="feature_dashboard_ui_shortcut_income">הכנסה</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">העברה</string>
+    <string name="feature_dashboard_ui_shortcut_search">חיפוש</string>
+    <string name="feature_dashboard_ui_recent">תנועות התקופה</string>
+    <string name="feature_dashboard_ui_view_all">הצגת הכול</string>
+    <string name="feature_dashboard_ui_attention">דורש טיפול</string>
+    <string name="feature_dashboard_ui_flagged">עסקאות מסומנות</string>
+    <string name="feature_dashboard_ui_flagged_overdue">באיחור: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">יש להתחבר מחדש כדי להמשיך בסנכרון</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">חיבור בנקאי %d</item>
+        <item quantity="two">%d חיבורים בנקאיים</item>
+        <item quantity="other">%d חיבורים בנקאיים</item>
+    </plurals>
+    <string name="feature_dashboard_ui_personalize">התאמה אישית של לוח הבקרה</string>
+    <string name="feature_dashboard_ui_personalize_note">בחרו אילו כרטיסים יוצגו. הסיכום וההתראות מוצגים תמיד.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">קיצורי דרך</string>
 </resources>

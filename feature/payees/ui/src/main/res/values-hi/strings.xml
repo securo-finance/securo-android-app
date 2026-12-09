@@ -62,7 +62,6 @@
     <string name="feature_payees_ui_top_category">सबसे ज़्यादा इस्तेमाल हुई श्रेणी</string>
     <string name="feature_payees_ui_recent">हाल के लेन-देन</string>
     <string name="feature_payees_ui_needs_connection">कुल योग और हाल के लेन-देन के लिए आपके सर्वर से कनेक्शन चाहिए।</string>
-    <string name="feature_payees_ui_loading">लोड हो रहा है…</string>
     <string name="feature_payees_ui_no_transactions">इस प्राप्तकर्ता के साथ अभी कोई लेन-देन नहीं।</string>
     <string name="feature_payees_ui_notes">नोट्स</string>
     <string name="feature_payees_ui_new_title">नया प्राप्तकर्ता</string>

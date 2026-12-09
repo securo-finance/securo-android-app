@@ -2,12 +2,10 @@ package com.usesecuro.feature.dashboard.ui
 
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.usesecuro.core.designsystem.theme.contentWidth
 import kotlinx.datetime.minus
 import kotlinx.datetime.DatePeriod
 import androidx.compose.ui.unit.Dp
-import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.ErrorState
 import com.usesecuro.core.ui.time.UpdatedAgo
@@ -15,7 +13,9 @@ import com.usesecuro.core.ui.time.rememberUpdatedAgo
 import com.usesecuro.core.ui.color.parseHexColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
@@ -29,6 +29,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -51,12 +54,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.designsystem.theme.SecuroTheme
-import com.usesecuro.core.ui.money.MoneyText
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
+import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import java.time.Instant.ofEpochMilli
 import java.time.ZoneId.systemDefault
 import java.time.format.DateTimeFormatter
@@ -69,7 +71,10 @@ internal fun MonthContent(
     uiState: DashboardUiState,
     onRetry: () -> Unit,
     onOpenChart: (month: LocalDate, slice: Int?) -> Unit,
+    shortcuts: HomeShortcutActions = HomeShortcutActions(),
+    onPersonalize: (() -> Unit)? = null,
 ) {
+    val recent = uiState.recent
     val dims = MaterialTheme.dims
     val presentation = uiState.presentation
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -85,10 +90,19 @@ internal fun MonthContent(
                 onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                 showTrend = showsTrend(uiState.month, uiState.latestMonth),
                 sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l),
+                shortcuts = shortcuts,
+                recent = recent,
+                attention = uiState.attention,
+                cards = uiState.cards,
+                hidden = uiState.hiddenCards,
+                onPersonalize = onPersonalize,
             )
         } else {
+            val listState = rememberLazyListState()
+            ScrollToTopOnReselect(listState)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
+                state = listState,
                 contentPadding = PaddingValues(
                     start = dims.spacing.l,
                     top = dims.spacing.s,
@@ -105,6 +119,12 @@ internal fun MonthContent(
                         updateFailure = uiState.updateFailure,
                         onOpenChart = { slice -> onOpenChart(presentation.month, slice) },
                         showTrend = showsTrend(uiState.month, uiState.latestMonth),
+                        shortcuts = shortcuts,
+                        recent = recent,
+                        attention = uiState.attention,
+                        cards = uiState.cards,
+                        hidden = uiState.hiddenCards,
+                        onPersonalize = onPersonalize,
                     )
 
                     uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
@@ -115,7 +135,7 @@ internal fun MonthContent(
                     }
 
                     else -> item(key = DashboardScreenPartsItem.LOADING.key) {
-                        ShimmerCards(heights = dashboardCardHeights())
+                        HomeSkeleton()
                     }
                 }
             }
@@ -135,11 +155,20 @@ private fun DashboardColumns(
     onOpenChart: (slice: Int?) -> Unit,
     showTrend: Boolean,
     sidePadding: Dp,
+    shortcuts: HomeShortcutActions,
+    recent: List<Transaction>,
+    attention: HomeAttention,
+    cards: HomeCards?,
+    hidden: Set<DashBoardItemsKeys>,
+    onPersonalize: (() -> Unit)?,
 ) {
     val dims = MaterialTheme.dims
+    val gridState = rememberLazyStaggeredGridState()
+    ScrollToTopOnReselect(gridState)
     LazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
+        state = gridState,
         contentPadding = PaddingValues(
             start = sidePadding,
             top = dims.spacing.s,
@@ -149,22 +178,19 @@ private fun DashboardColumns(
         verticalItemSpacing = dims.spacing.l,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        dashboardCards(p, budgets, showTrend = showTrend).forEach { card ->
+        dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null, hidden = hidden).forEach { card ->
             item(
                 key = card.key,
                 span = if (card == DashBoardItemsKeys.UPDATED) StaggeredGridItemSpan.FullLine else null,
             ) {
-                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart)
+                DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention, cards)
             }
+        }
+        onPersonalize?.let { open ->
+            item(key = PERSONALIZE_HOME_KEY, span = StaggeredGridItemSpan.FullLine) { PersonalizeHomeButton(open) }
         }
     }
 }
-
-/** The shape of a month's cards (summary, spending, income and expenses): the Dashboard's loading state. */
-@Composable
-@ReadOnlyComposable
-internal fun dashboardCardHeights(): List<Dp> =
-    MaterialTheme.dims.skeleton.let { listOf(it.chartTall, it.chartLarge, it.cardCompact) }
 
 /** A month's cards while pages slide, shimmering; cheap to draw (the sweep only redraws). */
 @Composable
@@ -174,10 +200,9 @@ internal fun MonthPlaceholder() {
         if (maxWidth >= dims.layout.twoColumnMinWidth) {
             DashboardColumnsPlaceholder(sidePadding = ((maxWidth - dims.layout.twoColumnMaxWidth) / 2).coerceAtLeast(dims.spacing.l))
         } else {
-            ShimmerCards(
+            HomeSkeleton(
                 Modifier.fillMaxSize()
-                    .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l),
-                heights = dashboardCardHeights()
+                    .padding(start = dims.spacing.l, top = dims.spacing.s, end = dims.spacing.l)
             )
         }
     }
@@ -200,10 +225,17 @@ internal fun LazyListScope.dashboardItems(
     onOpenChart: (slice: Int?) -> Unit,
     showTrend: Boolean = true,
     updateFailure: DashboardError? = null,
+    shortcuts: HomeShortcutActions = HomeShortcutActions(),
+    recent: List<Transaction> = emptyList(),
+    attention: HomeAttention = HomeAttention(),
+    cards: HomeCards? = null,
+    hidden: Set<DashBoardItemsKeys> = emptySet(),
+    onPersonalize: (() -> Unit)? = null,
 ) {
-    dashboardCards(p, budgets, showTrend = showTrend).forEach { card ->
-        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart) }
+    dashboardCards(p, budgets, showTrend = showTrend, hasRecent = recent.isNotEmpty(), attention = attention, hasCards = cards != null, hidden = hidden).forEach { card ->
+        item(key = card.key) { DashboardCardFor(card, p, budgets, updateFailure, onOpenChart, shortcuts, recent, attention, cards) }
     }
+    onPersonalize?.let { open -> item(key = PERSONALIZE_HOME_KEY) { PersonalizeHomeButton(open) } }
 }
 
 /** One of the Stats view's [card]s, in a list or a column. */
@@ -214,6 +246,10 @@ private fun DashboardCardFor(
     budgets: BudgetSummary?,
     updateFailure: DashboardError?,
     onOpenChart: (slice: Int?) -> Unit,
+    shortcuts: HomeShortcutActions,
+    recent: List<Transaction>,
+    attention: HomeAttention,
+    cards: HomeCards?,
 ) {
     when (card) {
         DashBoardItemsKeys.UPDATED -> UpdatedLine(p.fetchedAtEpochMillis, updateFailure)
@@ -222,53 +258,94 @@ private fun DashboardCardFor(
             income = p.income,
             expenses = p.expenses,
             incomeChange = p.incomeChange,
-            expensesChange = p.expensesChange
+            expensesChange = p.expensesChange,
+            monthInProgress = p.monthInProgress,
         )
 
-        // Opens the spending chart full screen on the slice with the uncategorized spending, whose
-        // transactions it lists (no slice when it's only income).
-        DashBoardItemsKeys.NO_CATEGORY -> UncategorizedCard(
-            p,
-            onClick = {
-                onOpenChart(p.categories.indexOfFirst { null in it.categoryIds }.takeIf { it >= 0 })
-            },
+        DashBoardItemsKeys.SHORTCUTS -> HomeShortcuts(shortcuts)
+
+        // The count is of every month (Securo's), so the row opens that same list, not this
+        // month's chart slice: the number promised is the number found.
+        DashBoardItemsKeys.ATTENTION -> NeedsAttentionCard(
+            attention = attention,
+            onOpenConnections = shortcuts.onOpenConnections,
+            uncategorizedCount = p.uncategorizedCount,
+            uncategorizedAmount = p.uncategorizedAmount,
+            onOpenFlagged = shortcuts.onOpenFlagged,
+            onOpenUncategorized = shortcuts.onOpenUncategorized,
         )
 
         DashBoardItemsKeys.CATEGORIES -> SpendingCard(p, onOpenChart = onOpenChart)
         DashBoardItemsKeys.BUDGETS -> budgets?.let { BudgetsCard(it) }
+        DashBoardItemsKeys.CARDS -> cards?.let {
+            CreditCardsCard(it, onOpenCard = shortcuts.onOpenAccount, onViewAll = shortcuts.onViewAllAccounts)
+        }
         DashBoardItemsKeys.TREND -> TrendCard(p)
-        DashBoardItemsKeys.UPCOMING -> UpcomingCard(p)
+        DashBoardItemsKeys.RECENT -> RecentTransactionsCard(
+            recent,
+            onOpen = shortcuts.onOpenTransaction,
+            onViewAll = { shortcuts.onViewAllTransactions(p.month) },
+        )
+
+        DashBoardItemsKeys.UPCOMING -> UpcomingCard(p, onViewAll = shortcuts.onViewAllUpcoming)
     }
 }
 
 /**
- * The Stats view's cards, in order: under the "Updated" line, the summary leads, then the
- * uncategorized banner, spending by category and income and expenses; the others show only when
- * they have something to say.
+ * The Stats view's cards, in order: under the "Updated" line, the summary leads, then what needs
+ * attention (Expense, Income and Transfer are in the FAB menu, not a row of cards) ([attention] and the month's
+ * transactions without a category; left out when there are none), spending by category with the
+ * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
+ * income and expenses; the others show only when they have something to say. The credit cards'
+ * debt ([hasCards]) follows the budgets: both are about what's left to spend. Cards the person
+ * turned off in "Personalize Home" ([hidden]) are left out; the order stays the same.
  */
 internal fun dashboardCards(
     p: DashboardPresentation,
     budgets: BudgetSummary?,
     showTrend: Boolean = true,
+    hasRecent: Boolean = false,
+    attention: HomeAttention = HomeAttention(),
+    hasCards: Boolean = false,
+    hidden: Set<DashBoardItemsKeys> = emptySet(),
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
-    if (p.uncategorizedCount > 0) add(DashBoardItemsKeys.NO_CATEGORY)
+    if (p.uncategorizedCount > 0 || !attention.isEmpty) add(DashBoardItemsKeys.ATTENTION)
     add(DashBoardItemsKeys.CATEGORIES)
+    if (hasRecent) add(DashBoardItemsKeys.RECENT)
     if (budgets != null) add(DashBoardItemsKeys.BUDGETS)
+    if (hasCards) add(DashBoardItemsKeys.CARDS)
     if (showTrend && p.trend.isNotEmpty()) add(DashBoardItemsKeys.TREND)
     if (p.upcoming.isNotEmpty()) add(DashBoardItemsKeys.UPCOMING)
-}
+}.filterNot { it in hidden }
 
 enum class DashBoardItemsKeys(val key: String) {
     UPDATED("updated"),
     SUMMARY("summary"),
-    NO_CATEGORY("uncategorized"),
+    SHORTCUTS("shortcuts"),
+    ATTENTION("attention"),
     CATEGORIES("categories"),
     BUDGETS("budgets"),
+    CARDS("credit-cards"),
     TREND("trend"),
+    RECENT("transactions"),
     UPCOMING("upcoming"),
+    ;
+
+    companion object {
+        /**
+         * The cards "Personalize Home" can turn off, in Home's order. The "Updated" line and the
+         * summary always show (they are what Home answers), and so does "Needs attention", which
+         * shows only when something needs a person and must not be silenced by an old choice.
+         */
+        val optional: List<DashBoardItemsKeys> = listOf(CATEGORIES, RECENT, BUDGETS, CARDS, TREND, UPCOMING)
+    }
 }
+
+/** The stored keys of the cards turned off, as cards; keys of cards that no longer exist are ignored. */
+internal fun hiddenHomeCards(keys: Set<String>): Set<DashBoardItemsKeys> =
+    DashBoardItemsKeys.optional.filterTo(mutableSetOf()) { it.key in keys }
 
 /**
  * When the copy shown was downloaded, counting up while the screen stays open. After a failed
@@ -308,11 +385,12 @@ internal fun UpdatedLine(fetchedAt: Long, updateFailure: DashboardError? = null)
 }
 
 @Composable
-internal fun UpcomingCard(p: DashboardPresentation) {
+internal fun UpcomingCard(p: DashboardPresentation, onViewAll: () -> Unit = {}) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
-    DashboardCard(title = R.string.feature_dashboard_ui_upcoming) {
+    DashboardCard(title = R.string.feature_dashboard_ui_upcoming, action = { ViewAllButton(onViewAll) }) {
+        p.upcomingTotals?.let { UpcomingTotalsRow(it) }
         p.upcoming.forEach { item ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -352,47 +430,6 @@ internal fun UpcomingCard(p: DashboardPresentation) {
 }
 
 @Composable
-internal fun UncategorizedCard(
-    p: DashboardPresentation,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val dims = MaterialTheme.dims
-    Card(
-        onClick = onClick,
-        modifier = modifier.contentWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-    ) {
-        Row(
-            Modifier.padding(dims.spacing.l),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)
-        ) {
-            Text(
-                pluralStringResource(
-                    R.plurals.feature_dashboard_ui_uncategorized,
-                    p.uncategorizedCount,
-                    p.uncategorizedCount
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.weight(1f),
-            )
-            MoneyText(
-                p.uncategorizedAmount,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-            Icon(
-                Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-        }
-    }
-}
-
-@Composable
 internal fun DashboardErrorState(error: DashboardError, onRetry: () -> Unit) {
     val dims = MaterialTheme.dims
     ErrorState(
@@ -402,11 +439,15 @@ internal fun DashboardErrorState(error: DashboardError, onRetry: () -> Unit) {
     )
 }
 
-/** A Dashboard card; with [onExpand], tapping it (outside its chart) opens the chart full screen. */
+/**
+ * A Dashboard card; with [onExpand], tapping it (outside its chart) opens the chart full screen.
+ * [action] sits at the end of the title row (a list's "View all").
+ */
 @Composable
 internal fun DashboardCard(
     title: Int? = null,
     onExpand: (() -> Unit)? = null,
+    action: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val dims = MaterialTheme.dims
@@ -422,6 +463,7 @@ internal fun DashboardCard(
                         stringResource(title),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).semantics { heading() })
+                    if (action != null) Box(Modifier.withoutHeight()) { action() }
                     if (onExpand != null) {
                         Icon(
                             Icons.Rounded.OpenInFull,
@@ -446,6 +488,18 @@ internal fun DashboardCard(
             content = body
         )
     }
+}
+
+/**
+ * Lays the content out at its full size, centered on its slot, but takes no height in its row.
+ * A title row's action ("View all", a 48 dp touch target) then doesn't make that row taller than
+ * the title: every card's title sits at the same distance from the card's top and from its
+ * content, with or without an action. The action still draws and takes taps at its full size,
+ * over the card's padding above and the gap below the row.
+ */
+internal fun Modifier.withoutHeight(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0))
+    layout(placeable.width, 0) { placeable.place(0, -placeable.height / 2) }
 }
 
 @Composable

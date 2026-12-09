@@ -2,6 +2,9 @@ package com.usesecuro.core.designsystem.component
 
 import com.usesecuro.core.designsystem.theme.CappedFontScale
 import com.usesecuro.core.designsystem.theme.dims
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +14,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -21,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -33,6 +38,7 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
@@ -73,23 +79,45 @@ fun ContentLoadingProgressIndicator(
 }
 
 /**
- * A small modal the size of its progress indicator. It can't be dismissed: Back and taps outside
- * are ignored until the caller stops showing it.
+ * A small modal the size of its progress indicator. Taps outside are ignored until the caller stops
+ * showing it.
+ *
+ * @param cancelText when set, a button with this label (and Back) calls [onCancel]. Give it to work
+ * that can run past ~10 s, so nobody is held by a wait they can't leave. Without it, Back is ignored.
+ * @param slowText when set, a quieter line that fades in under [text] once the wait passes
+ * [slowAfter]. Past ~10 s people start to wonder whether anything is still happening; a line saying
+ * it is, and roughly how long, keeps them from leaving work that was about to finish.
  */
 @Composable
-fun LoadingDialog(modifier: Modifier = Modifier, text: String? = null) {
+fun LoadingDialog(
+    modifier: Modifier = Modifier,
+    text: String? = null,
+    cancelText: String? = null,
+    onCancel: () -> Unit = {},
+    slowText: String? = null,
+    slowAfter: Duration = SlowWaitAfter,
+) {
     val dims = MaterialTheme.dims
+    val cancellable = cancelText != null
+    var slow by rememberSaveable { mutableStateOf(slowAfter == Duration.ZERO) }
+    if (slowText != null && !slow) {
+        LaunchedEffect(slowAfter) {
+            delay(slowAfter)
+            slow = true
+        }
+    }
+    val spoken = loadingDescription(text, slowText, slow)
     Dialog(
-        onDismissRequest = {},
+        onDismissRequest = { if (cancellable) onCancel() },
         // securePolicy keeps its default (inherit), so FLAG_SECURE also covers the dialog window.
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
+        properties = DialogProperties(dismissOnBackPress = cancellable, dismissOnClickOutside = false),
     ) {
         // A window of its own: cap the text like the main window (MainActivity's CappedFontScale).
         CappedFontScale {
             Surface(
                 modifier = modifier
                     .semantics {
-                        contentDescription = text ?: ""
+                        contentDescription = spoken
                         liveRegion = LiveRegionMode.Polite
                     },
                 shape = MaterialTheme.shapes.large,
@@ -105,11 +133,37 @@ fun LoadingDialog(modifier: Modifier = Modifier, text: String? = null) {
                         text = text,
                         modifier = Modifier.padding(end = dims.spacing.s)
                     )
+                    if (slowText != null) {
+                        AnimatedVisibility(visible = slow, enter = fadeIn() + expandVertically()) {
+                            Text(
+                                text = slowText,
+                                modifier = Modifier.padding(top = dims.spacing.xs),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
+                    if (cancelText != null) {
+                        TextButton(onClick = onCancel, modifier = Modifier.padding(top = dims.spacing.s)) {
+                            Text(cancelText)
+                        }
+                    }
                 }
             }
         }
     }
 }
+
+/** How long a wait runs before [LoadingDialog] says it is still going. */
+private val SlowWaitAfter = 10.seconds
+
+/**
+ * What a screen reader says for [LoadingDialog]: the dialog is a polite live region, so once the
+ * slow line shows, its new description is read out too, and nobody waits in silence.
+ */
+internal fun loadingDescription(text: String?, slowText: String?, slow: Boolean): String =
+    listOfNotNull(text, slowText?.takeIf { slow }).joinToString(" ")
 
 /** A progress indicator centered in the available space, for loading in place of content. */
 @Composable
@@ -165,6 +219,25 @@ private fun LoadingDialogPreview() {
 @Composable
 private fun LoadingDialogWithTextPreview() {
     SecuroTheme { LoadingDialog(text = "Saving…") }
+}
+
+@Preview
+@Composable
+private fun LoadingDialogCancellablePreview() {
+    SecuroTheme { LoadingDialog(text = "Reading the receipt…", cancelText = "Cancel") }
+}
+
+@Preview
+@Composable
+private fun LoadingDialogSlowPreview() {
+    SecuroTheme {
+        LoadingDialog(
+            text = "Reading the receipt…",
+            cancelText = "Cancel",
+            slowText = "Still reading. This can take a minute.",
+            slowAfter = Duration.ZERO,
+        )
+    }
 }
 
 @Preview(showBackground = true)

@@ -16,11 +16,25 @@
     <string name="feature_dashboard_ui_spending_by_category">Výdaje podle kategorií</string>
     <string name="feature_dashboard_ui_no_spending">Tento měsíc žádné výdaje.</string>
     <string name="feature_dashboard_ui_other">Ostatní</string>
+    <string name="feature_dashboard_ui_no_category">Bez kategorie</string>
     <string name="feature_dashboard_ui_total">Celkem</string>
     <string name="feature_dashboard_ui_trend">Příjmy a výdaje za posledních 6 měsíců</string>
     <string name="feature_dashboard_ui_trend_note">Tento měsíc zahrnuje i čekající a budoucí transakce.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Příjmy a výdaje po měsících za posledních 6 měsíců</string>
     <string name="feature_dashboard_ui_upcoming">Čeká vás tento měsíc</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Platby</string>
+    <string name="feature_dashboard_ui_upcoming_income">Příjmy</string>
+    <string name="feature_dashboard_ui_cards_title">Kreditní karty</string>
+    <string name="feature_dashboard_ui_cards_after_paying">Po zaplacení zbude %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">Po splatnosti</string>
+    <string name="feature_dashboard_ui_cards_due_today">Splatné dnes</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Splatné za %1$d den</item>
+        <item quantity="few">Splatné za %1$d dny</item>
+        <item quantity="many">Splatné za %1$d dne</item>
+        <item quantity="other">Splatné za %1$d dní</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Příští splatnost</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transakce nemá kategorii</item>
         <item quantity="few">%,d transakce nemají kategorii</item>
@@ -113,4 +127,23 @@
     <string name="feature_dashboard_ui_category_search">Hledat kategorie</string>
     <string name="feature_dashboard_ui_category_none">Zatím žádné kategorie</string>
     <string name="feature_dashboard_ui_categorize_skipped">Tuto transakci zde nelze zařadit do kategorie.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Výdaj</string>
+    <string name="feature_dashboard_ui_shortcut_income">Příjem</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Převod</string>
+    <string name="feature_dashboard_ui_shortcut_search">Hledat</string>
+    <string name="feature_dashboard_ui_recent">Transakce za období</string>
+    <string name="feature_dashboard_ui_view_all">Zobrazit vše</string>
+    <string name="feature_dashboard_ui_attention">Vyžaduje pozornost</string>
+    <string name="feature_dashboard_ui_flagged">Označené transakce</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Po termínu: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Znovu připojte, aby synchronizace pokračovala</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d bankovní připojení</item>
+        <item quantity="few">%d bankovní připojení</item>
+        <item quantity="many">%d bankovního připojení</item>
+        <item quantity="other">%d bankovních připojení</item>
+    </plurals>
+    <string name="feature_dashboard_ui_personalize">Přizpůsobit nástěnku</string>
+    <string name="feature_dashboard_ui_personalize_note">Vyberte karty, které zobrazí. Přehled a upozornění se zobrazují vždy.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Zkratky</string>
 </resources>

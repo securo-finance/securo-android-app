@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo ne segue il valore.</string>
     <string name="feature_goals_ui_asset">Bene</string>
     <string name="feature_goals_ui_wallet">Portafoglio</string>
-    <string name="feature_goals_ui_no_assets">Aggiungi prima un bene in Gestione › Beni.</string>
-    <string name="feature_goals_ui_no_wallets">Aggiungi prima un portafoglio in Gestione › Beni.</string>
+    <string name="feature_goals_ui_no_assets">Aggiungi prima un bene in Patrimonio › Beni.</string>
+    <string name="feature_goals_ui_no_wallets">Aggiungi prima un portafoglio in Patrimonio › Beni.</string>
     <string name="feature_goals_ui_icon">Icona</string>
     <string name="feature_goals_ui_color">Colore</string>
     <string name="feature_goals_ui_icon_target">Bersaglio</string>
@@ -100,4 +100,7 @@
     <string name="feature_goals_ui_chart_current">Importo attuale</string>
     <string name="feature_goals_ui_chart_note_missing">Nessuna cronologia utilizzabile per questo periodo.</string>
     <string name="feature_goals_ui_chart_note_currency">La cronologia non è disponibile nella valuta di questo obiettivo. La previsione usa l\'importo attuale dell\'obiettivo; non si presume alcun tasso di cambio.</string>
+    <string name="feature_goals_ui_moved_to">Obiettivo spostato in %1$s</string>
+    <string name="feature_goals_ui_undo">Annulla</string>
+    <string name="feature_goals_ui_to_go">mancano %1$s</string>
 </resources>

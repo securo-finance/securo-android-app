@@ -53,6 +53,9 @@
     <string name="feature_recurring_ui_price_history">Árelőzmények</string>
     <string name="feature_recurring_ui_price_history_not_enough">Még nincs elég terhelés az árak összehasonlításához.</string>
     <string name="feature_recurring_ui_price_history_none">Az ár nem változott.</string>
+    <string name="feature_recurring_ui_price_changes_title">Legutóbbi árváltozások (elmúlt 30 nap)</string>
+    <string name="feature_recurring_ui_price_increased">Az ár emelkedett</string>
+    <string name="feature_recurring_ui_price_decreased">Az ár csökkent</string>
     <string name="feature_recurring_ui_next">Következő: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">A következő dátum a módosítás szinkronizálása után frissül.</string>
     <string name="feature_recurring_ui_edit_note">A módosítás a jövőbeli tranzakciókra vonatkozik; a már létrehozottak nem változnak.</string>

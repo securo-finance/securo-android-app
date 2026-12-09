@@ -27,11 +27,11 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s vroeg om te wachten met de volgende synchronisatie, dus er kwam niets nieuws binnen</string>
     <string name="feature_connections_ui_disconnected">%1$s ontkoppeld</string>
+    <string name="feature_connections_ui_connected">Bank succesvol verbonden</string>
+    <string name="feature_connections_ui_reconnected">Bank heeft opnieuw verbinding gemaakt</string>
     <string name="feature_connections_ui_no_browser">Geen browser op deze telefoon kan de pagina openen</string>
     <string name="feature_connections_ui_renew_title">Koppeling vernieuwen</string>
     <string name="feature_connections_ui_choose_provider">Hoe wil je koppelen?</string>
-    <string name="feature_connections_ui_no_providers_title">Geen bankaanbieders</string>
-    <string name="feature_connections_ui_no_providers">Op deze server is nog geen bankaanbieder ingesteld. De beheerder kan er een toevoegen in de serverconfiguratie.</string>
     <string name="feature_connections_ui_flow_token">Plak hier een installatietoken</string>
     <string name="feature_connections_ui_flow_oauth">Kies je bank en keur het goed in de browser</string>
     <string name="feature_connections_ui_flow_web">Alleen via Securo op het web</string>
@@ -62,7 +62,6 @@
     <string name="feature_connections_ui_error_no_accounts">De bank heeft geen enkele rekening gedeeld. Koppel opnieuw en kies er minstens één.</string>
     <string name="feature_connections_ui_error_token_used">Dat installatietoken is al gebruikt. Maak een nieuw aan en plak het.</string>
     <string name="feature_connections_ui_error_session_expired">De banksessie is verlopen. Begin opnieuw.</string>
-    <string name="feature_connections_ui_error_not_configured">Deze aanbieder is niet meer ingesteld op de server.</string>
     <string name="feature_connections_ui_settings_title">Koppelingsinstellingen</string>
     <string name="feature_connections_ui_settings_name">Naam</string>
     <string name="feature_connections_ui_settings_name_hint">Laat leeg om de naam van de bank te gebruiken.</string>
@@ -87,4 +86,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s bijgewerkt</string>
     <string name="feature_connections_ui_beta">Bèta</string>
     <string name="feature_connections_ui_beta_note">In bèta: de koppeling wordt afgerond in de webapp van Securo, niet in deze app, dus je moet in de browser ingelogd zijn.</string>
+    <string name="feature_connections_ui_unavailable">Een bank koppelen is nog niet beschikbaar.</string>
 </resources>

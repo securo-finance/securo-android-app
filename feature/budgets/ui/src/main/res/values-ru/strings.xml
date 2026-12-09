@@ -46,6 +46,8 @@
     <string name="feature_budgets_ui_over">Превышение %1$s</string>
     <string name="feature_budgets_ui_used">Использовано %1$s</string>
     <string name="feature_budgets_ui_includes_projected">Включает ожидающие и прогнозируемые расходы</string>
+    <string name="feature_budgets_ui_per_day">Тратьте не больше %1$s в день, чтобы уложиться в бюджет</string>
+    <string name="feature_budgets_ui_pace_mark">Метка показывает, где был бы ровный темп сегодня</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d превышен</item>
         <item quantity="few">%d превышены</item>
@@ -114,4 +116,7 @@
     <string name="feature_budgets_ui_copy_from">Скопировать из предыдущего месяца</string>
     <string name="feature_budgets_ui_copy_from_title">Скопировать из %1$s</string>
     <string name="feature_budgets_ui_copy_none">В этом месяце нет бюджетов для копирования</string>
+    <string name="feature_budgets_ui_context_past">Потрачено в том месяце: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Потрачено в том месяце: %1$s · Месяцем ранее: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Спланировать следующий месяц</string>
 </resources>

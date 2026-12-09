@@ -1,13 +1,12 @@
 package com.usesecuro.feature.transactions.ui.editor
 
-import com.usesecuro.feature.transactions.ui.TransactionMessages
+import com.usesecuro.feature.transactions.ui.PendingTransactionDelete
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.ui.category.CategoryOption
-import com.usesecuro.feature.accounts.repositoryapi.AccountType
 import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
 import com.usesecuro.feature.categories.repositoryapi.CategoriesRepository
@@ -19,6 +18,7 @@ import com.usesecuro.feature.recurring.repositoryapi.RecurringDraft
 import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
 import com.usesecuro.feature.recurring.repositoryapi.RecurringRepository
 import com.usesecuro.feature.recurring.repositoryapi.RecurringType
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.transactions.repositoryapi.AttachmentQueue
@@ -69,7 +69,8 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     attachmentQueue: AttachmentQueue,
     attachmentsRepository: TransactionAttachmentsRepository,
     documentFiles: DocumentFiles,
-    private val messages: TransactionMessages = TransactionMessages(),
+    private val pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
+    @Assisted("kind") presetKind: TransactionEditorKind? = null,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -79,6 +80,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
             @Assisted("date") date: String?,
             @Assisted("accountId") accountId: String?,
             @Assisted("duplicateOf") duplicateOf: String?,
+            @Assisted("kind") kind: TransactionEditorKind?,
         ): TransactionEditorViewModel
     }
 
@@ -86,8 +88,8 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         TransactionEditorUiState(
             isNew = transactionId == null,
             form = TransactionForm(
-                date = presetDate?.let(LocalDate::parse) ?: java.time.LocalDate.now()
-                    .toKotlinLocalDate()
+                kind = formKindFor(presetKind, transactionId, duplicateOf),
+                date = presetDate?.let(LocalDate::parse) ?: java.time.LocalDate.now().toKotlinLocalDate()
             ),
         ),
     )
@@ -98,6 +100,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     private val creation =
         PickerCreation(categoriesRepository, payeesRepository, _uiState, viewModelScope)
     private var suggestionSearch: Job? = null
+    private val autoFill = DescriptionAutoFill()
 
     /** Files picked before Securo has the transaction; the section's state. */
     val queuedAttachments = QueuedAttachments(
@@ -109,8 +112,12 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     )
 
     init {
+        // Server currencies (picker under "More details", hidden while empty) never hold the form back.
         viewModelScope.launch {
-            // Independent loads run side by side; the form shows once they're in.
+            authRepository.supportedCurrencies().let { list -> _uiState.update { it.copy(currencies = list) } }
+        }
+        viewModelScope.launch {
+            // Independent loads run side by side (all on the device); the form shows once they're in.
             val accounts = async { accountsRepository.observeAccounts().first() }
             val categories = async { categoriesRepository.observeCategories().first() }
             val groups = async {
@@ -127,7 +134,6 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
                 if (duplicateOf != null) groupsRepository.observeGroups().first() else emptyList()
             }
             val primary = async { accountsRepository.primaryCurrency.first()?.value }
-            val currencies = async { authRepository.supportedCurrencies() }
             val payees = async {
                 payeesRepository.observePayees().first()
                     .map { PayeeOption(it.id, it.name, it.isFavorite) }
@@ -143,19 +149,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
             }
             val options = accounts.await()
                 .filter { !it.isClosed || it.id == loaded?.accountId }
-                .map { account ->
-                    AccountOption(
-                        account.id,
-                        account.name,
-                        account.currency.value,
-                        account.currentBalance,
-                        account.institutionName,
-                        // Credit cards only: their details carry the cycle.
-                        billing = account.creditCard?.let { BillingCycle(it.statementCloseDay, it.paymentDueDay) },
-                        balanceInPrimary = account.balanceInPrimaryCurrency,
-                        isLoan = account.type == AccountType.LOAN,
-                    )
-                }
+                .map { it.toEditorOption() }
             val allCategories = categories.await()
             val groupNames = groups.await()
             val copySource = source.await()
@@ -180,7 +174,6 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
                     linkedRule = linkedRule,
                     feeOf = feeOf,
                     otherSideId = otherSideId,
-                    currencies = currencies.await(),
                     primaryCurrency = primary.await(),
                     // Like Securo 0.16.5, a new transaction has no account until the user picks one,
                     // unless the form was opened from an account.
@@ -291,17 +284,21 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         suggestionSearch = viewModelScope.launch {
             delay(SUGGESTION_DEBOUNCE_MILLIS.milliseconds)
             val found = suggestions.search(query)
-            _uiState.update { it.copy(suggestions = found) }
+            val same = suggestions.exact(query)
+            val state = _uiState.value
+            val form = autoFill.apply(state.form, same, state.accounts, state.categories)
+            _uiState.update { it.copy(suggestions = found, form = form) }
         }
     }
 
     /**
-     * Fills the form from a past transaction: everything but the amount (left empty), its fee
-     * (off) and the date (today). An account, a second account or a category that's no longer
+     * Fills the form from a past transaction: everything but its fee (off) and the date (today);
+     * an amount already typed stays. An account, a second account or a category that's no longer
      * offered keeps what the form had.
      */
     fun pickSuggestion(transaction: Transaction) {
         suggestionSearch?.cancel()
+        autoFill.forget()
         _uiState.update { state -> state.withCopied(state.form.copiedFrom(transaction, today())) }
     }
 
@@ -326,7 +323,7 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
             // A new transaction takes the files picked for it (once those still being read are
             // kept); they upload once it syncs.
             saver.save(state, amount, scope, feeTexts)?.let { queuedAttachments.attachTo(it) }
-            _uiState.update { it.copy(isDone = true) }
+            _uiState.update { it.copy(isDone = true, isSaved = true) }
         }
     }
 
@@ -335,11 +332,13 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         queuedAttachments.discardDrafts()
     }
 
+    /** A series deletes at once (its dialog was the confirmation); one transaction waits for Undo. */
     fun delete(scope: SeriesScope = SeriesScope.THIS) {
-        val transaction = _uiState.value.transaction ?: return
+        val state = _uiState.value
+        val transaction = state.transaction ?: return
         viewModelScope.launch {
-            repository.delete(transaction.id, scope)
-            messages.postDeleted()
+            if (state.isSeries) repository.delete(transaction.id, scope)
+            else pendingDelete.hold(transaction.id, isTransfer = state.isTransfer)
             _uiState.update { it.copy(isDone = true) }
         }
     }
@@ -378,12 +377,8 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
         val state = _uiState.value
         val transaction = state.transaction ?: return
         if (!state.canUnlinkRecurring) return
-        _uiState.update {
-            it.copy(
-                linkedRule = null,
-                transaction = transaction.copy(recurringId = null, isRecurring = false)
-            )
-        }
+        val unlinked = transaction.copy(recurringId = null, isRecurring = false)
+        _uiState.update { it.copy(linkedRule = null, transaction = unlinked) }
         viewModelScope.launch { repository.unlinkRecurring(transaction.id) }
     }
 

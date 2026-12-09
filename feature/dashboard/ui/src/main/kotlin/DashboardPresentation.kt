@@ -27,10 +27,17 @@ internal data class DashboardPresentation(
     /** Change from the previous month, as a fraction (0.12 = +12%); `null` when unknown. */
     val incomeChange: Double?,
     val expensesChange: Double?,
+    /**
+     * Whether the month is still going: its totals so far are set against a whole previous month,
+     * so the change is told without calling it good or bad (the web shows last month muted too).
+     */
+    val monthInProgress: Boolean = false,
     /** Top categories plus "Other" (a `null` name), largest first. */
     val categories: List<CategoryShare>,
     val trend: List<MonthTotals>,
     val upcoming: List<UpcomingTransaction>,
+    /** What every recurring row still to come this month adds up to, not only the ones shown. */
+    val upcomingTotals: UpcomingTotals? = null,
     val uncategorizedCount: Int,
     val uncategorizedAmount: Money,
     val fetchedAtEpochMillis: Long,
@@ -89,7 +96,20 @@ internal data class CategoryShare(
     val share: Double,
     /** The categories in the slice (several for "Other"; a `null` id is uncategorized spending). */
     val categoryIds: Set<String?> = emptySet(),
-)
+) {
+    /**
+     * Spending with no category. The server names it in its own language ("Sem categoria"), so the
+     * phone shows its own word for it instead.
+     */
+    val isUncategorized: Boolean get() = name != null && categoryIds == setOf(null)
+
+    /** The slice's name: the category's, or the phone's word for "Other" or "Uncategorized". */
+    fun label(other: String, uncategorized: String): String = when {
+        name == null -> other
+        isUncategorized -> uncategorized
+        else -> name
+    }
+}
 
 internal const val MAX_CATEGORIES = 5
 
@@ -103,9 +123,11 @@ internal fun DashboardSnapshot.toPresentation(today: LocalDate? = null): Dashboa
         expenses = summary.expenses,
         incomeChange = previousMonth?.let { change(summary.income.amount, it.income.amount) },
         expensesChange = previousMonth?.let { change(summary.expenses.amount, it.expenses.amount) },
+        monthInProgress = today != null && isInProgress(month, today),
         categories = spendingByCategory.topWithOther(summary.expenses),
         trend = monthlyTrend,
         upcoming = upcoming.take(MAX_UPCOMING),
+        upcomingTotals = upcomingTotals(upcoming),
         uncategorizedCount = summary.uncategorizedCount,
         uncategorizedAmount = summary.uncategorizedAmount,
         fetchedAtEpochMillis = fetchedAtEpochMillis,
@@ -153,6 +175,11 @@ internal fun projectedSpend(expenses: Money, month: LocalDate, today: LocalDate)
     return Money(amount, expenses.currency)
 }
 
+/** [today] falls in [month] and isn't its last day, so the month's totals can still grow. */
+internal fun isInProgress(month: LocalDate, today: LocalDate): Boolean =
+    today.year == month.year && today.month == month.month &&
+        today.day < today.toJavaLocalDate().lengthOfMonth()
+
 /** The pending group shares line, once they reach a cent ([pending] positive: owed to the user). */
 internal fun owedLine(balance: Money, pending: Money?): OwedLine? {
     if (pending == null || pending.amount.abs() < MIN_PENDING || pending.currency != balance.currency) return null
@@ -161,7 +188,28 @@ internal fun owedLine(balance: Money, pending: Money?): OwedLine? {
 
 private val MIN_PENDING = BigDecimal("0.01")
 
-private const val MAX_UPCOMING = 5
+/**
+ * The month's fixed commitment: bills and income still to come. A side is `null` when it has no
+ * rows (the card shows only the other).
+ */
+@Immutable
+internal data class UpcomingTotals(val bills: Money?, val income: Money?)
+
+/**
+ * Sums every row in [upcoming], split into bills and income; `null` when there are none or when
+ * they are in more than one currency (an amount the server couldn't convert), so no wrong total
+ * is ever shown.
+ */
+internal fun upcomingTotals(upcoming: List<UpcomingTransaction>): UpcomingTotals? {
+    if (upcoming.isEmpty() || upcoming.map { it.amount.currency }.distinct().size > 1) return null
+    fun List<UpcomingTransaction>.total(): Money? =
+        if (isEmpty()) null else Money(sumOf { it.amount.amount }, first().amount.currency)
+    val (income, bills) = upcoming.partition { it.isIncome }
+    return UpcomingTotals(bills = bills.total(), income = income.total())
+}
+
+/** The next bills only: the rest is one tap away in Recurring. */
+private const val MAX_UPCOMING = 3
 
 private fun List<MonthTotals>.previousOf(month: LocalDate): MonthTotals? {
     val index = indexOfFirst { it.month == month }

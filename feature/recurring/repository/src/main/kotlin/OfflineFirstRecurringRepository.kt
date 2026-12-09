@@ -1,6 +1,7 @@
 package com.usesecuro.feature.recurring.repository
 
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistory
+import com.usesecuro.feature.recurring.repositoryapi.RecentPriceChange
 import com.usesecuro.core.syncapi.SyncStatus
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
@@ -175,6 +176,9 @@ internal class OfflineFirstRecurringRepository @Inject constructor(
     // Read online and kept in memory: Securo recomputes it from the linked transactions each time.
     override suspend fun priceHistory(id: String): RecurringResult<PriceHistory> =
         remote.priceHistory(id)
+
+    override suspend fun recentPriceChanges(): RecurringResult<List<RecentPriceChange>> =
+        remote.recentPriceChanges()
 
     private suspend fun generate(): RecurringResult<Int> {
         // Rules created offline must exist on the server before it can generate them.

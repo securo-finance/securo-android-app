@@ -244,4 +244,22 @@
     <string name="feature_settings_ui_access_log_email_pending">esperando la confirmación del titular de la cuenta</string>
     <string name="feature_settings_ui_access_log_other_changes">También se cambió: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Tu servidor aún no guarda un registro de acceso. Necesita Securo 0.23 o posterior.</string>
+    <string name="feature_settings_ui_section_organize">Organizar</string>
+    <string name="feature_settings_ui_organize_categories">Categorías</string>
+    <string name="feature_settings_ui_organize_categories_body">Nombres, colores y grupos para tus gastos</string>
+    <string name="feature_settings_ui_organize_payees">Beneficiarios</string>
+    <string name="feature_settings_ui_organize_payees_body">Personas y empresas a las que pagas</string>
+    <string name="feature_settings_ui_organize_rules">Reglas</string>
+    <string name="feature_settings_ui_organize_rules_body">Categorías y descripciones automáticas</string>
+    <string name="feature_settings_ui_organize_import">Importar</string>
+    <string name="feature_settings_ui_organize_import_body">Extractos bancarios: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Conexiones bancarias</string>
+    <string name="feature_settings_ui_organize_connections_body">Bancos que sincronizan cuentas y transacciones</string>
+    <string name="feature_settings_ui_page_account_body">Espacio, moneda, servidor, cerrar sesión</string>
+    <string name="feature_settings_ui_page_organize_body">Categorías, beneficiarios, reglas, importar</string>
+    <string name="feature_settings_ui_page_appearance_body">Tema, colores, color del espacio</string>
+    <string name="feature_settings_ui_page_privacy_body">Ocultar importes, capturas, logotipos</string>
+    <string name="feature_settings_ui_page_security_body">Huella, contraseña, verificación en dos pasos</string>
+    <string name="feature_settings_ui_page_transactions_body">Impuestos y comisiones, adjuntos</string>
+    <string name="feature_settings_ui_page_data_body">Copia sin conexión, copias de seguridad, exportar</string>
 </resources>

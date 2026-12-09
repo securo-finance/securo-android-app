@@ -1,7 +1,5 @@
 package com.usesecuro.feature.transactions.ui
 
-import com.usesecuro.feature.transactions.repositoryapi.BulkResult
-import kotlinx.coroutines.flow.filter
 import com.usesecuro.core.common.time.MonthClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -29,6 +27,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -48,9 +49,22 @@ internal class TransactionsViewModel @Inject constructor(
     groupsRepository: GroupsRepository,
     documentFiles: DocumentFiles,
     @Dispatcher(Default) private val defaultDispatcher: CoroutineDispatcher,
-    messages: TransactionMessages = TransactionMessages(),
+    private val pendingDelete: PendingTransactionDelete = PendingTransactionDelete(repository),
+    private val settings: SettingsRepository,
     private val clock: MonthClock,
 ) : ViewModel() {
+
+    /** The list still owes its one-time swipe hint on this phone. */
+    val swipeHintOwed: StateFlow<Boolean> = settings.preferences.map { !it.swipeHintShown }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** The hint ran, or a row was swiped by hand: either way the gesture is known. */
+    fun swipeHintShown() {
+        viewModelScope.launch {
+            if (!settings.preferences.first().swipeHintShown) settings.markSwipeHintShown()
+        }
+    }
 
     private fun currentMonth(): LocalDate = clock.currentMonth()
 
@@ -76,16 +90,6 @@ internal class TransactionsViewModel @Inject constructor(
     /** Multi-select and the bulk actions (category, tags, group, transfer link, delete). */
     private val selection =
         TransactionSelection(repository, viewModelScope, documentFiles, accountsRepository)
-
-    init {
-        // A transaction deleted from its form: the list says so, like a bulk delete.
-        viewModelScope.launch {
-            messages.deleted.filter { it }.collect {
-                messages.consumeDeleted()
-                selection.show(BulkOutcome(BulkAction.DELETE, BulkResult(changed = 1)))
-            }
-        }
-    }
 
     private val options = combine(
         accountsRepository.observeAccounts(),
@@ -175,6 +179,20 @@ internal class TransactionsViewModel @Inject constructor(
     /** Clears the whole review queue (Securo 0.22); the rows lose their "New" badge. */
     fun markAllReviewed() {
         viewModelScope.launch { repository.markAllReviewed() }
+    }
+
+    /** A row swiped away: hidden at once, deleted when the app's Undo snackbar goes. */
+    fun swipeDelete(transaction: Transaction) {
+        if (!transaction.canSwipeDelete) return
+        swipeHintShown()
+        viewModelScope.launch { pendingDelete.hold(transaction.id, isTransfer = transaction.transfer != null) }
+    }
+
+    /** A row swiped toward the end: reviewed without opening it, so its "New" badge goes. */
+    fun markReviewed(transaction: Transaction) {
+        if (!transaction.canSwipeReview) return
+        swipeHintShown()
+        viewModelScope.launch { repository.markReviewed(transaction.id) }
     }
 
     fun deleteSelected() = selection.delete()

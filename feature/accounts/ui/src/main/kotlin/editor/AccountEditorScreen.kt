@@ -25,14 +25,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import com.usesecuro.core.ui.form.PinnedSaveForm
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -125,13 +123,22 @@ private fun AccountFormContent(
     val form = uiState.form
     val errors = uiState.errors
     val isCard = form.type == AccountType.CREDIT_CARD
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    val scroll = rememberScrollState()
+    // Save is far from the name: a missing name is scrolled into view, so the tap shows why.
+    LaunchedEffect(errors) {
+        if (AccountFormError.NAME_REQUIRED in errors) scroll.animateScrollTo(0)
+    }
+    // Save is pinned above the keyboard: a card's limit, days and minimum no longer push it out of reach.
+    PinnedSaveForm(
+        scrollState = scroll,
+        saveText = if (canWrite) {
+            stringResource(if (uiState.isNew) R.string.feature_accounts_ui_create else R.string.feature_accounts_ui_save)
+        } else {
+            null
+        },
+        onSave = onSave,
+        modifier = modifier,
     ) {
         val autoFocus = rememberAutoFocus()
         SecuroTextField(
@@ -226,17 +233,7 @@ private fun AccountFormContent(
             )
         }
 
-        if (LocalWorkspaceAccess.current.canWrite) {
-            // Set apart from the form's fields.
-            Button(
-                onClick = onSave,
-                modifier = Modifier.padding(top = dims.spacing.xl).fillMaxWidth()
-            ) {
-                Text(stringResource(if (uiState.isNew) R.string.feature_accounts_ui_create else R.string.feature_accounts_ui_save))
-            }
-        } else {
-            ReadOnlyNotice()
-        }
+        if (!canWrite) ReadOnlyNotice()
     }
 }
 
@@ -250,10 +247,10 @@ private fun TypeChips(selected: AccountType, onSelect: (AccountType) -> Unit) {
         listOf(first, second).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                 row.forEach { type ->
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = type == selected,
                         onClick = { onSelect(type) },
-                        label = { Text(stringResource(type.labelRes)) },
+                        label = stringResource(type.labelRes),
                     )
                 }
             }

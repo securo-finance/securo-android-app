@@ -35,6 +35,9 @@
     <string name="feature_transactions_ui_discard">Zahodiť</string>
     <string name="feature_transactions_ui_empty_title">Tento mesiac žiadne transakcie</string>
     <string name="feature_transactions_ui_empty_body">Pridajte ju tlačidlom nižšie alebo potiahnite nadol na obnovenie.</string>
+    <string name="feature_transactions_ui_empty_body_import">Načítajte celý mesiac naraz z bankového výpisu, alebo pridávajte transakcie jednu po druhej.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Tu sa zobrazia transakcie zaznamenané tento mesiac.</string>
+    <string name="feature_transactions_ui_empty_import">Importovať výpis</string>
     <string name="feature_transactions_ui_no_match_title">Žiadne transakcie nezodpovedajú</string>
     <string name="feature_transactions_ui_no_match_body">Skúste iné hľadanie alebo zrušte filtre.</string>
     <string name="feature_transactions_ui_not_cached_title">Tento mesiac ešte nie je v tomto zariadení</string>
@@ -90,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Vylúčiť z prehľadov</string>
     <string name="feature_transactions_ui_exclude_body">Počíta sa do zostatkov, ale nie do prehľadov príjmov a výdavkov.</string>
     <string name="feature_transactions_ui_delete">Odstrániť</string>
-    <string name="feature_transactions_ui_delete_title">Odstrániť transakciu?</string>
-    <string name="feature_transactions_ui_delete_body">Táto transakcia a jej prílohy budú odstránené.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Odstránia sa obe strany tohto prevodu.</string>
     <string name="feature_transactions_ui_notice_shared">Zdieľa ju iný člen skupiny: dá sa len zobraziť.</string>
     <string name="feature_transactions_ui_notice_synced">Transakcia synchronizovaná z banky: meniť sa dá len kategória, poznámky a príznaky.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transakcia synchronizovaná z banky: suma, dátum a účet pochádzajú z vašej banky. Môžete ju premenovať; text banky sa zachová.</string>
@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s sa nepripojil: Securo ho neprijalo.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s sa nepripojil: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s sa nepripojil: kópiu uloženú v tomto zariadení sa už nepodarilo prečítať.</string>
-    <string name="feature_transactions_ui_attachments_loading">Načítavajú sa prílohy…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Prílohy sa nepodarilo načítať.</string>
     <string name="feature_transactions_ui_attachments_retry">Skúsiť znova</string>
     <string name="feature_transactions_ui_attachments_add_first">Klepnutím pridáte súbory</string>
@@ -316,7 +315,7 @@
         <item quantity="other">Rozdeliť %1$d transakcií</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Každá transakcia sa rozdelí s týmito členmi. Presné sumy nastavte pri každej zvlášť v jej formulári.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Zatiaľ nemáte skupinu na delenie. Vytvorte ju v časti Správa › Skupiny.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Zatiaľ nemáte skupinu na delenie. Vytvorte ju v časti Majetok › Skupiny.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Prevody, poplatky, série splátok a už rozdelené transakcie zostanú, ako sú.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transakcia rozdelená so skupinou</item>
@@ -392,7 +391,9 @@
     <string name="feature_transactions_ui_paid">Zaplatené</string>
     <string name="feature_transactions_ui_paid_body">Peniaze už boli prevedené. Vypnite pri účte, ktorý ste ešte nezaplatili.</string>
     <string name="feature_transactions_ui_badge_unpaid">Nezaplatené</string>
-    <string name="feature_transactions_ui_extra_options">Ďalšie možnosti</string>
+    <string name="feature_transactions_ui_more_details">Ďalšie podrobnosti</string>
+    <string name="feature_transactions_ui_save_check">Skontrolujte: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Mena, poplatok, poznámky a ďalšie</string>
     <string name="feature_transactions_ui_badge_new">Nové</string>
     <string name="feature_transactions_ui_filter_unreviewed">Neskontrolované</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Označiť všetko ako skontrolované</string>
@@ -407,6 +408,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Zadajte, koľko každý zaplatil, v rámci prijatej sumy.</string>
     <string name="feature_transactions_ui_receipt_read">Načítať účtenku</string>
     <string name="feature_transactions_ui_receipt_reading">Načítavanie účtenky…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Stále načítavame. Môže to trvať minútu.</string>
     <string name="feature_transactions_ui_receipt_title">Účtenka</string>
     <string name="feature_transactions_ui_receipt_matches">Zhody</string>
     <string name="feature_transactions_ui_receipt_attach">Priložiť</string>
@@ -478,4 +480,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Má náhrady</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Je náhradou</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Neprepojené</string>
+    <string name="feature_transactions_ui_caught_up_title">Všetko hotové!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nič na kontrolu</string>
+    <string name="feature_transactions_ui_show_all">Zobraziť všetky</string>
+    <string name="feature_transactions_ui_deleted_undo">Transakcia odstránená</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Prevod odstránený</string>
+    <string name="feature_transactions_ui_undo">Späť</string>
+    <string name="feature_transactions_ui_mark_reviewed">Označiť ako skontrolovanú</string>
+    <string name="feature_transactions_ui_date_today">Dnes</string>
+    <string name="feature_transactions_ui_date_yesterday">Včera</string>
+    <string name="feature_transactions_ui_bulk_total">Spolu</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Odpojené od %1$s</string>
+    <string name="feature_transactions_ui_set_category">Nastaviť kategóriu</string>
 </resources>

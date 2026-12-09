@@ -273,7 +273,9 @@ internal fun AccountField(
                 it.name,
                 it.currency,
                 it.balance,
-                it.institution
+                it.institution,
+                kind = it.kind,
+                logoUrl = it.logoUrl,
             )
         },
         onSelect = { onSelect(it.id) },

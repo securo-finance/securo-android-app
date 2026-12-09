@@ -1,5 +1,8 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.foundation.layout.Box
+import com.usesecuro.core.designsystem.theme.MovingItem
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,26 +19,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
 import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +67,9 @@ import com.usesecuro.feature.assets.ui.performance.PerformanceRoute
 import com.usesecuro.feature.assets.ui.trades.TradesUiState
 import com.usesecuro.feature.assets.ui.trades.TradesViewModel
 import kotlinx.coroutines.launch
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 @Composable
 internal fun AssetsRoute(
@@ -88,6 +92,8 @@ internal fun AssetsRoute(
         onRefresh = { viewModel.refresh(showProgress = true) },
         onRefreshAllPrices = viewModel::refreshAllPrices,
         onDismissPriceRefresh = viewModel::dismissPriceRefresh,
+        onUndoArchive = viewModel::undoArchive,
+        onArchivedMoveShown = viewModel::archivedMoveShown,
         onShowArchived = viewModel::setShowArchived,
         onSaveWallet = viewModel::saveWallet,
         onDeleteWallet = viewModel::deleteWallet,
@@ -139,6 +145,8 @@ internal fun AssetsScreen(
     onMoveWallet: (id: String, up: Boolean) -> Unit = { _, _ -> },
     holdingActionHandlers: HoldingActions = HoldingActions(),
     onDismissPriceRefresh: () -> Unit = {},
+    onUndoArchive: (assetId: String) -> Unit = {},
+    onArchivedMoveShown: (ArchivedMove) -> Unit = {},
     onBack: (() -> Unit)? = null,
     performance: @Composable () -> Unit = {},
 ) {
@@ -149,7 +157,7 @@ internal fun AssetsScreen(
     val offlineText = stringResource(R.string.feature_assets_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
@@ -157,7 +165,7 @@ internal fun AssetsScreen(
         tradesState.errorDetail ?: tradesState.error?.let { stringResource(it.messageRes) }
     LaunchedEffect(tradeError) {
         if (tradeError != null) {
-            if (offlineNotice.shouldShow(tradeError, offlineText)) snackbarHostState.showSnackbar(tradeError)
+            if (offlineNotice.shouldShow(tradeError, offlineText)) snackbarHostState.showSnackbar(tradeError, SnackbarTone.Error)
             tradeActions.onDismissError()
         }
     }
@@ -178,6 +186,7 @@ internal fun AssetsScreen(
             onDismissPriceRefresh()
         }
     }
+    ArchivedMoveMessage(uiState.archivedMove, snackbarHostState, onUndoArchive, onArchivedMoveShown)
     // The tabs are pages: swiping the content moves between them, like tapping a tab.
     val pagerState = rememberPagerState { AssetsTab.entries.size }
     val scope = rememberCoroutineScope()
@@ -203,17 +212,11 @@ internal fun AssetsScreen(
                 title = stringResource(R.string.feature_assets_ui_title),
                 onBack = onBack,
                 actions = {
-                    // "Refresh all prices" runs from the FAB menu; its progress shows here.
-                    if (uiState.refreshingAllPrices) {
-                        CircularProgressIndicator(
-                            Modifier.size(dims.icon.medium).padding(end = dims.spacing.m),
-                        )
-                    }
                     // Viewers have no FAB menu: the import screen shows them the past imports, read only.
                     if (!canWrite) {
                         IconButton(onClick = { onNavigate(AssetImportKey) }) {
                             Icon(
-                                Icons.Rounded.FileUpload,
+                                ImageVector.vectorResource(SecuroIcons.Import),
                                 stringResource(R.string.feature_assets_ui_import)
                             )
                         }
@@ -238,161 +241,166 @@ internal fun AssetsScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            PrimaryTabRow(selectedTabIndex = tab.ordinal) {
-                AssetsTab.entries.forEach { option ->
-                    Tab(
-                        selected = tab == option,
-                        // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
-                        unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        onClick = { scope.launch { pagerState.animateScrollToPage(option.ordinal) } },
-                        text = { Text(stringResource(option.labelRes)) },
-                    )
+        // "Refresh all prices" runs from the FAB menu; the line over the tabs' top edge shows it working
+        // and takes no room, so nothing in the bar or the list moves while it runs.
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            Column(Modifier.fillMaxSize()) {
+                PrimaryTabRow(selectedTabIndex = tab.ordinal) {
+                    AssetsTab.entries.forEach { option ->
+                        Tab(
+                            selected = tab == option,
+                            // Unselected labels in onSurfaceVariant, as Material 3 specifies: only the selected one takes the accent.
+                            unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            onClick = { scope.launch { pagerState.animateScrollToPage(option.ordinal) } },
+                            text = { Text(stringResource(option.labelRes)) },
+                        )
+                    }
                 }
-            }
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize().settleOnWholePage(pagerState),
-                key = { it }) { page ->
-                if (AssetsTab.entries[page] == AssetsTab.PERFORMANCE) {
-                    performance()
-                } else if (AssetsTab.entries[page] == AssetsTab.TRANSACTIONS) {
-                    TradesPane(
-                        uiState = tradesState,
-                        onOpenTrade = { trade ->
-                            onNavigate(
-                                TradeEditorKey(
-                                    trade.assetId,
-                                    trade.id
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier.fillMaxSize().settleOnWholePage(pagerState),
+                    key = { it }) { page ->
+                    if (AssetsTab.entries[page] == AssetsTab.PERFORMANCE) {
+                        performance()
+                    } else if (AssetsTab.entries[page] == AssetsTab.TRANSACTIONS) {
+                        TradesPane(
+                            uiState = tradesState,
+                            onOpenTrade = { trade ->
+                                onNavigate(
+                                    TradeEditorKey(
+                                        trade.assetId,
+                                        trade.id
+                                    )
                                 )
-                            )
-                        },
-                        onSelectKind = tradeActions.onSelectKind,
-                        onRefresh = tradeActions.onRefresh,
-                    )
-                } else {
-                    PullToRefreshBox(
-                        isRefreshing = uiState.isRefreshing,
-                        onRefresh = onRefresh,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        val holdings = uiState.holdings
-                        val controls: @Composable (fillWidth: Boolean) -> Unit = { fillWidth ->
-                            HoldingsControls(
-                                showArchivedChip = uiState.offersArchived,
-                                showArchived = uiState.showArchived,
-                                onShowArchived = onShowArchived,
-                                onNewWallet = { editingWallet = WalletEdit(null, "", WalletColors.first()) }.takeIf { canWrite },
-                                fillWidth = fillWidth,
-                            )
-                        }
-                        // The list's rows, under the cards.
-                        val listContent: LazyListScope.() -> Unit = {
-                            if (holdings == null) {
-                                item(key = AssetsScreenItem.LOADING.key) { ShimmerList() }
-                            } else {
-                                item(key = AssetsScreenItem.SUMMARY.key) { SummaryCard(holdings) }
-                                val trend = uiState.portfolio
-                                if (trend != null) {
-                                    item(key = AssetsScreenItem.PORTFOLIO.key) {
-                                        PortfolioChartCard(
-                                            trend,
-                                            uiState.groups,
-                                            total = holdings.total,
-                                            modifier = Modifier.padding(bottom = dims.spacing.s),
-                                            invested = uiState.invested,
-                                        )
-                                    }
-                                } else if (!uiState.portfolioTried) {
-                                    item(key = AssetsScreenItem.PORTFOLIO.key) {
-                                        PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s))
-                                    }
-                                }
-                                item(key = AssetsScreenItem.CONTROLS.key) { controls(false) }
-                                if (holdings.isEmpty) {
-                                    emptyStateItem(key = AssetsScreenItem.EMPTY.key) {
-                                        AssetsEmptyState(onAdd = {
-                                            onNavigate(
-                                                AssetEditorKey()
-                                            )
-                                        })
-                                    }
+                            },
+                            onSelectKind = tradeActions.onSelectKind,
+                            onRefresh = tradeActions.onRefresh,
+                        )
+                    } else {
+                        SecuroPullToRefreshBox(
+                            isRefreshing = uiState.isRefreshing,
+                            onRefresh = onRefresh,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            val holdings = uiState.holdings
+                            val controls: @Composable (fillWidth: Boolean) -> Unit = { fillWidth ->
+                                HoldingsControls(
+                                    showArchivedChip = uiState.offersArchived,
+                                    showArchived = uiState.showArchived,
+                                    onShowArchived = onShowArchived,
+                                    onNewWallet = { editingWallet = WalletEdit(null, "", WalletColors.first()) }.takeIf { canWrite },
+                                    fillWidth = fillWidth,
+                                )
+                            }
+                            // The list's rows, under the cards.
+                            val listContent: LazyListScope.() -> Unit = {
+                                if (holdings == null) {
+                                    item(key = AssetsScreenItem.LOADING.key) { ShimmerList() }
                                 } else {
-                                    holdings.wallets.forEach { section ->
-                                        val isCollapsed = section.group.id in collapsed
-                                        item(key = "wallet-${section.group.id}") {
-                                            WalletHeader(
-                                                section = section,
-                                                collapsed = isCollapsed,
-                                                onToggle = {
-                                                    collapsed =
-                                                        if (isCollapsed) collapsed - section.group.id else collapsed + section.group.id
-                                                },
-                                                onMore = { walletActions = section.group.id },
-                                            )
-                                        }
-                                        if (!isCollapsed) {
-                                            if (section.assets.isEmpty()) {
-                                                item(key = "wallet-empty-${section.group.id}") {
-                                                    Hint(
-                                                        R.string.feature_assets_ui_wallet_empty
-                                                    )
-                                                }
+                                    item(key = AssetsScreenItem.SUMMARY.key) { MovingItem { SummaryCard(holdings) } }
+                                    val trend = uiState.portfolio
+                                    if (trend != null) {
+                                        item(key = AssetsScreenItem.PORTFOLIO.key) {
+                                            MovingItem {
+                                                PortfolioChartCard(
+                                                    trend,
+                                                    uiState.groups,
+                                                    total = holdings.total,
+                                                    modifier = Modifier.padding(bottom = dims.spacing.s),
+                                                    invested = uiState.invested,
+                                                )
                                             }
-                                            assetRows(section.assets, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
+                                        }
+                                    } else if (!uiState.portfolioTried) {
+                                        item(key = AssetsScreenItem.PORTFOLIO.key) {
+                                            MovingItem { PortfolioChartPlaceholder(Modifier.padding(bottom = dims.spacing.s)) }
                                         }
                                     }
-                                    if (holdings.ungrouped.isNotEmpty()) {
-                                        item(key = AssetsScreenItem.UNGROUPED.key) { SectionHeader(R.string.feature_assets_ui_ungrouped) }
-                                        assetRows(holdings.ungrouped, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
-                                    }
-                                    if (holdings.sold.isNotEmpty()) {
-                                        // Closed at first, like the web: sold holdings are history.
-                                        item(key = AssetsScreenItem.SOLD.key) {
-                                            SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen, onToggle = { soldOpen = !soldOpen })
+                                    item(key = AssetsScreenItem.CONTROLS.key) { MovingItem { controls(false) } }
+                                    if (holdings.isEmpty) {
+                                        emptyStateItem(key = AssetsScreenItem.EMPTY.key) {
+                                            AssetsEmptyState(onAdd = {
+                                                onNavigate(
+                                                    AssetEditorKey()
+                                                )
+                                            })
                                         }
-                                        if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
-                                    }
-                                    if (holdings.archived.isNotEmpty()) {
-                                        item(key = AssetsScreenItem.ARCHIVED.key) { SectionHeader(R.string.feature_assets_ui_archived) }
-                                        assetRows(holdings.archived, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
+                                    } else {
+                                        holdings.wallets.forEach { section ->
+                                            val isCollapsed = section.group.id in collapsed
+                                            item(key = "wallet-${section.group.id}") { MovingItem {
+                                                WalletHeader(
+                                                    section = section,
+                                                    collapsed = isCollapsed,
+                                                    onToggle = {
+                                                        collapsed =
+                                                            if (isCollapsed) collapsed - section.group.id else collapsed + section.group.id
+                                                    },
+                                                    onMore = { walletActions = section.group.id },
+                                                )
+                                            } }
+                                            if (!isCollapsed) {
+                                                if (section.assets.isEmpty()) {
+                                                    item(key = "wallet-empty-${section.group.id}") {
+                                                        MovingItem { Hint(R.string.feature_assets_ui_wallet_empty) }
+                                                    }
+                                                }
+                                                assetRows(section.assets, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
+                                            }
+                                        }
+                                        if (holdings.ungrouped.isNotEmpty()) {
+                                            item(key = AssetsScreenItem.UNGROUPED.key) { MovingItem { SectionHeader(R.string.feature_assets_ui_ungrouped) } }
+                                            assetRows(holdings.ungrouped, holdings.shares, onNavigate, onDiscard, uiState.today, openActions)
+                                        }
+                                        if (holdings.sold.isNotEmpty()) {
+                                            // Closed at first, like the web: sold holdings are history.
+                                            item(key = AssetsScreenItem.SOLD.key) {
+                                                MovingItem { SoldHeader(holdings.sold.size, holdings.soldRealized, soldOpen, onToggle = { soldOpen = !soldOpen }) }
+                                            }
+                                            if (soldOpen) assetRows(holdings.sold, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
+                                        }
+                                        if (holdings.archived.isNotEmpty()) {
+                                            item(key = AssetsScreenItem.ARCHIVED.key) { MovingItem { SectionHeader(R.string.feature_assets_ui_archived) } }
+                                            assetRows(holdings.archived, holdings.shares, onNavigate, onDiscard, onLongClick = openActions)
+                                        }
                                     }
                                 }
                             }
-                        }
-                        BoxWithConstraints(Modifier.fillMaxSize()) {
-                            // Also while the holdings load, so the page doesn't switch layouts when they arrive.
-                            if (holdings?.isEmpty != true && maxWidth >= dims.layout.twoColumnMinWidth) {
-                                // Wide windows (a tablet in landscape): the cards across the width, then
-                                // square-like tiles under each wallet.
-                                HoldingsGrid(
-                                    uiState,
-                                    holdings,
-                                    collapsed,
-                                    soldOpen,
-                                    HoldingsGridActions(
-                                        onNavigate = onNavigate,
-                                        onDiscard = onDiscard,
-                                        onToggleWallet = { id -> collapsed = if (id in collapsed) collapsed - id else collapsed + id },
-                                        onWalletMore = { walletActions = it },
-                                        onToggleSold = { soldOpen = !soldOpen },
-                                        onLongClick = openActions,
-                                    ),
-                                    controls,
-                                )
-                            } else {
-                                LazyColumn(
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                ) { listContent() }
+                            BoxWithConstraints(Modifier.fillMaxSize()) {
+                                // Also while the holdings load, so the page doesn't switch layouts when they arrive.
+                                if (holdings?.isEmpty != true && maxWidth >= dims.layout.twoColumnMinWidth) {
+                                    // Wide windows (a tablet in landscape): the cards across the width, then
+                                    // square-like tiles under each wallet.
+                                    HoldingsGrid(
+                                        uiState,
+                                        holdings,
+                                        collapsed,
+                                        soldOpen,
+                                        HoldingsGridActions(
+                                            onNavigate = onNavigate,
+                                            onDiscard = onDiscard,
+                                            onToggleWallet = { id -> collapsed = if (id in collapsed) collapsed - id else collapsed + id },
+                                            onWalletMore = { walletActions = it },
+                                            onToggleSold = { soldOpen = !soldOpen },
+                                            onLongClick = openActions,
+                                        ),
+                                        controls,
+                                    )
+                                } else {
+                                    LazyColumn(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) { listContent() }
+                                }
                             }
                         }
                     }
                 }
             }
+            WorkingBar(uiState.refreshingAllPrices, Modifier.align(Alignment.TopCenter))
         }
     }
 

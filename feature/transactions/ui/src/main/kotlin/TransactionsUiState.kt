@@ -37,6 +37,13 @@ internal data class TransactionFilters(
         get() = query.isNotBlank() || accountId != null || categoryId != null || type != TypeFilter.ALL || pendingOnly || hideIgnored || flaggedOnly ||
             unpaidOnly || unreadOnly || reimbursement != null
 
+    /**
+     * Only "Unreviewed" is on: an empty result then means the month's triage is done, not that
+     * the filters hid something, so the screen says so instead of "No transactions match".
+     */
+    val isOnlyUnreviewed: Boolean
+        get() = unreadOnly && !copy(unreadOnly = false).isActive
+
     companion object {
         const val UNCATEGORIZED = "__uncategorized__"
     }
@@ -154,7 +161,8 @@ private fun Transaction.matches(filters: TransactionFilters, needle: String): Bo
     if (filters.accountId != null && accountId != filters.accountId && transfer?.counterpartAccountId != filters.accountId) return false
     when (filters.categoryId) {
         null -> Unit
-        TransactionFilters.UNCATEGORIZED -> if (categoryId != null || transfer != null) return false
+        // A split has no category of its own, but every part has one (Securo doesn't count it either).
+        TransactionFilters.UNCATEGORIZED -> if (categoryId != null || transfer != null || isSplitByCategory) return false
         else -> if (categoryId != filters.categoryId) return false
     }
     when (filters.type) {

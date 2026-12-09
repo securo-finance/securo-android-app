@@ -6,7 +6,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import kotlinx.datetime.toJavaLocalDate
 import java.time.format.FormatStyle
 import java.time.format.DateTimeFormatter
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.usesecuro.core.designsystem.theme.StepMotion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +53,10 @@ import kotlinx.datetime.toKotlinLocalDate
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 
+/** What one month's grid draws, kept together so a leaving month keeps its own marks. */
+@Immutable
+private data class ShownMonth(val month: LocalDate, val marks: Map<Int, DayMarks>, val selectedDay: LocalDate?)
+
 /** Red (money out) and green (money in) underlines under a day. */
 @Immutable
 data class DayMarks(val expense: Boolean, val income: Boolean)
@@ -74,7 +82,6 @@ fun MonthCalendar(
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val firstDayOfWeek = remember(locale) { WeekFields.of(locale).firstDayOfWeek.value }
-    val weeks = remember(month, firstDayOfWeek) { calendarWeeks(month, firstDayOfWeek) }
     val weekdays = remember(locale, firstDayOfWeek) {
         (0 until DAYS_PER_WEEK).map {
             java.time.DayOfWeek.of((firstDayOfWeek - 1 + it) % DAYS_PER_WEEK + 1)
@@ -100,24 +107,36 @@ fun MonthCalendar(
                     )
                 }
             }
-            weeks.forEach { week ->
-                Row(Modifier.fillMaxWidth()) {
-                    week.forEach { day ->
-                        Box(
-                            Modifier.weight(1f).aspectRatio(1f),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (day != null) {
-                                val date = LocalDate(month.year, month.month, day)
-                                DayCell(
-                                    date = date,
-                                    day = day,
-                                    marks = marks[day],
-                                    isToday = date == today,
-                                    isSelected = date == selectedDay,
-                                    labels = expenseLabel to incomeLabel,
-                                    onClick = { onSelectDay(date) },
-                                )
+            // Another month steps in from the side time went (the weekdays and legend stay put);
+            // the leaving grid keeps its own marks, so nothing of the new month shows on the old.
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            AnimatedContent(
+                targetState = ShownMonth(month, marks, selectedDay),
+                contentKey = { it.month },
+                transitionSpec = { StepMotion.transition(forward = targetState.month > initialState.month, rtl = rtl) },
+                label = "month",
+            ) { shown ->
+                Column {
+                    remember(shown.month, firstDayOfWeek) { calendarWeeks(shown.month, firstDayOfWeek) }.forEach { week ->
+                        Row(Modifier.fillMaxWidth()) {
+                            week.forEach { day ->
+                                Box(
+                                    Modifier.weight(1f).aspectRatio(1f),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (day != null) {
+                                        val date = LocalDate(shown.month.year, shown.month.month, day)
+                                        DayCell(
+                                            date = date,
+                                            day = day,
+                                            marks = shown.marks[day],
+                                            isToday = date == today,
+                                            isSelected = date == shown.selectedDay,
+                                            labels = expenseLabel to incomeLabel,
+                                            onClick = { onSelectDay(date) },
+                                        )
+                                    }
+                                }
                             }
                         }
                     }

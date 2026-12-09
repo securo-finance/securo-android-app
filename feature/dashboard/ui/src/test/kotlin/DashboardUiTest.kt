@@ -7,6 +7,11 @@ import com.usesecuro.core.model.Money
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.core.ui.format.formatChange
 import com.usesecuro.core.ui.format.formatPercent
+import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
+import com.usesecuro.feature.connections.testing.FakeConnectionsRepository
+import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository
 import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
@@ -15,7 +20,9 @@ import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSummary
 import com.usesecuro.feature.dashboard.repositoryapi.MonthTotals
+import com.usesecuro.feature.dashboard.repositoryapi.UpcomingTransaction
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
+import com.usesecuro.feature.settings.testing.FakeSettingsRepository
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -45,11 +52,17 @@ class DashboardUiTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val transactions = FakeTransactionsRepository()
+    private val connections = FakeConnectionsRepository()
+    private val accounts = FakeAccountsRepository()
+    private val settings = FakeSettingsRepository()
 
     private fun viewModel() = DashboardViewModel(
         repository,
         budgets,
         transactions,
+        connections,
+        accounts,
+        settings,
         UnconfinedTestDispatcher(),
         { LocalDate(2026, 9, 15) }) { september }
 
@@ -82,6 +95,28 @@ class DashboardUiTest {
     }
 
     @Test
+    fun uncategorizedSpendingUsesThePhonesOwnWord() {
+        // The server names spending without a category in its own language.
+        val categories = listOf(
+            spending("Rent", "500"),
+            CategorySpending(null, "Sem categoria", "#6B7280", money("300"), 0.0),
+        )
+        val (rent, uncategorized) = snapshot(spending = categories).toPresentation().categories
+
+        assertEquals("Rent", rent.label(other = "Other", uncategorized = "Uncategorized"))
+        assertEquals("Uncategorized", uncategorized.label(other = "Other", uncategorized = "Uncategorized"))
+    }
+
+    @Test
+    fun otherKeepsItsOwnWordEvenWithUncategorizedInside() {
+        val categories = (1..6).map { spending("C$it", (70 - it * 10).toString()) } +
+            CategorySpending(null, "Sem categoria", "#6B7280", money("5"), 0.0)
+        val other = snapshot(spending = categories).toPresentation().categories.last()
+
+        assertEquals("Other", other.label(other = "Other", uncategorized = "Uncategorized"))
+    }
+
+    @Test
     fun donutTotalAddsUpItsSlicesNotSettledExpenses() {
         // Slices count pending and projected spending, so they can exceed the settled expenses.
         val categories = listOf(spending("Rent", "447.38"), spending("Food", "135.86"))
@@ -100,6 +135,58 @@ class DashboardUiTest {
     }
 
     @Test
+    fun aMonthStillGoingIsNotJudged() {
+        assertTrue(snapshot().toPresentation(today = LocalDate(2026, 9, 6)).monthInProgress)
+        // Its last day, a past month, and no clock: the month's totals are final.
+        assertFalse(snapshot().toPresentation(today = LocalDate(2026, 9, 30)).monthInProgress)
+        assertFalse(snapshot().toPresentation(today = LocalDate(2026, 10, 2)).monthInProgress)
+        assertFalse(snapshot().toPresentation().monthInProgress)
+
+        val spendingIsLower = { change: Double -> change <= 0 }
+        assertEquals(Tone.NEUTRAL, changeTone(-0.8, inProgress = true, isGood = spendingIsLower))
+        assertEquals(Tone.GOOD, changeTone(-0.8, inProgress = false, isGood = spendingIsLower))
+        assertEquals(Tone.BAD, changeTone(0.1, inProgress = false, isGood = spendingIsLower))
+    }
+
+    @Test
+    fun comingUpTotalsCountEveryRowNotOnlyTheListedOnes() {
+        val rows = listOf("1200", "150.50", "89.90", "39.90", "300").mapIndexed { day, amount ->
+            upcoming(amount, isIncome = false, day = day + 1)
+        } + upcoming("5000", isIncome = true, day = 30)
+
+        val totals = upcomingTotals(rows)!!
+
+        assertEquals(money("1780.30"), totals.bills)
+        assertEquals(money("5000"), totals.income)
+    }
+
+    @Test
+    fun comingUpTotalsLeaveOutASideWithNoRows() {
+        val totals = upcomingTotals(listOf(upcoming("100", isIncome = false, day = 5)))!!
+
+        assertEquals(money("100"), totals.bills)
+        assertNull(totals.income)
+        assertNull(upcomingTotals(emptyList()))
+    }
+
+    @Test
+    fun comingUpTotalsAreNotShownAcrossCurrencies() {
+        val unconverted = upcoming("10", isIncome = false, day = 3)
+            .copy(amount = Money(BigDecimal("10.00"), CurrencyCode("USD")))
+
+        assertNull(upcomingTotals(listOf(upcoming("100", isIncome = false, day = 5), unconverted)))
+    }
+
+    private fun upcoming(amount: String, isIncome: Boolean, day: Int) = UpcomingTransaction(
+        description = "Row $day",
+        amount = money(amount),
+        isIncome = isIncome,
+        date = LocalDate(2026, 9, day),
+        categoryName = null,
+        categoryColor = null,
+    )
+
+    @Test
     fun noPreviousMonthMeansNoChange() {
         val presentation = snapshot(income = "0", trend = emptyList()).toPresentation()
 
@@ -108,7 +195,7 @@ class DashboardUiTest {
     }
 
     @Test
-    fun theSummaryLeadsThenUncategorizedThenSpending() {
+    fun theSummaryLeadsThenWhatNeedsAttentionThenSpending() {
         val all =
             dashboardCards(snapshot(uncategorized = 2).toPresentation(), budgets = budgetSummary())
 
@@ -116,7 +203,7 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
-                DashBoardItemsKeys.NO_CATEGORY,
+                DashBoardItemsKeys.ATTENTION,
                 DashBoardItemsKeys.CATEGORIES,
                 DashBoardItemsKeys.BUDGETS,
                 DashBoardItemsKeys.TREND,
@@ -435,6 +522,134 @@ class DashboardUiTest {
     }
 
     @Test
+    fun recentListsTheLatestThatAlreadyHappenedNewestFirst() {
+        val today = LocalDate(2026, 9, 15)
+        val month = (1..9).map { day ->
+            FakeTransactionsRepository.transaction(id = "d$day", date = LocalDate(2026, 9, day * 2))
+        }
+
+        val recent = recentTransactions(month, today)
+
+        // The 16th and later are still to come (Upcoming shows them); the five before, newest first.
+        assertEquals(listOf("d7", "d6", "d5", "d4", "d3"), recent.map { it.id })
+        assertEquals(MAX_RECENT, recent.size)
+    }
+
+    @Test
+    fun recentSitsRightUnderSpendingAndOnlyWithTransactions() {
+        val cards = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
+        assertEquals(cards.indexOf(DashBoardItemsKeys.CATEGORIES) + 1, cards.indexOf(DashBoardItemsKeys.RECENT))
+        assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.BUDGETS))
+        if (DashBoardItemsKeys.UPCOMING in cards) {
+            assertTrue(cards.indexOf(DashBoardItemsKeys.RECENT) < cards.indexOf(DashBoardItemsKeys.UPCOMING))
+        }
+        assertFalse(DashBoardItemsKeys.RECENT in dashboardCards(snapshot().toPresentation(), budgets = null))
+    }
+
+    @Test
+    fun theDashboardShowsTheMonthsRecentTransactions() = runTest {
+        transactions.transactions.value = listOf(
+            FakeTransactionsRepository.transaction(id = "old", date = LocalDate(2026, 9, 2)),
+            FakeTransactionsRepository.transaction(id = "new", date = LocalDate(2026, 9, 14)),
+            FakeTransactionsRepository.transaction(id = "later", date = LocalDate(2026, 9, 28)),
+            FakeTransactionsRepository.transaction(id = "august", date = LocalDate(2026, 8, 30)),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        assertEquals(listOf("new", "old"), viewModel.uiState.value.recent.map { it.id })
+
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertEquals(listOf("august"), viewModel.uiState.value.recent.map { it.id })
+    }
+
+    @Test
+    fun onlyFlagsPastTheirReminderDateAreOverdue() {
+        val today = LocalDate(2026, 9, 15)
+        fun flagged(id: String, due: LocalDate?) =
+            FakeTransactionsRepository.transaction(id = id, isFlagged = true).copy(flagDueDate = due)
+        val all = listOf(
+            flagged("late", LocalDate(2026, 9, 14)),
+            flagged("lastYear", LocalDate(2025, 12, 1)),
+            flagged("today", today),
+            flagged("noDate", null),
+            FakeTransactionsRepository.transaction(id = "unflagged").copy(flagDueDate = LocalDate(2026, 9, 1)),
+        )
+
+        assertEquals(2, overdueFlagCount(all, today))
+    }
+
+    @Test
+    fun needsAttentionShowsForOverdueFlagsAndIsLeftOutWhenNothingWaits() {
+        val nothing = dashboardCards(snapshot().toPresentation(), budgets = null)
+        assertFalse(DashBoardItemsKeys.ATTENTION in nothing)
+
+        val flags = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(overdueFlags = 1))
+        assertEquals(DashBoardItemsKeys.SUMMARY, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
+
+        val broken = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(brokenConnections = listOf("Nubank")))
+        assertTrue(DashBoardItemsKeys.ATTENTION in broken)
+    }
+
+    @Test
+    fun connectionsThatNeedReconnectingShowOnTheCurrentMonthAndAPullReadsThemAgain() = runTest {
+        connections.connectionsResult = ConnectionsResult.Success(
+            listOf(
+                FakeConnectionsRepository.connection("a", name = "Nubank", status = ConnectionStatus.ERROR),
+                FakeConnectionsRepository.connection("b", name = "Itaú"),
+                FakeConnectionsRepository.connection("c", name = "Inter", status = ConnectionStatus.EXPIRED),
+            ),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(listOf("Nubank", "Inter"), viewModel.uiState.value.attention.brokenConnections)
+
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.attention.brokenConnections.isEmpty())
+
+        viewModel.nextMonth()
+        connections.connectionsResult = ConnectionsResult.Success(listOf(FakeConnectionsRepository.connection("a", name = "Nubank")))
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.attention.isEmpty)
+    }
+
+    @Test
+    fun aFailedConnectionsReadKeepsWhatWasKnown() = runTest {
+        connections.connectionsResult = ConnectionsResult.Success(
+            listOf(FakeConnectionsRepository.connection("a", name = "Nubank", status = ConnectionStatus.ERROR)),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        connections.connectionsResult = ConnectionsResult.Failure(ConnectionsError.OFFLINE)
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+        assertEquals(listOf("Nubank"), viewModel.uiState.value.attention.brokenConnections)
+    }
+
+    @Test
+    fun overdueFlagsCountOnTheCurrentMonthOnly() = runTest {
+        transactions.transactions.value = listOf(
+            FakeTransactionsRepository.transaction(id = "late", date = LocalDate(2026, 3, 2), isFlagged = true)
+                .copy(flagDueDate = LocalDate(2026, 4, 1)),
+        )
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.attention.overdueFlags)
+
+        viewModel.previousMonth()
+        advanceUntilIdle()
+        assertEquals(0, viewModel.uiState.value.attention.overdueFlags)
+    }
+
+    @Test
     fun theTrendCardIsOnlyForTheLastSixMonths() {
         val latest = LocalDate(2026, 10, 1)
         assertTrue(showsTrend(LocalDate(2026, 5, 1), latest))
@@ -457,4 +672,38 @@ class DashboardUiTest {
         warningCount = 0,
         budgetCount = 1,
     )
+
+    @Test
+    fun aCardTurnedOffLeavesHomeAndComesBack() = runTest {
+        val viewModel = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+
+        viewModel.setCardShown(DashBoardItemsKeys.CARDS, shown = false)
+        advanceUntilIdle()
+        assertEquals(setOf(DashBoardItemsKeys.CARDS), viewModel.uiState.value.hiddenCards)
+        assertEquals(setOf("credit-cards"), settings.preferences.value.hiddenHomeCards)
+
+        viewModel.setCardShown(DashBoardItemsKeys.CARDS, shown = true)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.hiddenCards.isEmpty())
+    }
+
+    @Test
+    fun theSummaryCannotBeTurnedOff() = runTest {
+        val viewModel = viewModel()
+        viewModel.setCardShown(DashBoardItemsKeys.SUMMARY, shown = false)
+        advanceUntilIdle()
+        assertTrue(settings.preferences.value.hiddenHomeCards.isEmpty())
+    }
+
+    @Test
+    fun hiddenCardsLeaveTheListInTheSameOrder() {
+        // The shortcut row moved into the FAB menu: an old choice to hide it is ignored.
+        val hidden = hiddenHomeCards(setOf("credit-cards", "trend", "shortcuts", "summary", "a-card-from-an-older-version"))
+        assertEquals(setOf(DashBoardItemsKeys.CARDS, DashBoardItemsKeys.TREND), hidden)
+
+        val all = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
+        val shown = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true, hidden = hidden)
+        assertEquals(all - hidden, shown)
+    }
 }

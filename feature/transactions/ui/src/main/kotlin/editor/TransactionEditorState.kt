@@ -1,6 +1,9 @@
 package com.usesecuro.feature.transactions.ui.editor
 
 import com.usesecuro.core.model.SyncState
+import com.usesecuro.core.ui.account.AccountKind
+import com.usesecuro.feature.accounts.repositoryapi.AccountType
+import com.usesecuro.feature.accounts.repositoryapi.Account
 import com.usesecuro.feature.groups.repositoryapi.SplitGroup
 import kotlinx.datetime.toKotlinLocalDate
 import com.usesecuro.core.ui.form.CreateStatus
@@ -15,11 +18,23 @@ import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
 import com.usesecuro.feature.recurring.repositoryapi.RecurringTransaction
 import com.usesecuro.feature.transactions.repositoryapi.FeeMode
 import com.usesecuro.feature.transactions.repositoryapi.FeeSpec
+import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import java.math.BigDecimal
 import kotlinx.datetime.LocalDate
 
 internal enum class TransactionKind { EXPENSE, INCOME, TRANSFER }
+
+/**
+ * The kind the form opens in: the [preset] one (e.g. from a Home shortcut) only for a blank new
+ * transaction, an expense without one. An edit or a duplicate takes its transaction's kind on load.
+ */
+internal fun formKindFor(preset: TransactionEditorKind?, transactionId: String?, duplicateOf: String?): TransactionKind =
+    when (preset?.takeIf { transactionId == null && duplicateOf == null }) {
+        TransactionEditorKind.INCOME -> TransactionKind.INCOME
+        TransactionEditorKind.TRANSFER -> TransactionKind.TRANSFER
+        TransactionEditorKind.EXPENSE, null -> TransactionKind.EXPENSE
+    }
 
 /** Text as typed; parsed on save. */
 internal data class TransactionForm(
@@ -153,6 +168,24 @@ internal data class AccountOption(
     /** [balance] in the primary currency, when the account uses another (its implied exchange rate). */
     val balanceInPrimary: Money? = null,
     val isLoan: Boolean = false,
+    /** Its kind and bank logo, so the picker shows the mark Accounts gives it. */
+    val kind: AccountKind? = null,
+    val logoUrl: String? = null,
+)
+
+/** An account as the form's picker shows it, with the mark Accounts gives it. */
+internal fun Account.toEditorOption() = AccountOption(
+    id,
+    name,
+    currency.value,
+    currentBalance,
+    institutionName,
+    // Credit cards only: their details carry the cycle.
+    billing = creditCard?.let { BillingCycle(it.statementCloseDay, it.paymentDueDay) },
+    balanceInPrimary = balanceInPrimaryCurrency,
+    isLoan = type == AccountType.LOAN,
+    kind = AccountKind.fromName(type.name),
+    logoUrl = institutionLogoUrl,
 )
 
 /** A credit card's statement close day and payment due day (either may be unset). */
@@ -206,6 +239,8 @@ internal data class TransactionEditorUiState(
     val otherSideId: String? = null,
     val errors: Set<TransactionFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by saving (not deleting or discarding): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
     /** "Make recurring" just created a rule from this transaction: shown once as a toast. */
     val recurringCreated: Boolean = false,
     /** New transactions: past ones whose description matches what's typed (5 at most). */

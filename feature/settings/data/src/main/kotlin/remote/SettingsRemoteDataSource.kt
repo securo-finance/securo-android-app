@@ -153,6 +153,8 @@ internal data class UserMeDto(
     val preferences: JsonObject? = null,
     /** Securo 0.23: an address an administrator asked to move the account to, until its owner answers. */
     @SerialName("pending_email") val pendingEmail: String? = null,
+    /** A managed instance's operator scheduled the account's closing for this day (ISO date). */
+    @SerialName("closing_on") val closingOn: LocalDate? = null,
 )
 
 @Serializable
@@ -191,6 +193,7 @@ class SettingsRemoteDataSource @Inject constructor(
                 name = it.name?.takeIf(String::isNotBlank),
                 primaryCurrency = (it.preferences?.get(CURRENCY_KEY) as? JsonPrimitive)?.contentOrNull,
                 pendingEmail = it.pendingEmail?.takeIf(String::isNotBlank),
+                closingOn = it.closingOn,
             )
         }
     }

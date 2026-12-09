@@ -68,7 +68,6 @@
     <string name="feature_payees_ui_top_category">Categoria mais usada</string>
     <string name="feature_payees_ui_recent">Transações recentes</string>
     <string name="feature_payees_ui_needs_connection">Os totais e as transações recentes precisam de ligação ao seu servidor.</string>
-    <string name="feature_payees_ui_loading">A carregar…</string>
     <string name="feature_payees_ui_no_transactions">Ainda não há transações com este beneficiário.</string>
     <string name="feature_payees_ui_notes">Notas</string>
     <string name="feature_payees_ui_new_title">Novo beneficiário</string>

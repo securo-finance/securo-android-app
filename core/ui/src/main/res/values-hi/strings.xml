@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">रद्द करें</string>
     <string name="core_ui_edit">संपादित करें</string>
     <string name="core_ui_save">सहेजें</string>
+    <string name="core_ui_saved">सहेजा गया</string>
     <string name="core_ui_clear">साफ़ करें</string>
     <string name="core_ui_back">वापस</string>
     <string name="core_ui_search">खोजें</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">बैंगनी</string>
     <string name="core_ui_color_name_pink">गुलाबी</string>
     <string name="core_ui_color_name_gray">धूसर</string>
+    <string name="core_ui_color_name_amber">अंबर</string>
+    <string name="core_ui_color_name_lime">नींबू हरा</string>
+    <string name="core_ui_color_name_emerald">पन्ना हरा</string>
+    <string name="core_ui_color_name_cyan">सियान</string>
+    <string name="core_ui_color_name_light_blue">आसमानी</string>
+    <string name="core_ui_color_name_indigo">नील</string>
+    <string name="core_ui_color_name_violet">जामुनी</string>
     <string name="core_ui_color_swatch">%1$s, %3$d में से %2$d</string>
     <string name="core_ui_permission_allow">अनुमति दें</string>
     <string name="core_ui_permission_not_now">अभी नहीं</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">चयन हटाएँ</string>
     <string name="core_ui_retry">फिर से कोशिश करें</string>
     <string name="core_ui_read_only_workspace">आप यह वर्कस्पेस देख सकते हैं, पर बदल नहीं सकते। एडिटर एक्सेस के लिए इसके मालिक से कहें।</string>
+    <string name="core_ui_account_closing">आपका खाता %1$s को बंद हो जाएगा। तब तक आप सब कुछ पढ़ और निर्यात कर सकते हैं, लेकिन कुछ भी बदला नहीं जा सकता।</string>
     <string name="core_ui_file_unreadable">फ़ाइल पढ़ी नहीं जा सकी</string>
     <string name="core_ui_file_empty">फ़ाइल खाली है</string>
     <string name="core_ui_file_too_large">फ़ाइल बहुत बड़ी है</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">खेल</string>
     <string name="core_ui_emoji_section_travel">यात्रा</string>
     <string name="core_ui_notifications">सूचनाएं</string>
+    <string name="core_ui_hide_amounts">राशि छिपाएँ</string>
+    <string name="core_ui_show_amounts">राशि दिखाएँ</string>
     <string name="core_ui_notifications_unread">सूचनाएं, %1$d अपठित</string>
+    <string name="core_ui_arrow_to">से</string>
+    <string name="core_ui_close">बंद करें</string>
+    <string name="core_ui_show_months">महीने दिखाएँ</string>
+    <string name="core_ui_agent">एजेंट</string>
+    <string name="core_ui_agent_working">एजेंट, अभी जवाब दे रहा है</string>
+    <string name="core_ui_agent_unread">एजेंट, %1$d नए जवाब</string>
 </resources>

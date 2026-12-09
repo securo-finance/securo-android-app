@@ -537,4 +537,5 @@
         <item quantity="one">%d तिथि पार</item>
         <item quantity="other">%d तिथि पार</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">और विकल्प</string>
 </resources>

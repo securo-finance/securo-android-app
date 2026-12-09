@@ -8,6 +8,7 @@ import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.designsystem.theme.wideContentWidth
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.feature.rules.ui.matching.editor.OUTCOME_LINK
 import com.usesecuro.core.designsystem.theme.INACTIVE_ALPHA
@@ -28,8 +29,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.AssistChip
@@ -62,6 +62,8 @@ import com.usesecuro.feature.rules.repositoryapi.MatchRule
 import com.usesecuro.feature.rules.repositoryapi.MatchingSet
 import com.usesecuro.feature.rules.ui.R
 import com.usesecuro.feature.rules.ui.RuleNames
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.vectorResource
 
 internal class MatchingSetActions(
     val onOpen: (node: String, ruleId: String?) -> Unit = { _, _ -> },
@@ -73,7 +75,12 @@ internal class MatchingSetActions(
     val onImport: (node: String) -> Unit = {},
 )
 
-/** The web's matching-rule cards, one per set, under the categorization rules. */
+/**
+ * The web's matching-rule cards, one per set, under the categorization rules. Every item moves with
+ * `ListMotion`: a rule moved up or down glides to its new place (the eye follows it instead of
+ * re-reading the list), and a deleted rule's neighbours, the next set and its discarded chips close
+ * the gap together instead of one part snapping under the others.
+ */
 internal fun LazyListScope.matchingSets(
     sets: List<MatchingSet>,
     names: RuleNames,
@@ -83,11 +90,11 @@ internal fun LazyListScope.matchingSets(
     wide: Boolean = false,
 ) {
     sets.filter { it.active }.forEach { set ->
-        item(key = "set-${set.node}") { SetHeader(set, actions, wide) }
+        item(key = "set-${set.node}") { SetHeader(set, actions, wide, listItemMotion()) }
         if (wide) {
             // Cards two to a line, like the categorization rules above; each keeps its place number.
             items(set.rules.withIndex().chunked(2), key = { pair -> "match-${set.node}-${pair.first().value.id}" }) { pair ->
-                CardLine {
+                CardLine(listItemMotion()) {
                     pair.forEach { (index, rule) ->
                         MatchRuleRow(set, index, rule, names, working, actions, card = true, modifier = Modifier.weight(1f).fillMaxHeight())
                     }
@@ -98,7 +105,7 @@ internal fun LazyListScope.matchingSets(
             itemsIndexed(
                 set.rules,
                 key = { _, rule -> "match-${set.node}-${rule.id}" }) { index, rule ->
-                MatchRuleRow(set, index, rule, names, working, actions, card = false)
+                MatchRuleRow(set, index, rule, names, working, actions, card = false, modifier = listItemMotion())
             }
         }
         if (set.rules.isEmpty()) {
@@ -107,7 +114,7 @@ internal fun LazyListScope.matchingSets(
                     stringResource(R.string.feature_rules_ui_match_none_left),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.listWidth(wide).padding(
+                    modifier = listItemMotion().listWidth(wide).padding(
                         horizontal = MaterialTheme.dims.spacing.l,
                         vertical = MaterialTheme.dims.spacing.s
                     ),
@@ -121,6 +128,7 @@ internal fun LazyListScope.matchingSets(
                     working,
                     actions,
                     wide,
+                    listItemMotion(),
                 )
             }
         }
@@ -159,13 +167,13 @@ internal fun SectionTitle(
 }
 
 @Composable
-private fun SetHeader(set: MatchingSet, actions: MatchingSetActions, wide: Boolean) {
+private fun SetHeader(set: MatchingSet, actions: MatchingSetActions, wide: Boolean, modifier: Modifier = Modifier) {
     val canWrite = LocalWorkspaceAccess.current.canWrite
     var menu by remember { mutableStateOf(false) }
     SectionTitle(
         title = set.node.setTitleRes?.let { stringResource(it) } ?: set.node,
         hint = set.node.setHintRes?.let { stringResource(it) },
-        modifier = Modifier.listWidth(wide),
+        modifier = modifier.listWidth(wide),
     ) {
         if (canWrite) {
             IconButton(onClick = { actions.onOpen(set.node, null) }) {
@@ -185,12 +193,12 @@ private fun SetHeader(set: MatchingSet, actions: MatchingSetActions, wide: Boole
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 // A window of its own: cap the text like the main window (MainActivity's CappedFontScale).
                 CappedFontScale {
-                    Item(R.string.feature_rules_ui_export, Icons.Rounded.FileDownload) {
+                    Item(R.string.feature_rules_ui_export, Icons.Rounded.Download) {
                         menu = false
                         actions.onExport(set.node)
                     }
                     if (canWrite) {
-                        Item(R.string.feature_rules_ui_import, Icons.Rounded.FileUpload) {
+                        Item(R.string.feature_rules_ui_import, ImageVector.vectorResource(SecuroIcons.Import)) {
                             menu = false
                             actions.onImport(set.node)
                         }
@@ -386,10 +394,11 @@ internal fun OutcomeBadge(outcome: String) {
 @Composable
 private fun Discarded(set: MatchingSet, working: Boolean, actions: MatchingSetActions,
     wide: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
     Column(
-        Modifier.listWidth(wide).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
+        modifier.listWidth(wide).padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
     ) {
         Text(

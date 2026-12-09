@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.animateFloatAsState
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.EffectsMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DrawModifierNode
@@ -58,6 +59,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import com.usesecuro.core.designsystem.R
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 
@@ -114,12 +117,16 @@ fun ShimmerSurface(isLoading: Boolean = true, content: @Composable () -> Unit) {
  * Like [ContentLoadingProgressIndicator], a skeleton only appears once loading has taken
  * [showAfter]: data that arrives sooner replaces an empty space, not a skeleton flashing for a
  * frame or two. The skeleton keeps its size meanwhile, so nothing moves when it appears.
+ *
+ * [chrome], when given, is drawn under [content] and doesn't shimmer: the cards' own surfaces,
+ * laid out exactly like [content], so the shapes sit inside cards like the real text does.
  */
 @Composable
 fun ShimmerContainer(
     modifier: Modifier = Modifier,
     isLoading: Boolean = LocalShimmerLoading.current,
     showAfter: Duration = SKELETON_DELAY,
+    chrome: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val theme = shimmerTheme()
@@ -134,20 +141,25 @@ fun ShimmerContainer(
     }
     val alpha by animateFloatAsState(
         if (shown || inPreview || !isLoading) 1f else 0f,
-        tween(SKELETON_FADE_MILLIS),
+        EffectsMotion.fade,
         label = "skeleton"
     )
-    Box(
-        modifier
-            // Read in the layer only: the fade redraws, it doesn't recompose.
-            .graphicsLayer { this.alpha = alpha }
-            .then(if (isLoading) Modifier.shimmerOverContent(theme) else Modifier),
-    ) { content() }
+    // Read in the layer only: the fade redraws, it doesn't recompose.
+    val fade = Modifier.graphicsLayer { this.alpha = alpha }
+    val band = if (isLoading) Modifier.shimmerOverContent(theme) else Modifier
+    if (chrome == null) {
+        Box(modifier.then(fade).then(band)) { content() }
+    } else {
+        // The chrome (card surfaces) fades in with the shapes but stays still: only the shapes shimmer.
+        Box(modifier.then(fade)) {
+            chrome()
+            Box(band) { content() }
+        }
+    }
 }
 
 /** How long loading must take before a skeleton appears. */
 private val SKELETON_DELAY = 300.milliseconds
-private const val SKELETON_FADE_MILLIS = 150
 
 /** A single shape that shimmers on its own (for one-off placeholders), in [theme]'s colors. */
 fun Modifier.shimmer(theme: ShimmerTheme, shape: Shape): Modifier =
@@ -226,7 +238,7 @@ private class ShimmerBandNode(private var theme: ShimmerTheme) : Modifier.Node()
 /** Announced once as "Loading" instead of as empty shapes. */
 @Composable
 @ReadOnlyComposable
-internal fun Modifier.loadingSemantics(): Modifier {
+fun Modifier.loadingSemantics(): Modifier {
     val description = stringResource(R.string.core_designsystem_loading)
     return clearAndSetSemantics { contentDescription = description }
 }
@@ -238,6 +250,25 @@ fun ShimmerBlock(
     shape: Shape = RoundedCornerShape(MaterialTheme.dims.corner.extraSmall)
 ) {
     Box(modifier.background(shimmerTheme().backgroundColor, shape))
+}
+
+/**
+ * A line of text in [style], drawn inside a [ShimmerContainer]: as tall as the real line, with a bar
+ * the size of its letters, so a skeleton built from these keeps the height of the text it stands for.
+ */
+@Composable
+fun ShimmerTextLine(
+    width: Dp,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+    alignment: Alignment = Alignment.CenterStart,
+) {
+    val density = LocalDensity.current
+    val line = with(density) { style.lineHeight.toDp() }
+    val bar = with(density) { style.fontSize.toDp() } * LETTER_HEIGHT
+    Box(modifier.width(width).height(line), contentAlignment = alignment) {
+        ShimmerBlock(Modifier.fillMaxWidth().height(bar))
+    }
 }
 
 /** Rows like a list of transactions or accounts: an avatar, two lines of text and an amount. */
@@ -358,6 +389,9 @@ private const val BAND_LEAD = 2
 private const val BAND_TRAVEL = 4
 
 /** Line widths in list skeletons, as fractions of the row. */
+/** A text bar's height against the font size: about the height of its letters, not the whole line. */
+private const val LETTER_HEIGHT = 0.7f
+
 private const val LONG_LINE = 0.7f
 private const val SHORT_LINE = 0.55f
 private const val CAPTION_LINE = 0.4f

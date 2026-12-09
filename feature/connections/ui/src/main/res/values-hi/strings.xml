@@ -27,11 +27,11 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s ने अगले सिंक से पहले रुकने को कहा, इसलिए कुछ नया नहीं आया</string>
     <string name="feature_connections_ui_disconnected">%1$s डिस्कनेक्ट हो गया</string>
+    <string name="feature_connections_ui_connected">बैंक सफलतापूर्वक कनेक्ट हुआ</string>
+    <string name="feature_connections_ui_reconnected">बैंक सफलतापूर्वक फिर से कनेक्ट हुआ</string>
     <string name="feature_connections_ui_no_browser">इस फ़ोन का कोई ब्राउज़र यह पेज नहीं खोल सकता</string>
     <string name="feature_connections_ui_renew_title">कनेक्शन नवीनीकृत करें</string>
     <string name="feature_connections_ui_choose_provider">आप कैसे कनेक्ट करना चाहते हैं?</string>
-    <string name="feature_connections_ui_no_providers_title">कोई बैंक प्रदाता नहीं</string>
-    <string name="feature_connections_ui_no_providers">इस सर्वर पर अभी कोई बैंक प्रदाता सेट नहीं है। इसके एडमिनिस्ट्रेटर सर्वर के कॉन्फ़िगरेशन में एक जोड़ सकते हैं।</string>
     <string name="feature_connections_ui_flow_token">यहाँ सेटअप टोकन पेस्ट करें</string>
     <string name="feature_connections_ui_flow_oauth">अपना बैंक चुनें, फिर ब्राउज़र में मंज़ूरी दें</string>
     <string name="feature_connections_ui_flow_web">केवल वेब पर Securo से</string>
@@ -62,7 +62,6 @@
     <string name="feature_connections_ui_error_no_accounts">बैंक ने कोई खाता साझा नहीं किया। फिर से कनेक्ट करें और कम से कम एक चुनें।</string>
     <string name="feature_connections_ui_error_token_used">वह सेटअप टोकन पहले ही इस्तेमाल हो चुका है। नया बनाएँ और पेस्ट करें।</string>
     <string name="feature_connections_ui_error_session_expired">बैंक सत्र समाप्त हो गया। फिर से शुरू करें।</string>
-    <string name="feature_connections_ui_error_not_configured">यह प्रदाता अब सर्वर पर सेट नहीं है।</string>
     <string name="feature_connections_ui_settings_title">कनेक्शन सेटिंग्स</string>
     <string name="feature_connections_ui_settings_name">नाम</string>
     <string name="feature_connections_ui_settings_name_hint">बैंक का नाम इस्तेमाल करने के लिए खाली छोड़ें।</string>
@@ -87,4 +86,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s अपडेट हो गया</string>
     <string name="feature_connections_ui_beta">बीटा</string>
     <string name="feature_connections_ui_beta_note">बीटा में: कनेक्शन इस ऐप में नहीं, Securo के वेब ऐप में पूरा होता है, इसलिए ब्राउज़र में साइन इन होना ज़रूरी है।</string>
+    <string name="feature_connections_ui_unavailable">बैंक जोड़ना अभी उपलब्ध नहीं है।</string>
 </resources>

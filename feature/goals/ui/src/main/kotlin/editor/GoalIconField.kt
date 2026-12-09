@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -31,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.ui.category.TintedAvatar
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
 import com.usesecuro.feature.goals.ui.GoalIcons
 import com.usesecuro.feature.goals.ui.R
@@ -39,8 +42,9 @@ import com.usesecuro.feature.goals.ui.goalIconLabel
 import com.usesecuro.core.ui.R as CoreR
 
 /**
- * The goal's icon as one row, like the category form's: the icon on the goal's [color], its name
- * and "Change icon", opening a sheet with the goal icons (the inline grid took three rows).
+ * The goal's icon as one row, like the category form's: the icon on the same two-tone round tile the
+ * goals list draws (so the form previews the goal as it will look there), its name and "Change
+ * icon", opening a sheet with the goal icons (the inline grid took three rows).
  */
 @Composable
 internal fun GoalIconField(
@@ -56,7 +60,7 @@ internal fun GoalIconField(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.l),
     ) {
-        IconTile(icon = icon, background = color, tint = Color.White)
+        TintedAvatar(goalIcon(icon), color, size = dims.avatar.xxl)
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(R.string.feature_goals_ui_icon),
@@ -73,7 +77,9 @@ internal fun GoalIconField(
         SecuroBottomSheet(onDismiss = { open = false }) {
             SheetTitle(stringResource(R.string.feature_goals_ui_icon))
             Column(
-                Modifier.padding(horizontal = dims.spacing.xl).padding(bottom = dims.spacing.xl)
+                // Scrolls when the icons don't fit (landscape): the rest was cut off.
+                Modifier.verticalScroll(rememberScrollState())
+                    .padding(horizontal = dims.spacing.xl).padding(bottom = dims.spacing.xl)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
             ) {
@@ -107,7 +113,7 @@ internal fun GoalIconField(
     }
 }
 
-/** A goal icon on a rounded square, like the goals list's avatar. */
+/** A goal icon on a rounded square: a cell of the picker grid, like the category icon picker's. */
 @Composable
 private fun IconTile(icon: String, background: Color, tint: Color, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims

@@ -42,12 +42,16 @@ project's design and stability checks:
 - **Text** goes in each module's `res/values/strings.xml`, prefixed by module;
   a new/changed English string needs **all 18 translations** (`MissingTranslation`).
 - **Sizes** come from `MaterialTheme.dims`, not `.dp` literals.
+- **Icons** are Material's Rounded family (`Icons.Rounded`, `Icons.AutoMirrored.Rounded`, `SecuroIcons`);
+  `checkIconFamily` fails on Default/Filled/Outlined/Sharp/TwoTone. An outline is the Rounded set's own
+  (`NotificationsNone`, `DeleteOutline`). One action, one glyph: a filter is `Tune` and an import is
+  `SecuroIcons.Import`; `checkIconFamily` also fails on the retired `FilterList` and `FileUpload`.
 - **Screens** split `Route` (stateful, Hilt ViewModel) / `Screen` (stateless);
   `*Screen.kt` files stay ≤ 500 lines; ViewModels ≤ 400 lines.
 - **Previews** — every `*Screen` and shared component has a `@PreviewLightDark`.
 - **Common components** from `:core:ui` (`SecuroTopAppBar`, `SecuroAlertDialog`,
-  `SecuroBottomSheet`, `SecuroCard`, `SecuroTextField`, …) — Material's raw
-  `TopAppBar` / `AlertDialog` / `ModalBottomSheet` fail outside `:core:ui`.
+  `SecuroBottomSheet`, `SecuroPullToRefreshBox`, `SecuroCard`, `SecuroTextField`, …) — Material's raw
+  `TopAppBar` / `AlertDialog` / `ModalBottomSheet` / `PullToRefreshBox` fail outside `:core:ui`.
 - **Main thread** — UI that touches files, streams, JSON, bitmaps or PDFs switches
   dispatchers; picked/created documents go through `DocumentFiles` (`:core:files`).
 

@@ -1,11 +1,22 @@
 package com.usesecuro.core.ui.workspace
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.EventBusy
 import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.usesecuro.core.designsystem.theme.INDICATOR_TINT_ALPHA
+import com.usesecuro.core.designsystem.theme.SecuroTheme
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -19,15 +30,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.R
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toJavaLocalDate
 
 /**
  * What the active workspace lets the user do (spec rules 12 and 13). [canWrite] is false for
  * Securo's viewer role, whose changes the server refuses. [modules] are Securo's module ids
  * (`enabled_modules`: "transactions", "budgets", "split_groups", ...); `null` until known, or when
- * the server doesn't send them, which shows every module.
+ * the server doesn't send them, which shows every module. [closingOn] is the day a managed
+ * instance's operator closes the user's account: until then no workspace can be written, and the
+ * notices say so instead of sending the user to a workspace owner who can't help.
  */
 @Immutable
-data class WorkspaceAccess(val canWrite: Boolean = true, val modules: Set<String>? = null) {
+data class WorkspaceAccess(
+    val canWrite: Boolean = true,
+    val modules: Set<String>? = null,
+    val closingOn: LocalDate? = null,
+) {
     fun shows(module: String): Boolean = modules?.contains(module) ?: true
 }
 
@@ -53,11 +74,58 @@ fun ReadOnlyNotice(modifier: Modifier = Modifier) {
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            val closingOn = LocalWorkspaceAccess.current.closingOn
             Text(
-                stringResource(R.string.core_ui_read_only_workspace),
+                if (closingOn != null) accountClosingText(closingOn) else stringResource(R.string.core_ui_read_only_workspace),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
+}
+
+/**
+ * Across the top of the main sections while the account is being closed, like the web app's
+ * notice: amber and with the day in words, so the missing add buttons read as the account's state
+ * and not as something broken. Announced politely once when it appears.
+ */
+@Composable
+fun AccountClosingBanner(
+    closingOn: LocalDate,
+    modifier: Modifier = Modifier,
+    /** At the very top: its tint runs up behind the status bar, like the offline banner's. */
+    clearStatusBar: Boolean = true,
+) {
+    val dims = MaterialTheme.dims
+    val warning = SecuroTheme.extendedColors.warning
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(warning.copy(alpha = INDICATOR_TINT_ALPHA))
+            .then(if (clearStatusBar) Modifier.statusBarsPadding() else Modifier)
+            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        Icon(
+            Icons.Rounded.EventBusy,
+            contentDescription = null,
+            tint = warning,
+            modifier = Modifier.size(dims.icon.medium),
+        )
+        Text(
+            accountClosingText(closingOn),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+    }
+}
+
+/** "Your account closes on 20 Dec 2026. Until then…", the date in the user's locale. */
+@Composable
+private fun accountClosingText(closingOn: LocalDate): String {
+    val locale = LocalLocale.current.platformLocale
+    val formatter = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
+    return stringResource(R.string.core_ui_account_closing, closingOn.toJavaLocalDate().format(formatter))
 }

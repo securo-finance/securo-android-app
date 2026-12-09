@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo sigue su valor.</string>
     <string name="feature_goals_ui_asset">Activo</string>
     <string name="feature_goals_ui_wallet">Cartera</string>
-    <string name="feature_goals_ui_no_assets">Primero añade un activo en Gestión › Activos.</string>
-    <string name="feature_goals_ui_no_wallets">Primero añade una cartera en Gestión › Activos.</string>
+    <string name="feature_goals_ui_no_assets">Primero añade un activo en Patrimonio › Activos.</string>
+    <string name="feature_goals_ui_no_wallets">Primero añade una cartera en Patrimonio › Activos.</string>
     <string name="feature_goals_ui_icon">Icono</string>
     <string name="feature_goals_ui_color">Color</string>
     <string name="feature_goals_ui_icon_target">Diana</string>
@@ -100,4 +100,7 @@
     <string name="feature_goals_ui_chart_current">Importe actual</string>
     <string name="feature_goals_ui_chart_note_missing">No hay historial utilizable para este periodo.</string>
     <string name="feature_goals_ui_chart_note_currency">El historial no está disponible en la moneda de esta meta. La previsión usa el importe actual de la meta; no se supone ningún tipo de cambio.</string>
+    <string name="feature_goals_ui_moved_to">Meta movida a %1$s</string>
+    <string name="feature_goals_ui_undo">Deshacer</string>
+    <string name="feature_goals_ui_to_go">faltan %1$s</string>
 </resources>

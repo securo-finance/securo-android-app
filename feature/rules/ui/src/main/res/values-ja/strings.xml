@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">ルールはまだありません</string>
     <string name="feature_rules_ui_empty_body">ルールは取引が届いたときにカテゴリ分け、名前の変更、タグ付けを行います。ルールを追加するか、メニューからパックをインストールしてください。</string>
     <string name="feature_rules_ui_no_match">これらのフィルタに一致するルールはありません</string>
+    <string name="feature_rules_ui_clear_filters">フィルタをクリア</string>
     <string name="feature_rules_ui_inactive">無効</string>
     <string name="feature_rules_ui_turn_on">オンにする</string>
     <string name="feature_rules_ui_turn_off">オフにする</string>

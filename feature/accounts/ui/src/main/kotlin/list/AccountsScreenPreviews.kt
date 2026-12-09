@@ -16,6 +16,7 @@ import com.usesecuro.core.model.SyncState
 import com.usesecuro.feature.accounts.repositoryapi.AccountType
 import com.usesecuro.feature.accounts.ui.component.previewAccount
 import java.math.BigDecimal
+import java.util.concurrent.TimeUnit
 
 private fun usd(value: String) = Money(BigDecimal(value), CurrencyCode("USD"))
 
@@ -36,8 +37,15 @@ private val PreviewSections = listOf(
         ),
     ),
     AccountSection.Institution(
+        "Inter",
+        listOf(AccountRow(previewAccount(id = "4", name = "Conta corrente", isBankConnected = true), null)),
+        health = ConnectionHealth.NeedsReconnect,
+    ),
+    AccountSection.Institution(
         "Nubank",
         listOf(AccountRow(previewAccount(id = "3", name = "Conta", isBankConnected = true), null)),
+        // Relative to now, so it always reads "2 hours ago".
+        health = ConnectionHealth.Synced(System.currentTimeMillis() - TimeUnit.HOURS.toMillis(2)),
     ),
 )
 
@@ -62,6 +70,7 @@ private fun PreviewAccounts(netWorth: NetWorthFigures?) {
             onDismissError = {},
             onOpenAccount = {},
             onAddAccount = {},
+            onOpenConnections = {},
         )
     }
 }
@@ -110,6 +119,36 @@ private fun NetWorthCardPreview() {
             )
         }
     }
+}
+
+/**
+ * No accounts yet: connect a bank or add one by hand, for the previews and the screenshot tests.
+ * Without [canConnectBank] (no bank provider on the server) only "Add account" is offered.
+ */
+@Composable
+internal fun AccountsScreenEmptySample(canConnectBank: Boolean = true) {
+    SecuroTheme {
+        AccountsScreen(
+            uiState = AccountsUiState(isLoading = false, canConnectBank = canConnectBank),
+            onRefresh = {},
+            onDismissError = {},
+            onOpenAccount = {},
+            onAddAccount = {},
+            onConnectBank = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun AccountsScreenEmptyPreview() {
+    AccountsScreenEmptySample()
+}
+
+@PreviewLightDark
+@Composable
+private fun AccountsScreenEmptyNoBankPreview() {
+    AccountsScreenEmptySample(canConnectBank = false)
 }
 
 @PreviewLightDark

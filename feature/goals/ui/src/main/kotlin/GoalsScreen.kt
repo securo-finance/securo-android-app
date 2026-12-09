@@ -1,5 +1,12 @@
 package com.usesecuro.feature.goals.ui
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
+import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.pager.settleOnWholePage
@@ -16,6 +23,8 @@ import com.usesecuro.core.designsystem.component.listColumnGap
 import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,9 +39,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.ui.unit.dp
+import com.usesecuro.core.designsystem.component.floatingNavBarPadding
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.SnackbarResult
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,10 +69,12 @@ internal fun GoalsRoute(
     onOpenEditor: (GoalEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    embedded: Boolean = false,
     viewModel: GoalsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     GoalsScreen(
+        embedded = embedded,
         uiState = uiState,
         onSelectFilter = viewModel::selectFilter,
         onRefresh = { viewModel.refresh(showProgress = true) },
@@ -83,6 +101,8 @@ internal fun GoalsScreen(
     onOpenEditor: (GoalEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    /** Shown as a pane under a section's own bar (Plan), over the floating section bar. */
+    embedded: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -92,30 +112,67 @@ internal fun GoalsScreen(
     val offlineText = stringResource(R.string.feature_goals_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
     var actionsFor by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmDelete by rememberSaveable { mutableStateOf<String?>(null) }
-
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            SecuroTopAppBar(
-                title = stringResource(R.string.feature_goals_ui_title),
-                onBack = onBack
+    // A paused, completed or archived goal leaves the tab: the list says where it went, with a way back.
+    var moved by remember { mutableStateOf<GoalMove?>(null) }
+    val move = moved
+    val movedText = move?.let {
+        stringResource(R.string.feature_goals_ui_moved_to, stringResource(it.to.filter.labelRes))
+    }
+    val undoText = stringResource(R.string.feature_goals_ui_undo)
+    val latestOnSetStatus by rememberUpdatedState(onSetStatus)
+    LaunchedEffect(move) {
+        if (move != null && movedText != null) {
+            val result = snackbarHostState.showSnackbar(
+                movedText,
+                // Reaching a goal is the end of a long habit: it gets the success mark.
+                tone = if (move.to == GoalStatus.COMPLETED) SnackbarTone.Success else SnackbarTone.Neutral,
+                actionLabel = undoText,
+                icon = move.action.icon.takeIf { move.to != GoalStatus.COMPLETED },
             )
+            if (result == SnackbarResult.ActionPerformed) latestOnSetStatus(move.goalId, move.from)
+            moved = null
+        }
+    }
+
+    val fabMenu = rememberExpandableFabState()
+    Scaffold(
+        modifier = modifier.closesFabMenuOnOutsideTap(fabMenu),
+        // Embedded under the host's bar, which already handles the system bars.
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
+        topBar = {
+            if (!embedded) {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_goals_ui_title),
+                    onBack = onBack
+                )
+            }
         },
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            val canWrite = LocalWorkspaceAccess.current.canWrite
+            if (embedded) {
+                // In Plan: the section's menu, with the agent.
+                val add = stringResource(R.string.feature_goals_ui_add)
+                SectionFabMenu(
+                    actions = listOfNotNull(FabAction(Icons.Rounded.Add, add) { onOpenEditor(GoalEditorKey()) }.takeIf { canWrite }),
+                    state = fabMenu,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canWrite) {
                 SecuroExtendedFab(
+                    // Over the floating section bar when embedded in Plan.
+                    modifier = if (embedded) Modifier.floatingNavBarPadding() else Modifier,
                     onClick = { onOpenEditor(GoalEditorKey()) },
                     text = stringResource(R.string.feature_goals_ui_add),
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(
             Modifier
@@ -137,7 +194,7 @@ internal fun GoalsScreen(
                     pagerState.animateScrollToPage(uiState.filter.ordinal)
                 }
             }
-            FilterTabs(
+            FilterChips(
                 selected = pagerState.currentPage,
                 onSelect = { scope.launch { pagerState.animateScrollToPage(it.ordinal) } },
             )
@@ -152,7 +209,7 @@ internal fun GoalsScreen(
                 if (page != uiState.filter.ordinal) {
                     ShimmerList(Modifier.padding(top = dims.spacing.l))
                 } else {
-                    PullToRefreshBox(
+                    SecuroPullToRefreshBox(
                         isRefreshing = uiState.isRefreshing,
                         onRefresh = onRefresh,
                         modifier = Modifier.fillMaxSize()
@@ -162,15 +219,20 @@ internal fun GoalsScreen(
                         BoxWithConstraints(Modifier.fillMaxSize()) {
                             val columns = dims.listColumns(maxWidth)
                             val side = dims.listSidePadding(maxWidth, columns)
+                            val gridState = rememberLazyGridState()
+                            ScrollToTopOnReselect(gridState)
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(columns),
                                 modifier = Modifier.fillMaxSize(),
+                                state = gridState,
                                 // Room between the tabs and the first goal.
                                 contentPadding = PaddingValues(
                                     start = side,
                                     top = dims.spacing.l,
                                     end = side,
-                                    bottom = dims.layout.fabClearance
+                                    // The last goal scrolls clear of the button (and the section bar).
+                                    bottom = dims.layout.fabClearance +
+                                        if (embedded) dims.layout.floatingNavBarClearance else 0.dp,
                                 ),
                                 horizontalArrangement = Arrangement.spacedBy(
                                     dims.listColumnGap(
@@ -187,6 +249,8 @@ internal fun GoalsScreen(
                                     }
 
                                     else -> items(goals, key = { it.id }) { goal ->
+                                        // A discarded goal leaves and the ones below glide up into its place.
+                                        MovingCell {
                                         GoalRow(
                                             goal = goal,
                                             onClick = { onOpenEditor(GoalEditorKey(goal.id)) },
@@ -194,6 +258,7 @@ internal fun GoalsScreen(
                                             onDiscard = { onDiscard(goal.id) },
                                             asCard = columns > 1,
                                         )
+                                        }
                                     }
                                 }
                             }
@@ -213,7 +278,10 @@ internal fun GoalsScreen(
                 when (action) {
                     GoalAction.EDIT -> onOpenEditor(GoalEditorKey(selected.id))
                     GoalAction.DELETE -> confirmDelete = selected.id
-                    else -> action.status?.let { onSetStatus(selected.id, it) }
+                    else -> action.status?.let {
+                        onSetStatus(selected.id, it)
+                        moved = GoalMove(selected.id, selected.status, action, serial = (moved?.serial ?: 0L) + 1)
+                    }
                 }
             },
             onDismiss = { actionsFor = null },

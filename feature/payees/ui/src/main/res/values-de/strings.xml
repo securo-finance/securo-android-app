@@ -62,7 +62,6 @@
     <string name="feature_payees_ui_top_category">Meistgenutzte Kategorie</string>
     <string name="feature_payees_ui_recent">Letzte Buchungen</string>
     <string name="feature_payees_ui_needs_connection">Summen und letzte Buchungen brauchen eine Verbindung zu deinem Server.</string>
-    <string name="feature_payees_ui_loading">Wird geladen…</string>
     <string name="feature_payees_ui_no_transactions">Noch keine Buchungen mit diesem Empfänger.</string>
     <string name="feature_payees_ui_notes">Notizen</string>
     <string name="feature_payees_ui_new_title">Neuer Empfänger</string>

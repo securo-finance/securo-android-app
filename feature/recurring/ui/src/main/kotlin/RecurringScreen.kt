@@ -1,5 +1,8 @@
 package com.usesecuro.feature.recurring.ui
 
+import androidx.compose.foundation.layout.Box
+import com.usesecuro.core.ui.progress.WorkingBar
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
@@ -26,22 +29,26 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import com.usesecuro.feature.recurring.ui.calendar.UpcomingActions
 import com.usesecuro.feature.recurring.ui.calendar.UpcomingPane
 import androidx.compose.material.icons.rounded.EventRepeat
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,6 +61,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.ui.fab.ExpandableFab
+import com.usesecuro.core.ui.fab.SectionFabMenu
 import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.feature.recurring.navigation.RecurringEditorKey
 
@@ -62,10 +70,12 @@ internal fun RecurringRoute(
     onOpenEditor: (RecurringEditorKey) -> Unit,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    embedded: Boolean = false,
     viewModel: RecurringViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     RecurringScreen(
+        embedded = embedded,
         uiState = uiState,
         onRefresh = { viewModel.refresh(showProgress = true) },
         onGenerate = viewModel::generateNow,
@@ -99,6 +109,8 @@ internal fun RecurringScreen(
     onSelectView: (RecurringView) -> Unit = {},
     onSelectTypeFilter: (RecurringType) -> Unit = {},
     upcomingActions: UpcomingActions = UpcomingActions(),
+    /** Shown as a pane under a section's own bar (Plan), over the floating section bar. */
+    embedded: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -112,12 +124,14 @@ internal fun RecurringScreen(
         uiState.error != null -> stringResource(uiState.error.messageRes)
         else -> null
     }
+    // Generated transactions are done, not a failure.
+    val tone = if (uiState.generated != null) SnackbarTone.Success else SnackbarTone.Error
     // The banner says the server can't be reached; this screen says it only once per outage.
     val offlineNotice = LocalOfflineNotice.current
     val offlineText = stringResource(R.string.feature_recurring_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, tone)
             onDismissMessage()
         }
     }
@@ -126,76 +140,80 @@ internal fun RecurringScreen(
     val fabState = rememberExpandableFabState()
     Scaffold(
         modifier = modifier.closesFabMenuOnOutsideTap(fabState),
-        topBar = {
-            SecuroTopAppBar(
-                title = stringResource(R.string.feature_recurring_ui_title),
-                onBack = onBack,
-                actions = {
-                    // "Generate now" lives in the FAB menu; this shows it working.
-                    if (uiState.isGenerating) {
-                        CircularProgressIndicator(
-                            Modifier
-                                .size(dims.icon.large)
-                                .padding(end = dims.spacing.xs), strokeWidth = dims.progress.stroke
-                        )
-                    }
-                },
-            )
+        // Embedded under the host's bar, which handles the system bars; the content and the button
+        // stop above the floating section bar.
+        contentWindowInsets = if (embedded) {
+            WindowInsets(bottom = dims.layout.floatingNavBarClearance)
+        } else {
+            ScaffoldDefaults.contentWindowInsets
         },
-        floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
-                val generate = stringResource(R.string.feature_recurring_ui_generate)
-                val add = stringResource(R.string.feature_recurring_ui_add)
-                ExpandableFab(
-                    state = fabState,
-                    actions = listOf(
-                        FabAction(
-                            Icons.Rounded.Bolt,
-                            generate
-                        ) { if (!uiState.isGenerating) onGenerate() },
-                        FabAction(
-                            Icons.Rounded.EventRepeat,
-                            add
-                        ) { onOpenEditor(RecurringEditorKey()) },
-                    ),
+        topBar = {
+            if (!embedded) {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_recurring_ui_title),
+                    onBack = onBack,
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            val canWrite = LocalWorkspaceAccess.current.canWrite
+            val generate = stringResource(R.string.feature_recurring_ui_generate)
+            val add = stringResource(R.string.feature_recurring_ui_add)
+            val actions = if (canWrite) {
+                listOf(
+                    FabAction(Icons.Rounded.Bolt, generate) { if (!uiState.isGenerating) onGenerate() },
+                    FabAction(Icons.Rounded.EventRepeat, add) { onOpenEditor(RecurringEditorKey()) },
+                )
+            } else {
+                emptyList()
+            }
+            // In Plan: the section's menu, with the agent.
+            if (embedded) {
+                SectionFabMenu(actions = actions, state = fabState)
+            } else if (canWrite) {
+                ExpandableFab(state = fabState, actions = actions)
+            }
+        },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         val presentation = uiState.presentation
         val hasRules =
             presentation != null && (presentation.active.isNotEmpty() || presentation.inactive.isNotEmpty())
-        Column(
+        // "Generate now" lives in the FAB menu; the line over the content's top edge shows it working, in
+        // Plan's pane (no bar of its own) as on the standalone screen, and takes no room.
+        Box(
             Modifier
                 .fillMaxSize()
-                .padding(padding), horizontalAlignment = Alignment.CenterHorizontally
+                .padding(padding)
         ) {
-            // [List | Calendar] tabs over pages, like the Dashboard's, once there is something to show in either.
-            if (hasRules) {
-                ViewPager(uiState.view, onSelectView, Modifier.weight(1f)) { view ->
-                    when (view) {
-                        RecurringView.LIST -> RulesList(
-                            uiState,
-                            onRefresh,
-                            onDiscard,
-                            onOpenEditor,
-                            onSelectTypeFilter
-                        )
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // [List | Calendar] tabs over pages, like the Dashboard's, once there is something to show in either.
+                if (hasRules) {
+                    ViewPager(uiState.view, onSelectView, Modifier.weight(1f)) { view ->
+                        when (view) {
+                            RecurringView.LIST -> RulesList(
+                                uiState,
+                                onRefresh,
+                                onDiscard,
+                                onOpenEditor,
+                                onSelectTypeFilter
+                            )
 
-                        RecurringView.CALENDAR -> UpcomingPane(uiState, upcomingActions)
+                            RecurringView.CALENDAR -> UpcomingPane(uiState, upcomingActions)
+                        }
                     }
+                } else {
+                    RulesList(
+                        uiState,
+                        onRefresh,
+                        onDiscard,
+                        onOpenEditor,
+                        onSelectTypeFilter,
+                        Modifier.weight(1f)
+                    )
                 }
-            } else {
-                RulesList(
-                    uiState,
-                    onRefresh,
-                    onDiscard,
-                    onOpenEditor,
-                    onSelectTypeFilter,
-                    Modifier.weight(1f)
-                )
             }
+            WorkingBar(uiState.isGenerating, Modifier.align(Alignment.TopCenter))
         }
     }
 }
@@ -212,7 +230,7 @@ private fun RulesList(
     modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
-    PullToRefreshBox(
+    SecuroPullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
         onRefresh = onRefresh,
         modifier = modifier.fillMaxSize()
@@ -231,6 +249,15 @@ private fun RulesList(
 
                 else -> {
                     item(key = RulesListItem.SUMMARY.key) { SummaryCard(presentation) }
+                    if (presentation.priceChanges.isNotEmpty()) {
+                        item(key = RulesListItem.PRICE_CHANGES.key) {
+                            PriceChangesCard(
+                                presentation.priceChanges,
+                                onOpen = { onOpenEditor(RecurringEditorKey(it)) },
+                                modifier = Modifier.animateItem(),
+                            )
+                        }
+                    }
                     item(key = RulesListItem.TYPE_FILTER.key) {
                         TypeFilterChips(uiState.typeFilter, onSelectTypeFilter)
                     }
@@ -250,7 +277,7 @@ private fun RulesList(
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.contentWidth().padding(
+                                modifier = listItemMotion().contentWidth().padding(
                                     horizontal = dims.spacing.l,
                                     vertical = dims.spacing.xl
                                 ),
@@ -258,23 +285,29 @@ private fun RulesList(
                         }
                     }
                     if (active.isNotEmpty()) {
-                        item(key = RulesListItem.ACTIVE_HEADER.key) { SectionHeader(R.string.feature_recurring_ui_section_active) }
+                        item(key = RulesListItem.ACTIVE_HEADER.key) { Box(listItemMotion()) { SectionHeader(R.string.feature_recurring_ui_section_active) } }
                         items(active, key = { it.id }) { rule ->
-                            RecurringRow(
-                                rule,
-                                onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
-                                onDiscard = { onDiscard(rule.id) }
-                            )
+                            // Picking a type filter glides the rules that stay into place instead of jumping.
+                            Box(listItemMotion()) {
+                                RecurringRow(
+                                    rule,
+                                    onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
+                                    onDiscard = { onDiscard(rule.id) }
+                                )
+                            }
                         }
                     }
                     if (inactive.isNotEmpty()) {
-                        item(key = RulesListItem.INACTIVE_HEADER.key) { SectionHeader(R.string.feature_recurring_ui_section_inactive) }
+                        item(key = RulesListItem.INACTIVE_HEADER.key) { Box(listItemMotion()) { SectionHeader(R.string.feature_recurring_ui_section_inactive) } }
                         items(inactive, key = { it.id }) { rule ->
-                            RecurringRow(
-                                rule,
-                                onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
-                                onDiscard = { onDiscard(rule.id) }
-                            )
+                            // Picking a type filter glides the rules that stay into place instead of jumping.
+                            Box(listItemMotion()) {
+                                RecurringRow(
+                                    rule,
+                                    onClick = { onOpenEditor(RecurringEditorKey(rule.id)) },
+                                    onDiscard = { onDiscard(rule.id) }
+                                )
+                            }
                         }
                     }
                 }
@@ -287,8 +320,11 @@ private fun RulesList(
                 // as square-like cards; also while they load, so the page doesn't switch layouts.
                 RecurringGrid(uiState, onOpenEditor, onDiscard, onSelectTypeFilter)
             } else {
+                val listState = rememberLazyListState()
+                ScrollToTopOnReselect(listState)
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
+                    state = listState,
                     contentPadding = PaddingValues(bottom = dims.layout.fabClearance),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) { listContent() }
@@ -341,6 +377,7 @@ private enum class RulesListItem(val key: String) {
     LOADING("loading"),
     EMPTY("empty"),
     SUMMARY("summary"),
+    PRICE_CHANGES("price-changes"),
     ACTIVE_HEADER("active-header"),
     INACTIVE_HEADER("inactive-header"),
     TYPE_FILTER("type-filter"),

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.editor
 
+import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.feature.transactions.repositoryapi.TransactionStatus
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
 import com.usesecuro.feature.transactions.testing.FakeTransactionsRepository.Companion.transaction
@@ -37,7 +38,7 @@ class SuggestionsTest {
     }
 
     @Test
-    fun aCopyKeepsEverythingButAmountFeeAndDate() {
+    fun aCopyKeepsEverythingButFeeAndDateAndTheAmountAlreadyTyped() {
         val past = transaction("u2", description = "Uber", amount = "35.00", type = TransactionType.CREDIT, date = LocalDate(2026, 9, 20), accountId = "bank",
             categoryId = "car", notes = "work", status = TransactionStatus.PENDING, currency = "USD")
         val today = LocalDate(2026, 9, 30)
@@ -45,7 +46,8 @@ class SuggestionsTest {
 
         val copied = form.copiedFrom(past, today)
 
-        assertEquals("", copied.amount)
+        // The amount typed before picking stays: the past one is rarely today's.
+        assertEquals("99", copied.amount)
         assertFalse(copied.addFee)
         assertEquals(today, copied.date)
         assertEquals(TransactionKind.INCOME, copied.kind)
@@ -55,5 +57,33 @@ class SuggestionsTest {
         assertEquals("work", copied.notes)
         assertEquals("USD", copied.currency)
         assertTrue(copied.isPending)
+    }
+
+    private val accounts = listOf(AccountOption("wallet", "Wallet", "USD"), AccountOption("card", "Visa", "USD"))
+    private val categories = listOf(CategoryOption("groceries", "Groceries", "#10B981"))
+    private val lastMarket = transaction("m1", description = "Mercado", accountId = "card", categoryId = "groceries")
+
+    @Test
+    fun aDescriptionTypedInFullBringsItsAccountAndCategory() {
+        val form = TransactionForm(date = LocalDate(2026, 12, 7), amount = "30", description = "Mercado", accountId = "wallet")
+
+        val prefilled = form.prefilledFrom(lastMarket, accounts, categories)
+
+        assertEquals("card", prefilled.accountId)
+        assertEquals("groceries", prefilled.categoryId)
+        assertEquals("30", prefilled.amount)
+    }
+
+    @Test
+    fun aCategoryChosenByHandOrAnotherKindIsLeftAlone() {
+        val chosen = TransactionForm(date = LocalDate(2026, 12, 7), accountId = "wallet", categoryId = "other")
+        assertEquals(chosen, chosen.prefilledFrom(lastMarket, accounts, categories))
+
+        val income = TransactionForm(date = LocalDate(2026, 12, 7), accountId = "wallet", kind = TransactionKind.INCOME)
+        assertEquals(income, income.prefilledFrom(lastMarket, accounts, categories))
+
+        // A category the form no longer offers fills nothing in, the account included.
+        val fresh = TransactionForm(date = LocalDate(2026, 12, 7), accountId = "wallet")
+        assertEquals(fresh, fresh.prefilledFrom(lastMarket, accounts, emptyList()))
     }
 }

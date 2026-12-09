@@ -16,6 +16,7 @@ internal val DesignRuleTasks = listOf(
     "checkCommonComponents",
     "checkDpLiterals",
     "checkPreviews",
+    "checkIconFamily",
 )
 
 internal fun Project.registerDesignRuleChecks() {
@@ -25,6 +26,54 @@ internal fun Project.registerDesignRuleChecks() {
     registerCommonComponentsCheck()
     registerDpLiteralsCheck()
     registerPreviewsCheck()
+    registerIconFamilyCheck()
+}
+
+/** Material's glyph families other than Rounded, used directly or through an import. */
+private val OtherIconFamily = Regex(
+    """Icons\.(?:AutoMirrored\.)?(?:Default|Filled|Outlined|Sharp|TwoTone)\.\w+|""" +
+        """material\.icons\.(?:automirrored\.)?(?:filled|outlined|sharp|twotone)\.\w+""",
+)
+
+/**
+ * Rounded glyphs retired because the action already has the app's one glyph (one action, one
+ * glyph): a filter opens on `Tune`, never `FilterList`; bringing a file in is `SecuroIcons.Import`,
+ * never `FileUpload`.
+ */
+private val RetiredGlyph = Regex(
+    """Icons\.(?:AutoMirrored\.)?Rounded\.(?:FilterList|FileUpload)\b|""" +
+        """material\.icons\.(?:automirrored\.)?rounded\.(?:FilterList|FileUpload)\b""",
+)
+
+/**
+ * Design rule 7: one glyph family. Every Material icon is from the Rounded set (`Icons.Rounded`,
+ * `Icons.AutoMirrored.Rounded`), like the drawables in `SecuroIcons`; an outline is the Rounded
+ * set's own outline glyph (`NotificationsNone`, `DeleteOutline`). Fails on Default, Filled,
+ * Outlined, Sharp or TwoTone, and on a [RetiredGlyph]; `// icon-ok: why` allows one.
+ */
+private fun Project.registerIconFamilyCheck() {
+    tasks.register("checkIconFamily") {
+        group = "verification"
+        description = "Fails when a Material icon isn't from the Rounded family."
+        val sources = fileTree("src/main/kotlin") { include("**/*.kt") }
+        inputs.files(sources)
+        val root = rootDir
+        doLast {
+            val findings = sources.files.sorted().flatMap { file ->
+                file.readLines().withIndex()
+                    .filter { (_, line) -> "// icon-ok" !in line }
+                    .flatMap { (index, line) ->
+                        (OtherIconFamily.findAll(line) + RetiredGlyph.findAll(line))
+                            .map { "${file.relativeTo(root)}:${index + 1}  ${it.value}" }.toList()
+                    }
+            }
+            failWith(
+                "Use the Rounded icon family (Icons.Rounded / Icons.AutoMirrored.Rounded) and the action's one glyph " +
+                    "(filter: Tune; import: SecuroIcons.Import):",
+                findings,
+            )
+        }
+    }
 }
 
 /** The prefix every string key of this module starts with: `:feature:accounts:ui` → `feature_accounts_ui_`. */
@@ -168,6 +217,9 @@ private val CommonComponents = listOf(
     Regex("""(?<![\w.])(TopAppBar|CenterAlignedTopAppBar|MediumTopAppBar|LargeTopAppBar)\(""") to "SecuroTopAppBar / SecuroSelectionTopAppBar",
     Regex("""(?<![\w.])AlertDialog\(""") to "SecuroAlertDialog",
     Regex("""(?<![\w.])ModalBottomSheet\(""") to "SecuroBottomSheet",
+    Regex("""(?<![\w.])PullToRefreshBox\(""") to "SecuroPullToRefreshBox",
+    Regex("""(?<![\w.])(SnackbarHost|Snackbar)\(""") to "SecuroSnackbarHost / SnackbarCard",
+    Regex("""Toast\.makeText\(""") to "LocalAppMessages (the app's snackbar)",
     Regex("""Surface\(\s*shape\s*=\s*CircleShape""") to "StatusBadge",
 )
 

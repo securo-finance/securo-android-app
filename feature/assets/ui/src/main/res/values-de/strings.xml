@@ -156,7 +156,6 @@
     <string name="feature_assets_ui_ledger">Käufe und Verkäufe</string>
     <string name="feature_assets_ui_add_trade">Hinzufügen</string>
     <string name="feature_assets_ui_ledger_offline">Käufe und Verkäufe erfordern eine Verbindung zu deinem Server.</string>
-    <string name="feature_assets_ui_ledger_loading">Käufe und Verkäufe werden geladen…</string>
     <string name="feature_assets_ui_ledger_empty">Keine Käufe erfasst. Füge deine Käufe hinzu, um Durchschnittspreis und Rendite zu sehen.</string>
     <string name="feature_assets_ui_average_price">Durchschnittspreis</string>
     <string name="feature_assets_ui_invested">Investiert</string>
@@ -282,4 +281,5 @@
     <string name="feature_assets_ui_risk_sortino">Sortino</string>
     <string name="feature_assets_ui_risk_calmar">Calmar</string>
     <string name="feature_assets_ui_risk_observations">Renditen</string>
+    <string name="feature_assets_ui_moved_to">Verschoben nach: %1$s</string>
 </resources>

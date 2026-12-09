@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Άκυρο</string>
     <string name="core_ui_edit">Επεξεργασία</string>
     <string name="core_ui_save">Αποθήκευση</string>
+    <string name="core_ui_saved">Αποθηκεύτηκε</string>
     <string name="core_ui_clear">Εκκαθάριση</string>
     <string name="core_ui_back">Πίσω</string>
     <string name="core_ui_search">Αναζήτηση</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">Μωβ</string>
     <string name="core_ui_color_name_pink">Ροζ</string>
     <string name="core_ui_color_name_gray">Γκρι</string>
+    <string name="core_ui_color_name_amber">Κεχριμπαρί</string>
+    <string name="core_ui_color_name_lime">Λαχανί</string>
+    <string name="core_ui_color_name_emerald">Σμαραγδί</string>
+    <string name="core_ui_color_name_cyan">Κυανό</string>
+    <string name="core_ui_color_name_light_blue">Γαλάζιο</string>
+    <string name="core_ui_color_name_indigo">Λουλακί</string>
+    <string name="core_ui_color_name_violet">Βιολετί</string>
     <string name="core_ui_color_swatch">%1$s, %2$d από %3$d</string>
     <string name="core_ui_permission_allow">Να επιτρέπεται</string>
     <string name="core_ui_permission_not_now">Όχι τώρα</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Εκκαθάριση επιλογής</string>
     <string name="core_ui_retry">Επανάληψη</string>
     <string name="core_ui_read_only_workspace">Μπορείτε να δείτε αυτόν τον χώρο εργασίας αλλά όχι να τον αλλάξετε. Ζητήστε από τον κάτοχό του δικαιώματα επεξεργασίας.</string>
+    <string name="core_ui_account_closing">Ο λογαριασμός σας κλείνει στις %1$s. Μέχρι τότε μπορείτε να διαβάζετε και να εξάγετε τα πάντα, αλλά τίποτα δεν μπορεί να αλλάξει.</string>
     <string name="core_ui_file_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου</string>
     <string name="core_ui_file_empty">Το αρχείο είναι κενό</string>
     <string name="core_ui_file_too_large">Το αρχείο είναι πολύ μεγάλο</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Αθλητισμός</string>
     <string name="core_ui_emoji_section_travel">Ταξίδια</string>
     <string name="core_ui_notifications">Ειδοποιήσεις</string>
+    <string name="core_ui_hide_amounts">Απόκρυψη ποσών</string>
+    <string name="core_ui_show_amounts">Εμφάνιση ποσών</string>
     <string name="core_ui_notifications_unread">Ειδοποιήσεις, %1$d μη αναγνωσμένες</string>
+    <string name="core_ui_arrow_to">σε</string>
+    <string name="core_ui_close">Κλείσιμο</string>
+    <string name="core_ui_show_months">Εμφάνιση μηνών</string>
+    <string name="core_ui_agent">Βοηθός</string>
+    <string name="core_ui_agent_working">Βοηθός, απαντά τώρα</string>
+    <string name="core_ui_agent_unread">Βοηθός, %1$d νέες απαντήσεις</string>
 </resources>

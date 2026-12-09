@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">取消</string>
     <string name="core_ui_edit">编辑</string>
     <string name="core_ui_save">保存</string>
+    <string name="core_ui_saved">已保存</string>
     <string name="core_ui_clear">清除</string>
     <string name="core_ui_back">返回</string>
     <string name="core_ui_search">搜索</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">紫色</string>
     <string name="core_ui_color_name_pink">粉色</string>
     <string name="core_ui_color_name_gray">灰色</string>
+    <string name="core_ui_color_name_amber">琥珀色</string>
+    <string name="core_ui_color_name_lime">青柠色</string>
+    <string name="core_ui_color_name_emerald">翠绿色</string>
+    <string name="core_ui_color_name_cyan">湖蓝色</string>
+    <string name="core_ui_color_name_light_blue">天蓝色</string>
+    <string name="core_ui_color_name_indigo">靛蓝色</string>
+    <string name="core_ui_color_name_violet">紫罗兰色</string>
     <string name="core_ui_color_swatch">%1$s，第 %2$d 个，共 %3$d 个</string>
     <string name="core_ui_permission_allow">允许</string>
     <string name="core_ui_permission_not_now">暂不</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">清除选择</string>
     <string name="core_ui_retry">重试</string>
     <string name="core_ui_read_only_workspace">你可以查看此工作区，但不能修改。请向其所有者申请编辑权限。</string>
+    <string name="core_ui_account_closing">你的账户将于 %1$s 关闭。在此之前，你可以查看和导出所有内容，但无法进行任何更改。</string>
     <string name="core_ui_file_unreadable">无法读取文件</string>
     <string name="core_ui_file_empty">文件为空</string>
     <string name="core_ui_file_too_large">文件过大</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">运动</string>
     <string name="core_ui_emoji_section_travel">旅行</string>
     <string name="core_ui_notifications">通知</string>
+    <string name="core_ui_hide_amounts">隐藏金额</string>
+    <string name="core_ui_show_amounts">显示金额</string>
     <string name="core_ui_notifications_unread">通知，%1$d 条未读</string>
+    <string name="core_ui_arrow_to">到</string>
+    <string name="core_ui_close">关闭</string>
+    <string name="core_ui_show_months">显示月份</string>
+    <string name="core_ui_agent">智能助手</string>
+    <string name="core_ui_agent_working">智能助手，正在回答</string>
+    <string name="core_ui_agent_unread">智能助手，%1$d 条新回答</string>
 </resources>

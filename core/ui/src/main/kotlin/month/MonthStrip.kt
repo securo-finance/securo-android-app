@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,7 +66,9 @@ fun MonthStrip(
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex.coerceAtLeast(0))
     // The first centering happens at once; later ones (a swipe or a tap) animate.
     var centered by remember { mutableStateOf(false) }
-    LaunchedEffect(selectedIndex) {
+    // Keyed on the months too: when the range moves (Budgets' next month joins the strip and the
+    // first month leaves it), the selected month can keep its index while the row has shifted.
+    LaunchedEffect(selected, months) {
         if (selectedIndex < 0) return@LaunchedEffect
         listState.center(selectedIndex, animate = centered)
         centered = true

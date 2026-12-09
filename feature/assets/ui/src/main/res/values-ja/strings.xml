@@ -154,7 +154,6 @@
     <string name="feature_assets_ui_ledger">購入と売却</string>
     <string name="feature_assets_ui_add_trade">追加</string>
     <string name="feature_assets_ui_ledger_offline">購入と売却にはサーバーへの接続が必要です。</string>
-    <string name="feature_assets_ui_ledger_loading">購入と売却を読み込んでいます…</string>
     <string name="feature_assets_ui_ledger_empty">購入が記録されていません。行った購入を追加すると、平均価格とリターンが表示されます。</string>
     <string name="feature_assets_ui_average_price">平均価格</string>
     <string name="feature_assets_ui_invested">投資額</string>
@@ -273,4 +272,5 @@
     <string name="feature_assets_ui_risk_sortino">Sortino</string>
     <string name="feature_assets_ui_risk_calmar">Calmar</string>
     <string name="feature_assets_ui_risk_observations">リターン</string>
+    <string name="feature_assets_ui_moved_to">%1$sに移動しました</string>
 </resources>

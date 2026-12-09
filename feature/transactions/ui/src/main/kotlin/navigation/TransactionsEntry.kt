@@ -4,6 +4,7 @@ import com.usesecuro.feature.groups.navigation.GroupEditorKey
 import com.usesecuro.feature.rules.navigation.RuleEditorKey
 import com.usesecuro.feature.rules.navigation.RuleFromTransaction
 import androidx.compose.runtime.Composable
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -16,9 +17,11 @@ import com.usesecuro.feature.transactions.ui.loan.LoanPaymentRoute
 import com.usesecuro.feature.transactions.ui.reimbursements.ReimbursementsRoute
 import com.usesecuro.feature.transactions.navigation.TransactionsFilterKey
 import com.usesecuro.feature.transactions.navigation.TransactionsKey
+import com.usesecuro.feature.transactions.navigation.UncategorizedTransactionsKey
 import com.usesecuro.feature.transactions.ui.TransactionFilters
 import com.usesecuro.feature.transactions.ui.TransactionsRoute
 import com.usesecuro.feature.transactions.ui.editor.TransactionEditorRoute
+import com.usesecuro.feature.transactions.ui.search.SearchOnly
 import com.usesecuro.feature.transactions.ui.search.TransactionSearchRoute
 import kotlinx.datetime.LocalDate
 
@@ -64,14 +67,34 @@ internal fun EntryProviderScope<NavKey>.transactionsEntry(
             onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
             onBack = back,
             onCreateRule = createRule,
-            flaggedOnly = true,
+            openOnly = SearchOnly.FLAGGED,
         )
     }
-    entry<TransactionEditorKey> { key ->
+    entry<UncategorizedTransactionsKey> {
+        TransactionSearchRoute(
+            onOpenTransaction = { id -> navigate(TransactionEditorKey(transactionId = id)) },
+            onBack = back,
+            onCreateRule = createRule,
+            openOnly = SearchOnly.UNCATEGORIZED,
+        )
+    }
+    // A new transaction's form grows out of the "add" button that opened it, and a saved
+    // transaction's form out of its row in the list.
+    entry<TransactionEditorKey>(
+        metadata = { key ->
+            val id = key.transactionId
+            when {
+                key.duplicateOf != null -> emptyMap()
+                id == null -> ContainerTransform.target(ContainerTransform.NEW_TRANSACTION)
+                else -> ContainerTransform.target(ContainerTransform.transaction(id))
+            }
+        },
+    ) { key ->
         TransactionEditorRoute(
             transactionId = key.transactionId,
             date = key.date,
             accountId = key.accountId,
+            kind = key.kind,
             onDone = back,
             onBack = back,
             onAddGroup = { navigate(GroupEditorKey()) },
@@ -109,6 +132,7 @@ fun TransactionsPane(
     parentPagerMoving: Boolean = false,
     onSelectingChange: (Boolean) -> Unit = {},
     onSelectionBar: ((@Composable () -> Unit)?) -> Unit = {},
+    onImport: (() -> Unit)? = null,
 ) {
     TransactionsRoute(
         onOpenEditor = navigate,
@@ -120,5 +144,7 @@ fun TransactionsPane(
         hostShowsSelectionBar = true,
         modifier = modifier,
         onCreateRule = { navigate(RuleEditorKey(fromTransaction = it)) },
+        onOpenSearch = { navigate(TransactionSearchKey) },
+        onImport = onImport,
     )
 }

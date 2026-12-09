@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.trades
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.designsystem.component.fullLineItem
 import com.usesecuro.core.designsystem.component.emptyStateItem
@@ -13,13 +15,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentWidth
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.feature.assets.ui.shared.displaySymbol
 
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.component.filterRowArrangement
 import com.usesecuro.core.ui.format.forwardArrow
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
@@ -39,7 +44,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,7 +75,7 @@ internal fun TradesPane(
 ) {
     val dims = MaterialTheme.dims
     val canWrite = LocalWorkspaceAccess.current.canWrite
-    PullToRefreshBox(
+    SecuroPullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
         onRefresh = onRefresh,
         modifier = modifier.fillMaxSize()
@@ -149,13 +154,20 @@ internal fun TradesPane(
                     val onClick = if (canWrite) {
                         { onOpenTrade(trade) }
                     } else null
+                    // Rows that a filter adds or removes fade in and the others glide to their new
+                    // place. The movement goes on the row itself, inside the bounds its editor grows
+                    // out of (TradeRow/TradeTile): a wrapper moving the row hid it during the change,
+                    // and the movement outside the bounds made Back land the row with a jump.
                     if (tiles) {
-                        TradeTile(trade, onClick)
+                        TradeTile(trade, onClick, listItemMotion())
                     } else {
-                        // Centered at the content width, like the list it replaced.
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                            TradeRow(trade, showAsset = true, onClick = onClick)
-                        }
+                        TradeRow(
+                            trade,
+                            showAsset = true,
+                            onClick = onClick,
+                            // Centered at the content width, like the list it replaced.
+                            modifier = listItemMotion().fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally),
+                        )
                     }
                 }
             }
@@ -174,6 +186,18 @@ private fun tradeDetail(trade: AssetTrade): String {
     return "$quantity × " + if (hide) MASKED_AMOUNT else formatUnitPrice(trade.price.amount, trade.price.currency, locale)
 }
 
+/** [tradeDetail] in small secondary text; a split's "1 → 100" is heard "1 to 100", not "right arrow". */
+@Composable
+private fun TradeDetail(trade: AssetTrade) {
+    val detail = tradeDetail(trade)
+    Text(
+        detail,
+        modifier = Modifier.readAs(spokenArrows(detail)),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
 private val TradeKind.color: Color
     @Composable get() = when (this) {
         TradeKind.BUY -> SecuroTheme.extendedColors.income
@@ -186,9 +210,10 @@ private val TradeKind.color: Color
  * what it did, the date, and the total at the bottom (a split has none); viewers can't tap it.
  */
 @Composable
-private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
+private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    TileCard {
+    // The trade's editor grows out of this tile (wide windows open it beside the list, so this is off there).
+    TileCard(containerTransformSource(ContainerTransform.trade(trade.id), enabled = onClick != null).then(modifier)) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -206,7 +231,7 @@ private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
                 overflow = TextOverflow.Ellipsis,
             )
             StatusBadge(stringResource(trade.kind.labelRes), trade.kind.color)
-            Text(tradeDetail(trade), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TradeDetail(trade)
             Text(formatDate(trade.date), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             // The total sits at the bottom, however much text there is above it.
             Spacer(Modifier.weight(1f))
@@ -222,11 +247,12 @@ private fun TradeTile(trade: AssetTrade, onClick: (() -> Unit)?) {
  * A split shows "Split · 1 → 100" without a total; tapping it opens it like any trade.
  */
 @Composable
-internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Unit)?) {
+internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val isSplit = trade.kind == TradeKind.SPLIT
     val tap = onClick
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
+    // The trade's editor grows out of this row; a row nobody can open grows nothing.
+    Column(containerTransformSource(ContainerTransform.trade(trade.id), enabled = tap != null).then(modifier).contentWidth()) {
         Row(
             Modifier.fillMaxWidth()
                 .then(if (tap != null) Modifier.clickable(onClick = tap) else Modifier)
@@ -256,11 +282,7 @@ internal fun TradeRow(trade: AssetTrade, showAsset: Boolean, onClick: (() -> Uni
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     StatusBadge(stringResource(trade.kind.labelRes), trade.kind.color)
-                    Text(
-                        tradeDetail(trade),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    TradeDetail(trade)
                 }
                 Text(
                     formatDate(trade.date),

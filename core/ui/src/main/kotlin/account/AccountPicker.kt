@@ -20,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import com.usesecuro.core.designsystem.theme.SecuroTheme
+import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.R
 import com.usesecuro.core.ui.form.PickerField
@@ -39,6 +41,10 @@ data class AccountOption(
     val balance: Money? = null,
     /** e.g. the bank's name. */
     val detail: String? = null,
+    /** Its kind, so it shows the mark Accounts gives it; `null` falls back to a plain wallet. */
+    val kind: AccountKind? = null,
+    /** A bank-connected account's logo (https only). */
+    val logoUrl: String? = null,
 )
 
 /**
@@ -66,13 +72,8 @@ fun AccountPicker(
         expanded = open,
         onOpen = { open = true },
         modifier = modifier,
-        leadingIcon = selected?.let {
-            {
-                Icon(
-                    Icons.Rounded.AccountBalanceWallet,
-                    contentDescription = null
-                )
-            }
+        leadingIcon = selected?.let { option ->
+            { AccountMark(option, MaterialTheme.dims.avatar.tiny) }
         },
         enabled = enabled,
         isError = isError,
@@ -110,13 +111,7 @@ private fun AccountRow(option: AccountOption, selected: Boolean, onClick: () -> 
     ListItem(
         // Transparent over the picker's page background.
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        leadingContent = {
-            Icon(
-                Icons.Rounded.AccountBalanceWallet,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary
-            )
-        },
+        leadingContent = { AccountMark(option, MaterialTheme.dims.avatar.medium) },
         supportingContent = {
             Text(
                 listOfNotNull(option.currency, option.detail).joinToString(" · "),
@@ -138,6 +133,21 @@ private fun AccountRow(option: AccountOption, selected: Boolean, onClick: () -> 
     ) { Text(option.name, maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }
 
+/**
+ * The account's mark from Accounts (bank logo, or its kind on a tile of its color), so the same
+ * account looks the same where it's chosen as where it's kept. A feature that doesn't say the kind
+ * gets the plain wallet glyph.
+ */
+@Composable
+private fun AccountMark(option: AccountOption, size: Dp) {
+    val kind = option.kind
+    if (kind != null) {
+        AccountAvatar(kind, option.logoUrl, size = size)
+    } else {
+        Icon(Icons.Rounded.AccountBalanceWallet, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+    }
+}
+
 private fun String.normalizedForSearch(): String =
     Normalizer.normalize(trim().lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
 
@@ -153,7 +163,8 @@ private fun AccountPickerPreview() {
                     "Nubank",
                     "BRL",
                     Money.of("1200.50", "BRL"),
-                    "Nu Pagamentos"
+                    "Nu Pagamentos",
+                    kind = AccountKind.CHECKING,
                 )
             ),
             onSelect = {},

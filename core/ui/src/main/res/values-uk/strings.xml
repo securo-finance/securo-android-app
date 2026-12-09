@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Скасувати</string>
     <string name="core_ui_edit">Редагувати</string>
     <string name="core_ui_save">Зберегти</string>
+    <string name="core_ui_saved">Збережено</string>
     <string name="core_ui_clear">Очистити</string>
     <string name="core_ui_back">Назад</string>
     <string name="core_ui_search">Пошук</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">Фіолетовий</string>
     <string name="core_ui_color_name_pink">Рожевий</string>
     <string name="core_ui_color_name_gray">Сірий</string>
+    <string name="core_ui_color_name_amber">Бурштиновий</string>
+    <string name="core_ui_color_name_lime">Лаймовий</string>
+    <string name="core_ui_color_name_emerald">Смарагдовий</string>
+    <string name="core_ui_color_name_cyan">Ціан</string>
+    <string name="core_ui_color_name_light_blue">Блакитний</string>
+    <string name="core_ui_color_name_indigo">Індиго</string>
+    <string name="core_ui_color_name_violet">Фіалковий</string>
     <string name="core_ui_color_swatch">%1$s, %2$d з %3$d</string>
     <string name="core_ui_permission_allow">Дозволити</string>
     <string name="core_ui_permission_not_now">Не зараз</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Скасувати вибір</string>
     <string name="core_ui_retry">Повторити</string>
     <string name="core_ui_read_only_workspace">Ви можете переглядати цей робочий простір, але не змінювати його. Попросіть власника про доступ редактора.</string>
+    <string name="core_ui_account_closing">Ваш обліковий запис буде закрито %1$s. До того ви можете переглядати й експортувати все, але нічого не можна змінити.</string>
     <string name="core_ui_file_unreadable">Не вдалося прочитати файл</string>
     <string name="core_ui_file_empty">Файл порожній</string>
     <string name="core_ui_file_too_large">Файл завеликий</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Спорт</string>
     <string name="core_ui_emoji_section_travel">Подорожі</string>
     <string name="core_ui_notifications">Сповіщення</string>
+    <string name="core_ui_hide_amounts">Приховати суми</string>
+    <string name="core_ui_show_amounts">Показати суми</string>
     <string name="core_ui_notifications_unread">Сповіщення, непрочитаних: %1$d</string>
+    <string name="core_ui_arrow_to">на</string>
+    <string name="core_ui_close">Закрити</string>
+    <string name="core_ui_show_months">Показати місяці</string>
+    <string name="core_ui_agent">Агент</string>
+    <string name="core_ui_agent_working">Агент, зараз відповідає</string>
+    <string name="core_ui_agent_unread">Агент, нових відповідей: %1$d</string>
 </resources>

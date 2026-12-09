@@ -1,9 +1,13 @@
 package com.usesecuro.feature.assets.ui
 
+import com.usesecuro.core.designsystem.theme.MovingItem
+import com.usesecuro.core.ui.transition.containerTransformSource
+import com.usesecuro.core.ui.transition.ContainerTransform
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.ui.fab.ExpandableFabState
 import com.usesecuro.core.ui.fab.ExpandableFab
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.AddChart
 import com.usesecuro.feature.assets.ui.shared.TesouroDireto
@@ -18,6 +22,7 @@ import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
 import com.usesecuro.core.ui.money.MASKED_QUANTITY
 import com.usesecuro.core.designsystem.theme.BadgeSky
@@ -42,8 +47,7 @@ import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -84,6 +88,8 @@ import com.usesecuro.feature.assets.repositoryapi.AssetsError
 import com.usesecuro.feature.assets.repositoryapi.ValuationMethod
 import com.usesecuro.core.ui.sheet.SheetTitle
 import com.usesecuro.core.ui.sheet.SheetAction
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
 
 internal fun LazyListScope.assetRows(
     assets: List<Asset>,
@@ -94,14 +100,17 @@ internal fun LazyListScope.assetRows(
     onLongClick: ((Asset) -> Unit)? = null,
 ) {
     items(assets, key = { it.id }) { asset ->
-        AssetRow(
-            asset,
-            shares[asset.id],
-            onClick = { onNavigate(AssetDetailKey(asset.id)) },
-            onDiscard = { onDiscard(asset.id) },
-            today = today,
-            onLongClick = onLongClick?.let { { it(asset) } },
-        )
+        // Rows glide when a wallet folds, sold or archived holdings show, or a holding leaves.
+        MovingItem {
+            AssetRow(
+                asset,
+                shares[asset.id],
+                onClick = { onNavigate(AssetDetailKey(asset.id)) },
+                onDiscard = { onDiscard(asset.id) },
+                today = today,
+                onLongClick = onLongClick?.let { { it(asset) } },
+            )
+        }
     }
 }
 
@@ -128,7 +137,8 @@ internal fun SummaryCard(holdings: Holdings, modifier: Modifier = Modifier, fill
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            MoneyText(holdings.total, style = MaterialTheme.typography.headlineMedium)
+            // A price refresh, a sync or a trade saved elsewhere rolls the digits that moved.
+            MoneyText(holdings.total, style = MaterialTheme.typography.headlineMedium, rollOnChange = true)
             Text(
                 pluralStringResource(
                     R.plurals.feature_assets_ui_holdings_count,
@@ -202,11 +212,7 @@ internal fun WalletHeader(
             )
         }
         MoneyText(section.total, style = MaterialTheme.typography.titleSmall)
-        Icon(
-            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        ExpandChevron(!collapsed, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         if (LocalWorkspaceAccess.current.canWrite) {
             IconButton(onClick = onMore) {
                 Icon(
@@ -233,7 +239,8 @@ internal fun AssetRow(
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val hide = LocalHideAmounts.current
-    Column(Modifier.contentWidth()) {
+    // The asset's detail grows out of this row.
+    Column(Modifier.contentWidth().then(containerTransformSource(ContainerTransform.asset(asset.id)))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -393,7 +400,7 @@ internal fun WalletActionsSheet(
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(group.name)
-        Column(Modifier.padding(bottom = dims.spacing.l)) {
+        SheetItems {
             onMoveUp?.let { SheetAction(Icons.Rounded.ArrowUpward, stringResource(R.string.feature_assets_ui_wallet_move_up), onClick = it) }
             onMoveDown?.let { SheetAction(Icons.Rounded.ArrowDownward, stringResource(R.string.feature_assets_ui_wallet_move_down), onClick = it) }
             SheetAction(
@@ -457,6 +464,7 @@ internal fun AssetsEmptyState(onAdd: () -> Unit) {
         onAction = onAdd,
         modifier = Modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.xxxl),
+        icon = painterResource(SecuroIcons.Assets),
     )
 }
 
@@ -487,7 +495,7 @@ internal fun HoldingsFabMenu(
         modifier = modifier,
         actions = listOf(
             // Top to bottom: the main action, Add asset, sits next to the button.
-            FabAction(Icons.Rounded.FileUpload, stringResource(R.string.feature_assets_ui_import), onImport),
+            FabAction(ImageVector.vectorResource(SecuroIcons.Import), stringResource(R.string.feature_assets_ui_import), onImport),
             FabAction(Icons.Rounded.Refresh, stringResource(R.string.feature_assets_ui_refresh_all), onRefreshAllPrices),
             FabAction(Icons.Rounded.AddChart, stringResource(R.string.feature_assets_ui_add), onAddAsset),
         ),

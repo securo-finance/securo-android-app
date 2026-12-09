@@ -9,16 +9,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.format.isolate
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -99,7 +102,7 @@ internal fun AccountSecurityScreen(
     Scaffold(
         modifier = modifier,
         topBar = { SecuroTopAppBar(title = stringResource(R.string.feature_settings_ui_security_title), onBack = onBack) },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { SecuroSnackbarHost(snackbar) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             when {
@@ -221,9 +224,9 @@ private fun AccessLogRow(entry: AccessLogEntry, myEmail: String) {
     ) {
         Icon(
             when (entry.action) {
-                AccessLogAction.UPDATE -> Icons.Outlined.Edit
-                AccessLogAction.DELETE -> Icons.Outlined.DeleteOutline
-                AccessLogAction.OTHER -> Icons.Outlined.Info
+                AccessLogAction.UPDATE -> Icons.Rounded.Edit
+                AccessLogAction.DELETE -> Icons.Rounded.Delete
+                AccessLogAction.OTHER -> Icons.Rounded.Info
             },
             contentDescription = null,
             tint = secondary,
@@ -232,7 +235,14 @@ private fun AccessLogRow(entry: AccessLogEntry, myEmail: String) {
             Text(stringResource(entry.action.titleRes), style = MaterialTheme.typography.bodyLarge)
             Text(entry.reason, style = MaterialTheme.typography.bodyMedium)
             for (line in detailLines(entry, myEmail)) {
-                Text(line, style = MaterialTheme.typography.bodySmall, color = secondary, overflow = TextOverflow.Ellipsis)
+                // "Address a@x.com → b@x.com" is heard "Address a@x.com to b@x.com", not "right arrow".
+                Text(
+                    line,
+                    modifier = Modifier.readAs(spokenArrows(line)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = secondary,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -246,7 +256,7 @@ private fun detailLines(entry: AccessLogEntry, myEmail: String): List<String> = 
         add(stringResource(R.string.feature_settings_ui_access_log_target, entry.targetEmail))
     }
     entry.emailChange?.let { change ->
-        val line = stringResource(R.string.feature_settings_ui_access_log_email, change.from, change.to)
+        val line = stringResource(R.string.feature_settings_ui_access_log_email, isolate(change.from), isolate(change.to))
         add(if (change.pending) "$line · ${stringResource(R.string.feature_settings_ui_access_log_email_pending)}" else line)
     }
     if (entry.otherChanges.isNotEmpty()) {

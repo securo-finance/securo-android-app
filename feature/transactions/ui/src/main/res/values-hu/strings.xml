@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Elvetés</string>
     <string name="feature_transactions_ui_empty_title">Ebben a hónapban nincsenek tranzakciók</string>
     <string name="feature_transactions_ui_empty_body">Adj hozzá egyet a lenti gombbal, vagy húzd le a frissítéshez.</string>
+    <string name="feature_transactions_ui_empty_body_import">Hozd be az egész hónapot egyszerre egy bankszámlakivonatból, vagy add hozzá a tranzakciókat egyenként.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Az ebben a hónapban rögzített tranzakciók itt jelennek meg.</string>
+    <string name="feature_transactions_ui_empty_import">Kivonat importálása</string>
     <string name="feature_transactions_ui_no_match_title">Nincs megfelelő tranzakció</string>
     <string name="feature_transactions_ui_no_match_body">Próbálj másik keresést, vagy töröld a szűrőket.</string>
     <string name="feature_transactions_ui_not_cached_title">Ez a hónap még nincs ezen az eszközön</string>
@@ -88,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Kizárás a jelentésekből</string>
     <string name="feature_transactions_ui_exclude_body">Az egyenlegekbe beleszámít, a bevételi és kiadási jelentésekbe nem.</string>
     <string name="feature_transactions_ui_delete">Törlés</string>
-    <string name="feature_transactions_ui_delete_title">Törlöd a tranzakciót?</string>
-    <string name="feature_transactions_ui_delete_body">Ez a tranzakció és a mellékletei törlődnek.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Az átvezetés mindkét oldala törlődik.</string>
     <string name="feature_transactions_ui_notice_shared">Egy csoport másik tagja osztotta meg: csak megtekinthető.</string>
     <string name="feature_transactions_ui_notice_synced">Bankból szinkronizált tranzakció: csak a kategória, a megjegyzések és a jelölők módosíthatók.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Bankból szinkronizált tranzakció: az összeg, a dátum és a számla a bankodtól származik. Átnevezheted; a bank szövege megmarad.</string>
@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s nem lett csatolva: a Securo nem fogadta el.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s nem lett csatolva: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s nem lett csatolva: az eszközön tárolt másolat már nem olvasható.</string>
-    <string name="feature_transactions_ui_attachments_loading">Mellékletek betöltése…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Nem sikerült betölteni a mellékleteket.</string>
     <string name="feature_transactions_ui_attachments_retry">Újra</string>
     <string name="feature_transactions_ui_attachments_add_first">Koppints fájlok hozzáadásához</string>
@@ -292,7 +291,7 @@
         <item quantity="other">%1$d tranzakció megosztása</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Minden tranzakció ezekkel a tagokkal lesz megosztva. Pontos összegekhez oszd meg őket egyenként az űrlapjukon.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Még nincs csoportod a megosztáshoz. Hozz létre egyet itt: Kezelés › Csoportok.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Még nincs csoportod a megosztáshoz. Hozz létre egyet itt: Vagyon › Csoportok.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Az átvezetések, díjak, részletfizetési sorozatok és a már megosztott tranzakciók változatlanok maradnak.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d tranzakció megosztva a csoporttal</item>
@@ -360,7 +359,9 @@
     <string name="feature_transactions_ui_paid">Kifizetve</string>
     <string name="feature_transactions_ui_paid_body">A pénz már mozgott. Kapcsold ki egy még ki nem fizetett számlához.</string>
     <string name="feature_transactions_ui_badge_unpaid">Kifizetetlen</string>
-    <string name="feature_transactions_ui_extra_options">További beállítások</string>
+    <string name="feature_transactions_ui_more_details">További részletek</string>
+    <string name="feature_transactions_ui_save_check">Ellenőrizd: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Pénznem, díj, megjegyzések és egyebek</string>
     <string name="feature_transactions_ui_badge_new">Új</string>
     <string name="feature_transactions_ui_filter_unreviewed">Nem ellenőrzött</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Összes megjelölése ellenőrzöttként</string>
@@ -375,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Add meg, ki mennyit fizetett, a kapott összegen belül.</string>
     <string name="feature_transactions_ui_receipt_read">Nyugta beolvasása</string>
     <string name="feature_transactions_ui_receipt_reading">Nyugta beolvasása…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Még olvassuk. Ez egy percig is eltarthat.</string>
     <string name="feature_transactions_ui_receipt_title">Nyugta</string>
     <string name="feature_transactions_ui_receipt_matches">Találatok</string>
     <string name="feature_transactions_ui_receipt_attach">Csatolás</string>
@@ -446,4 +448,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Vannak visszatérítései</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Visszatérítés</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Nincs kapcsolva</string>
+    <string name="feature_transactions_ui_caught_up_title">Minden rendben!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nincs mit átnézni</string>
+    <string name="feature_transactions_ui_show_all">Összes megjelenítése</string>
+    <string name="feature_transactions_ui_deleted_undo">Tranzakció törölve</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Átvezetés törölve</string>
+    <string name="feature_transactions_ui_undo">Visszavonás</string>
+    <string name="feature_transactions_ui_mark_reviewed">Megjelölés ellenőrzöttként</string>
+    <string name="feature_transactions_ui_date_today">Ma</string>
+    <string name="feature_transactions_ui_date_yesterday">Tegnap</string>
+    <string name="feature_transactions_ui_bulk_total">Összesen</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Leválasztva: %1$s</string>
+    <string name="feature_transactions_ui_set_category">Kategória beállítása</string>
 </resources>

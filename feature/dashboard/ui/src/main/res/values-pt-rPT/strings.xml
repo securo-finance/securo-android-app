@@ -15,11 +15,24 @@
     <string name="feature_dashboard_ui_spending_by_category">Despesas por categoria</string>
     <string name="feature_dashboard_ui_no_spending">Sem despesas este mês.</string>
     <string name="feature_dashboard_ui_other">Outros</string>
+    <string name="feature_dashboard_ui_no_category">Sem categoria</string>
     <string name="feature_dashboard_ui_total">Total</string>
     <string name="feature_dashboard_ui_trend">Receitas e despesas, últimos 6 meses</string>
     <string name="feature_dashboard_ui_trend_note">Este mês também inclui transações pendentes e futuras.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Receitas e despesas por mês nos últimos 6 meses</string>
     <string name="feature_dashboard_ui_upcoming">Ainda este mês</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Contas a pagar</string>
+    <string name="feature_dashboard_ui_upcoming_income">Receitas</string>
+    <string name="feature_dashboard_ui_cards_title">Cartões de crédito</string>
+    <string name="feature_dashboard_ui_cards_after_paying">%1$s sobram depois de pagar</string>
+    <string name="feature_dashboard_ui_cards_overdue">Em atraso</string>
+    <string name="feature_dashboard_ui_cards_due_today">Vence hoje</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Vence daqui a %1$d dia</item>
+        <item quantity="many">Vence daqui a %1$d dias</item>
+        <item quantity="other">Vence daqui a %1$d dias</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Próximo pagamento</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d transação não tem categoria</item>
         <item quantity="many">%,d de transações não têm categoria</item>
@@ -104,4 +117,22 @@
     <string name="feature_dashboard_ui_category_search">Procurar categorias</string>
     <string name="feature_dashboard_ui_category_none">Ainda não há categorias</string>
     <string name="feature_dashboard_ui_categorize_skipped">Esta transação não pode ser categorizada aqui.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Despesa</string>
+    <string name="feature_dashboard_ui_shortcut_income">Receita</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Transferência</string>
+    <string name="feature_dashboard_ui_shortcut_search">Pesquisar</string>
+    <string name="feature_dashboard_ui_recent">Transações do Período</string>
+    <string name="feature_dashboard_ui_view_all">Ver tudo</string>
+    <string name="feature_dashboard_ui_attention">Requer atenção</string>
+    <string name="feature_dashboard_ui_flagged">Transações assinaladas</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Em atraso: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Volte a ligar para continuar a sincronizar</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d ligação bancária</item>
+        <item quantity="many">%d ligações bancárias</item>
+        <item quantity="other">%d ligações bancárias</item>
+    </plurals>
+    <string name="feature_dashboard_ui_personalize">Personalizar painel</string>
+    <string name="feature_dashboard_ui_personalize_note">Escolha os cartões que mostra. O resumo e os alertas aparecem sempre.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Atalhos</string>
 </resources>

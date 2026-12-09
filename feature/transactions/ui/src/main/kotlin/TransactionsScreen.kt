@@ -1,14 +1,18 @@
 package com.usesecuro.feature.transactions.ui
 
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.component.ShimmerTiles
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DoneAll
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import androidx.compose.ui.state.ToggleableState
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.DisposableEffect
-import com.usesecuro.core.ui.transition.SELECTION_TRANSITION_MILLIS
-import androidx.compose.animation.core.tween
+import com.usesecuro.core.ui.transition.selectionFade
 import androidx.compose.animation.Crossfade
 import com.usesecuro.core.ui.transition.selectionExit
 import com.usesecuro.core.ui.transition.selectionEnter
@@ -20,11 +24,16 @@ import com.usesecuro.core.designsystem.component.fullLineItem
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.setValue
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.ui.workspace.WorkspaceModules
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
 import androidx.compose.material3.MaterialTheme
+import com.usesecuro.core.designsystem.theme.ListMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.activity.compose.BackHandler
@@ -37,9 +46,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -72,6 +83,9 @@ internal fun TransactionsRoute(
     onSelectingChange: (Boolean) -> Unit = {},
     onSelectionBar: ((@Composable () -> Unit)?) -> Unit = {},
     hostShowsSelectionBar: Boolean = false,
+    // Search in view above the month strip; the section root passes it, other hosts keep their own.
+    onOpenSearch: (() -> Unit)? = null,
+    onImport: (() -> Unit)? = null,
     viewModel: TransactionsViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(viewModel) {
@@ -151,6 +165,10 @@ internal fun TransactionsRoute(
         selection = selection,
         modifier = modifier,
         hostShowsSelectionBar = hostShowsSelectionBar,
+        onOpenSearch = onOpenSearch,
+        onImport = onImport,
+        swipe = remember(viewModel) { RowSwipeActions(viewModel::swipeDelete, viewModel::markReviewed, viewModel::swipeHintShown) },
+        swipeHintOwed = viewModel.swipeHintOwed.collectAsStateWithLifecycle().value,
     )
     if (confirmExport) {
         CsvExportWarningDialog(
@@ -182,6 +200,10 @@ internal fun TransactionsScreen(
     parentPagerMoving: Boolean = false,
     selection: SelectionActions = SelectionActions(),
     hostShowsSelectionBar: Boolean = false,
+    onOpenSearch: (() -> Unit)? = null,
+    onImport: (() -> Unit)? = null,
+    swipe: RowSwipeActions? = null,
+    swipeHintOwed: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -192,7 +214,7 @@ internal fun TransactionsScreen(
     val offlineText = stringResource(R.string.feature_transactions_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
@@ -218,9 +240,11 @@ internal fun TransactionsScreen(
             else -> ToggleableState.Off
         }
     }
+    val selectionTotal = remember(uiState.selection.rows) { selectionNet(uiState.selection.rows.values) }
 
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.closesFabMenuOnOutsideTap(fabMenu),
         // Embedded under a host's own bar, which already handles the system bars.
         contentWindowInsets = if (showTopBar) ScaffoldDefaults.contentWindowInsets else WindowInsets(
             0
@@ -233,7 +257,7 @@ internal fun TransactionsScreen(
                 // place, so nothing below moves.
                 showTopBar -> Crossfade(
                     targetState = selecting,
-                    animationSpec = tween(SELECTION_TRANSITION_MILLIS),
+                    animationSpec = selectionFade,
                     label = "transactionsTopBar",
                 ) { showSelection ->
                     if (showSelection) {
@@ -268,15 +292,26 @@ internal fun TransactionsScreen(
             }
         },
         floatingActionButton = {
-            if (canWrite && !selecting) {
-                SecuroExtendedFab(
+            when {
+                selecting -> Unit
+                // The section's first screen (it passes Search): import and add in one menu.
+                onOpenSearch != null -> TransactionsSectionFab(
+                    state = fabMenu,
                     modifier = Modifier.floatingNavBarPadding(),
+                    onAdd = { onOpenEditor(TransactionEditorKey(accountId = uiState.filters.accountId)) }
+                        .takeIf { canWrite },
+                    onImport = onImport.takeIf { canWrite && LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT) },
+                )
+                canWrite -> SecuroExtendedFab(
+                    // The form grows out of this button.
+                    modifier = Modifier.floatingNavBarPadding()
+                        .then(containerTransformSource(ContainerTransform.NEW_TRANSACTION)),
                     onClick = { onOpenEditor(TransactionEditorKey(accountId = uiState.filters.accountId)) },
                     text = stringResource(R.string.feature_transactions_ui_add),
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(
             Modifier
@@ -291,11 +326,18 @@ internal fun TransactionsScreen(
                 modifier = Modifier.weight(1f),
                 // While selecting, the months stay put: the strip is hidden and swipes are off.
                 parentPagerMoving = parentPagerMoving || selecting,
+                // Search, months and filters slide away while a month is read and return on any
+                // scroll up. They stay while selecting ("Select all" is there) and while a filter is
+                // on, so a filtered list never shows without saying what it's filtered by.
+                hidesHeaderOnScroll = !selecting && !uiState.filters.isActive,
+                // Its pinned day headers ("Monday, 7 December") already say the month on top.
+                namesMonthWhenHidden = false,
                 // The month strip over the filters; while selecting, "Select all" in the same space.
                 header = { months, shown, show ->
                     TransactionsHeader(
                         selecting = selecting,
                         allState = allState,
+                        total = selectionTotal,
                         onToggleAll = {
                             if (allState == ToggleableState.On) selection.onClear() else selection.onSelectAll()
                         },
@@ -305,13 +347,14 @@ internal fun TransactionsScreen(
                     }
                 },
             ) {
-                PullToRefreshBox(
+                SecuroPullToRefreshBox(
                     isRefreshing = uiState.isRefreshing,
                     onRefresh = onRefresh,
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     val presentation = uiState.presentation
                     val gridState = rememberLazyGridState()
+                    ScrollToTopOnReselect(gridState)
                     // A transaction just saved for today leads the list: show it, not the row below.
                     KeepNewestRowInView(
                         gridState,
@@ -349,12 +392,35 @@ internal fun TransactionsScreen(
                                     )
                                 }
 
+                                // An empty month offers the fastest way to fill it (a statement brings
+                                // in the whole month); adding one by hand stays on the FAB below.
                                 presentation.monthCount == 0 && !uiState.isLoading -> emptyStateItem(key = TransactionsScreenKeys.EMPTY.key, pageHeight = maxHeight) {
+                                    val canImport = canWrite && onImport != null &&
+                                        LocalWorkspaceAccess.current.shows(WorkspaceModules.IMPORT)
                                     MessageState(
-                                        R.string.feature_transactions_ui_empty_title,
-                                        R.string.feature_transactions_ui_empty_body
+                                        title = R.string.feature_transactions_ui_empty_title,
+                                        body = when {
+                                            canImport -> R.string.feature_transactions_ui_empty_body_import
+                                            canWrite -> R.string.feature_transactions_ui_empty_body
+                                            else -> R.string.feature_transactions_ui_empty_body_viewer
+                                        },
+                                        action = R.string.feature_transactions_ui_empty_import.takeIf { canImport },
+                                        onAction = { onImport?.invoke() },
+                                        sectionIcon = SecuroIcons.Transactions,
                                     )
                                 }
+
+                                // The daily triage reached zero: an end point, said as one.
+                                presentation.count == 0 && presentation.monthCount > 0 && uiState.filters.isOnlyUnreviewed ->
+                                    emptyStateItem(key = TransactionsScreenKeys.CAUGHT_UP.key, pageHeight = maxHeight) {
+                                        MessageState(
+                                            title = R.string.feature_transactions_ui_caught_up_title,
+                                            body = R.string.feature_transactions_ui_caught_up_body,
+                                            action = R.string.feature_transactions_ui_show_all,
+                                            onAction = onClearFilters,
+                                            successIcon = Icons.Rounded.DoneAll,
+                                        )
+                                    }
 
                                 presentation.count == 0 && presentation.monthCount > 0 -> emptyStateItem(key = TransactionsScreenKeys.NO_MATCH.key, pageHeight = maxHeight) {
                                     MessageState(
@@ -366,6 +432,8 @@ internal fun TransactionsScreen(
                                 }
 
                                 else -> {
+                                    val swipes = swipe != null && canWrite && !selecting && !tiles
+                                    val hintId = swipeHintRowId(presentation.days.map { it.transactions }, swipes && swipeHintOwed)
                                     presentation.days.forEach { day ->
                                         stickyHeader(key = "day-${day.date}") { DayHeader(day.date) }
                                         items(day.transactions, key = { it.id }) { transaction ->
@@ -378,8 +446,25 @@ internal fun TransactionsScreen(
                                                 }
                                             }
                                             val onLongClick = { selection.onToggle(transaction) }.takeIf { canWrite && !transaction.isShared }
+                                            // Rows that a filter, a review or a sync adds or removes
+                                            // fade in or out and the others glide to their new place,
+                                            // so the eye can follow what changed instead of a jump.
+                                            // The transaction's form grows out of its row (not while
+                                            // selecting, when a tap ticks the row instead).
+                                            val placement = Modifier.animateItem(ListMotion.fadeIn, ListMotion.placement, ListMotion.fadeOut)
+                                                .then(containerTransformSource(ContainerTransform.transaction(transaction.id), enabled = !selecting))
                                             if (tiles) {
                                                 TransactionTile(
+                                                    transaction = transaction,
+                                                    onClick = onClick,
+                                                    onDiscard = { onDiscard(transaction.id) },
+                                                    modifier = placement,
+                                                    selecting = selecting,
+                                                    selected = selected,
+                                                    onLongClick = onLongClick,
+                                                )
+                                            } else SwipeableTransactionRow(transaction, swipe.takeIf { swipes }, placement, hint = transaction.id == hintId) {
+                                                TransactionRow(
                                                     transaction = transaction,
                                                     onClick = onClick,
                                                     onDiscard = { onDiscard(transaction.id) },
@@ -387,14 +472,7 @@ internal fun TransactionsScreen(
                                                     selected = selected,
                                                     onLongClick = onLongClick,
                                                 )
-                                            } else TransactionRow(
-                                                transaction = transaction,
-                                                onClick = onClick,
-                                                onDiscard = { onDiscard(transaction.id) },
-                                                selecting = selecting,
-                                                selected = selected,
-                                                onLongClick = onLongClick,
-                                            )
+                                            }
                                         }
                                     }
                                 }

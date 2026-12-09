@@ -14,11 +14,23 @@
     <string name="feature_dashboard_ui_spending_by_category">श्रेणी के अनुसार खर्च</string>
     <string name="feature_dashboard_ui_no_spending">इस महीने कोई खर्च नहीं।</string>
     <string name="feature_dashboard_ui_other">अन्य</string>
+    <string name="feature_dashboard_ui_no_category">बिना श्रेणी</string>
     <string name="feature_dashboard_ui_total">कुल</string>
     <string name="feature_dashboard_ui_trend">आय और खर्च, पिछले 6 महीने</string>
     <string name="feature_dashboard_ui_trend_note">इस महीने में लंबित और आगे की तारीख वाले लेन-देन भी गिने जाते हैं।</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">पिछले 6 महीनों की हर महीने की आय और खर्च</string>
     <string name="feature_dashboard_ui_upcoming">इस महीने आने वाले</string>
+    <string name="feature_dashboard_ui_upcoming_bills">बिल</string>
+    <string name="feature_dashboard_ui_upcoming_income">आय</string>
+    <string name="feature_dashboard_ui_cards_title">क्रेडिट कार्ड</string>
+    <string name="feature_dashboard_ui_cards_after_paying">भुगतान के बाद %1$s बचेंगे</string>
+    <string name="feature_dashboard_ui_cards_overdue">बकाया</string>
+    <string name="feature_dashboard_ui_cards_due_today">आज देय</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">%1$d दिन में देय</item>
+        <item quantity="other">%1$d दिनों में देय</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">अगला भुगतान देय</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d लेन-देन की कोई श्रेणी नहीं है</item>
         <item quantity="other">%,d लेन-देन की कोई श्रेणी नहीं है</item>
@@ -95,4 +107,21 @@
     <string name="feature_dashboard_ui_category_search">श्रेणियाँ खोजें</string>
     <string name="feature_dashboard_ui_category_none">अभी तक कोई श्रेणी नहीं</string>
     <string name="feature_dashboard_ui_categorize_skipped">इस लेन-देन को यहाँ श्रेणीबद्ध नहीं किया जा सकता।</string>
+    <string name="feature_dashboard_ui_shortcut_expense">खर्च</string>
+    <string name="feature_dashboard_ui_shortcut_income">आय</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">स्थानांतरण</string>
+    <string name="feature_dashboard_ui_shortcut_search">खोजें</string>
+    <string name="feature_dashboard_ui_recent">अवधि के लेन-देन</string>
+    <string name="feature_dashboard_ui_view_all">सभी देखें</string>
+    <string name="feature_dashboard_ui_attention">ध्यान देने की ज़रूरत है</string>
+    <string name="feature_dashboard_ui_flagged">चिह्नित लेनदेन</string>
+    <string name="feature_dashboard_ui_flagged_overdue">समय निकला: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">सिंक जारी रखने के लिए फिर से कनेक्ट करें</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d बैंक कनेक्शन</item>
+        <item quantity="other">%d बैंक कनेक्शन</item>
+    </plurals>
+    <string name="feature_dashboard_ui_personalize">डैशबोर्ड अनुकूलित करें</string>
+    <string name="feature_dashboard_ui_personalize_note">चुनें कि कौन से कार्ड दिखें। सारांश और सूचनाएँ हमेशा दिखती हैं।</string>
+    <string name="feature_dashboard_ui_card_shortcuts">शॉर्टकट</string>
 </resources>

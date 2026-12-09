@@ -38,6 +38,10 @@ internal interface RecurringApi {
     @GET("api/recurring-transactions/{id}/price-changes")
     suspend fun priceChanges(@Path("id") id: String): PriceHistoryDto
 
+    /** Each rule's latest price change in the last 30 days, newest first (at most [limit], 1 to 50). */
+    @GET("api/recurring-transactions/price-changes/recent")
+    suspend fun recentPriceChanges(@Query("limit") limit: Int): List<PriceChangeDto>
+
     /** Income, expenses and net the rules expect in the month of [month] (`YYYY-MM-DD`), in the primary currency. */
     @GET("api/recurring-transactions/summary")
     suspend fun monthSummary(@Query("month") month: String): MonthSummaryDto
@@ -99,6 +103,8 @@ data class PriceHistoryDto(
 
 @Serializable
 data class PriceChangeDto(
+    /** Sent with every change; the recent list needs it to name the charge. */
+    @SerialName("recurring_id") val recurringId: String? = null,
     @SerialName("previous_date") val previousDate: String,
     @SerialName("current_date") val currentDate: String,
     @SerialName("previous_amount") @Serializable(with = BigDecimalSerializer::class) val previousAmount: BigDecimal,

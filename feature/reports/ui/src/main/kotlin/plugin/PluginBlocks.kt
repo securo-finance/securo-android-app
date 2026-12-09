@@ -5,9 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,8 +24,13 @@ import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.color.parseHexColor
 import com.usesecuro.core.ui.format.formatChange
+import com.usesecuro.core.ui.format.inLayoutDirection
+import com.usesecuro.core.ui.format.isolate
+import com.usesecuro.core.ui.format.readAs
+import com.usesecuro.core.ui.format.spokenArrows
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.MoneyText
+import com.usesecuro.core.ui.progress.ProgressBar
 import com.usesecuro.feature.reports.repositoryapi.Part
 import com.usesecuro.feature.reports.repositoryapi.PluginReport
 import com.usesecuro.feature.reports.repositoryapi.ReportBlock
@@ -48,7 +53,12 @@ internal fun PluginBlockCard(block: ReportBlock, currency: String, modifier: Mod
             }
             is ReportBlock.Parts -> PartLines(block.items, block.format, currency, indented = false)
             is ReportBlock.Flows -> block.flows.forEach { flow ->
-                ValueLine(stringResource(R.string.feature_reports_ui_plugin_flow, flow.from, flow.to), flow.value, block.format, currency)
+                ValueLine(
+                    inLayoutDirection(stringResource(R.string.feature_reports_ui_plugin_flow, isolate(flow.from), isolate(flow.to))),
+                    flow.value,
+                    block.format,
+                    currency,
+                )
             }
             is ReportBlock.Text -> Text(block.text, style = MaterialTheme.typography.bodyMedium)
             is ReportBlock.Unsupported -> Text(
@@ -146,11 +156,11 @@ private fun ColumnScope.ProgressBlock(block: ReportBlock.Progress, currency: Str
                 Text("/", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 PluginValue(item.target, block.format, currency, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            LinearProgressIndicator(
-                progress = { fraction.coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth(),
+            ProgressBar(
+                fraction = fraction.coerceIn(0f, 1f),
                 color = barColor,
-                drawStopIndicator = {},
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                modifier = Modifier.fillMaxWidth().height(dims.bar.regular),
             )
             item.hint?.let { Hint(it) }
         }
@@ -211,7 +221,8 @@ private fun ValueLine(
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
     ) {
         color?.let { Dot(it) }
-        Text(label, style = style, modifier = Modifier.weight(1f))
+        // A flow's "Salary → Savings" is heard "Salary to Savings", not "right arrow".
+        Text(label, style = style, modifier = Modifier.weight(1f).readAs(spokenArrows(label)))
         if (value != null) PluginValue(value, format, currency, style) else Text("—", style = style)
     }
 }
@@ -238,11 +249,11 @@ private fun ShareLine(label: String, value: Double, share: Float, color: Color?,
     val dims = MaterialTheme.dims
     Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
         ValueLine(label, value, format, currency, color = color)
-        LinearProgressIndicator(
-            progress = { share },
-            modifier = Modifier.fillMaxWidth(),
+        ProgressBar(
+            fraction = share,
             color = color ?: MaterialTheme.colorScheme.primary,
-            drawStopIndicator = {},
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            modifier = Modifier.fillMaxWidth().height(dims.bar.regular),
         )
     }
 }

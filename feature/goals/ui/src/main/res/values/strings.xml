@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Securo follows its value.</string>
     <string name="feature_goals_ui_asset">Asset</string>
     <string name="feature_goals_ui_wallet">Wallet</string>
-    <string name="feature_goals_ui_no_assets">Add an asset in Setup › Assets first.</string>
-    <string name="feature_goals_ui_no_wallets">Add a wallet in Setup › Assets first.</string>
+    <string name="feature_goals_ui_no_assets">Add an asset in Wealth › Assets first.</string>
+    <string name="feature_goals_ui_no_wallets">Add a wallet in Wealth › Assets first.</string>
     <string name="feature_goals_ui_icon">Icon</string>
     <string name="feature_goals_ui_color">Color</string>
     <string name="feature_goals_ui_icon_target">Target</string>
@@ -98,4 +98,7 @@
     <string name="feature_goals_ui_chart_current">Current amount</string>
     <string name="feature_goals_ui_chart_note_missing">No usable history was returned for this period.</string>
     <string name="feature_goals_ui_chart_note_currency">History is unavailable in this goal’s currency. The forecast uses the goal’s current amount; no exchange rate is assumed.</string>
+    <string name="feature_goals_ui_moved_to">Moved to %1$s</string>
+    <string name="feature_goals_ui_undo">Undo</string>
+    <string name="feature_goals_ui_to_go">%1$s to go</string>
 </resources>

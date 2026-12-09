@@ -53,6 +53,9 @@
     <string name="feature_recurring_ui_price_history">Preisverlauf</string>
     <string name="feature_recurring_ui_price_history_not_enough">Noch nicht genug Abbuchungen, um Preise zu vergleichen.</string>
     <string name="feature_recurring_ui_price_history_none">Der Preis hat sich nicht geändert.</string>
+    <string name="feature_recurring_ui_price_changes_title">Letzte Preisänderungen (letzte 30 Tage)</string>
+    <string name="feature_recurring_ui_price_increased">Preis gestiegen</string>
+    <string name="feature_recurring_ui_price_decreased">Preis gesunken</string>
     <string name="feature_recurring_ui_next">Nächste: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">Das nächste Datum wird nach der Synchronisierung der Änderung aktualisiert.</string>
     <string name="feature_recurring_ui_edit_note">Änderungen gelten für künftige Buchungen; bereits erstellte bleiben, wie sie sind.</string>

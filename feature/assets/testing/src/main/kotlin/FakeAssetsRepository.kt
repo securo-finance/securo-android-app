@@ -69,6 +69,10 @@ class FakeAssetsRepository : AssetsRepository {
         return AssetsResult.Success(Unit)
     }
 
+    override suspend fun setArchived(id: String, archived: Boolean) {
+        assets.value = assets.value.map { if (it.id == id) it.copy(isArchived = archived) else it }
+    }
+
     override suspend fun deleteAsset(id: String) {
         assets.value = assets.value.filterNot { it.id == id }
     }

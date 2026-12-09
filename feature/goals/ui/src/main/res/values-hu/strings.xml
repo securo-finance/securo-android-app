@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">A Securo az értékét követi.</string>
     <string name="feature_goals_ui_asset">Eszköz</string>
     <string name="feature_goals_ui_wallet">Portfólió</string>
-    <string name="feature_goals_ui_no_assets">Előbb adj hozzá egy eszközt itt: Kezelés › Eszközök.</string>
-    <string name="feature_goals_ui_no_wallets">Előbb adj hozzá egy portfóliót itt: Kezelés › Eszközök.</string>
+    <string name="feature_goals_ui_no_assets">Előbb adj hozzá egy eszközt itt: Vagyon › Eszközök.</string>
+    <string name="feature_goals_ui_no_wallets">Előbb adj hozzá egy portfóliót itt: Vagyon › Eszközök.</string>
     <string name="feature_goals_ui_icon">Ikon</string>
     <string name="feature_goals_ui_color">Szín</string>
     <string name="feature_goals_ui_icon_target">Céltábla</string>
@@ -98,4 +98,7 @@
     <string name="feature_goals_ui_chart_current">Jelenlegi összeg</string>
     <string name="feature_goals_ui_chart_note_missing">Ehhez az időszakhoz nincs használható előzmény.</string>
     <string name="feature_goals_ui_chart_note_currency">Nincs előzmény a cél pénznemében. Az előrejelzés a cél jelenlegi összegével számol; árfolyamot nem feltételez.</string>
+    <string name="feature_goals_ui_moved_to">Áthelyezve ide: %1$s</string>
+    <string name="feature_goals_ui_undo">Visszavonás</string>
+    <string name="feature_goals_ui_to_go">még %1$s</string>
 </resources>

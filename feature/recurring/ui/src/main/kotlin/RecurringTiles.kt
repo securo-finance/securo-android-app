@@ -1,5 +1,6 @@
 package com.usesecuro.feature.recurring.ui
 
+import com.usesecuro.core.designsystem.theme.MovingCell
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,9 +49,12 @@ internal fun RecurringGrid(
     val dims = MaterialTheme.dims
     val side = dims.spacing.l
     val presentation = uiState.presentation
+    val gridState = rememberLazyGridState()
+    ScrollToTopOnReselect(gridState)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(dims.layout.tileMinWidth),
         modifier = Modifier.fillMaxSize(),
+        state = gridState,
         contentPadding = PaddingValues(start = side, top = dims.spacing.s, end = side, bottom = dims.layout.fabClearance),
         horizontalArrangement = Arrangement.spacedBy(dims.spacing.m),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
@@ -60,12 +66,21 @@ internal fun RecurringGrid(
             }
             return@LazyVerticalGrid
         }
-        edgeToEdgeItem("summary", side) { SummaryCard(presentation, fillWidth = true) }
-        edgeToEdgeItem("filter", side) { TypeFilterChips(uiState.typeFilter, onSelectTypeFilter) }
+        edgeToEdgeItem("summary", side, moving = true) { SummaryCard(presentation, fillWidth = true) }
+        if (presentation.priceChanges.isNotEmpty()) {
+            edgeToEdgeItem("price-changes", side, moving = true) {
+                PriceChangesCard(
+                    presentation.priceChanges,
+                    onOpen = { onOpenEditor(RecurringEditorKey(it)) },
+                    fillWidth = true,
+                )
+            }
+        }
+        edgeToEdgeItem("filter", side, moving = true) { TypeFilterChips(uiState.typeFilter, onSelectTypeFilter) }
         val active = presentation.active.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }
         val inactive = presentation.inactive.filter { uiState.typeFilter == null || it.type == uiState.typeFilter }
         if (active.isEmpty() && inactive.isEmpty()) {
-            edgeToEdgeItem("filter-empty", side) {
+            edgeToEdgeItem("filter-empty", side, moving = true) {
                 Text(
                     stringResource(
                         if (uiState.typeFilter == RecurringType.INCOME) {
@@ -94,9 +109,10 @@ private fun LazyGridScope.section(
     onDiscard: (String) -> Unit,
 ) {
     if (rules.isEmpty()) return
-    edgeToEdgeItem("$key-header", side) { SectionHeader(title) }
+    edgeToEdgeItem("$key-header", side, moving = true) { SectionHeader(title) }
     items(rules, key = { it.id }) { rule ->
-        RecurringTile(rule, onClick = { onOpenEditor(RecurringEditorKey(rule.id)) }, onDiscard = { onDiscard(rule.id) })
+        // Picking a type filter glides the rules that stay into place instead of jumping.
+        MovingCell { RecurringTile(rule, onClick = { onOpenEditor(RecurringEditorKey(rule.id)) }, onDiscard = { onDiscard(rule.id) }) }
     }
 }
 

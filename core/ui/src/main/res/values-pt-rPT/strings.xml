@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Cancelar</string>
     <string name="core_ui_edit">Editar</string>
     <string name="core_ui_save">Guardar</string>
+    <string name="core_ui_saved">Guardado</string>
     <string name="core_ui_clear">Limpar</string>
     <string name="core_ui_back">Voltar</string>
     <string name="core_ui_search">Pesquisar</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">Roxo</string>
     <string name="core_ui_color_name_pink">Cor-de-rosa</string>
     <string name="core_ui_color_name_gray">Cinzento</string>
+    <string name="core_ui_color_name_amber">Âmbar</string>
+    <string name="core_ui_color_name_lime">Verde-lima</string>
+    <string name="core_ui_color_name_emerald">Esmeralda</string>
+    <string name="core_ui_color_name_cyan">Ciano</string>
+    <string name="core_ui_color_name_light_blue">Azul-claro</string>
+    <string name="core_ui_color_name_indigo">Anil</string>
+    <string name="core_ui_color_name_violet">Violeta</string>
     <string name="core_ui_color_swatch">%1$s, %2$d de %3$d</string>
     <string name="core_ui_permission_allow">Permitir</string>
     <string name="core_ui_permission_not_now">Agora não</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Limpar seleção</string>
     <string name="core_ui_retry">Tentar novamente</string>
     <string name="core_ui_read_only_workspace">Pode ver este espaço de trabalho, mas não alterá-lo. Peça ao proprietário acesso de editor.</string>
+    <string name="core_ui_account_closing">A sua conta será encerrada a %1$s. Até lá, pode ler e exportar tudo, mas nada pode ser alterado.</string>
     <string name="core_ui_file_unreadable">Não foi possível ler o ficheiro</string>
     <string name="core_ui_file_empty">O ficheiro está vazio</string>
     <string name="core_ui_file_too_large">O ficheiro é demasiado grande</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Desporto</string>
     <string name="core_ui_emoji_section_travel">Viagens</string>
     <string name="core_ui_notifications">Notificações</string>
+    <string name="core_ui_hide_amounts">Ocultar valores</string>
+    <string name="core_ui_show_amounts">Mostrar valores</string>
     <string name="core_ui_notifications_unread">Notificações, %1$d por ler</string>
+    <string name="core_ui_arrow_to">para</string>
+    <string name="core_ui_close">Fechar</string>
+    <string name="core_ui_show_months">Mostrar meses</string>
+    <string name="core_ui_agent">Agente</string>
+    <string name="core_ui_agent_working">Agente, a responder agora</string>
+    <string name="core_ui_agent_unread">Agente, %1$d respostas novas</string>
 </resources>

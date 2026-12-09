@@ -73,8 +73,8 @@
     <string name="feature_goals_ui_asset_hint">Securo sleduje jeho hodnotu.</string>
     <string name="feature_goals_ui_asset">Aktívum</string>
     <string name="feature_goals_ui_wallet">Portfólio</string>
-    <string name="feature_goals_ui_no_assets">Najprv pridajte aktívum v časti Správa › Majetok.</string>
-    <string name="feature_goals_ui_no_wallets">Najprv pridajte portfólio v časti Správa › Majetok.</string>
+    <string name="feature_goals_ui_no_assets">Najprv pridajte aktívum v časti Majetok › Aktíva.</string>
+    <string name="feature_goals_ui_no_wallets">Najprv pridajte portfólio v časti Majetok › Aktíva.</string>
     <string name="feature_goals_ui_icon">Ikona</string>
     <string name="feature_goals_ui_color">Farba</string>
     <string name="feature_goals_ui_icon_target">Terč</string>
@@ -102,4 +102,7 @@
     <string name="feature_goals_ui_chart_current">Aktuálna suma</string>
     <string name="feature_goals_ui_chart_note_missing">Pre toto obdobie nie je k dispozícii použiteľná história.</string>
     <string name="feature_goals_ui_chart_note_currency">História nie je dostupná v mene tohto cieľa. Predpoveď vychádza z aktuálnej sumy cieľa; žiadny výmenný kurz sa nepredpokladá.</string>
+    <string name="feature_goals_ui_moved_to">Presunuté do: %1$s</string>
+    <string name="feature_goals_ui_undo">Vrátiť späť</string>
+    <string name="feature_goals_ui_to_go">zostáva %1$s</string>
 </resources>

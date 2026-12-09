@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Счета</string>
     <string name="feature_accounts_ui_add">Добавить счёт</string>
+    <string name="feature_accounts_ui_connect_bank">Подключить банк</string>
     <string name="feature_accounts_ui_manual_accounts">Ручные счета</string>
     <string name="feature_accounts_ui_connected_accounts">Подключённые счета</string>
     <string name="feature_accounts_ui_show_closed">Показать закрытые счета (%1$d)</string>
@@ -138,4 +139,9 @@
     <string name="feature_accounts_ui_loan_balance_matches">Остаток в приложении уже совпадает. Ничего не записано.</string>
     <string name="feature_accounts_ui_latest_transactions">Последние операции</string>
     <string name="feature_accounts_ui_latest_transactions_empty">На этом устройстве нет сохранённых операций по этому счёту.</string>
+    <string name="feature_accounts_ui_synced_ago">Синхронизировано %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Ещё не синхронизировано</string>
+    <string name="feature_accounts_ui_reconnect">Переподключить</string>
+    <string name="feature_accounts_ui_reconnect_needed">Переподключите, чтобы синхронизация продолжилась</string>
+    <string name="feature_accounts_ui_utilization">Использование</string>
 </resources>

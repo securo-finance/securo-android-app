@@ -69,8 +69,8 @@
     <string name="feature_goals_ui_asset_hint">Securo volgt de waarde ervan.</string>
     <string name="feature_goals_ui_asset">Bezitting</string>
     <string name="feature_goals_ui_wallet">Portefeuille</string>
-    <string name="feature_goals_ui_no_assets">Voeg eerst een bezitting toe in Beheer › Bezittingen.</string>
-    <string name="feature_goals_ui_no_wallets">Voeg eerst een portefeuille toe in Beheer › Bezittingen.</string>
+    <string name="feature_goals_ui_no_assets">Voeg eerst een bezitting toe in Vermogen › Bezittingen.</string>
+    <string name="feature_goals_ui_no_wallets">Voeg eerst een portefeuille toe in Vermogen › Bezittingen.</string>
     <string name="feature_goals_ui_icon">Pictogram</string>
     <string name="feature_goals_ui_color">Kleur</string>
     <string name="feature_goals_ui_icon_target">Doelwit</string>
@@ -98,4 +98,7 @@
     <string name="feature_goals_ui_chart_current">Huidig bedrag</string>
     <string name="feature_goals_ui_chart_note_missing">Geen bruikbare geschiedenis voor deze periode.</string>
     <string name="feature_goals_ui_chart_note_currency">Geen geschiedenis in de valuta van dit doel. De prognose gebruikt het huidige bedrag van het doel; er wordt geen wisselkoers aangenomen.</string>
+    <string name="feature_goals_ui_moved_to">Verplaatst naar %1$s</string>
+    <string name="feature_goals_ui_undo">Ongedaan maken</string>
+    <string name="feature_goals_ui_to_go">nog %1$s</string>
 </resources>

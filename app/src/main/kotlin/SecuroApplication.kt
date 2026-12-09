@@ -30,6 +30,7 @@ class SecuroApplication : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         enableStrictModeWhenDebuggable()
+        initEmojiSet()
         // Scratch files a crash or a kill left behind (previews, half-done copies).
         privateFiles.get().sweepInBackground()
         // Attachments picked for a form that was never saved (the process died with it open).

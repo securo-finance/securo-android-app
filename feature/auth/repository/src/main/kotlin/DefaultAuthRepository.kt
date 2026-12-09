@@ -24,6 +24,8 @@ import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SessionRenewal
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
+import com.usesecuro.core.common.network.di.ApplicationScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -47,7 +49,10 @@ internal class DefaultAuthRepository @Inject constructor(
     private val serverConfigDataSource: ServerConfigDataSource,
     private val biometricAvailabilityChecker: BiometricAvailabilityChecker,
     private val preferencesDataSource: UserPreferencesDataSource,
+    @ApplicationScope appScope: CoroutineScope,
 ) : AuthRepository {
+
+    private val currencies = ServerCurrencies(appScope) { remoteDataSource.supportedCurrencies() }
 
     @Volatile
     private var pendingToken: String? = null
@@ -96,7 +101,7 @@ internal class DefaultAuthRepository @Inject constructor(
         remoteDataSource.requestPasswordReset(email)
 
     override suspend fun supportedCurrencies(): List<SupportedCurrency> =
-        remoteDataSource.supportedCurrencies() ?: SupportedCurrency.Defaults
+        currencies.get(serverConfigDataSource.serverConfig.first()?.baseUrl)
 
     override fun fingerprintAvailability(): FingerprintAvailability =
         when (biometricAvailabilityChecker.availability()) {

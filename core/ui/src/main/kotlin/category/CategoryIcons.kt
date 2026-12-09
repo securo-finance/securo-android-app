@@ -290,8 +290,8 @@ val CategoryIconSections: List<CategoryIconSection> = listOf(
         R.string.core_ui_icon_section_family,
         listOf(
             CategoryIcon("baby", Icons.Rounded.ChildCare, R.string.core_ui_icon_baby),
-            CategoryIcon("dog", Icons.Rounded.Pets, R.string.core_ui_icon_dog),
-            CategoryIcon("cat", Icons.Rounded.Pets, R.string.core_ui_icon_cat),
+            CategoryIcon("dog", DogIcon, R.string.core_ui_icon_dog),
+            CategoryIcon("cat", CatIcon, R.string.core_ui_icon_cat),
             CategoryIcon("paw-print", Icons.Rounded.Pets, R.string.core_ui_icon_paw_print),
         ),
     ),

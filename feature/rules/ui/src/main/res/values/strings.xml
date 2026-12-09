@@ -8,6 +8,7 @@
     <string name="feature_rules_ui_empty">No rules yet</string>
     <string name="feature_rules_ui_empty_body">Rules categorize, rename and tag transactions as they arrive. Add one, or install a pack from the menu.</string>
     <string name="feature_rules_ui_no_match">No rule matches these filters</string>
+    <string name="feature_rules_ui_clear_filters">Clear filters</string>
     <string name="feature_rules_ui_inactive">Inactive</string>
     <string name="feature_rules_ui_turn_on">Turn on</string>
     <string name="feature_rules_ui_turn_off">Turn off</string>

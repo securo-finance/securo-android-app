@@ -12,7 +12,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -128,7 +128,7 @@ internal fun ConnectBankScreen(
                 onBack = onStepBack,
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val side = dims.spacing.l + dims.contentSidePadding(maxWidth)
@@ -230,8 +230,8 @@ private fun LazyListScope.providerItems(uiState: ConnectBankUiState, actions: Co
         providers == null -> item(key = ConnectBankScreenItem.LOADING.key) { ShimmerList(rows = 3) }
         providers.isEmpty() -> item(key = ConnectBankScreenItem.EMPTY.key) {
             EmptyState(
-                message = stringResource(R.string.feature_connections_ui_no_providers),
-                title = stringResource(R.string.feature_connections_ui_no_providers_title),
+                message = stringResource(R.string.feature_connections_ui_unavailable),
+                title = stringResource(R.string.feature_connections_ui_empty_title),
                 modifier = Modifier.fillMaxWidth(),
             )
         }

@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Mégse</string>
     <string name="core_ui_edit">Szerkesztés</string>
     <string name="core_ui_save">Mentés</string>
+    <string name="core_ui_saved">Mentve</string>
     <string name="core_ui_clear">Törlés</string>
     <string name="core_ui_back">Vissza</string>
     <string name="core_ui_search">Keresés</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">Lila</string>
     <string name="core_ui_color_name_pink">Rózsaszín</string>
     <string name="core_ui_color_name_gray">Szürke</string>
+    <string name="core_ui_color_name_amber">Borostyán</string>
+    <string name="core_ui_color_name_lime">Limezöld</string>
+    <string name="core_ui_color_name_emerald">Smaragdzöld</string>
+    <string name="core_ui_color_name_cyan">Cián</string>
+    <string name="core_ui_color_name_light_blue">Világoskék</string>
+    <string name="core_ui_color_name_indigo">Indigó</string>
+    <string name="core_ui_color_name_violet">Ibolya</string>
     <string name="core_ui_color_swatch">%1$s, %2$d / %3$d</string>
     <string name="core_ui_permission_allow">Engedélyezés</string>
     <string name="core_ui_permission_not_now">Most nem</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Kijelölés törlése</string>
     <string name="core_ui_retry">Újra</string>
     <string name="core_ui_read_only_workspace">Ezt a munkaterületet megtekintheted, de nem módosíthatod. Kérj szerkesztői hozzáférést a tulajdonosától.</string>
+    <string name="core_ui_account_closing">A fiókja %1$s napon megszűnik. Addig mindent megtekinthet és exportálhat, de semmi sem módosítható.</string>
     <string name="core_ui_file_unreadable">Nem sikerült beolvasni a fájlt</string>
     <string name="core_ui_file_empty">A fájl üres</string>
     <string name="core_ui_file_too_large">A fájl túl nagy</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Utazás</string>
     <string name="core_ui_notifications">Értesítések</string>
+    <string name="core_ui_hide_amounts">Összegek elrejtése</string>
+    <string name="core_ui_show_amounts">Összegek megjelenítése</string>
     <string name="core_ui_notifications_unread">Értesítések, %1$d olvasatlan</string>
+    <string name="core_ui_arrow_to">majd</string>
+    <string name="core_ui_close">Bezárás</string>
+    <string name="core_ui_show_months">Hónapok megjelenítése</string>
+    <string name="core_ui_agent">Ügynök</string>
+    <string name="core_ui_agent_working">Ügynök, éppen válaszol</string>
+    <string name="core_ui_agent_unread">Ügynök, %1$d új válasz</string>
 </resources>

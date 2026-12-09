@@ -35,6 +35,9 @@
     <string name="feature_transactions_ui_discard">Відхилити</string>
     <string name="feature_transactions_ui_empty_title">Цього місяця операцій немає</string>
     <string name="feature_transactions_ui_empty_body">Додайте операцію кнопкою нижче або потягніть униз, щоб оновити.</string>
+    <string name="feature_transactions_ui_empty_body_import">Завантажте весь місяць одразу з банківської виписки або додавайте операції по одній.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Тут з’являться операції, записані цього місяця.</string>
+    <string name="feature_transactions_ui_empty_import">Імпортувати виписку</string>
     <string name="feature_transactions_ui_no_match_title">Немає відповідних операцій</string>
     <string name="feature_transactions_ui_no_match_body">Спробуйте інший пошук або скиньте фільтри.</string>
     <string name="feature_transactions_ui_not_cached_title">Цього місяця ще немає на пристрої</string>
@@ -90,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Виключити зі звітів</string>
     <string name="feature_transactions_ui_exclude_body">Враховується в балансах, але не у звітах про доходи та витрати.</string>
     <string name="feature_transactions_ui_delete">Видалити</string>
-    <string name="feature_transactions_ui_delete_title">Видалити операцію?</string>
-    <string name="feature_transactions_ui_delete_body">Цю операцію та її вкладення буде видалено.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Обидві сторони цього переказу буде видалено.</string>
     <string name="feature_transactions_ui_notice_shared">Поділився інший учасник групи: можна лише переглядати.</string>
     <string name="feature_transactions_ui_notice_synced">Операція, синхронізована з банком: змінювати можна лише категорію, нотатки та позначки.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Операція, синхронізована з банком: сума, дата й рахунок надходять із вашого банку. Її можна перейменувати; текст банку зберігається.</string>
@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s не вкладено: Securo його не прийняв.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s не вкладено: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s не вкладено: копію на цьому пристрої більше неможливо прочитати.</string>
-    <string name="feature_transactions_ui_attachments_loading">Завантаження вкладень…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Не вдалося завантажити вкладення.</string>
     <string name="feature_transactions_ui_attachments_retry">Повторити</string>
     <string name="feature_transactions_ui_attachments_add_first">Торкніться, щоб додати файли</string>
@@ -316,7 +315,7 @@
         <item quantity="other">Розділити %1$d операції</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Кожна операція ділиться між цими учасниками. Для точних сум розділіть їх по одній у формі операції.</string>
-    <string name="feature_transactions_ui_bulk_group_none">У вас ще немає групи, щоб розділяти витрати. Створіть її в Керування › Групи.</string>
+    <string name="feature_transactions_ui_bulk_group_none">У вас ще немає групи, щоб розділяти витрати. Створіть її в розділі Капітал › Групи.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Перекази, комісії, серії платежів і вже розділені операції лишаються без змін.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d операцію розділено з групою</item>
@@ -392,7 +391,9 @@
     <string name="feature_transactions_ui_paid">Оплачено</string>
     <string name="feature_transactions_ui_paid_body">Гроші вже переведені. Вимкніть для рахунка, який ще не оплачено.</string>
     <string name="feature_transactions_ui_badge_unpaid">Не оплачено</string>
-    <string name="feature_transactions_ui_extra_options">Додаткові параметри</string>
+    <string name="feature_transactions_ui_more_details">Більше деталей</string>
+    <string name="feature_transactions_ui_save_check">Перевірте: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Валюта, комісія, нотатки та інше</string>
     <string name="feature_transactions_ui_badge_new">Нове</string>
     <string name="feature_transactions_ui_filter_unreviewed">Неперевірені</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Позначити всі як переглянуті</string>
@@ -407,6 +408,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Вкажіть, скільки заплатив кожен, у межах отриманої суми.</string>
     <string name="feature_transactions_ui_receipt_read">Прочитати чек</string>
     <string name="feature_transactions_ui_receipt_reading">Читання чека…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Ще читаємо. Це може зайняти хвилину.</string>
     <string name="feature_transactions_ui_receipt_title">Чек</string>
     <string name="feature_transactions_ui_receipt_matches">Збіги</string>
     <string name="feature_transactions_ui_receipt_attach">Прикріпити</string>
@@ -478,4 +480,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Має відшкодування</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Є відшкодуванням</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Не пов\'язані</string>
+    <string name="feature_transactions_ui_caught_up_title">Усе гаразд!</string>
+    <string name="feature_transactions_ui_caught_up_body">Нічого перевіряти</string>
+    <string name="feature_transactions_ui_show_all">Показати всі</string>
+    <string name="feature_transactions_ui_deleted_undo">Операцію видалено</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Переказ видалено</string>
+    <string name="feature_transactions_ui_undo">Скасувати</string>
+    <string name="feature_transactions_ui_mark_reviewed">Позначити як переглянуту</string>
+    <string name="feature_transactions_ui_date_today">Сьогодні</string>
+    <string name="feature_transactions_ui_date_yesterday">Учора</string>
+    <string name="feature_transactions_ui_bulk_total">Разом</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Звʼязок із %1$s видалено</string>
+    <string name="feature_transactions_ui_set_category">Задати категорію</string>
 </resources>

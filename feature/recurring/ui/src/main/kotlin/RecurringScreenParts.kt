@@ -1,7 +1,11 @@
 package com.usesecuro.feature.recurring.ui
 
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.ui.money.AmountSign
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.money.signedAmount
 import com.usesecuro.core.ui.sheet.SheetChipGroup
 import com.usesecuro.core.ui.sheet.SheetBody
@@ -21,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.FilterChip
+import com.usesecuro.core.ui.chip.SecuroFilterChip
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.state.EmptyState
@@ -94,7 +99,8 @@ internal fun SummaryCard(
                     MoneyText(
                         p.monthlyExpenses,
                         style = MaterialTheme.typography.titleLarge,
-                        color = SecuroTheme.extendedColors.expense
+                        color = SecuroTheme.extendedColors.expense,
+                        rollOnChange = true,
                     )
                 }
                 Column(Modifier.weight(1f)) {
@@ -106,7 +112,8 @@ internal fun SummaryCard(
                     MoneyText(
                         p.monthlyIncome,
                         style = MaterialTheme.typography.titleLarge,
-                        color = SecuroTheme.extendedColors.income
+                        color = SecuroTheme.extendedColors.income,
+                        rollOnChange = true,
                     )
                 }
             }
@@ -135,7 +142,8 @@ internal fun SummaryCard(
 @Composable
 internal fun RecurringRow(rule: RecurringTransaction, onClick: () -> Unit, onDiscard: () -> Unit) {
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
+    // The rule's editor grows out of this row.
+    Column(Modifier.contentWidth().then(containerTransformSource(ContainerTransform.recurring(rule.id)))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -302,6 +310,7 @@ internal fun RecurringEmptyState(onAdd: () -> Unit) {
         onAction = onAdd,
         modifier = Modifier.contentWidth()
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.huge),
+        icon = painterResource(SecuroIcons.Repeat),
     )
 }
 
@@ -379,22 +388,18 @@ internal fun TypeFilterChips(
             SheetBody {
                 SheetChipGroup(stringResource(R.string.feature_recurring_ui_filter_type)) {
                     // "All types" clears the type: choosing the selected one again turns it off.
-                    FilterChip(
+                    SecuroFilterChip(
                         selected = selected == null,
                         onClick = { selected?.let(onSelect) },
-                        label = { Text(stringResource(R.string.feature_recurring_ui_filter_all_types)) },
+                        label = stringResource(R.string.feature_recurring_ui_filter_all_types),
                     )
                     TypeFilterChipOrder.forEach { type ->
-                        FilterChip(
+                        SecuroFilterChip(
                             selected = type == selected,
                             onClick = { if (type != selected) onSelect(type) },
-                            label = {
-                                Text(
-                                    stringResource(
-                                        if (type == RecurringType.INCOME) R.string.feature_recurring_ui_filter_income else R.string.feature_recurring_ui_filter_expenses,
-                                    ),
-                                )
-                            },
+                            label = stringResource(
+                                if (type == RecurringType.INCOME) R.string.feature_recurring_ui_filter_income else R.string.feature_recurring_ui_filter_expenses,
+                            ),
                         )
                     }
                 }

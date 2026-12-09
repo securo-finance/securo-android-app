@@ -35,6 +35,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import androidx.compose.material3.Text
@@ -156,6 +159,8 @@ internal fun ActionRow(
     subtitle: String? = null,
     enabled: Boolean = true,
     destructive: Boolean = false,
+    /** It opens a screen of its own: a chevron at the end says so, like Organize's rows. */
+    opensScreen: Boolean = false,
     onClick: () -> Unit
 ) {
     val dims = MaterialTheme.dims
@@ -163,25 +168,39 @@ internal fun ActionRow(
     // A destructive action reads as one (the error color), like every Delete button in the app.
     val titleColor =
         if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-    Column(
+    Row(
         Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            stringResource(title),
-            style = MaterialTheme.typography.bodyLarge,
-            color = titleColor.copy(alpha = alpha)
-        )
-        subtitle?.let {
+        Column(Modifier.weight(1f)) {
             Text(
-                it,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
+                stringResource(title),
+                style = MaterialTheme.typography.bodyLarge,
+                color = titleColor.copy(alpha = alpha)
             )
+            subtitle?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
+                )
+            }
         }
+        if (opensScreen) ScreenChevron()
     }
+}
+
+/** The end of a row that opens a screen; mirrors in right-to-left layouts, like the back arrows. */
+@Composable
+private fun ScreenChevron() {
+    Icon(
+        Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** Opens the notification settings (which kinds show), on servers that have notifications. */
@@ -190,6 +209,7 @@ internal fun NotificationsRow(onClick: () -> Unit) {
     ActionRow(
         R.string.feature_settings_ui_notifications,
         subtitle = stringResource(R.string.feature_settings_ui_notifications_subtitle),
+        opensScreen = true,
         onClick = onClick,
     )
 }
@@ -199,6 +219,7 @@ internal fun NotificationsRow(onClick: () -> Unit) {
 internal fun WorkspaceRow(workspace: Workspace?, onClick: () -> Unit) {
     if (workspace == null) return ActionRow(
         R.string.feature_settings_ui_workspaces,
+        opensScreen = true,
         onClick = onClick
     )
     val dims = MaterialTheme.dims
@@ -226,6 +247,8 @@ internal fun WorkspaceRow(workspace: Workspace?, onClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // It opens a screen (the switcher), like Organize's rows: the same chevron says so.
+        ScreenChevron()
     }
 }
 
@@ -476,7 +499,6 @@ internal fun LazyListScope.appearanceSection(
     onAction: (SettingsAction) -> Unit,
     onOpenTheme: () -> Unit
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_appearance) }
     item {
         ActionRow(
             title = R.string.feature_settings_ui_theme,
@@ -512,7 +534,6 @@ internal fun LazyListScope.privacySection(
     onAllowScreenshots: () -> Unit,
     onOpenPrivacy: () -> Unit,
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_privacy) }
     item {
         SwitchRow(
             title = R.string.feature_settings_ui_hide_amounts,
@@ -564,7 +585,6 @@ internal fun LazyListScope.transactionsAndAttachmentsSections(
     onAction: (SettingsAction) -> Unit,
     onOpenAttachmentSize: () -> Unit,
 ) {
-    item { SectionTitle(R.string.feature_settings_ui_section_transactions) }
     item {
         FeeCategoryLockRow(preferences.lockFeeCategory) {
             onAction(SettingsAction.SetLockFeeCategory(it))

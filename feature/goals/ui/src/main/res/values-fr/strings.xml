@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo suit sa valeur.</string>
     <string name="feature_goals_ui_asset">Actif</string>
     <string name="feature_goals_ui_wallet">Portefeuille</string>
-    <string name="feature_goals_ui_no_assets">Ajoutez d\'abord un actif dans Gestion › Actifs.</string>
-    <string name="feature_goals_ui_no_wallets">Ajoutez d\'abord un portefeuille dans Gestion › Actifs.</string>
+    <string name="feature_goals_ui_no_assets">Ajoutez d\'abord un actif dans Patrimoine › Actifs.</string>
+    <string name="feature_goals_ui_no_wallets">Ajoutez d\'abord un portefeuille dans Patrimoine › Actifs.</string>
     <string name="feature_goals_ui_icon">Icône</string>
     <string name="feature_goals_ui_color">Couleur</string>
     <string name="feature_goals_ui_icon_target">Cible</string>
@@ -100,4 +100,7 @@
     <string name="feature_goals_ui_chart_current">Montant actuel</string>
     <string name="feature_goals_ui_chart_note_missing">Aucun historique exploitable pour cette période.</string>
     <string name="feature_goals_ui_chart_note_currency">L\'historique n\'est pas disponible dans la devise de cet objectif. La prévision utilise le montant actuel de l\'objectif ; aucun taux de change n\'est supposé.</string>
+    <string name="feature_goals_ui_moved_to">Objectif déplacé dans %1$s</string>
+    <string name="feature_goals_ui_undo">Annuler</string>
+    <string name="feature_goals_ui_to_go">encore %1$s</string>
 </resources>

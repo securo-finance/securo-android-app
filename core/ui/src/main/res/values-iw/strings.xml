@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">ביטול</string>
     <string name="core_ui_edit">עריכה</string>
     <string name="core_ui_save">שמירה</string>
+    <string name="core_ui_saved">נשמר</string>
     <string name="core_ui_clear">ניקוי</string>
     <string name="core_ui_back">חזרה</string>
     <string name="core_ui_search">חיפוש</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">סגול</string>
     <string name="core_ui_color_name_pink">ורוד</string>
     <string name="core_ui_color_name_gray">אפור</string>
+    <string name="core_ui_color_name_amber">ענבר</string>
+    <string name="core_ui_color_name_lime">ירוק ליים</string>
+    <string name="core_ui_color_name_emerald">ירוק אזמרגד</string>
+    <string name="core_ui_color_name_cyan">ציאן</string>
+    <string name="core_ui_color_name_light_blue">תכלת</string>
+    <string name="core_ui_color_name_indigo">אינדיגו</string>
+    <string name="core_ui_color_name_violet">לילך</string>
     <string name="core_ui_color_swatch">%1$s, %2$d מתוך %3$d</string>
     <string name="core_ui_permission_allow">אישור</string>
     <string name="core_ui_permission_not_now">לא עכשיו</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">ניקוי הבחירה</string>
     <string name="core_ui_retry">ניסיון חוזר</string>
     <string name="core_ui_read_only_workspace">אפשר לצפות בסביבת העבודה הזו אבל לא לשנות אותה. בקשו מהבעלים הרשאת עריכה.</string>
+    <string name="core_ui_account_closing">החשבון שלך ייסגר ב-%1$s. עד אז אפשר לקרוא ולייצא הכול, אבל אי אפשר לשנות דבר.</string>
     <string name="core_ui_file_unreadable">לא ניתן לקרוא את הקובץ</string>
     <string name="core_ui_file_empty">הקובץ ריק</string>
     <string name="core_ui_file_too_large">הקובץ גדול מדי</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">ספורט</string>
     <string name="core_ui_emoji_section_travel">נסיעות</string>
     <string name="core_ui_notifications">התראות</string>
+    <string name="core_ui_hide_amounts">הסתרת סכומים</string>
+    <string name="core_ui_show_amounts">הצגת סכומים</string>
     <string name="core_ui_notifications_unread">התראות, %1$d שלא נקראו</string>
+    <string name="core_ui_arrow_to">אל</string>
+    <string name="core_ui_close">סגירה</string>
+    <string name="core_ui_show_months">הצגת החודשים</string>
+    <string name="core_ui_agent">סוכן</string>
+    <string name="core_ui_agent_working">סוכן, עונה עכשיו</string>
+    <string name="core_ui_agent_unread">סוכן, %1$d תשובות חדשות</string>
 </resources>

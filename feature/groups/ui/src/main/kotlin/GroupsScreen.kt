@@ -1,5 +1,8 @@
 package com.usesecuro.feature.groups.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
 import com.usesecuro.core.ui.network.shouldShow
@@ -37,7 +40,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
@@ -46,10 +48,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,7 +62,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import com.usesecuro.core.ui.state.EmptyStateIcon
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -111,7 +118,7 @@ internal fun GroupsScreen(
     val offlineText = stringResource(R.string.feature_groups_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
@@ -139,7 +146,7 @@ internal fun GroupsScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             // The tabs are pages: swiping the list moves between them, like tapping a tab.
@@ -179,7 +186,7 @@ internal fun GroupsScreen(
                 if (page != uiState.filter.ordinal) {
                     ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO, headings = false)
                 } else {
-                    PullToRefreshBox(
+                    SecuroPullToRefreshBox(
                         isRefreshing = uiState.isRefreshing,
                         onRefresh = onRefresh,
                         modifier = Modifier.fillMaxSize()
@@ -195,12 +202,7 @@ internal fun GroupsScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(dims.spacing.s)
                         ) {
-                            Icon(
-                                Icons.Rounded.Groups,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(dims.avatar.large)
-                            )
+                            EmptyStateIcon(painterResource(SecuroIcons.Groups))
                             Text(
                                 stringResource(R.string.feature_groups_ui_empty_title),
                                 style = MaterialTheme.typography.titleMedium
@@ -240,7 +242,10 @@ internal fun GroupsScreen(
                                 else -> items(groups, key = { it.id }) { group ->
                                     GroupRow(
                                         group,
-                                        onClick = { onNavigate(GroupDetailKey(group.id)) })
+                                        onClick = { onNavigate(GroupDetailKey(group.id)) },
+                                        // The group's detail grows out of its row.
+                                        modifier = listItemMotion().then(containerTransformSource(ContainerTransform.group(group.id))),
+                                    )
                                 }
                             }
                         }
@@ -253,9 +258,9 @@ internal fun GroupsScreen(
 }
 
 @Composable
-internal fun GroupRow(group: SplitGroup, onClick: () -> Unit) {
+internal fun GroupRow(group: SplitGroup, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    Column(Modifier.contentWidth()) {
+    Column(modifier.contentWidth()) {
         Row(
             Modifier.fillMaxWidth().clickable(onClick = onClick)
                 .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m),
@@ -316,7 +321,7 @@ internal fun GroupAvatar(color: String, size: Dp = MaterialTheme.dims.avatar.med
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            Icons.Rounded.Groups,
+            painterResource(SecuroIcons.Groups),
             contentDescription = null,
             tint = tint,
             modifier = Modifier.size(size * AVATAR_ICON_RATIO)

@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Verwerfen</string>
     <string name="feature_transactions_ui_empty_title">Keine Buchungen in diesem Monat</string>
     <string name="feature_transactions_ui_empty_body">Füge eine mit der Schaltfläche unten hinzu oder ziehe nach unten zum Aktualisieren.</string>
+    <string name="feature_transactions_ui_empty_body_import">Hol dir den ganzen Monat auf einmal aus einem Kontoauszug oder füge Buchungen einzeln hinzu.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Buchungen aus diesem Monat erscheinen hier.</string>
+    <string name="feature_transactions_ui_empty_import">Kontoauszug importieren</string>
     <string name="feature_transactions_ui_no_match_title">Keine passenden Buchungen</string>
     <string name="feature_transactions_ui_no_match_body">Versuche eine andere Suche oder setze die Filter zurück.</string>
     <string name="feature_transactions_ui_not_cached_title">Dieser Monat ist noch nicht auf diesem Gerät</string>
@@ -88,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Aus Berichten ausschließen</string>
     <string name="feature_transactions_ui_exclude_body">Zählt für Salden, aber nicht für Einnahmen- und Ausgabenberichte.</string>
     <string name="feature_transactions_ui_delete">Löschen</string>
-    <string name="feature_transactions_ui_delete_title">Buchung löschen?</string>
-    <string name="feature_transactions_ui_delete_body">Diese Buchung und ihre Anhänge werden gelöscht.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Beide Seiten dieser Umbuchung werden gelöscht.</string>
     <string name="feature_transactions_ui_notice_shared">Von einem anderen Mitglied einer Gruppe geteilt: nur ansehen möglich.</string>
     <string name="feature_transactions_ui_notice_synced">Von der Bank synchronisierte Buchung: nur Kategorie, Notizen und Markierungen lassen sich ändern.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Von der Bank synchronisierte Buchung: Betrag, Datum und Konto kommen von deiner Bank. Du kannst sie umbenennen; der Text der Bank bleibt erhalten.</string>
@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s wurde nicht angehängt: Securo hat die Datei nicht akzeptiert.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s wurde nicht angehängt: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s wurde nicht angehängt: Die auf diesem Gerät gespeicherte Kopie war nicht mehr lesbar.</string>
-    <string name="feature_transactions_ui_attachments_loading">Anhänge werden geladen…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Anhänge konnten nicht geladen werden.</string>
     <string name="feature_transactions_ui_attachments_retry">Erneut versuchen</string>
     <string name="feature_transactions_ui_attachments_add_first">Tippen, um Dateien hinzuzufügen</string>
@@ -292,7 +291,7 @@
         <item quantity="other">%1$d Buchungen aufteilen</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Jede Buchung wird mit diesen Mitgliedern geteilt. Für genaue Beträge teile sie einzeln in ihrem Formular auf.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Du hast noch keine Gruppe zum Aufteilen. Erstelle eine unter Verwalten › Gruppen.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Du hast noch keine Gruppe zum Aufteilen. Erstelle eine unter Vermögen › Gruppen.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Umbuchungen, Gebühren, Ratenserien und bereits aufgeteilte Buchungen bleiben unverändert.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d Buchung mit der Gruppe aufgeteilt</item>
@@ -360,7 +359,9 @@
     <string name="feature_transactions_ui_paid">Bezahlt</string>
     <string name="feature_transactions_ui_paid_body">Das Geld ist geflossen. Deaktiviere es für eine noch offene Rechnung.</string>
     <string name="feature_transactions_ui_badge_unpaid">Unbezahlt</string>
-    <string name="feature_transactions_ui_extra_options">Weitere Optionen</string>
+    <string name="feature_transactions_ui_more_details">Weitere Details</string>
+    <string name="feature_transactions_ui_save_check">Bitte prüfen: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Währung, Gebühr, Notizen und mehr</string>
     <string name="feature_transactions_ui_badge_new">Neu</string>
     <string name="feature_transactions_ui_filter_unreviewed">Ungeprüft</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Alle als geprüft markieren</string>
@@ -375,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Gib an, wie viel jede Person gezahlt hat, innerhalb des erhaltenen Betrags.</string>
     <string name="feature_transactions_ui_receipt_read">Beleg einlesen</string>
     <string name="feature_transactions_ui_receipt_reading">Beleg wird gelesen…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Wird noch gelesen. Das kann eine Minute dauern.</string>
     <string name="feature_transactions_ui_receipt_title">Beleg</string>
     <string name="feature_transactions_ui_receipt_matches">Treffer</string>
     <string name="feature_transactions_ui_receipt_attach">Anhängen</string>
@@ -446,4 +448,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Hat Erstattungen</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Ist eine Erstattung</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Nicht verknüpft</string>
+    <string name="feature_transactions_ui_caught_up_title">Alles erledigt!</string>
+    <string name="feature_transactions_ui_caught_up_body">Nichts zu prüfen</string>
+    <string name="feature_transactions_ui_show_all">Alle anzeigen</string>
+    <string name="feature_transactions_ui_deleted_undo">Buchung gelöscht</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Umbuchung gelöscht</string>
+    <string name="feature_transactions_ui_undo">Rückgängig</string>
+    <string name="feature_transactions_ui_mark_reviewed">Als geprüft markieren</string>
+    <string name="feature_transactions_ui_date_today">Heute</string>
+    <string name="feature_transactions_ui_date_yesterday">Gestern</string>
+    <string name="feature_transactions_ui_bulk_total">Summe</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Verknüpfung mit %1$s aufgehoben</string>
+    <string name="feature_transactions_ui_set_category">Kategorie festlegen</string>
 </resources>

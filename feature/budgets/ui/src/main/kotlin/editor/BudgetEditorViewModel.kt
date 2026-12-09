@@ -3,12 +3,14 @@ package com.usesecuro.feature.budgets.ui.editor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.money.parseAmount
+import com.usesecuro.core.common.time.MonthClock
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.feature.budgets.repositoryapi.Budget
 import com.usesecuro.feature.budgets.repositoryapi.BudgetDraft
 import com.usesecuro.feature.budgets.repositoryapi.BudgetEditScope
+import com.usesecuro.feature.budgets.repositoryapi.BudgetLine
 import com.usesecuro.feature.budgets.repositoryapi.BudgetsRepository
 import com.usesecuro.feature.categories.repositoryapi.CategoriesRepository
 import dagger.assisted.Assisted
@@ -45,11 +47,15 @@ internal data class BudgetEditorUiState(
     val scopes: List<BudgetEditScope> = emptyList(),
     val scope: BudgetEditScope = BudgetEditScope.FROM_MONTH,
     val currency: CurrencyCode? = null,
+    /** The month is today's: its spending is "so far". An earlier month's is final, a later one's is not yet. */
+    val isCurrentMonth: Boolean = true,
     /** This category's spending, for context. */
     val spent: Money? = null,
     val previousMonthSpent: Money? = null,
     val errors: Set<BudgetFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by a save (not a delete): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
 ) {
     val selectedCategory: CategoryOption? get() = categories.firstOrNull { it.id == categoryId }
 }
@@ -61,6 +67,7 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
     @Assisted("categoryId") private val presetCategoryId: String?,
     private val repository: BudgetsRepository,
     private val categoriesRepository: CategoriesRepository,
+    clock: MonthClock,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -72,7 +79,12 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
         ): BudgetEditorViewModel
     }
 
-    private val _uiState = MutableStateFlow(BudgetEditorUiState(month = month, isNew = budgetId == null))
+    private val _uiState = MutableStateFlow(
+        BudgetEditorUiState(month = month, isNew = budgetId == null, isCurrentMonth = month == clock.currentMonth()),
+    )
+
+    /** The month's lines by category, so picking a category shows what it already spent. */
+    private var lines: Map<String, BudgetLine> = emptyMap()
     val uiState: StateFlow<BudgetEditorUiState> = _uiState.asStateFlow()
 
     init {
@@ -82,7 +94,8 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
             val groups = categoriesRepository.observeGroups().first().associate { it.id to it.name }
             val budget = budgetId?.let { repository.observeBudget(it).first() }
             val categoryId = budget?.categoryId ?: presetCategoryId
-            val line = monthData.lines.firstOrNull { it.categoryId == categoryId }
+            lines = monthData.lines.associateBy { it.categoryId }
+            val line = categoryId?.let(lines::get)
             val budgeted = monthData.lines.mapNotNullTo(mutableSetOf()) { it.budget?.categoryId }
 
             val options = categories
@@ -109,7 +122,13 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
     }
 
     fun onCategorySelected(id: String) = _uiState.update {
-        it.copy(categoryId = id, errors = it.errors - BudgetFormError.CATEGORY_REQUIRED)
+        val line = lines[id]
+        it.copy(
+            categoryId = id,
+            spent = line?.spent,
+            previousMonthSpent = line?.previousMonthSpent,
+            errors = it.errors - BudgetFormError.CATEGORY_REQUIRED,
+        )
     }
 
     fun onAmountChange(text: String) = _uiState.update { it.copy(amount = text, errors = it.errors - BudgetFormError.INVALID_AMOUNT) }
@@ -138,7 +157,7 @@ internal class BudgetEditorViewModel @AssistedInject constructor(
                 budget.amount.amount.compareTo(amount) == 0 -> Unit
                 else -> repository.updateAmount(budget.id, amount, month, if (budget.isRecurring) state.scope else BudgetEditScope.ALL_MONTHS)
             }
-            _uiState.update { it.copy(isDone = true) }
+            _uiState.update { it.copy(isDone = true, isSaved = true) }
         }
     }
 

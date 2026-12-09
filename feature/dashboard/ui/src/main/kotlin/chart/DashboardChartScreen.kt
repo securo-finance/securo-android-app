@@ -1,6 +1,8 @@
 package com.usesecuro.feature.dashboard.ui.chart
 
 import com.usesecuro.core.designsystem.theme.contentWidth
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.feature.dashboard.ui.selection.deletedMessage
 import com.usesecuro.feature.dashboard.ui.selection.DeleteSelectionBar
 import com.usesecuro.feature.dashboard.ui.selection.DeleteSelectionActions
@@ -11,7 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.activity.compose.BackHandler
 import com.usesecuro.feature.dashboard.ui.NO_SLICE
 import com.usesecuro.core.designsystem.theme.dims
@@ -147,7 +149,7 @@ internal fun DashboardChartScreen(
         }
     }
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
         topBar = {
             if (selecting) {
                 DeleteSelectionBar(
@@ -271,6 +273,7 @@ private fun Legend(
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val otherLabel = stringResource(R.string.feature_dashboard_ui_other)
+    val uncategorizedLabel = stringResource(R.string.feature_dashboard_ui_no_category)
     FlowRow(
         Modifier.padding(horizontal = dims.spacing.l, vertical = dims.spacing.l)
             .widthIn(max = dims.layout.contentMaxWidth).fillMaxWidth(),
@@ -290,7 +293,7 @@ private fun Legend(
             ) {
                 Dot(colors[index])
                 Text(
-                    "${share.name ?: otherLabel} ${formatPercent(share.share, locale)}",
+                    "${share.label(otherLabel, uncategorizedLabel)} ${formatPercent(share.share, locale)}",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = if (isSelected) FontWeight.Bold else null,
                     color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -327,7 +330,10 @@ private fun LazyListScope.sliceTransactions(
                 ) {
                     color?.let { Dot(it) }
                     Text(
-                        slice.name ?: stringResource(R.string.feature_dashboard_ui_other),
+                        slice.label(
+                            other = stringResource(R.string.feature_dashboard_ui_other),
+                            uncategorized = stringResource(R.string.feature_dashboard_ui_no_category),
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.semantics { heading() },
                     )
@@ -359,6 +365,11 @@ private fun LazyListScope.sliceTransactions(
             selected = transaction.id in rowSelection.selected,
             onLongClick = toggle?.let { { it(transaction) } },
             onSetCategory = setCategory?.let { cb -> { cb(transaction) } },
+            // The transaction's form grows out of its row (not while selecting).
+            modifier = containerTransformSource(
+                ContainerTransform.transaction(transaction.id),
+                enabled = rowSelection.selected.isEmpty(),
+            ),
         )
     }
 }

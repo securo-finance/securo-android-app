@@ -14,6 +14,9 @@ import com.usesecuro.feature.accounts.ui.detail.AccountDetailRoute
 import com.usesecuro.feature.accounts.ui.editor.AccountEditorRoute
 import com.usesecuro.feature.accounts.ui.list.AccountsRoute
 import com.usesecuro.feature.imports.navigation.StatementImportKey
+import com.usesecuro.feature.connections.navigation.ConnectBankKey
+import com.usesecuro.feature.connections.navigation.ConnectionsKey
+import com.usesecuro.core.ui.transition.ContainerTransform
 
 /**
  * Registers the accounts screens. The app owns the back stack, so this feature asks it to
@@ -27,10 +30,16 @@ internal fun EntryProviderScope<NavKey>.accountsEntry(
         AccountsRoute(
             onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
             onAddAccount = { navigate(AccountEditorKey()) },
+            onConnectBank = { navigate(ConnectBankKey()) },
+            onOpenConnections = { navigate(ConnectionsKey) },
             onBack = back,
         )
     }
-    entry<AccountDetailKey> { key ->
+    // An account's detail grows out of its row or tile in the accounts list, so the eye keeps
+    // the account it tapped; opened from anywhere else, it slides in as usual.
+    entry<AccountDetailKey>(
+        metadata = { key -> ContainerTransform.target(ContainerTransform.account(key.accountId)) },
+    ) { key ->
         AccountDetailRoute(
             accountId = key.accountId,
             onEdit = { id -> navigate(AccountEditorKey(id)) },
@@ -54,13 +63,23 @@ internal fun EntryProviderScope<NavKey>.accountsEntry(
     }
 }
 
-/** The accounts list without its own top bar, for a host screen that has one (the Accounts section). */
+/**
+ * The accounts list without its own top bar, for a host screen that has one (the Wealth section).
+ * [header] shows under the net worth, before the accounts.
+ */
 @Composable
-fun AccountsPane(navigate: (NavKey) -> Unit, modifier: Modifier = Modifier) {
+fun AccountsPane(
+    navigate: (NavKey) -> Unit,
+    modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null,
+) {
     AccountsRoute(
         onOpenAccount = { id -> navigate(AccountDetailKey(id)) },
         onAddAccount = { navigate(AccountEditorKey()) },
+        onConnectBank = { navigate(ConnectBankKey()) },
+        onOpenConnections = { navigate(ConnectionsKey) },
         showTopBar = false,
+        header = header,
         modifier = modifier,
     )
 }

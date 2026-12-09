@@ -244,4 +244,22 @@
     <string name="feature_settings_ui_access_log_email_pending">en attente de la confirmation du titulaire du compte</string>
     <string name="feature_settings_ui_access_log_other_changes">Également modifié : %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Votre serveur ne tient pas encore de journal d\'accès. Il faut Securo 0.23 ou plus récent.</string>
+    <string name="feature_settings_ui_section_organize">Organisation</string>
+    <string name="feature_settings_ui_organize_categories">Catégories</string>
+    <string name="feature_settings_ui_organize_categories_body">Noms, couleurs et groupes pour vos dépenses</string>
+    <string name="feature_settings_ui_organize_payees">Bénéficiaires</string>
+    <string name="feature_settings_ui_organize_payees_body">Les personnes et entreprises que vous payez</string>
+    <string name="feature_settings_ui_organize_rules">Règles</string>
+    <string name="feature_settings_ui_organize_rules_body">Catégories et descriptions automatiques</string>
+    <string name="feature_settings_ui_organize_import">Importer</string>
+    <string name="feature_settings_ui_organize_import_body">Relevés bancaires : CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Connexions bancaires</string>
+    <string name="feature_settings_ui_organize_connections_body">Banques qui synchronisent comptes et opérations</string>
+    <string name="feature_settings_ui_page_account_body">Espace, devise, serveur, déconnexion</string>
+    <string name="feature_settings_ui_page_organize_body">Catégories, bénéficiaires, règles, import</string>
+    <string name="feature_settings_ui_page_appearance_body">Thème, couleurs, couleur de l\'espace</string>
+    <string name="feature_settings_ui_page_privacy_body">Masquer les montants, captures, logos</string>
+    <string name="feature_settings_ui_page_security_body">Empreinte, mot de passe, validation en deux étapes</string>
+    <string name="feature_settings_ui_page_transactions_body">Taxes et frais, pièces jointes</string>
+    <string name="feature_settings_ui_page_data_body">Copie hors ligne, sauvegardes, export</string>
 </resources>

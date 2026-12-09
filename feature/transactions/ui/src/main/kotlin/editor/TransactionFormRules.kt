@@ -4,6 +4,7 @@ import com.usesecuro.core.model.Money
 import com.usesecuro.core.common.unit.RATIO_SCALE
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.core.common.money.parseDecimal
+import com.usesecuro.core.ui.category.CategoryOption
 import com.usesecuro.feature.transactions.repositoryapi.FeeMode
 import com.usesecuro.feature.transactions.repositoryapi.FeeSpec
 import com.usesecuro.feature.transactions.repositoryapi.Transaction
@@ -17,6 +18,28 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+
+/**
+ * A description typed in full that matches a past [transaction]: its account and category come
+ * along, so "Mercado" lands where the last "Mercado" did without opening two pickers. Only while
+ * the category is still empty (nothing chosen by hand is overwritten), only for the same kind of
+ * entry, and only with an account and a category the form still offers. Amount and date stay.
+ */
+internal fun TransactionForm.prefilledFrom(
+    transaction: Transaction,
+    accounts: List<AccountOption>,
+    categories: List<CategoryOption>
+): TransactionForm {
+    val kindOfPast = if (transaction.type == TransactionType.CREDIT) TransactionKind.INCOME else TransactionKind.EXPENSE
+    val category = transaction.categoryId?.takeIf { id -> categories.any { it.id == id } }
+    if (categoryId != null || kind == TransactionKind.TRANSFER || transaction.transfer != null || kind != kindOfPast || category == null) {
+        return this
+    }
+    return copy(
+        accountId = transaction.accountId.takeIf { id -> accounts.any { it.id == id } } ?: accountId,
+        categoryId = category,
+    )
+}
 
 /** Only for plain income or expenses: transfers and installment series repeat on their own terms. */
 internal fun TransactionForm.canMakeRecurring(): Boolean =
@@ -107,7 +130,10 @@ internal fun TransactionForm.withCurrency(code: String, primary: String?): Trans
         fxRate = ""
     ) else copy(currency = code)
 
-/** A copy of [transaction] to record again: no amount, no fee, dated [today]. */
+/**
+ * A copy of [transaction] to record again: no fee, dated [today]. The amount is the one already
+ * typed, if any (a past amount is rarely today's, and typing it again would be the slow part).
+ */
 internal fun TransactionForm.copiedFrom(
     transaction: Transaction,
     today: LocalDate
@@ -118,7 +144,6 @@ internal fun TransactionForm.copiedFrom(
             transaction.type == TransactionType.CREDIT -> TransactionKind.INCOME
             else -> TransactionKind.EXPENSE
         },
-        amount = "",
         description = transaction.description,
         accountId = transaction.accountId,
         toAccountId = transaction.transfer?.counterpartAccountId,

@@ -29,12 +29,12 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s ביקש להמתין לפני הסנכרון הבא, ולכן לא נכנס שום דבר חדש</string>
     <string name="feature_connections_ui_disconnected">%1$s נותק</string>
+    <string name="feature_connections_ui_connected">הבנק חובר בהצלחה</string>
+    <string name="feature_connections_ui_reconnected">הבנק חובר מחדש בהצלחה</string>
     <string name="feature_connections_ui_no_browser">אין בטלפון הזה דפדפן שיכול לפתוח את הדף</string>
 
     <string name="feature_connections_ui_renew_title">חידוש החיבור</string>
     <string name="feature_connections_ui_choose_provider">איך תרצו להתחבר?</string>
-    <string name="feature_connections_ui_no_providers_title">אין ספקי בנקים</string>
-    <string name="feature_connections_ui_no_providers">בשרת הזה עדיין לא הוגדר ספק בנקים. מנהל השרת יכול להוסיף ספק בהגדרות השרת.</string>
     <string name="feature_connections_ui_flow_token">הדבקת אסימון הגדרה כאן</string>
     <string name="feature_connections_ui_flow_oauth">בחירת הבנק ואישור בדפדפן</string>
     <string name="feature_connections_ui_flow_web">רק דרך Securo בדפדפן</string>
@@ -66,7 +66,6 @@
     <string name="feature_connections_ui_error_no_accounts">הבנק לא שיתף אף חשבון. התחברו שוב ובחרו לפחות חשבון אחד.</string>
     <string name="feature_connections_ui_error_token_used">אסימון ההגדרה הזה כבר נוצל. צרו אסימון חדש והדביקו אותו.</string>
     <string name="feature_connections_ui_error_session_expired">פג תוקף ההפעלה מול הבנק. התחילו מחדש.</string>
-    <string name="feature_connections_ui_error_not_configured">הספק הזה כבר לא מוגדר בשרת.</string>
     <string name="feature_connections_ui_settings_title">הגדרות החיבור</string>
     <string name="feature_connections_ui_settings_name">שם</string>
     <string name="feature_connections_ui_settings_name_hint">השאירו ריק כדי להשתמש בשם הבנק.</string>
@@ -91,4 +90,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s עודכן</string>
     <string name="feature_connections_ui_beta">בטא</string>
     <string name="feature_connections_ui_beta_note">בגרסת בטא: החיבור מסתיים באפליקציית האינטרנט של Securo ולא באפליקציה הזו, ולכן נדרשת כניסה בדפדפן.</string>
+    <string name="feature_connections_ui_unavailable">חיבור בנק עדיין לא זמין.</string>
 </resources>

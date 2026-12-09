@@ -26,6 +26,7 @@ import com.usesecuro.core.charts.common.component.ShapeComponent
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.money.MASKED_AMOUNT
 import com.usesecuro.core.common.unit.RATIO_SCALE
 import androidx.compose.foundation.layout.Arrangement
@@ -271,7 +272,8 @@ internal fun ValueChartCard(
     asset: Asset,
     values: List<AssetValue>,
     trend: List<Pair<LocalDate, BigDecimal>>?,
-    trades: List<AssetTrade>?
+    trades: List<AssetTrade>?,
+    loading: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val points = remember(asset.purchaseDate, asset.purchasePrice, values, trend) {
@@ -285,6 +287,12 @@ internal fun ValueChartCard(
             ?: values.sortedBy { it.date }.map { it.date to it.amount }
         val purchase = asset.purchaseDate?.let { date -> asset.purchasePrice?.let { date to it } }
         (listOfNotNull(purchase?.takeIf { p -> history.none { it.first <= p.first } }) + history)
+    }
+    // A market-priced holding's line is rebuilt from its ledger: until that answers, the card holds its
+    // place with a skeleton instead of drawing a stand-in line that would then change shape and grow.
+    if (loading && asset.valuationMethod == ValuationMethod.MARKET_PRICE) {
+        SecuroCard(Modifier.contentWidth().padding(horizontal = dims.spacing.l)) { ChartSkeleton() }
+        return
     }
     if (points.size < 2) return
     val locale = LocalLocale.current.platformLocale
@@ -615,7 +623,7 @@ internal fun MoveSheet(
     // A list of wallets: full height only (see SecuroBottomSheet).
     SecuroBottomSheet(onDismiss = onDismiss, expandedOnly = true) {
         SheetTitle(stringResource(R.string.feature_assets_ui_move))
-        Column(Modifier.selectableGroup().padding(bottom = dims.spacing.l)) {
+        SheetItems(Modifier.selectableGroup()) {
             (listOf<Pair<String?, String>>(null to stringResource(R.string.feature_assets_ui_no_wallet)) + wallets).forEach { (id, name) ->
                 SheetChoice(name, selected = id == selected, onClick = { onPick(id) })
             }

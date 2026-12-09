@@ -242,4 +242,22 @@
     <string name="feature_settings_ui_access_log_email_pending">wacht op bevestiging door de accounthouder</string>
     <string name="feature_settings_ui_access_log_other_changes">Ook gewijzigd: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Je server houdt nog geen toegangslogboek bij. Daarvoor is Securo 0.23 of nieuwer nodig.</string>
+    <string name="feature_settings_ui_section_organize">Ordenen</string>
+    <string name="feature_settings_ui_organize_categories">Categorieën</string>
+    <string name="feature_settings_ui_organize_categories_body">Namen, kleuren en groepen voor je uitgaven</string>
+    <string name="feature_settings_ui_organize_payees">Begunstigden</string>
+    <string name="feature_settings_ui_organize_payees_body">Personen en bedrijven die je betaalt</string>
+    <string name="feature_settings_ui_organize_rules">Regels</string>
+    <string name="feature_settings_ui_organize_rules_body">Automatische categorieën en omschrijvingen</string>
+    <string name="feature_settings_ui_organize_import">Importeren</string>
+    <string name="feature_settings_ui_organize_import_body">Bankafschriften: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Bankkoppelingen</string>
+    <string name="feature_settings_ui_organize_connections_body">Banken die rekeningen en transacties synchroniseren</string>
+    <string name="feature_settings_ui_page_account_body">Werkruimte, valuta, server, afmelden</string>
+    <string name="feature_settings_ui_page_organize_body">Categorieën, begunstigden, regels, importeren</string>
+    <string name="feature_settings_ui_page_appearance_body">Thema, kleuren, werkruimtekleur</string>
+    <string name="feature_settings_ui_page_privacy_body">Bedragen verbergen, screenshots, logo\'s</string>
+    <string name="feature_settings_ui_page_security_body">Vingerafdruk, wachtwoord, verificatie in twee stappen</string>
+    <string name="feature_settings_ui_page_transactions_body">Belastingen en kosten, bijlagen</string>
+    <string name="feature_settings_ui_page_data_body">Offline kopie, back-ups, exporteren</string>
 </resources>

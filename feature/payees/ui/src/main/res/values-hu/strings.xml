@@ -62,7 +62,6 @@
     <string name="feature_payees_ui_top_category">Leggyakoribb kategória</string>
     <string name="feature_payees_ui_recent">Legutóbbi tranzakciók</string>
     <string name="feature_payees_ui_needs_connection">Az összesítésekhez és a legutóbbi tranzakciókhoz kapcsolat kell a szerverrel.</string>
-    <string name="feature_payees_ui_loading">Betöltés…</string>
     <string name="feature_payees_ui_no_transactions">Még nincs tranzakció ezzel a partnerrel.</string>
     <string name="feature_payees_ui_notes">Megjegyzések</string>
     <string name="feature_payees_ui_new_title">Új partner</string>

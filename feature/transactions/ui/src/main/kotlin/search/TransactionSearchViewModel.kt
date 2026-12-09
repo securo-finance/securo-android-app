@@ -51,6 +51,22 @@ internal sealed interface ServerSearch {
 }
 
 /**
+ * A list the search screen opens on, across every month: the flags (the overdue-flags notification)
+ * or what has no category yet (Home's "Needs attention", which counts them across every month too).
+ */
+internal enum class SearchOnly { FLAGGED, UNCATEGORIZED }
+
+/**
+ * The device's filters for [query] within this list. Like Securo's count, "no category" leaves out
+ * ignored rows, transfers and rows split across categories.
+ */
+internal fun SearchOnly?.filters(query: String): TransactionFilters = when (this) {
+    null -> TransactionFilters(query = query)
+    SearchOnly.FLAGGED -> TransactionFilters(query = query, flaggedOnly = true)
+    SearchOnly.UNCATEGORIZED -> TransactionFilters(query = query, categoryId = TransactionFilters.UNCATEGORIZED, hideIgnored = true)
+}
+
+/**
  * Matching transactions, newest first; [onDevice] counts everything that could match, and
  * [server] is the search on Securo for the same text.
  */
@@ -88,10 +104,10 @@ internal class TransactionSearchViewModel @Inject constructor(
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
-    /** Only flagged transactions (opened from the overdue-flags notification); the chip turns it off. */
-    private val _flaggedOnly = MutableStateFlow(false)
-    val flaggedOnly: StateFlow<Boolean> = _flaggedOnly.asStateFlow()
-    private var flaggedApplied = false
+    /** What the screen was opened to list across every month, if anything; the chip turns it off. */
+    private val _only = MutableStateFlow<SearchOnly?>(null)
+    val only: StateFlow<SearchOnly?> = _only.asStateFlow()
+    private var onlyApplied = false
 
     private val server = MutableStateFlow<ServerSearch>(ServerSearch.Idle)
     private var serverJob: Job? = null
@@ -103,10 +119,10 @@ internal class TransactionSearchViewModel @Inject constructor(
         _query.debounce { if (it.isBlank()) 0L else DEBOUNCE_MILLIS },
         accountsRepository.primaryCurrency,
         server,
-        _flaggedOnly,
-    ) { all, query, primary, server, flaggedOnly ->
+        _only,
+    ) { all, query, primary, server, only ->
         val currency = primary ?: CurrencyCode(DEFAULT_CURRENCY)
-        val local = buildPresentation(all, TransactionFilters(query = query, flaggedOnly = flaggedOnly), currency).days.flatMap { it.transactions }
+        val local = buildPresentation(all, only.filters(query), currency).days.flatMap { it.transactions }
         val found = (server as? ServerSearch.Found)?.takeIf { it.query == query.trim() }
         SearchResults(withServerMatches(local, all, found, currency), onDevice = all.size, server = server)
     }
@@ -114,14 +130,20 @@ internal class TransactionSearchViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** What the screen was opened for; once, so turning the chip off sticks across rotations. */
-    fun openFlaggedOnly(flaggedOnly: Boolean) {
-        if (flaggedApplied) return
-        flaggedApplied = true
-        _flaggedOnly.value = flaggedOnly
+    fun openOnly(only: SearchOnly?) {
+        if (onlyApplied) return
+        onlyApplied = true
+        _only.value = only
     }
 
-    fun setFlaggedOnly(flaggedOnly: Boolean) {
-        _flaggedOnly.value = flaggedOnly
+    /** Gives one row a category from the list of uncategorized ones; it then leaves the list. */
+    fun setCategory(transactionId: String, categoryId: String) {
+        viewModelScope.launch { repository.setCategory(listOf(transactionId), categoryId) }
+    }
+
+    /** The chip's tap: every transaction again, for the search field. */
+    fun clearOnly() {
+        _only.value = null
     }
 
     fun onQueryChange(query: String) {

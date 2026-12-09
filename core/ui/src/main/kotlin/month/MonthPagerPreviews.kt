@@ -19,6 +19,14 @@ private val SampleMonth = LocalDate(2026, 9, 1)
 
 @PreviewLightDark
 @Composable
+private fun MonthPillPreview() {
+    SecuroTheme {
+        MonthPill(month = SampleMonth, onClick = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
 private fun MonthPagerPreview() {
     SecuroTheme {
         Surface {
@@ -30,6 +38,30 @@ private fun MonthPagerPreview() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dims.chart.donutMaxWidth),
+            ) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("September 2026", style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+    }
+}
+
+/** The month strip over a month, in the frame that slides it away while Home is read down. */
+@PreviewLightDark
+@Composable
+private fun HidingHeaderPreview() {
+    SecuroTheme {
+        Surface {
+            val dims = MaterialTheme.dims
+            val state = rememberHidingHeaderState()
+            HidingHeader(
+                state = state,
+                enabled = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dims.chart.donutMaxWidth),
+                header = { MonthStrip(months = listOf(SampleMonth), selected = SampleMonth, onSelect = {}) },
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text("September 2026", style = MaterialTheme.typography.titleMedium)

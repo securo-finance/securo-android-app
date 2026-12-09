@@ -1,5 +1,10 @@
 package com.usesecuro.feature.imports.ui
 
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.Box
 import com.usesecuro.core.designsystem.component.SecuroCard
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.ReadOnlyComposable
@@ -628,6 +633,9 @@ internal fun OutcomeDialog(
         text = lines.joinToString("\n"),
         dismissText = stringResource(R.string.feature_imports_ui_view_history),
         onDismissClick = onViewHistory,
+        // The end of the longest chore in the app gets the success mark, but only when something
+        // came in: a file that was all duplicates stays a plain report.
+        success = outcome.imported > 0,
     )
 }
 
@@ -636,3 +644,37 @@ private const val NONE = "none"
 
 /** Column ids are prefixed, so a CSV header named "none" can't be mistaken for the empty choice. */
 private const val COLUMN_PREFIX = "column:"
+
+/** "Import N transactions" under the list, with progress while it runs. */
+@Composable
+internal fun ImportBar(uiState: StatementImportUiState, onImport: () -> Unit) {
+    val dims = MaterialTheme.dims
+    Surface(tonalElevation = dims.layout.floatingNavBarTonalElevation) {
+        Box {
+            Column(
+                Modifier.fillMaxWidth().navigationBarsPadding()
+                    .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s)
+            ) {
+                Button(
+                    onClick = onImport,
+                    enabled = uiState.canImport,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        if (uiState.isImporting) {
+                            stringResource(R.string.feature_imports_ui_importing)
+                        } else {
+                            pluralStringResource(
+                                R.plurals.feature_imports_ui_import,
+                                uiState.includedCount,
+                                uiState.includedCount
+                            )
+                        },
+                    )
+                }
+            }
+            // On the bar's top edge: the button stays where the thumb left it while the import runs.
+            WorkingBar(uiState.isImporting, Modifier.align(Alignment.TopCenter))
+        }
+    }
+}

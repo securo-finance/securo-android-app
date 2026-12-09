@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -25,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.usesecuro.core.ui.progress.WorkingBar
 import com.usesecuro.core.ui.time.UpdatedAgo
 import com.usesecuro.core.ui.time.rememberUpdatedAgo
 import com.usesecuro.core.designsystem.component.ShimmerCards
@@ -74,6 +74,8 @@ internal fun ReportList(uiState: ReportsUiState, actions: ReportListActions) {
         ) {
             reportItems(uiState, actions, wide)
         }
+        // Over the content's top edge, so the cards don't drop when a new period starts loading.
+        WorkingBar(uiState.isShowingPrevious, Modifier.align(Alignment.TopCenter))
     }
 }
 
@@ -95,13 +97,6 @@ private fun LazyStaggeredGridScope.reportItems(
     val presentation = uiState.presentation
     // The previous report, dimmed, while the one for the new filters downloads.
     val alpha = if (uiState.isShowingPrevious) INACTIVE_ALPHA else 1f
-    if (uiState.isShowingPrevious) {
-        centered(ReportsScreenItem.LOADING_LINE, fullLine = true) {
-            LinearProgressIndicator(
-                Modifier.padding(horizontal = MaterialTheme.dims.spacing.l).fillMaxWidth()
-            )
-        }
-    }
     when {
         uiState.isFilterEmpty -> centered(ReportsScreenItem.FILTER_EMPTY, fullLine = true) {
             Message(R.string.feature_reports_ui_filter_empty)
@@ -283,7 +278,6 @@ private fun UpdatedLine(fetchedAt: Long) {
 /** The report list's fixed rows, by key. */
 private enum class ReportsScreenItem(val key: String) {
     CONTROLS("controls"),
-    LOADING_LINE("loading_line"),
     FILTER_EMPTY("filter_empty"),
     ERROR("error"),
     LOADING("loading"),

@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Απόρριψη</string>
     <string name="feature_transactions_ui_empty_title">Καμία συναλλαγή αυτόν τον μήνα</string>
     <string name="feature_transactions_ui_empty_body">Προσθέστε μία με το κουμπί παρακάτω ή σύρετε προς τα κάτω για ανανέωση.</string>
+    <string name="feature_transactions_ui_empty_body_import">Φέρτε όλο τον μήνα μαζί από ένα αντίγραφο κίνησης ή προσθέστε συναλλαγές μία-μία.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Οι συναλλαγές που καταγράφονται αυτόν τον μήνα θα εμφανίζονται εδώ.</string>
+    <string name="feature_transactions_ui_empty_import">Εισαγωγή αντίγραφου κίνησης</string>
     <string name="feature_transactions_ui_no_match_title">Καμία συναλλαγή δεν ταιριάζει</string>
     <string name="feature_transactions_ui_no_match_body">Δοκιμάστε άλλη αναζήτηση ή καθαρίστε τα φίλτρα.</string>
     <string name="feature_transactions_ui_not_cached_title">Αυτός ο μήνας δεν υπάρχει ακόμα σε αυτή τη συσκευή</string>
@@ -88,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Εξαίρεση από αναφορές</string>
     <string name="feature_transactions_ui_exclude_body">Μετρά στα υπόλοιπα αλλά όχι στις αναφορές εσόδων και εξόδων.</string>
     <string name="feature_transactions_ui_delete">Διαγραφή</string>
-    <string name="feature_transactions_ui_delete_title">Διαγραφή συναλλαγής;</string>
-    <string name="feature_transactions_ui_delete_body">Αυτή η συναλλαγή και τα συνημμένα της θα διαγραφούν.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Θα διαγραφούν και οι δύο πλευρές αυτής της μεταφοράς.</string>
     <string name="feature_transactions_ui_notice_shared">Κοινοποιήθηκε από άλλο μέλος μιας ομάδας: μπορεί μόνο να προβληθεί.</string>
     <string name="feature_transactions_ui_notice_synced">Συναλλαγή συγχρονισμένη από την τράπεζα: αλλάζουν μόνο η κατηγορία, οι σημειώσεις και οι σημάνσεις.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Συναλλαγή συγχρονισμένη από την τράπεζα: το ποσό, η ημερομηνία και ο λογαριασμός προέρχονται από την τράπεζά σας. Μπορείτε να τη μετονομάσετε· το κείμενο της τράπεζας διατηρείται.</string>
@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">Το %1$s δεν επισυνάφθηκε: το Securo δεν το δέχτηκε.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">Το %1$s δεν επισυνάφθηκε: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">Το %1$s δεν επισυνάφθηκε: το αντίγραφο σε αυτή τη συσκευή δεν διαβαζόταν πια.</string>
-    <string name="feature_transactions_ui_attachments_loading">Φόρτωση συνημμένων…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Δεν ήταν δυνατή η φόρτωση των συνημμένων.</string>
     <string name="feature_transactions_ui_attachments_retry">Επανάληψη</string>
     <string name="feature_transactions_ui_attachments_add_first">Πατήστε για προσθήκη αρχείων</string>
@@ -292,7 +291,7 @@
         <item quantity="other">Διαχωρισμός %1$d συναλλαγών</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Κάθε συναλλαγή μοιράζεται με αυτά τα μέλη. Για ακριβή ποσά, διαχωρίστε τις μία μία στη φόρμα τους.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Δεν έχετε ακόμα ομάδα για διαχωρισμό. Δημιουργήστε μία στο Διαχείριση › Ομάδες.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Δεν έχετε ακόμα ομάδα για διαχωρισμό. Δημιουργήστε μία στην Περιουσία › Ομάδες.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Οι μεταφορές, οι χρεώσεις, οι σειρές δόσεων και οι ήδη διαχωρισμένες συναλλαγές μένουν ως έχουν.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d συναλλαγή μοιράστηκε με την ομάδα</item>
@@ -360,7 +359,9 @@
     <string name="feature_transactions_ui_paid">Πληρώθηκε</string>
     <string name="feature_transactions_ui_paid_body">Τα χρήματα μεταφέρθηκαν. Απενεργοποιήστε το για λογαριασμό που δεν έχετε πληρώσει ακόμη.</string>
     <string name="feature_transactions_ui_badge_unpaid">Απλήρωτο</string>
-    <string name="feature_transactions_ui_extra_options">Πρόσθετες επιλογές</string>
+    <string name="feature_transactions_ui_more_details">Περισσότερες λεπτομέρειες</string>
+    <string name="feature_transactions_ui_save_check">Ελέγξτε: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Νόμισμα, χρέωση, σημειώσεις και άλλα</string>
     <string name="feature_transactions_ui_badge_new">Νέο</string>
     <string name="feature_transactions_ui_filter_unreviewed">Μη ελεγμένες</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Σήμανση όλων ως ελεγμένων</string>
@@ -375,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Εισαγάγετε πόσα πλήρωσε ο καθένας, εντός του ποσού που λάβατε.</string>
     <string name="feature_transactions_ui_receipt_read">Ανάγνωση απόδειξης</string>
     <string name="feature_transactions_ui_receipt_reading">Ανάγνωση απόδειξης…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Η ανάγνωση συνεχίζεται. Μπορεί να πάρει ένα λεπτό.</string>
     <string name="feature_transactions_ui_receipt_title">Απόδειξη</string>
     <string name="feature_transactions_ui_receipt_matches">Αντιστοιχίες</string>
     <string name="feature_transactions_ui_receipt_attach">Επισύναψη</string>
@@ -446,4 +448,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Έχει αποζημιώσεις</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Είναι αποζημίωση</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Χωρίς σύνδεση</string>
+    <string name="feature_transactions_ui_caught_up_title">Όλα ενημερωμένα!</string>
+    <string name="feature_transactions_ui_caught_up_body">Τίποτα για έλεγχο</string>
+    <string name="feature_transactions_ui_show_all">Εμφάνιση όλων</string>
+    <string name="feature_transactions_ui_deleted_undo">Η συναλλαγή διαγράφηκε</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Η μεταφορά διαγράφηκε</string>
+    <string name="feature_transactions_ui_undo">Αναίρεση</string>
+    <string name="feature_transactions_ui_mark_reviewed">Σήμανση ως ελεγμένη</string>
+    <string name="feature_transactions_ui_date_today">Σήμερα</string>
+    <string name="feature_transactions_ui_date_yesterday">Χθες</string>
+    <string name="feature_transactions_ui_bulk_total">Σύνολο</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Αποσυνδέθηκε από %1$s</string>
+    <string name="feature_transactions_ui_set_category">Ορισμός κατηγορίας</string>
 </resources>

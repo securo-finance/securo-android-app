@@ -1,14 +1,14 @@
 package com.usesecuro.feature.budgets.ui.editor
 
 import com.usesecuro.core.common.money.parseAmount
-import com.usesecuro.core.designsystem.theme.centeredScroll
+import com.usesecuro.core.ui.form.PinnedSaveForm
+import com.usesecuro.core.ui.form.CloseWhenDone
 import com.usesecuro.core.ui.calculator.toFieldText
 import com.usesecuro.core.ui.calculator.CalculatorSheet
 import com.usesecuro.core.ui.calculator.CalculatorButton
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import com.usesecuro.core.ui.form.FormSectionTitle
-import com.usesecuro.core.ui.form.SaveButton
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
 import com.usesecuro.core.ui.form.AmountInput
@@ -19,15 +19,12 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
@@ -40,11 +37,14 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import com.usesecuro.core.designsystem.component.SecuroSwitch
 import androidx.compose.material3.Text
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -86,10 +86,7 @@ internal fun BudgetEditorRoute(
     var edited by rememberSaveable { mutableStateOf(false) }
     val discard = rememberDiscardChangesState()
     DiscardChangesGuard(discard, edited, onDiscard = onBack)
-    val currentOnDone by rememberUpdatedState(onDone)
-    LaunchedEffect(uiState.isDone) {
-        if (uiState.isDone) currentOnDone()
-    }
+    CloseWhenDone(uiState.isDone, uiState.isSaved, onDone)
     BudgetEditorScreen(
         uiState = uiState,
         onCategorySelected = { edited = true; viewModel.onCategorySelected(it) },
@@ -174,13 +171,17 @@ private fun EditorContent(
     } ${date.year}"
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .centeredScroll(rememberScrollState(), dims.layout.formMaxWidth)
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+    val canWrite = LocalWorkspaceAccess.current.canWrite
+    // Save is pinned above the keyboard: typing the limit and saving no longer needs the keyboard
+    // closed and the scope options scrolled past.
+    PinnedSaveForm(
+        saveText = if (canWrite) stringResource(R.string.feature_budgets_ui_save) else null,
+        onSave = onSave,
+        saved = uiState.isSaved,
+        missing = listOfNotNull(
+            stringResource(R.string.feature_budgets_ui_category).takeIf { uiState.selectedCategory == null },
+            stringResource(R.string.feature_budgets_ui_limit).takeIf { uiState.amount.isEmpty() },
+        ),
     ) {
         Text(
             stringResource(R.string.feature_budgets_ui_for_month, monthLabel),
@@ -252,18 +253,31 @@ private fun EditorContent(
             )
         }
 
-        val spent = uiState.spent
-        if (spent != null) {
+        // Appears when a category is picked (it slides in instead of pushing the form down at once).
+        AnimatedVisibility(
+            visible = uiState.spent != null,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            val spent = uiState.spent ?: return@AnimatedVisibility
             val previous = uiState.previousMonthSpent
+            // "This month so far" only for today's month; another month reads against the "For <month>" above.
             Text(
                 if (previous != null && previous.amount.signum() > 0) {
                     stringResource(
-                        R.string.feature_budgets_ui_context_with_previous,
+                        if (uiState.isCurrentMonth) {
+                            R.string.feature_budgets_ui_context_with_previous
+                        } else {
+                            R.string.feature_budgets_ui_context_past_with_previous
+                        },
                         amountText(spent),
                         amountText(previous)
                     )
                 } else {
-                    stringResource(R.string.feature_budgets_ui_context, amountText(spent))
+                    stringResource(
+                        if (uiState.isCurrentMonth) R.string.feature_budgets_ui_context else R.string.feature_budgets_ui_context_past,
+                        amountText(spent),
+                    )
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -336,7 +350,7 @@ private fun EditorContent(
             }
         }
 
-        // Securo 0.19: the budget's transactions this month. Above Save, so Delete stays last.
+        // Securo 0.19: the budget's transactions this month. Delete stays last.
         val categoryId = uiState.categoryId
         if (!uiState.isNew && categoryId != null) {
             TextButton(
@@ -346,16 +360,7 @@ private fun EditorContent(
                 Text(stringResource(R.string.feature_budgets_ui_view_transactions))
             }
         }
-        if (LocalWorkspaceAccess.current.canWrite) {
-            SaveButton(
-                text = stringResource(R.string.feature_budgets_ui_save),
-                missing = listOfNotNull(
-                    stringResource(R.string.feature_budgets_ui_category).takeIf { uiState.selectedCategory == null },
-                    stringResource(R.string.feature_budgets_ui_limit).takeIf { uiState.amount.isEmpty() },
-                ),
-                onSave = onSave,
-            )
-
+        if (canWrite) {
             if (!uiState.isNew) {
                 OutlinedButton(
                     onClick = { confirmDelete = true },

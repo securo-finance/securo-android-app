@@ -6,6 +6,7 @@ import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.designsystem.theme.BadgeSky
 import androidx.compose.foundation.clickable
@@ -19,8 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Visibility
@@ -116,11 +116,7 @@ internal fun SectionHeader(
             stringResource(R.string.feature_categories_ui_badge_hidden),
             MaterialTheme.colorScheme.outline
         )
-        Icon(
-            if (collapsed) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        ExpandChevron(!collapsed, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         more?.let {
             IconButton(onClick = it) {
                 Icon(
@@ -140,9 +136,10 @@ internal fun CategoryRow(
     category: Category,
     locked: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val dims = MaterialTheme.dims
-    ListItemContainer(asCard = false) {
+    ListItemContainer(asCard = false, modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -201,7 +198,7 @@ internal fun GroupActionsSheet(
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(group.name)
-        Column(Modifier.padding(bottom = dims.spacing.l)) {
+        SheetItems {
             SheetAction(
                 Icons.Rounded.Add,
                 stringResource(R.string.feature_categories_ui_add_to_group),

@@ -4,6 +4,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import com.usesecuro.core.testing.util.MainDispatcherRule
+import com.usesecuro.core.ui.snackbar.SnackbarTone
 import com.usesecuro.feature.connections.repositoryapi.ConnectionSettingsChange
 import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
 import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
@@ -107,6 +108,42 @@ class ConnectionsViewModelTest {
         assertEquals("https://securo.example/accounts", viewModel.uiState.value.openUrl)
         viewModel.urlOpened(opened = false)
         assertEquals(ConnectionsMessage.NoBrowser, viewModel.uiState.value.message)
+    }
+
+    @Test
+    fun aBankThatCameInWhileAwaySaysItConnected() = runTest {
+        repository.connectionsResult = ConnectionsResult.Success(emptyList())
+        val viewModel = ConnectionsViewModel(repository)
+        advanceUntilIdle()
+        assertNull(viewModel.uiState.value.message)
+
+        repository.connectionsResult = ConnectionsResult.Success(listOf(connection("c1")))
+        viewModel.refresh()
+        advanceUntilIdle()
+
+        assertEquals(ConnectionsMessage.Connected, viewModel.uiState.value.message)
+        assertEquals(SnackbarTone.Success, viewModel.uiState.value.message!!.tone)
+    }
+
+    @Test
+    fun arrivalsCompareTheNewListWithTheOneOnScreen() {
+        val broken = connection("c1", status = ConnectionStatus.EXPIRED)
+        val fixed = broken.copy(status = ConnectionStatus.ACTIVE)
+
+        assertNull(arrivalMessage(null, listOf(fixed)))
+        assertNull(arrivalMessage(listOf(broken), listOf(broken)))
+        assertNull(arrivalMessage(listOf(fixed, connection("c2")), listOf(fixed)))
+        assertEquals(ConnectionsMessage.Reconnected, arrivalMessage(listOf(broken), listOf(fixed)))
+        assertEquals(ConnectionsMessage.Connected, arrivalMessage(listOf(broken), listOf(broken, connection("c2"))))
+    }
+
+    @Test
+    fun onlyFailuresLookLikeFailures() {
+        assertEquals(SnackbarTone.Success, ConnectionsMessage.Synced("Nordea", 0, rateLimited = false).tone)
+        assertEquals(SnackbarTone.Neutral, ConnectionsMessage.Synced("Nordea", 0, rateLimited = true).tone)
+        assertEquals(SnackbarTone.Success, ConnectionsMessage.Disconnected("Nordea").tone)
+        assertEquals(SnackbarTone.Error, ConnectionsMessage.Failed(ConnectionsError.OFFLINE).tone)
+        assertEquals(SnackbarTone.Error, ConnectionsMessage.NoBrowser.tone)
     }
 
     @Test

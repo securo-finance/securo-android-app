@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">O Securo acompanha o valor dele.</string>
     <string name="feature_goals_ui_asset">Ativo</string>
     <string name="feature_goals_ui_wallet">Carteira</string>
-    <string name="feature_goals_ui_no_assets">Adicione primeiro um ativo em Gerenciar › Ativos.</string>
-    <string name="feature_goals_ui_no_wallets">Adicione primeiro uma carteira em Gerenciar › Ativos.</string>
+    <string name="feature_goals_ui_no_assets">Adicione primeiro um ativo em Patrimônio › Ativos.</string>
+    <string name="feature_goals_ui_no_wallets">Adicione primeiro uma carteira em Patrimônio › Ativos.</string>
     <string name="feature_goals_ui_icon">Ícone</string>
     <string name="feature_goals_ui_color">Cor</string>
     <string name="feature_goals_ui_icon_target">Alvo</string>
@@ -100,4 +100,7 @@
     <string name="feature_goals_ui_chart_current">Valor atual</string>
     <string name="feature_goals_ui_chart_note_missing">Nenhum histórico utilizável foi retornado para este período.</string>
     <string name="feature_goals_ui_chart_note_currency">O histórico não está disponível na moeda desta meta. A projeção usa o valor atual da meta; nenhuma taxa de câmbio é presumida.</string>
+    <string name="feature_goals_ui_moved_to">Meta movida para %1$s</string>
+    <string name="feature_goals_ui_undo">Desfazer</string>
+    <string name="feature_goals_ui_to_go">faltam %1$s</string>
 </resources>

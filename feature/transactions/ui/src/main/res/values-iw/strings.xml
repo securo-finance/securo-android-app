@@ -38,6 +38,9 @@
 
     <string name="feature_transactions_ui_empty_title">אין תנועות החודש</string>
     <string name="feature_transactions_ui_empty_body">אפשר להוסיף תנועה בכפתור למטה, או למשוך למטה כדי לרענן.</string>
+    <string name="feature_transactions_ui_empty_body_import">אפשר להביא את כל החודש בבת אחת מדף חשבון, או להוסיף תנועות אחת אחת.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">תנועות שנרשמו החודש יופיעו כאן.</string>
+    <string name="feature_transactions_ui_empty_import">ייבוא דף חשבון</string>
     <string name="feature_transactions_ui_no_match_title">אין תנועות תואמות</string>
     <string name="feature_transactions_ui_no_match_body">נסו חיפוש אחר או נקו את המסננים.</string>
     <string name="feature_transactions_ui_not_cached_title">החודש הזה עדיין לא נשמר במכשיר</string>
@@ -95,9 +98,6 @@
     <string name="feature_transactions_ui_exclude">החרגה מהדוחות</string>
     <string name="feature_transactions_ui_exclude_body">נספרת ביתרות, אבל לא בדוחות ההכנסות וההוצאות.</string>
     <string name="feature_transactions_ui_delete">מחיקה</string>
-    <string name="feature_transactions_ui_delete_title">למחוק את התנועה?</string>
-    <string name="feature_transactions_ui_delete_body">התנועה והקבצים המצורפים אליה יימחקו.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">שני הצדדים של ההעברה יימחקו.</string>
     <string name="feature_transactions_ui_notice_shared">שותפה על ידי חבר אחר בקבוצה: אפשר רק לצפות בה.</string>
     <string name="feature_transactions_ui_notice_synced">תנועה מסונכרנת מהבנק: אפשר לשנות רק את הקטגוריה, ההערות והסימונים.</string>
     <string name="feature_transactions_ui_notice_synced_rename">תנועה מסונכרנת מהבנק: הסכום, התאריך והחשבון מגיעים מהבנק. אפשר לשנות את שמה; הטקסט של הבנק נשמר.</string>
@@ -206,7 +206,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s לא צורף: Securo לא קיבל אותו.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s לא צורף: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s לא צורף: כבר לא ניתן לקרוא את העותק שנשמר במכשיר.</string>
-    <string name="feature_transactions_ui_attachments_loading">טוען קבצים מצורפים…</string>
     <string name="feature_transactions_ui_attachments_load_failed">לא ניתן היה לטעון את הקבצים המצורפים.</string>
     <string name="feature_transactions_ui_attachments_retry">ניסיון חוזר</string>
     <string name="feature_transactions_ui_attachments_add_first">הקישו כדי להוסיף קבצים</string>
@@ -310,7 +309,7 @@
         <item quantity="other">פיצול %1$d תנועות</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">כל תנועה מתחלקת עם החברים האלה. לסכומים מדויקים, פצלו כל תנועה בטופס שלה.</string>
-    <string name="feature_transactions_ui_bulk_group_none">עדיין אין לך קבוצה לפיצול. אפשר ליצור אחת בהגדרות › קבוצות.</string>
+    <string name="feature_transactions_ui_bulk_group_none">עדיין אין לך קבוצה לפיצול. אפשר ליצור אחת בהון › קבוצות.</string>
     <string name="feature_transactions_ui_bulk_group_skips">העברות, עמלות, סדרות תשלומים ותנועות שכבר פוצלו נשארות כמו שהן.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d תנועה פוצלה עם הקבוצה</item>
@@ -382,7 +381,9 @@
     <string name="feature_transactions_ui_paid">שולם</string>
     <string name="feature_transactions_ui_paid_body">הכסף כבר הועבר. כבה עבור חשבון שעדיין לא שילמת.</string>
     <string name="feature_transactions_ui_badge_unpaid">לא שולם</string>
-    <string name="feature_transactions_ui_extra_options">אפשרויות נוספות</string>
+    <string name="feature_transactions_ui_more_details">פרטים נוספים</string>
+    <string name="feature_transactions_ui_save_check">יש לבדוק: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">מטבע, עמלה, הערות ועוד</string>
     <string name="feature_transactions_ui_badge_new">חדש</string>
     <string name="feature_transactions_ui_filter_unreviewed">לא נבדק</string>
     <string name="feature_transactions_ui_mark_all_reviewed">סמן הכול כנבדק</string>
@@ -397,6 +398,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">הזינו כמה כל אחד שילם, בגבולות הסכום שהתקבל.</string>
     <string name="feature_transactions_ui_receipt_read">קריאת קבלה</string>
     <string name="feature_transactions_ui_receipt_reading">קורא את הקבלה…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">עדיין קורא. זה יכול לקחת דקה.</string>
     <string name="feature_transactions_ui_receipt_title">קבלה</string>
     <string name="feature_transactions_ui_receipt_matches">התאמות</string>
     <string name="feature_transactions_ui_receipt_attach">צירוף</string>
@@ -468,4 +470,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">יש לה החזרים</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">היא החזר</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">לא מקושרות</string>
+    <string name="feature_transactions_ui_caught_up_title">הכול מעודכן!</string>
+    <string name="feature_transactions_ui_caught_up_body">אין מה לבדוק</string>
+    <string name="feature_transactions_ui_show_all">הצג הכל</string>
+    <string name="feature_transactions_ui_deleted_undo">התנועה נמחקה</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">ההעברה נמחקה</string>
+    <string name="feature_transactions_ui_undo">ביטול</string>
+    <string name="feature_transactions_ui_mark_reviewed">סמן כנבדקה</string>
+    <string name="feature_transactions_ui_date_today">היום</string>
+    <string name="feature_transactions_ui_date_yesterday">אתמול</string>
+    <string name="feature_transactions_ui_bulk_total">סה״כ</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">הקישור אל %1$s בוטל</string>
+    <string name="feature_transactions_ui_set_category">הגדרת קטגוריה</string>
 </resources>

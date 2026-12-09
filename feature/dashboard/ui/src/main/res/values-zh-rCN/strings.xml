@@ -13,11 +13,22 @@
     <string name="feature_dashboard_ui_spending_by_category">分类支出</string>
     <string name="feature_dashboard_ui_no_spending">本月暂无支出。</string>
     <string name="feature_dashboard_ui_other">其他</string>
+    <string name="feature_dashboard_ui_no_category">未分类</string>
     <string name="feature_dashboard_ui_total">总计</string>
     <string name="feature_dashboard_ui_trend">近 6 个月收支</string>
     <string name="feature_dashboard_ui_trend_note">本月数据也包含待入账和未来日期的交易。</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">近 6 个月每月的收入和支出</string>
     <string name="feature_dashboard_ui_upcoming">本月即将发生</string>
+    <string name="feature_dashboard_ui_upcoming_bills">账单</string>
+    <string name="feature_dashboard_ui_upcoming_income">收入</string>
+    <string name="feature_dashboard_ui_cards_title">信用卡</string>
+    <string name="feature_dashboard_ui_cards_after_paying">还清后剩余 %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">已逾期</string>
+    <string name="feature_dashboard_ui_cards_due_today">今日到期</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="other">%1$d 天后到期</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">下一个还款日</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="other">%,d 笔交易未分类</item>
     </plurals>
@@ -85,4 +96,20 @@
     <string name="feature_dashboard_ui_category_search">搜索分类</string>
     <string name="feature_dashboard_ui_category_none">暂无分类</string>
     <string name="feature_dashboard_ui_categorize_skipped">无法在此为该交易设置分类。</string>
+    <string name="feature_dashboard_ui_shortcut_expense">支出</string>
+    <string name="feature_dashboard_ui_shortcut_income">收入</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">转账</string>
+    <string name="feature_dashboard_ui_shortcut_search">搜索</string>
+    <string name="feature_dashboard_ui_recent">期间交易</string>
+    <string name="feature_dashboard_ui_view_all">查看全部</string>
+    <string name="feature_dashboard_ui_attention">需要关注</string>
+    <string name="feature_dashboard_ui_flagged">已标记的交易</string>
+    <string name="feature_dashboard_ui_flagged_overdue">已逾期：%1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">重新连接以继续同步</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="other">%d 个银行连接</item>
+    </plurals>
+    <string name="feature_dashboard_ui_personalize">自定义仪表盘</string>
+    <string name="feature_dashboard_ui_personalize_note">选择要显示的卡片。摘要和提醒始终显示。</string>
+    <string name="feature_dashboard_ui_card_shortcuts">快捷操作</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.usesecuro.securoapp.navigation
 
 import com.usesecuro.core.navigation.EntryProviderInstaller
+import com.usesecuro.securoapp.LauncherShortcuts
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
@@ -13,4 +14,7 @@ internal interface NavigationEntryPoint {
 
     /** What section roots ask of the floating bar (hidden while selecting). */
     fun sectionBar(): SectionBarState
+
+    /** Told when a screen a launcher shortcut also opens is opened from inside the app. */
+    fun launcherShortcuts(): LauncherShortcuts
 }

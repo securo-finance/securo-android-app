@@ -1,5 +1,7 @@
 package com.usesecuro.feature.assets.ui.importing
 
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.Arrangement
@@ -17,11 +19,11 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.dialog.SecuroAlertDialog
 import com.usesecuro.core.ui.state.EmptyState
@@ -113,9 +116,9 @@ internal fun AssetImportHistoryScreen(
                 onBack = onBack
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)
@@ -147,6 +150,7 @@ internal fun AssetImportHistoryScreen(
                             EmptyState(
                                 message = stringResource(R.string.feature_assets_ui_imports_empty),
                                 title = stringResource(R.string.feature_assets_ui_imports_empty_title),
+                                icon = painterResource(SecuroIcons.Import),
                                 modifier = Modifier.fillMaxWidth()
                                     .padding(top = dims.layout.loadingTop),
                             )
@@ -158,6 +162,8 @@ internal fun AssetImportHistoryScreen(
                                 canUndo = canWrite,
                                 isUndoing = uiState.undoing == log.id,
                                 onUndo = { confirmUndo = log.id },
+                                // An undone import leaves and the cards below glide up into its place.
+                                modifier = listItemMotion(),
                             )
                         }
                     }

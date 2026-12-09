@@ -25,11 +25,16 @@ class MainActivityViewModel @Inject constructor(
     serverConfigDataSource: ServerConfigDataSource,
     sessionManager: SessionManager,
     syncRequester: SyncRequester,
-    userPreferencesDataSource: UserPreferencesDataSource,
+    private val userPreferencesDataSource: UserPreferencesDataSource,
 ) : ViewModel() {
     /** Theme, privacy mode and screenshot policy from Settings. */
     val preferences: StateFlow<UserPreferences?> = userPreferencesDataSource.preferences
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** The eye in the section top bars: the same switch as Preferences › Hide amounts. */
+    fun setHideAmounts(hide: Boolean) {
+        viewModelScope.launch { userPreferencesDataSource.update { it.copy(hideAmounts = hide) } }
+    }
 
     val uiState: StateFlow<MainActivityUiState> = combine(
         serverConfigDataSource.serverConfig,

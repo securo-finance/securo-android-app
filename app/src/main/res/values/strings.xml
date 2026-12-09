@@ -1,21 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Securo</string>
-    <string name="app_nav_dashboard">Dashboard</string>
-    <string name="app_nav_accounts">Accounts</string>
-    <string name="app_nav_budgets">Budgets</string>
-    <string name="app_nav_setup">Setup</string>
     <!-- Kept for when Preferences returns to the bar (TopLevelDestination.PREFERENCES). -->
     <string name="app_nav_preferences" tools:ignore="UnusedResources">Preferences</string>
     <string name="app_offline_banner">You\'re offline. Showing saved data.</string>
     <string name="app_server_unreachable_banner">Can\'t reach your server. Showing saved data.</string>
 
-    <string name="app_accounts_hub_accounts">Accounts</string>
-    <string name="app_accounts_hub_transactions">Transactions</string>
 
     <string name="app_hub_coming_soon">Coming soon</string>
-    <string name="app_hub_group_analysis">Analysis</string>
-    <string name="app_hub_group_planning">Planning</string>
-    <string name="app_hub_group_organize">Organize</string>
     <string name="app_hub_group_business">Business</string>
     <string name="app_hub_reports">Reports</string>
     <string name="app_hub_reports_body">Net worth, income vs expenses and cash flow</string>
@@ -25,23 +16,30 @@
     <string name="app_hub_goals_body">Savings targets and progress</string>
     <string name="app_hub_recurring">Recurring</string>
     <string name="app_hub_recurring_body">Bills and income that repeat</string>
-    <string name="app_hub_categories">Categories</string>
-    <string name="app_hub_categories_body">Names, colors and groups for your spending</string>
-    <string name="app_hub_payees">Payees</string>
-    <string name="app_hub_payees_body">People and companies you pay</string>
     <string name="app_hub_groups">Groups</string>
     <string name="app_hub_groups_body">Shared expenses and who owes what</string>
-    <string name="app_hub_rules">Rules</string>
-    <string name="app_hub_rules_body">Automatic categories and descriptions</string>
-    <string name="app_hub_import">Import</string>
-    <string name="app_hub_import_body">Bank statements: CSV, OFX, QIF, CAMT</string>
-    <string name="app_hub_connections">Bank connections</string>
-    <string name="app_hub_connections_body">Banks that sync accounts and transactions</string>
     <string name="app_hub_invoices">Invoices</string>
     <string name="app_hub_invoices_body">Bill clients, track what\'s owed and bills to pay</string>
-    <string name="app_accounts_hub_search">Search transactions</string>
+    <string name="app_transactions_import">Import a statement</string>
     <string name="app_email_change_title">Change of email address</string>
     <string name="app_email_change_body">An administrator asked to change the address on your account to %1$s. Until you confirm, your account keeps its current address.</string>
     <string name="app_email_change_review">Review</string>
     <string name="app_email_change_later">Later</string>
+    <string name="app_nav_home">Home</string>
+    <string name="app_nav_plan">Plan</string>
+    <string name="app_nav_wealth">Wealth</string>
+    <string name="app_hub_budgets_body">Spending limits by category this month</string>
+    <string name="app_hub_accounts_body">Balances of your banks, cards and loans</string>
+    <string name="app_nav_transactions">Transactions</string>
+    <string name="app_hub_budgets">Budgets</string>
+    <string name="app_hub_accounts">Accounts</string>
+    <!-- Launcher shortcuts (long-press the app icon): the same four as Home's shortcut row. Short <= 10 characters, long <= 25. -->
+    <string name="app_shortcut_expense">Expense</string>
+    <string name="app_shortcut_expense_long">New expense</string>
+    <string name="app_shortcut_income">Income</string>
+    <string name="app_shortcut_income_long">New income</string>
+    <string name="app_shortcut_transfer">Transfer</string>
+    <string name="app_shortcut_transfer_long">New transfer</string>
+    <string name="app_shortcut_search">Search</string>
+    <string name="app_shortcut_search_long">Search transactions</string>
 </resources>

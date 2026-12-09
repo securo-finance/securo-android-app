@@ -221,6 +221,13 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
         return AssetsResult.Success(Unit)
     }
 
+    override suspend fun setArchived(id: String, archived: Boolean) {
+        val row = dao.getAsset(id) ?: return
+        if (row.isArchived == archived) return
+        dao.upsertAsset(row.copy(isArchived = archived).pending())
+        syncRequester.requestSync()
+    }
+
     override suspend fun deleteAsset(id: String) {
         val row = dao.getAsset(id) ?: return
         if (row.isLocalOnly) {

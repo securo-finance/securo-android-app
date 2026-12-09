@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Отмена</string>
     <string name="core_ui_edit">Изменить</string>
     <string name="core_ui_save">Сохранить</string>
+    <string name="core_ui_saved">Сохранено</string>
     <string name="core_ui_clear">Очистить</string>
     <string name="core_ui_back">Назад</string>
     <string name="core_ui_search">Поиск</string>
@@ -150,9 +151,16 @@
     <string name="core_ui_color_name_green">Зелёный</string>
     <string name="core_ui_color_name_teal">Бирюзовый</string>
     <string name="core_ui_color_name_blue">Синий</string>
-    <string name="core_ui_color_name_purple">Фиолетовый</string>
+    <string name="core_ui_color_name_purple">Пурпурный</string>
     <string name="core_ui_color_name_pink">Розовый</string>
     <string name="core_ui_color_name_gray">Серый</string>
+    <string name="core_ui_color_name_amber">Янтарный</string>
+    <string name="core_ui_color_name_lime">Лаймовый</string>
+    <string name="core_ui_color_name_emerald">Изумрудный</string>
+    <string name="core_ui_color_name_cyan">Циан</string>
+    <string name="core_ui_color_name_light_blue">Голубой</string>
+    <string name="core_ui_color_name_indigo">Индиго</string>
+    <string name="core_ui_color_name_violet">Фиолетовый</string>
     <string name="core_ui_color_swatch">%1$s, %2$d из %3$d</string>
     <string name="core_ui_permission_allow">Разрешить</string>
     <string name="core_ui_permission_not_now">Не сейчас</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Снять выделение</string>
     <string name="core_ui_retry">Повторить</string>
     <string name="core_ui_read_only_workspace">Вы можете просматривать это рабочее пространство, но не изменять его. Попросите владельца дать вам права редактора.</string>
+    <string name="core_ui_account_closing">Ваш аккаунт будет закрыт %1$s. До этого вы можете просматривать и экспортировать всё, но ничего нельзя изменить.</string>
     <string name="core_ui_file_unreadable">Не удалось прочитать файл</string>
     <string name="core_ui_file_empty">Файл пуст</string>
     <string name="core_ui_file_too_large">Файл слишком большой</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Спорт</string>
     <string name="core_ui_emoji_section_travel">Путешествия</string>
     <string name="core_ui_notifications">Уведомления</string>
+    <string name="core_ui_hide_amounts">Скрыть суммы</string>
+    <string name="core_ui_show_amounts">Показать суммы</string>
     <string name="core_ui_notifications_unread">Уведомления, непрочитанных: %1$d</string>
+    <string name="core_ui_arrow_to">на</string>
+    <string name="core_ui_close">Закрыть</string>
+    <string name="core_ui_show_months">Показать месяцы</string>
+    <string name="core_ui_agent">Агент</string>
+    <string name="core_ui_agent_working">Агент, сейчас отвечает</string>
+    <string name="core_ui_agent_unread">Агент, новых ответов: %1$d</string>
 </resources>

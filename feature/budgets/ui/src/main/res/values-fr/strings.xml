@@ -43,6 +43,8 @@
     <string name="feature_budgets_ui_over">%1$s de dépassement</string>
     <string name="feature_budgets_ui_used">%1$s utilisés</string>
     <string name="feature_budgets_ui_includes_projected">Inclut les dépenses en attente et prévues</string>
+    <string name="feature_budgets_ui_per_day">Limitez-vous à %1$s par jour pour rester dans le budget</string>
+    <string name="feature_budgets_ui_pace_mark">Le repère indique un rythme régulier à ce jour</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d dépassé</item>
         <item quantity="many">%d dépassés</item>
@@ -108,4 +110,7 @@
     <string name="feature_budgets_ui_copy_from">Copier d’un mois précédent</string>
     <string name="feature_budgets_ui_copy_from_title">Copier de %1$s</string>
     <string name="feature_budgets_ui_copy_none">Aucun budget à copier pour ce mois</string>
+    <string name="feature_budgets_ui_context_past">Dépensé ce mois-là : %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Dépensé ce mois-là : %1$s · Mois précédent : %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Planifier le mois prochain</string>
 </resources>

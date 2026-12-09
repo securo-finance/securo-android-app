@@ -53,6 +53,9 @@
     <string name="feature_recurring_ui_price_history">Ιστορικό τιμής</string>
     <string name="feature_recurring_ui_price_history_not_enough">Δεν υπάρχουν ακόμη αρκετές χρεώσεις για σύγκριση τιμών.</string>
     <string name="feature_recurring_ui_price_history_none">Η τιμή δεν έχει αλλάξει.</string>
+    <string name="feature_recurring_ui_price_changes_title">Πρόσφατες αλλαγές τιμών (τελευταίες 30 ημέρες)</string>
+    <string name="feature_recurring_ui_price_increased">Η τιμή αυξήθηκε</string>
+    <string name="feature_recurring_ui_price_decreased">Η τιμή μειώθηκε</string>
     <string name="feature_recurring_ui_next">Επόμενη: %1$s</string>
     <string name="feature_recurring_ui_next_after_sync">Η επόμενη ημερομηνία ενημερώνεται μετά τον συγχρονισμό της αλλαγής.</string>
     <string name="feature_recurring_ui_edit_note">Οι αλλαγές ισχύουν για μελλοντικές συναλλαγές· όσες έχουν ήδη δημιουργηθεί μένουν ως έχουν.</string>

@@ -12,7 +12,8 @@ import com.usesecuro.core.ui.form.SecuroTextField
 import androidx.compose.foundation.layout.wrapContentWidth
 import com.usesecuro.core.ui.workspace.ReadOnlyNotice
 import com.usesecuro.core.designsystem.theme.dims
-import androidx.compose.foundation.layout.ColumnScope
+import com.usesecuro.core.designsystem.theme.ExpandMotion
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
@@ -20,9 +21,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -45,14 +51,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.alpha
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.usesecuro.core.ui.form.SaveLabel
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -102,70 +107,83 @@ internal fun EditorContent(
     // The description hands the keyboard to the amount once a suggestion is picked.
     val amountFocus = remember { FocusRequester() }
     val scroll = rememberScrollState()
-    // Save is at the bottom: a mistake in the form's first fields is scrolled into view, so the
-    // tap shows why nothing was saved (the others sit right above Save).
+    // Save is pinned under the form: a mistake in the form's first fields is scrolled into view,
+    // so the tap shows why nothing was saved.
     LaunchedEffect(uiState.errors) {
         if (uiState.errors.any { it in TopFormErrors }) scroll.animateScrollTo(0)
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .imePadding()
-            .verticalScroll(scroll)
-            // Centered, at most the content width, on tablets; the whole width still scrolls.
-            .wrapContentWidth()
-            .contentWidth()
-            .padding(dims.spacing.l),
-        verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
-    ) {
-        Notices(uiState, onDiscard, onOpenOtherSide, onUnlinkRecurring)
-        // A saved transaction: where it came from, as on the web (Securo 0.24).
-        uiState.transaction?.takeIf { !uiState.isNew }?.let { transaction ->
-            AccountOrigin(
-                account = transaction.accountName ?: stringResource(R.string.feature_transactions_ui_unknown_account),
-                institution = uiState.accounts.firstOrNull { it.id == transaction.accountId }?.institution,
-                collections = accountCollections,
-            )
-        }
-        DescriptionSection(
-            uiState,
-            onFormChange,
-            onPickSuggestion,
-            onDismissSuggestions,
-            amountFocus
-        )
-        KindSection(uiState, onFormChange)
-        AmountSection(uiState, onFormChange, amountFocus)
-        CurrencySection(uiState, onFormChange)
-        if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
-        AccountsSection(uiState, onFormChange, createActions)
-        DateAndNotesSection(uiState, onFormChange)
-        // Room between the fields and the switches below.
-        Spacer(Modifier.height(dims.spacing.m))
-        OptionsSection(uiState, onFormChange)
-
-        // Split and attachments last, after the switches, with room before Save.
-        if (uiState.canSplit) {
-            SplitSection(
+    // Save stays in reach above the keyboard: a quick expense is description, amount, Save, with
+    // no closing the keyboard and scrolling past the options first.
+    // The screen's padding already holds the navigation bar, which the keyboard's inset includes too.
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.ime.exclude(WindowInsets.navigationBars))) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scroll)
+                // Centered, at most the content width, on tablets; the whole width still scrolls.
+                .wrapContentWidth()
+                .contentWidth()
+                .padding(dims.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
+        ) {
+            Notices(uiState, onDiscard, onOpenOtherSide, onUnlinkRecurring)
+            // A saved transaction: where it came from, as on the web (Securo 0.24).
+            uiState.transaction?.takeIf { !uiState.isNew }?.let { transaction ->
+                AccountOrigin(
+                    account = transaction.accountName ?: stringResource(R.string.feature_transactions_ui_unknown_account),
+                    institution = uiState.accounts.firstOrNull { it.id == transaction.accountId }?.institution,
+                    collections = accountCollections,
+                )
+            }
+            DescriptionSection(
                 uiState,
                 onFormChange,
-                onAddGroup = onAddGroup,
-                onAddMember = onAddSplitMember
+                onPickSuggestion,
+                onDismissSuggestions,
+                amountFocus
             )
-            // Room between the split and the attachments under it.
-            if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+            KindSection(uiState, onFormChange)
+            AmountSection(uiState, onFormChange, amountFocus)
+            // What every expense needs comes right after the amount, so account and category are
+            // still in view above the keyboard; currency, fee and notes wait under "More details".
+            AccountsSection(uiState, onFormChange, createActions)
+            DateSection(uiState, onFormChange)
+            // Room between the fields and the details below.
+            Spacer(Modifier.height(dims.spacing.m))
+            MoreDetailsSection(uiState, onFormChange)
+
+            // Split and attachments last, after the switches.
+            if (uiState.canSplit) {
+                SplitSection(
+                    uiState,
+                    onFormChange,
+                    onAddGroup = onAddGroup,
+                    onAddMember = onAddSplitMember
+                )
+                // Room between the split and the attachments under it.
+                if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+            }
+            if (uiState.canPayback) {
+                PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
+                if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+            }
+            // Securo's summary as it is now: it changes when the links screen saves and a sync runs.
+            (liveTransaction ?: uiState.transaction)?.takeIf { uiState.showsReimbursements }?.let { transaction ->
+                ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
+            }
+            attachments()
+            EndActions(uiState, onDelete)
         }
-        if (uiState.canPayback) {
-            PaybackSection(uiState, onFormChange, onAddGroup = onAddGroup)
-            if (uiState.attachmentsEnabled && !uiState.isReadOnly) Spacer(Modifier.height(dims.spacing.m))
+        if (!uiState.workspaceReadOnly) {
+            SaveBar(
+                save,
+                enabled = !uiState.isLoading,
+                divided = scroll.canScrollForward,
+                saved = uiState.isSaved,
+                problems = { SaveProblems(uiState.errors, uiState.primaryCurrency) },
+            )
         }
-        // Securo's summary as it is now: it changes when the links screen saves and a sync runs.
-        (liveTransaction ?: uiState.transaction)?.takeIf { uiState.showsReimbursements }?.let { transaction ->
-            ReimbursementSection(transaction, canEdit = !uiState.isReadOnly, onOpen = onOpenReimbursements)
-        }
-        attachments()
-        Spacer(Modifier.height(dims.spacing.xl))
-        ActionsSection(uiState, save, onDelete)
     }
 }
 
@@ -182,7 +200,9 @@ internal fun DescriptionSection(
     val form = uiState.form
     val errors = uiState.errors
     val editable = uiState.canEditDescription
-    val autoFocus = rememberAutoFocus(enabled = editable)
+    // Only a new transaction opens with the keyboard: a saved one is opened mostly to check it, and
+    // the keyboard would cover half of what the user came to read.
+    val autoFocus = rememberAutoFocus(enabled = editable && uiState.isNew)
     var descriptionFocused by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val showSuggestions = uiState.isNew && descriptionFocused && uiState.suggestions.isNotEmpty()
@@ -201,10 +221,16 @@ internal fun DescriptionSection(
                     R.string.feature_transactions_ui_error_description
                 ),
                 singleLine = true,
+                // Next goes straight to the amount, the field every entry still needs: the thumb is
+                // already on the keyboard, and Done would close it only to reopen it as numeric.
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Next
                 ),
+                keyboardActions = KeyboardActions(onNext = {
+                    onDismissSuggestions()
+                    amountFocus.requestFocus()
+                }),
                 modifier = Modifier
                     .focusRequester(autoFocus)
                     .fillMaxWidth()
@@ -501,10 +527,10 @@ private fun CategoryChoice(
     }
 }
 
-/** The date, then notes (before the switches). */
+/** The date, and the bill and reporting dates when they apply. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ColumnScope.DateAndNotesSection(
+internal fun DateSection(
     uiState: TransactionEditorUiState,
     onFormChange: (TransactionForm) -> Unit
 ) {
@@ -517,6 +543,14 @@ internal fun ColumnScope.DateAndNotesSection(
         enabled = !restricted && !uiState.isFee,
         modifier = Modifier.fillMaxWidth(),
     )
+    // A new expense is nearly always from today or yesterday: one tap, no calendar.
+    if (uiState.isNew && !restricted) {
+        DateShortcutChips(
+            date = form.date,
+            today = today(),
+            onPick = { onFormChange(form.copy(date = it)) },
+        )
+    }
     if (uiState.showsBillDate) {
         BillDateField(
             uiState,
@@ -531,8 +565,15 @@ internal fun ColumnScope.DateAndNotesSection(
             modifier = Modifier.fillMaxWidth()
         )
     }
+}
 
-    // Notes before the switches (pending, installments, recurring).
+/** Free-text notes, before the switches (pending, installments, recurring). */
+@Composable
+private fun NotesField(
+    uiState: TransactionEditorUiState,
+    onFormChange: (TransactionForm) -> Unit
+) {
+    val form = uiState.form
     SecuroTextField(
         value = form.notes,
         onValueChange = { onFormChange(form.copy(notes = it.take(NOTES_MAX))) },
@@ -546,38 +587,61 @@ internal fun ColumnScope.DateAndNotesSection(
 }
 
 /**
- * The switches (pending, installments, make recurring, and ignore / exclude / paid / flag when
- * editing), under a collapsible "Extra options" header so they don't crowd the form.
+ * The fields most transactions leave as they are: currency (and its conversion), fee, notes and the
+ * switches (pending, installments, make recurring, and ignore / exclude / paid / flag when editing),
+ * under one collapsible "More details" header so the fields every transaction needs stay in view.
  */
 @Composable
-internal fun OptionsSection(
+internal fun MoreDetailsSection(
     uiState: TransactionEditorUiState,
     onFormChange: (TransactionForm) -> Unit
 ) {
-    val form = uiState.form
-    val restricted = uiState.isRestricted || uiState.isReadOnly
-    val anyOption = (!restricted && !uiState.isTransfer && !uiState.isFee) ||
-        (uiState.isNew && form.kind != TransactionKind.TRANSFER) ||
-        (!uiState.isNew && !uiState.isReadOnly)
-    if (!anyOption) return
     val dims = MaterialTheme.dims
-    // Open when something here is already set, so an active option isn't hidden behind the header.
-    val hasActive = form.isPending || form.payInInstallments || form.makeRecurring ||
-        form.isIgnored || form.excludeFromReports || !form.isPaid || form.isFlagged
-    var expanded by rememberSaveable { mutableStateOf(hasActive) }
-    ExtraOptionsHeader(expanded = expanded) { expanded = !expanded }
-    AnimatedVisibility(visible = expanded) {
+    // Open when something here is already set or wrong, so it's never hidden behind the header.
+    val hasDetails = uiState.hasMoreDetails
+    var expanded by rememberSaveable { mutableStateOf(hasDetails) }
+    // A saved transaction loads after the first frame, and a suggestion or an error can set a detail later.
+    LaunchedEffect(hasDetails) { if (hasDetails) expanded = true }
+    MoreDetailsHeader(expanded = expanded) { expanded = !expanded }
+    AnimatedVisibility(visible = expanded, enter = ExpandMotion.enter(), exit = ExpandMotion.exit()) {
         Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+            CurrencySection(uiState, onFormChange)
+            if (uiState.canHaveFee) FeeSection(uiState, onFormChange)
+            NotesField(uiState, onFormChange)
             OptionsSwitches(uiState, onFormChange)
         }
     }
 }
 
-/** A tappable "Extra options" header; the chevron turns as the switches below expand or collapse. */
+/**
+ * Something under "More details" differs from its default or has a mistake: another currency than
+ * the account's, a fee, notes, a switch turned on (or "paid" off), or an error on one of them.
+ */
+internal val TransactionEditorUiState.hasMoreDetails: Boolean
+    get() {
+        val accountCurrency = accounts.firstOrNull { it.id == form.accountId }?.currency
+        val otherCurrency = form.currency != null && accountCurrency != null && form.currency != accountCurrency
+        val switches = form.isPending || form.payInInstallments || form.makeRecurring ||
+            form.isIgnored || form.excludeFromReports || !form.isPaid || form.isFlagged
+        return otherCurrency || showsConversion || (canHaveFee && form.addFee) || form.notes.isNotBlank() ||
+            switches || errors.any { it in MoreDetailsErrors }
+    }
+
+/** Errors on the fields under "More details". */
+private val MoreDetailsErrors = setOf(
+    TransactionFormError.INVALID_FEE,
+    TransactionFormError.INVALID_CONVERSION,
+    TransactionFormError.INVALID_INSTALLMENTS,
+    TransactionFormError.RECURRING_END_BEFORE_DATE,
+)
+
+/**
+ * A tappable "More details" header saying what it holds; the chevron turns as the fields below
+ * expand or collapse.
+ */
 @Composable
-private fun ExtraOptionsHeader(expanded: Boolean, onToggle: () -> Unit) {
+private fun MoreDetailsHeader(expanded: Boolean, onToggle: () -> Unit) {
     val dims = MaterialTheme.dims
-    val rotation by animateFloatAsState(if (expanded) HALF_TURN else 0f, label = "extraOptionsChevron")
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -585,22 +649,24 @@ private fun ExtraOptionsHeader(expanded: Boolean, onToggle: () -> Unit) {
             .padding(vertical = dims.spacing.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            stringResource(R.string.feature_transactions_ui_extra_options),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.weight(1f),
-        )
-        Icon(
-            Icons.Rounded.ExpandMore,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.rotate(rotation),
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.feature_transactions_ui_more_details),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            // Says what's inside, so nobody has to open it to find out whether the currency is there.
+            if (!expanded) {
+                Text(
+                    stringResource(R.string.feature_transactions_ui_more_details_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        ExpandChevron(expanded, tint = MaterialTheme.colorScheme.primary)
     }
 }
-
-private const val HALF_TURN = 180f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -743,26 +809,49 @@ private fun OptionsSwitches(
     }
 }
 
-/** Save (last when adding, right above Delete when editing), then Delete. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Save, pinned under the form and above the keyboard, in the thumb's reach. A line over it once
+ * the form scrolls under it, so the fields don't seem cut off. Once [saved], its label turns into
+ * a check before the form closes. [problems] sits right above it: what a tap that didn't save
+ * still needs fixed.
+ */
 @Composable
-internal fun ActionsSection(
-    uiState: TransactionEditorUiState,
+internal fun SaveBar(
     save: () -> Unit,
+    enabled: Boolean,
+    divided: Boolean,
+    saved: Boolean = false,
+    problems: @Composable () -> Unit = {},
+) {
+    val dims = MaterialTheme.dims
+    Column(Modifier.fillMaxWidth()) {
+        val lineAlpha by animateFloatAsState(if (divided) 1f else 0f, label = "saveBarLine")
+        HorizontalDivider(Modifier.alpha(lineAlpha))
+        problems()
+        Button(
+            onClick = save,
+            // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
+            enabled = enabled,
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentWidth()
+                .contentWidth()
+                .padding(horizontal = dims.spacing.l, vertical = dims.spacing.m)
+        ) {
+            SaveLabel(stringResource(R.string.feature_transactions_ui_save), saved)
+        }
+    }
+}
+
+/** At the end of the form: why nothing can be saved here, or Delete for a saved transaction. */
+@Composable
+internal fun EndActions(
+    uiState: TransactionEditorUiState,
     onDelete: () -> Unit
 ) {
     if (uiState.workspaceReadOnly) return ReadOnlyNotice()
-    // Last when adding, right above Delete when editing.
-    Button(
-        onClick = save,
-        // Always tappable: a tap with something missing shows what (a disabled button gave no reason).
-        enabled = !uiState.isLoading,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text(stringResource(R.string.feature_transactions_ui_save))
-    }
-
     if (!uiState.isNew && !uiState.isReadOnly) {
+        Spacer(Modifier.height(MaterialTheme.dims.spacing.m))
         OutlinedButton(
             onClick = onDelete,
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
@@ -778,5 +867,4 @@ private val TopFormErrors = setOf(
     TransactionFormError.ACCOUNT_REQUIRED,
     TransactionFormError.TO_ACCOUNT_INVALID,
     TransactionFormError.INVALID_AMOUNT_RECEIVED,
-    TransactionFormError.INVALID_CONVERSION,
 )

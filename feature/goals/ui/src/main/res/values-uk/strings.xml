@@ -73,8 +73,8 @@
     <string name="feature_goals_ui_asset_hint">Securo відстежує його вартість.</string>
     <string name="feature_goals_ui_asset">Актив</string>
     <string name="feature_goals_ui_wallet">Портфель</string>
-    <string name="feature_goals_ui_no_assets">Спочатку додайте актив у Керування › Активи.</string>
-    <string name="feature_goals_ui_no_wallets">Спочатку додайте портфель у Керування › Активи.</string>
+    <string name="feature_goals_ui_no_assets">Спочатку додайте актив у Капітал › Активи.</string>
+    <string name="feature_goals_ui_no_wallets">Спочатку додайте портфель у Капітал › Активи.</string>
     <string name="feature_goals_ui_icon">Значок</string>
     <string name="feature_goals_ui_color">Колір</string>
     <string name="feature_goals_ui_icon_target">Мішень</string>
@@ -102,4 +102,7 @@
     <string name="feature_goals_ui_chart_current">Поточна сума</string>
     <string name="feature_goals_ui_chart_note_missing">За цей період немає придатної історії.</string>
     <string name="feature_goals_ui_chart_note_currency">Історія недоступна у валюті цієї цілі. Прогноз ґрунтується на поточній сумі цілі; курс обміну не припускається.</string>
+    <string name="feature_goals_ui_moved_to">Переміщено до розділу «%1$s»</string>
+    <string name="feature_goals_ui_undo">Скасувати</string>
+    <string name="feature_goals_ui_to_go">залишилося %1$s</string>
 </resources>

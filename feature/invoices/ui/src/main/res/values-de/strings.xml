@@ -537,4 +537,5 @@
         <item quantity="one">%d überfällig</item>
         <item quantity="other">%d überfällig</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">Weitere Optionen</string>
 </resources>

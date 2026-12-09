@@ -17,8 +17,15 @@ import com.usesecuro.feature.accounts.ui.editor.AccountForm
 import com.usesecuro.feature.accounts.ui.editor.AccountFormError
 import com.usesecuro.core.common.money.parseAmount
 import com.usesecuro.feature.accounts.ui.list.AccountSection
+import com.usesecuro.feature.accounts.ui.list.ConnectionHealth
 import com.usesecuro.feature.accounts.ui.list.AccountsViewModel
 import com.usesecuro.feature.auth.testing.FakeAuthRepository
+import com.usesecuro.feature.connections.repositoryapi.BankProvider
+import com.usesecuro.feature.connections.repositoryapi.ConnectionStatus
+import com.usesecuro.feature.connections.repositoryapi.ConnectFlow
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsError
+import com.usesecuro.feature.connections.repositoryapi.ConnectionsResult
+import com.usesecuro.feature.connections.testing.FakeConnectionsRepository
 import com.usesecuro.feature.dashboard.testing.FakeDashboardRepository
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
@@ -34,6 +41,7 @@ class AccountsUiTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
+    private val connections = FakeConnectionsRepository()
     private val repository = FakeAccountsRepository()
 
     // --- List ---
@@ -48,7 +56,8 @@ class AccountsUiTest {
         val viewModel = AccountsViewModel(
             repository,
             FakeNetworkMonitor(),
-            FakeDashboardRepository()
+            FakeDashboardRepository(),
+            connections,
         ) { LocalDate(2026, 9, 1) }
 
         viewModel.uiState.test {
@@ -58,6 +67,60 @@ class AccountsUiTest {
                 (state.sections[0] as AccountSection.Manual).rows.map { it.account.id })
             assertEquals("Nubank", (state.sections[1] as AccountSection.Institution).name)
             assertEquals(listOf("3"), state.closed.map { it.account.id })
+        }
+    }
+
+    @Test
+    fun bankSectionsShowTheirConnectionsHealth() = runTest {
+        repository.accounts.value = listOf(
+            account(id = "1", name = "Conta", isBankConnected = true, institutionName = "Inter", connectionId = "c1"),
+            account(id = "2", name = "Card", isBankConnected = true, institutionName = "Nubank", connectionId = "c2"),
+            account(id = "3", name = "Savings", isBankConnected = true, institutionName = "Nubank", connectionId = "c3"),
+        )
+        connections.connectionsResult = ConnectionsResult.Success(
+            listOf(
+                FakeConnectionsRepository.connection("c1", status = ConnectionStatus.EXPIRED),
+                FakeConnectionsRepository.connection("c2").copy(lastSyncAt = 2_000L),
+                FakeConnectionsRepository.connection("c3").copy(lastSyncAt = 1_000L),
+            ),
+        )
+        val viewModel = AccountsViewModel(repository, FakeNetworkMonitor(), FakeDashboardRepository(), connections) { LocalDate(2026, 9, 1) }
+
+        viewModel.uiState.test {
+            val sections = expectMostRecentItem().sections.filterIsInstance<AccountSection.Institution>().associateBy { it.name }
+            // A broken connection asks to reconnect; healthy ones show the oldest sync, the section's freshness.
+            assertEquals(ConnectionHealth.NeedsReconnect, sections.getValue("Inter").health)
+            assertEquals(ConnectionHealth.Synced(1_000L), sections.getValue("Nubank").health)
+        }
+    }
+
+    @Test
+    fun aFailedConnectionsReadShowsNoHealth() = runTest {
+        repository.accounts.value = listOf(account(id = "1", isBankConnected = true, institutionName = "Inter", connectionId = "c1"))
+        connections.connectionsResult = ConnectionsResult.Failure(ConnectionsError.OFFLINE)
+        val viewModel = AccountsViewModel(repository, FakeNetworkMonitor(), FakeDashboardRepository(), connections) { LocalDate(2026, 9, 1) }
+
+        viewModel.uiState.test {
+            assertNull((expectMostRecentItem().sections.single() as AccountSection.Institution).health)
+        }
+    }
+
+    @Test
+    fun pullToRefreshRereadsTheConnections() = runTest {
+        repository.accounts.value = listOf(account(id = "1", isBankConnected = true, institutionName = "Inter", connectionId = "c1"))
+        connections.connectionsResult = ConnectionsResult.Success(listOf(FakeConnectionsRepository.connection("c1")))
+        val viewModel = AccountsViewModel(repository, FakeNetworkMonitor(), FakeDashboardRepository(), connections) { LocalDate(2026, 9, 1) }
+
+        viewModel.uiState.test {
+            expectMostRecentItem()
+            connections.connectionsResult = ConnectionsResult.Success(
+                listOf(FakeConnectionsRepository.connection("c1", status = ConnectionStatus.ERROR)),
+            )
+            viewModel.refresh(showProgress = true)
+            assertEquals(
+                ConnectionHealth.NeedsReconnect,
+                (expectMostRecentItem().sections.single() as AccountSection.Institution).health,
+            )
         }
     }
 
@@ -80,7 +143,8 @@ class AccountsUiTest {
         val viewModel = AccountsViewModel(
             repository,
             FakeNetworkMonitor(),
-            FakeDashboardRepository()
+            FakeDashboardRepository(),
+            connections,
         ) { LocalDate(2026, 9, 1) }.apply {
             today = { java.time.LocalDate.of(2026, 9, 26) }
         }
@@ -100,13 +164,36 @@ class AccountsUiTest {
         val viewModel = AccountsViewModel(
             repository,
             FakeNetworkMonitor(),
-            FakeDashboardRepository()
+            FakeDashboardRepository(),
+            connections,
         ) { LocalDate(2026, 9, 1) }
 
         viewModel.uiState.test {
             val state = expectMostRecentItem()
             assertEquals(AccountsError.OFFLINE, state.refreshError)
             assertEquals(1, state.sections.single().rows.size)
+        }
+    }
+
+    @Test
+    fun connectABankIsOfferedOnlyWhenTheServerHasAProviderReady() = runTest {
+        val unconfigured = BankProvider("pluggy", "Pluggy", ConnectFlow.WIDGET, configured = false, supportsAssetSync = false)
+        // The fake's default providers are set up; then none is, then the server can't be reached.
+        listOf(
+            null to true,
+            ConnectionsResult.Success(listOf(unconfigured)) to false,
+            ConnectionsResult.Failure(ConnectionsError.OFFLINE) to false,
+        ).forEach { (providers, expected) ->
+            providers?.let { connections.providersResult = it }
+            val viewModel = AccountsViewModel(
+                repository,
+                FakeNetworkMonitor(),
+                FakeDashboardRepository(),
+                connections,
+            ) { LocalDate(2026, 9, 1) }
+            viewModel.uiState.test {
+                assertEquals(expected, expectMostRecentItem().canConnectBank)
+            }
         }
     }
 

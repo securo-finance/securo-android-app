@@ -246,4 +246,22 @@
     <string name="feature_settings_ui_access_log_email_pending">ожидает подтверждения владельца аккаунта</string>
     <string name="feature_settings_ui_access_log_other_changes">Также изменено: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Ваш сервер пока не ведёт журнал доступа. Нужна версия Securo 0.23 или новее.</string>
+    <string name="feature_settings_ui_section_organize">Организация</string>
+    <string name="feature_settings_ui_organize_categories">Категории</string>
+    <string name="feature_settings_ui_organize_categories_body">Названия, цвета и группы ваших расходов</string>
+    <string name="feature_settings_ui_organize_payees">Получатели</string>
+    <string name="feature_settings_ui_organize_payees_body">Люди и компании, которым вы платите</string>
+    <string name="feature_settings_ui_organize_rules">Правила</string>
+    <string name="feature_settings_ui_organize_rules_body">Автоматические категории и описания</string>
+    <string name="feature_settings_ui_organize_import">Импорт</string>
+    <string name="feature_settings_ui_organize_import_body">Банковские выписки: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Подключения банков</string>
+    <string name="feature_settings_ui_organize_connections_body">Банки, синхронизирующие счета и операции</string>
+    <string name="feature_settings_ui_page_account_body">Пространство, валюта, сервер, выход</string>
+    <string name="feature_settings_ui_page_organize_body">Категории, получатели, правила, импорт</string>
+    <string name="feature_settings_ui_page_appearance_body">Тема, цвета, цвет пространства</string>
+    <string name="feature_settings_ui_page_privacy_body">Скрытие сумм, скриншоты, логотипы</string>
+    <string name="feature_settings_ui_page_security_body">Отпечаток, пароль, двухэтапная проверка</string>
+    <string name="feature_settings_ui_page_transactions_body">Налоги и комиссии, вложения</string>
+    <string name="feature_settings_ui_page_data_body">Офлайн-копия, резервные копии, экспорт</string>
 </resources>

@@ -50,6 +50,9 @@
     <string name="feature_recurring_ui_price_history">价格变动历史</string>
     <string name="feature_recurring_ui_price_history_not_enough">扣款记录还不够，无法比较价格。</string>
     <string name="feature_recurring_ui_price_history_none">价格没有变动。</string>
+    <string name="feature_recurring_ui_price_changes_title">近期价格变动（最近 30 天）</string>
+    <string name="feature_recurring_ui_price_increased">价格上涨</string>
+    <string name="feature_recurring_ui_price_decreased">价格下降</string>
     <string name="feature_recurring_ui_next">下次：%1$s</string>
     <string name="feature_recurring_ui_next_after_sync">更改同步后将更新下次日期。</string>
     <string name="feature_recurring_ui_edit_note">更改仅对之后的交易生效；已创建的交易保持不变。</string>

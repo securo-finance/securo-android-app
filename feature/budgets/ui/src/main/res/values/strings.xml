@@ -41,6 +41,8 @@
     <string name="feature_budgets_ui_over">%1$s over</string>
     <string name="feature_budgets_ui_used">%1$s used</string>
     <string name="feature_budgets_ui_includes_projected">Includes pending and projected spending</string>
+    <string name="feature_budgets_ui_per_day">Keep to %1$s a day to stay within budget</string>
+    <string name="feature_budgets_ui_pace_mark">The mark is where an even pace would be today</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d over budget</item>
         <item quantity="other">%d over budget</item>
@@ -108,4 +110,7 @@
     <string name="feature_budgets_ui_copy_from">Copy from a previous month</string>
     <string name="feature_budgets_ui_copy_from_title">Copy from %1$s</string>
     <string name="feature_budgets_ui_copy_none">No budgets to copy from that month</string>
+    <string name="feature_budgets_ui_context_past">Spent that month: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Spent that month: %1$s · Month before: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Plan next month</string>
 </resources>

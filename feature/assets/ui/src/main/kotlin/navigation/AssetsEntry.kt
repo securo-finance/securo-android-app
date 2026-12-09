@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui.navigation
 
+import com.usesecuro.core.ui.transition.ContainerTransform
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.feature.assets.navigation.AssetDetailKey
@@ -30,7 +31,11 @@ internal fun EntryProviderScope<NavKey>.assetsEntry(
     entry<AssetsKey> {
         AssetsRoute(onNavigate = navigate, onBack = back)
     }
-    entry<AssetDetailKey> { key ->
+    // An asset's detail grows out of its row or tile in Wealth, so the eye keeps the holding it
+    // tapped; opened from anywhere else, it slides in as usual.
+    entry<AssetDetailKey>(
+        metadata = { key -> ContainerTransform.target(ContainerTransform.asset(key.assetId)) },
+    ) { key ->
         AssetDetailRoute(
             assetId = key.assetId,
             onEdit = { navigate(AssetEditorKey(key.assetId)) },
@@ -48,7 +53,11 @@ internal fun EntryProviderScope<NavKey>.assetsEntry(
     entry<AddTradeKey> {
         AddTradeRoute(onDone = back, onBack = back)
     }
-    entry<TradeEditorKey> { key ->
+    // An existing trade's editor grows out of its row (the asset's detail or Wealth's Transactions);
+    // a new trade has no row to grow from and slides in.
+    entry<TradeEditorKey>(
+        metadata = { key -> key.tradeId?.let { ContainerTransform.target(ContainerTransform.trade(it)) } ?: emptyMap() },
+    ) { key ->
         TradeEditorRoute(assetId = key.assetId, tradeId = key.tradeId, onDone = back, onBack = back)
     }
     entry<AssetEditorKey> { key ->

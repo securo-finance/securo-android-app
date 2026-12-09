@@ -16,6 +16,9 @@ object HttpStatus {
     const val UNPROCESSABLE_ENTITY = 422
     const val TOO_MANY_REQUESTS = 429
 
+    /** A service the server calls (an AI provider) failed; the `detail` says which way. */
+    const val BAD_GATEWAY = 502
+
     /** The server can't answer now: busy ([isServerBusy]), or a feature not configured on it. */
     const val SERVICE_UNAVAILABLE = 503
 }

@@ -70,7 +70,7 @@ private val PreviewCategories = listOf(
         name = "Dining out",
         color = "#F43F5E",
         groupName = "Leisure",
-        icon = "utensils"
+        icon = "utensils-crossed"
     ),
 )
 

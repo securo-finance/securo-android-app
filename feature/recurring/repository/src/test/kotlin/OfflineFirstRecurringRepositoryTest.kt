@@ -311,6 +311,18 @@ class OfflineFirstRecurringRepositoryTest {
     }
 
     @Test
+    fun recentPriceChangesAreReadFromSecuro() = runTest {
+        val recent = (repository.recentPriceChanges() as RecurringResult.Success).value
+
+        assertTrue("GET /api/recurring-transactions/price-changes/recent?limit=50" in securo.requests)
+        val item = recent.single()
+        assertEquals("r2", item.recurringId)
+        assertEquals(BigDecimal("99.90"), item.change.previous.amount)
+        assertEquals(CurrencyCode("BRL"), item.change.current.currency)
+        assertEquals(0, BigDecimal("0.2002").compareTo(item.change.fraction))
+    }
+
+    @Test
     fun refreshDownloadsThisMonthsSummary() = runTest {
         securo.rows += securo.row("r1", "Rent", next = "2026-10-05")
 
@@ -451,6 +463,13 @@ class OfflineFirstRecurringRepositoryTest {
             val body = request.body?.utf8()?.takeIf { it.isNotBlank() }
                 ?.let { Json.parseToJsonElement(it).jsonObject }
             return when {
+                request.method == "GET" && path.endsWith("/price-changes/recent") -> MockResponse(
+                    body = """[{"recurring_id":"r2","previous_transaction_id":"t1","current_transaction_id":"t2",
+                        "previous_date":"2026-09-12","current_date":"2026-10-12","previous_amount":"99.90","current_amount":"119.90",
+                        "currency":"BRL","direction":"increase","absolute_delta":"20.00","percent_delta":"20.02",
+                        "gap_days":0,"baseline_occurrence_count":3}]""",
+                )
+
                 request.method == "GET" && path.endsWith("/price-changes") -> MockResponse(
                     body = """{"recurring_id":"r1","eligible_occurrence_count":3,"eligibility":"changes_detected","changes":[
                         {"previous_date":"2026-08-05","current_date":"2026-09-05","previous_amount":"10.00","current_amount":"12.00",

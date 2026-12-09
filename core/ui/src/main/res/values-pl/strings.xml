@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Anuluj</string>
     <string name="core_ui_edit">Edytuj</string>
     <string name="core_ui_save">Zapisz</string>
+    <string name="core_ui_saved">Zapisano</string>
     <string name="core_ui_clear">Wyczyść</string>
     <string name="core_ui_back">Wstecz</string>
     <string name="core_ui_search">Szukaj</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">Fioletowy</string>
     <string name="core_ui_color_name_pink">Różowy</string>
     <string name="core_ui_color_name_gray">Szary</string>
+    <string name="core_ui_color_name_amber">Bursztynowy</string>
+    <string name="core_ui_color_name_lime">Limonkowy</string>
+    <string name="core_ui_color_name_emerald">Szmaragdowy</string>
+    <string name="core_ui_color_name_cyan">Cyjan</string>
+    <string name="core_ui_color_name_light_blue">Błękitny</string>
+    <string name="core_ui_color_name_indigo">Indygo</string>
+    <string name="core_ui_color_name_violet">Fiołkowy</string>
     <string name="core_ui_color_swatch">%1$s, %2$d z %3$d</string>
     <string name="core_ui_permission_allow">Zezwól</string>
     <string name="core_ui_permission_not_now">Nie teraz</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Wyczyść zaznaczenie</string>
     <string name="core_ui_retry">Spróbuj ponownie</string>
     <string name="core_ui_read_only_workspace">Możesz przeglądać ten obszar roboczy, ale nie możesz go zmieniać. Poproś właściciela o uprawnienia do edycji.</string>
+    <string name="core_ui_account_closing">Twoje konto zostanie zamknięte %1$s. Do tego czasu możesz wszystko przeglądać i eksportować, ale nic nie można zmienić.</string>
     <string name="core_ui_file_unreadable">Nie udało się odczytać pliku</string>
     <string name="core_ui_file_empty">Plik jest pusty</string>
     <string name="core_ui_file_too_large">Plik jest za duży</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Podróże</string>
     <string name="core_ui_notifications">Powiadomienia</string>
+    <string name="core_ui_hide_amounts">Ukryj kwoty</string>
+    <string name="core_ui_show_amounts">Pokaż kwoty</string>
     <string name="core_ui_notifications_unread">Powiadomienia, nieprzeczytane: %1$d</string>
+    <string name="core_ui_arrow_to">na</string>
+    <string name="core_ui_close">Zamknij</string>
+    <string name="core_ui_show_months">Pokaż miesiące</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, odpowiada teraz</string>
+    <string name="core_ui_agent_unread">Agent, nowe odpowiedzi: %1$d</string>
 </resources>

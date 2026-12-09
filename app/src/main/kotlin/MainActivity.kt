@@ -9,6 +9,7 @@ import android.app.UiModeManager
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -39,11 +41,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.connectivity.NetworkMonitor
+import com.usesecuro.core.notifications.EXTRA_OPEN_SECTION
 import com.usesecuro.core.notifications.NotificationTokens
+import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.ui.money.LocalHideAmounts
+import com.usesecuro.core.ui.money.LocalHideAmountsToggle
 import com.usesecuro.feature.auth.navigation.AuthKey
 import com.usesecuro.feature.auth.ui.expired.SessionExpiredRoute
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
@@ -84,8 +89,20 @@ class MainActivity : FragmentActivity() {
         )
     }
 
+    @Inject
+    lateinit var launcherShortcuts: LauncherShortcuts
+
+    /** The splash stays until the first screen is ready (see [SplashHold]). */
+    private val splashHold = SplashHold(SPLASH_MAX_HOLD, SystemClock::uptimeMillis)
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        takeRequest(intent)
+    }
+
+    /** A section request, and, when it came from a launcher shortcut, its use for the launcher's ranking. */
+    private fun takeRequest(intent: Intent?) {
+        LauncherShortcut.forRequest(intent?.getStringExtra(EXTRA_OPEN_SECTION))?.let(launcherShortcuts::reportUsed)
         sectionRequests.take(intent)
     }
 
@@ -101,16 +118,28 @@ class MainActivity : FragmentActivity() {
         // Spec section 8, PLATFORM-3: no screenshots, screen recordings or Recents previews,
         // from the first frame, unless the user allows them in Settings.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        // Recents keeps a picture of the last screen, which anyone holding the phone sees with one
+        // swipe. Allowing screenshots (to share one on purpose) shouldn't also leave balances
+        // there, so from Android 13 the Recents preview stays blank either way (MASTG-BEST-0015).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
         // Tapjacking: a touch that reaches the app through another app's window drawn on top is
         // ignored, so an overlay can't trick a tap on Delete or Sign out.
         window.decorView.filterTouchesWhenObscured = true
         enableEdgeToEdge()
         // Only a fresh start: after a rotation the request was already handled.
-        if (savedInstanceState == null) sectionRequests.take(intent)
+        if (savedInstanceState == null) takeRequest(intent)
+        // Only a cold start shows the splash; after a rotation the screen is already there.
+        if (savedInstanceState == null) splashHold.attach(findViewById(android.R.id.content)) else splashHold.release()
+        // Android 12+: the splash leaves with its own short move instead of the system's (see SplashExit).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener(SplashExit::play)
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
             val prefs = preferences ?: UserPreferences()
+            // The first frame already knows the theme and whether amounts are hidden.
+            var rootReady by remember { mutableStateOf(false) }
+            val firstScreenReady = rootReady && preferences != null
+            SideEffect { if (firstScreenReady) splashHold.release() }
 
             // The splash screen is drawn before the app runs, from the system's light/dark mode.
             // Android 12+ can remember the app's own choice and use it for the splash next time.
@@ -142,6 +171,7 @@ class MainActivity : FragmentActivity() {
                 CappedFontScale {
                     CompositionLocalProvider(
                         LocalHideAmounts provides prefs.hideAmounts,
+                        LocalHideAmountsToggle provides viewModel::setHideAmounts,
                         LocalShowTickerLogos provides prefs.showTickerLogos,
                         // A screen says it can't reach the server once per outage; the banner says the rest.
                         LocalOfflineNotice provides OfflineNotice(ServerReachability::claimNotice),
@@ -150,7 +180,9 @@ class MainActivity : FragmentActivity() {
                             uiState,
                             networkMonitor,
                             entryInstallers,
-                            sectionRequests
+                            sectionRequests,
+                            launcherShortcuts::publish,
+                            onReady = { rootReady = true },
                         )
                     }
                 }
@@ -165,8 +197,14 @@ private fun SecuroRoot(
     networkMonitor: NetworkMonitor,
     entryInstallers: Set<EntryProviderInstaller>,
     sectionRequests: SectionRequests,
+    publishShortcuts: suspend (WorkspaceAccess?) -> Unit,
+    onReady: () -> Unit,
     profile: ProfileViewModel = hiltViewModel(),
 ) {
+    // The launcher's shortcuts follow the active workspace's role; signed out, there are none.
+    val access by profile.workspaceAccess.collectAsStateWithLifecycle()
+    val shortcutAccess = access.takeIf { uiState is MainActivityUiState.Main }
+    LaunchedEffect(shortcutAccess) { publishShortcuts(shortcutAccess) }
     when (uiState) {
         MainActivityUiState.Loading -> Box(
             Modifier
@@ -174,8 +212,16 @@ private fun SecuroRoot(
                 .background(MaterialTheme.colorScheme.background),
         )
 
-        MainActivityUiState.Onboarding -> Flow(OnboardingKey, networkMonitor, entryInstallers)
-        MainActivityUiState.SignIn -> Flow(AuthKey, networkMonitor, entryInstallers)
+        MainActivityUiState.Onboarding -> {
+            SideEffect(onReady)
+            Flow(OnboardingKey, networkMonitor, entryInstallers)
+        }
+
+        MainActivityUiState.SignIn -> {
+            SideEffect(onReady)
+            Flow(AuthKey, networkMonitor, entryInstallers)
+        }
+
         is MainActivityUiState.Main -> {
             val accent by profile.accent.collectAsStateWithLifecycle()
             // The first screen already wears the workspace's color: right after sign-in this waits
@@ -189,6 +235,7 @@ private fun SecuroRoot(
             AccentTheme(accent = parseHexColor(accent?.color)) {
                 Box(Modifier.fillMaxSize()) {
                     // The app stays underneath an expired session, so renewing it carries on where it was.
+                    if (ready) SideEffect(onReady)
                     if (!ready) {
                         Box(
                             Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
@@ -236,3 +283,6 @@ private val ThemeMode.nightMode: Int
 
 /** The longest the first main screen waits for the workspace's color after sign-in. */
 private val ACCENT_WAIT = 3.seconds
+
+/** The longest the splash waits for the first screen; past it the app shows its own loading state. */
+private val SPLASH_MAX_HOLD = 4.seconds

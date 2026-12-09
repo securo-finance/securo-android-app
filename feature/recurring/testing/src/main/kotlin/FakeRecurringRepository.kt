@@ -2,6 +2,7 @@ package com.usesecuro.feature.recurring.testing
 
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistoryStatus
 import com.usesecuro.feature.recurring.repositoryapi.PriceHistory
+import com.usesecuro.feature.recurring.repositoryapi.RecentPriceChange
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SyncState
@@ -77,6 +78,11 @@ class FakeRecurringRepository : RecurringRepository {
 
     override suspend fun priceHistory(id: String): RecurringResult<PriceHistory> =
         priceHistoryResult
+
+    var recentPriceChangesResult: RecurringResult<List<RecentPriceChange>> = RecurringResult.Success(emptyList())
+
+    override suspend fun recentPriceChanges(): RecurringResult<List<RecentPriceChange>> =
+        recentPriceChangesResult
 
     companion object {
         fun rule(

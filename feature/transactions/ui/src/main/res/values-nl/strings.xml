@@ -33,6 +33,9 @@
     <string name="feature_transactions_ui_discard">Verwerpen</string>
     <string name="feature_transactions_ui_empty_title">Geen transacties deze maand</string>
     <string name="feature_transactions_ui_empty_body">Voeg er een toe met de knop hieronder, of trek omlaag om te vernieuwen.</string>
+    <string name="feature_transactions_ui_empty_body_import">Haal de hele maand in één keer binnen met een bankafschrift, of voeg transacties een voor een toe.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Transacties die deze maand worden vastgelegd, verschijnen hier.</string>
+    <string name="feature_transactions_ui_empty_import">Afschrift importeren</string>
     <string name="feature_transactions_ui_no_match_title">Geen transacties gevonden</string>
     <string name="feature_transactions_ui_no_match_body">Probeer een andere zoekopdracht of wis de filters.</string>
     <string name="feature_transactions_ui_not_cached_title">Deze maand staat nog niet op dit apparaat</string>
@@ -88,9 +91,6 @@
     <string name="feature_transactions_ui_exclude">Uitsluiten van rapporten</string>
     <string name="feature_transactions_ui_exclude_body">Telt mee in saldi, maar niet in rapporten over inkomsten en uitgaven.</string>
     <string name="feature_transactions_ui_delete">Verwijderen</string>
-    <string name="feature_transactions_ui_delete_title">Transactie verwijderen?</string>
-    <string name="feature_transactions_ui_delete_body">Deze transactie en de bijlagen worden verwijderd.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Beide kanten van deze overboeking worden verwijderd.</string>
     <string name="feature_transactions_ui_notice_shared">Gedeeld door een ander groepslid: je kunt hem alleen bekijken.</string>
     <string name="feature_transactions_ui_notice_synced">Transactie uit banksynchronisatie: alleen categorie, notities en markeringen kunnen worden gewijzigd.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Transactie uit banksynchronisatie: bedrag, datum en rekening komen van je bank. Je kunt hem hernoemen; de tekst van de bank blijft bewaard.</string>
@@ -198,7 +198,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s is niet bijgevoegd: Securo heeft het niet geaccepteerd.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s is niet bijgevoegd: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s is niet bijgevoegd: de kopie op dit apparaat kon niet meer worden gelezen.</string>
-    <string name="feature_transactions_ui_attachments_loading">Bijlagen laden…</string>
     <string name="feature_transactions_ui_attachments_load_failed">De bijlagen konden niet worden geladen.</string>
     <string name="feature_transactions_ui_attachments_retry">Opnieuw proberen</string>
     <string name="feature_transactions_ui_attachments_add_first">Tik om bestanden toe te voegen</string>
@@ -292,7 +291,7 @@
         <item quantity="other">%1$d transacties splitsen</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Elke transactie wordt met deze leden gedeeld. Voor exacte bedragen splits je ze een voor een in hun formulier.</string>
-    <string name="feature_transactions_ui_bulk_group_none">Je hebt nog geen groep om mee te splitsen. Maak er een in Beheer › Groepen.</string>
+    <string name="feature_transactions_ui_bulk_group_none">Je hebt nog geen groep om mee te splitsen. Maak er een in Vermogen › Groepen.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Overboekingen, kosten, reeksen termijnen en al gesplitste transacties blijven zoals ze zijn.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d transactie gesplitst met de groep</item>
@@ -360,7 +359,9 @@
     <string name="feature_transactions_ui_paid">Betaald</string>
     <string name="feature_transactions_ui_paid_body">Het geld is overgemaakt. Zet uit voor een rekening die je nog niet hebt betaald.</string>
     <string name="feature_transactions_ui_badge_unpaid">Onbetaald</string>
-    <string name="feature_transactions_ui_extra_options">Extra opties</string>
+    <string name="feature_transactions_ui_more_details">Meer details</string>
+    <string name="feature_transactions_ui_save_check">Controleer: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Valuta, kosten, notities en meer</string>
     <string name="feature_transactions_ui_badge_new">Nieuw</string>
     <string name="feature_transactions_ui_filter_unreviewed">Niet nagekeken</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Alles als nagekeken markeren</string>
@@ -375,6 +376,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Voer in hoeveel elke persoon betaalde, binnen het ontvangen bedrag.</string>
     <string name="feature_transactions_ui_receipt_read">Bon lezen</string>
     <string name="feature_transactions_ui_receipt_reading">Bon wordt gelezen…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Nog bezig met lezen. Dit kan een minuut duren.</string>
     <string name="feature_transactions_ui_receipt_title">Bon</string>
     <string name="feature_transactions_ui_receipt_matches">Overeenkomsten</string>
     <string name="feature_transactions_ui_receipt_attach">Koppelen</string>
@@ -446,4 +448,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Heeft terugbetalingen</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Is een terugbetaling</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Niet gekoppeld</string>
+    <string name="feature_transactions_ui_caught_up_title">Alles in orde!</string>
+    <string name="feature_transactions_ui_caught_up_body">Niets om te controleren</string>
+    <string name="feature_transactions_ui_show_all">Alles tonen</string>
+    <string name="feature_transactions_ui_deleted_undo">Transactie verwijderd</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Overboeking verwijderd</string>
+    <string name="feature_transactions_ui_undo">Ongedaan maken</string>
+    <string name="feature_transactions_ui_mark_reviewed">Markeren als nagekeken</string>
+    <string name="feature_transactions_ui_date_today">Vandaag</string>
+    <string name="feature_transactions_ui_date_yesterday">Gisteren</string>
+    <string name="feature_transactions_ui_bulk_total">Totaal</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Ontkoppeld van %1$s</string>
+    <string name="feature_transactions_ui_set_category">Categorie instellen</string>
 </resources>

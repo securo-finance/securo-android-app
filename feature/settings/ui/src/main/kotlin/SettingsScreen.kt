@@ -6,6 +6,7 @@ import com.usesecuro.core.designsystem.theme.contentSidePadding
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.usesecuro.core.ui.topbar.rememberCollapsingTopAppBarBehavior
 import com.usesecuro.core.ui.topbar.SecuroMediumTopAppBar
+import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.material3.MaterialTheme
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.model.ATTACHMENT_SIZE_CHOICES_MB
@@ -14,7 +15,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -22,9 +22,10 @@ import androidx.compose.material.icons.rounded.BrightnessMedium
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
+import com.usesecuro.core.ui.progress.WorkingBar
+import androidx.compose.ui.Alignment
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,11 +49,11 @@ import com.usesecuro.core.security.biometric.IdentityCheckResult
 import com.usesecuro.core.security.biometric.authenticate
 import com.usesecuro.core.security.biometric.confirmIdentity
 import com.usesecuro.core.ui.currency.CurrencyListScreen
-import com.usesecuro.core.ui.currency.display
 import java.time.LocalDate
 import com.usesecuro.feature.workspaces.repositoryapi.Workspace
-import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceKind
 import kotlinx.coroutines.launch
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 
 @Composable
 internal fun SettingsRoute(
@@ -65,6 +66,9 @@ internal fun SettingsRoute(
     onOpenBackups: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
+    onOpen: (NavKey) -> Unit = {},
+    page: SettingsPage? = null,
+    onOpenPage: (SettingsPage) -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     workspaceViewModel: CurrentWorkspaceViewModel = hiltViewModel(),
 ) {
@@ -88,6 +92,9 @@ internal fun SettingsRoute(
         onOpenBackups,
         onOpenNotifications,
         onOpenAccountSecurity,
+        onOpen,
+        page,
+        onOpenPage,
     )
 }
 
@@ -109,8 +116,14 @@ internal fun SettingsScreen(
     onOpenBackups: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onOpenAccountSecurity: () -> Unit = {},
+    /** Opens a screen of the Organize section (categories, rules, ...). */
+    onOpen: (NavKey) -> Unit = {},
+    /** The group shown, or `null` for the first screen: the list of groups. */
+    page: SettingsPage? = null,
+    onOpenPage: (SettingsPage) -> Unit = {},
 ) {
     val dims = MaterialTheme.dims
+    val access = LocalWorkspaceAccess.current
     val activity = LocalActivity.current as? FragmentActivity
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -204,7 +217,9 @@ internal fun SettingsScreen(
     Scaffold(
         modifier = modifier.nestedScroll(topBarBehavior.nestedScrollConnection),
         topBar = {
-            if (onBack != null) {
+            if (page != null) {
+                SecuroTopAppBar(title = stringResource(page.title), onBack = onBack)
+            } else if (onBack != null) {
                 SecuroMediumTopAppBar(
                     title = { ProfileTitle(uiState.user) },
                     subtitle = {
@@ -216,7 +231,7 @@ internal fun SettingsScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         // Centered, at most the content width, on tablets; the whole width still scrolls.
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
@@ -225,132 +240,69 @@ internal fun SettingsScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = side, end = side, bottom = dims.spacing.xxl),
             ) {
-                if (uiState.isWorking) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-
-                if (uiState.serverUsesUserCa) item { UserCaWarning() }
-                if (uiState.deviceHasNoLock) item { DeviceLockWarning() }
-                item { SectionTitle(R.string.feature_settings_ui_section_account) }
-                item { WorkspaceRow(workspace, onClick = onOpenWorkspaces) }
-                if (uiState.notificationsAvailable) item { NotificationsRow(onClick = onOpenNotifications) }
-                item {
-                    val code = uiState.user?.primaryCurrency
-                    val currency = uiState.currencies.firstOrNull { it.code == code }
-                    ActionRow(
-                        R.string.feature_settings_ui_primary_currency,
-                        subtitle = when {
-                            currency != null -> listOf(
-                                currency.flag,
-                                currency.display()
-                            ).filter { it.isNotEmpty() }.joinToString(" ")
-
-                            code != null -> code
-                            else -> stringResource(R.string.feature_settings_ui_primary_currency_offline)
-                        },
-                        // It needs the server: the current value and the list come from it.
-                        enabled = code != null && uiState.currencies.isNotEmpty() && !uiState.isWorking,
-                    ) { dialog = Dialog.CURRENCY }
-                }
-                item {
-                    ActionRow(R.string.feature_settings_ui_change_server) {
-                        dialog = Dialog.CHANGE_SERVER
-                    }
-                }
-                item {
-                    ActionRow(R.string.feature_settings_ui_sign_out) {
-                        dialog = Dialog.SIGN_OUT
-                    }
-                }
-                // Play's account deletion requirement: Securo only lets its administrator delete accounts.
-                item {
-                    ActionRow(
-                        R.string.feature_settings_ui_delete_account,
-                        subtitle = stringResource(R.string.feature_settings_ui_delete_account_subtitle),
-                        destructive = true,
-                    ) { dialog = Dialog.DELETE_ACCOUNT }
-                }
-
-                appearanceSection(
-                    uiState.preferences,
-                    onAction,
-                    onOpenTheme = { dialog = Dialog.THEME })
-
-                privacySection(
-                    preferences = uiState.preferences,
-                    onAction = onAction,
-                    // Turning protection off needs the phone's lock (or fingerprint); back on doesn't.
-                    onAllowScreenshots = {
-                        afterIdentityCheck {
-                            onAction(
-                                SettingsAction.SetAllowScreenshots(
-                                    true
-                                )
-                            )
+                val rowActions = SettingsRowActions(
+                    onOpenWorkspaces = onOpenWorkspaces,
+                    onOpenNotifications = onOpenNotifications,
+                    onPickCurrency = { dialog = Dialog.CURRENCY },
+                    onChangeServer = { dialog = Dialog.CHANGE_SERVER },
+                    onSignOut = { dialog = Dialog.SIGN_OUT },
+                    onDeleteAccount = { dialog = Dialog.DELETE_ACCOUNT },
+                    onOpenBackups = { afterIdentityCheck(onOpenBackups) },
+                    onExport = { afterIdentityCheck { dialog = Dialog.EXPORT } },
+                    onAccountantExport = { afterIdentityCheck { accountantSheet = true } },
+                    onClearCache = { dialog = Dialog.CLEAR_CACHE },
+                    onKeepData = { onAction(SettingsAction.SetCacheRetention(it)) },
+                )
+                when (page) {
+                    null -> {
+                        if (uiState.serverUsesUserCa) item { UserCaWarning() }
+                        if (uiState.deviceHasNoLock) item { DeviceLockWarning() }
+                        settingsPages(showsOrganize = OrganizeItems.any { access.shows(it.module) }, onOpenPage = onOpenPage)
+                        item { SectionTitle(R.string.feature_settings_ui_section_notifications) }
+                        item {
+                            BudgetNotificationsRow(uiState.preferences.budgetNotifications) {
+                                onAction(SettingsAction.SetBudgetNotifications(it))
+                            }
                         }
-                    },
-                    onOpenPrivacy = onOpenPrivacy,
-                )
+                        aboutSection(onOpenLicenses = onOpenLicenses)
+                    }
 
-                securitySection(
-                    uiState,
-                    onFingerprint = { enable ->
-                        if (enable) dialog = Dialog.FINGERPRINT_PASSWORD else afterIdentityCheck { onAction(SettingsAction.DisableFingerprint) }
-                    },
-                    onChangePassword = { afterIdentityCheck { dialog = Dialog.PASSWORD } },
-                    // Spec AUTH-3: changing it needs the identity check first.
-                    onOpenTwoFactor = { afterIdentityCheck(onOpenTwoFactor) },
-                    onOpenAccountSecurity = onOpenAccountSecurity,
-                )
+                    SettingsPage.ACCOUNT -> accountSection(uiState, workspace, rowActions)
+                    SettingsPage.ORGANIZE -> organizeSection(shows = access::shows, onOpen = onOpen)
+                    SettingsPage.APPEARANCE -> appearanceSection(uiState.preferences, onAction, onOpenTheme = { dialog = Dialog.THEME })
+                    SettingsPage.PRIVACY -> privacySection(
+                        preferences = uiState.preferences,
+                        onAction = onAction,
+                        // Turning protection off needs the phone's lock (or fingerprint); back on doesn't.
+                        onAllowScreenshots = { afterIdentityCheck { onAction(SettingsAction.SetAllowScreenshots(true)) } },
+                        onOpenPrivacy = onOpenPrivacy,
+                    )
 
-                transactionsAndAttachmentsSections(
-                    uiState.preferences,
-                    onAction,
-                    onOpenAttachmentSize = { dialog = Dialog.ATTACHMENT_SIZE },
-                )
-
-                item { SectionTitle(R.string.feature_settings_ui_section_notifications) }
-                item {
-                    BudgetNotificationsRow(uiState.preferences.budgetNotifications) {
-                        onAction(
-                            SettingsAction.SetBudgetNotifications(it)
+                    SettingsPage.SECURITY -> {
+                        if (uiState.deviceHasNoLock) item { DeviceLockWarning() }
+                        securitySection(
+                            uiState,
+                            onFingerprint = { enable ->
+                                if (enable) dialog = Dialog.FINGERPRINT_PASSWORD else afterIdentityCheck { onAction(SettingsAction.DisableFingerprint) }
+                            },
+                            onChangePassword = { afterIdentityCheck { dialog = Dialog.PASSWORD } },
+                            // Spec AUTH-3: changing it needs the identity check first.
+                            onOpenTwoFactor = { afterIdentityCheck(onOpenTwoFactor) },
+                            onOpenAccountSecurity = onOpenAccountSecurity,
                         )
                     }
-                }
 
-                item { SectionTitle(R.string.feature_settings_ui_section_data) }
-                item { KeepDataRow(uiState.preferences.cacheRetentionMonths) { onAction(SettingsAction.SetCacheRetention(it)) } }
-                // Securo 0.21's managed backups; restoring needs the identity check, like the export.
-                item {
-                    ActionRow(R.string.feature_settings_ui_backups_title, stringResource(R.string.feature_settings_ui_backups_row_summary)) {
-                        afterIdentityCheck(onOpenBackups)
-                    }
-                }
-                item {
-                    ActionRow(
-                        title = R.string.feature_settings_ui_export,
-                        subtitle = stringResource(R.string.feature_settings_ui_export_body),
-                        enabled = !uiState.isWorking,
-                    ) { afterIdentityCheck { dialog = Dialog.EXPORT } }
-                }
-                // Business workspaces only: the server refuses the accountant export elsewhere (403).
-                if (workspace?.kind == WorkspaceKind.BUSINESS.value) {
-                    item {
-                        ActionRow(
-                            title = R.string.feature_settings_ui_accountant,
-                            subtitle = stringResource(R.string.feature_settings_ui_accountant_body),
-                            enabled = !uiState.isWorking,
-                        ) { afterIdentityCheck { accountantSheet = true } }
-                    }
-                }
-                item {
-                    ActionRow(
-                        title = R.string.feature_settings_ui_clear_cache,
-                        subtitle = stringResource(R.string.feature_settings_ui_clear_cache_body),
-                        enabled = !uiState.isWorking,
-                    ) { dialog = Dialog.CLEAR_CACHE }
-                }
+                    SettingsPage.TRANSACTIONS -> transactionsAndAttachmentsSections(
+                        uiState.preferences,
+                        onAction,
+                        onOpenAttachmentSize = { dialog = Dialog.ATTACHMENT_SIZE },
+                    )
 
-                aboutSection(onOpenLicenses = onOpenLicenses)
+                    SettingsPage.DATA -> dataSection(uiState, workspace, rowActions)
+                }
             }
+            // Over the list's top edge, so it never pushes the rows down while the server answers.
+            WorkingBar(uiState.isWorking, Modifier.align(Alignment.TopCenter))
         }
     }
 

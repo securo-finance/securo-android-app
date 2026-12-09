@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">Účty</string>
     <string name="feature_accounts_ui_add">Přidat účet</string>
+    <string name="feature_accounts_ui_connect_bank">Propojit banku</string>
     <string name="feature_accounts_ui_manual_accounts">Ruční účty</string>
     <string name="feature_accounts_ui_connected_accounts">Propojené účty</string>
     <string name="feature_accounts_ui_show_closed">Zobrazit zavřené účty (%1$d)</string>
@@ -138,4 +139,9 @@
     <string name="feature_accounts_ui_loan_balance_matches">Zůstatek v aplikaci už odpovídá. Nic se nezapsalo.</string>
     <string name="feature_accounts_ui_latest_transactions">Poslední transakce</string>
     <string name="feature_accounts_ui_latest_transactions_empty">Pro tento účet nejsou v zařízení uložené žádné transakce.</string>
+    <string name="feature_accounts_ui_synced_ago">Synchronizováno %1$s</string>
+    <string name="feature_accounts_ui_never_synced">Zatím nesynchronizováno</string>
+    <string name="feature_accounts_ui_reconnect">Znovu propojit</string>
+    <string name="feature_accounts_ui_reconnect_needed">Znovu připojte, aby synchronizace pokračovala</string>
+    <string name="feature_accounts_ui_utilization">Využití</string>
 </resources>

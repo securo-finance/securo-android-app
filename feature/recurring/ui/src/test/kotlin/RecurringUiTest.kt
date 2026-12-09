@@ -11,6 +11,8 @@ import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
 import com.usesecuro.feature.accounts.testing.FakeAccountsRepository.Companion.account
 import com.usesecuro.feature.auth.testing.FakeAuthRepository
 import com.usesecuro.feature.categories.testing.FakeCategoriesRepository
+import com.usesecuro.feature.recurring.repositoryapi.PriceChange
+import com.usesecuro.feature.recurring.repositoryapi.RecentPriceChange
 import com.usesecuro.feature.recurring.repositoryapi.RecurringError
 import com.usesecuro.feature.recurring.repositoryapi.RecurringFrequency
 import com.usesecuro.feature.recurring.repositoryapi.RecurringMonthSummary
@@ -189,6 +191,47 @@ class RecurringUiTest {
     }
 
     // --- List ---
+
+    @Test
+    fun recentPriceChangesNameTheirChargeAndSkipUnknownOnes() = runTest {
+        repository.rules.value = listOf(rule("gym", next = LocalDate(2026, 10, 12)))
+        repository.recentPriceChangesResult = RecurringResult.Success(
+            listOf(recentChange("gym", "99.90", "119.90", "0.2002"), recentChange("deleted", "10.00", "12.00", "0.2")),
+        )
+        val viewModel = RecurringViewModel(repository, accounts, october)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        val item = viewModel.uiState.value.presentation!!.priceChanges.single()
+        assertEquals("gym", item.rule.id)
+        assertEquals(BigDecimal("119.90"), item.change.current.amount)
+    }
+
+    @Test
+    fun aFailedPriceChangesDownloadKeepsTheLastOnes() = runTest {
+        repository.rules.value = listOf(rule("gym", next = LocalDate(2026, 10, 12)))
+        repository.recentPriceChangesResult = RecurringResult.Success(listOf(recentChange("gym", "99.90", "119.90", "0.2002")))
+        val viewModel = RecurringViewModel(repository, accounts, october)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        repository.recentPriceChangesResult = RecurringResult.Failure(RecurringError.OFFLINE)
+        viewModel.refresh(showProgress = true)
+        advanceUntilIdle()
+
+        assertEquals(1, viewModel.uiState.value.presentation!!.priceChanges.size)
+    }
+
+    private fun recentChange(id: String, from: String, to: String, fraction: String) = RecentPriceChange(
+        recurringId = id,
+        change = PriceChange(
+            previousDate = LocalDate(2026, 9, 12),
+            currentDate = LocalDate(2026, 10, 1),
+            previous = Money(BigDecimal(from), brl),
+            current = Money(BigDecimal(to), brl),
+            fraction = BigDecimal(fraction),
+        ),
+    )
 
     @Test
     fun generateNowReportsHowManyWereCreated() = runTest {
@@ -383,6 +426,7 @@ class RecurringUiTest {
         assertNull(draft.dayOfMonth)
         assertEquals(RecurringFrequency.WEEKLY, draft.frequency)
         assertTrue(viewModel.uiState.value.isDone)
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @Test

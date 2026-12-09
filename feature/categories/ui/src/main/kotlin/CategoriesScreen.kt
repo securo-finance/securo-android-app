@@ -1,5 +1,10 @@
 package com.usesecuro.feature.categories.ui
 
+import com.usesecuro.core.designsystem.theme.MovingCell
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
@@ -33,10 +38,12 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -118,7 +125,7 @@ internal fun CategoriesScreen(
     val offlineText = stringResource(R.string.feature_categories_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
@@ -156,9 +163,9 @@ internal fun CategoriesScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)
@@ -173,7 +180,8 @@ internal fun CategoriesScreen(
                 // A line across: on wide windows drawn over the grid's side padding, so the headings
                 // (which pad themselves like a list's) line up with the cards.
                 val line: LazyGridScope.(String, @Composable () -> Unit) -> Unit = { key, content ->
-                    if (tiles) edgeToEdgeItem(key, side, content) else fullLineItem(key = key, content = content)
+                    // Headings move with the rows, so collapsing a group slides the ones below up.
+                    if (tiles) edgeToEdgeItem(key, side, moving = true, content) else fullLineItem(key = key, moving = true, content = content)
                 }
                 LazyVerticalGrid(
                     columns = if (tiles) GridCells.Adaptive(dims.layout.tileMinWidth) else GridCells.Fixed(1),
@@ -212,7 +220,11 @@ internal fun CategoriesScreen(
                         }
                         if (sections.all { it.categories.isEmpty() } && sections.none { it.group != null }) {
                             emptyStateItem(key = CategoriesScreenItem.EMPTY.key, pageHeight = maxHeight) {
-                                EmptyState(stringResource(R.string.feature_categories_ui_empty), Modifier.fillMaxWidth().padding(dims.spacing.xxl))
+                                EmptyState(
+                                    stringResource(R.string.feature_categories_ui_empty),
+                                    Modifier.fillMaxWidth().padding(dims.spacing.xxl),
+                                    icon = painterResource(SecuroIcons.Categories),
+                                )
                             }
                         }
                         sections.forEach { section ->
@@ -258,13 +270,21 @@ internal fun CategoriesScreen(
                                             onNavigate(CategoryEditorKey(category.id))
                                         }
                                     }
+                                    MovingCell {
                                     if (tiles) {
                                         CategoryTile(category, locked = locked, onClick = { onClick() })
                                     } else {
                                         // Centered at the content width, like the list it replaced.
                                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                                            CategoryRow(category, locked = locked, onClick = { onClick() })
+                                            // The category's editor grows out of its row; a locked one only explains why.
+                                            CategoryRow(
+                                                category,
+                                                locked = locked,
+                                                onClick = { onClick() },
+                                                modifier = containerTransformSource(ContainerTransform.category(category.id), enabled = !locked),
+                                            )
                                         }
+                                    }
                                     }
                                 }
                             }

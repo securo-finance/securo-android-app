@@ -186,7 +186,13 @@ interface RecurringRepository {
 
     /** How the charge's amount changed over its transactions (Securo 0.20), worked out by the server each time. */
     suspend fun priceHistory(id: String): RecurringResult<PriceHistory>
+
+    /** Each charge's latest price change in the last 30 days, newest first, worked out by the server. */
+    suspend fun recentPriceChanges(): RecurringResult<List<RecentPriceChange>>
 }
+
+/** A charge's latest price change, from Securo's list of recent ones. */
+data class RecentPriceChange(val recurringId: String, val change: PriceChange)
 
 /**
  * What the active rules expect in one month, worked out by Securo (`RecurringMonthSummary`): each

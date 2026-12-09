@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Annulla</string>
     <string name="core_ui_edit">Modifica</string>
     <string name="core_ui_save">Salva</string>
+    <string name="core_ui_saved">Salvato</string>
     <string name="core_ui_clear">Cancella</string>
     <string name="core_ui_back">Indietro</string>
     <string name="core_ui_search">Cerca</string>
@@ -150,9 +151,16 @@
     <string name="core_ui_color_name_green">Verde</string>
     <string name="core_ui_color_name_teal">Turchese</string>
     <string name="core_ui_color_name_blue">Blu</string>
-    <string name="core_ui_color_name_purple">Viola</string>
+    <string name="core_ui_color_name_purple">Porpora</string>
     <string name="core_ui_color_name_pink">Rosa</string>
     <string name="core_ui_color_name_gray">Grigio</string>
+    <string name="core_ui_color_name_amber">Ambra</string>
+    <string name="core_ui_color_name_lime">Lime</string>
+    <string name="core_ui_color_name_emerald">Smeraldo</string>
+    <string name="core_ui_color_name_cyan">Ciano</string>
+    <string name="core_ui_color_name_light_blue">Azzurro</string>
+    <string name="core_ui_color_name_indigo">Indaco</string>
+    <string name="core_ui_color_name_violet">Viola</string>
     <string name="core_ui_color_swatch">%1$s, %2$d di %3$d</string>
     <string name="core_ui_permission_allow">Consenti</string>
     <string name="core_ui_permission_not_now">Non ora</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Annulla selezione</string>
     <string name="core_ui_retry">Riprova</string>
     <string name="core_ui_read_only_workspace">Puoi vedere questo spazio di lavoro ma non modificarlo. Chiedi al proprietario l\'accesso come editor.</string>
+    <string name="core_ui_account_closing">Il tuo account verrà chiuso il %1$s. Fino ad allora puoi leggere ed esportare tutto, ma non puoi modificare nulla.</string>
     <string name="core_ui_file_unreadable">Impossibile leggere il file</string>
     <string name="core_ui_file_empty">Il file è vuoto</string>
     <string name="core_ui_file_too_large">Il file è troppo grande</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Viaggi</string>
     <string name="core_ui_notifications">Notifiche</string>
+    <string name="core_ui_hide_amounts">Nascondi importi</string>
+    <string name="core_ui_show_amounts">Mostra importi</string>
     <string name="core_ui_notifications_unread">Notifiche, %1$d da leggere</string>
+    <string name="core_ui_arrow_to">a</string>
+    <string name="core_ui_close">Chiudi</string>
+    <string name="core_ui_show_months">Mostra i mesi</string>
+    <string name="core_ui_agent">Agente</string>
+    <string name="core_ui_agent_working">Agente, sta rispondendo</string>
+    <string name="core_ui_agent_unread">Agente, %1$d nuove risposte</string>
 </resources>

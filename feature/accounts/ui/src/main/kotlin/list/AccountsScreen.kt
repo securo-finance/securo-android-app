@@ -1,14 +1,26 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.ShimmerTiles
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.layout.SectionHeading
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
 import androidx.compose.foundation.clickable
@@ -21,6 +33,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.usesecuro.core.designsystem.component.SecuroExtendedFab
@@ -30,11 +44,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,8 +82,11 @@ internal fun AccountsRoute(
     onOpenAccount: (String) -> Unit,
     onAddAccount: () -> Unit,
     modifier: Modifier = Modifier,
+    onConnectBank: (() -> Unit)? = null,
+    onOpenConnections: (() -> Unit)? = null,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
+    header: (@Composable () -> Unit)? = null,
     viewModel: AccountsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,8 +96,11 @@ internal fun AccountsRoute(
         onDismissError = viewModel::dismissRefreshError,
         onOpenAccount = onOpenAccount,
         onAddAccount = onAddAccount,
+        onConnectBank = onConnectBank,
+        onOpenConnections = onOpenConnections,
         showTopBar = showTopBar,
         onBack = onBack,
+        header = header,
         modifier = modifier,
     )
 }
@@ -92,8 +114,14 @@ internal fun AccountsScreen(
     onOpenAccount: (String) -> Unit,
     onAddAccount: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens Securo's bank connection, offered while there are no accounts yet. */
+    onConnectBank: (() -> Unit)? = null,
+    /** Opens Bank connections, from a bank section whose connection needs reconnecting. */
+    onOpenConnections: (() -> Unit)? = null,
     showTopBar: Boolean = true,
     onBack: (() -> Unit)? = null,
+    /** Shown under the net worth (or alone, when there are no accounts yet): a host's own entries. */
+    header: (@Composable () -> Unit)? = null,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val errorText = uiState.refreshError?.let { stringResource(it.errorMessageRes()) }
@@ -102,15 +130,16 @@ internal fun AccountsScreen(
     val offlineText = stringResource(R.string.feature_accounts_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
 
     // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
     val fab = rememberFabScrollVisibility()
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier.nestedScroll(fab.connection),
+        modifier = modifier.nestedScroll(fab.connection).closesFabMenuOnOutsideTap(fabMenu),
         topBar = {
             if (showTopBar) {
                 SecuroTopAppBar(
@@ -124,7 +153,18 @@ internal fun AccountsScreen(
             0
         ),
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            // With no accounts yet, the empty state offers "Add account" beside "Connect a bank".
+            val canAdd = LocalWorkspaceAccess.current.canWrite && !uiState.isEmpty
+            if (!showTopBar) {
+                // Wealth's first screen: the section's menu, with the agent.
+                val add = stringResource(R.string.feature_accounts_ui_add)
+                SectionFabMenu(
+                    actions = listOfNotNull(FabAction(Icons.Rounded.Add, add, onAddAccount).takeIf { canAdd }),
+                    state = fabMenu,
+                    visible = fab.visible,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canAdd) {
                 SecuroExtendedFab(
                     visible = fab.visible,
                     onClick = onAddAccount,
@@ -133,9 +173,9 @@ internal fun AccountsScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier
@@ -144,8 +184,8 @@ internal fun AccountsScreen(
         ) {
             when {
                 uiState.isLoading -> AccountsLoading()
-                uiState.isEmpty -> EmptyAccounts(onAddAccount)
-                else -> AccountsList(uiState, onOpenAccount)
+                uiState.isEmpty -> EmptyAccounts(onAddAccount, onConnectBank.takeIf { uiState.canConnectBank }, header)
+                else -> AccountsList(uiState, onOpenAccount, onOpenConnections, header)
             }
         }
     }
@@ -168,11 +208,16 @@ private fun AccountsLoading() {
 }
 
 @Composable
-private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Unit) {
+private fun AccountsList(
+    uiState: AccountsUiState,
+    onOpenAccount: (String) -> Unit,
+    onOpenConnections: (() -> Unit)?,
+    header: (@Composable () -> Unit)?,
+) {
     val dims = MaterialTheme.dims
     var showClosed by rememberSaveable { mutableStateOf(false) }
     val rows: LazyListScope.() -> Unit = {
-        accountRows(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount)
+        accountRows(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, onOpenConnections)
     }
     val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -180,24 +225,34 @@ private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Un
         if (maxWidth >= dims.layout.twoColumnMinWidth) {
             // Wide windows (a tablet in landscape): the net worth across the width, then square-like
             // tiles under each section's heading.
-            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom)
+            AccountsGrid(uiState, showClosed, { showClosed = !showClosed }, onOpenAccount, bottom, header, onOpenConnections)
         } else {
             // Centered, at most the content width, on tablets; the whole width still scrolls.
             val side = dims.contentSidePadding(maxWidth)
+            val listState = rememberLazyListState()
+            ScrollToTopOnReselect(listState)
             LazyColumn(
                 contentPadding = PaddingValues(start = side, end = side, bottom = bottom),
                 modifier = Modifier.fillMaxSize(),
+                state = listState,
             ) {
                 netWorth?.let { figures ->
                     item(key = AccountsScreenItem.NET_WORTH.key) {
                         NetWorthCard(
                             figures,
-                            Modifier.padding(
+                            listItemMotion().padding(
                                 start = dims.spacing.l,
                                 top = dims.spacing.s,
                                 end = dims.spacing.l
                             )
                         )
+                    }
+                }
+                header?.let { content ->
+                    item(key = AccountsScreenItem.HEADER.key) {
+                        Box(listItemMotion().padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) {
+                            content()
+                        }
                     }
                 }
                 rows()
@@ -206,36 +261,49 @@ private fun AccountsList(uiState: AccountsUiState, onOpenAccount: (String) -> Un
     }
 }
 
-/** The accounts under their headings, then the closed ones behind a toggle. */
+/**
+ * The accounts under their headings, then the closed ones behind a toggle. Every row moves with
+ * [ListMotion][com.usesecuro.core.designsystem.theme.ListMotion]: the closed accounts fade in under
+ * their toggle and an account a sync adds, closes or moves to another section glides there.
+ */
 private fun LazyListScope.accountRows(
     uiState: AccountsUiState,
     showClosed: Boolean,
     onToggleClosed: () -> Unit,
     onOpenAccount: (String) -> Unit,
+    onOpenConnections: (() -> Unit)?,
 ) {
     uiState.sections.forEach { section ->
         item(key = section.key()) {
-            SectionHeader(
-                when (section) {
-                    is AccountSection.Manual -> stringResource(R.string.feature_accounts_ui_manual_accounts)
-                    is AccountSection.Institution ->
-                        section.name
-                            ?: stringResource(R.string.feature_accounts_ui_connected_accounts)
-                },
-            )
+            when (section) {
+                is AccountSection.Manual ->
+                    SectionHeader(stringResource(R.string.feature_accounts_ui_manual_accounts), listItemMotion())
+                is AccountSection.Institution -> {
+                    val dims = MaterialTheme.dims
+                    InstitutionHeading(
+                        title = section.name ?: stringResource(R.string.feature_accounts_ui_connected_accounts),
+                        health = section.health,
+                        onOpenConnections = onOpenConnections,
+                        // The Reconnect button brings its own inner padding, so the end edge is tighter.
+                        modifier = listItemMotion().padding(
+                            start = dims.spacing.l,
+                            end = if (section.health == ConnectionHealth.NeedsReconnect) dims.spacing.s else dims.spacing.l,
+                            top = dims.spacing.xl,
+                            bottom = dims.spacing.s,
+                        ),
+                    )
+                }
+            }
         }
         items(section.rows, key = { it.account.id }) { row ->
-            AccountRowItem(
-                row,
-                onOpenAccount
-            )
+            AccountRowItem(row, onOpenAccount, listItemMotion())
         }
     }
     if (uiState.closed.isNotEmpty()) {
         item(key = AccountsScreenItem.CLOSED_HEADER.key) {
             TextButton(
                 onClick = onToggleClosed,
-                modifier = Modifier.padding(horizontal = MaterialTheme.dims.spacing.s)
+                modifier = listItemMotion().padding(horizontal = MaterialTheme.dims.spacing.s)
             ) {
                 Text(
                     stringResource(
@@ -247,21 +315,18 @@ private fun LazyListScope.accountRows(
         }
         if (showClosed) {
             items(uiState.closed, key = { it.account.id }) { row ->
-                AccountRowItem(
-                    row,
-                    onOpenAccount
-                )
+                AccountRowItem(row, onOpenAccount, listItemMotion())
             }
         }
     }
 }
 
 @Composable
-private fun SectionHeader(title: String) {
+private fun SectionHeader(title: String, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     SectionHeading(
         title,
-        modifier = Modifier
+        modifier = modifier
             .padding(
                 start = dims.spacing.l,
                 end = dims.spacing.l,
@@ -272,10 +337,11 @@ private fun SectionHeader(title: String) {
 }
 
 @Composable
-private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit) {
+private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     val account = row.account
-    Column {
+    // The account's detail grows out of this row.
+    Column(modifier.then(containerTransformSource(ContainerTransform.account(account.id)))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -349,21 +415,39 @@ private fun AccountRowItem(row: AccountRow, onOpenAccount: (String) -> Unit) {
 }
 
 @Composable
-private fun EmptyAccounts(onAddAccount: () -> Unit) {
+private fun EmptyAccounts(
+    onAddAccount: () -> Unit,
+    onConnectBank: (() -> Unit)?,
+    header: (@Composable () -> Unit)?,
+) {
     val dims = MaterialTheme.dims
+    val canWrite = LocalWorkspaceAccess.current.canWrite
     // Scrollable so pull-to-refresh still works on an empty list.
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = if (header == null) Arrangement.Center else Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // A host's entries stay on top: a workspace with no account yet may still track assets.
+        header?.let { content ->
+            item(key = AccountsScreenItem.HEADER.key) {
+                Box(Modifier.padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) { content() }
+            }
+        }
         item {
+            // The bank first: one connection keeps the accounts and their transactions coming in,
+            // while an account added by hand stays empty until someone types into it. Both are
+            // outlined and side by side. "Connect a bank" comes only when the server has a
+            // provider ready; otherwise "Add account" stands alone, with nothing said about why.
             EmptyState(
                 message = stringResource(R.string.feature_accounts_ui_empty_body),
                 title = stringResource(R.string.feature_accounts_ui_empty_title),
-                actionText = if (LocalWorkspaceAccess.current.canWrite) stringResource(R.string.feature_accounts_ui_add) else null,
-                onAction = onAddAccount,
+                actionText = stringResource(R.string.feature_accounts_ui_connect_bank).takeIf { canWrite && onConnectBank != null },
+                onAction = onConnectBank,
+                secondaryActionText = stringResource(R.string.feature_accounts_ui_add).takeIf { canWrite },
+                onSecondaryAction = onAddAccount,
                 modifier = Modifier.padding(dims.spacing.xxl),
+                icon = painterResource(SecuroIcons.Accounts),
             )
         }
     }
@@ -380,5 +464,6 @@ internal const val DUE_SOON_DAYS = 3
 /** This file's fixed list rows, by key. */
 private enum class AccountsScreenItem(val key: String) {
     NET_WORTH("net-worth"),
+    HEADER("header"),
     CLOSED_HEADER("closed-header"),
 }

@@ -12,4 +12,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     // rememberPermissionState rechecks a permission when the user comes back from Settings.
     implementation(libs.androidx.lifecycle.runtime.compose)
+    // AccountAvatar: a bank-connected account's logo.
+    implementation(libs.coil.compose)
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="core_ui_brand_name" translatable="false">Securo</string>
     <string name="core_ui_currency_label">Currency</string>
     <string name="core_ui_currency_search">Search by code or name</string>
     <string name="core_ui_currency_no_match">No currency matches “%1$s”</string>
@@ -18,6 +19,7 @@
     <string name="core_ui_cancel">Cancel</string>
     <string name="core_ui_edit">Edit</string>
     <string name="core_ui_save">Save</string>
+    <string name="core_ui_saved">Saved</string>
     <string name="core_ui_clear">Clear</string>
     <string name="core_ui_back">Back</string>
     <string name="core_ui_search">Search</string>
@@ -153,6 +155,13 @@
     <string name="core_ui_color_name_purple">Purple</string>
     <string name="core_ui_color_name_pink">Pink</string>
     <string name="core_ui_color_name_gray">Gray</string>
+    <string name="core_ui_color_name_amber">Amber</string>
+    <string name="core_ui_color_name_lime">Lime</string>
+    <string name="core_ui_color_name_emerald">Emerald</string>
+    <string name="core_ui_color_name_cyan">Cyan</string>
+    <string name="core_ui_color_name_light_blue">Light blue</string>
+    <string name="core_ui_color_name_indigo">Indigo</string>
+    <string name="core_ui_color_name_violet">Violet</string>
     <string name="core_ui_color_swatch">%1$s, %2$d of %3$d</string>
     <string name="core_ui_permission_allow">Allow</string>
     <string name="core_ui_permission_not_now">Not now</string>
@@ -162,6 +171,7 @@
     <string name="core_ui_clear_selection">Clear selection</string>
     <string name="core_ui_retry">Retry</string>
     <string name="core_ui_read_only_workspace">You can view this workspace but not change it. Ask its owner for editor access.</string>
+    <string name="core_ui_account_closing">Your account closes on %1$s. Until then you can read and export everything, but nothing can be changed.</string>
     <string name="core_ui_file_unreadable">Couldn\'t read the file</string>
     <string name="core_ui_file_empty">The file is empty</string>
     <string name="core_ui_file_too_large">The file is too large</string>
@@ -193,5 +203,13 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Travel</string>
     <string name="core_ui_notifications">Notifications</string>
+    <string name="core_ui_hide_amounts">Hide amounts</string>
+    <string name="core_ui_show_amounts">Show amounts</string>
     <string name="core_ui_notifications_unread">Notifications, %1$d unread</string>
+    <string name="core_ui_arrow_to">to</string>
+    <string name="core_ui_close">Close</string>
+    <string name="core_ui_show_months">Show months</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, answering now</string>
+    <string name="core_ui_agent_unread">Agent, %1$d new answers</string>
 </resources>

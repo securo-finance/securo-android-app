@@ -27,6 +27,18 @@
             </intent-filter>
         </activity>
 
+        <!-- Quick Settings "New expense" tile (ExpenseTileService); only the system can bind it. -->
+        <service
+            android:name=".ExpenseTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_expense"
+            android:label="@string/app_shortcut_expense_long"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- WorkManager is initialized on demand with Hilt's worker factory (SecuroApplication). -->
         <provider
             android:name="androidx.startup.InitializationProvider"
@@ -35,6 +47,11 @@
             tools:node="merge">
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+            <!-- EmojiCompat is initialized in SecuroApplication, to replace every emoji (initEmojiSet). -->
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
                 android:value="androidx.startup"
                 tools:node="remove" />
         </provider>

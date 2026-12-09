@@ -244,4 +244,22 @@
     <string name="feature_settings_ui_access_log_email_pending">a aguardar a confirmação do titular da conta</string>
     <string name="feature_settings_ui_access_log_other_changes">Também alterado: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">O seu servidor ainda não mantém um registo de acessos. É necessário o Securo 0.23 ou mais recente.</string>
+    <string name="feature_settings_ui_section_organize">Organizar</string>
+    <string name="feature_settings_ui_organize_categories">Categorias</string>
+    <string name="feature_settings_ui_organize_categories_body">Nomes, cores e grupos para os seus gastos</string>
+    <string name="feature_settings_ui_organize_payees">Beneficiários</string>
+    <string name="feature_settings_ui_organize_payees_body">Pessoas e empresas a quem paga</string>
+    <string name="feature_settings_ui_organize_rules">Regras</string>
+    <string name="feature_settings_ui_organize_rules_body">Categorias e descrições automáticas</string>
+    <string name="feature_settings_ui_organize_import">Importar</string>
+    <string name="feature_settings_ui_organize_import_body">Extratos bancários: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Ligações bancárias</string>
+    <string name="feature_settings_ui_organize_connections_body">Bancos que sincronizam contas e transações</string>
+    <string name="feature_settings_ui_page_account_body">Espaço de trabalho, moeda, servidor, terminar sessão</string>
+    <string name="feature_settings_ui_page_organize_body">Categorias, beneficiários, regras, importar</string>
+    <string name="feature_settings_ui_page_appearance_body">Tema, cores, cor do espaço</string>
+    <string name="feature_settings_ui_page_privacy_body">Ocultar valores, capturas de ecrã, logótipos</string>
+    <string name="feature_settings_ui_page_security_body">Impressão digital, palavra-passe, verificação em dois passos</string>
+    <string name="feature_settings_ui_page_transactions_body">Taxas e comissões, anexos</string>
+    <string name="feature_settings_ui_page_data_body">Cópia offline, cópias de segurança, exportar</string>
 </resources>

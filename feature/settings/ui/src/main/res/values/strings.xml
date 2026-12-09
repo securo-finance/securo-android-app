@@ -258,4 +258,23 @@
     <string name="feature_settings_ui_access_log_email_pending">waiting for the account owner to confirm</string>
     <string name="feature_settings_ui_access_log_other_changes">Also changed: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">Your server doesn\'t keep an access log yet. It needs Securo 0.23 or newer.</string>
+    <string name="feature_settings_ui_section_organize">Organize</string>
+    <string name="feature_settings_ui_organize_categories">Categories</string>
+    <string name="feature_settings_ui_organize_categories_body">Names, colors and groups for your spending</string>
+    <string name="feature_settings_ui_organize_payees">Payees</string>
+    <string name="feature_settings_ui_organize_payees_body">People and companies you pay</string>
+    <string name="feature_settings_ui_organize_rules">Rules</string>
+    <string name="feature_settings_ui_organize_rules_body">Automatic categories and descriptions</string>
+    <string name="feature_settings_ui_organize_import">Import</string>
+    <string name="feature_settings_ui_organize_import_body">Bank statements: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">Bank connections</string>
+    <string name="feature_settings_ui_organize_connections_body">Banks that sync accounts and transactions</string>
+    <!-- Preferences' first screen: each group of settings opens its own screen; the line under its name says what's inside. -->
+    <string name="feature_settings_ui_page_account_body">Workspace, currency, server, sign out</string>
+    <string name="feature_settings_ui_page_organize_body">Categories, payees, rules, import</string>
+    <string name="feature_settings_ui_page_appearance_body">Theme, colors, workspace accent</string>
+    <string name="feature_settings_ui_page_privacy_body">Hide amounts, screenshots, logos</string>
+    <string name="feature_settings_ui_page_security_body">Fingerprint, password, two-step verification</string>
+    <string name="feature_settings_ui_page_transactions_body">Taxes &amp; Fees, attachments</string>
+    <string name="feature_settings_ui_page_data_body">Offline copy, backups, export</string>
 </resources>

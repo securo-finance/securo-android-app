@@ -71,8 +71,8 @@
     <string name="feature_goals_ui_asset_hint">Securo עוקב אחרי השווי שלו.</string>
     <string name="feature_goals_ui_asset">נכס</string>
     <string name="feature_goals_ui_wallet">ארנק</string>
-    <string name="feature_goals_ui_no_assets">הוסיפו קודם נכס ב„הגדרות › נכסים”.</string>
-    <string name="feature_goals_ui_no_wallets">הוסיפו קודם ארנק ב„הגדרות › נכסים”.</string>
+    <string name="feature_goals_ui_no_assets">הוסיפו קודם נכס ב„הון › נכסים”.</string>
+    <string name="feature_goals_ui_no_wallets">הוסיפו קודם ארנק ב„הון › נכסים”.</string>
     <string name="feature_goals_ui_icon">סמל</string>
     <string name="feature_goals_ui_color">צבע</string>
     <string name="feature_goals_ui_icon_target">מטרה</string>
@@ -100,4 +100,7 @@
     <string name="feature_goals_ui_chart_current">סכום נוכחי</string>
     <string name="feature_goals_ui_chart_note_missing">לא נמצאה היסטוריה שמישה לתקופה הזו.</string>
     <string name="feature_goals_ui_chart_note_currency">אין היסטוריה במטבע של היעד הזה. התחזית מבוססת על הסכום הנוכחי של היעד; לא מניחים שער חליפין.</string>
+    <string name="feature_goals_ui_moved_to">הועבר אל %1$s</string>
+    <string name="feature_goals_ui_undo">ביטול</string>
+    <string name="feature_goals_ui_to_go">נותרו %1$s</string>
 </resources>

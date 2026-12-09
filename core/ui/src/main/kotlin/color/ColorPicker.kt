@@ -36,6 +36,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.util.lerp
+import com.usesecuro.core.designsystem.theme.SelectMotion
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -91,9 +96,11 @@ fun ColorSwatchPicker(
             .offset(x = -(touch - swatchSize) / 2)
             .selectableGroup(),
     ) {
-        colors.forEachIndexed { index, hex ->
+        // Keyed by color, so each swatch keeps its own check animation when a custom color joins
+        // or leaves the front of the row.
+        colors.forEachIndexed { index, hex -> key(hex) {
             val isSelected = hex.equals(selected, ignoreCase = true)
-            // "Blue, 3 of 12": the hex code alone said nothing, and several presets share a name.
+            // "Blue, 3 of 12": the hex code alone said nothing, and a custom color may share a preset's name.
             val name = colorNameOf(hex)?.let { stringResource(it.labelRes) } ?: hex
             val description =
                 stringResource(R.string.core_ui_color_swatch, name, index + 1, colors.size)
@@ -108,29 +115,13 @@ fun ColorSwatchPicker(
                     .semantics { contentDescription = description },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    Modifier
-                        .size(swatchSize)
-                        .clip(CircleShape)
-                        .background(parseCategoryColor(hex) ?: MaterialTheme.colorScheme.outline)
-                        .then(
-                            if (isSelected) Modifier.border(
-                                dims.border.selected,
-                                MaterialTheme.colorScheme.onSurface,
-                                CircleShape
-                            ) else Modifier
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (isSelected) Icon(
-                        Icons.Rounded.Check,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(swatchSize / 2)
-                    )
-                }
+                SwatchCircle(
+                    color = parseCategoryColor(hex) ?: MaterialTheme.colorScheme.outline,
+                    isSelected = isSelected,
+                    size = swatchSize,
+                )
             }
-        }
+        } }
         val customLabel = stringResource(R.string.core_ui_color_custom)
         Box(
             Modifier
@@ -284,6 +275,47 @@ fun ColorSpectrumSheet(
     }
 }
 
+/**
+ * One swatch's circle. Its check and ring follow the choice: the new one grows in while the old one
+ * shrinks away on [SelectMotion], so the eye sees the selection move from one color to the other
+ * instead of a check jumping in one frame. The check is white on deep colors and a deep shade of the
+ * swatch's hue on light ones ([markOn]), so it reads on every color.
+ */
+@Composable
+private fun SwatchCircle(color: Color, isSelected: Boolean, size: Dp) {
+    val dims = MaterialTheme.dims
+    val target = if (isSelected) 1f else 0f
+    val markScale by animateFloatAsState(target, SelectMotion.scale, label = "swatch-check-scale")
+    val markAlpha by animateFloatAsState(target, SelectMotion.fade, label = "swatch-check-alpha")
+    val ring = MaterialTheme.colorScheme.onSurface
+    Box(
+        Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(color)
+            .border(dims.border.selected, ring.copy(alpha = ring.alpha * markAlpha), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (markAlpha > 0f) {
+            Icon(
+                Icons.Rounded.Check,
+                contentDescription = null,
+                // White on deep colors; a deep shade of the swatch's own hue on light ones, where a
+                // white check fell under 3:1 (yellow 1.9:1).
+                tint = markOn(color),
+                modifier = Modifier
+                    .size(size / 2)
+                    .graphicsLayer {
+                        val scale = lerp(SelectMotion.INITIAL_SCALE, 1f, markScale)
+                        scaleX = scale
+                        scaleY = scale
+                        alpha = markAlpha
+                    },
+            )
+        }
+    }
+}
+
 /** Calls [onPosition] where the pointer goes down and wherever it is dragged. */
 private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.trackPointer(onPosition: (Offset, IntSize) -> Unit) {
     awaitEachGesture {
@@ -312,10 +344,17 @@ private val ColorName.labelRes: Int
     get() = when (this) {
         ColorName.RED -> R.string.core_ui_color_name_red
         ColorName.ORANGE -> R.string.core_ui_color_name_orange
+        ColorName.AMBER -> R.string.core_ui_color_name_amber
         ColorName.YELLOW -> R.string.core_ui_color_name_yellow
+        ColorName.LIME -> R.string.core_ui_color_name_lime
         ColorName.GREEN -> R.string.core_ui_color_name_green
+        ColorName.EMERALD -> R.string.core_ui_color_name_emerald
         ColorName.TEAL -> R.string.core_ui_color_name_teal
+        ColorName.CYAN -> R.string.core_ui_color_name_cyan
+        ColorName.LIGHT_BLUE -> R.string.core_ui_color_name_light_blue
         ColorName.BLUE -> R.string.core_ui_color_name_blue
+        ColorName.INDIGO -> R.string.core_ui_color_name_indigo
+        ColorName.VIOLET -> R.string.core_ui_color_name_violet
         ColorName.PURPLE -> R.string.core_ui_color_name_purple
         ColorName.PINK -> R.string.core_ui_color_name_pink
         ColorName.GRAY -> R.string.core_ui_color_name_gray

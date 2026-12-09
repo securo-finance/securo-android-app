@@ -1,5 +1,6 @@
 package com.usesecuro.feature.rules.ui.search
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.form.SecuroFilledTextField
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -191,7 +192,9 @@ internal fun RuleSearchScreen(
                         RuleRow(
                             rule = rule,
                             names = results.names,
-                            onClick = { onOpenRule(rule.id) })
+                            onClick = { onOpenRule(rule.id) },
+                            modifier = listItemMotion(),
+                        )
                     }
                 }
             }

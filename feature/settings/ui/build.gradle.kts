@@ -14,6 +14,12 @@ dependencies {
     // Preferences opens the workspace switcher.
     implementation(projects.feature.workspaces.navigation)
     implementation(projects.feature.workspaces.repositoryApi)
+    // The Organize section opens the screens that set the workspace up.
+    implementation(projects.feature.categories.navigation)
+    implementation(projects.feature.payees.navigation)
+    implementation(projects.feature.rules.navigation)
+    implementation(projects.feature.imports.navigation)
+    implementation(projects.feature.connections.navigation)
     // The QR code for setting up two-step verification.
     implementation(libs.zxing.core)
 

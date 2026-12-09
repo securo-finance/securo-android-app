@@ -1,5 +1,8 @@
 package com.usesecuro.feature.notifications.ui
 
+import com.usesecuro.core.designsystem.theme.listItemMotion
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.material.icons.rounded.NotificationsNone
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import android.text.format.DateUtils
@@ -18,17 +21,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DoneAll
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.DoneAll
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -93,7 +98,7 @@ internal fun NotificationsScreen(
     val offlineText = stringResource(R.string.feature_notifications_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onAction(NotificationsAction.DismissError)
         }
     }
@@ -106,22 +111,22 @@ internal fun NotificationsScreen(
                 actions = {
                     if (uiState.hasUnread) {
                         IconButton(onClick = { onAction(NotificationsAction.MarkAllRead) }) {
-                            Icon(Icons.Outlined.DoneAll, contentDescription = stringResource(R.string.feature_notifications_ui_mark_all_read))
+                            Icon(Icons.Rounded.DoneAll, contentDescription = stringResource(R.string.feature_notifications_ui_mark_all_read))
                         }
                     }
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.feature_notifications_ui_settings_title))
+                        Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.feature_notifications_ui_settings_title))
                     }
                 },
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         val notifications = uiState.notifications
         if (notifications == null) {
             ShimmerList(Modifier.padding(padding))
         } else {
-            PullToRefreshBox(
+            SecuroPullToRefreshBox(
                 isRefreshing = uiState.isRefreshing,
                 onRefresh = { onAction(NotificationsAction.Refresh) },
                 modifier = Modifier.padding(padding).fillMaxSize(),
@@ -151,6 +156,7 @@ private fun NoNotifications(modifier: Modifier = Modifier) {
                 title = stringResource(R.string.feature_notifications_ui_empty_title),
                 message = stringResource(R.string.feature_notifications_ui_empty_body),
                 modifier = Modifier.contentWidth().padding(dims.spacing.xl).padding(top = if (expanded) 0.dp else dims.spacing.xxxl),
+                icon = rememberVectorPainter(Icons.Rounded.NotificationsNone),
             )
         }
     }
@@ -165,8 +171,11 @@ private fun NotificationList(
     val now = remember { System.currentTimeMillis() }
     LazyColumn(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         items(notifications, key = { it.id }) { notification ->
-            NotificationRow(notification, now = now, onClick = { onOpen(notification) })
-            HorizontalDivider(Modifier.contentWidth())
+            // A new notice fades in and the ones below glide down, instead of the list jumping.
+            Column(listItemMotion(), horizontalAlignment = Alignment.CenterHorizontally) {
+                NotificationRow(notification, now = now, onClick = { onOpen(notification) })
+                HorizontalDivider(Modifier.contentWidth())
+            }
         }
     }
 }

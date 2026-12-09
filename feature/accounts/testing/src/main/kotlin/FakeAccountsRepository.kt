@@ -123,6 +123,7 @@ class FakeAccountsRepository : AccountsRepository {
             isClosed: Boolean = false,
             institutionName: String? = null,
             syncState: SyncState = SyncState.SYNCED,
+            connectionId: String? = null,
         ) = Account(
             id = id,
             name = name,
@@ -139,6 +140,7 @@ class FakeAccountsRepository : AccountsRepository {
             creditCard = null,
             syncState = syncState,
             syncError = null,
+            connectionId = connectionId,
         )
     }
 }

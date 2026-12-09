@@ -77,6 +77,28 @@ class GoalsUiTest {
     }
 
     @Test
+    fun aMovedGoalNamesTheTabItWentToAndCanGoBack() {
+        // Every status has its tab, so the message can always say where the goal went.
+        GoalStatus.entries.forEach { assertEquals(it, it.filter.status) }
+        val move = GoalMove("g1", from = GoalStatus.ACTIVE, action = GoalAction.COMPLETE, serial = 1)
+        assertEquals(GoalStatus.COMPLETED, move.to)
+        assertEquals(GoalFilter.COMPLETED, move.to.filter)
+        assertEquals(GoalStatus.ACTIVE, move.from)
+    }
+
+    @Test
+    fun undoingAMovePutsTheGoalBack() = runTest {
+        repository.goals.value = listOf(goal("g1"))
+        val viewModel = GoalsViewModel(repository)
+        val move = GoalMove("g1", from = GoalStatus.ACTIVE, action = GoalAction.ARCHIVE, serial = 1)
+        viewModel.setStatus(move.goalId, move.to)
+        viewModel.setStatus(move.goalId, move.from)
+        advanceUntilIdle()
+
+        assertEquals(listOf("g1" to GoalStatus.ARCHIVED, "g1" to GoalStatus.ACTIVE), repository.statusChanges)
+    }
+
+    @Test
     fun pausingGoesToTheRepository() = runTest {
         repository.goals.value = listOf(goal("g1"))
         val viewModel = GoalsViewModel(repository)
@@ -111,6 +133,7 @@ class GoalsUiTest {
         assertEquals(BigDecimal("6000.50"), draft.target)
         assertEquals("wallet", draft.accountId)
         assertTrue(viewModel.uiState.value.isDone)
+        assertTrue(viewModel.uiState.value.isSaved)
     }
 
     @Test
@@ -130,5 +153,21 @@ class GoalsUiTest {
         val draft = repository.created.single()
         assertEquals("w1", draft.assetGroupId)
         assertEquals(null, draft.assetId)
+    }
+
+    @Test
+    fun onlyAnOpenGoalPastHalfwaySaysWhatIsLeft() {
+        // Early on, the saved amount is what motivates: nothing extra.
+        assertEquals(null, goal(target = "8000", current = "3999.99").amountToGo())
+        // From halfway, what's left to the end.
+        assertEquals(BigDecimal("4000.00"), goal(target = "8000", current = "4000").amountToGo()?.amount)
+        assertEquals(
+            BigDecimal("3000.00"),
+            goal(target = "8000", current = "5000", status = GoalStatus.PAUSED).amountToGo()?.amount,
+        )
+        // Reached, completed or archived: nothing is left to save.
+        assertEquals(null, goal(target = "8000", current = "8200").amountToGo())
+        assertEquals(null, goal(target = "8000", current = "6000", status = GoalStatus.COMPLETED).amountToGo())
+        assertEquals(null, goal(target = "8000", current = "6000", status = GoalStatus.ARCHIVED).amountToGo())
     }
 }

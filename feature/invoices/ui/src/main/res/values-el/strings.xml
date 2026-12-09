@@ -537,4 +537,5 @@
         <item quantity="one">%d ληξιπρόθεσμο</item>
         <item quantity="other">%d ληξιπρόθεσμα</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">Περισσότερες επιλογές</string>
 </resources>

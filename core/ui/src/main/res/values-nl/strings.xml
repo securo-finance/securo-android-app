@@ -18,6 +18,7 @@
     <string name="core_ui_cancel">Annuleren</string>
     <string name="core_ui_edit">Bewerken</string>
     <string name="core_ui_save">Opslaan</string>
+    <string name="core_ui_saved">Opgeslagen</string>
     <string name="core_ui_clear">Wissen</string>
     <string name="core_ui_back">Terug</string>
     <string name="core_ui_search">Zoeken</string>
@@ -153,6 +154,13 @@
     <string name="core_ui_color_name_purple">Paars</string>
     <string name="core_ui_color_name_pink">Roze</string>
     <string name="core_ui_color_name_gray">Grijs</string>
+    <string name="core_ui_color_name_amber">Amber</string>
+    <string name="core_ui_color_name_lime">Limoen</string>
+    <string name="core_ui_color_name_emerald">Smaragd</string>
+    <string name="core_ui_color_name_cyan">Cyaan</string>
+    <string name="core_ui_color_name_light_blue">Lichtblauw</string>
+    <string name="core_ui_color_name_indigo">Indigo</string>
+    <string name="core_ui_color_name_violet">Violet</string>
     <string name="core_ui_color_swatch">%1$s, %2$d van %3$d</string>
     <string name="core_ui_permission_allow">Toestaan</string>
     <string name="core_ui_permission_not_now">Niet nu</string>
@@ -162,6 +170,7 @@
     <string name="core_ui_clear_selection">Selectie wissen</string>
     <string name="core_ui_retry">Opnieuw proberen</string>
     <string name="core_ui_read_only_workspace">Je kunt deze werkruimte bekijken, maar niet wijzigen. Vraag de eigenaar om bewerkrechten.</string>
+    <string name="core_ui_account_closing">Je account wordt gesloten op %1$s. Tot dan kun je alles bekijken en exporteren, maar niets wijzigen.</string>
     <string name="core_ui_file_unreadable">Kon het bestand niet lezen</string>
     <string name="core_ui_file_empty">Het bestand is leeg</string>
     <string name="core_ui_file_too_large">Het bestand is te groot</string>
@@ -193,5 +202,13 @@
     <string name="core_ui_emoji_section_sport">Sport</string>
     <string name="core_ui_emoji_section_travel">Reizen</string>
     <string name="core_ui_notifications">Meldingen</string>
+    <string name="core_ui_hide_amounts">Bedragen verbergen</string>
+    <string name="core_ui_show_amounts">Bedragen tonen</string>
     <string name="core_ui_notifications_unread">Meldingen, %1$d ongelezen</string>
+    <string name="core_ui_arrow_to">naar</string>
+    <string name="core_ui_close">Sluiten</string>
+    <string name="core_ui_show_months">Maanden tonen</string>
+    <string name="core_ui_agent">Agent</string>
+    <string name="core_ui_agent_working">Agent, antwoordt nu</string>
+    <string name="core_ui_agent_unread">Agent, %1$d nieuwe antwoorden</string>
 </resources>

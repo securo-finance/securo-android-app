@@ -128,7 +128,10 @@ data class ScheduleSummary(
     val pausedCount: Int,
     val endedCount: Int,
     val byCurrency: List<ScheduleCurrencySummary>,
-)
+) {
+    /** No agreement in any state: the workspace has none yet. */
+    val isEmpty: Boolean get() = activeCount + pausedCount + endedCount == 0
+}
 
 /** One period of an agreement, and whether an invoice already bills it. */
 data class SchedulePeriod(val sequence: Int, val start: LocalDate, val end: LocalDate, val taken: Boolean)

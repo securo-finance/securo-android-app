@@ -32,6 +32,9 @@
     <string name="feature_transactions_ui_discard">破棄</string>
     <string name="feature_transactions_ui_empty_title">今月の取引はありません</string>
     <string name="feature_transactions_ui_empty_body">下のボタンで追加するか、下に引いて更新してください。</string>
+    <string name="feature_transactions_ui_empty_body_import">銀行の明細から1か月分をまとめて取り込むか、取引を1件ずつ追加しましょう。</string>
+    <string name="feature_transactions_ui_empty_body_viewer">今月記録された取引がここに表示されます。</string>
+    <string name="feature_transactions_ui_empty_import">明細を取り込む</string>
     <string name="feature_transactions_ui_no_match_title">一致する取引はありません</string>
     <string name="feature_transactions_ui_no_match_body">別の検索を試すか、フィルタをクリアしてください。</string>
     <string name="feature_transactions_ui_not_cached_title">この月はまだこのデバイスにありません</string>
@@ -87,9 +90,6 @@
     <string name="feature_transactions_ui_exclude">レポートから除外</string>
     <string name="feature_transactions_ui_exclude_body">残高には含まれますが、収支レポートには含まれません。</string>
     <string name="feature_transactions_ui_delete">削除</string>
-    <string name="feature_transactions_ui_delete_title">取引を削除しますか？</string>
-    <string name="feature_transactions_ui_delete_body">この取引とその添付ファイルが削除されます。</string>
-    <string name="feature_transactions_ui_delete_transfer_body">この振替の両側が削除されます。</string>
     <string name="feature_transactions_ui_notice_shared">グループの他のメンバーが共有した取引です。閲覧のみ可能です。</string>
     <string name="feature_transactions_ui_notice_synced">銀行と同期した取引です。変更できるのはカテゴリ、メモ、フラグのみです。</string>
     <string name="feature_transactions_ui_notice_synced_rename">銀行と同期した取引です。金額、日付、口座は銀行からのものです。名前は変更でき、銀行のテキストは保持されます。</string>
@@ -196,7 +196,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s は添付されませんでした: Securo が受け付けませんでした。</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s は添付されませんでした: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s は添付されませんでした: このデバイスに保存したコピーが読み取れなくなりました。</string>
-    <string name="feature_transactions_ui_attachments_loading">添付ファイルを読み込み中…</string>
     <string name="feature_transactions_ui_attachments_load_failed">添付ファイルを読み込めませんでした。</string>
     <string name="feature_transactions_ui_attachments_retry">再試行</string>
     <string name="feature_transactions_ui_attachments_add_first">タップしてファイルを追加</string>
@@ -280,7 +279,7 @@
         <item quantity="other">%1$d 件の取引を割り勘</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">各取引をこれらのメンバーと分担します。金額を指定する場合は、1 件ずつフォームで割り勘してください。</string>
-    <string name="feature_transactions_ui_bulk_group_none">割り勘するグループがまだありません。管理 › グループで作成してください。</string>
+    <string name="feature_transactions_ui_bulk_group_none">割り勘するグループがまだありません。資産状況 › グループで作成してください。</string>
     <string name="feature_transactions_ui_bulk_group_skips">振替、手数料、分割払い、割り勘済みの取引はそのままです。</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="other">%1$d 件の取引をグループで割り勘しました</item>
@@ -344,7 +343,9 @@
     <string name="feature_transactions_ui_paid">支払い済み</string>
     <string name="feature_transactions_ui_paid_body">お金はすでに動いています。まだ支払っていない請求はオフにします。</string>
     <string name="feature_transactions_ui_badge_unpaid">未払い</string>
-    <string name="feature_transactions_ui_extra_options">追加オプション</string>
+    <string name="feature_transactions_ui_more_details">その他の詳細</string>
+    <string name="feature_transactions_ui_save_check">確認してください: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">通貨、手数料、メモなど</string>
     <string name="feature_transactions_ui_badge_new">新規</string>
     <string name="feature_transactions_ui_filter_unreviewed">未確認</string>
     <string name="feature_transactions_ui_mark_all_reviewed">すべて確認済みにする</string>
@@ -359,6 +360,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">受け取った金額の範囲で、各人の支払額を入力してください。</string>
     <string name="feature_transactions_ui_receipt_read">レシートを読み取る</string>
     <string name="feature_transactions_ui_receipt_reading">レシートを読み取っています…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">まだ読み取っています。1分ほどかかることがあります。</string>
     <string name="feature_transactions_ui_receipt_title">レシート</string>
     <string name="feature_transactions_ui_receipt_matches">一致</string>
     <string name="feature_transactions_ui_receipt_attach">添付</string>
@@ -430,4 +432,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">精算あり</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">精算にあたる</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">未紐付け</string>
+    <string name="feature_transactions_ui_caught_up_title">すべて完了!</string>
+    <string name="feature_transactions_ui_caught_up_body">確認する取引はありません</string>
+    <string name="feature_transactions_ui_show_all">すべて表示</string>
+    <string name="feature_transactions_ui_deleted_undo">取引を削除しました</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">振替を削除しました</string>
+    <string name="feature_transactions_ui_undo">元に戻す</string>
+    <string name="feature_transactions_ui_mark_reviewed">確認済みにする</string>
+    <string name="feature_transactions_ui_date_today">今日</string>
+    <string name="feature_transactions_ui_date_yesterday">昨日</string>
+    <string name="feature_transactions_ui_bulk_total">合計</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">%1$s とのリンクを解除しました</string>
+    <string name="feature_transactions_ui_set_category">カテゴリを設定</string>
 </resources>

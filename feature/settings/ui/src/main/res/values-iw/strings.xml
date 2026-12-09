@@ -248,8 +248,26 @@
     <string name="feature_settings_ui_access_log_ip">IP %1$s</string>
     <string name="feature_settings_ui_access_log_load_more">טען עוד</string>
     <string name="feature_settings_ui_access_log_error">לא ניתן לטעון את יומן הגישה.</string>
-    <string name="feature_settings_ui_access_log_email">כתובת %1$s → %2$s</string>
+    <string name="feature_settings_ui_access_log_email">כתובת %1$s ← %2$s</string>
     <string name="feature_settings_ui_access_log_email_pending">ממתין לאישור בעל החשבון</string>
     <string name="feature_settings_ui_access_log_other_changes">שונה גם: %1$s</string>
     <string name="feature_settings_ui_access_log_unsupported">השרת שלך עדיין לא שומר יומן גישה. נדרש Securo 0.23 ומעלה.</string>
+    <string name="feature_settings_ui_section_organize">ארגון</string>
+    <string name="feature_settings_ui_organize_categories">קטגוריות</string>
+    <string name="feature_settings_ui_organize_categories_body">שמות, צבעים וקבוצות להוצאות שלכם</string>
+    <string name="feature_settings_ui_organize_payees">מוטבים</string>
+    <string name="feature_settings_ui_organize_payees_body">אנשים וחברות שאתם משלמים להם</string>
+    <string name="feature_settings_ui_organize_rules">כללים</string>
+    <string name="feature_settings_ui_organize_rules_body">קטגוריות ותיאורים אוטומטיים</string>
+    <string name="feature_settings_ui_organize_import">ייבוא</string>
+    <string name="feature_settings_ui_organize_import_body">דפי חשבון: CSV, OFX, QIF, CAMT</string>
+    <string name="feature_settings_ui_organize_connections">חיבורי בנק</string>
+    <string name="feature_settings_ui_organize_connections_body">בנקים שמסנכרנים חשבונות ותנועות</string>
+    <string name="feature_settings_ui_page_account_body">סביבת עבודה, מטבע, שרת, התנתקות</string>
+    <string name="feature_settings_ui_page_organize_body">קטגוריות, מוטבים, כללים, ייבוא</string>
+    <string name="feature_settings_ui_page_appearance_body">ערכת נושא, צבעים, צבע סביבת העבודה</string>
+    <string name="feature_settings_ui_page_privacy_body">הסתרת סכומים, צילומי מסך, לוגואים</string>
+    <string name="feature_settings_ui_page_security_body">טביעת אצבע, סיסמה, אימות דו־שלבי</string>
+    <string name="feature_settings_ui_page_transactions_body">מסים ועמלות, קבצים מצורפים</string>
+    <string name="feature_settings_ui_page_data_body">עותק לא מקוון, גיבויים, ייצוא</string>
 </resources>

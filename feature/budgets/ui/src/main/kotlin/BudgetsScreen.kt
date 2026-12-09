@@ -1,5 +1,12 @@
 package com.usesecuro.feature.budgets.ui
 
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.EditCalendar
+import androidx.compose.material.icons.Icons
+import com.usesecuro.core.ui.fab.rememberExpandableFabState
+import com.usesecuro.core.ui.fab.closesFabMenuOnOutsideTap
+import com.usesecuro.core.ui.fab.SectionFabMenu
+import com.usesecuro.core.ui.fab.FabAction
 import com.usesecuro.core.designsystem.component.ShimmerColumns
 import com.usesecuro.core.ui.network.shouldShow
 import com.usesecuro.core.ui.network.LocalOfflineNotice
@@ -9,6 +16,8 @@ import kotlinx.datetime.DateTimeUnit
 import androidx.compose.foundation.layout.FlowRow
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.usesecuro.core.ui.layout.ScrollToTopOnReselect
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -18,6 +27,7 @@ import com.usesecuro.core.designsystem.theme.contentWidth
 import androidx.navigation3.runtime.NavKey
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.MovingCell
 import com.usesecuro.core.ui.badge.BadgeSize
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -37,11 +47,15 @@ import com.usesecuro.core.designsystem.component.rememberFabScrollVisibility
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.WindowInsets
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -72,10 +86,12 @@ internal fun BudgetsRoute(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     onNavigate: (NavKey) -> Unit = {},
+    embedded: Boolean = false,
     viewModel: BudgetsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BudgetsScreen(
+        embedded = embedded,
         uiState = uiState,
         onSelectMonth = viewModel::selectMonth,
         onRefresh = { viewModel.refresh(showProgress = true) },
@@ -105,6 +121,8 @@ internal fun BudgetsScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     menu: BudgetsMenuActions = BudgetsMenuActions(),
+    /** Shown as a pane under a section's own bar (Plan): no title bar of its own. */
+    embedded: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val snackbarHostState = remember { SnackbarHostState() }
@@ -115,7 +133,7 @@ internal fun BudgetsScreen(
     val offlineText = stringResource(R.string.feature_budgets_ui_error_offline)
     LaunchedEffect(errorText) {
         if (errorText != null) {
-            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText)
+            if (offlineNotice.shouldShow(errorText, offlineText)) snackbarHostState.showSnackbar(errorText, SnackbarTone.Error)
             onDismissError()
         }
     }
@@ -123,17 +141,40 @@ internal fun BudgetsScreen(
 
     // The FAB steps aside while the content scrolls down, so it doesn't cover amounts.
     val fab = rememberFabScrollVisibility()
+    val fabMenu = rememberExpandableFabState()
     Scaffold(
-        modifier = modifier.nestedScroll(fab.connection),
+        modifier = modifier.nestedScroll(fab.connection).closesFabMenuOnOutsideTap(fabMenu),
+        // Embedded under the host's bar, which already handles the system bars.
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
-            SecuroTopAppBar(
-                title = stringResource(R.string.feature_budgets_ui_title),
-                onBack = onBack,
-                showProfile = true,
-            )
+            if (!embedded) {
+                SecuroTopAppBar(
+                    title = stringResource(R.string.feature_budgets_ui_title),
+                    onBack = onBack,
+                    // A section's first screen shows the avatar; opened from elsewhere, the back arrow.
+                    showProfile = onBack == null,
+                )
+            }
         },
         floatingActionButton = {
-            if (LocalWorkspaceAccess.current.canWrite) {
+            val canWrite = LocalWorkspaceAccess.current.canWrite
+            if (embedded) {
+                // In Plan: the section's menu, with the agent.
+                val add = stringResource(R.string.feature_budgets_ui_add)
+                val planNext = stringResource(R.string.feature_budgets_ui_plan_next_month)
+                val nextMonth = uiState.currentMonth.plus(1, DateTimeUnit.MONTH)
+                SectionFabMenu(
+                    // Under the agent: next month's budgets, then Add budget nearest the button.
+                    actions = listOfNotNull(
+                        FabAction(Icons.Rounded.EditCalendar, planNext) { onSelectMonth(nextMonth) }
+                            .takeIf { uiState.month != nextMonth },
+                        FabAction(Icons.Rounded.Add, add) { onOpenEditor(BudgetEditorKey(month)) }.takeIf { canWrite },
+                    ),
+                    state = fabMenu,
+                    visible = fab.visible,
+                    modifier = Modifier.floatingNavBarPadding(),
+                )
+            } else if (canWrite) {
                 SecuroExtendedFab(
                     visible = fab.visible,
                     modifier = Modifier.floatingNavBarPadding(),
@@ -142,19 +183,20 @@ internal fun BudgetsScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         // Months are pages, as on the Dashboard: a swipe changes the month; the strip follows it.
         MonthPager(
             month = uiState.month,
-            // Next month is always there: "Copy to next month" and budgets planned ahead are seen and
-            // edited where they apply.
-            lastMonth = if (SHOW_FUTURE_MONTHS) uiState.lastMonth else uiState.currentMonth.plus(
-                1,
-                DateTimeUnit.MONTH
-            ),
+            // The strip ends at the current month, like Home's and Transactions'. Next month joins it
+            // only while it's open ("Plan next month" in Plan's FAB menu), so budgets planned ahead
+            // are seen and edited where they apply.
+            lastMonth = if (SHOW_FUTURE_MONTHS) uiState.lastMonth else maxOf(uiState.currentMonth, uiState.month),
             onMonthChange = onSelectMonth,
             modifier = Modifier.fillMaxSize().padding(padding),
+            // Under Plan's bar and switch, a month of budgets is longer than the screen: reading down,
+            // the strip gives its height back to the rows, and any scroll up brings it back.
+            hidesHeaderOnScroll = true,
             header = { months, shown, show ->
                 MonthHeader(
                     months,
@@ -165,7 +207,7 @@ internal fun BudgetsScreen(
                 )
             },
         ) {
-            PullToRefreshBox(
+            SecuroPullToRefreshBox(
                 isRefreshing = uiState.isRefreshing,
                 onRefresh = onRefresh,
                 modifier = Modifier.fillMaxSize(),
@@ -182,9 +224,12 @@ internal fun BudgetsScreen(
                     val bottom = dims.layout.fabClearance + dims.layout.floatingNavBarClearance
                     // The page left under the month strip, for an empty month's message to center in.
                     val emptyHeight = (maxHeight - dims.spacing.s - bottom).coerceAtLeast(0.dp)
+                    val gridState = rememberLazyGridState()
+                    ScrollToTopOnReselect(gridState)
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(if (wide) 2 else 1),
                         modifier = Modifier.fillMaxSize(),
+                        state = gridState,
                         // Room at the bottom so the button never covers the last row.
                         contentPadding = PaddingValues(
                             start = side,
@@ -224,6 +269,7 @@ internal fun BudgetsScreen(
 
                             else -> budgetItems(
                                 presentation,
+                                uiState.pace,
                                 month,
                                 onOpenEditor,
                                 onDiscard,
@@ -239,6 +285,7 @@ internal fun BudgetsScreen(
 
 private fun LazyGridScope.budgetItems(
     p: BudgetsPresentation,
+    pace: MonthPace?,
     month: String,
     onOpenEditor: (BudgetEditorKey) -> Unit,
     onDiscard: (String) -> Unit,
@@ -248,59 +295,47 @@ private fun LazyGridScope.budgetItems(
 ) {
     // When the spending was fetched, above the summary (like the Dashboard), not after every row.
     p.spendingFetchedAtEpochMillis?.let { fetchedAt ->
-        item(key = BudgetsScreenKeys.UPDATED.key, span = FullLine) {
-            UpdatedLine(
-                fetchedAt
-            )
-        }
+        item(key = BudgetsScreenKeys.UPDATED.key, span = FullLine) { MovingCell { UpdatedLine(fetchedAt) } }
     }
     if (p.budgeted.isNotEmpty()) {
         if (p.showsSummary) {
-            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { SummaryCard(p) }
+            item(key = BudgetsScreenKeys.SUMMARY.key, span = FullLine) { MovingCell { SummaryCard(p, pace) } }
         }
         item(key = BudgetsScreenKeys.BUDGETED_HEADER.key, span = FullLine) {
-            SectionHeader(
-                R.string.feature_budgets_ui_section_budgets,
-                action = menu
-            )
+            MovingCell { SectionHeader(R.string.feature_budgets_ui_section_budgets, action = menu) }
         }
         items(p.budgeted, key = { "${BudgetsScreenKeys.BUDGET.key}-${it.categoryId}" }) { line ->
-            BudgetRow(
-                line = line,
-                onClick = { onOpenEditor(BudgetEditorKey(month, budgetId = line.budget!!.id)) },
-                onDiscard = { onDiscard(line.budget!!.id) },
-            )
+            MovingCell {
+                BudgetRow(
+                    line = line,
+                    onClick = { onOpenEditor(BudgetEditorKey(month, budgetId = line.budget!!.id)) },
+                    onDiscard = { onDiscard(line.budget!!.id) },
+                )
+            }
         }
         // Without the summary, its note on what the spending counts goes under the only budget.
         if (!p.showsSummary) {
             item(key = BudgetsScreenKeys.PROJECTED_NOTE.key, span = FullLine) {
-                ProjectedNote(Modifier.contentWidth())
+                MovingCell { ProjectedNote(Modifier.contentWidth()) }
             }
         }
     } else {
         // Spending but no budgets: the message (with the options) instead of an empty "Budgets" heading.
         item(key = BudgetsScreenKeys.NO_BUDGETS.key, span = FullLine) {
-            BudgetsEmptyState(onAdd = { onOpenEditor(BudgetEditorKey(month)) }, options = options)
+            MovingCell { BudgetsEmptyState(onAdd = { onOpenEditor(BudgetEditorKey(month)) }, options = options) }
         }
     }
     if (p.unbudgeted.isNotEmpty()) {
         item(
             key = BudgetsScreenKeys.UNBUDGETED_HEADER.key,
             span = FullLine
-        ) { SectionHeader(R.string.feature_budgets_ui_section_unbudgeted) }
+        ) { MovingCell { SectionHeader(R.string.feature_budgets_ui_section_unbudgeted) } }
         items(
             p.unbudgeted,
             key = { "${BudgetsScreenKeys.SPENDING.key}-${it.categoryId}" }) { line ->
-            UnbudgetedRow(
-                line,
-                onSetBudget = {
-                    onOpenEditor(
-                        BudgetEditorKey(
-                            month,
-                            categoryId = line.categoryId
-                        )
-                    )
-                })
+            MovingCell {
+                UnbudgetedRow(line, onSetBudget = { onOpenEditor(BudgetEditorKey(month, categoryId = line.categoryId)) })
+            }
         }
     }
 }
@@ -349,7 +384,7 @@ private fun MonthHeader(
 private const val SHOW_FUTURE_MONTHS = false
 
 @Composable
-private fun SummaryCard(p: BudgetsPresentation) {
+private fun SummaryCard(p: BudgetsPresentation, pace: MonthPace?) {
     val dims = MaterialTheme.dims
     val locale = LocalLocale.current.platformLocale
     val over = p.remaining.amount.signum() < 0
@@ -368,7 +403,7 @@ private fun SummaryCard(p: BudgetsPresentation) {
                 itemVerticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(dims.spacing.xsPlus)
             ) {
-                MoneyText(p.totalSpent, style = MaterialTheme.typography.headlineMedium)
+                MoneyText(p.totalSpent, style = MaterialTheme.typography.headlineMedium, rollOnChange = true)
                 Text(
                     stringResource(
                         R.string.feature_budgets_ui_of_amount,
@@ -382,6 +417,7 @@ private fun SummaryCard(p: BudgetsPresentation) {
             LimitProgressBar(
                 fraction = (p.usedFraction ?: 0.0).toFloat(),
                 modifier = Modifier.fillMaxWidth().height(dims.bar.thick),
+                paceFraction = pace?.fraction,
             )
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -408,7 +444,14 @@ private fun SummaryCard(p: BudgetsPresentation) {
                     )
                 }
             }
-            ProjectedNote()
+            // The month's money as a daily allowance: a number to act on today, not only a total.
+            pace?.perDay(p.remaining)?.let { perDay ->
+                Text(
+                    stringResource(R.string.feature_budgets_ui_per_day, amountText(perDay)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            ProjectedNote(showsPaceMark = pace != null)
             if (p.overCount > 0 || p.warningCount > 0) {
                 Row(horizontalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
                     if (p.overCount > 0) {
@@ -435,11 +478,15 @@ private fun SummaryCard(p: BudgetsPresentation) {
     }
 }
 
-/** What the spent amounts count: pending and projected transactions too. */
+/**
+ * What the spent amounts count: pending and projected transactions too. With [showsPaceMark],
+ * it also says what the tick on the summary's bar means, as one note.
+ */
 @Composable
-private fun ProjectedNote(modifier: Modifier = Modifier) {
+private fun ProjectedNote(modifier: Modifier = Modifier, showsPaceMark: Boolean = false) {
+    val note = stringResource(R.string.feature_budgets_ui_includes_projected)
     Text(
-        stringResource(R.string.feature_budgets_ui_includes_projected),
+        if (showsPaceMark) "$note\n${stringResource(R.string.feature_budgets_ui_pace_mark)}" else note,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier,

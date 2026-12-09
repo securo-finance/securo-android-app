@@ -18,7 +18,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FilterList
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -50,7 +50,8 @@ import com.usesecuro.feature.reports.repositoryapi.AccountCollection
 
 /**
  * The Reports top bar's account filter: "All accounts", an account's name, "3 accounts" or a
- * collection's name, after a filter icon; in the primary color while it narrows the reports.
+ * collection's name, after the filter glyph every filter in the app opens on (`Tune`); in the primary
+ * color while it narrows the reports.
  */
 @Composable
 internal fun AccountFilterButton(
@@ -79,7 +80,7 @@ internal fun AccountFilterButton(
         modifier = modifier.widthIn(max = dims.layout.topBarFilterMaxWidth),
     ) {
         Icon(
-            Icons.Rounded.FilterList,
+            Icons.Rounded.Tune,
             contentDescription = null,
             modifier = Modifier.size(ButtonDefaults.IconSize)
         )

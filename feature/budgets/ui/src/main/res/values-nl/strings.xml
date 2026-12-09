@@ -40,6 +40,8 @@
     <string name="feature_budgets_ui_over">%1$s te veel</string>
     <string name="feature_budgets_ui_used">%1$s gebruikt</string>
     <string name="feature_budgets_ui_includes_projected">Inclusief openstaande en verwachte uitgaven</string>
+    <string name="feature_budgets_ui_per_day">Houd het bij %1$s per dag om binnen budget te blijven</string>
+    <string name="feature_budgets_ui_pace_mark">De markering is waar een gelijkmatig tempo vandaag zou zijn</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d over budget</item>
         <item quantity="other">%d over budget</item>
@@ -102,4 +104,7 @@
     <string name="feature_budgets_ui_copy_from">Kopiëren van een vorige maand</string>
     <string name="feature_budgets_ui_copy_from_title">Kopiëren van %1$s</string>
     <string name="feature_budgets_ui_copy_none">Die maand heeft geen budgetten om te kopiëren</string>
+    <string name="feature_budgets_ui_context_past">Uitgegeven die maand: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Uitgegeven die maand: %1$s · Maand ervoor: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Volgende maand plannen</string>
 </resources>

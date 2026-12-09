@@ -16,11 +16,25 @@
     <string name="feature_dashboard_ui_spending_by_category">Витрати за категоріями</string>
     <string name="feature_dashboard_ui_no_spending">Цього місяця витрат немає.</string>
     <string name="feature_dashboard_ui_other">Інше</string>
+    <string name="feature_dashboard_ui_no_category">Без категорії</string>
     <string name="feature_dashboard_ui_total">Усього</string>
     <string name="feature_dashboard_ui_trend">Доходи й витрати за останні 6 місяців</string>
     <string name="feature_dashboard_ui_trend_note">Поточний місяць враховує також очікувані та майбутні операції.</string>
     <string name="feature_dashboard_ui_trend_chart_hidden">Доходи й витрати за кожен місяць за останні 6 місяців</string>
     <string name="feature_dashboard_ui_upcoming">Найближче цього місяця</string>
+    <string name="feature_dashboard_ui_upcoming_bills">Рахунки до сплати</string>
+    <string name="feature_dashboard_ui_upcoming_income">Дохід</string>
+    <string name="feature_dashboard_ui_cards_title">Кредитні картки</string>
+    <string name="feature_dashboard_ui_cards_after_paying">Після оплати лишиться %1$s</string>
+    <string name="feature_dashboard_ui_cards_overdue">Прострочено</string>
+    <string name="feature_dashboard_ui_cards_due_today">Сплата сьогодні</string>
+    <plurals name="feature_dashboard_ui_cards_due_in">
+        <item quantity="one">Сплата через %1$d день</item>
+        <item quantity="few">Сплата через %1$d дні</item>
+        <item quantity="many">Сплата через %1$d днів</item>
+        <item quantity="other">Сплата через %1$d дня</item>
+    </plurals>
+    <string name="feature_dashboard_ui_cards_next_due">Наступний платіж до</string>
     <plurals name="feature_dashboard_ui_uncategorized">
         <item quantity="one">%,d операція без категорії</item>
         <item quantity="few">%,d операції без категорії</item>
@@ -113,4 +127,23 @@
     <string name="feature_dashboard_ui_category_search">Пошук категорій</string>
     <string name="feature_dashboard_ui_category_none">Категорій поки немає</string>
     <string name="feature_dashboard_ui_categorize_skipped">Цю транзакцію тут не можна віднести до категорії.</string>
+    <string name="feature_dashboard_ui_shortcut_expense">Витрата</string>
+    <string name="feature_dashboard_ui_shortcut_income">Дохід</string>
+    <string name="feature_dashboard_ui_shortcut_transfer">Переказ</string>
+    <string name="feature_dashboard_ui_shortcut_search">Пошук</string>
+    <string name="feature_dashboard_ui_recent">Транзакції за період</string>
+    <string name="feature_dashboard_ui_view_all">Усі</string>
+    <string name="feature_dashboard_ui_attention">Потребує уваги</string>
+    <string name="feature_dashboard_ui_flagged">Позначені транзакції</string>
+    <string name="feature_dashboard_ui_flagged_overdue">Прострочено: %1$d</string>
+    <string name="feature_dashboard_ui_reconnect_detail">Перепідключіть, щоб синхронізація тривала</string>
+    <plurals name="feature_dashboard_ui_broken_connections">
+        <item quantity="one">%d банківське підключення</item>
+        <item quantity="few">%d банківські підключення</item>
+        <item quantity="many">%d банківських підключень</item>
+        <item quantity="other">%d банківського підключення</item>
+    </plurals>
+    <string name="feature_dashboard_ui_personalize">Налаштувати огляд</string>
+    <string name="feature_dashboard_ui_personalize_note">Виберіть, які картки показувати. Підсумок і сповіщення видно завжди.</string>
+    <string name="feature_dashboard_ui_card_shortcuts">Швидкі дії</string>
 </resources>

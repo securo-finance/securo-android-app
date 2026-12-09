@@ -1,5 +1,7 @@
 package com.usesecuro.feature.invoices.ui.recurring
 
+import com.usesecuro.core.designsystem.icon.SecuroIcons
+import androidx.compose.ui.res.painterResource
 import com.usesecuro.core.designsystem.component.SecuroCard
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.FlowRow
@@ -25,10 +27,10 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.badge.StatusBadge
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.state.ErrorState
@@ -119,7 +122,7 @@ internal fun SchedulesScreen(
                 onBack = onBack
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite && !uiState.isNotAvailable) {
                 SecuroExtendedFab(
@@ -129,7 +132,7 @@ internal fun SchedulesScreen(
             }
         },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)
@@ -212,8 +215,12 @@ private fun LazyListScope.scheduleItems(
 
         schedules == null -> item(key = SchedulesScreenItem.LOADING.key) { ShimmerList(rows = LOADING_ROWS) }
         schedules.isEmpty() -> emptyStateItem(key = SchedulesScreenItem.EMPTY.key) {
+            // With no agreement in any state, the opening Active tab says so too: "none in this
+            // state" would send people tab to tab looking for agreements that don't exist.
+            val noneYet = uiState.status == null || uiState.summary?.isEmpty == true
             EmptyState(
-                message = stringResource(if (uiState.status == null) R.string.feature_invoices_ui_schedules_empty else R.string.feature_invoices_ui_schedules_empty_filtered),
+                message = stringResource(if (noneYet) R.string.feature_invoices_ui_schedules_empty else R.string.feature_invoices_ui_schedules_empty_filtered),
+                icon = painterResource(SecuroIcons.Repeat).takeIf { noneYet },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = MaterialTheme.dims.layout.loadingTop),
             )
@@ -222,7 +229,9 @@ private fun LazyListScope.scheduleItems(
         else -> items(schedules, key = { it.id }) { schedule ->
             ScheduleRow(
                 schedule,
-                onClick = { onOpen(schedule.id) })
+                onClick = { onOpen(schedule.id) },
+                modifier = listItemMotion(),
+            )
         }
     }
 }

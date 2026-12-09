@@ -21,8 +21,10 @@ private fun SheetMenuPreview() {
         Surface {
             Column {
                 SheetTitle("Groceries")
-                SheetAction(Icons.Rounded.Edit, "Edit", onClick = {})
-                SheetAction(Icons.Rounded.Delete, "Delete", onClick = {}, destructive = true)
+                SheetItems {
+                    SheetAction(Icons.Rounded.Edit, "Edit", onClick = {})
+                    SheetAction(Icons.Rounded.Delete, "Delete", onClick = {}, destructive = true)
+                }
             }
         }
     }
@@ -35,7 +37,7 @@ private fun SheetChoicePreview() {
         Surface {
             Column {
                 SheetTitle("Sort by", supportingText = "Applies to this list only.")
-                Column(Modifier.selectableGroup()) {
+                SheetItems(Modifier.selectableGroup()) {
                     SheetChoice("Name", selected = true, onClick = {})
                     SheetChoice(
                         "Most used",

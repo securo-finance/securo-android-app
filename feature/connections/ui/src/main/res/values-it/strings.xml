@@ -29,11 +29,11 @@
     </plurals>
     <string name="feature_connections_ui_rate_limited">%1$s ha chiesto di attendere prima della prossima sincronizzazione, quindi non è arrivato nulla di nuovo</string>
     <string name="feature_connections_ui_disconnected">%1$s scollegata</string>
+    <string name="feature_connections_ui_connected">Banca collegata con successo</string>
+    <string name="feature_connections_ui_reconnected">Banca riconnessa correttamente</string>
     <string name="feature_connections_ui_no_browser">Nessun browser su questo telefono può aprire la pagina</string>
     <string name="feature_connections_ui_renew_title">Rinnova connessione</string>
     <string name="feature_connections_ui_choose_provider">Come vuoi collegarti?</string>
-    <string name="feature_connections_ui_no_providers_title">Nessun fornitore bancario</string>
-    <string name="feature_connections_ui_no_providers">Questo server non ha ancora un fornitore bancario configurato. L\'amministratore può aggiungerne uno nella configurazione del server.</string>
     <string name="feature_connections_ui_flow_token">Incolla qui un token di configurazione</string>
     <string name="feature_connections_ui_flow_oauth">Scegli la tua banca, poi approva nel browser</string>
     <string name="feature_connections_ui_flow_web">Solo da Securo sul web</string>
@@ -64,7 +64,6 @@
     <string name="feature_connections_ui_error_no_accounts">La banca non ha condiviso alcun conto. Collegati di nuovo e scegline almeno uno.</string>
     <string name="feature_connections_ui_error_token_used">Quel token di configurazione è già stato usato. Creane uno nuovo e incollalo.</string>
     <string name="feature_connections_ui_error_session_expired">La sessione della banca è scaduta. Ricomincia.</string>
-    <string name="feature_connections_ui_error_not_configured">Questo fornitore non è più configurato sul server.</string>
     <string name="feature_connections_ui_settings_title">Impostazioni connessione</string>
     <string name="feature_connections_ui_settings_name">Nome</string>
     <string name="feature_connections_ui_settings_name_hint">Lascia vuoto per usare il nome della banca.</string>
@@ -89,4 +88,5 @@
     <string name="feature_connections_ui_settings_saved">%1$s aggiornata</string>
     <string name="feature_connections_ui_beta">Beta</string>
     <string name="feature_connections_ui_beta_note">In beta: il collegamento si completa nell\'app web di Securo, non in questa app, quindi serve l\'accesso nel browser.</string>
+    <string name="feature_connections_ui_unavailable">Il collegamento di una banca non è ancora disponibile.</string>
 </resources>

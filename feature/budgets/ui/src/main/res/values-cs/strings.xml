@@ -46,6 +46,8 @@
     <string name="feature_budgets_ui_over">Překročeno o %1$s</string>
     <string name="feature_budgets_ui_used">Vyčerpáno %1$s</string>
     <string name="feature_budgets_ui_includes_projected">Zahrnuje čekající a předpokládané výdaje</string>
+    <string name="feature_budgets_ui_per_day">Držte se %1$s denně, abyste zůstali v rozpočtu</string>
+    <string name="feature_budgets_ui_pace_mark">Značka ukazuje, kde by dnes bylo rovnoměrné tempo</string>
     <plurals name="feature_budgets_ui_over_count">
         <item quantity="one">%d nad rozpočtem</item>
         <item quantity="few">%d nad rozpočtem</item>
@@ -114,4 +116,7 @@
     <string name="feature_budgets_ui_copy_from">Kopírovat z předchozího měsíce</string>
     <string name="feature_budgets_ui_copy_from_title">Kopírovat z %1$s</string>
     <string name="feature_budgets_ui_copy_none">Tento měsíc nemá rozpočty ke zkopírování</string>
+    <string name="feature_budgets_ui_context_past">Utraceno v tom měsíci: %1$s</string>
+    <string name="feature_budgets_ui_context_past_with_previous">Utraceno v tom měsíci: %1$s · Měsíc předtím: %2$s</string>
+    <string name="feature_budgets_ui_plan_next_month">Naplánovat další měsíc</string>
 </resources>

@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_accounts_ui_title">חשבונות</string>
     <string name="feature_accounts_ui_add">הוספת חשבון</string>
+    <string name="feature_accounts_ui_connect_bank">חיבור בנק</string>
     <string name="feature_accounts_ui_manual_accounts">חשבונות ידניים</string>
     <string name="feature_accounts_ui_connected_accounts">חשבונות מחוברים</string>
     <string name="feature_accounts_ui_show_closed">הצגת חשבונות סגורים (%1$d)</string>
@@ -140,4 +141,9 @@
     <string name="feature_accounts_ui_loan_balance_matches">היתרה באפליקציה כבר תואמת. לא נרשם דבר.</string>
     <string name="feature_accounts_ui_latest_transactions">תנועות אחרונות</string>
     <string name="feature_accounts_ui_latest_transactions_empty">אין תנועות של החשבון הזה שמורות במכשיר.</string>
+    <string name="feature_accounts_ui_synced_ago">סונכרן %1$s</string>
+    <string name="feature_accounts_ui_never_synced">עדיין לא סונכרן</string>
+    <string name="feature_accounts_ui_reconnect">חיבור מחדש</string>
+    <string name="feature_accounts_ui_reconnect_needed">יש להתחבר מחדש כדי להמשיך בסנכרון</string>
+    <string name="feature_accounts_ui_utilization">ניצול</string>
 </resources>

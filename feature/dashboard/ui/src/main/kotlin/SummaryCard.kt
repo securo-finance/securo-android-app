@@ -1,6 +1,11 @@
 package com.usesecuro.feature.dashboard.ui
 
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import com.usesecuro.core.designsystem.theme.tabularNumbers
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.runtime.CompositionLocalProvider
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -11,13 +16,12 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
+import com.usesecuro.core.designsystem.theme.ExpandMotion
+import com.usesecuro.core.ui.layout.ExpandChevron
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,6 +63,7 @@ internal fun SummaryCard(
     modifier: Modifier = Modifier,
     incomeChange: Double? = null,
     expensesChange: Double? = null,
+    monthInProgress: Boolean = false,
 ) {
     val dims = MaterialTheme.dims
     val colors = SecuroTheme.extendedColors
@@ -71,48 +76,24 @@ internal fun SummaryCard(
         modifier = modifier.contentWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
-        Column(
-            Modifier.padding(dims.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(dims.spacing.m)
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.feature_dashboard_ui_summary),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f).semantics { heading() },
-                )
-                Icon(
-                    if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(dims.spacing.m)
-            ) {
-                Column(
-                    Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
-                ) {
-                    Label(R.string.feature_dashboard_ui_total_balance)
-                    val balanceColor =
-                        if (figures.totalBalance.amount.signum() < 0) colors.expense else MaterialTheme.colorScheme.onSurface
-                    // The exact amount, like the Accounts tab and Reports: one line, shrinking to fit.
-                    MoneyText(
-                        figures.totalBalance,
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = balanceColor,
-                    )
+        Column(Modifier.padding(dims.spacing.l)) {
+            Column(verticalArrangement = Arrangement.spacedBy(dims.spacing.m)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        stringResource(CoreR.string.core_ui_as_of_today),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        stringResource(R.string.feature_dashboard_ui_summary),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f).semantics { heading() },
                     )
+                    ExpandChevron(expanded, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                SavingsRateColumn(figures.savingsRate)
+                BalanceAndSavingsRate(figures)
             }
-            if (expanded) {
+            // The gap above the details opens and closes with them, so nothing jumps when they settle.
+            AnimatedVisibility(expanded, enter = ExpandMotion.enter(), exit = ExpandMotion.exit()) {
+            Column(
+                Modifier.padding(top = dims.spacing.m),
+                verticalArrangement = Arrangement.spacedBy(dims.spacing.m)
+            ) {
             BalanceNotes(figures)
             HorizontalDivider()
             // Income and expenses side by side, assets always on their own line below them.
@@ -128,7 +109,7 @@ internal fun SummaryCard(
                     color = colors.income,
                     modifier = Modifier.weight(1f)
                 ) {
-                    ChangeNote(incomeChange, isGood = { it >= 0 })
+                    ChangeNote(incomeChange, monthInProgress, isGood = { it >= 0 })
                 }
                 Metric(
                     R.string.feature_dashboard_ui_expenses,
@@ -137,7 +118,7 @@ internal fun SummaryCard(
                     color = colors.expense,
                     modifier = Modifier.weight(1f)
                 ) {
-                    ChangeNote(expensesChange, isGood = { it <= 0 })
+                    ChangeNote(expensesChange, monthInProgress, isGood = { it <= 0 })
                 }
             }
             // Cash and investment accounts split the balance; shown only once the server sends them
@@ -178,26 +159,89 @@ internal fun SummaryCard(
                 )
             }
             }
+            }
+        }
+    }
+}
+
+/**
+ * The balance with the savings rate beside it. When the balance at its full size and the rate no
+ * longer fit side by side (a large font, a long balance), the rate moves under the balance: the
+ * balance keeps the card's whole width and its size, so it is never cut and rarely shrinks. The
+ * hidden-amounts mask is shorter than any amount, so the choice is made on the amount itself and
+ * the card doesn't jump when amounts are hidden or shown.
+ */
+@Composable
+private fun BalanceAndSavingsRate(figures: SummaryFigures) {
+    val dims = MaterialTheme.dims
+    val locale = LocalLocale.current.platformLocale
+    val rate = figures.savingsRate
+    val rateText =
+        remember(rate.percent, locale) { rate.percent?.let { wholePercent(it, locale) } ?: NO_RATE }
+    val balanceText = remember(figures.totalBalance, locale) { figures.totalBalance.format(locale) }
+    val rateLabel = stringResource(R.string.feature_dashboard_ui_savings_rate)
+    val amountStyle = MaterialTheme.typography.headlineSmall
+    val labelStyle = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = LocalDensity.current
+        val gap = dims.spacing.m
+        val sideBySide = remember(balanceText, rateText, rateLabel, maxWidth, density, amountStyle, labelStyle) {
+            fun width(text: String, style: TextStyle) =
+                measurer.measure(text, style.tabularNumbers, softWrap = false, maxLines = 1, density = density).size.width
+            val rateWidth = maxOf(width(rateText, amountStyle), width(rateLabel, labelStyle))
+            width(balanceText, amountStyle) + rateWidth + with(density) { gap.roundToPx() } <=
+                with(density) { maxWidth.roundToPx() }
+        }
+        if (sideBySide) {
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                BalanceColumn(figures.totalBalance, Modifier.weight(1f))
+                SavingsRateColumn(rateLabel, rateText, rate.tone, Alignment.End)
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                BalanceColumn(figures.totalBalance)
+                SavingsRateColumn(rateLabel, rateText, rate.tone, Alignment.Start)
+            }
         }
     }
 }
 
 @Composable
-private fun SavingsRateColumn(rate: SavingsRate) {
+private fun BalanceColumn(balance: Money, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    val locale = LocalLocale.current.platformLocale
-    val text =
-        remember(rate.percent, locale) { rate.percent?.let { wholePercent(it, locale) } ?: NO_RATE }
-    val color = when (rate.tone) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)) {
+        Label(R.string.feature_dashboard_ui_total_balance)
+        val balanceColor =
+            if (balance.amount.signum() < 0) SecuroTheme.extendedColors.expense else MaterialTheme.colorScheme.onSurface
+        // The exact amount, like the Accounts tab and Reports: one line, shrinking only as a last resort.
+        MoneyText(
+            balance,
+            style = MaterialTheme.typography.headlineSmall,
+            color = balanceColor,
+            rollOnChange = true,
+        )
+        Text(
+            stringResource(CoreR.string.core_ui_as_of_today),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SavingsRateColumn(label: String, text: String, tone: Tone, alignment: Alignment.Horizontal) {
+    val dims = MaterialTheme.dims
+    val color = when (tone) {
         Tone.GOOD -> SecuroTheme.extendedColors.income
         Tone.BAD -> SecuroTheme.extendedColors.expense
         Tone.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     Column(
-        horizontalAlignment = Alignment.End,
+        horizontalAlignment = alignment,
         verticalArrangement = Arrangement.spacedBy(dims.spacing.xs)
     ) {
-        Label(R.string.feature_dashboard_ui_savings_rate)
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(text, style = MaterialTheme.typography.headlineSmall, color = color)
     }
 }
@@ -246,16 +290,20 @@ private fun Metric(
                     style = MaterialTheme.typography.titleMedium,
                     color = color
                 )
-                MoneyText(amount, style = MaterialTheme.typography.titleMedium, color = color)
+                MoneyText(amount, style = MaterialTheme.typography.titleMedium, color = color, rollOnChange = true)
             }
         }
         note()
     }
 }
 
-/** "-12% vs last month", green when it's good news, else red; or that last month had nothing. Percentages aren't masked. */
+/**
+ * "-12% vs last month", green when it's good news, else red; or that last month had nothing.
+ * While the month is [inProgress] the note stays muted: a few days set against a whole month
+ * always read as "spending is down", which isn't news yet. Percentages aren't masked.
+ */
 @Composable
-private fun ChangeNote(change: Double?, isGood: (Double) -> Boolean) {
+private fun ChangeNote(change: Double?, inProgress: Boolean, isGood: (Double) -> Boolean) {
     val locale = LocalLocale.current.platformLocale
     if (change != null) {
         Text(
@@ -264,7 +312,7 @@ private fun ChangeNote(change: Double?, isGood: (Double) -> Boolean) {
                 formatChange(change, locale)
             ),
             style = MaterialTheme.typography.bodySmall,
-            color = if (isGood(change)) SecuroTheme.extendedColors.income else SecuroTheme.extendedColors.expense,
+            color = changeColor(changeTone(change, inProgress, isGood)),
         )
     } else {
         Text(
@@ -273,6 +321,21 @@ private fun ChangeNote(change: Double?, isGood: (Double) -> Boolean) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
+}
+
+/** Good or bad only once the month is over; until then the change is just told. */
+internal fun changeTone(change: Double, inProgress: Boolean, isGood: (Double) -> Boolean): Tone = when {
+    inProgress -> Tone.NEUTRAL
+    isGood(change) -> Tone.GOOD
+    else -> Tone.BAD
+}
+
+@Composable
+@ReadOnlyComposable
+private fun changeColor(tone: Tone): Color = when (tone) {
+    Tone.GOOD -> SecuroTheme.extendedColors.income
+    Tone.BAD -> SecuroTheme.extendedColors.expense
+    Tone.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
 }
 
 /** An amount inside a sentence: masked like [MoneyText] while amounts are hidden. */

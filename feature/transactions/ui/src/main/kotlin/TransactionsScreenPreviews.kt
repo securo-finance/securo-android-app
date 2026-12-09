@@ -88,6 +88,18 @@ private val PreviewTransactions = listOf(
         listDate = LocalDate(2026, 9, 12),
         isRecurring = true,
     ),
+    // Not categorized yet: the row says so in words, next to the "?" avatar.
+    PreviewBase.copy(
+        id = "t6",
+        description = "Pharmacy",
+        categoryId = null,
+        categoryName = null,
+        categoryColor = null,
+        categoryIcon = null,
+        amount = Money(BigDecimal("42.10"), PreviewUsd),
+        date = LocalDate(2026, 9, 12),
+        listDate = LocalDate(2026, 9, 12),
+    ),
     PreviewBase.copy(
         id = "t4",
         description = "Move to savings",
@@ -111,7 +123,7 @@ private val PreviewTransactions = listOf(
         categoryId = "cat-dining",
         categoryName = "Dining out",
         categoryColor = "#F43F5E",
-        categoryIcon = "utensils",
+        categoryIcon = "utensils-crossed",
         amount = Money(BigDecimal("62.00"), CurrencyCode("EUR")),
         amountInPrimaryCurrency = Money(BigDecimal("68.95"), PreviewUsd),
         date = LocalDate(2026, 9, 8),
@@ -147,6 +159,13 @@ private val PreviewNoMatchState = PreviewLoadedState.copy(
     presentation = buildPresentation(PreviewTransactions, PreviewNoMatchFilters, PreviewUsd),
 )
 
+private val PreviewCaughtUpFilters = TransactionFilters(unreadOnly = true)
+
+private val PreviewCaughtUpState = PreviewLoadedState.copy(
+    filters = PreviewCaughtUpFilters,
+    presentation = buildPresentation(PreviewTransactions.map { it.copy(isRead = true) }, PreviewCaughtUpFilters, PreviewUsd),
+)
+
 private val PreviewEmptyState = TransactionsUiState(
     month = PreviewMonth,
     presentation = buildPresentation(emptyList(), TransactionFilters(), PreviewUsd),
@@ -170,6 +189,9 @@ private fun TransactionsPreviewContent(uiState: TransactionsUiState) {
         onDismissError = {},
         onDiscard = {},
         onOpenEditor = {},
+        // As at the section root: search in view above the month strip.
+        onOpenSearch = {},
+        onImport = {},
     )
 }
 
@@ -197,6 +219,12 @@ private fun TransactionsFormFactorsPreview() {
 @Composable
 private fun TransactionsScreenNoMatchPreview() {
     SecuroTheme { TransactionsPreviewContent(PreviewNoMatchState) }
+}
+
+@PreviewLightDark
+@Composable
+private fun TransactionsScreenCaughtUpPreview() {
+    SecuroTheme { TransactionsPreviewContent(PreviewCaughtUpState) }
 }
 
 @PreviewLightDark

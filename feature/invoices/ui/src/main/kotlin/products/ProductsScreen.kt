@@ -1,5 +1,7 @@
 package com.usesecuro.feature.invoices.ui.products
 
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.usesecuro.core.ui.form.SecuroTextField
 import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.clickable
@@ -25,10 +27,10 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.component.ShimmerList
 import com.usesecuro.core.designsystem.theme.contentSidePadding
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.designsystem.theme.listItemMotion
 import com.usesecuro.core.ui.state.EmptyState
 import com.usesecuro.core.ui.state.ErrorState
 import com.usesecuro.core.ui.topbar.SecuroTopAppBar
@@ -111,7 +114,7 @@ internal fun ProductsScreen(
                 onBack = onBack
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
         floatingActionButton = {
             if (LocalWorkspaceAccess.current.canWrite && !notAvailable) {
                 SecuroExtendedFab(
@@ -121,7 +124,7 @@ internal fun ProductsScreen(
             }
         },
     ) { padding ->
-        PullToRefreshBox(
+        SecuroPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.fillMaxSize().padding(padding)
@@ -192,6 +195,7 @@ private fun LazyListScope.productItems(
                         else -> R.string.feature_invoices_ui_products_empty
                     },
                 ),
+                icon = rememberVectorPainter(Icons.Rounded.Inventory2).takeIf { uiState.query.isBlank() && !uiState.archived },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = MaterialTheme.dims.layout.loadingTop),
             )
@@ -200,7 +204,9 @@ private fun LazyListScope.productItems(
         else -> items(products, key = { it.id }) { product ->
             ProductRow(
                 product,
-                onClick = { onOpen(product.id) })
+                onClick = { onOpen(product.id) },
+                modifier = listItemMotion(),
+            )
         }
     }
 }

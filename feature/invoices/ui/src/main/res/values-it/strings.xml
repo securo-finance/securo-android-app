@@ -549,4 +549,5 @@
         <item quantity="many">%d scadute</item>
         <item quantity="other">%d scadute</item>
     </plurals>
+    <string name="feature_invoices_ui_more_actions">Altre opzioni</string>
 </resources>

@@ -1,5 +1,10 @@
 package com.usesecuro.feature.payees.ui
 
+import com.usesecuro.core.ui.transition.ContainerTransform
+import com.usesecuro.core.ui.transition.containerTransformSource
+import com.usesecuro.core.designsystem.theme.MovingCell
+import androidx.compose.ui.res.painterResource
+import com.usesecuro.core.designsystem.icon.SecuroIcons
 import com.usesecuro.core.designsystem.component.COMPACT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
 import com.usesecuro.core.designsystem.component.ShimmerTiles
@@ -42,9 +47,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
+import com.usesecuro.core.ui.snackbar.SecuroSnackbarHost
+import com.usesecuro.core.ui.snackbar.SnackbarTone
+import com.usesecuro.core.ui.snackbar.showSnackbar
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.usesecuro.core.ui.refresh.SecuroPullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -142,12 +149,14 @@ internal fun PayeesScreen(
         uiState.error != null -> stringResource(uiState.error.messageRes)
         else -> null
     }
+    // A merge or delete that went through is done, not a failure.
+    val tone = if (uiState.merged != null || uiState.deleted != null) SnackbarTone.Success else SnackbarTone.Error
     // The banner says the server can't be reached; this screen says it only once per outage.
     val offlineNotice = LocalOfflineNotice.current
     val offlineText = stringResource(R.string.feature_payees_ui_error_offline)
     LaunchedEffect(message) {
         if (message != null) {
-            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message)
+            if (offlineNotice.shouldShow(message, offlineText)) snackbarHostState.showSnackbar(message, tone)
             actions.onDismissMessage()
         }
     }
@@ -210,7 +219,7 @@ internal fun PayeesScreen(
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             // The tabs are pages: swiping the list moves between them, like tapping a tab.
@@ -249,7 +258,7 @@ internal fun PayeesScreen(
                     if (page != tab.ordinal) {
                         ShimmerListOrTiles(heightRatio = COMPACT_TILE_RATIO, headings = false)
                     } else {
-                        PullToRefreshBox(
+                        SecuroPullToRefreshBox(
                             isRefreshing = uiState.isRefreshing,
                             onRefresh = actions.onRefresh,
                             modifier = Modifier.fillMaxSize()
@@ -280,6 +289,7 @@ internal fun PayeesScreen(
                                             EmptyState(
                                                 stringResource(if (uiState.all.isEmpty()) R.string.feature_payees_ui_empty else R.string.feature_payees_ui_no_match),
                                                 Modifier.contentWidth().padding(dims.spacing.xxl),
+                                                icon = if (uiState.all.isEmpty()) painterResource(SecuroIcons.Payees) else null,
                                             )
                                         }
 
@@ -292,26 +302,33 @@ internal fun PayeesScreen(
                                                 }
                                             }
                                             val onToggleFavorite = { actions.onToggleFavorite(payee.id, !payee.isFavorite) }
-                                            if (tiles) {
-                                                PayeeTile(
-                                                    payee = payee,
-                                                    onClick = onClick,
-                                                    selecting = uiState.isSelecting,
-                                                    selected = payee.id in uiState.selected,
-                                                    onLongClick = { actions.onToggleSelection(payee.id) },
-                                                    onToggleFavorite = onToggleFavorite,
-                                                )
-                                            } else {
-                                                // Centered at the content width, like the list it replaced.
-                                                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                                                    PayeeRow(
+                                            MovingCell {
+                                                if (tiles) {
+                                                    PayeeTile(
                                                         payee = payee,
+                                                        onClick = onClick,
                                                         selecting = uiState.isSelecting,
                                                         selected = payee.id in uiState.selected,
-                                                        onClick = onClick,
                                                         onLongClick = { actions.onToggleSelection(payee.id) },
                                                         onToggleFavorite = onToggleFavorite,
                                                     )
+                                                } else {
+                                                    // Centered at the content width, like the list it replaced.
+                                                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                                                        // The payee's detail grows out of its row (not while picking rows).
+                                                        PayeeRow(
+                                                            payee = payee,
+                                                            modifier = containerTransformSource(
+                                                                ContainerTransform.payee(payee.id),
+                                                                enabled = !uiState.isSelecting,
+                                                            ),
+                                                            selecting = uiState.isSelecting,
+                                                            selected = payee.id in uiState.selected,
+                                                            onClick = onClick,
+                                                            onLongClick = { actions.onToggleSelection(payee.id) },
+                                                            onToggleFavorite = onToggleFavorite,
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }

@@ -35,6 +35,9 @@
     <string name="feature_transactions_ui_discard">Отменить изменения</string>
     <string name="feature_transactions_ui_empty_title">В этом месяце операций нет</string>
     <string name="feature_transactions_ui_empty_body">Добавьте операцию кнопкой ниже или потяните вниз, чтобы обновить.</string>
+    <string name="feature_transactions_ui_empty_body_import">Загрузите весь месяц сразу из банковской выписки или добавляйте операции по одной.</string>
+    <string name="feature_transactions_ui_empty_body_viewer">Здесь появятся операции, записанные в этом месяце.</string>
+    <string name="feature_transactions_ui_empty_import">Импортировать выписку</string>
     <string name="feature_transactions_ui_no_match_title">Нет подходящих операций</string>
     <string name="feature_transactions_ui_no_match_body">Измените запрос или сбросьте фильтры.</string>
     <string name="feature_transactions_ui_not_cached_title">Этого месяца пока нет на устройстве</string>
@@ -90,9 +93,6 @@
     <string name="feature_transactions_ui_exclude">Исключить из отчётов</string>
     <string name="feature_transactions_ui_exclude_body">Учитывается в балансах, но не в отчётах о доходах и расходах.</string>
     <string name="feature_transactions_ui_delete">Удалить</string>
-    <string name="feature_transactions_ui_delete_title">Удалить операцию?</string>
-    <string name="feature_transactions_ui_delete_body">Операция и её вложения будут удалены.</string>
-    <string name="feature_transactions_ui_delete_transfer_body">Будут удалены обе стороны этого перевода.</string>
     <string name="feature_transactions_ui_notice_shared">Добавлено другим участником группы: доступно только для просмотра.</string>
     <string name="feature_transactions_ui_notice_synced">Операция из банка: можно изменить только категорию, заметки и отметки.</string>
     <string name="feature_transactions_ui_notice_synced_rename">Операция из банка: сумма, дата и счёт получены от банка. Её можно переименовать; текст банка сохраняется.</string>
@@ -202,7 +202,6 @@
     <string name="feature_transactions_ui_attachments_refused">%1$s не прикреплён: Securo его не принял.</string>
     <string name="feature_transactions_ui_attachments_refused_detail">%1$s не прикреплён: %2$s</string>
     <string name="feature_transactions_ui_attachments_lost">%1$s не прикреплён: копию на этом устройстве больше нельзя прочитать.</string>
-    <string name="feature_transactions_ui_attachments_loading">Загрузка вложений…</string>
     <string name="feature_transactions_ui_attachments_load_failed">Не удалось загрузить вложения.</string>
     <string name="feature_transactions_ui_attachments_retry">Повторить</string>
     <string name="feature_transactions_ui_attachments_add_first">Нажмите, чтобы добавить файлы</string>
@@ -316,7 +315,7 @@
         <item quantity="other">Разделить %1$d операции</item>
     </plurals>
     <string name="feature_transactions_ui_bulk_group_hint">Каждая операция делится с этими участниками. Для точных сумм разделите их по одной в форме операции.</string>
-    <string name="feature_transactions_ui_bulk_group_none">У вас пока нет группы для разделения. Создайте её в разделе Управление › Группы.</string>
+    <string name="feature_transactions_ui_bulk_group_none">У вас пока нет группы для разделения. Создайте её в разделе Капитал › Группы.</string>
     <string name="feature_transactions_ui_bulk_group_skips">Переводы, комиссии, серии платежей и уже разделённые операции не меняются.</string>
     <plurals name="feature_transactions_ui_bulk_grouped">
         <item quantity="one">%1$d операция разделена с группой</item>
@@ -392,7 +391,9 @@
     <string name="feature_transactions_ui_paid">Оплачено</string>
     <string name="feature_transactions_ui_paid_body">Деньги уже переведены. Отключите для счёта, который ещё не оплачен.</string>
     <string name="feature_transactions_ui_badge_unpaid">Не оплачено</string>
-    <string name="feature_transactions_ui_extra_options">Дополнительные параметры</string>
+    <string name="feature_transactions_ui_more_details">Подробнее</string>
+    <string name="feature_transactions_ui_save_check">Проверьте: %1$s</string>
+    <string name="feature_transactions_ui_more_details_hint">Валюта, комиссия, заметки и другое</string>
     <string name="feature_transactions_ui_badge_new">Новое</string>
     <string name="feature_transactions_ui_filter_unreviewed">Непросмотренные</string>
     <string name="feature_transactions_ui_mark_all_reviewed">Отметить все как просмотренные</string>
@@ -407,6 +408,7 @@
     <string name="feature_transactions_ui_payback_error_amounts">Укажите, сколько заплатил каждый, в пределах полученной суммы.</string>
     <string name="feature_transactions_ui_receipt_read">Прочитать чек</string>
     <string name="feature_transactions_ui_receipt_reading">Чтение чека…</string>
+    <string name="feature_transactions_ui_receipt_reading_slow">Всё ещё читаем. Это может занять минуту.</string>
     <string name="feature_transactions_ui_receipt_title">Чек</string>
     <string name="feature_transactions_ui_receipt_matches">Совпадения</string>
     <string name="feature_transactions_ui_receipt_attach">Прикрепить</string>
@@ -478,4 +480,16 @@
     <string name="feature_transactions_ui_reimbursement_filter_anchor">Есть возмещения</string>
     <string name="feature_transactions_ui_reimbursement_filter_counterpart">Является возмещением</string>
     <string name="feature_transactions_ui_reimbursement_filter_unlinked">Не связаны</string>
+    <string name="feature_transactions_ui_caught_up_title">Всё в порядке!</string>
+    <string name="feature_transactions_ui_caught_up_body">Нечего проверять</string>
+    <string name="feature_transactions_ui_show_all">Показать все</string>
+    <string name="feature_transactions_ui_deleted_undo">Операция удалена</string>
+    <string name="feature_transactions_ui_deleted_transfer_undo">Перевод удалён</string>
+    <string name="feature_transactions_ui_undo">Отменить</string>
+    <string name="feature_transactions_ui_mark_reviewed">Отметить как просмотренную</string>
+    <string name="feature_transactions_ui_date_today">Сегодня</string>
+    <string name="feature_transactions_ui_date_yesterday">Вчера</string>
+    <string name="feature_transactions_ui_bulk_total">Итого</string>
+    <string name="feature_transactions_ui_reimbursement_unlinked">Связь с %1$s удалена</string>
+    <string name="feature_transactions_ui_set_category">Задать категорию</string>
 </resources>

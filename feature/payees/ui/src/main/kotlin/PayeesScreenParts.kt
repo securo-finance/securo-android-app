@@ -13,6 +13,7 @@ import com.usesecuro.core.designsystem.component.filterRowArrangement
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.sheet.SecuroBottomSheet
+import com.usesecuro.core.ui.sheet.SheetItems
 import com.usesecuro.core.designsystem.theme.AVATAR_ICON_RATIO
 import com.usesecuro.core.designsystem.theme.FavoriteStar
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -21,6 +22,8 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,7 +37,6 @@ import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Business
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -42,7 +44,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -222,13 +223,7 @@ internal fun PayeeRow(
             )
             // The star at the end: a list row has one leading element (the avatar).
             if (!selecting && starButton != null) {
-                IconButton(onClick = starButton) {
-                    Icon(
-                        if (payee.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                        contentDescription = stringResource(if (payee.isFavorite) R.string.feature_payees_ui_unfavorite else R.string.feature_payees_ui_favorite),
-                        tint = if (payee.isFavorite) FavoriteStar else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                FavoriteStarButton(isFavorite = payee.isFavorite, onToggle = starButton)
             }
         }
         // A card needs no divider.
@@ -282,7 +277,9 @@ internal fun MergeSheet(payees: List<Payee>, onMerge: (Payee) -> Unit, onDismiss
             supportingText = stringResource(R.string.feature_payees_ui_merge_body),
         )
         Column(
-            Modifier.padding(horizontal = dims.spacing.xl).padding(bottom = dims.spacing.xl),
+            // Scrolls when many payees are merged at once: the rest and the button were cut off.
+            Modifier.verticalScroll(rememberScrollState())
+                .padding(horizontal = dims.spacing.xl).padding(bottom = dims.spacing.xl),
             verticalArrangement = Arrangement.spacedBy(dims.spacing.m)
         ) {
             FormSectionTitle(stringResource(R.string.feature_payees_ui_merge_keep))
@@ -345,7 +342,7 @@ internal fun SortSheet(selected: PayeeSort, onSelect: (PayeeSort) -> Unit, onDis
     val dims = MaterialTheme.dims
     SecuroBottomSheet(onDismiss = onDismiss) {
         SheetTitle(stringResource(R.string.feature_payees_ui_sort))
-        Column(Modifier.selectableGroup().padding(bottom = dims.spacing.l)) {
+        SheetItems(Modifier.selectableGroup()) {
             PayeeSort.entries.forEach { sort ->
                 SheetChoice(
                     stringResource(sort.labelRes),
@@ -422,13 +419,7 @@ internal fun PayeeTile(
                 if (selecting) Checkbox(checked = selected, onCheckedChange = { onClick() }) else PayeeAvatar(payee.type)
                 Spacer(Modifier.weight(1f))
                 if (!selecting && canWrite) {
-                    IconButton(onClick = onToggleFavorite) {
-                        Icon(
-                            if (payee.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                            contentDescription = stringResource(if (payee.isFavorite) R.string.feature_payees_ui_unfavorite else R.string.feature_payees_ui_favorite),
-                            tint = if (payee.isFavorite) FavoriteStar else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    FavoriteStarButton(isFavorite = payee.isFavorite, onToggle = onToggleFavorite)
                 } else if (payee.isFavorite) {
                     Icon(
                         Icons.Rounded.Star,

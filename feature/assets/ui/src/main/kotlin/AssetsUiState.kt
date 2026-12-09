@@ -43,9 +43,15 @@ internal data class AssetsUiState(
     val invested: List<InvestedPoint>? = null,
     /** Archived holdings (Securo 0.24); `null` from an older server, which can't count or reorder holdings. */
     val archived: ArchivedHoldings? = null,
+    /** A holding that just left the list for Archived, said once with an Undo. */
+    val archivedMove: ArchivedMove? = null,
 ) {
-    /** "Show archived" only when there is something archived, as on Securo 0.24 (always on older servers). */
-    val offersArchived: Boolean get() = showArchived || archived == null || archived.count > 0
+    /**
+     * "Show archived" only when there is something archived, as on Securo 0.24 (always on older servers).
+     * A holding archived here counts at once, before the server's count catches up.
+     */
+    val offersArchived: Boolean
+        get() = showArchived || archived == null || archived.count > 0 || holdings?.hasArchived == true
 
     /** Holdings can be put in order within their wallet (Securo 0.24). */
     val canReorderHoldings: Boolean get() = archived != null
@@ -66,6 +72,8 @@ internal data class Holdings(
     val shares: Map<String, Double> = emptyMap(),
     /** What the sold holdings gained or lost, one total per currency, the primary one first. */
     val soldRealized: List<Money> = emptyList(),
+    /** Something is archived, whether shown or not. */
+    val hasArchived: Boolean = false,
 ) {
     /** Every holding listed, wherever it shows. */
     val all: List<Asset> get() = wallets.flatMap { it.assets } + ungrouped + sold + archived
@@ -78,6 +86,16 @@ internal data class Holdings(
 
     val isEmpty: Boolean get() = wallets.isEmpty() && ungrouped.isEmpty() && sold.isEmpty() && archived.isEmpty()
 }
+
+/** [assetId] was archived while the list was open or behind its editor; [serial] tells repeats apart. */
+internal data class ArchivedMove(val assetId: String, val serial: Long)
+
+/**
+ * The holdings that went from listed to archived between [before] and [after] (archived flag by id).
+ * A `null` [before] is the first look, which reports nothing: those were archived earlier.
+ */
+internal fun newlyArchived(before: Map<String, Boolean>?, after: Map<String, Boolean>): List<String> =
+    if (before == null) emptyList() else after.filter { (id, archived) -> archived && before[id] == false }.keys.toList()
 
 @Immutable
 internal data class WalletSection(val group: AssetGroup, val assets: List<Asset>, val total: Money)
@@ -107,6 +125,7 @@ internal fun buildHoldings(assets: List<Asset>, groups: List<AssetGroup>, primar
         ungrouped = active.filter { it.groupId == null || it.groupId !in groupIds },
         sold = sold,
         archived = if (showArchived) archived else emptyList(),
+        hasArchived = archived.isNotEmpty(),
         soldRealized = realizedTotals(sold, primary),
         shares = total(active).amount.takeIf { it.signum() > 0 }?.let { sum ->
             active.mapNotNull { asset -> asset.valueToSum?.let { asset.id to it.divide(sum, RATIO_SCALE, RoundingMode.HALF_EVEN).toDouble() } }.toMap()

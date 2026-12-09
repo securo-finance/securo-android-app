@@ -1,6 +1,7 @@
 package com.usesecuro.feature.goals.ui.editor
 
 import com.usesecuro.feature.goals.repositoryapi.GoalsResult
+import com.usesecuro.core.ui.account.AccountKind
 import com.usesecuro.core.common.time.DayClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -71,6 +72,8 @@ internal data class GoalEditorUiState(
     val goal: Goal? = null,
     val errors: Set<GoalFormError> = emptySet(),
     val isDone: Boolean = false,
+    /** Done by a save (not a delete): Save shows its check before the form closes. */
+    val isSaved: Boolean = false,
     /** Securo 0.23's history and projection, for a saved goal. */
     val chart: GoalChartState = GoalChartState.Loading,
 ) {
@@ -121,7 +124,9 @@ internal class GoalEditorViewModel @AssistedInject constructor(
                         it.name,
                         it.currency.value,
                         it.currentBalance,
-                        it.institutionName
+                        it.institutionName,
+                        kind = AccountKind.fromName(it.type.name),
+                        logoUrl = it.institutionLogoUrl,
                     )
                 }
             // Archived assets only when the goal already follows one.
@@ -211,7 +216,7 @@ internal class GoalEditorViewModel @AssistedInject constructor(
         )
         viewModelScope.launch {
             if (goalId == null) repository.create(draft) else repository.update(goalId, draft)
-            _uiState.update { it.copy(isDone = true) }
+            _uiState.update { it.copy(isDone = true, isSaved = true) }
         }
     }
 
