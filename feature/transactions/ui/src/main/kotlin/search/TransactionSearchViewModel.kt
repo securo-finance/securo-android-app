@@ -124,7 +124,9 @@ internal class TransactionSearchViewModel @Inject constructor(
         val currency = primary ?: CurrencyCode(DEFAULT_CURRENCY)
         val local = buildPresentation(all, only.filters(query), currency).days.flatMap { it.transactions }
         val found = (server as? ServerSearch.Found)?.takeIf { it.query == query.trim() }
-        SearchResults(withServerMatches(local, all, found, currency), onDevice = all.size, server = server)
+        val within = only.filters("")
+        val shownServer = if (only != null && found != null) found.within(all, within, currency) else server
+        SearchResults(withServerMatches(local, all, found, currency, within), onDevice = all.size, server = shownServer)
     }
         .flowOn(defaultDispatcher)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -188,14 +190,35 @@ private val ServerSearch.query: String?
 
 /**
  * [local] plus Securo's matches the device's matching left out (Securo also looks at fields the
- * app doesn't), one row per transfer, newest first.
+ * app doesn't), one row per transfer, newest first. Securo searches every transaction, so its
+ * matches go through [within], the list's own filters without the text (only uncategorized, only
+ * flagged): a categorized row in the Uncategorized list would offer to replace its category.
  */
-internal fun withServerMatches(local: List<Transaction>, all: List<Transaction>, found: ServerSearch.Found?, primary: CurrencyCode): List<Transaction> {
+/**
+ * Securo's answer as this list sees it: in a filtered list (only uncategorized, only flagged) its
+ * count would include matches the list leaves out, so only those that belong to it are counted.
+ */
+internal fun ServerSearch.Found.within(all: List<Transaction>, filters: TransactionFilters, primary: CurrencyCode): ServerSearch.Found {
+    val wanted = ids.toSet()
+    val kept = buildPresentation(all.filter { it.id in wanted }, filters, primary).days
+        .flatMap { it.transactions }
+        .mapTo(HashSet()) { it.id }
+    val inList = ids.filter { it in kept }
+    return copy(ids = inList, total = inList.size)
+}
+
+internal fun withServerMatches(
+    local: List<Transaction>,
+    all: List<Transaction>,
+    found: ServerSearch.Found?,
+    primary: CurrencyCode,
+    within: TransactionFilters = TransactionFilters(),
+): List<Transaction> {
     if (found == null || found.ids.isEmpty()) return local
     val wanted = found.ids.toSet()
     val shownIds = local.mapTo(HashSet()) { it.id }
     val shownPairs = local.mapNotNullTo(HashSet()) { it.transfer?.pairId }
-    val extra = buildPresentation(all.filter { it.id in wanted }, TransactionFilters(), primary).days.flatMap { it.transactions }
+    val extra = buildPresentation(all.filter { it.id in wanted }, within, primary).days.flatMap { it.transactions }
         .filter { it.id !in shownIds && (it.transfer?.pairId == null || it.transfer?.pairId !in shownPairs) }
     if (extra.isEmpty()) return local
     return (local + extra).sortedByDescending { it.listDate }

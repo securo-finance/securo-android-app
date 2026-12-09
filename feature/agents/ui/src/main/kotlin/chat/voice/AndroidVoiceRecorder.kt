@@ -28,10 +28,19 @@ internal class AndroidVoiceRecorder @Inject constructor(
     // Started and stopped off the main thread; read for the level and cancelled from it.
     @Volatile
     private var recorder: MediaRecorder? = null
+
+    // Each start, stop and cancel takes a new number. A start that finds a newer number when it is
+    // done (stop or cancel tapped while the microphone was still opening) releases what it opened,
+    // instead of leaving it recording with nothing on screen.
+    private val lock = Any()
+    private var generation = 0L
     private val clip: File get() = File(File(context.cacheDir, FOLDER).apply { mkdirs() }, FILE)
 
     override suspend fun start(): Boolean = withContext(ioDispatcher) {
-        release()
+        val mine = synchronized(lock) {
+            release()
+            ++generation
+        }
         val created = newRecorder()
         try {
             created.setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
@@ -45,8 +54,9 @@ internal class AndroidVoiceRecorder @Inject constructor(
             created.setOutputFile(clip.path)
             created.prepare()
             created.start()
-            recorder = created
-            true
+            val current = synchronized(lock) { (generation == mine).also { if (it) recorder = created } }
+            if (!current) discard(created)
+            current
         } catch (_: IOException) {
             created.release()
             false
@@ -68,8 +78,10 @@ internal class AndroidVoiceRecorder @Inject constructor(
     }
 
     override suspend fun stop(): ByteArray? = withContext(ioDispatcher) {
-        val current = recorder ?: return@withContext null
-        recorder = null
+        val current = synchronized(lock) {
+            generation++
+            recorder.also { recorder = null }
+        } ?: return@withContext null
         val recorded = try {
             current.stop()
             true
@@ -90,19 +102,26 @@ internal class AndroidVoiceRecorder @Inject constructor(
     }
 
     override fun cancel() {
-        release()
+        synchronized(lock) {
+            generation++
+            release()
+        }
         clip.delete()
     }
 
     private fun release() {
         val current = recorder ?: return
         recorder = null
+        discard(current)
+    }
+
+    private fun discard(opened: MediaRecorder) {
         try {
-            current.stop()
+            opened.stop()
         } catch (_: RuntimeException) {
             // Nothing recorded yet: nothing to keep either.
         }
-        current.release()
+        opened.release()
     }
 
     private fun newRecorder(): MediaRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

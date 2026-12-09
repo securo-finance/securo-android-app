@@ -2,6 +2,7 @@ package com.usesecuro.securoapp.ui
 
 import androidx.annotation.StringRes
 import com.usesecuro.securoapp.navigation.NavigationEntryPoint
+import com.usesecuro.securoapp.navigation.openRequested
 import dagger.hilt.android.EntryPointAccessors
 import androidx.compose.ui.platform.LocalContext
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
@@ -254,9 +255,7 @@ private fun MainSections(
             ?: return@LaunchedEffect
         requests.done()
         if (target !in shownSections) return@LaunchedEffect
-        val targetStack = stacks[target.ordinal]
-        while (targetStack.size > 1) targetStack.removeAt(targetStack.lastIndex)
-        if (screen != null) targetStack.add(screen)
+        stacks[target.ordinal].openRequested(screen)
         sectionIndex = target.ordinal
     }
 

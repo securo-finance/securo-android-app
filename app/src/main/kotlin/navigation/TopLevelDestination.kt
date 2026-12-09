@@ -130,3 +130,18 @@ enum class TopLevelDestination(
         private const val LEGACY_BUDGETS = "BUDGETS"
     }
 }
+
+/**
+ * Opens a requested [screen] (a launcher shortcut's or the Quick Settings tile's form or search) on
+ * this section's stack. It goes over what is open, so a half-filled form underneath isn't thrown
+ * away without its "Discard changes?" (that prompt only answers Back): Back returns to it. The same
+ * screen already on top stays as it is. Without a screen (a section asked for by name), the
+ * section goes back to its root, as before.
+ */
+internal fun MutableList<NavKey>.openRequested(screen: NavKey?) {
+    if (screen == null) {
+        while (size > 1) removeAt(lastIndex)
+    } else if (lastOrNull() != screen) {
+        add(screen)
+    }
+}

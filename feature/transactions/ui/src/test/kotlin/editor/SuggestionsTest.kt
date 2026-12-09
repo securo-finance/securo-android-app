@@ -65,13 +65,24 @@ class SuggestionsTest {
 
     @Test
     fun aDescriptionTypedInFullBringsItsAccountAndCategory() {
-        val form = TransactionForm(date = LocalDate(2026, 12, 7), amount = "30", description = "Mercado", accountId = "wallet")
+        val form = TransactionForm(date = LocalDate(2026, 12, 7), amount = "30", description = "Mercado")
 
         val prefilled = form.prefilledFrom(lastMarket, accounts, categories)
 
         assertEquals("card", prefilled.accountId)
         assertEquals("groceries", prefilled.categoryId)
         assertEquals("30", prefilled.amount)
+    }
+
+    @Test
+    fun anAccountTheFormAlreadyHasIsKept() {
+        // Opened from the wallet's page (or the wallet picked first): "Mercado" brings only its category.
+        val form = TransactionForm(date = LocalDate(2026, 12, 7), description = "Mercado", accountId = "wallet")
+
+        val prefilled = form.prefilledFrom(lastMarket, accounts, categories)
+
+        assertEquals("wallet", prefilled.accountId)
+        assertEquals("groceries", prefilled.categoryId)
     }
 
     @Test

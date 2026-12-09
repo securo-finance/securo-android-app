@@ -2,6 +2,8 @@
 
 package com.usesecuro.feature.dashboard.ui
 
+import com.usesecuro.feature.transactions.repositoryapi.TransactionType
+import com.usesecuro.feature.transactions.repositoryapi.TransferInfo
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.testing.util.MainDispatcherRule
@@ -533,6 +535,24 @@ class DashboardUiTest {
         // The 16th and later are still to come (Upcoming shows them); the five before, newest first.
         assertEquals(listOf("d7", "d6", "d5", "d4", "d3"), recent.map { it.id })
         assertEquals(MAX_RECENT, recent.size)
+    }
+
+    @Test
+    fun recentShowsATransferOnceByItsMoneyOutSide() {
+        val today = LocalDate(2026, 9, 15)
+        val out = FakeTransactionsRepository.transaction(
+            id = "out", type = TransactionType.DEBIT, accountId = "checking", date = LocalDate(2026, 9, 10),
+            transfer = TransferInfo(pairId = "p1", counterpartAccountId = "savings", counterpartAccountName = "Savings"),
+        )
+        val into = FakeTransactionsRepository.transaction(
+            id = "in", type = TransactionType.CREDIT, accountId = "savings", date = LocalDate(2026, 9, 10),
+            transfer = TransferInfo(pairId = "p1", counterpartAccountId = "checking", counterpartAccountName = "Checking"),
+        )
+        val coffee = FakeTransactionsRepository.transaction(id = "coffee", date = LocalDate(2026, 9, 9))
+
+        val recent = recentTransactions(listOf(into, out, coffee), today)
+
+        assertEquals(listOf("out", "coffee"), recent.map { it.id })
     }
 
     @Test

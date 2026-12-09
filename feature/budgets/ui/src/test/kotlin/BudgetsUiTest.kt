@@ -426,4 +426,31 @@ class BudgetsUiTest {
         // "fun" stays unticked as the person left it; "trip" is new and starts picked.
         assertEquals(setOf("food", "trip"), loaded.picked)
     }
+
+    @Test
+    fun addingWaitsForTheNewPeriodAndSkipsZeroAmounts() = runTest {
+        val november = LocalDate(2026, 11, 1)
+        fun suggestion(id: String, amount: String = "120.00") =
+            BudgetSuggestion(id, id, "tag", "#6366F1", Money(BigDecimal(amount), CurrencyCode("USD")), false)
+        repository.suggestionsResult = BudgetsResult.Success(listOf(suggestion("food"), suggestion("fun")))
+        val viewModel = BudgetSuggestionsViewModel(november, repository)
+        advanceUntilIdle()
+
+        repository.suggestionsResult = BudgetsResult.Success(listOf(suggestion("food", "90.00"), suggestion("fun", "0.00")))
+        val gate = CompletableDeferred<Unit>()
+        repository.suggestionsGate = gate
+        viewModel.selectMonths(12)
+        // Tapped while 12 months load: the 3-month amounts on screen are not created.
+        viewModel.addPicked()
+        advanceUntilIdle()
+        assertTrue(repository.created.isEmpty())
+
+        gate.complete(Unit)
+        advanceUntilIdle()
+        // "fun" was picked, but its 12-month suggestion is zero: no empty budget.
+        assertEquals(setOf("food"), viewModel.uiState.value.picked)
+        viewModel.addPicked()
+        advanceUntilIdle()
+        assertEquals(listOf(BigDecimal("90.00")), repository.created.map { it.amount })
+    }
 }

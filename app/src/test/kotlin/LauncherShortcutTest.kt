@@ -11,6 +11,9 @@ import com.usesecuro.securoapp.LauncherShortcut.SEARCH
 import com.usesecuro.securoapp.LauncherShortcut.TRANSFER
 import com.usesecuro.securoapp.navigation.TopLevelDestination
 import com.usesecuro.securoapp.navigation.TopLevelDestination.HOME
+import com.usesecuro.securoapp.navigation.openRequested
+import androidx.navigation3.runtime.NavKey
+import com.usesecuro.feature.dashboard.navigation.DashboardKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -84,5 +87,28 @@ class LauncherShortcutTest {
         val sections = TopLevelDestination.entries.map { it.name }.toSet()
         assertTrue(LauncherShortcut.entries.none { it.request in sections })
         assertNull(LauncherShortcut.forRequest("HOME"))
+    }
+
+    @Test
+    fun aShortcutOpensOverAFormInsteadOfDroppingIt() {
+        val typing = TransactionEditorKey(transactionId = "t1")
+        val stack = mutableListOf<NavKey>(DashboardKey, typing)
+
+        stack.openRequested(TransactionEditorKey(kind = TransactionEditorKind.EXPENSE))
+
+        // The form being typed is still underneath: Back returns to it.
+        assertEquals(listOf(DashboardKey, typing, TransactionEditorKey(kind = TransactionEditorKind.EXPENSE)), stack)
+        // The same screen asked for again isn't stacked twice.
+        stack.openRequested(TransactionEditorKey(kind = TransactionEditorKind.EXPENSE))
+        assertEquals(3, stack.size)
+    }
+
+    @Test
+    fun aSectionAskedForByNameGoesBackToItsRoot() {
+        val stack = mutableListOf<NavKey>(DashboardKey, TransactionSearchKey)
+
+        stack.openRequested(null)
+
+        assertEquals(listOf<NavKey>(DashboardKey), stack)
     }
 }
