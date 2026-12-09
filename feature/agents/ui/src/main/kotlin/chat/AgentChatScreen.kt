@@ -16,7 +16,6 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -262,8 +262,8 @@ private fun Conversation(uiState: AgentChatUiState, onCard: (AgentChatAction) ->
         contentPadding = PaddingValues(horizontal = dims.spacing.l, vertical = dims.spacing.m),
         verticalArrangement = Arrangement.spacedBy(dims.spacing.l, Alignment.Bottom),
     ) {
-        uiState.answer?.let { answer -> item(key = STREAMING_KEY) { StreamingBubble(answer, uiState.proposals, onCard) } }
-        items(items, key = { it.id }) { message -> MessageBubble(message, uiState.proposals, onCard, uiState.thumbnails) }
+        uiState.answer?.let { answer -> item(key = STREAMING_KEY) { StreamingBubble(uiState.agent?.name, answer, uiState.proposals, onCard) } }
+        items(items, key = { it.id }) { message -> MessageBubble(message, uiState.agent?.name, uiState.proposals, onCard, uiState.thumbnails) }
     }
 }
 
@@ -285,14 +285,7 @@ private fun Welcome(description: String?, onAsk: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(dims.spacing.m, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.background(MaterialTheme.colorScheme.primaryContainer, CircleShape)) {
-            Icon(
-                Icons.Rounded.SmartToy,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.padding(dims.spacing.l),
-            )
-        }
+        AgentMark(Modifier.size(dims.avatar.huge))
         Text(
             stringResource(R.string.feature_agents_ui_welcome_title),
             style = MaterialTheme.typography.titleLarge,

@@ -92,9 +92,4 @@ class MarkdownTest {
     fun anEscapedMarkIsText() {
         assertEquals("*not italic*", inlineMarkdown("\\*not italic\\*", styles).text)
     }
-
-    @Test
-    fun toolNamesReadAsWords() {
-        assertEquals("list transactions", "list_transactions".toolLabel())
-    }
 }

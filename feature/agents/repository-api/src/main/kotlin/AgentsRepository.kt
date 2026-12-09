@@ -123,8 +123,8 @@ data class ChatMessage(
     val role: ChatRole,
     /** Markdown, as the agent wrote it. */
     val text: String,
-    /** The tools the agent used for this answer, in order. */
-    val tools: List<String> = emptyList(),
+    /** What the agent looked up for this answer, in order. */
+    val tools: List<ToolStep> = emptyList(),
     /** What the answer brought besides its text (proposals to apply), in order. */
     val cards: List<AnswerCard> = emptyList(),
     /** The files sent with the person's message: only their names, kinds and sizes stay. */
@@ -132,6 +132,39 @@ data class ChatMessage(
 )
 
 enum class ChatRole { USER, AGENT }
+
+/**
+ * One tool the agent ran for an answer: its server name ([name], `securo__list_budgets`), never
+ * shown as is, and what came back.
+ */
+data class ToolStep(
+    val name: String,
+    val outcome: StepOutcome = StepOutcome.RUNNING,
+    /** How many items it found, when it returned a list. */
+    val count: Int? = null,
+    /** Passages found in the agent's documents, for a knowledge-base search. */
+    val excerpts: List<String> = emptyList(),
+)
+
+enum class StepOutcome { RUNNING, DONE, FAILED }
+
+/** The steps with [result] settling the oldest step of that tool still running, as the web pairs them. */
+fun List<ToolStep>.settle(result: ChatEvent.ToolResult): List<ToolStep> {
+    val at = indexOfFirst { it.name == result.name && it.outcome == StepOutcome.RUNNING }
+    if (at == -1) return this
+    val settled = this[at].copy(
+        outcome = if (result.ok) StepOutcome.DONE else StepOutcome.FAILED,
+        count = result.count,
+        excerpts = result.excerpts,
+    )
+    return toMutableList().also { it[at] = settled }
+}
+
+/**
+ * The steps of an answer that has ended: one whose result never came (a server that doesn't store
+ * results, a stopped run) counts as done, without a count, instead of looking still at work.
+ */
+fun List<ToolStep>.ended(): List<ToolStep> = map { if (it.outcome == StepOutcome.RUNNING) it.copy(outcome = StepOutcome.DONE) else it }
 
 /** One step of an answer as it streams. */
 sealed interface ChatEvent {
@@ -146,7 +179,15 @@ sealed interface ChatEvent {
     data class ToolCall(val name: String) : ChatEvent
 
     /** A tool finished; [card] when its result shows in the chat (a proposal). */
-    data class ToolResult(val name: String, val ok: Boolean, val card: AnswerCard? = null) : ChatEvent
+    data class ToolResult(
+        val name: String,
+        val ok: Boolean,
+        val card: AnswerCard? = null,
+        /** How many items it found, when it returned a list. */
+        val count: Int? = null,
+        /** What a search of the agent's documents found, as passages of text. */
+        val excerpts: List<String> = emptyList(),
+    ) : ChatEvent
 
     /** The answer failed; [message] is the server's own text, already sanitized, when it has one. */
     data class Failed(val error: AgentsError, val message: String? = null) : ChatEvent
