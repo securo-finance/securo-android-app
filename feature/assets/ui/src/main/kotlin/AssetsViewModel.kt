@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 internal class AssetsViewModel @Inject constructor(
     private val repository: AssetsRepository,
     accountsRepository: AccountsRepository,
+    private val editorArchives: EditorArchives = EditorArchives(),
     private val dayClock: DayClock,
 ) : ViewModel() {
 
@@ -46,11 +47,12 @@ internal class AssetsViewModel @Inject constructor(
         refresh()
         // A holding archived in its editor drops out of this list: say where it went, with a way back.
         // Collected for the ViewModel's life, so a change made behind the editor is still caught.
+        // Only the editor's own archives: one a sync brings in was made elsewhere.
         viewModelScope.launch {
             var seen: Map<String, Boolean>? = null
             repository.observeAssets().collect { assets ->
                 val now = assets.associate { it.id to it.isArchived }
-                newlyArchived(seen, now).lastOrNull()?.let { id ->
+                newlyArchived(seen, now).filter(editorArchives::claim).lastOrNull()?.let { id ->
                     status.update { it.copy(archivedMove = ArchivedMove(id, (it.archivedMove?.serial ?: 0L) + 1)) }
                 }
                 seen = now

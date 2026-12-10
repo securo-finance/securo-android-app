@@ -68,11 +68,16 @@ internal class BudgetSuggestionsViewModel @AssistedInject constructor(
 
     fun retry() = load()
 
-    /** Creates a one-month budget for every picked suggestion. */
+    /**
+     * Creates a one-month budget for every picked suggestion. Not while another period loads: the
+     * rows on screen still carry the previous period's amounts.
+     */
     fun addPicked() {
         val state = _uiState.value
+        // After a failed load the rows on screen belong to the period before it, not the chosen one.
+        if (state.isRefreshing || state.isLoading || state.error != null) return
         viewModelScope.launch {
-            state.suggestions.filter { it.categoryId in state.picked }.forEach { suggestion ->
+            state.suggestions.filter { it.categoryId in state.picked && it.amount.amount.signum() > 0 }.forEach { suggestion ->
                 repository.create(
                     BudgetDraft(
                         suggestion.categoryId,
@@ -116,15 +121,17 @@ internal class BudgetSuggestionsViewModel @AssistedInject constructor(
 
     /**
      * The picks once [fresh] suggestions arrive: a category already on screen keeps the person's own
-     * choice (ticked or not), a new one starts picked when it has no budget and something to suggest.
+     * choice (ticked or not), a new one starts picked when it has no budget. Either way only with
+     * something to suggest: a zero amount would make an empty budget.
      */
     private fun pickedAfter(current: BudgetSuggestionsUiState, fresh: List<BudgetSuggestion>): Set<String> {
         val shown = current.suggestions.mapTo(mutableSetOf()) { it.categoryId }
         return fresh.filter { suggestion ->
+            val hasAmount = suggestion.amount.amount.signum() > 0
             if (suggestion.categoryId in shown) {
-                suggestion.categoryId in current.picked
+                hasAmount && suggestion.categoryId in current.picked
             } else {
-                !suggestion.hasBudget && suggestion.amount.amount.signum() > 0
+                hasAmount && !suggestion.hasBudget
             }
         }.mapTo(mutableSetOf()) { it.categoryId }
     }

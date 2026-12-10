@@ -14,7 +14,6 @@ import androidx.core.graphics.drawable.IconCompat
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers
 import com.usesecuro.core.notifications.EXTRA_OPEN_SECTION
-import com.usesecuro.core.notifications.EXTRA_SECTION_TOKEN
 import com.usesecuro.core.notifications.NotificationTokens
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.core.ui.workspace.WorkspaceModules
@@ -60,14 +59,15 @@ enum class LauncherShortcut(
 /**
  * Publishes [LauncherShortcut]s for the active workspace. They're dynamic, not a static XML,
  * because they depend on the person's role, and they're published again on every start, since a
- * new device doesn't restore them. Like the app's notifications, each carries the install's
- * [NotificationTokens] token: the launcher activity is exported, and only the system (holding the
- * shortcut) and the app know it. Labels carry no amounts or names.
+ * new device doesn't restore them. The launcher activity is exported, so each shortcut opens a
+ * non-exported alias of it instead ([ENTRY]): the system starts a shortcut as the app, and no other
+ * app can start that alias. They carry no secret: the launcher can read a shortcut's intent, so
+ * the [NotificationTokens] token notifications use doesn't go in them. Labels carry no amounts or
+ * names.
  */
 @Singleton
 class LauncherShortcuts @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val tokens: NotificationTokens,
     @Dispatcher(SecuroDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
 ) {
     suspend fun publish(access: WorkspaceAccess?) = withContext(ioDispatcher) {
@@ -76,13 +76,12 @@ class LauncherShortcuts @Inject constructor(
             ShortcutManagerCompat.removeAllDynamicShortcuts(context)
             return@withContext
         }
-        val token = tokens.token()
         val shortcuts = offered.mapIndexed { rank, shortcut ->
-            val intent = Intent(context, MainActivity::class.java)
+            val intent = Intent()
+                .setClassName(context, ENTRY)
                 .setAction(Intent.ACTION_VIEW)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 .putExtra(EXTRA_OPEN_SECTION, shortcut.request)
-                .putExtra(EXTRA_SECTION_TOKEN, token)
             ShortcutInfoCompat.Builder(context, shortcut.name)
                 .setShortLabel(context.getString(shortcut.shortLabel))
                 .setLongLabel(context.getString(shortcut.longLabel))
@@ -116,8 +115,14 @@ class LauncherShortcuts @Inject constructor(
         ShortcutManagerCompat.reportShortcutUsed(context, shortcut.name)
     }
 
-    private companion object {
+    companion object {
         /** An adaptive icon's full canvas, of which the launcher shows the middle 72 dp. */
-        const val ADAPTIVE_ICON_DP = 108
+        private const val ADAPTIVE_ICON_DP = 108
+
+        /** The manifest's non-exported alias of `MainActivity` that shortcuts open. */
+        private val ENTRY = "${MainActivity::class.java.name.substringBeforeLast('.')}.LauncherShortcutEntry"
+
+        /** Whether [intent] came through [ENTRY], so from the app's own shortcut (no other app can start it). */
+        fun isShortcutEntry(intent: Intent?): Boolean = intent?.component?.className == ENTRY
     }
 }

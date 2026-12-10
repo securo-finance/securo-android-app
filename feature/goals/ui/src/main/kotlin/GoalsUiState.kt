@@ -1,5 +1,7 @@
 package com.usesecuro.feature.goals.ui
 
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import com.usesecuro.core.model.Money
 import com.usesecuro.feature.goals.repositoryapi.Goal
 import com.usesecuro.feature.goals.repositoryapi.GoalStatus
@@ -73,6 +75,20 @@ internal val GoalStatus.filter: GoalFilter
  */
 internal data class GoalMove(val goalId: String, val from: GoalStatus, val action: GoalAction, val serial: Long) {
     val to: GoalStatus = requireNotNull(action.status) { "$action doesn't move a goal" }
+
+    companion object {
+        /** Kept in the saved state by name, so the Undo survives a rotation. */
+        val Saver: Saver<GoalMove?, Any> = listSaver(
+            save = { move -> move?.let { listOf(it.goalId, it.from.name, it.action.name, it.serial.toString()) }.orEmpty() },
+            restore = { saved ->
+                saved.takeIf { it.size == SAVED_FIELDS }?.let { (id, from, action, serial) ->
+                    GoalMove(id, GoalStatus.valueOf(from), GoalAction.valueOf(action), serial.toLong())
+                }
+            },
+        )
+
+        private const val SAVED_FIELDS = 4
+    }
 }
 
 /** The status an action moves to; `null` for edit and delete. */

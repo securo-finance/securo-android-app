@@ -27,6 +27,13 @@
             </intent-filter>
         </activity>
 
+        <!-- What launcher shortcuts open (LauncherShortcuts): MainActivity under a name no other app
+             can start, so the shortcut needs no secret the launcher could read. -->
+        <activity-alias
+            android:name=".LauncherShortcutEntry"
+            android:exported="false"
+            android:targetActivity=".MainActivity" />
+
         <!-- Quick Settings "New expense" tile (ExpenseTileService); only the system can bind it. -->
         <service
             android:name=".ExpenseTileService"

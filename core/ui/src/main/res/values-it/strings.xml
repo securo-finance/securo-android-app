@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Cancella</string>
     <string name="core_ui_calculator_delete">Elimina</string>
     <string name="core_ui_calculator_divide_by_zero">Impossibile dividere per zero</string>
+    <string name="core_ui_calculator_too_large">Troppo grande per un importo</string>
     <string name="core_ui_cancel">Annulla</string>
     <string name="core_ui_edit">Modifica</string>
     <string name="core_ui_save">Salva</string>

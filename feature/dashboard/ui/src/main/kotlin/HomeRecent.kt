@@ -66,6 +66,9 @@ private fun RecentRow(transaction: Transaction, onClick: () -> Unit) {
     val locale = LocalLocale.current.platformLocale
     val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("d MMM", locale) }
     val isIncome = transaction.type == TransactionType.CREDIT
+    // A transfer moves money between the user's own accounts: no sign, no income or expense color,
+    // as in an account's list.
+    val isTransfer = transaction.transfer != null
     // The transaction's form grows out of this row, as it does from the Transactions list. The row
     // carries the card's color so, while it grows, it covers what it passes over instead of
     // drawing its text on top of the card's title.
@@ -103,9 +106,20 @@ private fun RecentRow(transaction: Transaction, onClick: () -> Unit) {
             )
         }
         Text(
-            signedAmount(transaction.amount, if (isIncome) AmountSign.IN else AmountSign.OUT),
+            signedAmount(
+                transaction.amount,
+                when {
+                    isTransfer -> AmountSign.NONE
+                    isIncome -> AmountSign.IN
+                    else -> AmountSign.OUT
+                },
+            ),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (isIncome) SecuroTheme.extendedColors.income else SecuroTheme.extendedColors.expense,
+            color = when {
+                isTransfer -> MaterialTheme.colorScheme.onSurface
+                isIncome -> SecuroTheme.extendedColors.income
+                else -> SecuroTheme.extendedColors.expense
+            },
         )
     }
 }
@@ -126,14 +140,24 @@ internal fun ViewAllButton(onClick: () -> Unit) {
 
 /**
  * The month's transactions that already happened, newest first, at most [MAX_RECENT]. Those dated
- * after [today] are still to come: the Upcoming card has them.
+ * after [today] are still to come: the Upcoming card has them. A transfer is one row, its
+ * money-out side, as in the Transactions list: both sides would read as an expense and an income.
  */
-internal fun recentTransactions(month: List<Transaction>, today: LocalDate): List<Transaction> =
-    month.asSequence()
-        .filter { it.date <= today }
+internal fun recentTransactions(month: List<Transaction>, today: LocalDate): List<Transaction> {
+    // Sides still to come are left out first, so a transfer whose money-out side is dated later
+    // still shows its side that already happened.
+    val happened = month.filter { it.date <= today }
+    return happened.asSequence()
+        .filter { transaction ->
+            val pairId = transaction.transfer?.pairId ?: return@filter true
+            val sides = happened.filter { it.transfer?.pairId == pairId }
+            // A side whose counterpart isn't in the month stays.
+            sides.size < 2 || (sides.firstOrNull { it.type == TransactionType.DEBIT } ?: sides.first()).id == transaction.id
+        }
         .sortedByDescending { it.date }
         .take(MAX_RECENT)
         .toList()
+}
 
 /** Enough to recognize the last few days at a glance; the rest is one tap away. */
 internal const val MAX_RECENT = 5

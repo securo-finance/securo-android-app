@@ -119,7 +119,8 @@ internal fun GoalsScreen(
     var actionsFor by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmDelete by rememberSaveable { mutableStateOf<String?>(null) }
     // A paused, completed or archived goal leaves the tab: the list says where it went, with a way back.
-    var moved by remember { mutableStateOf<GoalMove?>(null) }
+    // Saved, so a rotation (or the app restored later) still offers the Undo.
+    var moved by rememberSaveable(stateSaver = GoalMove.Saver) { mutableStateOf<GoalMove?>(null) }
     val move = moved
     val movedText = move?.let {
         stringResource(R.string.feature_goals_ui_moved_to, stringResource(it.to.filter.labelRes))

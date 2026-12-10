@@ -22,8 +22,9 @@ import kotlinx.datetime.plus
 /**
  * A description typed in full that matches a past [transaction]: its account and category come
  * along, so "Mercado" lands where the last "Mercado" did without opening two pickers. Only while
- * the category is still empty (nothing chosen by hand is overwritten), only for the same kind of
- * entry, and only with an account and a category the form still offers. Amount and date stay.
+ * the category is still empty, only for the same kind of entry, and only with an account and a
+ * category the form still offers. The account only fills an empty one: an account the form already
+ * has (picked by hand, or the one it was opened from) stays. Amount and date stay.
  */
 internal fun TransactionForm.prefilledFrom(
     transaction: Transaction,
@@ -36,7 +37,7 @@ internal fun TransactionForm.prefilledFrom(
         return this
     }
     return copy(
-        accountId = transaction.accountId.takeIf { id -> accounts.any { it.id == id } } ?: accountId,
+        accountId = accountId ?: transaction.accountId.takeIf { id -> accounts.any { it.id == id } },
         categoryId = category,
     )
 }

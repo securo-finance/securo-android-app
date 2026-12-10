@@ -111,7 +111,7 @@ internal fun BudgetSuggestionsScreen(
                 onBack = actions.onBack
             )
         },
-        bottomBar = { AddPickedButton(uiState.picked.size, actions.onAdd) },
+        bottomBar = { AddPickedButton(uiState.picked.size, enabled = !uiState.isRefreshing && uiState.error == null, onAdd = actions.onAdd) },
     ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding),
@@ -185,13 +185,15 @@ internal fun BudgetSuggestionsScreen(
  * and closes with it instead of jumping. While leaving it keeps the last count, never "Add 0".
  */
 @Composable
-private fun AddPickedButton(count: Int, onAdd: () -> Unit) {
+private fun AddPickedButton(count: Int, enabled: Boolean, onAdd: () -> Unit) {
     val dims = MaterialTheme.dims
     var shownCount by remember { mutableIntStateOf(count) }
     if (count > 0) shownCount = count
     AnimatedVisibility(count > 0, enter = selectionEnter(), exit = selectionExit()) {
+        // Off while another period loads: its amounts aren't the ones on screen yet.
         Button(
             onClick = onAdd,
+            enabled = enabled,
             modifier = Modifier.contentWidth().fillMaxWidth().padding(dims.spacing.l)
         ) {
             Text(pluralStringResource(R.plurals.feature_budgets_ui_suggest_add, shownCount, shownCount))

@@ -240,7 +240,8 @@ internal fun TransactionsScreen(
             else -> ToggleableState.Off
         }
     }
-    val selectionTotal = remember(uiState.selection.rows) { selectionNet(uiState.selection.rows.values) }
+    val selfMemberIds = uiState.presentation?.selfMemberIds.orEmpty()
+    val selectionTotal = remember(uiState.selection.rows, selfMemberIds) { selectionNet(uiState.selection.rows.values, selfMemberIds) }
 
     val fabMenu = rememberExpandableFabState()
     Scaffold(

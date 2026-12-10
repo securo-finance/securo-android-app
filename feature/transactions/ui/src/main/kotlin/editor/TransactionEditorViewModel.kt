@@ -299,7 +299,12 @@ internal class TransactionEditorViewModel @AssistedInject constructor(
     fun pickSuggestion(transaction: Transaction) {
         suggestionSearch?.cancel()
         autoFill.forget()
-        _uiState.update { state -> state.withCopied(state.form.copiedFrom(transaction, today())) }
+        _uiState.update { state ->
+            val copied = state.form.copiedFrom(transaction, today())
+            // The amount typed stays only while it keeps its currency: 30 typed in BRL isn't 30 USD.
+            val sameCurrency = state.copy(form = copied).currency == state.currency
+            state.withCopied(if (sameCurrency) copied else copied.copy(amount = ""))
+        }
     }
 
     fun dismissSuggestions() {

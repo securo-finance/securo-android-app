@@ -1,5 +1,6 @@
 package com.usesecuro.feature.payees.ui
 
+import androidx.activity.compose.BackHandler
 import com.usesecuro.core.ui.transition.ContainerTransform
 import com.usesecuro.core.ui.transition.containerTransformSource
 import com.usesecuro.core.designsystem.theme.MovingCell
@@ -164,6 +165,8 @@ internal fun PayeesScreen(
     var deleting by rememberSaveable { mutableStateOf(false) }
     var sorting by rememberSaveable { mutableStateOf(false) }
     val selectedPayees = uiState.all.filter { it.id in uiState.selected }
+    // Back leaves the selection first, as in Transactions and Rules.
+    BackHandler(enabled = uiState.isSelecting) { actions.onClearSelection() }
 
     Scaffold(
         modifier = modifier,

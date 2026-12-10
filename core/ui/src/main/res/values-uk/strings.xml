@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Очистити</string>
     <string name="core_ui_calculator_delete">Видалити</string>
     <string name="core_ui_calculator_divide_by_zero">Ділити на нуль не можна</string>
+    <string name="core_ui_calculator_too_large">Завелика сума</string>
     <string name="core_ui_cancel">Скасувати</string>
     <string name="core_ui_edit">Редагувати</string>
     <string name="core_ui_save">Зберегти</string>

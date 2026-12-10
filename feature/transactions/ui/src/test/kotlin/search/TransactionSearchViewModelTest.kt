@@ -149,6 +149,28 @@ class TransactionSearchViewModelTest {
     }
 
     @Test
+    fun inTheUncategorizedListSecurosMatchesStayUncategorized() = runTest {
+        transactions.transactions.value = emptyList()
+        val viewModel = viewModel()
+        viewModel.openOnly(SearchOnly.UNCATEGORIZED)
+        // Securo searches everything: one match has a category, the other doesn't.
+        transactions.nextServerSearch = TransactionsResult.Success(
+            listOf(
+                transaction(id = "ride-food", description = "Ride", date = LocalDate(2022, 1, 4)),
+                transaction(id = "ride-none", description = "Ride", categoryId = null, categoryName = null, date = LocalDate(2022, 1, 5)),
+            ),
+        )
+        viewModel.onQueryChange("uber")
+        advanceUntilIdle()
+        viewModel.searchServer()
+        advanceUntilIdle()
+
+        assertEquals(listOf("ride-none"), viewModel.results.value!!.transactions.map { it.id })
+        // The footer counts only the match that belongs to this list.
+        assertEquals(ServerSearch.Found("uber", listOf("ride-none"), 1), viewModel.results.value!!.server)
+    }
+
+    @Test
     fun offlineTheServerSearchSaysItNeedsAConnection() = runTest {
         val viewModel = viewModel()
         transactions.nextServerSearch = TransactionsResult.Failure(TransactionsError.OFFLINE)

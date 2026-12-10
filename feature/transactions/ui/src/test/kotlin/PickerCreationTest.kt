@@ -181,4 +181,25 @@ class PickerCreationTest {
         assertTrue(categories.created.isEmpty())
         assertTrue(payees.created.isEmpty())
     }
+
+    @Test
+    fun aSuggestionInAnotherCurrencyDropsTheAmountTypedInThisOne() = runTest {
+        val viewModel = editor()
+        advanceUntilIdle()
+        // Typed in the main currency (USD): no account yet.
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(amount = "30"))
+
+        viewModel.pickSuggestion(transaction("spotify", description = "Spotify", currency = "BRL"))
+        advanceUntilIdle()
+
+        // 30 USD isn't 30 BRL: the field empties instead of saving the number in another currency.
+        assertEquals("BRL", viewModel.uiState.value.currency)
+        assertEquals("", viewModel.uiState.value.form.amount)
+
+        viewModel.onFormChange(viewModel.uiState.value.form.copy(amount = "12"))
+        viewModel.pickSuggestion(transaction("coffee", description = "Coffee", currency = "BRL"))
+        advanceUntilIdle()
+        // Same currency: what was typed stays.
+        assertEquals("12", viewModel.uiState.value.form.amount)
+    }
 }

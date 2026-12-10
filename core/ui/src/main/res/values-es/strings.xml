@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Borrar todo</string>
     <string name="core_ui_calculator_delete">Borrar</string>
     <string name="core_ui_calculator_divide_by_zero">No se puede dividir entre cero</string>
+    <string name="core_ui_calculator_too_large">Demasiado grande para un importe</string>
     <string name="core_ui_cancel">Cancelar</string>
     <string name="core_ui_edit">Editar</string>
     <string name="core_ui_save">Guardar</string>

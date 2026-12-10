@@ -1,5 +1,8 @@
 package com.usesecuro.core.ui.refresh
 
+import kotlinx.coroutines.flow.dropWhile
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -33,6 +36,7 @@ import com.usesecuro.core.designsystem.theme.ConfirmMotion
 import com.usesecuro.core.designsystem.theme.dims
 import com.usesecuro.core.ui.topbar.SECURO_MARK_ASPECT
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 
 /**
@@ -49,6 +53,19 @@ fun SecuroPullToRefreshBox(
     contentAlignment: Alignment = Alignment.TopStart,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    // Tells a header above (LocalPullListener) while the pull shows, so moving back up reaches it.
+    val listener = LocalPullListener.current
+    if (listener != null) {
+        val refreshing by rememberUpdatedState(isRefreshing)
+        DisposableEffect(listener) { onDispose { listener.pulled(false) } }
+        LaunchedEffect(state, listener) {
+            snapshotFlow { !refreshing && state.distanceFraction > 0f }
+                .distinctUntilChanged()
+                // An idle box (another month's page) has nothing to say.
+                .dropWhile { !it }
+                .collect(listener::pulled)
+        }
+    }
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
@@ -89,8 +106,11 @@ fun SecuroRefreshIndicator(
 
     LaunchedEffect(state, isRefreshing) {
         if (isRefreshing) return@LaunchedEffect
+        // Only a pull crossing the threshold ticks. Right after a refresh ends the indicator is
+        // still at full distance for a frame: that first reading isn't a crossing.
         snapshotFlow { state.distanceFraction >= 1f }
             .distinctUntilChanged()
+            .drop(1)
             .filter { it }
             .collect { haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
     }

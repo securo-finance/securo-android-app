@@ -32,8 +32,10 @@ class AssetsViewModelTest {
 
     private val repository = FakeAssetsRepository().apply { groups.value = listOf(wallet("a"), wallet("b"), wallet("c")) }
 
+    private val editorArchives = EditorArchives()
+
     private fun kotlinx.coroutines.test.TestScope.viewModel() =
-        AssetsViewModel(repository, FakeAccountsRepository()) { LocalDate(2026, 11, 30) }.also { viewModel ->
+        AssetsViewModel(repository, FakeAccountsRepository(), editorArchives) { LocalDate(2026, 11, 30) }.also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         }
 
@@ -97,6 +99,7 @@ class AssetsViewModelTest {
         assertFalse(viewModel.uiState.value.holdings!!.hasArchived)
 
         // Archived in its editor: the list says so, and "Show archived" is offered at once.
+        editorArchives.mark("x")
         repository.setArchived("x", archived = true)
         advanceUntilIdle()
         val move = viewModel.uiState.value.archivedMove
@@ -108,6 +111,20 @@ class AssetsViewModelTest {
         advanceUntilIdle()
         assertNull(viewModel.uiState.value.archivedMove)
         assertEquals(listOf("x", "y"), viewModel.uiState.value.holdings!!.all.map { it.id })
+    }
+
+    @Test
+    fun aHoldingArchivedElsewhereAndSyncedInIsNotAnnounced() = runTest {
+        repository.assets.value = listOf(holding("x", "a"), holding("y", null))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        // Archived on the web: the sync brings it in, but nobody here archived it.
+        repository.setArchived("x", archived = true)
+        advanceUntilIdle()
+
+        assertNull(viewModel.uiState.value.archivedMove)
+        assertTrue(viewModel.uiState.value.holdings!!.hasArchived)
     }
 
     @Test

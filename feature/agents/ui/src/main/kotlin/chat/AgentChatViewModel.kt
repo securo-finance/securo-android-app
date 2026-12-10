@@ -237,7 +237,9 @@ internal class AgentChatViewModel @AssistedInject constructor(
             if (conversationId != null) {
                 // Opening it is seeing its answer: the button's count drops.
                 repository.markRead(conversationId)
-                repository.activeRun(conversationId)?.let(::follow)
+                // The field is ready before this answer arrives: a question sent meanwhile already
+                // streams its own run, which a second stream would write into twice.
+                repository.activeRun(conversationId)?.takeIf { !_uiState.value.isWorking }?.let(::follow)
             }
         }
     }
@@ -261,6 +263,7 @@ internal class AgentChatViewModel @AssistedInject constructor(
     }
 
     private fun follow(run: String) {
+        if (stream?.isActive == true) return
         runId = run
         _uiState.update { it.copy(answer = StreamingAnswer()) }
         stream(repository.follow(run), restoreOnFailure = null)

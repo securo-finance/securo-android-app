@@ -9,6 +9,9 @@ import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import javax.inject.Inject
+import javax.inject.Singleton
 import androidx.compose.runtime.snapshotFlow
 import com.usesecuro.core.ui.pager.settleOnWholePage
 import kotlinx.coroutines.launch
@@ -64,6 +67,19 @@ internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>
 }
 
 /**
+ * The Plan tab something outside the app asked for: a budget alert opens Budgets as Plan's own tab,
+ * not as a second Budgets screen pushed over the section. Plan selects it and clears it ([shown]).
+ */
+@Singleton
+internal class PlanPaneRequest @Inject constructor() {
+    var pane: PlanPane? by mutableStateOf(null)
+
+    fun shown() {
+        pane = null
+    }
+}
+
+/**
  * Plan's first screen: tabs over its panes instead of a list of links, so the weekly review
  * (budgets, then what is due, then goals) is one tap or swipe per step and never a back-and-forth.
  * Each pane keeps its scroll position and month while another one is open.
@@ -73,31 +89,49 @@ internal enum class PlanPane(@StringRes val label: Int, val modules: Set<String>
 internal fun PlanSectionScreen(
     navigate: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
+    /** A pane asked for from outside ([PlanPaneRequest]); [onRequestShown] once it is selected. */
+    requested: PlanPane? = null,
+    onRequestShown: () -> Unit = {},
     pane: @Composable (PlanPane) -> Unit = { DefaultPlanPane(it, navigate) },
 ) {
     val access = LocalWorkspaceAccess.current
     val offered = PlanPane.shown(access::shows)
     var chosen by rememberSaveable { mutableStateOf(PlanPane.BUDGETS) }
     val selected = PlanPane.selected(chosen, offered)
+    val latestOnRequestShown by rememberUpdatedState(onRequestShown)
     Scaffold(
         modifier = modifier,
         topBar = { SecuroTopAppBar(title = stringResource(R.string.app_nav_plan), showProfile = true) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             if (offered.isEmpty()) {
+                LaunchedEffect(requested) {
+                    requested?.let { chosen = it; latestOnRequestShown() }
+                }
                 pane(selected)
                 return@Column
             }
             // The panes are pages, like Home's Dashboard and Calendar: a swipe moves between them. In
             // Budgets the month pager takes the swipe first; past its last month it reaches this one.
-            val pagerState = rememberPagerState(initialPage = offered.indexOf(selected).coerceAtLeast(0)) { offered.size }
+            val pagerState = rememberPagerState(initialPage = offered.indexOf(requested?.takeIf { it in offered } ?: selected).coerceAtLeast(0)) { offered.size }
             val scope = rememberCoroutineScope()
             LaunchedEffect(pagerState, offered) {
                 snapshotFlow { pagerState.settledPage }.collect { page -> offered.getOrNull(page)?.let { chosen = it } }
             }
+            // Asked for from outside (a budget alert): that pane, if this workspace offers it.
+            LaunchedEffect(requested, offered) {
+                val wanted = requested ?: return@LaunchedEffect
+                val page = offered.indexOf(wanted)
+                if (page >= 0) {
+                    chosen = wanted
+                    pagerState.scrollToPage(page)
+                }
+                latestOnRequestShown()
+            }
             // A workspace with other modules moves the pages: stay on the chosen pane.
             LaunchedEffect(offered) {
-                val page = offered.indexOf(selected)
+                // The choice as it is now: a requested pane may have just replaced it.
+                val page = offered.indexOf(PlanPane.selected(chosen, offered))
                 if (page >= 0 && pagerState.settledPage != page) pagerState.scrollToPage(page)
             }
             // One pane needs no switch.

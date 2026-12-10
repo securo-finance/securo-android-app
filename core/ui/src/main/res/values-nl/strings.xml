@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Wissen</string>
     <string name="core_ui_calculator_delete">Verwijderen</string>
     <string name="core_ui_calculator_divide_by_zero">Kan niet door nul delen</string>
+    <string name="core_ui_calculator_too_large">Te groot voor een bedrag</string>
     <string name="core_ui_cancel">Annuleren</string>
     <string name="core_ui_edit">Bewerken</string>
     <string name="core_ui_save">Opslaan</string>

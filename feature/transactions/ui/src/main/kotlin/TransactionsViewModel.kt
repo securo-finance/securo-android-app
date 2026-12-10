@@ -192,7 +192,11 @@ internal class TransactionsViewModel @Inject constructor(
     fun markReviewed(transaction: Transaction) {
         if (!transaction.canSwipeReview) return
         swipeHintShown()
-        viewModelScope.launch { repository.markReviewed(transaction.id) }
+        viewModelScope.launch {
+            // Online only: offline the row springs back, so say why instead of nothing.
+            val result = repository.markReviewed(transaction.id)
+            if (result is TransactionsResult.Failure) refresh.update { it.copy(error = result.error) }
+        }
     }
 
     fun deleteSelected() = selection.delete()

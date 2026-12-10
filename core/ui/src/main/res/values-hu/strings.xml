@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Törlés</string>
     <string name="core_ui_calculator_delete">Visszatörlés</string>
     <string name="core_ui_calculator_divide_by_zero">Nullával nem lehet osztani</string>
+    <string name="core_ui_calculator_too_large">Túl nagy egy összeghez</string>
     <string name="core_ui_cancel">Mégse</string>
     <string name="core_ui_edit">Szerkesztés</string>
     <string name="core_ui_save">Mentés</string>

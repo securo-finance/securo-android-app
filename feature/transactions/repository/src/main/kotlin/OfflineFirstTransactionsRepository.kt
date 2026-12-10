@@ -16,6 +16,7 @@ import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.model.SessionState
 import com.usesecuro.core.common.session.PinnedWorkspace
+import com.usesecuro.core.common.session.WorkspaceTarget
 import com.usesecuro.core.model.SyncState
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.syncapi.SyncRequester
@@ -61,6 +62,7 @@ import com.usesecuro.feature.transactions.repositoryapi.TransferInfo
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -114,6 +116,9 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
 
     /** Rows hidden for an undoable delete ([holdForDelete]): the rows hidden, by the row asked for. */
     private val held = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
+
+    /** The workspace each held delete belongs to: the person may switch before the Undo goes. */
+    private val heldIn = ConcurrentHashMap<String, WorkspaceTarget>()
 
     override fun observeMonth(month: LocalDate): Flow<List<Transaction>> {
         val first = month.firstOfMonth()
@@ -629,17 +634,23 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
             row.transferPairId?.let { dao.counterpart(it, id) }?.let { add(it.id) }
             feeLinkAround(row)?.let { add(it.feeId) }
         }
+        heldIn[id] = PinnedWorkspace.current() ?: sessionManager.activeTarget()
         held.update { it + (id to hidden) }
     }
 
     override suspend fun deleteHeld(id: String) {
         if (id !in held.value) return
+        // In the workspace it was held in, even after a switch (the active one has other rows).
+        val target = heldIn.remove(id) ?: sessionManager.activeTarget()
         // Deleted first, shown again after: the rows never flash back in between.
-        delete(id, SeriesScope.THIS)
+        PinnedWorkspace.pin(target) { delete(id, SeriesScope.THIS) }
         held.update { it - id }
     }
 
-    override fun releaseHeld(id: String) = held.update { it - id }
+    override fun releaseHeld(id: String) {
+        heldIn.remove(id)
+        held.update { it - id }
+    }
 
     override suspend fun setCategory(ids: Collection<String>, categoryId: String?): BulkResult =
         bulkEdit(

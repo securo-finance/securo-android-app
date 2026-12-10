@@ -76,4 +76,23 @@ class CalculatorInputTest {
         assertEquals("230.5", BigDecimal("230.50").toFieldText())
         assertEquals("0.33", BigDecimal("0.333").toFieldText())
     }
+
+    @Test
+    fun aResultTooLargeForAnAmountIsAnErrorNotAFieldValue() {
+        // 13 whole digits is the most an amount holds: still handed over.
+        val largest = type("9999999999999")
+        assertFalse(largest.tooLarge)
+        assertEquals("9999999999999.00", largest.usableResult?.toPlainString())
+
+        // Times 10 is 14 digits: the form would refuse it ("Enter an amount greater than zero").
+        val overflow = type("9999999999999×10")
+        assertTrue(overflow.tooLarge)
+        assertNull(overflow.usableResult)
+        assertTrue(type("−9999999999999×10").tooLarge)
+    }
+
+    @Test
+    fun aNumberStopsAtAnAmountsDigits() {
+        assertEquals("999999999999999", type("9999999999999999").text)
+    }
 }

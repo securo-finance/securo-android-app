@@ -2,6 +2,7 @@ package com.usesecuro.securoapp.ui
 
 import androidx.annotation.StringRes
 import com.usesecuro.securoapp.navigation.NavigationEntryPoint
+import com.usesecuro.securoapp.navigation.openRequested
 import dagger.hilt.android.EntryPointAccessors
 import androidx.compose.ui.platform.LocalContext
 import com.usesecuro.core.ui.profile.ProfileAvatarButton
@@ -167,6 +168,7 @@ private fun MainSections(
         EntryPointAccessors.fromApplication(context.applicationContext, NavigationEntryPoint::class.java)
     }
     val sectionBar = remember(entryPoint) { entryPoint.sectionBar() }
+    val planPane = remember(entryPoint) { entryPoint.planPaneRequest() }
     // Home's shortcut row opens what the app icon's shortcuts open; each use ranks them for the launcher.
     val launcherShortcuts = remember(entryPoint) { entryPoint.launcherShortcuts() }
     val onOpened: (NavKey) -> Unit = remember(launcherShortcuts) {
@@ -254,9 +256,11 @@ private fun MainSections(
             ?: return@LaunchedEffect
         requests.done()
         if (target !in shownSections) return@LaunchedEffect
-        val targetStack = stacks[target.ordinal]
-        while (targetStack.size > 1) targetStack.removeAt(targetStack.lastIndex)
-        if (screen != null) targetStack.add(screen)
+        // A shortcut this workspace doesn't allow (the tile's New expense for a viewer) only shows
+        // Home: what is open there stays, as it would for an allowed one.
+        val refusedShortcut = screen == null && LauncherShortcut.forRequest(requested) != null
+        if (!refusedShortcut) stacks[target.ordinal].openRequested(screen)
+        TopLevelDestination.planPaneFor(requested)?.let { planPane.pane = it }
         sectionIndex = target.ordinal
     }
 

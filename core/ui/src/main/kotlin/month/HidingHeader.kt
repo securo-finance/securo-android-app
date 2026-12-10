@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import com.usesecuro.core.ui.refresh.LocalPullListener
+import com.usesecuro.core.ui.refresh.PullListener
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
@@ -60,6 +63,12 @@ internal class HidingHeaderState {
 
     private val settle = Animatable(0f)
 
+    /**
+     * A pull-to-refresh in the content is pulled down: a move back up puts the pull back first
+     * (this header sees the drag before it does), and slides the header only once the pull is gone.
+     */
+    internal var contentPulled = false
+
     /** Moves the header by [delta] pixels within its range and returns how much it took. */
     fun slideBy(delta: Float): Float {
         if (!enabled) return 0f
@@ -86,7 +95,7 @@ internal class HidingHeaderState {
 
     val connection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
-            Offset(0f, slideBy(available.y))
+            if (available.y < 0f && contentPulled) Offset.Zero else Offset(0f, slideBy(available.y))
 
         override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
             settle()
@@ -119,8 +128,11 @@ internal fun HidingHeader(
     // The same layout either way: switching it on and off never rebuilds the content (its scroll).
     SideEffect { state.enabled = enabled }
     LaunchedEffect(enabled) { if (!enabled) state.show() }
+    val pullListener = remember(state) { PullListener { state.contentPulled = it } }
     Box(modifier) {
-        HidingHeaderLayout(state, header, content)
+        HidingHeaderLayout(state, header) {
+            CompositionLocalProvider(LocalPullListener provides pullListener, content = content)
+        }
         if (collapsed != null) {
             // Flips only when the header crosses its half, not on every pixel of the slide.
             val showCollapsed by remember(state) { derivedStateOf { state.mostlyHidden } }
