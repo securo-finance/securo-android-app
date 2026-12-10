@@ -14,8 +14,6 @@ Built with Kotlin and Jetpack Compose, following Material 3.
 
 ### Phone
 
-**Light**
-
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/phone/light-home.png" width="150" alt="Home: summary, what needs attention and spending by category (light theme)"><br><sub><b>Home</b></sub></td>
@@ -25,8 +23,6 @@ Built with Kotlin and Jetpack Compose, following Material 3.
     <td align="center"><img src="docs/screenshots/phone/light-reports.png" width="150" alt="Reports: net worth over time (light theme)"><br><sub><b>Reports</b></sub></td>
   </tr>
 </table>
-
-**Dark**
 
 <table>
   <tr>
@@ -38,12 +34,7 @@ Built with Kotlin and Jetpack Compose, following Material 3.
   </tr>
 </table>
 
-### Tablet (landscape)
-
-On wide screens the section bar becomes a side rail, Home's cards sit in two columns, and lists
-become grids.
-
-**Light**
+### Tablet
 
 <table>
   <tr>
@@ -55,8 +46,6 @@ become grids.
     <td align="center"><img src="docs/screenshots/tablet/light-wealth.png" width="400" alt="Wealth on a tablet in landscape (light theme)"><br><sub><b>Wealth</b></sub></td>
   </tr>
 </table>
-
-**Dark**
 
 <table>
   <tr>
