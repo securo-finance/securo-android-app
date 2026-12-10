@@ -70,7 +70,7 @@ class TopLevelDestinationTest {
 
     @Test
     fun budgetAlertsStillOpenBudgets() {
-        assertEquals(PLAN to BudgetsKey, TopLevelDestination.forRequest("BUDGETS"))
+        assertEquals(PLAN to null, TopLevelDestination.forRequest("BUDGETS"))
         assertEquals(WEALTH to null, TopLevelDestination.forRequest("WEALTH"))
         assertNull(TopLevelDestination.forRequest("SETUP"))
         assertNull(TopLevelDestination.forRequest(null))
@@ -113,5 +113,12 @@ class TopLevelDestinationTest {
     fun unknownModulesShowEverySection() {
         val access = WorkspaceAccess()
         assertTrue(TopLevelDestination.entries.all { it.isShown(access::shows) })
+    }
+
+    @Test
+    fun aBudgetAlertOpensPlansBudgetsTabNotASecondBudgetsScreen() {
+        assertEquals(com.usesecuro.securoapp.ui.PlanPane.BUDGETS, TopLevelDestination.planPaneFor("BUDGETS"))
+        assertNull(TopLevelDestination.planPaneFor("PLAN"))
+        assertNull(TopLevelDestination.planPaneFor(null))
     }
 }

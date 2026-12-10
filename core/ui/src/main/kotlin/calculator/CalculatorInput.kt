@@ -1,5 +1,6 @@
 package com.usesecuro.core.ui.calculator
 
+import com.usesecuro.core.common.money.MAX_AMOUNT_WHOLE_DIGITS
 import com.usesecuro.core.model.Money
 import androidx.compose.runtime.Immutable
 import java.math.BigDecimal
@@ -62,6 +63,16 @@ data class CalculatorInput(val text: String = "") {
     val result: BigDecimal? get() = (evaluate() as? Evaluation.Value)?.value?.setScale(Money.SCALE, RoundingMode.HALF_EVEN)
 
     val dividesByZero: Boolean get() = evaluate() == Evaluation.DivisionByZero
+
+    /**
+     * The result has more digits before the point than an amount can hold
+     * ([MAX_AMOUNT_WHOLE_DIGITS]): the form would refuse it, so it isn't handed over.
+     */
+    val tooLarge: Boolean
+        get() = result?.let { it.abs().setScale(0, RoundingMode.DOWN).toPlainString().length > MAX_AMOUNT_WHOLE_DIGITS } == true
+
+    /** What OK hands to the field: nothing while the result is an error. */
+    val usableResult: BigDecimal? get() = result.takeUnless { dividesByZero || tooLarge }
 
     private fun currentNumber(): String = text.takeLastWhile { it.isDigit() || it == DOT }
 
@@ -138,7 +149,8 @@ data class CalculatorInput(val text: String = "") {
         const val PERCENT = '%'
         const val DOT = '.'
         private const val OPERATORS = "+−×÷"
-        private const val MAX_DIGITS = 15
+        /** An amount's whole digits and its 2 decimals. */
+        private const val MAX_DIGITS = MAX_AMOUNT_WHOLE_DIGITS + Money.SCALE
         private val HUNDRED = BigDecimal(100)
         private val MATH = MathContext.DECIMAL64
 

@@ -103,7 +103,13 @@ class MainActivity : FragmentActivity() {
     /** A section request, and, when it came from a launcher shortcut, its use for the launcher's ranking. */
     private fun takeRequest(intent: Intent?) {
         LauncherShortcut.forRequest(intent?.getStringExtra(EXTRA_OPEN_SECTION))?.let(launcherShortcuts::reportUsed)
-        sectionRequests.take(intent)
+        sectionRequests.take(intent, fromOwnEntry = LauncherShortcuts.isShortcutEntry(intent))
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Not taken yet (still signing in): the recreated activity goes there after sign-in.
+        sectionRequests.pending?.let { outState.putString(STATE_PENDING_SECTION, it) }
     }
 
     override fun onResume() {
@@ -126,8 +132,14 @@ class MainActivity : FragmentActivity() {
         // ignored, so an overlay can't trick a tap on Delete or Sign out.
         window.decorView.filterTouchesWhenObscured = true
         enableEdgeToEdge()
-        // Only a fresh start: after a rotation the request was already handled.
-        if (savedInstanceState == null) takeRequest(intent)
+        // Only a fresh start: after a rotation the request was already accepted, and is restored if
+        // it wasn't used yet. Reopened from Recents, the task's first intent is the one that started
+        // it (a shortcut's, a notification's): that request was already used, so it isn't repeated.
+        if (savedInstanceState == null) {
+            if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) takeRequest(intent)
+        } else {
+            sectionRequests.restore(savedInstanceState.getString(STATE_PENDING_SECTION))
+        }
         // Only a cold start shows the splash; after a rotation the screen is already there.
         if (savedInstanceState == null) splashHold.attach(findViewById(android.R.id.content)) else splashHold.release()
         // Android 12+: the splash leaves with its own short move instead of the system's (see SplashExit).
@@ -286,3 +298,6 @@ private val ACCENT_WAIT = 3.seconds
 
 /** The longest the splash waits for the first screen; past it the app shows its own loading state. */
 private val SPLASH_MAX_HOLD = 4.seconds
+
+/** The saved-state key of a section request not taken yet ([SectionRequests.restore]). */
+private const val STATE_PENDING_SECTION = "securo.pendingSection"

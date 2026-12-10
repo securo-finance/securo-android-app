@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Vymazat</string>
     <string name="core_ui_calculator_delete">Smazat</string>
     <string name="core_ui_calculator_divide_by_zero">Nulou nelze dělit</string>
+    <string name="core_ui_calculator_too_large">Příliš velké pro částku</string>
     <string name="core_ui_cancel">Zrušit</string>
     <string name="core_ui_edit">Upravit</string>
     <string name="core_ui_save">Uložit</string>

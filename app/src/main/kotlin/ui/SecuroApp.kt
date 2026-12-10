@@ -168,6 +168,7 @@ private fun MainSections(
         EntryPointAccessors.fromApplication(context.applicationContext, NavigationEntryPoint::class.java)
     }
     val sectionBar = remember(entryPoint) { entryPoint.sectionBar() }
+    val planPane = remember(entryPoint) { entryPoint.planPaneRequest() }
     // Home's shortcut row opens what the app icon's shortcuts open; each use ranks them for the launcher.
     val launcherShortcuts = remember(entryPoint) { entryPoint.launcherShortcuts() }
     val onOpened: (NavKey) -> Unit = remember(launcherShortcuts) {
@@ -259,6 +260,7 @@ private fun MainSections(
         // Home: what is open there stays, as it would for an allowed one.
         val refusedShortcut = screen == null && LauncherShortcut.forRequest(requested) != null
         if (!refusedShortcut) stacks[target.ordinal].openRequested(screen)
+        TopLevelDestination.planPaneFor(requested)?.let { planPane.pane = it }
         sectionIndex = target.ordinal
     }
 

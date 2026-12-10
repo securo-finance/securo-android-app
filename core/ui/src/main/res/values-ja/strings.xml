@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">クリア</string>
     <string name="core_ui_calculator_delete">削除</string>
     <string name="core_ui_calculator_divide_by_zero">0 で割ることはできません</string>
+    <string name="core_ui_calculator_too_large">金額としては大きすぎます</string>
     <string name="core_ui_cancel">キャンセル</string>
     <string name="core_ui_edit">編集</string>
     <string name="core_ui_save">保存</string>

@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">清除</string>
     <string name="core_ui_calculator_delete">删除</string>
     <string name="core_ui_calculator_divide_by_zero">不能除以零</string>
+    <string name="core_ui_calculator_too_large">金额过大</string>
     <string name="core_ui_cancel">取消</string>
     <string name="core_ui_edit">编辑</string>
     <string name="core_ui_save">保存</string>

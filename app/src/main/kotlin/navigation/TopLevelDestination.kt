@@ -19,6 +19,7 @@ import com.usesecuro.feature.transactions.navigation.TransactionEditorKind
 import com.usesecuro.feature.transactions.navigation.TransactionSearchKey
 import com.usesecuro.securoapp.LauncherShortcut
 import com.usesecuro.securoapp.R
+import com.usesecuro.securoapp.ui.PlanPane
 import kotlinx.serialization.Serializable
 
 /** The month's transactions, with search, as a section of its own. */
@@ -99,7 +100,8 @@ enum class TopLevelDestination(
 
         /**
          * The section and the screen to open for a request from outside the app, by name. Budget
-         * alerts still ask for "BUDGETS" (`SECTION_BUDGETS`), which now sits under Plan. A shortcut
+         * alerts still ask for "BUDGETS" (`SECTION_BUDGETS`), which is now Plan's first tab: Plan's
+         * root, with that tab selected ([planPaneFor]), not a second Budgets screen on top. A shortcut
          * the active workspace doesn't [allow] (the Quick Settings tile's New expense in a view-only
          * workspace, a pinned shortcut from another role) opens just Home.
          */
@@ -107,11 +109,14 @@ enum class TopLevelDestination(
             name: String?,
             allow: (LauncherShortcut) -> Boolean = { true },
         ): Pair<TopLevelDestination, NavKey?>? = when (name) {
-            LEGACY_BUDGETS -> PLAN to BudgetsKey
+            LEGACY_BUDGETS -> PLAN to null
             // Launcher shortcuts: the form (or the search) over Home, so Back lands on Home.
             else -> LauncherShortcut.forRequest(name)?.let { HOME to it.screen.takeIf { _ -> allow(it) } }
                 ?: entries.firstOrNull { it.name == name }?.let { it to null }
         }
+
+        /** The Plan tab a request selects (a budget alert's Budgets), if any. */
+        internal fun planPaneFor(name: String?): PlanPane? = PlanPane.BUDGETS.takeIf { name == LEGACY_BUDGETS }
 
         /**
          * The launcher shortcut that opens [screen], if any: opening it from inside the app (Home's

@@ -115,7 +115,8 @@ private fun Calculator(initial: BigDecimal?, onDone: (BigDecimal?) -> Unit, modi
                     stringResource(R.string.core_ui_ok),
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                        if (!input.dividesByZero) onDone(input.result)
+                        // An error (dividing by zero, too large) stays on the display to fix.
+                        if (!input.dividesByZero && !input.tooLarge) onDone(input.usableResult)
                     },
                     weight = 2f,
                     container = MaterialTheme.colorScheme.primary,
@@ -141,9 +142,13 @@ private fun Calculator(initial: BigDecimal?, onDone: (BigDecimal?) -> Unit, modi
 private fun Display(input: CalculatorInput) {
     val dims = MaterialTheme.dims
     val result = input.result
-    val error = stringResource(R.string.core_ui_calculator_divide_by_zero)
+    val error = when {
+        input.dividesByZero -> stringResource(R.string.core_ui_calculator_divide_by_zero)
+        input.tooLarge -> stringResource(R.string.core_ui_calculator_too_large)
+        else -> null
+    }
     val description = when {
-        input.dividesByZero -> error
+        error != null -> error
         input.hasOperation && result != null -> "${input.text} = ${result.toFieldText()}"
         else -> input.text.ifEmpty { "0" }
     }
@@ -167,12 +172,12 @@ private fun Display(input: CalculatorInput) {
             )
             Text(
                 text = when {
-                    input.dividesByZero -> error
+                    error != null -> error
                     input.hasOperation && result != null -> "= " + result.toFieldText()
                     else -> ""
                 },
                 style = MaterialTheme.typography.titleMedium,
-                color = if (input.dividesByZero) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
         }

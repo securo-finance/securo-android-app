@@ -15,6 +15,7 @@
     <string name="core_ui_calculator_clear">Εκκαθάριση</string>
     <string name="core_ui_calculator_delete">Διαγραφή</string>
     <string name="core_ui_calculator_divide_by_zero">Δεν γίνεται διαίρεση με το μηδέν</string>
+    <string name="core_ui_calculator_too_large">Πολύ μεγάλο για ποσό</string>
     <string name="core_ui_cancel">Άκυρο</string>
     <string name="core_ui_edit">Επεξεργασία</string>
     <string name="core_ui_save">Αποθήκευση</string>

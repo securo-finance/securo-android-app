@@ -1,5 +1,6 @@
 package com.usesecuro.feature.assets.ui.editor
 
+import com.usesecuro.feature.assets.ui.EditorArchives
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.money.parseAmount
@@ -137,6 +138,7 @@ internal class AssetEditorViewModel @AssistedInject constructor(
     private val repository: AssetsRepository,
     private val accountsRepository: AccountsRepository,
     private val authRepository: com.usesecuro.feature.auth.repositoryapi.AuthRepository,
+    private val editorArchives: EditorArchives,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -339,6 +341,8 @@ internal class AssetEditorViewModel @AssistedInject constructor(
             currentValue = currentValue,
             isArchived = form.isArchived,
         )
+        // The list behind says where an archived holding went (only for this editor's archives).
+        if (assetId != null && form.isArchived && state.asset?.isArchived == false) editorArchives.mark(assetId)
         viewModelScope.launch {
             if (assetId == null) repository.createAsset(draft) else repository.updateAsset(
                 assetId,

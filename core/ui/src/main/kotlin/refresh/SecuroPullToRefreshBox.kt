@@ -1,5 +1,8 @@
 package com.usesecuro.core.ui.refresh
 
+import kotlinx.coroutines.flow.dropWhile
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -50,6 +53,19 @@ fun SecuroPullToRefreshBox(
     contentAlignment: Alignment = Alignment.TopStart,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    // Tells a header above (LocalPullListener) while the pull shows, so moving back up reaches it.
+    val listener = LocalPullListener.current
+    if (listener != null) {
+        val refreshing by rememberUpdatedState(isRefreshing)
+        DisposableEffect(listener) { onDispose { listener.pulled(false) } }
+        LaunchedEffect(state, listener) {
+            snapshotFlow { !refreshing && state.distanceFraction > 0f }
+                .distinctUntilChanged()
+                // An idle box (another month's page) has nothing to say.
+                .dropWhile { !it }
+                .collect(listener::pulled)
+        }
+    }
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,

@@ -4,6 +4,7 @@ import com.usesecuro.core.navigation.EntryProviderInstaller
 import com.usesecuro.feature.settings.navigation.LicensesKey
 import com.usesecuro.feature.settings.ui.LicensesScreen
 import com.usesecuro.securoapp.ui.OpenSourceLicenses
+import com.usesecuro.securoapp.ui.PlanPaneRequest
 import com.usesecuro.securoapp.ui.PlanSectionScreen
 import com.usesecuro.securoapp.ui.TransactionsSectionScreen
 import com.usesecuro.securoapp.ui.WealthSectionScreen
@@ -22,7 +23,7 @@ import dagger.multibindings.IntoSet
 internal object AppNavigationModule {
     @Provides
     @IntoSet
-    fun appEntries(sectionBar: SectionBarState): EntryProviderInstaller = { navigator ->
+    fun appEntries(sectionBar: SectionBarState, planPane: PlanPaneRequest): EntryProviderInstaller = { navigator ->
         entry<TransactionsSectionKey> {
             TransactionsSectionScreen(
                 navigator::navigate,
@@ -30,7 +31,7 @@ internal object AppNavigationModule {
             )
         }
         entry<PlanKey> {
-            PlanSectionScreen(navigator::navigate)
+            PlanSectionScreen(navigator::navigate, requested = planPane.pane, onRequestShown = planPane::shown)
         }
         entry<WealthKey> {
             WealthSectionScreen(navigator::navigate)
