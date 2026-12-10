@@ -20,7 +20,16 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
+        // Only Google's own groups come from Google's Maven: everything else (Coil, OkHttp,
+        // Kotlin libraries…) goes straight to Maven Central, so a slow or failing Google server
+        // can't break resolving it ("Could not GET resource" on dl.google.com).
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
     }
 }
