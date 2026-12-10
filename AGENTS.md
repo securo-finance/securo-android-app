@@ -121,9 +121,21 @@ Feature-first, multi-module:
 - **Navigation** — each feature contributes an `EntryProviderInstaller` to a Hilt
   set; `:app` builds the back stacks. A new feature needs its module, its
   installer, and its installer test.
-- **Sections** — Dashboard · Accounts · Budgets · Setup, in a floating pill bar.
-  Preferences opens from the profile avatar. Each section keeps its own back
-  stack and survives switching.
+- **Sections** — Home · Transactions · Plan · Wealth (`TopLevelDestination`), in a
+  floating pill bar on phones and a navigation rail on wide screens. Plan's first
+  screen is tabs over feature panes (Budgets, Recurring, Goals, Invoices); Wealth's
+  opens Accounts, Assets, Reports and Groups. A section (and a Plan tab) shows while
+  the workspace has any of its modules. Preferences opens from the profile avatar,
+  notifications from the bell, the agent from each section's **+** menu. Each
+  section keeps its own back stack and survives switching.
+- **Entry points from outside** — budget alerts, the server's notifications, the
+  Quick Settings tile and launcher shortcuts ask `MainActivity` (exported) for a
+  section or screen (`SectionRequests`, `TopLevelDestination.forRequest`). A request
+  counts only with the install's `NotificationTokens` token (notifications and the
+  tile, in `PendingIntent`s) or through the non-exported `.LauncherShortcutEntry`
+  alias (launcher shortcuts, which the launcher can read, so they carry no secret).
+  A request is used once: it's kept across a rotation until used, and not repeated
+  when the task is reopened from Recents.
 - **Database** — all features' Room entities register in `:app-database`
   (`SecuroDatabase`). One database file per workspace. **While in development
   there are no migrations:** `version` goes up only once per production release,
