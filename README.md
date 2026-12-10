@@ -12,31 +12,83 @@ Built with Kotlin and Jetpack Compose, following Material 3.
 
 ## Screenshots
 
+### Phone
+
+**Light**
+
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/dashboard.png" width="140" alt="Dashboard: total balance, savings rate and spending by category"><br><sub><b>Dashboard</b></sub></td>
-    <td align="center"><img src="docs/screenshots/accounts.png" width="140" alt="Accounts: balance after debts and the list of accounts"><br><sub><b>Accounts</b></sub></td>
-    <td align="center"><img src="docs/screenshots/budgets.png" width="140" alt="Budgets: spending against each category's budget"><br><sub><b>Budgets</b></sub></td>
-    <td align="center"><img src="docs/screenshots/reports.png" width="140" alt="Reports: income vs expenses over six months"><br><sub><b>Reports</b></sub></td>
-    <td align="center"><img src="docs/screenshots/transactions.png" width="140" alt="Transactions: a month of transactions grouped by day"><br><sub><b>Transactions</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/light-home.png" width="150" alt="Home: summary, what needs attention and spending by category (light theme)"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/light-transactions.png" width="150" alt="Transactions: the month's transactions grouped by day, with filters (light theme)"><br><sub><b>Transactions</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/light-plan.png" width="150" alt="Plan: budgets, recurring bills and goals as tabs (light theme)"><br><sub><b>Plan</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/light-wealth.png" width="150" alt="Wealth: net balance, assets, reports, groups and accounts (light theme)"><br><sub><b>Wealth</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/light-reports.png" width="150" alt="Reports: net worth over time (light theme)"><br><sub><b>Reports</b></sub></td>
   </tr>
 </table>
 
-<sub>Phone, dark theme, with sample data. Tablet layouts coming soon.</sub>
+**Dark**
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/phone/dark-home.png" width="150" alt="Home: summary, what needs attention and spending by category (dark theme)"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/dark-transactions.png" width="150" alt="Transactions: the month's transactions grouped by day, with filters (dark theme)"><br><sub><b>Transactions</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/dark-plan.png" width="150" alt="Plan: budgets, recurring bills and goals as tabs (dark theme)"><br><sub><b>Plan</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/dark-wealth.png" width="150" alt="Wealth: net balance, assets, reports, groups and accounts (dark theme)"><br><sub><b>Wealth</b></sub></td>
+    <td align="center"><img src="docs/screenshots/phone/dark-reports.png" width="150" alt="Reports: net worth over time (dark theme)"><br><sub><b>Reports</b></sub></td>
+  </tr>
+</table>
+
+### Tablet (landscape)
+
+On wide screens the section bar becomes a side rail, Home's cards sit in two columns, and lists
+become grids.
+
+**Light**
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/tablet/light-home.png" width="400" alt="Home on a tablet in landscape (light theme)"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="docs/screenshots/tablet/light-transactions.png" width="400" alt="Transactions on a tablet in landscape (light theme)"><br><sub><b>Transactions</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/tablet/light-plan.png" width="400" alt="Plan on a tablet in landscape (light theme)"><br><sub><b>Plan</b></sub></td>
+    <td align="center"><img src="docs/screenshots/tablet/light-wealth.png" width="400" alt="Wealth on a tablet in landscape (light theme)"><br><sub><b>Wealth</b></sub></td>
+  </tr>
+</table>
+
+**Dark**
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/tablet/dark-home.png" width="400" alt="Home on a tablet in landscape (dark theme)"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="docs/screenshots/tablet/dark-transactions.png" width="400" alt="Transactions on a tablet in landscape (dark theme)"><br><sub><b>Transactions</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/tablet/dark-plan.png" width="400" alt="Plan on a tablet in landscape (dark theme)"><br><sub><b>Plan</b></sub></td>
+    <td align="center"><img src="docs/screenshots/tablet/dark-wealth.png" width="400" alt="Wealth on a tablet in landscape (dark theme)"><br><sub><b>Wealth</b></sub></td>
+  </tr>
+</table>
+
+<sub>Sample data. The app follows the system theme, or a theme picked in Preferences › Appearance.</sub>
 
 ## What it does
 
-- **Dashboard** — a collapsible summary (total balance, savings rate, income/expenses, cash vs. investments, assets, spending projection), spending-by-category, a budgets card, and a month calendar. Swipe between months.
-- **Accounts & transactions** — every account with running balances; transactions with search, filters, split transactions, transfers, attachments (receipts/PDFs), bulk actions, and CSV export.
-- **Budgets** — per-category budgets with progress, copy-to-month, and alerts.
-- **Assets & portfolio** — holdings, market-priced valuations, portfolio performance, CSV import.
-- **Reports** — net worth, income vs. expenses, cash flow, money map.
-- **Planning** — savings goals and recurring bills/income with a calendar.
-- **Organize** — categories, payees, groups (shared expenses), auto-categorization rules, statement import (CSV/OFX/QFX/QIF/CAMT).
-- **Multi-currency** and **multi-workspace** with roles.
+Four sections, each named after a task and keeping its own place while you move between them:
+**Home**, **Transactions**, **Plan** and **Wealth**. They sit in a floating bar on phones and in a
+side rail on tablets. Preferences open from the profile avatar.
+
+- **Home** — a collapsible summary (total balance, savings rate, income and expenses), what needs your attention (uncategorized transactions, broken bank connections), recent transactions, spending by category, budgets and credit cards, and a month calendar. Shortcuts for a new expense, income, transfer or search.
+- **Transactions** — search, filters, split and shared transactions, transfers, attachments (receipts and PDFs, with receipt reading), bulk actions and CSV export. Swipe a row to delete it, with Undo.
+- **Plan** — budgets with progress, daily pace and suggestions; recurring bills and income; savings goals; and invoices in business workspaces, as tabs in the order of a weekly review.
+- **Wealth** — accounts and their balances, bank connections, assets and portfolio (market-priced holdings, performance, CSV import), reports (net worth, income vs. expenses, cash flow, money map) and groups for shared expenses.
+- **Agent** — chat with your Securo server's AI agent about your money, with photos, PDFs, charts and actions it proposes for you to approve (Securo 0.25 or newer).
+- **Notifications** — the server's notifications on the phone: bank syncs, bills, budgets and groups.
+- **Quick entry** — launcher shortcuts (long-press the app icon) and a Quick Settings tile for a new expense; a calculator in amount fields.
+- **Organize** — categories, payees, auto-categorization rules and statement import (CSV/OFX/QFX/QIF/CAMT).
+- **Multi-currency** and **multi-workspace** with roles; each workspace stays on the phone, so you can switch offline.
 - **Offline-first** — browse and edit offline; changes sync when you reconnect.
-- **17 languages** plus English, with full right-to-left (Hebrew) support.
-- **Adaptive** — phone, foldable, tablet and desktop window sizes.
+- **18 languages** plus English, with full right-to-left (Hebrew) support.
+- **Adaptive** — phone, foldable, tablet and desktop window sizes, in light and dark themes.
 
 ### Privacy & security
 
