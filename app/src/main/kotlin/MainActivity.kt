@@ -1,6 +1,8 @@
 package com.usesecuro.securoapp
 
 import com.usesecuro.core.network.ServerReachability
+import com.usesecuro.core.network.SecuroHttpClientFactory
+import com.usesecuro.core.ui.account.LocalPluginLogoSource
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.network.OfflineNotice
 import com.usesecuro.core.designsystem.theme.CappedFontScale
@@ -49,6 +51,7 @@ import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.LocalHideAmountsToggle
+import com.usesecuro.feature.accounts.ui.component.pluginLogoSource
 import com.usesecuro.feature.auth.navigation.AuthKey
 import com.usesecuro.feature.auth.ui.expired.SessionExpiredRoute
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
@@ -66,6 +69,9 @@ import javax.inject.Inject
 class MainActivity : FragmentActivity() {
     @Inject
     lateinit var networkMonitor: NetworkMonitor
+
+    @Inject
+    lateinit var httpClientFactory: SecuroHttpClientFactory
 
     private val viewModel: MainActivityViewModel by viewModels()
 
@@ -147,6 +153,12 @@ class MainActivity : FragmentActivity() {
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
+            val serverConfig by viewModel.serverConfig.collectAsStateWithLifecycle(initialValue = null)
+            val pluginLogos = remember(serverConfig) {
+                serverConfig?.let {
+                    pluginLogoSource(applicationContext, it, httpClientFactory.okHttpClient(authenticated = false))
+                }
+            }
             val prefs = preferences ?: UserPreferences()
             // The first frame already knows the theme and whether amounts are hidden.
             var rootReady by remember { mutableStateOf(false) }
@@ -185,6 +197,7 @@ class MainActivity : FragmentActivity() {
                         LocalHideAmounts provides prefs.hideAmounts,
                         LocalHideAmountsToggle provides viewModel::setHideAmounts,
                         LocalShowTickerLogos provides prefs.showTickerLogos,
+                        LocalPluginLogoSource provides pluginLogos,
                         // A screen says it can't reach the server once per outage; the banner says the rest.
                         LocalOfflineNotice provides OfflineNotice(ServerReachability::claimNotice),
                     ) {

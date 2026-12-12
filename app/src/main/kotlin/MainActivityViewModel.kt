@@ -27,6 +27,8 @@ class MainActivityViewModel @Inject constructor(
     syncRequester: SyncRequester,
     private val userPreferencesDataSource: UserPreferencesDataSource,
 ) : ViewModel() {
+    val serverConfig = serverConfigDataSource.serverConfig
+
     /** Theme, privacy mode and screenshot policy from Settings. */
     val preferences: StateFlow<UserPreferences?> = userPreferencesDataSource.preferences
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -37,7 +39,7 @@ class MainActivityViewModel @Inject constructor(
     }
 
     val uiState: StateFlow<MainActivityUiState> = combine(
-        serverConfigDataSource.serverConfig,
+        serverConfig,
         sessionManager.state,
     ) { config, session -> (config != null) to session }
         .scan<Pair<Boolean, SessionState>, MainActivityUiState>(MainActivityUiState.Loading) { previous, (hasServer, session) ->
