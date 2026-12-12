@@ -3,7 +3,6 @@ package com.usesecuro.securoapp
 import com.usesecuro.core.network.ServerReachability
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.ui.account.LocalPluginLogoSource
-import com.usesecuro.core.ui.account.PluginLogoSource
 import com.usesecuro.core.ui.network.LocalOfflineNotice
 import com.usesecuro.core.ui.network.OfflineNotice
 import com.usesecuro.core.designsystem.theme.CappedFontScale
@@ -43,9 +42,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation3.runtime.NavKey
-import coil3.ImageLoader
-import coil3.SingletonImageLoader
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.usesecuro.core.connectivity.NetworkMonitor
 import com.usesecuro.core.notifications.EXTRA_OPEN_SECTION
 import com.usesecuro.core.notifications.NotificationTokens
@@ -55,6 +51,7 @@ import com.usesecuro.core.model.ThemeMode
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.ui.money.LocalHideAmounts
 import com.usesecuro.core.ui.money.LocalHideAmountsToggle
+import com.usesecuro.feature.accounts.ui.component.pluginLogoSource
 import com.usesecuro.feature.auth.navigation.AuthKey
 import com.usesecuro.feature.auth.ui.expired.SessionExpiredRoute
 import com.usesecuro.feature.dashboard.navigation.DashboardKey
@@ -75,21 +72,6 @@ class MainActivity : FragmentActivity() {
 
     @Inject
     lateinit var httpClientFactory: SecuroHttpClientFactory
-
-    private val pluginLogoImageLoader by lazy {
-        val client = httpClientFactory.okHttpClient(authenticated = false)
-            .newBuilder()
-            // Keep the image request and any TLS client certificate on the configured server.
-            .followRedirects(false)
-            .build()
-        val defaultLoader = SingletonImageLoader.get(applicationContext)
-        // Sign-out clears the shared image caches.
-        ImageLoader.Builder(applicationContext)
-            .memoryCache { defaultLoader.memoryCache }
-            .diskCache { defaultLoader.diskCache }
-            .components { add(OkHttpNetworkFetcherFactory(callFactory = { client })) }
-            .build()
-    }
 
     private val viewModel: MainActivityViewModel by viewModels()
 
@@ -172,8 +154,10 @@ class MainActivity : FragmentActivity() {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
             val serverConfig by viewModel.serverConfig.collectAsStateWithLifecycle(initialValue = null)
-            val pluginLogoSource = remember(serverConfig) {
-                serverConfig?.let { PluginLogoSource(it, pluginLogoImageLoader) }
+            val pluginLogos = remember(serverConfig) {
+                serverConfig?.let {
+                    pluginLogoSource(applicationContext, it, httpClientFactory.okHttpClient(authenticated = false))
+                }
             }
             val prefs = preferences ?: UserPreferences()
             // The first frame already knows the theme and whether amounts are hidden.
@@ -213,7 +197,7 @@ class MainActivity : FragmentActivity() {
                         LocalHideAmounts provides prefs.hideAmounts,
                         LocalHideAmountsToggle provides viewModel::setHideAmounts,
                         LocalShowTickerLogos provides prefs.showTickerLogos,
-                        LocalPluginLogoSource provides pluginLogoSource,
+                        LocalPluginLogoSource provides pluginLogos,
                         // A screen says it can't reach the server once per outage; the banner says the rest.
                         LocalOfflineNotice provides OfflineNotice(ServerReachability::claimNotice),
                     ) {
