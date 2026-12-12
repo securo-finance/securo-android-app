@@ -133,6 +133,8 @@ dependencies {
     implementation(projects.sync.work)
 
     implementation(libs.aboutlibraries.compose.m3)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.emoji2)

@@ -13,15 +13,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
+import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.ui.category.TintedAvatar
 import com.usesecuro.core.ui.category.categoryIcon
 import androidx.compose.foundation.layout.Row
@@ -59,6 +64,11 @@ enum class AccountKind(
 /** How much of a logo disc's width is left clear on each side, so a square logo isn't cut by the circle. */
 private const val LOGO_INSET_RATIO = 0.14f
 
+/** Public plugin logos use the configured server's TLS connection. */
+data class PluginLogoSource(val server: ServerConfig, val imageLoader: ImageLoader)
+
+val LocalPluginLogoSource = staticCompositionLocalOf<PluginLogoSource?> { null }
+
 /**
  * An account's mark, like the web's `AccountIcon`: a bank-connected account shows the logo its
  * provider gave, on a white disc so a dark or transparent logo reads in both themes. Without a
@@ -72,14 +82,19 @@ fun AccountAvatar(
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium,
 ) {
-    var failed by rememberSaveable(logoUrl) { mutableStateOf(false) }
+    val pluginLogoSource = LocalPluginLogoSource.current
+    val pluginLogoUrl = remember(logoUrl, pluginLogoSource?.server) {
+        if (logoUrl == null || pluginLogoSource == null) null else resolvePluginLogo(logoUrl, pluginLogoSource.server)
+    }
+    val imageUrl = pluginLogoUrl ?: logoUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
+    var failed by rememberSaveable(imageUrl) { mutableStateOf(false) }
     // Only https: the address comes from the server, and the image loader would also open
     // file://, content:// or android.resource:// addresses on the phone.
-    if (logoUrl.isNullOrBlank() || !logoUrl.startsWith("https://", ignoreCase = true) || failed) {
+    if (imageUrl == null || failed) {
         AccountKindTile(kind, size, modifier)
         return
     }
-    var loaded by remember(logoUrl) { mutableStateOf(false) }
+    var loaded by remember(imageUrl) { mutableStateOf(false) }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         // The kind's tile stays until the logo arrives, so a slow network never shows an empty disc.
         if (!loaded) AccountKindTile(kind, size)
@@ -100,7 +115,12 @@ fun AccountAvatar(
             contentAlignment = Alignment.Center,
         ) {
             AsyncImage(
-                model = logoUrl,
+                model = imageUrl,
+                imageLoader = if (pluginLogoUrl != null) {
+                    checkNotNull(pluginLogoSource).imageLoader
+                } else {
+                    SingletonImageLoader.get(LocalContext.current)
+                },
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 onSuccess = { loaded = true },
