@@ -173,6 +173,9 @@ enum class BudgetsError {
     NOT_FOUND,
     REJECTED,
     SERVER_ERROR,
+
+    /** The server is an older Securo without this (budget suggestions, copying a month, the outlook: Securo 0.17). */
+    UNSUPPORTED,
 }
 
 sealed interface BudgetsResult<out T> {

@@ -77,6 +77,7 @@
     <string name="feature_budgets_ui_error_certificate">O certificado do servidor não é de confiança.</string>
     <string name="feature_budgets_ui_error_read_only">A sua função neste espaço de trabalho não permite alterar orçamentos.</string>
     <string name="feature_budgets_ui_error_server">O servidor não conseguiu carregar os orçamentos.</string>
+    <string name="feature_budgets_ui_error_unsupported">O seu servidor ainda não suporta isto. É necessário o Securo 0.17 ou mais recente.</string>
     <string name="feature_budgets_ui_new_title">Novo orçamento</string>
     <string name="feature_budgets_ui_edit_title">Editar orçamento</string>
     <string name="feature_budgets_ui_cancel">Cancelar</string>

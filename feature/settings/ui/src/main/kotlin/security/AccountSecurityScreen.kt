@@ -1,5 +1,6 @@
 package com.usesecuro.feature.settings.ui.security
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -110,7 +111,7 @@ internal fun AccountSecurityScreen(
                 uiState.loadError != null -> ErrorState(
                     message = stringResource(uiState.loadError.messageRes),
                     onRetry = actions.onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
 
                 else -> SecurityContent(uiState, actions)

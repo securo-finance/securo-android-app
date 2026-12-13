@@ -44,6 +44,7 @@
     <string name="feature_transactions_ui_error_certificate">Het certificaat van de server wordt niet vertrouwd.</string>
     <string name="feature_transactions_ui_error_read_only">Met je rol in deze werkruimte kun je transacties niet wijzigen.</string>
     <string name="feature_transactions_ui_error_server">De server kon de transacties niet laden.</string>
+    <string name="feature_transactions_ui_error_unsupported">Je server ondersteunt dit nog niet. Daarvoor is Securo 0.17 of nieuwer nodig.</string>
     <string name="feature_transactions_ui_new_title">Nieuwe transactie</string>
     <string name="feature_transactions_ui_edit_title">Transactie bewerken</string>
     <string name="feature_transactions_ui_duplicate">Dupliceren</string>

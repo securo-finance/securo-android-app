@@ -150,7 +150,7 @@ internal fun SchedulesScreen(
                     verticalArrangement = Arrangement.spacedBy(dims.spacing.m),
                 ) {
                     if (uiState.isNotAvailable) {
-                        item(key = SchedulesScreenItem.NOT_AVAILABLE.key) {
+                        emptyStateItem(key = SchedulesScreenItem.NOT_AVAILABLE.key) {
                             EmptyState(
                                 message = stringResource(R.string.feature_invoices_ui_not_available),
                                 actionText = stringResource(R.string.feature_invoices_ui_check_again),
@@ -205,7 +205,7 @@ private fun LazyListScope.scheduleItems(
 ) {
     val schedules = uiState.schedules
     when {
-        schedules == null && uiState.error != null -> item(key = SchedulesScreenItem.ERROR.key) {
+        schedules == null && uiState.error != null -> emptyStateItem(key = SchedulesScreenItem.ERROR.key) {
             ErrorState(
                 message = invoicesErrorText(uiState.error),
                 onRetry = onRetry,

@@ -44,6 +44,7 @@
     <string name="feature_transactions_ui_error_certificate">Dem Serverzertifikat wird nicht vertraut.</string>
     <string name="feature_transactions_ui_error_read_only">Mit deiner Rolle in diesem Arbeitsbereich kannst du keine Buchungen ändern.</string>
     <string name="feature_transactions_ui_error_server">Der Server konnte die Buchungen nicht laden.</string>
+    <string name="feature_transactions_ui_error_unsupported">Dein Server kann das noch nicht. Dafür ist Securo 0.17 oder neuer nötig.</string>
     <string name="feature_transactions_ui_new_title">Neue Buchung</string>
     <string name="feature_transactions_ui_edit_title">Buchung bearbeiten</string>
     <string name="feature_transactions_ui_duplicate">Duplizieren</string>

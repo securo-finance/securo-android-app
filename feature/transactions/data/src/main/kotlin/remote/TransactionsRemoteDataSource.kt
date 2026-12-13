@@ -4,6 +4,8 @@ import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.filePart
 import com.usesecuro.core.common.unit.BYTES_PER_MB
 import com.usesecuro.core.network.HttpStatus
+import com.usesecuro.core.network.MissingRouteException
+import com.usesecuro.core.network.newerRoute
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.sanitizedServerText
@@ -199,14 +201,16 @@ class TransactionsRemoteDataSource @Inject constructor(
         )
     }
 
-    suspend fun loanPayment(id: String): TransactionsResult<LoanPayment> = call { it.loanPayment(id).toModel() }
+    suspend fun loanPayment(id: String): TransactionsResult<LoanPayment> = call { newerRoute { it.loanPayment(id).toModel() } }
 
     suspend fun saveLoanPayment(id: String, parts: List<LoanPartDraft>): TransactionsResult<LoanPayment> =
-        call { it.saveLoanPayment(id, parts.toWrite()).toModel() }
+        call { newerRoute { it.saveLoanPayment(id, parts.toWrite()).toModel() } }
 
     suspend fun removeLoanPayment(id: String): TransactionsResult<Unit> = call { api ->
-        val response = api.removeLoanPayment(id)
-        if (!response.isSuccessful) throw HttpException(response)
+        newerRoute {
+            val response = api.removeLoanPayment(id)
+            if (!response.isSuccessful) throw HttpException(response)
+        }
     }
 
     suspend fun reimbursements(id: String): TransactionsResult<TransactionReimbursements> =
@@ -228,6 +232,8 @@ class TransactionsRemoteDataSource @Inject constructor(
                 TransactionsResult.Success(block(api))
             } catch (exception: HttpException) {
                 exception.toFailure()
+            } catch (_: MissingRouteException) {
+                TransactionsResult.Failure(TransactionsError.UNSUPPORTED)
             } catch (_: SerializationException) {
                 TransactionsResult.Failure(TransactionsError.SERVER_ERROR)
             } catch (exception: IOException) {

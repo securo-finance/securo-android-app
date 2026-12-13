@@ -77,6 +77,7 @@
     <string name="feature_budgets_ui_error_certificate">Il certificato del server non è attendibile.</string>
     <string name="feature_budgets_ui_error_read_only">Il tuo ruolo in questo spazio di lavoro non può modificare i budget.</string>
     <string name="feature_budgets_ui_error_server">Il server non è riuscito a caricare i budget.</string>
+    <string name="feature_budgets_ui_error_unsupported">Il tuo server non lo supporta ancora. Serve Securo 0.17 o successivo.</string>
     <string name="feature_budgets_ui_new_title">Nuovo budget</string>
     <string name="feature_budgets_ui_edit_title">Modifica budget</string>
     <string name="feature_budgets_ui_cancel">Annulla</string>

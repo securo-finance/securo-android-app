@@ -9,8 +9,11 @@
 #    - the local database version (SecuroDatabase.kt `version = N`): a release always starts
 #      from a fresh cache, rebuilt by the next sync.
 # 3. The database version's schema is exported (app-database/schemas/.../<N>.json).
+# 4. securo.minimumServer and securo.supportedServer (gradle.properties) name Securo releases,
+#    like 0.14.5 and 0.26: Preferences shows the range, since Securo's API doesn't report the
+#    server's version.
 #
-# The first release (no earlier tag) only runs checks 1 and 3.
+# The first release (no earlier tag) only runs checks 1, 3 and 4.
 set -euo pipefail
 
 TAG="${1:?usage: check-release.sh <tag>}"
@@ -29,11 +32,18 @@ version_name=$(gradle_property "$TAG" securo.versionName)
 version_code=$(gradle_property "$TAG" securo.versionCode)
 database=$(db_version "$TAG")
 
-[[ -n "$version_name" ]] || fail "securo.versionName is missing from gradle.properties."
+[[ "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] ||
+    fail "securo.versionName is missing or isn't MAJOR.MINOR.PATCH (like 0.1.0) in gradle.properties."
 [[ "$version_code" =~ ^[0-9]+$ ]] || fail "securo.versionCode is missing or not a number in gradle.properties."
 [[ "$database" =~ ^[0-9]+$ ]] || fail "Could not read the database version from $DB_FILE."
+minimum_server=$(gradle_property "$TAG" securo.minimumServer)
+supported_server=$(gradle_property "$TAG" securo.supportedServer)
+for server in minimum_server supported_server; do
+    [[ "${!server}" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] ||
+        fail "securo.${server%_server}Server is missing from gradle.properties or isn't a Securo version (like 0.26)."
+done
 
-echo "Tag $TAG: versionName $version_name, versionCode $version_code, database version $database"
+echo "Tag $TAG: versionName $version_name, versionCode $version_code, database version $database, supports Securo $minimum_server to $supported_server"
 
 [[ "$TAG" == "v$version_name" ]] ||
     fail "Tag $TAG doesn't match securo.versionName ($version_name). Tag the release v$version_name, or change securo.versionName."

@@ -44,6 +44,7 @@
     <string name="feature_transactions_ui_error_certificate">Το πιστοποιητικό του διακομιστή δεν είναι αξιόπιστο.</string>
     <string name="feature_transactions_ui_error_read_only">Ο ρόλος σας σε αυτόν τον χώρο εργασίας δεν επιτρέπει αλλαγές σε συναλλαγές.</string>
     <string name="feature_transactions_ui_error_server">Ο διακομιστής δεν μπόρεσε να φορτώσει τις συναλλαγές.</string>
+    <string name="feature_transactions_ui_error_unsupported">Ο διακομιστής σας δεν το υποστηρίζει ακόμη. Χρειάζεται Securo 0.17 ή νεότερο.</string>
     <string name="feature_transactions_ui_new_title">Νέα συναλλαγή</string>
     <string name="feature_transactions_ui_edit_title">Επεξεργασία συναλλαγής</string>
     <string name="feature_transactions_ui_duplicate">Αντιγραφή</string>

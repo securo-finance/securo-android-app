@@ -1,5 +1,6 @@
 package com.usesecuro.feature.connections.ui.settings
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -115,6 +116,16 @@ internal fun ConnectionSettingsScreen(
             )
         },
     ) { padding ->
+        val loadError = uiState.loadError
+        // Nothing loaded to show: the message sits in the middle of the page.
+        if (uiState.current == null && loadError != null) {
+            ErrorState(
+                message = connectionsErrorText(loadError, null),
+                onRetry = actions.onRetry,
+                modifier = Modifier.padding(padding).padding(dims.spacing.l).centeredState(),
+            )
+            return@Scaffold
+        }
         Column(
             modifier = Modifier
                 .padding(padding)
@@ -129,12 +140,6 @@ internal fun ConnectionSettingsScreen(
             val current = uiState.current
             when {
                 current != null -> SettingsForm(current, uiState, actions)
-                uiState.loadError != null -> ErrorState(
-                    message = connectionsErrorText(uiState.loadError, null),
-                    onRetry = actions.onRetry,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
                 else -> ShimmerForm(fields = 4)
             }
         }

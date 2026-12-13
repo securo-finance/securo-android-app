@@ -1086,7 +1086,7 @@ internal class OfflineFirstTransactionsRepository @Inject constructor(
                 continue
             }
             when (result.error) {
-                TransactionsError.OFFLINE, TransactionsError.UNTRUSTED_CERTIFICATE, TransactionsError.SERVER_ERROR, TransactionsError.TOO_LARGE -> return result
+                TransactionsError.OFFLINE, TransactionsError.UNTRUSTED_CERTIFICATE, TransactionsError.SERVER_ERROR, TransactionsError.TOO_LARGE, TransactionsError.UNSUPPORTED -> return result
                 TransactionsError.NOT_FOUND -> dao.delete(current.id)
                 TransactionsError.REJECTED, TransactionsError.READ_ONLY -> dao.upsert(
                     current.copy(

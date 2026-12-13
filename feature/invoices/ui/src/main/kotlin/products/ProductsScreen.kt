@@ -177,7 +177,7 @@ private fun LazyListScope.productItems(
 ) {
     val products = uiState.products
     when {
-        products == null && uiState.error != null -> item(key = ProductsScreenItem.ERROR.key) {
+        products == null && uiState.error != null -> emptyStateItem(key = ProductsScreenItem.ERROR.key) {
             ErrorState(
                 message = invoicesErrorText(uiState.error),
                 onRetry = onRetry,

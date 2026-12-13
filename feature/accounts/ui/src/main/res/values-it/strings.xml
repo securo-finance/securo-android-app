@@ -120,6 +120,7 @@
     <string name="feature_accounts_ui_error_not_found">Questo conto non esiste più sul tuo server.</string>
     <string name="feature_accounts_ui_error_rejected">Il tuo server non ha accettato questa modifica.</string>
     <string name="feature_accounts_ui_error_server">Il tuo server ha restituito un errore. Riprova più tardi.</string>
+    <string name="feature_accounts_ui_error_unsupported">Il tuo server non lo supporta ancora. Serve Securo 0.17 o successivo.</string>
     <string name="feature_accounts_ui_import_statement">Importa estratto conto</string>
     <string name="feature_accounts_ui_loan_balance_action">Aggiorna dall\'estratto del creditore</string>
     <string name="feature_accounts_ui_loan_balance_title">Saldo del creditore</string>

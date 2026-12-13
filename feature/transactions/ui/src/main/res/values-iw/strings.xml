@@ -50,6 +50,7 @@
     <string name="feature_transactions_ui_error_certificate">אישור האבטחה של השרת אינו מהימן.</string>
     <string name="feature_transactions_ui_error_read_only">התפקיד שלך בסביבת העבודה הזו לא מאפשר לשנות תנועות.</string>
     <string name="feature_transactions_ui_error_server">השרת לא הצליח לטעון את התנועות.</string>
+    <string name="feature_transactions_ui_error_unsupported">השרת שלך עדיין לא תומך בזה. נדרש Securo 0.17 ומעלה.</string>
 
     <string name="feature_transactions_ui_new_title">תנועה חדשה</string>
     <string name="feature_transactions_ui_edit_title">עריכת תנועה</string>

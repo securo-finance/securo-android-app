@@ -10,6 +10,9 @@ import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
 import com.usesecuro.feature.assets.repositoryapi.Benchmark
 import com.usesecuro.core.network.filePart
 import com.usesecuro.core.network.HttpStatus
+import com.usesecuro.core.network.isMissingRoute
+import com.usesecuro.core.network.MissingRouteException
+import com.usesecuro.core.network.newerRoute
 import com.usesecuro.core.network.ISO_DATE_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.sanitizedServerText
@@ -108,8 +111,9 @@ class AssetsRemoteDataSource @Inject constructor(
     suspend fun refreshPrice(id: String): AssetsResult<AssetEntity> =
         call { api -> api.refreshPrice(id).toEntity() }
 
+    /** Securo 0.21; [AssetsError.UNSUPPORTED] from an older server. */
     suspend fun refreshAllPrices(): AssetsResult<AssetPriceRefreshResultDto> =
-        call { api -> api.refreshAllPrices() }
+        call { api -> newerRoute { api.refreshAllPrices() } }
 
     suspend fun addValue(local: AssetValueEntity): AssetsResult<AssetValueEntity> = call { api ->
         api.addValue(local.assetId, AssetValueCreateDto(local.amount, local.date)).toEntity()
@@ -131,7 +135,7 @@ class AssetsRemoteDataSource @Inject constructor(
         call { api -> api.deleteGroup(id).orThrow() }
 
     suspend fun orderGroups(ids: List<String>): AssetsResult<Unit> =
-        call { api -> api.orderGroups(AssetGroupOrderDto(ids)).orThrow() }
+        call { api -> newerRoute { api.orderGroups(AssetGroupOrderDto(ids)).orThrow() } }
 
     // --- Market data and ledgers ---
 
@@ -146,7 +150,7 @@ class AssetsRemoteDataSource @Inject constructor(
             val wireMethod = method.wireName.takeIf { method != PerformanceMethod.TIME_WEIGHTED }
             api.performance(period.wireName, benchmarks.map { it.provider }, benchmarks.map { it.symbol }, wireMethod).toModel()
         } catch (exception: HttpException) {
-            if (exception.code() == HttpStatus.NOT_FOUND) null else throw exception
+            if (exception.isMissingRoute()) null else throw exception
         }
     }
 
@@ -241,10 +245,6 @@ class AssetsRemoteDataSource @Inject constructor(
     suspend fun orderAssets(ids: List<String>): AssetsResult<Unit> =
         call { api -> api.orderAssets(AssetOrderDto(ids)).orThrow() }
 
-    /** What an older server answers a route it doesn't have: not found, the wrong method, or an id it can't read. */
-    private fun HttpException.isMissingRoute(): Boolean =
-        code() == HttpStatus.NOT_FOUND || code() == HttpStatus.METHOD_NOT_ALLOWED || code() == HttpStatus.UNPROCESSABLE_ENTITY
-
     private fun retrofit2.Response<Unit>.orThrow() {
         if (!isSuccessful) throw HttpException(this)
     }
@@ -259,6 +259,8 @@ class AssetsRemoteDataSource @Inject constructor(
                 AssetsResult.Success(block(api))
             } catch (exception: HttpException) {
                 exception.toFailure()
+            } catch (_: MissingRouteException) {
+                AssetsResult.Failure(AssetsError.UNSUPPORTED)
             } catch (_: SerializationException) {
                 AssetsResult.Failure(AssetsError.SERVER_ERROR)
             } catch (exception: IOException) {

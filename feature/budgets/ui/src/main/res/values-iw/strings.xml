@@ -82,6 +82,7 @@
     <string name="feature_budgets_ui_error_certificate">אישור השרת אינו מהימן.</string>
     <string name="feature_budgets_ui_error_read_only">התפקיד שלכם בסביבת העבודה הזו לא מאפשר לשנות תקציבים.</string>
     <string name="feature_budgets_ui_error_server">השרת לא הצליח לטעון את התקציבים.</string>
+    <string name="feature_budgets_ui_error_unsupported">השרת שלך עדיין לא תומך בזה. נדרש Securo 0.17 ומעלה.</string>
 
     <string name="feature_budgets_ui_new_title">תקציב חדש</string>
     <string name="feature_budgets_ui_edit_title">עריכת תקציב</string>

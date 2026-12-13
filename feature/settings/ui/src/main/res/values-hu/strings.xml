@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Gyorsítótár törölve. Újraszinkronizálás folyamatban.</string>
     <string name="feature_settings_ui_section_about">Névjegy</string>
     <string name="feature_settings_ui_version">Verzió</string>
+    <string name="feature_settings_ui_supported_server">Támogatott Securo-szerver</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s – %2$s</string>
     <string name="feature_settings_ui_licenses">Nyílt forráskódú licencek</string>
     <string name="feature_settings_ui_privacy_point_server">A Securo csak azzal a szerverrel kommunikál, amelyhez csatlakoztattad. A pénzügyi adataid ott vannak, általad kezelt hardveren.</string>
     <string name="feature_settings_ui_privacy_point_tracking">Az appban nincs analitika, hirdetés, hibajelentő szolgáltatás és hirdetési azonosító. Rólad és az app használatáról semmi nem kerül máshová.</string>

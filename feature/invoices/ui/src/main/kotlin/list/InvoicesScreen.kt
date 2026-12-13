@@ -202,7 +202,7 @@ internal fun InvoicesScreen(
 /** Everything the list shows, from the direction switch to the last page. */
 private fun LazyListScope.invoiceListItems(uiState: InvoicesUiState, actions: InvoicesActions, embedded: Boolean) {
     if (uiState.isNotAvailable) {
-        item(key = InvoicesScreenItem.NOT_AVAILABLE.key) {
+        emptyStateItem(key = InvoicesScreenItem.NOT_AVAILABLE.key) {
             EmptyState(
                 title = stringResource(R.string.feature_invoices_ui_not_available_title),
                 message = stringResource(R.string.feature_invoices_ui_not_available),
@@ -240,7 +240,7 @@ private fun LazyListScope.invoiceListItems(uiState: InvoicesUiState, actions: In
 private fun LazyListScope.invoiceItems(uiState: InvoicesUiState, actions: InvoicesActions) {
     val invoices = uiState.invoices
     when {
-        invoices == null && uiState.error != null -> item(key = InvoicesScreenItem.ERROR.key) {
+        invoices == null && uiState.error != null -> emptyStateItem(key = InvoicesScreenItem.ERROR.key) {
             ErrorState(
                 message = invoicesErrorText(uiState.error),
                 onRetry = actions.onRetry,

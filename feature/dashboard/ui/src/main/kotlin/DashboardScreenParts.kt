@@ -1,5 +1,6 @@
 package com.usesecuro.feature.dashboard.ui
 
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.ui.money.AmountSign
 import com.usesecuro.core.ui.money.signedAmount
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -127,7 +128,7 @@ internal fun MonthContent(
                         onPersonalize = onPersonalize,
                     )
 
-                    uiState.error != null -> item(key = DashboardScreenPartsItem.ERROR.key) {
+                    uiState.error != null -> emptyStateItem(key = DashboardScreenPartsItem.ERROR.key) {
                         DashboardErrorState(
                             uiState.error,
                             onRetry

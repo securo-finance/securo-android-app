@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Données en cache vidées. Nouvelle synchronisation en cours.</string>
     <string name="feature_settings_ui_section_about">À propos</string>
     <string name="feature_settings_ui_version">Version</string>
+    <string name="feature_settings_ui_supported_server">Serveur Securo pris en charge</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s à %2$s</string>
     <string name="feature_settings_ui_licenses">Licences open source</string>
     <string name="feature_settings_ui_privacy_point_server">Securo ne communique qu\'avec le serveur auquel vous l\'avez connecté. Vos données financières y sont stockées, sur du matériel que vous contrôlez.</string>
     <string name="feature_settings_ui_privacy_point_tracking">L\'application n\'a aucun service d\'analyse, de publicité ou de rapport de plantage, ni d\'identifiant publicitaire. Rien sur vous ou sur votre utilisation de l\'application n\'est envoyé ailleurs.</string>

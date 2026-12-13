@@ -118,6 +118,7 @@
     <string name="feature_accounts_ui_error_not_found">Αυτός ο λογαριασμός δεν υπάρχει πλέον στον διακομιστή σας.</string>
     <string name="feature_accounts_ui_error_rejected">Ο διακομιστής σας δεν δέχτηκε αυτή την αλλαγή.</string>
     <string name="feature_accounts_ui_error_server">Ο διακομιστής σας επέστρεψε σφάλμα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="feature_accounts_ui_error_unsupported">Ο διακομιστής σας δεν το υποστηρίζει ακόμη. Χρειάζεται Securo 0.17 ή νεότερο.</string>
     <string name="feature_accounts_ui_import_statement">Εισαγωγή αντιγράφου κίνησης</string>
     <string name="feature_accounts_ui_loan_balance_action">Ενημέρωση από την κατάσταση του δανειστή</string>
     <string name="feature_accounts_ui_loan_balance_title">Υπόλοιπο δανειστή</string>

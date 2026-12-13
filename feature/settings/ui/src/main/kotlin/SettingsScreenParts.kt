@@ -618,5 +618,15 @@ internal fun LazyListScope.aboutSection(onOpenLicenses: () -> Unit) {
             subtitle = appVersion()
         )
     }
+    item {
+        InfoRow(
+            title = stringResource(R.string.feature_settings_ui_supported_server),
+            subtitle = stringResource(
+                R.string.feature_settings_ui_supported_server_range,
+                stringResource(R.string.feature_settings_ui_minimum_server_version),
+                stringResource(R.string.feature_settings_ui_supported_server_version),
+            ),
+        )
+    }
     item { ActionRow(R.string.feature_settings_ui_licenses, onClick = onOpenLicenses) }
 }

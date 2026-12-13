@@ -127,6 +127,7 @@
     <string name="feature_accounts_ui_error_not_found">This account no longer exists on your server.</string>
     <string name="feature_accounts_ui_error_rejected">Your server didn\'t accept this change.</string>
     <string name="feature_accounts_ui_error_server">Your server returned an error. Try again later.</string>
+    <string name="feature_accounts_ui_error_unsupported">Your server doesn\'t have this yet. It needs Securo 0.17 or newer.</string>
     <string name="feature_accounts_ui_import_statement">Import statement</string>
     <string name="feature_accounts_ui_loan_balance_action">Update from lender\'s statement</string>
     <string name="feature_accounts_ui_loan_balance_title">Lender\'s balance</string>

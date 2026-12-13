@@ -239,6 +239,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">Il server ha inviato un file più grande di quanto l\'app accetti.</string>
     <string name="feature_assets_ui_error_rate_limited">Il servizio di dati di mercato è occupato al momento. Attendi un minuto e riprova.</string>
+    <string name="feature_assets_ui_error_unsupported">Il tuo server non lo supporta ancora. Serve una versione più recente di Securo.</string>
     <string name="feature_assets_ui_refresh_all">Aggiorna tutti i prezzi</string>
     <string name="feature_assets_ui_prices_refreshed">Prezzi aggiornati: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Prezzi aggiornati: %1$d (%2$d limitati)</string>
@@ -254,7 +255,7 @@
     <string name="feature_assets_ui_performance_search_hint">Confronta il tuo portafoglio con indici, ETF, fondi, azioni o criptovalute come S&amp;P 500, Ibovespa o Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">Nessun benchmark corrispondente trovato.</string>
     <string name="feature_assets_ui_performance_no_data">Lo storico del portafoglio non è sufficiente per questo periodo.</string>
-    <string name="feature_assets_ui_performance_load_error">Impossibile caricare i dati sul rendimento.</string>
+    <string name="feature_assets_ui_performance_unsupported">Il tuo server non misura ancora il rendimento. Serve Securo 0.23 o successivo.</string>
     <string name="feature_assets_ui_performance_source_error">Errore nella fonte dei dati. Riprova.</string>
     <string name="feature_assets_ui_performance_source_no_data">La fonte dei dati non ha restituito lo storico per questo periodo.</string>
     <string name="feature_assets_ui_performance_source_no_fx">Non è ancora salvato alcun tasso di cambio per convertire questo indice nella valuta del tuo portafoglio.</string>

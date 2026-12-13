@@ -23,6 +23,7 @@ import com.usesecuro.feature.assets.repositoryapi.AssetType
 import com.usesecuro.feature.assets.repositoryapi.AssetsError
 import com.usesecuro.feature.assets.repositoryapi.AssetsResult
 import com.usesecuro.feature.assets.repositoryapi.ImportOrder
+import com.usesecuro.feature.assets.repositoryapi.PerformancePeriod
 import com.usesecuro.feature.assets.repositoryapi.MarketHoldingDraft
 import com.usesecuro.feature.assets.repositoryapi.TradeInput
 import com.usesecuro.feature.assets.repositoryapi.TradeKind
@@ -502,6 +503,16 @@ class OfflineFirstAssetsRepositoryTest {
     }
 
     @Test
+    fun anOlderServerSaysWhatItLacksInsteadOfFailing() = runTest {
+        securo.olderServer = true
+
+        assertEquals(AssetsError.UNSUPPORTED, (repository.refreshAllPrices() as AssetsResult.Failure).error)
+        assertEquals(AssetsError.UNSUPPORTED, (repository.orderGroups(listOf("g1", "g2")) as AssetsResult.Failure).error)
+        val performance = repository.performance(PerformancePeriod.entries.first(), emptyList())
+        assertEquals(null, (performance as AssetsResult.Success).value)
+    }
+
+    @Test
     fun historyKeepsOnlyOrderImportsNewestFirst() = runTest {
         val logs = (repository.importHistory() as AssetsResult.Success).value
 
@@ -571,6 +582,10 @@ class OfflineFirstAssetsRepositoryTest {
 
         @Volatile
         var rateLimited = false
+
+        /** Answers the newer routes like Securo 0.17 did: the wrong method, or the path read as an id. */
+        @Volatile
+        var olderServer = false
         val importBodies = CopyOnWriteArrayList<JsonObject>()
 
         fun asset(
@@ -588,6 +603,15 @@ class OfflineFirstAssetsRepositoryTest {
 
         override fun dispatch(request: RecordedRequest): MockResponse {
             val path = request.url.encodedPath
+            if (olderServer && path in setOf("/api/asset-groups/order", "/api/assets/refresh-prices")) {
+                return MockResponse(code = 405, body = """{"detail":"Method Not Allowed"}""")
+            }
+            if (olderServer && path == "/api/assets/performance") {
+                return MockResponse(
+                    code = 422,
+                    body = """{"detail":[{"type":"uuid_parsing","loc":["path","asset_id"],"msg":"Input should be a valid UUID"}]}""",
+                )
+            }
             if (path == "/api/import-logs") {
                 return MockResponse(
                     body = """[

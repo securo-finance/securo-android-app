@@ -71,6 +71,7 @@
     <string name="feature_budgets_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>
     <string name="feature_budgets_ui_error_read_only">A szereped ebben a munkaterületen nem engedi a költségkeretek módosítását.</string>
     <string name="feature_budgets_ui_error_server">A szerver nem tudta betölteni a költségkereteket.</string>
+    <string name="feature_budgets_ui_error_unsupported">A szervered ezt még nem támogatja. Ehhez Securo 0.17 vagy újabb kell.</string>
     <string name="feature_budgets_ui_new_title">Új költségkeret</string>
     <string name="feature_budgets_ui_edit_title">Költségkeret szerkesztése</string>
     <string name="feature_budgets_ui_cancel">Mégse</string>

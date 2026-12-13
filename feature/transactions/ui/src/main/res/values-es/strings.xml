@@ -45,6 +45,7 @@
     <string name="feature_transactions_ui_error_certificate">El certificado del servidor no es de confianza.</string>
     <string name="feature_transactions_ui_error_read_only">Tu rol en este espacio de trabajo no permite cambiar transacciones.</string>
     <string name="feature_transactions_ui_error_server">El servidor no pudo cargar las transacciones.</string>
+    <string name="feature_transactions_ui_error_unsupported">Tu servidor aún no admite esto. Necesita Securo 0.17 o posterior.</string>
     <string name="feature_transactions_ui_new_title">Nueva transacción</string>
     <string name="feature_transactions_ui_edit_title">Editar transacción</string>
     <string name="feature_transactions_ui_duplicate">Duplicar</string>

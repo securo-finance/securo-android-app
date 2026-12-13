@@ -6,6 +6,7 @@ import com.usesecuro.core.common.time.DayClock
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.feature.accounts.repositoryapi.AccountsRepository
 import com.usesecuro.feature.assets.repositoryapi.AssetsRepository
+import com.usesecuro.feature.assets.repositoryapi.AssetsError
 import com.usesecuro.feature.assets.repositoryapi.AssetsResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -131,7 +132,14 @@ internal class AssetsViewModel @Inject constructor(
         if (from < 0 || to !in ids.indices) return
         ids.add(to, ids.removeAt(from))
         viewModelScope.launch {
-            (repository.orderGroups(ids) as? AssetsResult.Failure)?.let { failure -> status.update { it.copy(error = failure.error) } }
+            (repository.orderGroups(ids) as? AssetsResult.Failure)?.let { failure ->
+                status.update {
+                    it.copy(
+                        error = failure.error,
+                        walletOrderUnsupported = it.walletOrderUnsupported || failure.error == AssetsError.UNSUPPORTED,
+                    )
+                }
+            }
         }
     }
 

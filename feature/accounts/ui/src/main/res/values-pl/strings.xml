@@ -122,6 +122,7 @@
     <string name="feature_accounts_ui_error_not_found">To konto już nie istnieje na serwerze.</string>
     <string name="feature_accounts_ui_error_rejected">Serwer nie zaakceptował tej zmiany.</string>
     <string name="feature_accounts_ui_error_server">Serwer zwrócił błąd. Spróbuj ponownie później.</string>
+    <string name="feature_accounts_ui_error_unsupported">Twój serwer jeszcze tego nie obsługuje. Wymaga to Securo 0.17 lub nowszego.</string>
     <string name="feature_accounts_ui_import_statement">Importuj wyciąg</string>
     <string name="feature_accounts_ui_loan_balance_action">Zaktualizuj według wyciągu pożyczkodawcy</string>
     <string name="feature_accounts_ui_loan_balance_title">Saldo u pożyczkodawcy</string>

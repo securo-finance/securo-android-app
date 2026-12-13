@@ -71,6 +71,7 @@
     <string name="feature_budgets_ui_error_certificate">Το πιστοποιητικό του διακομιστή δεν είναι αξιόπιστο.</string>
     <string name="feature_budgets_ui_error_read_only">Ο ρόλος σας σε αυτόν τον χώρο εργασίας δεν επιτρέπει αλλαγές σε προϋπολογισμούς.</string>
     <string name="feature_budgets_ui_error_server">Ο διακομιστής δεν μπόρεσε να φορτώσει τους προϋπολογισμούς.</string>
+    <string name="feature_budgets_ui_error_unsupported">Ο διακομιστής σας δεν το υποστηρίζει ακόμη. Χρειάζεται Securo 0.17 ή νεότερο.</string>
     <string name="feature_budgets_ui_new_title">Νέος προϋπολογισμός</string>
     <string name="feature_budgets_ui_edit_title">Επεξεργασία προϋπολογισμού</string>
     <string name="feature_budgets_ui_cancel">Ακύρωση</string>

@@ -231,6 +231,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">सर्वर ने ऐसी फ़ाइल भेजी जो ऐप की सीमा से बड़ी है।</string>
     <string name="feature_assets_ui_error_rate_limited">बाज़ार डेटा सेवा अभी व्यस्त है। एक मिनट रुककर फिर से कोशिश करें।</string>
+    <string name="feature_assets_ui_error_unsupported">आपका सर्वर अभी इसे सपोर्ट नहीं करता। इसके लिए Securo का नया वर्शन चाहिए।</string>
     <string name="feature_assets_ui_refresh_all">सभी कीमतें रिफ़्रेश करें</string>
     <string name="feature_assets_ui_prices_refreshed">रिफ़्रेश की गई कीमतें: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">रिफ़्रेश की गई कीमतें: %1$d (%2$d दर-सीमित)</string>
@@ -246,7 +247,7 @@
     <string name="feature_assets_ui_performance_search_hint">अपने पोर्टफ़ोलियो की तुलना S&amp;P 500, Ibovespa या Bitcoin जैसे सूचकांकों, ETF, फ़ंड, शेयरों या क्रिप्टो से करें।</string>
     <string name="feature_assets_ui_performance_no_results">कोई मिलता-जुलता बेंचमार्क नहीं मिला।</string>
     <string name="feature_assets_ui_performance_no_data">इस अवधि के लिए पोर्टफ़ोलियो का पर्याप्त इतिहास नहीं है।</string>
-    <string name="feature_assets_ui_performance_load_error">प्रदर्शन डेटा लोड नहीं हो सका।</string>
+    <string name="feature_assets_ui_performance_unsupported">आपका सर्वर अभी प्रदर्शन नहीं मापता। इसके लिए Securo 0.23 या नया चाहिए।</string>
     <string name="feature_assets_ui_performance_source_error">डेटा स्रोत में त्रुटि। फिर से प्रयास करें।</string>
     <string name="feature_assets_ui_performance_source_no_data">डेटा स्रोत ने इस अवधि के लिए कोई इतिहास नहीं लौटाया।</string>
     <string name="feature_assets_ui_performance_source_no_fx">इस इंडेक्स को आपके पोर्टफोलियो की मुद्रा में बदलने के लिए अभी कोई विनिमय दर सहेजी नहीं गई है।</string>

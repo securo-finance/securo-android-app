@@ -724,7 +724,7 @@ internal class OfflineFirstAssetsRepository @Inject constructor(
         onRefused: suspend (String) -> Unit
     ): AssetsResult.Failure? {
         when (failure.error) {
-            AssetsError.OFFLINE, AssetsError.UNTRUSTED_CERTIFICATE, AssetsError.SERVER_ERROR, AssetsError.TOO_LARGE, AssetsError.RATE_LIMITED -> return failure
+            AssetsError.OFFLINE, AssetsError.UNTRUSTED_CERTIFICATE, AssetsError.SERVER_ERROR, AssetsError.TOO_LARGE, AssetsError.RATE_LIMITED, AssetsError.UNSUPPORTED -> return failure
             AssetsError.NOT_FOUND -> onGone()
             AssetsError.REJECTED, AssetsError.READ_ONLY -> onRefused(
                 failure.message ?: failure.error.name

@@ -40,8 +40,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.usesecuro.core.designsystem.component.isExpandedWindow
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -144,18 +142,16 @@ internal fun NotificationsScreen(
 @Composable
 private fun NoNotifications(modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    // Scrollable, so pulling down still refreshes an empty list; centered in the page on expanded
-    // windows (a tablet in landscape), near the top elsewhere.
-    val expanded = isExpandedWindow()
+    // Scrollable, so pulling down still refreshes an empty list; centered in the page, both ways.
     BoxWithConstraints(modifier.fillMaxSize()) {
         Box(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = if (expanded) maxHeight else 0.dp),
-            contentAlignment = if (expanded) Alignment.Center else Alignment.TopCenter,
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+            contentAlignment = Alignment.Center,
         ) {
             EmptyState(
                 title = stringResource(R.string.feature_notifications_ui_empty_title),
                 message = stringResource(R.string.feature_notifications_ui_empty_body),
-                modifier = Modifier.contentWidth().padding(dims.spacing.xl).padding(top = if (expanded) 0.dp else dims.spacing.xxxl),
+                modifier = Modifier.contentWidth().padding(dims.spacing.xl),
                 icon = rememberVectorPainter(Icons.Rounded.NotificationsNone),
             )
         }

@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Uložené údaje vymazané. Prebieha nová synchronizácia.</string>
     <string name="feature_settings_ui_section_about">O aplikácii</string>
     <string name="feature_settings_ui_version">Verzia</string>
+    <string name="feature_settings_ui_supported_server">Podporovaný server Securo</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s až %2$s</string>
     <string name="feature_settings_ui_licenses">Licencie open source</string>
     <string name="feature_settings_ui_privacy_point_server">Securo komunikuje iba so serverom, ku ktorému ste ho pripojili. Vaše finančné údaje sú tam, na hardvéri, ktorý spravujete.</string>
     <string name="feature_settings_ui_privacy_point_tracking">Aplikácia nemá analytické, reklamné ani služby na hlásenie pádov a nemá reklamné ID. Nič o vás ani o tom, ako aplikáciu používate, sa nikam inam neposiela.</string>

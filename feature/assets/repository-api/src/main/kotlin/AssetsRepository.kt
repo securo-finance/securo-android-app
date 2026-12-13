@@ -397,6 +397,9 @@ enum class AssetsError {
 
     /** The market data provider is busy (Securo's 429): try again in a minute. */
     RATE_LIMITED,
+
+    /** The server is an older Securo without this action (refreshing every price, ordering wallets). */
+    UNSUPPORTED,
 }
 
 sealed interface AssetsResult<out T> {

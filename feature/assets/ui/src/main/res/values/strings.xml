@@ -231,6 +231,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">The server sent a file larger than the app accepts.</string>
     <string name="feature_assets_ui_error_rate_limited">The market data service is busy right now. Wait a minute and try again.</string>
+    <string name="feature_assets_ui_error_unsupported">Your server doesn\'t have this yet. It needs a newer version of Securo.</string>
     <string name="feature_assets_ui_refresh_all">Refresh all prices</string>
     <string name="feature_assets_ui_prices_refreshed">Prices refreshed: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Prices refreshed: %1$d (%2$d rate-limited)</string>
@@ -246,7 +247,7 @@
     <string name="feature_assets_ui_performance_search_hint">Compare your portfolio with indices, ETFs, funds, stocks or crypto, such as the S&amp;P 500, Ibovespa or Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">No matching benchmarks found.</string>
     <string name="feature_assets_ui_performance_no_data">There is not enough portfolio history for this period.</string>
-    <string name="feature_assets_ui_performance_load_error">Could not load performance data.</string>
+    <string name="feature_assets_ui_performance_unsupported">Your server doesn\'t measure performance yet. It needs Securo 0.23 or newer.</string>
     <string name="feature_assets_ui_performance_source_error">Error at the data source. Try again.</string>
     <string name="feature_assets_ui_performance_source_no_data">The data source returned no history for this period.</string>
     <string name="feature_assets_ui_performance_source_no_fx">No exchange rate is stored yet to convert this index to your portfolio\'s currency.</string>

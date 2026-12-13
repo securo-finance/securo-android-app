@@ -73,13 +73,19 @@ checksums (`gradle/verification-metadata.xml`):
 - **`release.yml`** runs only when a `v*` tag is pushed; ordinary commits never release.
   It runs `.github/scripts/check-release.sh`, then all of `ci.yml`, then builds the signed
   APK and publishes a GitHub Release with `securo-<tag>.apk` and its `.sha256` (GitHub adds
-  the source archives). A tag with a hyphen (`v1.1-beta1`) is a pre-release.
+  the source archives). Versions are `MAJOR.MINOR.PATCH`: `0.x` is the beta (MINOR for new
+  features, PATCH for fixes only) and is published as a pre-release, like a tag with a hyphen
+  (`v1.1.0-rc1`); `v1.0.0` is the first release out of beta.
 - **Every release** must, compared with the previous tag (the release check fails otherwise):
-  1. set `securo.versionName` (`gradle.properties`) to the tag without its `v`;
+  1. set `securo.versionName` (`gradle.properties`) to the tag without its `v` (e.g. `0.1.0` for `v0.1.0`);
   2. raise `securo.versionCode` (`gradle.properties`);
   3. raise the database `version` in `SecuroDatabase.kt` and commit its exported
      `app-database/schemas/.../<version>.json`. Users' local caches are rebuilt on update
      (`fallbackToDestructiveMigration`); changes not synced yet are lost.
+  4. set `securo.supportedServer` (`gradle.properties`) to the newest Securo release whose
+     changes the app has (e.g. `0.26`), and keep `securo.minimumServer` (`0.14.5`) the oldest one
+     the main screens work with. Preferences › About shows the range, since Securo's API doesn't
+     report its version yet; the release check fails if either is missing or malformed.
 - **Signing** reads `local.properties` first, then `SECURO_SIGNING_STOREFILE`,
   `_STOREPASSWORD`, `_KEYALIAS` and `_KEYPASSWORD`. In CI they come from the `release`
   environment's secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`);

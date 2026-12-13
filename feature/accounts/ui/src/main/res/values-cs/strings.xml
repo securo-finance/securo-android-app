@@ -122,6 +122,7 @@
     <string name="feature_accounts_ui_error_not_found">Tento účet už na vašem serveru neexistuje.</string>
     <string name="feature_accounts_ui_error_rejected">Server tuto změnu nepřijal.</string>
     <string name="feature_accounts_ui_error_server">Server vrátil chybu. Zkuste to později.</string>
+    <string name="feature_accounts_ui_error_unsupported">Váš server to zatím neumí. Vyžaduje Securo 0.17 nebo novější.</string>
     <string name="feature_accounts_ui_import_statement">Importovat výpis</string>
     <string name="feature_accounts_ui_loan_balance_action">Aktualizovat podle výpisu věřitele</string>
     <string name="feature_accounts_ui_loan_balance_title">Zůstatek u věřitele</string>

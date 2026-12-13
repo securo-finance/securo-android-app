@@ -1,5 +1,6 @@
 package com.usesecuro.feature.workspaces.ui.settings
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -97,7 +98,7 @@ internal fun DocumentAiSettingsScreen(
                 uiState.loadError -> ErrorState(
                     message = stringResource(R.string.feature_workspaces_ui_document_ai_load_error),
                     onRetry = actions.onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
                 else -> DocumentAiForm(uiState, actions)
             }

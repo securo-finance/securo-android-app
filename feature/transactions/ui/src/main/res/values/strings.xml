@@ -49,6 +49,7 @@
     <string name="feature_transactions_ui_error_certificate">The server certificate is not trusted.</string>
     <string name="feature_transactions_ui_error_read_only">Your role in this workspace cannot change transactions.</string>
     <string name="feature_transactions_ui_error_server">The server could not load the transactions.</string>
+    <string name="feature_transactions_ui_error_unsupported">Your server doesn\'t have this yet. It needs Securo 0.17 or newer.</string>
 
     <string name="feature_transactions_ui_new_title">New transaction</string>
     <string name="feature_transactions_ui_edit_title">Edit transaction</string>

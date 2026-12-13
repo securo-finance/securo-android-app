@@ -259,10 +259,10 @@ internal fun BudgetsScreen(
                                 span = FullLine,
                             ) {
                                 // No "Budgets" heading over nothing: its options sit under the message,
-                                // which wide windows center in the whole page.
+                                // centered in the whole page.
                                 BudgetsEmptyState(
                                     onAdd = { onOpenEditor(BudgetEditorKey(month)) },
-                                    modifier = if (wide) Modifier.heightIn(min = emptyHeight) else Modifier,
+                                    modifier = Modifier.heightIn(min = emptyHeight),
                                     options = { BudgetsMenu(uiState, menu, asButton = true) },
                                 )
                             }

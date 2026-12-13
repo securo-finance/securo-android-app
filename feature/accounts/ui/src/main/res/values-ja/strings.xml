@@ -116,6 +116,7 @@
     <string name="feature_accounts_ui_error_not_found">この口座はサーバーにもう存在しません。</string>
     <string name="feature_accounts_ui_error_rejected">サーバーがこの変更を受け付けませんでした。</string>
     <string name="feature_accounts_ui_error_server">サーバーがエラーを返しました。後でもう一度お試しください。</string>
+    <string name="feature_accounts_ui_error_unsupported">このサーバーはまだこの機能に対応していません。Securo 0.17 以降が必要です。</string>
     <string name="feature_accounts_ui_import_statement">明細書をインポート</string>
     <string name="feature_accounts_ui_loan_balance_action">貸し手の明細で更新</string>
     <string name="feature_accounts_ui_loan_balance_title">貸し手の残高</string>

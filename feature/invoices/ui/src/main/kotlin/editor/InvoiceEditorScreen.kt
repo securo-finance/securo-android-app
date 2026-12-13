@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.ui.editor
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -110,7 +111,7 @@ internal fun InvoiceEditorScreen(
                 uiState.loadError != null -> ErrorState(
                     message = invoicesErrorText(uiState.loadError),
                     onRetry = onBack,
-                    modifier = Modifier.padding(dims.spacing.l)
+                    modifier = Modifier.padding(dims.spacing.l).centeredState()
                 )
 
                 uiState.isLoading -> ShimmerForm()

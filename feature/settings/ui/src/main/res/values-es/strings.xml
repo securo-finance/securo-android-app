@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Datos en caché borrados. Sincronizando de nuevo.</string>
     <string name="feature_settings_ui_section_about">Acerca de</string>
     <string name="feature_settings_ui_version">Versión</string>
+    <string name="feature_settings_ui_supported_server">Servidor de Securo compatible</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s a %2$s</string>
     <string name="feature_settings_ui_licenses">Licencias de código abierto</string>
     <string name="feature_settings_ui_privacy_point_server">Securo solo se comunica con el servidor al que lo conectaste. Tus datos financieros viven allí, en hardware que tú controlas.</string>
     <string name="feature_settings_ui_privacy_point_tracking">La app no tiene servicios de analítica, publicidad ni informes de errores, ni ID de publicidad. Nada sobre ti o sobre cómo usas la app se envía a ningún otro sitio.</string>

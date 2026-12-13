@@ -151,7 +151,7 @@ internal fun ScheduleDetailScreen(
             when {
                 schedule == null && uiState.error != null -> Box(
                     Modifier.fillMaxSize().padding(dims.spacing.l),
-                    contentAlignment = Alignment.TopCenter
+                    contentAlignment = Alignment.Center
                 ) {
                     ErrorState(
                         message = invoicesErrorText(uiState.error),

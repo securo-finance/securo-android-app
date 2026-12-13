@@ -71,6 +71,7 @@
     <string name="feature_budgets_ui_error_certificate">सर्वर का सर्टिफ़िकेट भरोसेमंद नहीं है।</string>
     <string name="feature_budgets_ui_error_read_only">इस वर्कस्पेस में आपकी भूमिका बजट नहीं बदल सकती।</string>
     <string name="feature_budgets_ui_error_server">सर्वर बजट लोड नहीं कर सका।</string>
+    <string name="feature_budgets_ui_error_unsupported">आपका सर्वर अभी इसे सपोर्ट नहीं करता। इसके लिए Securo 0.17 या नया चाहिए।</string>
     <string name="feature_budgets_ui_new_title">नया बजट</string>
     <string name="feature_budgets_ui_edit_title">बजट संपादित करें</string>
     <string name="feature_budgets_ui_cancel">रद्द करें</string>

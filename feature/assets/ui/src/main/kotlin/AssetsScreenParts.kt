@@ -476,6 +476,7 @@ internal val AssetsError.messageRes: Int
         AssetsError.NOT_FOUND, AssetsError.REJECTED, AssetsError.SERVER_ERROR -> R.string.feature_assets_ui_error_server
         AssetsError.TOO_LARGE -> R.string.feature_assets_ui_error_too_large
         AssetsError.RATE_LIMITED -> R.string.feature_assets_ui_error_rate_limited
+        AssetsError.UNSUPPORTED -> R.string.feature_assets_ui_error_unsupported
     }
 
 /**

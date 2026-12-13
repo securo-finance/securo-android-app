@@ -239,6 +239,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">השרת שלח קובץ גדול יותר ממה שהאפליקציה מקבלת.</string>
     <string name="feature_assets_ui_error_rate_limited">שירות נתוני השוק עמוס כרגע. המתינו דקה ונסו שוב.</string>
+    <string name="feature_assets_ui_error_unsupported">השרת שלך עדיין לא תומך בזה. נדרשת גרסה חדשה יותר של Securo.</string>
     <string name="feature_assets_ui_refresh_all">רענון כל המחירים</string>
     <string name="feature_assets_ui_prices_refreshed">מחירים שעודכנו: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">מחירים שעודכנו: %1$d (%2$d מוגבלים)</string>
@@ -254,7 +255,7 @@
     <string name="feature_assets_ui_performance_search_hint">השווה את התיק שלך למדדים, תעודות סל, קרנות, מניות או קריפטו, כמו S&amp;P 500, איבובספה או ביטקוין.</string>
     <string name="feature_assets_ui_performance_no_results">לא נמצאו מדדי ייחוס תואמים.</string>
     <string name="feature_assets_ui_performance_no_data">אין מספיק היסטוריה של התיק לתקופה זו.</string>
-    <string name="feature_assets_ui_performance_load_error">לא ניתן לטעון את נתוני הביצועים.</string>
+    <string name="feature_assets_ui_performance_unsupported">השרת שלך עדיין לא מודד ביצועים. נדרש Securo 0.23 ומעלה.</string>
     <string name="feature_assets_ui_performance_source_error">שגיאה במקור הנתונים. נסה שוב.</string>
     <string name="feature_assets_ui_performance_source_no_data">מקור הנתונים לא החזיר היסטוריה לתקופה זו.</string>
     <string name="feature_assets_ui_performance_source_no_fx">עדיין לא שמור שער חליפין להמרת מדד זה למטבע התיק שלך.</string>

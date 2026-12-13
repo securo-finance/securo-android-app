@@ -120,6 +120,7 @@
     <string name="feature_accounts_ui_error_not_found">Ce compte n\'existe plus sur votre serveur.</string>
     <string name="feature_accounts_ui_error_rejected">Votre serveur n\'a pas accepté cette modification.</string>
     <string name="feature_accounts_ui_error_server">Votre serveur a renvoyé une erreur. Réessayez plus tard.</string>
+    <string name="feature_accounts_ui_error_unsupported">Votre serveur ne prend pas encore cela en charge. Il faut Securo 0.17 ou plus récent.</string>
     <string name="feature_accounts_ui_import_statement">Importer un relevé</string>
     <string name="feature_accounts_ui_loan_balance_action">Mettre à jour selon le relevé du prêteur</string>
     <string name="feature_accounts_ui_loan_balance_title">Solde du prêteur</string>

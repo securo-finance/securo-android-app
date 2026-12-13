@@ -1,5 +1,6 @@
 package com.usesecuro.feature.transactions.ui.loan
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.foundation.layout.Arrangement
 import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.foundation.layout.Box
@@ -119,7 +120,7 @@ internal fun LoanPaymentScreen(
                 uiState.loadError != null || payment == null -> ErrorState(
                     message = stringResource((uiState.loadError ?: TransactionsError.SERVER_ERROR).messageRes),
                     onRetry = actions.onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
 
                 else -> Column(

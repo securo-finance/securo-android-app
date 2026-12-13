@@ -120,6 +120,7 @@
     <string name="feature_accounts_ui_error_not_found">Esta cuenta ya no existe en tu servidor.</string>
     <string name="feature_accounts_ui_error_rejected">Tu servidor no aceptó este cambio.</string>
     <string name="feature_accounts_ui_error_server">Tu servidor devolvió un error. Inténtalo de nuevo más tarde.</string>
+    <string name="feature_accounts_ui_error_unsupported">Tu servidor aún no admite esto. Necesita Securo 0.17 o posterior.</string>
     <string name="feature_accounts_ui_import_statement">Importar extracto</string>
     <string name="feature_accounts_ui_loan_balance_action">Actualizar con el estado del prestamista</string>
     <string name="feature_accounts_ui_loan_balance_title">Saldo del prestamista</string>

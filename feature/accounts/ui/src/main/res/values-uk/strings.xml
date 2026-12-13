@@ -122,6 +122,7 @@
     <string name="feature_accounts_ui_error_not_found">Цього рахунку більше немає на сервері.</string>
     <string name="feature_accounts_ui_error_rejected">Сервер не прийняв цю зміну.</string>
     <string name="feature_accounts_ui_error_server">Сервер повернув помилку. Спробуйте пізніше.</string>
+    <string name="feature_accounts_ui_error_unsupported">Ваш сервер ще цього не підтримує. Потрібна версія Securo 0.17 або новіша.</string>
     <string name="feature_accounts_ui_import_statement">Імпортувати виписку</string>
     <string name="feature_accounts_ui_loan_balance_action">Оновити за випискою кредитора</string>
     <string name="feature_accounts_ui_loan_balance_title">Залишок у кредитора</string>

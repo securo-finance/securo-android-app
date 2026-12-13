@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Zwischengespeicherte Daten gelöscht. Synchronisierung läuft erneut.</string>
     <string name="feature_settings_ui_section_about">Über</string>
     <string name="feature_settings_ui_version">Version</string>
+    <string name="feature_settings_ui_supported_server">Unterstützter Securo-Server</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s bis %2$s</string>
     <string name="feature_settings_ui_licenses">Open-Source-Lizenzen</string>
     <string name="feature_settings_ui_privacy_point_server">Securo spricht nur mit dem Server, mit dem du es verbunden hast. Deine Finanzdaten liegen dort, auf Hardware, die du kontrollierst.</string>
     <string name="feature_settings_ui_privacy_point_tracking">Die App hat keine Analyse-, Werbe- oder Absturzberichtsdienste und keine Werbe-ID. Nichts über dich oder deine Nutzung der App wird anderswohin gesendet.</string>

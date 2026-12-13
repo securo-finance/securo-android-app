@@ -45,6 +45,8 @@ internal data class AssetsUiState(
     val archived: ArchivedHoldings? = null,
     /** A holding that just left the list for Archived, said once with an Undo. */
     val archivedMove: ArchivedMove? = null,
+    /** The server answered that it can't order wallets (before Securo 0.23): stop offering it. */
+    val walletOrderUnsupported: Boolean = false,
 ) {
     /**
      * "Show archived" only when there is something archived, as on Securo 0.24 (always on older servers).

@@ -239,6 +239,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">Le serveur a envoyé un fichier plus volumineux que ce que l\'application accepte.</string>
     <string name="feature_assets_ui_error_rate_limited">Le service de données de marché est occupé. Patientez une minute et réessayez.</string>
+    <string name="feature_assets_ui_error_unsupported">Votre serveur ne prend pas encore cela en charge. Il faut une version plus récente de Securo.</string>
     <string name="feature_assets_ui_refresh_all">Actualiser tous les prix</string>
     <string name="feature_assets_ui_prices_refreshed">Prix actualisés : %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Prix actualisés : %1$d (%2$d limités)</string>
@@ -254,7 +255,7 @@
     <string name="feature_assets_ui_performance_search_hint">Comparez votre portefeuille à des indices, ETF, fonds, actions ou cryptos, comme le S&amp;P 500, l’Ibovespa ou le Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">Aucune référence correspondante trouvée.</string>
     <string name="feature_assets_ui_performance_no_data">L’historique du portefeuille est insuffisant pour cette période.</string>
-    <string name="feature_assets_ui_performance_load_error">Impossible de charger les données de performance.</string>
+    <string name="feature_assets_ui_performance_unsupported">Votre serveur ne mesure pas encore la performance. Il faut Securo 0.23 ou plus récent.</string>
     <string name="feature_assets_ui_performance_source_error">Erreur de la source de données. Réessayez.</string>
     <string name="feature_assets_ui_performance_source_no_data">La source de données n’a renvoyé aucun historique pour cette période.</string>
     <string name="feature_assets_ui_performance_source_no_fx">Aucun taux de change n\'est encore enregistré pour convertir cet indice dans la devise de votre portefeuille.</string>

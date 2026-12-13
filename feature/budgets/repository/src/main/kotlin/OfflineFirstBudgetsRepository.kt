@@ -355,7 +355,7 @@ internal class OfflineFirstBudgetsRepository @Inject constructor(
         }
         if (result !is BudgetsResult.Failure) return null
         return when (result.error) {
-            BudgetsError.OFFLINE, BudgetsError.UNTRUSTED_CERTIFICATE, BudgetsError.SERVER_ERROR -> result
+            BudgetsError.OFFLINE, BudgetsError.UNTRUSTED_CERTIFICATE, BudgetsError.SERVER_ERROR, BudgetsError.UNSUPPORTED -> result
             BudgetsError.NOT_FOUND -> {
                 dao.delete(row.id)
                 null

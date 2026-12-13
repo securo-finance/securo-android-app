@@ -138,7 +138,7 @@ internal fun ImportHistoryScreen(
                 ) {
                     val logs = uiState.logs
                     when {
-                        logs == null && uiState.error != null -> item(key = ImportHistoryScreenItem.ERROR.key) {
+                        logs == null && uiState.error != null -> emptyStateItem(key = ImportHistoryScreenItem.ERROR.key) {
                             ErrorState(
                                 message = importsErrorText(uiState.error, null),
                                 onRetry = onRetry,

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.ui.products
 
+import com.usesecuro.core.ui.state.centeredState
 import com.usesecuro.core.ui.form.SegmentedLabel
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
@@ -133,7 +134,7 @@ internal fun ProductEditorScreen(
                 uiState.loadError != null -> ErrorState(
                     message = invoicesErrorText(uiState.loadError),
                     onRetry = onBack,
-                    modifier = Modifier.padding(dims.spacing.l)
+                    modifier = Modifier.padding(dims.spacing.l).centeredState()
                 )
 
                 uiState.isLoading -> ShimmerForm()

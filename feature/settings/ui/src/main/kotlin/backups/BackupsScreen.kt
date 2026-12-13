@@ -1,5 +1,6 @@
 package com.usesecuro.feature.settings.ui.backups
 
+import com.usesecuro.core.ui.state.centeredState
 import android.text.format.Formatter
 import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -138,7 +139,7 @@ internal fun BackupsScreen(uiState: BackupsUiState, actions: BackupsActions, onB
                 uiState.loadError != null -> ErrorState(
                     message = stringResource(R.string.feature_settings_ui_backups_schedule_load_error),
                     onRetry = actions.onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
 
                 uiState.unsupported -> Note(stringResource(R.string.feature_settings_ui_backups_unsupported), Modifier.padding(dims.spacing.l))

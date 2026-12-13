@@ -223,6 +223,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">（%1$s）</string>
     <string name="feature_assets_ui_error_too_large">服务器发送的文件超过了应用允许的大小。</string>
     <string name="feature_assets_ui_error_rate_limited">行情数据服务当前繁忙，请稍等一分钟后重试。</string>
+    <string name="feature_assets_ui_error_unsupported">你的服务器尚不支持此功能，需要更新版本的 Securo。</string>
     <string name="feature_assets_ui_refresh_all">刷新所有价格</string>
     <string name="feature_assets_ui_prices_refreshed">已刷新价格：%1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">已刷新价格：%1$d（%2$d 个受频率限制）</string>
@@ -238,7 +239,7 @@
     <string name="feature_assets_ui_performance_search_hint">将你的投资组合与指数、ETF、基金、股票或加密货币对比，例如标普 500、Ibovespa 或比特币。</string>
     <string name="feature_assets_ui_performance_no_results">未找到匹配的基准指数。</string>
     <string name="feature_assets_ui_performance_no_data">该时间段内的投资组合历史数据不足。</string>
-    <string name="feature_assets_ui_performance_load_error">无法加载收益表现数据。</string>
+    <string name="feature_assets_ui_performance_unsupported">你的服务器尚不支持收益表现，需要 Securo 0.23 或更高版本。</string>
     <string name="feature_assets_ui_performance_source_error">数据源出错，请重试。</string>
     <string name="feature_assets_ui_performance_source_no_data">数据源未返回该时间段的历史数据。</string>
     <string name="feature_assets_ui_performance_source_no_fx">暂无已保存的汇率，无法将该指数换算为你投资组合的币种。</string>

@@ -83,6 +83,7 @@
     <string name="feature_budgets_ui_error_certificate">Certyfikat serwera nie jest zaufany.</string>
     <string name="feature_budgets_ui_error_read_only">Twoja rola w tym obszarze roboczym nie pozwala zmieniać budżetów.</string>
     <string name="feature_budgets_ui_error_server">Serwer nie mógł wczytać budżetów.</string>
+    <string name="feature_budgets_ui_error_unsupported">Twój serwer jeszcze tego nie obsługuje. Wymaga to Securo 0.17 lub nowszego.</string>
     <string name="feature_budgets_ui_new_title">Nowy budżet</string>
     <string name="feature_budgets_ui_edit_title">Edytuj budżet</string>
     <string name="feature_budgets_ui_cancel">Anuluj</string>

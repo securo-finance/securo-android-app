@@ -59,6 +59,21 @@ class AssetsViewModelTest {
     }
 
     @Test
+    fun anOlderServerStopsOfferingWalletOrder() = runTest {
+        repository.nextOrderResult = AssetsResult.Failure(AssetsError.UNSUPPORTED)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.walletOrderUnsupported)
+
+        viewModel.moveWallet("b", up = true)
+        advanceUntilIdle()
+
+        assertEquals(listOf("a", "b", "c"), repository.groups.first().map { it.id })
+        assertEquals(AssetsError.UNSUPPORTED, viewModel.uiState.value.error)
+        assertTrue(viewModel.uiState.value.walletOrderUnsupported)
+    }
+
+    @Test
     fun offlineTheOrderStaysAndSaysWhy() = runTest {
         repository.nextOrderResult = AssetsResult.Failure(AssetsError.OFFLINE)
         val viewModel = viewModel()

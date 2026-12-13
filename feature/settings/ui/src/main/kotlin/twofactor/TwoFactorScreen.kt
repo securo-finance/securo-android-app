@@ -1,5 +1,6 @@
 package com.usesecuro.feature.settings.ui.twofactor
 
+import com.usesecuro.core.ui.state.centeredState
 import com.usesecuro.core.designsystem.theme.centeredScroll
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.foundation.layout.Arrangement
@@ -95,7 +96,7 @@ internal fun TwoFactorScreen(
                 uiState.loadError != null -> ErrorState(
                     message = stringResource(uiState.loadError.messageRes),
                     onRetry = actions.onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
 
                 else -> Column(

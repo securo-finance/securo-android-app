@@ -233,7 +233,7 @@ internal class OfflineFirstAccountsRepository @Inject constructor(
         }
         if (result !is AccountsResult.Failure) return null
         return when (result.error) {
-            AccountsError.OFFLINE, AccountsError.UNTRUSTED_CERTIFICATE, AccountsError.SERVER_ERROR -> result
+            AccountsError.OFFLINE, AccountsError.UNTRUSTED_CERTIFICATE, AccountsError.SERVER_ERROR, AccountsError.UNSUPPORTED -> result
             // Already gone on the server: an update or delete has nothing left to do.
             AccountsError.NOT_FOUND -> {
                 dao.delete(row.id)

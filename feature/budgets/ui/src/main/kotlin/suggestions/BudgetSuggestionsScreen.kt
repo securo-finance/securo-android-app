@@ -1,5 +1,6 @@
 package com.usesecuro.feature.budgets.ui.suggestions
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.foundation.layout.size
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -149,10 +150,14 @@ internal fun BudgetSuggestionsScreen(
                 uiState.isLoading -> ShimmerList(Modifier.padding(dims.spacing.l))
                 uiState.error != null -> ErrorState(
                     stringResource(uiState.error.messageRes),
-                    onRetry = actions.onRetry
+                    onRetry = actions.onRetry,
+                    modifier = Modifier.padding(dims.spacing.l).centeredState(),
                 )
 
-                uiState.suggestions.isEmpty() -> EmptyState(stringResource(R.string.feature_budgets_ui_suggest_empty))
+                uiState.suggestions.isEmpty() -> EmptyState(
+                    stringResource(R.string.feature_budgets_ui_suggest_empty),
+                    modifier = Modifier.padding(dims.spacing.l).centeredState(),
+                )
                 else -> {
                     val alpha = staleAlpha(uiState.isRefreshing)
                     LazyColumn(

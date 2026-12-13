@@ -231,6 +231,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">Ο διακομιστής έστειλε αρχείο μεγαλύτερο από όσο δέχεται η εφαρμογή.</string>
     <string name="feature_assets_ui_error_rate_limited">Η υπηρεσία δεδομένων αγοράς είναι απασχολημένη αυτή τη στιγμή. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.</string>
+    <string name="feature_assets_ui_error_unsupported">Ο διακομιστής σας δεν το υποστηρίζει ακόμη. Χρειάζεται νεότερη έκδοση του Securo.</string>
     <string name="feature_assets_ui_refresh_all">Ανανέωση όλων των τιμών</string>
     <string name="feature_assets_ui_prices_refreshed">Τιμές που ανανεώθηκαν: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Τιμές που ανανεώθηκαν: %1$d (%2$d με όριο)</string>
@@ -246,7 +247,7 @@
     <string name="feature_assets_ui_performance_search_hint">Συγκρίνετε το χαρτοφυλάκιό σας με δείκτες, ETF, αμοιβαία κεφάλαια, μετοχές ή κρυπτονομίσματα, όπως ο S&amp;P 500, ο Ibovespa ή το Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">Δεν βρέθηκαν σημεία αναφοράς που να ταιριάζουν.</string>
     <string name="feature_assets_ui_performance_no_data">Δεν υπάρχει αρκετό ιστορικό χαρτοφυλακίου για αυτήν την περίοδο.</string>
-    <string name="feature_assets_ui_performance_load_error">Δεν ήταν δυνατή η φόρτωση των δεδομένων απόδοσης.</string>
+    <string name="feature_assets_ui_performance_unsupported">Ο διακομιστής σας δεν μετρά ακόμη την απόδοση. Χρειάζεται Securo 0.23 ή νεότερο.</string>
     <string name="feature_assets_ui_performance_source_error">Σφάλμα στην πηγή δεδομένων. Δοκιμάστε ξανά.</string>
     <string name="feature_assets_ui_performance_source_no_data">Η πηγή δεδομένων δεν επέστρεψε ιστορικό για αυτή την περίοδο.</string>
     <string name="feature_assets_ui_performance_source_no_fx">Δεν έχει αποθηκευτεί ακόμη συναλλαγματική ισοτιμία για τη μετατροπή αυτού του δείκτη στο νόμισμα του χαρτοφυλακίου σας.</string>

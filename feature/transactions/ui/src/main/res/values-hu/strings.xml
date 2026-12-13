@@ -44,6 +44,7 @@
     <string name="feature_transactions_ui_error_certificate">A szerver tanúsítványa nem megbízható.</string>
     <string name="feature_transactions_ui_error_read_only">A szereped ebben a munkaterületen nem engedi a tranzakciók módosítását.</string>
     <string name="feature_transactions_ui_error_server">A szerver nem tudta betölteni a tranzakciókat.</string>
+    <string name="feature_transactions_ui_error_unsupported">A szervered ezt még nem támogatja. Ehhez Securo 0.17 vagy újabb kell.</string>
     <string name="feature_transactions_ui_new_title">Új tranzakció</string>
     <string name="feature_transactions_ui_edit_title">Tranzakció szerkesztése</string>
     <string name="feature_transactions_ui_duplicate">Másolat</string>

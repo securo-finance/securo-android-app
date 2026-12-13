@@ -1,5 +1,6 @@
 package com.usesecuro.feature.accounts.ui.list
 
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.Icons
 import com.usesecuro.core.ui.fab.rememberExpandableFabState
@@ -434,7 +435,7 @@ private fun EmptyAccounts(
                 Box(Modifier.padding(start = dims.spacing.l, top = dims.spacing.m, end = dims.spacing.l)) { content() }
             }
         }
-        item {
+        emptyStateItem(key = AccountsScreenItem.EMPTY.key) {
             // The bank first: one connection keeps the accounts and their transactions coming in,
             // while an account added by hand stays empty until someone types into it. Both are
             // outlined and side by side. "Connect a bank" comes only when the server has a
@@ -466,4 +467,5 @@ private enum class AccountsScreenItem(val key: String) {
     NET_WORTH("net-worth"),
     HEADER("header"),
     CLOSED_HEADER("closed-header"),
+    EMPTY("empty"),
 }

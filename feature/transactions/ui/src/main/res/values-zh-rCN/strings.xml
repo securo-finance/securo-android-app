@@ -43,6 +43,7 @@
     <string name="feature_transactions_ui_error_certificate">服务器证书不受信任。</string>
     <string name="feature_transactions_ui_error_read_only">你在此工作区的角色无法修改交易。</string>
     <string name="feature_transactions_ui_error_server">服务器无法加载交易。</string>
+    <string name="feature_transactions_ui_error_unsupported">你的服务器尚不支持此功能，需要 Securo 0.17 或更高版本。</string>
     <string name="feature_transactions_ui_new_title">新建交易</string>
     <string name="feature_transactions_ui_edit_title">编辑交易</string>
     <string name="feature_transactions_ui_duplicate">复制</string>

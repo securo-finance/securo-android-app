@@ -223,6 +223,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">（%1$s）</string>
     <string name="feature_assets_ui_error_too_large">サーバーから送られたファイルが、アプリで受け付けられるサイズを超えています。</string>
     <string name="feature_assets_ui_error_rate_limited">市場データサービスが混み合っています。1 分ほど待ってからもう一度お試しください。</string>
+    <string name="feature_assets_ui_error_unsupported">このサーバーはまだこの機能に対応していません。新しいバージョンの Securo が必要です。</string>
     <string name="feature_assets_ui_refresh_all">すべての価格を更新</string>
     <string name="feature_assets_ui_prices_refreshed">更新された価格: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">更新された価格: %1$d（%2$d 件はレート制限）</string>
@@ -238,7 +239,7 @@
     <string name="feature_assets_ui_performance_search_hint">S&amp;P 500、Ibovespa、ビットコインなどの指数・ETF・ファンド・株式・暗号資産とポートフォリオを比較できます。</string>
     <string name="feature_assets_ui_performance_no_results">一致するベンチマークが見つかりません。</string>
     <string name="feature_assets_ui_performance_no_data">この期間のポートフォリオ履歴が不足しています。</string>
-    <string name="feature_assets_ui_performance_load_error">パフォーマンスデータを読み込めませんでした。</string>
+    <string name="feature_assets_ui_performance_unsupported">このサーバーはまだパフォーマンスを計測していません。Securo 0.23 以降が必要です。</string>
     <string name="feature_assets_ui_performance_source_error">データソースでエラーが発生しました。再試行してください。</string>
     <string name="feature_assets_ui_performance_source_no_data">データソースからこの期間の履歴が返されませんでした。</string>
     <string name="feature_assets_ui_performance_source_no_fx">この指数をポートフォリオの通貨に換算するための為替レートがまだ保存されていません。</string>

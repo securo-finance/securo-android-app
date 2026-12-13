@@ -1,5 +1,6 @@
 package com.usesecuro.feature.connections.ui.connect
 
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -178,7 +179,7 @@ internal fun ConnectBankScreen(
                             listItems(uiState, onRetry = actions.onRetryBanks) {
                                 val banks = uiState.shownBanks.orEmpty()
                                 if (banks.isEmpty()) {
-                                    item(key = ConnectBankScreenItem.NONE.key) {
+                                    emptyStateItem(key = ConnectBankScreenItem.NONE.key) {
                                         EmptyState(
                                             message = stringResource(
                                                 R.string.feature_connections_ui_no_banks
@@ -219,7 +220,7 @@ internal fun ConnectBankScreen(
 private fun LazyListScope.providerItems(uiState: ConnectBankUiState, actions: ConnectBankActions) {
     val providers = uiState.providers
     when {
-        providers == null && uiState.loadError != null -> item(key = ConnectBankScreenItem.ERROR.key) {
+        providers == null && uiState.loadError != null -> emptyStateItem(key = ConnectBankScreenItem.ERROR.key) {
             ErrorState(
                 message = connectionsErrorText(uiState.loadError, null),
                 onRetry = actions.onRetryProviders,
@@ -228,7 +229,7 @@ private fun LazyListScope.providerItems(uiState: ConnectBankUiState, actions: Co
         }
 
         providers == null -> item(key = ConnectBankScreenItem.LOADING.key) { ShimmerList(rows = 3) }
-        providers.isEmpty() -> item(key = ConnectBankScreenItem.EMPTY.key) {
+        providers.isEmpty() -> emptyStateItem(key = ConnectBankScreenItem.EMPTY.key) {
             EmptyState(
                 message = stringResource(R.string.feature_connections_ui_unavailable),
                 title = stringResource(R.string.feature_connections_ui_empty_title),
@@ -256,7 +257,7 @@ private fun LazyListScope.listItems(
     when {
         uiState.isLoadingBanks -> item(key = ConnectBankScreenItem.LOADING.key) { ShimmerList(rows = 6) }
         uiState.failure != null && !uiState.isWorking && (uiState.countries == null || uiState.step is ConnectStep.Bank && uiState.banks == null) ->
-            item(key = ConnectBankScreenItem.ERROR.key) {
+            emptyStateItem(key = ConnectBankScreenItem.ERROR.key) {
                 ErrorState(
                     message = connectionsErrorText(uiState.failure, uiState.failureDetail),
                     onRetry = onRetry,

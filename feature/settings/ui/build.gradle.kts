@@ -2,6 +2,23 @@ plugins {
     alias(libs.plugins.securo.feature.ui)
 }
 
+android {
+    buildFeatures { resValues = true }
+    defaultConfig {
+        // The Securo servers the app works with (gradle.properties), shown in About.
+        resValue(
+            "string",
+            "feature_settings_ui_minimum_server_version",
+            providers.gradleProperty("securo.minimumServer").get(),
+        )
+        resValue(
+            "string",
+            "feature_settings_ui_supported_server_version",
+            providers.gradleProperty("securo.supportedServer").get(),
+        )
+    }
+}
+
 dependencies {
     // The backup export streams into the file the user picked.
     implementation(projects.core.files)

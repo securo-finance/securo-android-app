@@ -120,6 +120,7 @@
     <string name="feature_accounts_ui_error_not_found">Esta conta já não existe no seu servidor.</string>
     <string name="feature_accounts_ui_error_rejected">O seu servidor não aceitou esta alteração.</string>
     <string name="feature_accounts_ui_error_server">O seu servidor devolveu um erro. Tente novamente mais tarde.</string>
+    <string name="feature_accounts_ui_error_unsupported">O seu servidor ainda não suporta isto. É necessário o Securo 0.17 ou mais recente.</string>
     <string name="feature_accounts_ui_import_statement">Importar extrato</string>
     <string name="feature_accounts_ui_loan_balance_action">Atualizar pelo extrato do credor</string>
     <string name="feature_accounts_ui_loan_balance_title">Saldo do credor</string>

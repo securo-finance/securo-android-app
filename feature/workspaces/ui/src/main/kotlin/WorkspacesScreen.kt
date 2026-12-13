@@ -1,5 +1,6 @@
 package com.usesecuro.feature.workspaces.ui
 
+import com.usesecuro.core.ui.state.centeredState
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.core.ui.form.SecuroTextField
 import androidx.compose.foundation.background
@@ -124,7 +125,7 @@ internal fun WorkspacesScreen(
                 uiState.loadError != null -> ErrorState(
                     message = stringResource(uiState.loadError.messageRes),
                     onRetry = onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
 
                 else -> LazyColumn(

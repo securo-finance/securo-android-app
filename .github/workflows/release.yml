@@ -106,14 +106,14 @@ jobs:
           sha256sum "securo-$TAG.apk" > "securo-$TAG.apk.sha256"
           cat "securo-$TAG.apk.sha256"
 
-      # A tag with a hyphen (v1.1-beta1) is published as a pre-release. --generate-notes writes
+      # The beta (v0.x) and a tag with a hyphen (v1.1.0-rc1) are published as pre-releases. --generate-notes writes
       # the notes from the commits and pull requests since the previous release.
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           prerelease=""
-          if [[ "$TAG" == *-* ]]; then prerelease="--prerelease"; fi
+          if [[ "$TAG" == v0.* || "$TAG" == *-* ]]; then prerelease="--prerelease"; fi
           gh release create "$TAG" dist/* \
             --verify-tag \
             --title "Securo $TAG" \

@@ -239,6 +239,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">El servidor envió un archivo más grande de lo que acepta la app.</string>
     <string name="feature_assets_ui_error_rate_limited">El servicio de datos de mercado está ocupado ahora. Espera un minuto e inténtalo de nuevo.</string>
+    <string name="feature_assets_ui_error_unsupported">Tu servidor aún no admite esto. Necesita una versión más reciente de Securo.</string>
     <string name="feature_assets_ui_refresh_all">Actualizar todos los precios</string>
     <string name="feature_assets_ui_prices_refreshed">Precios actualizados: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Precios actualizados: %1$d (%2$d con límite)</string>
@@ -254,7 +255,7 @@
     <string name="feature_assets_ui_performance_search_hint">Compara tu cartera con índices, ETF, fondos, acciones o criptomonedas, como el S&amp;P 500, el Ibovespa o Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">No se encontraron referencias coincidentes.</string>
     <string name="feature_assets_ui_performance_no_data">No hay suficiente historial de la cartera para este período.</string>
-    <string name="feature_assets_ui_performance_load_error">No se pudieron cargar los datos de rendimiento.</string>
+    <string name="feature_assets_ui_performance_unsupported">Tu servidor aún no mide el rendimiento. Necesita Securo 0.23 o posterior.</string>
     <string name="feature_assets_ui_performance_source_error">Error en la fuente de datos. Inténtalo de nuevo.</string>
     <string name="feature_assets_ui_performance_source_no_data">La fuente de datos no devolvió historial para este período.</string>
     <string name="feature_assets_ui_performance_source_no_fx">Todavía no hay un tipo de cambio guardado para convertir este índice a la moneda de tu cartera.</string>

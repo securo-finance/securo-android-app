@@ -1,5 +1,6 @@
 package com.usesecuro.feature.workspaces.ui.settings
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.material3.Text
 import com.usesecuro.core.designsystem.theme.contentWidth
 import com.usesecuro.feature.workspaces.repositoryapi.avatarIcon
@@ -134,7 +135,7 @@ internal fun WorkspaceSettingsScreen(
                 workspace == null && uiState.loadError != null -> ErrorState(
                     message = stringResource(uiState.loadError.messageRes),
                     onRetry = actions.onRetry,
-                    modifier = Modifier.padding(dims.spacing.xl),
+                    modifier = Modifier.padding(dims.spacing.xl).centeredState(),
                 )
                 // Not loaded and no reason yet: nothing to show.
                 workspace == null -> Unit

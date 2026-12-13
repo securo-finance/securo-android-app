@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -106,10 +108,23 @@ fun ErrorState(
 ) {
     val dims = MaterialTheme.dims
     Column(modifier, horizontalAlignment = alignment, verticalArrangement = Arrangement.spacedBy(dims.spacing.s)) {
-        Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            // A message over two lines stays centered under itself, like an empty state's.
+            textAlign = if (alignment == Alignment.CenterHorizontally) TextAlign.Center else TextAlign.Start,
+        )
         TextButton(onClick = onRetry) { Text(stringResource(R.string.core_ui_retry)) }
     }
 }
+
+/**
+ * For an empty or error state that is all a screen (or the space under its controls) shows: it
+ * fills that space and sits in its middle, both ways, on every window size. A list's own message
+ * uses `emptyStateItem` instead; a message among other content stays where it is.
+ */
+fun Modifier.centeredState(): Modifier = fillMaxSize().wrapContentSize(Alignment.Center)
 
 @PreviewLightDark
 @Composable

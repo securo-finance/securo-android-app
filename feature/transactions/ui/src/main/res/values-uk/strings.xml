@@ -46,6 +46,7 @@
     <string name="feature_transactions_ui_error_certificate">Сертифікат сервера не є довіреним.</string>
     <string name="feature_transactions_ui_error_read_only">Ваша роль у цьому робочому просторі не дозволяє змінювати операції.</string>
     <string name="feature_transactions_ui_error_server">Серверу не вдалося завантажити операції.</string>
+    <string name="feature_transactions_ui_error_unsupported">Ваш сервер ще цього не підтримує. Потрібна версія Securo 0.17 або новіша.</string>
     <string name="feature_transactions_ui_new_title">Нова операція</string>
     <string name="feature_transactions_ui_edit_title">Редагувати операцію</string>
     <string name="feature_transactions_ui_duplicate">Дублювати</string>

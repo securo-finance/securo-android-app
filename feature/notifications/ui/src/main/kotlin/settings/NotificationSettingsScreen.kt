@@ -1,5 +1,6 @@
 package com.usesecuro.feature.notifications.ui.settings
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,7 +76,7 @@ internal fun NotificationSettingsScreen(
         snackbarHost = { SecuroSnackbarHost(snackbarHostState) },
     ) { padding ->
         val content = Modifier.padding(padding).fillMaxSize()
-        val message = Modifier.padding(padding).contentWidth().padding(dims.spacing.xl)
+        val message = Modifier.padding(padding).centeredState().contentWidth().padding(dims.spacing.xl)
         when (uiState) {
             NotificationSettingsUiState.Loading -> ShimmerList(content)
             NotificationSettingsUiState.Unsupported ->

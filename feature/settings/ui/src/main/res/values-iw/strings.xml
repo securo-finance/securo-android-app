@@ -65,6 +65,8 @@
 
     <string name="feature_settings_ui_section_about">מידע</string>
     <string name="feature_settings_ui_version">גרסה</string>
+    <string name="feature_settings_ui_supported_server">שרת Securo נתמך</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s עד %2$s</string>
     <string name="feature_settings_ui_licenses">רישיונות קוד פתוח</string>
 
     <string name="feature_settings_ui_privacy_point_server">Securo מתקשר רק עם השרת שחיברתם אליו. המידע הפיננסי שלכם נמצא שם, על חומרה שבשליטתכם.</string>

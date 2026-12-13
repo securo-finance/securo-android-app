@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Cache gewist. Opnieuw synchroniseren.</string>
     <string name="feature_settings_ui_section_about">Over</string>
     <string name="feature_settings_ui_version">Versie</string>
+    <string name="feature_settings_ui_supported_server">Ondersteunde Securo-server</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s tot en met %2$s</string>
     <string name="feature_settings_ui_licenses">Opensourcelicenties</string>
     <string name="feature_settings_ui_privacy_point_server">Securo praat alleen met de server waarmee je het hebt verbonden. Je financiële gegevens staan daar, op hardware die jij beheert.</string>
     <string name="feature_settings_ui_privacy_point_tracking">De app heeft geen analyse-, advertentie- of crashrapportagediensten en geen advertentie-ID. Niets over jou of je gebruik van de app wordt ergens anders heen gestuurd.</string>

@@ -65,6 +65,7 @@
     <string name="feature_budgets_ui_error_certificate">服务器证书不受信任。</string>
     <string name="feature_budgets_ui_error_read_only">你在此工作区中的角色无法修改预算。</string>
     <string name="feature_budgets_ui_error_server">服务器无法加载预算。</string>
+    <string name="feature_budgets_ui_error_unsupported">你的服务器尚不支持此功能，需要 Securo 0.17 或更高版本。</string>
     <string name="feature_budgets_ui_new_title">新建预算</string>
     <string name="feature_budgets_ui_edit_title">编辑预算</string>
     <string name="feature_budgets_ui_cancel">取消</string>

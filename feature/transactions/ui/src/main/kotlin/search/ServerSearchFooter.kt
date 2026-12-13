@@ -47,7 +47,7 @@ internal fun ServerSearchFooter(
         when (server) {
             ServerSearch.Idle -> {
                 Note(stringResource(R.string.feature_transactions_ui_search_server_hint))
-                SearchButton(R.string.feature_transactions_ui_search_server, onSearch)
+                SearchButton(R.string.feature_transactions_ui_search_server, onSearch, Modifier.align(Alignment.CenterHorizontally))
             }
 
             is ServerSearch.Searching -> Row(
@@ -104,7 +104,7 @@ internal fun ServerSearchFooter(
                         },
                     )
                 }
-                SearchButton(R.string.feature_transactions_ui_search_server_retry, onSearch)
+                SearchButton(R.string.feature_transactions_ui_search_server_retry, onSearch, Modifier.align(Alignment.CenterHorizontally))
             }
         }
     }
@@ -120,9 +120,9 @@ private fun Note(text: String) {
 }
 
 @Composable
-private fun SearchButton(label: Int, onClick: () -> Unit) {
+private fun SearchButton(label: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
-    OutlinedButton(onClick = onClick) {
+    OutlinedButton(onClick = onClick, modifier = modifier) {
         Icon(
             Icons.Rounded.TravelExplore,
             contentDescription = null,

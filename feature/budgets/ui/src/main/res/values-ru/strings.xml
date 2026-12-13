@@ -83,6 +83,7 @@
     <string name="feature_budgets_ui_error_certificate">Сертификат сервера не является доверенным.</string>
     <string name="feature_budgets_ui_error_read_only">Ваша роль в этом рабочем пространстве не позволяет изменять бюджеты.</string>
     <string name="feature_budgets_ui_error_server">Сервер не смог загрузить бюджеты.</string>
+    <string name="feature_budgets_ui_error_unsupported">Ваш сервер пока этого не поддерживает. Нужна версия Securo 0.17 или новее.</string>
     <string name="feature_budgets_ui_new_title">Новый бюджет</string>
     <string name="feature_budgets_ui_edit_title">Изменить бюджет</string>
     <string name="feature_budgets_ui_cancel">Отмена</string>

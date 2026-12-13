@@ -1,5 +1,6 @@
 package com.usesecuro.feature.reports.ui.plugin
 
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import com.usesecuro.core.designsystem.theme.wideContentWidth
 import com.usesecuro.core.designsystem.component.SHORT_TILE_RATIO
 import com.usesecuro.core.designsystem.component.ShimmerListOrTiles
@@ -24,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.usesecuro.core.designsystem.component.isExpandedWindow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -52,10 +52,10 @@ internal fun PluginReportsList(
     val dims = MaterialTheme.dims
     when {
         reports == null -> ShimmerListOrTiles(modifier, heightRatio = SHORT_TILE_RATIO, headings = false)
-        // Centered in the page on expanded windows (a tablet in landscape), at its top elsewhere.
+        // Centered in the page, both ways.
         reports.isEmpty() -> Box(
             modifier.fillMaxSize(),
-            contentAlignment = if (isExpandedWindow()) Alignment.Center else Alignment.TopCenter,
+            contentAlignment = Alignment.Center,
         ) {
             EmptyState(stringResource(R.string.feature_reports_ui_plugin_none_installed), Modifier.padding(dims.spacing.xl))
         }
@@ -167,7 +167,7 @@ private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (Pl
                     ShimmerList(Modifier.contentWidth().padding(dims.spacing.l))
                 }
             }
-            report == null -> item(key = "error") {
+            report == null -> emptyStateItem(key = "error") {
                 ErrorState(
                     message = uiState.errorDetail
                         ?: stringResource(uiState.error?.messageRes ?: R.string.feature_reports_ui_retry),
@@ -175,7 +175,7 @@ private fun PluginReportColumn(uiState: PluginReportUiState, onSelectPeriod: (Pl
                     modifier = Modifier.contentWidth().padding(dims.spacing.xl),
                 )
             }
-            report.rows.isEmpty() && report.blocks.isEmpty() -> item(key = "empty") {
+            report.rows.isEmpty() && report.blocks.isEmpty() -> emptyStateItem(key = "empty") {
                 EmptyState(
                     stringResource(R.string.feature_reports_ui_plugin_empty),
                     Modifier.contentWidth().padding(dims.spacing.xl),

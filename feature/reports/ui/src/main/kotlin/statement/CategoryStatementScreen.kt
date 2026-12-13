@@ -1,5 +1,6 @@
 package com.usesecuro.feature.reports.ui.statement
 
+import com.usesecuro.core.ui.state.centeredState
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import androidx.compose.ui.graphics.Color
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -109,6 +110,7 @@ internal fun CategoryStatementScreen(
                         uiState.error?.messageRes ?: R.string.feature_reports_ui_retry
                     ),
                     onRetry = onRetry,
+                    modifier = Modifier.padding(dims.spacing.l).centeredState(),
                 )
             }
         }

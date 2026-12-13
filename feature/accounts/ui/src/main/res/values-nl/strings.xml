@@ -118,6 +118,7 @@
     <string name="feature_accounts_ui_error_not_found">Deze rekening bestaat niet meer op je server.</string>
     <string name="feature_accounts_ui_error_rejected">Je server heeft deze wijziging niet geaccepteerd.</string>
     <string name="feature_accounts_ui_error_server">Je server gaf een fout. Probeer het later opnieuw.</string>
+    <string name="feature_accounts_ui_error_unsupported">Je server ondersteunt dit nog niet. Daarvoor is Securo 0.17 of nieuwer nodig.</string>
     <string name="feature_accounts_ui_import_statement">Afschrift importeren</string>
     <string name="feature_accounts_ui_loan_balance_action">Bijwerken met afschrift van kredietverstrekker</string>
     <string name="feature_accounts_ui_loan_balance_title">Saldo volgens kredietverstrekker</string>

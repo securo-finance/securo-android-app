@@ -133,10 +133,11 @@ that communicates with a Securo server over its public API.
 ## Verify a release
 
 Signed APKs are published on the [Releases](https://github.com/securo-finance/securo-android-app/releases)
-page, each with a `.sha256` checksum file. Check the download first:
+page, each with a `.sha256` checksum file. Versions `0.x` are the beta, published as pre-releases;
+`1.0.0` will be the first release out of beta. Check the download first:
 
 ```bash
-sha256sum -c securo-v1.0.apk.sha256
+sha256sum -c securo-v0.1.0.apk.sha256
 ```
 
 Release builds are signed with a key whose certificate SHA-256 fingerprint is:
@@ -148,7 +149,7 @@ Release builds are signed with a key whose certificate SHA-256 fingerprint is:
 Check an APK with:
 
 ```bash
-apksigner verify --print-certs securo-v1.0.apk | grep -i sha-256
+apksigner verify --print-certs securo-v0.1.0.apk | grep -i sha-256
 ```
 
 ## Security

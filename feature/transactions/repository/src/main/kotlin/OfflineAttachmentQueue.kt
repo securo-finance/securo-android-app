@@ -178,7 +178,7 @@ internal class OfflineAttachmentQueue @Inject constructor(
                 refuse(folder, queued, AttachmentRefusal.REFUSED, failure.message)
                 Sent.DROPPED
             }
-            TransactionsError.OFFLINE, TransactionsError.UNTRUSTED_CERTIFICATE, TransactionsError.SERVER_ERROR -> Sent.LATER
+            TransactionsError.OFFLINE, TransactionsError.UNTRUSTED_CERTIFICATE, TransactionsError.SERVER_ERROR, TransactionsError.UNSUPPORTED -> Sent.LATER
         }
     }
 

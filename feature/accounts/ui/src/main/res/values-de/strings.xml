@@ -118,6 +118,7 @@
     <string name="feature_accounts_ui_error_not_found">Dieses Konto gibt es auf deinem Server nicht mehr.</string>
     <string name="feature_accounts_ui_error_rejected">Dein Server hat diese Änderung nicht akzeptiert.</string>
     <string name="feature_accounts_ui_error_server">Dein Server hat einen Fehler gemeldet. Versuche es später erneut.</string>
+    <string name="feature_accounts_ui_error_unsupported">Dein Server kann das noch nicht. Dafür ist Securo 0.17 oder neuer nötig.</string>
     <string name="feature_accounts_ui_import_statement">Kontoauszug importieren</string>
     <string name="feature_accounts_ui_loan_balance_action">Mit Kontoauszug des Kreditgebers abgleichen</string>
     <string name="feature_accounts_ui_loan_balance_title">Saldo laut Kreditgeber</string>

@@ -306,4 +306,5 @@ internal val BudgetsError.messageRes: Int
         BudgetsError.UNTRUSTED_CERTIFICATE -> R.string.feature_budgets_ui_error_certificate
         BudgetsError.READ_ONLY -> R.string.feature_budgets_ui_error_read_only
         BudgetsError.NOT_FOUND, BudgetsError.REJECTED, BudgetsError.SERVER_ERROR -> R.string.feature_budgets_ui_error_server
+        BudgetsError.UNSUPPORTED -> R.string.feature_budgets_ui_error_unsupported
     }

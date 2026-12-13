@@ -45,6 +45,7 @@
     <string name="feature_transactions_ui_error_certificate">Il certificato del server non è attendibile.</string>
     <string name="feature_transactions_ui_error_read_only">Il tuo ruolo in questo spazio di lavoro non può modificare le transazioni.</string>
     <string name="feature_transactions_ui_error_server">Il server non è riuscito a caricare le transazioni.</string>
+    <string name="feature_transactions_ui_error_unsupported">Il tuo server non lo supporta ancora. Serve Securo 0.17 o successivo.</string>
     <string name="feature_transactions_ui_new_title">Nuova transazione</string>
     <string name="feature_transactions_ui_edit_title">Modifica transazione</string>
     <string name="feature_transactions_ui_duplicate">Duplica</string>

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.budgets.ui.outlook
 
+import com.usesecuro.core.ui.state.centeredState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.ColumnScope
@@ -201,7 +202,7 @@ internal fun BudgetOutlookScreen(
                     uiState.error?.messageRes ?: R.string.feature_budgets_ui_error_server
                 ),
                 onRetry = onRetry,
-                modifier = Modifier.padding(padding)
+                modifier = Modifier.padding(padding).padding(dims.spacing.l).centeredState()
             )
         }
     }

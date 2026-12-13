@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.ui.recurring
 
+import com.usesecuro.core.ui.state.centeredState
 import com.usesecuro.core.ui.form.rememberDiscardChangesState
 import com.usesecuro.core.ui.form.DiscardChangesGuard
 import com.usesecuro.core.designsystem.theme.contentWidth
@@ -99,7 +100,7 @@ internal fun TermEditorScreen(
                 uiState.loadError != null -> ErrorState(
                     message = invoicesErrorText(uiState.loadError),
                     onRetry = onBack,
-                    modifier = Modifier.padding(dims.spacing.l)
+                    modifier = Modifier.padding(dims.spacing.l).centeredState()
                 )
 
                 uiState.isLoading || schedule == null -> ShimmerForm()

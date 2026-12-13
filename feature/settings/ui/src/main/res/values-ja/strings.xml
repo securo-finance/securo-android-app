@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">キャッシュデータを消去しました。再同期しています。</string>
     <string name="feature_settings_ui_section_about">このアプリについて</string>
     <string name="feature_settings_ui_version">バージョン</string>
+    <string name="feature_settings_ui_supported_server">対応する Securo サーバー</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s〜%2$s</string>
     <string name="feature_settings_ui_licenses">オープンソース ライセンス</string>
     <string name="feature_settings_ui_privacy_point_server">Securo は接続したサーバーとのみ通信します。あなたの金融データは、あなたが管理するハードウェア上のそのサーバーにあります。</string>
     <string name="feature_settings_ui_privacy_point_tracking">このアプリには分析、広告、クラッシュレポートのサービスも広告 ID もありません。あなたやアプリの使い方についての情報が他の場所に送られることはありません。</string>

@@ -1,5 +1,6 @@
 package com.usesecuro.feature.reports.ui.plugin
 
+import com.usesecuro.core.designsystem.component.emptyStateItem
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -142,7 +143,7 @@ internal fun PluginReportGrid(
             }
         }
         if (report.rows.isEmpty() && report.blocks.isEmpty()) {
-            item(key = "empty") {
+            emptyStateItem(key = "empty") {
                 EmptyState(stringResource(R.string.feature_reports_ui_plugin_empty), Modifier.fillMaxWidth().padding(dims.spacing.xl))
             }
             return@LazyColumn

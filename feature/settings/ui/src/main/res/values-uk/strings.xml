@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Кешовані дані очищено. Синхронізація знову.</string>
     <string name="feature_settings_ui_section_about">Про застосунок</string>
     <string name="feature_settings_ui_version">Версія</string>
+    <string name="feature_settings_ui_supported_server">Підтримуваний сервер Securo</string>
+    <string name="feature_settings_ui_supported_server_range">від %1$s до %2$s</string>
     <string name="feature_settings_ui_licenses">Ліцензії відкритого коду</string>
     <string name="feature_settings_ui_privacy_point_server">Securo спілкується лише із сервером, до якого ви його підключили. Ваші фінансові дані зберігаються там, на обладнанні, яке ви контролюєте.</string>
     <string name="feature_settings_ui_privacy_point_tracking">У застосунку немає аналітики, реклами чи сервісів звітів про збої, а також рекламного ідентифікатора. Нічого про вас чи про те, як ви користуєтеся застосунком, нікуди більше не надсилається.</string>

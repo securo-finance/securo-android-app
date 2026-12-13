@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">कैश डेटा साफ़ हो गया। फिर से सिंक हो रहा है।</string>
     <string name="feature_settings_ui_section_about">जानकारी</string>
     <string name="feature_settings_ui_version">वर्शन</string>
+    <string name="feature_settings_ui_supported_server">समर्थित Securo सर्वर</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s से %2$s तक</string>
     <string name="feature_settings_ui_licenses">ओपन-सोर्स लाइसेंस</string>
     <string name="feature_settings_ui_privacy_point_server">Securo सिर्फ़ उसी सर्वर से बात करता है जिससे आपने इसे कनेक्ट किया है। आपका वित्तीय डेटा वहीं, आपके नियंत्रण वाले हार्डवेयर पर रहता है।</string>
     <string name="feature_settings_ui_privacy_point_tracking">ऐप में कोई एनालिटिक्स, विज्ञापन या क्रैश-रिपोर्टिंग सेवा नहीं है, और कोई विज्ञापन ID नहीं है। आपके बारे में या आप ऐप कैसे इस्तेमाल करते हैं, इसकी कोई जानकारी कहीं और नहीं भेजी जाती।</string>

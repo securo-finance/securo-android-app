@@ -247,6 +247,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">Сервер надіслав файл, більший за допустимий у застосунку.</string>
     <string name="feature_assets_ui_error_rate_limited">Сервіс ринкових даних зараз перевантажений. Зачекайте хвилину й спробуйте знову.</string>
+    <string name="feature_assets_ui_error_unsupported">Ваш сервер ще цього не підтримує. Потрібна новіша версія Securo.</string>
     <string name="feature_assets_ui_refresh_all">Оновити всі ціни</string>
     <string name="feature_assets_ui_prices_refreshed">Оновлено цін: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Оновлено цін: %1$d (%2$d обмежено)</string>
@@ -262,7 +263,7 @@
     <string name="feature_assets_ui_performance_search_hint">Порівняйте свій портфель з індексами, ETF, фондами, акціями або криптовалютами, як-от S&amp;P 500, Ibovespa або Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">Відповідних бенчмарків не знайдено.</string>
     <string name="feature_assets_ui_performance_no_data">Для цього періоду недостатньо історії портфеля.</string>
-    <string name="feature_assets_ui_performance_load_error">Не вдалося завантажити дані про дохідність.</string>
+    <string name="feature_assets_ui_performance_unsupported">Ваш сервер ще не рахує дохідність. Потрібна версія Securo 0.23 або новіша.</string>
     <string name="feature_assets_ui_performance_source_error">Помилка в джерелі даних. Спробуйте ще раз.</string>
     <string name="feature_assets_ui_performance_source_no_data">Джерело даних не повернуло історію за цей період.</string>
     <string name="feature_assets_ui_performance_source_no_fx">Ще немає збереженого курсу, щоб перерахувати цей індекс у валюту вашого портфеля.</string>

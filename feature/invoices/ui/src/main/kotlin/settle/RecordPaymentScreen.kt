@@ -1,5 +1,6 @@
 package com.usesecuro.feature.invoices.ui.settle
 
+import com.usesecuro.core.ui.state.centeredState
 import com.usesecuro.core.designsystem.component.SecuroCard
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -122,7 +123,7 @@ internal fun RecordPaymentScreen(
                 uiState.loadError != null -> ErrorState(
                     message = invoicesErrorText(uiState.loadError),
                     onRetry = onRetry,
-                    modifier = Modifier.padding(dims.spacing.l)
+                    modifier = Modifier.padding(dims.spacing.l).centeredState()
                 )
 
                 uiState.isLoading || invoice == null -> ShimmerForm()

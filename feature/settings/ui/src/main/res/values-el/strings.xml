@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Τα αποθηκευμένα δεδομένα διαγράφηκαν. Νέος συγχρονισμός.</string>
     <string name="feature_settings_ui_section_about">Πληροφορίες</string>
     <string name="feature_settings_ui_version">Έκδοση</string>
+    <string name="feature_settings_ui_supported_server">Υποστηριζόμενος διακομιστής Securo</string>
+    <string name="feature_settings_ui_supported_server_range">%1$s έως %2$s</string>
     <string name="feature_settings_ui_licenses">Άδειες ανοιχτού κώδικα</string>
     <string name="feature_settings_ui_privacy_point_server">Το Securo επικοινωνεί μόνο με τον διακομιστή στον οποίο το συνδέσατε. Τα οικονομικά σας δεδομένα βρίσκονται εκεί, σε υλικό που ελέγχετε εσείς.</string>
     <string name="feature_settings_ui_privacy_point_tracking">Η εφαρμογή δεν έχει υπηρεσίες ανάλυσης, διαφημίσεων ή αναφοράς σφαλμάτων, ούτε αναγνωριστικό διαφήμισης. Τίποτα για εσάς ή για τον τρόπο που χρησιμοποιείτε την εφαρμογή δεν αποστέλλεται πουθενά αλλού.</string>

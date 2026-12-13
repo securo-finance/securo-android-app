@@ -124,6 +124,7 @@
     <string name="feature_accounts_ui_error_not_found">החשבון הזה כבר לא קיים בשרת.</string>
     <string name="feature_accounts_ui_error_rejected">השרת לא קיבל את השינוי הזה.</string>
     <string name="feature_accounts_ui_error_server">השרת החזיר שגיאה. נסו שוב מאוחר יותר.</string>
+    <string name="feature_accounts_ui_error_unsupported">השרת שלך עדיין לא תומך בזה. נדרש Securo 0.17 ומעלה.</string>
     <string name="feature_accounts_ui_import_statement">ייבוא דף חשבון</string>
     <string name="feature_accounts_ui_loan_balance_action">עדכון לפי דוח המלווה</string>
     <string name="feature_accounts_ui_loan_balance_title">היתרה אצל המלווה</string>

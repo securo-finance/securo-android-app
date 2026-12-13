@@ -118,6 +118,7 @@
     <string name="feature_accounts_ui_error_not_found">Ez a számla már nem létezik a szerveren.</string>
     <string name="feature_accounts_ui_error_rejected">A szerver nem fogadta el ezt a módosítást.</string>
     <string name="feature_accounts_ui_error_server">A szerver hibát adott vissza. Próbáld újra később.</string>
+    <string name="feature_accounts_ui_error_unsupported">A szervered ezt még nem támogatja. Ehhez Securo 0.17 vagy újabb kell.</string>
     <string name="feature_accounts_ui_import_statement">Kivonat importálása</string>
     <string name="feature_accounts_ui_loan_balance_action">Frissítés a hitelező kivonata alapján</string>
     <string name="feature_accounts_ui_loan_balance_title">Hitelező szerinti egyenleg</string>

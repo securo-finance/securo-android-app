@@ -175,7 +175,7 @@ internal fun ConnectionsScreen(
                 ) {
                     val connections = uiState.connections
                     when {
-                        connections == null && uiState.error != null -> item(key = ConnectionsScreenItem.ERROR.key) {
+                        connections == null && uiState.error != null -> emptyStateItem(key = ConnectionsScreenItem.ERROR.key) {
                             ErrorState(
                                 message = connectionsErrorText(uiState.error, null),
                                 onRetry = onRetry,

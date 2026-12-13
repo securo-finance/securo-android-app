@@ -123,6 +123,9 @@ enum class AccountsError {
     /** The server refused the change (e.g. already closed, bank-connected). */
     REJECTED,
     SERVER_ERROR,
+
+    /** The server is an older Securo without this (adjusting a loan's balance: Securo 0.17). */
+    UNSUPPORTED,
 }
 
 sealed interface AccountsResult<out T> {

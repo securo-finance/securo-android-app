@@ -193,6 +193,8 @@ internal fun AssetsScreen(
     val tab = AssetsTab.entries[pagerState.currentPage]
     var collapsed by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var walletActions by rememberSaveable { mutableStateOf<String?>(null) }
+    // A failed move closes the wallet's menu, so its message shows instead of hiding behind it.
+    LaunchedEffect(uiState.error) { if (uiState.error != null) walletActions = null }
     var soldOpen by rememberSaveable { mutableStateOf(false) }
     // A long press on a holding opens its menu; viewers can't change holdings.
     var holdingActions by rememberSaveable { mutableStateOf<String?>(null) }
@@ -426,8 +428,10 @@ internal fun AssetsScreen(
                 deletingWallet = actionsFor.id
             },
             onDismiss = { walletActions = null },
-            onMoveUp = { onMoveWallet(actionsFor.id, true) }.takeIf { wallets.firstOrNull()?.group?.id != actionsFor.id },
-            onMoveDown = { onMoveWallet(actionsFor.id, false) }.takeIf { wallets.lastOrNull()?.group?.id != actionsFor.id },
+            onMoveUp = { onMoveWallet(actionsFor.id, true) }
+                .takeIf { !uiState.walletOrderUnsupported && wallets.firstOrNull()?.group?.id != actionsFor.id },
+            onMoveDown = { onMoveWallet(actionsFor.id, false) }
+                .takeIf { !uiState.walletOrderUnsupported && wallets.lastOrNull()?.group?.id != actionsFor.id },
         )
     }
     editingWallet?.let { edit ->

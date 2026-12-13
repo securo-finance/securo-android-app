@@ -774,6 +774,7 @@ internal val TransactionsError.messageRes: Int
         TransactionsError.UNTRUSTED_CERTIFICATE -> R.string.feature_transactions_ui_error_certificate
         TransactionsError.READ_ONLY -> R.string.feature_transactions_ui_error_read_only
         TransactionsError.NOT_FOUND, TransactionsError.REJECTED, TransactionsError.SERVER_ERROR -> R.string.feature_transactions_ui_error_server
+        TransactionsError.UNSUPPORTED -> R.string.feature_transactions_ui_error_unsupported
         TransactionsError.TOO_LARGE -> R.string.feature_transactions_ui_error_too_large
     }
 

@@ -83,6 +83,7 @@
     <string name="feature_budgets_ui_error_certificate">Certifikát serveru není důvěryhodný.</string>
     <string name="feature_budgets_ui_error_read_only">Vaše role v tomto pracovním prostoru nemůže měnit rozpočty.</string>
     <string name="feature_budgets_ui_error_server">Server nemohl načíst rozpočty.</string>
+    <string name="feature_budgets_ui_error_unsupported">Váš server to zatím neumí. Vyžaduje Securo 0.17 nebo novější.</string>
     <string name="feature_budgets_ui_new_title">Nový rozpočet</string>
     <string name="feature_budgets_ui_edit_title">Upravit rozpočet</string>
     <string name="feature_budgets_ui_cancel">Zrušit</string>

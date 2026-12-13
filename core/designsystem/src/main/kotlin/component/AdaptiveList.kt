@@ -170,29 +170,21 @@ const val SHORT_TILE_RATIO = 0.8f
 const val COMPACT_TILE_RATIO = 0.6f
 
 /**
- * A list's empty or no-match message: on expanded windows (a tablet in landscape) centered in the
- * page, both ways, instead of at the list's top; elsewhere where the list puts it.
+ * A list's empty, no-match or error message, when it is all the list shows: centered in the page,
+ * both ways, on every window size.
  */
 fun LazyListScope.emptyStateItem(key: Any, content: @Composable () -> Unit) {
     item(key = key) {
-        if (isExpandedWindow()) {
-            Box(Modifier.fillParentMaxSize(), contentAlignment = Alignment.Center) { content() }
-        } else {
-            content()
-        }
+        Box(Modifier.fillParentMaxSize(), contentAlignment = Alignment.Center) { content() }
     }
 }
 
 /**
- * A grid's empty or no-match message across every column: on expanded windows centered in the page
- * ([pageHeight], the grid's own height), elsewhere at the top like a list's.
+ * A grid's empty, no-match or error message across every column: centered in the page
+ * ([pageHeight], the grid's own height), both ways, like a list's.
  */
 fun LazyGridScope.emptyStateItem(key: Any, pageHeight: Dp, content: @Composable () -> Unit) {
     item(key = key, span = FullLineSpan) {
-        val expanded = isExpandedWindow()
-        Box(
-            if (expanded) Modifier.fillMaxWidth().heightIn(min = pageHeight) else Modifier.fillMaxWidth(),
-            contentAlignment = if (expanded) Alignment.Center else Alignment.TopCenter,
-        ) { content() }
+        Box(Modifier.fillMaxWidth().heightIn(min = pageHeight), contentAlignment = Alignment.Center) { content() }
     }
 }

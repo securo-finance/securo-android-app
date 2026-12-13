@@ -43,6 +43,7 @@
     <string name="feature_transactions_ui_error_certificate">サーバーの証明書が信頼されていません。</string>
     <string name="feature_transactions_ui_error_read_only">このワークスペースでのあなたの役割では取引を変更できません。</string>
     <string name="feature_transactions_ui_error_server">サーバーが取引を読み込めませんでした。</string>
+    <string name="feature_transactions_ui_error_unsupported">このサーバーはまだこの機能に対応していません。Securo 0.17 以降が必要です。</string>
     <string name="feature_transactions_ui_new_title">新しい取引</string>
     <string name="feature_transactions_ui_edit_title">取引を編集</string>
     <string name="feature_transactions_ui_duplicate">複製</string>

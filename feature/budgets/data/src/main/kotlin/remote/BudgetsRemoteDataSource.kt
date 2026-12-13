@@ -2,6 +2,8 @@ package com.usesecuro.feature.budgets.data.remote
 
 import com.usesecuro.core.model.Money
 import com.usesecuro.core.network.HttpStatus
+import com.usesecuro.core.network.MissingRouteException
+import com.usesecuro.core.network.newerRoute
 import com.usesecuro.core.network.ISO_MONTH_LENGTH
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
 import com.usesecuro.core.network.sanitizedServerText
@@ -61,16 +63,16 @@ class BudgetsRemoteDataSource @Inject constructor(
         call { api -> api.comparison(month) }
 
     suspend fun suggestions(month: String, months: Int): BudgetsResult<List<BudgetSuggestionDto>> =
-        call { api -> api.suggestions(month, months).suggestions }
+        call { api -> newerRoute { api.suggestions(month, months).suggestions } }
 
     suspend fun copyMonth(body: CopyMonthDto): BudgetsResult<Int> =
-        call { api -> api.copyMonth(body).size }
+        call { api -> newerRoute { api.copyMonth(body).size } }
 
     suspend fun rollover(month: String): BudgetsResult<RolloverSummaryDto> =
-        call { api -> api.rollover(month) }
+        call { api -> newerRoute { api.rollover(month) } }
 
     suspend fun forecast(month: String, months: Int): BudgetsResult<ForecastDto> =
-        call { api -> api.forecast(month, months) }
+        call { api -> newerRoute { api.forecast(month, months) } }
 
     private suspend fun <T> call(block: suspend (BudgetsApi) -> T): BudgetsResult<T> =
         withContext(ioDispatcher) {
@@ -82,6 +84,8 @@ class BudgetsRemoteDataSource @Inject constructor(
                 BudgetsResult.Success(block(api))
             } catch (exception: HttpException) {
                 exception.toFailure()
+            } catch (_: MissingRouteException) {
+                BudgetsResult.Failure(BudgetsError.UNSUPPORTED)
             } catch (_: SerializationException) {
                 BudgetsResult.Failure(BudgetsError.SERVER_ERROR)
             } catch (exception: IOException) {

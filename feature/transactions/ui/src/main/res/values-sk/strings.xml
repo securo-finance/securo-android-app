@@ -46,6 +46,7 @@
     <string name="feature_transactions_ui_error_certificate">Certifikát servera nie je dôveryhodný.</string>
     <string name="feature_transactions_ui_error_read_only">Vaša rola v tomto pracovnom priestore nemôže meniť transakcie.</string>
     <string name="feature_transactions_ui_error_server">Server nemohol načítať transakcie.</string>
+    <string name="feature_transactions_ui_error_unsupported">Váš server to zatiaľ nepodporuje. Vyžaduje Securo 0.17 alebo novšie.</string>
     <string name="feature_transactions_ui_new_title">Nová transakcia</string>
     <string name="feature_transactions_ui_edit_title">Upraviť transakciu</string>
     <string name="feature_transactions_ui_duplicate">Duplikovať</string>

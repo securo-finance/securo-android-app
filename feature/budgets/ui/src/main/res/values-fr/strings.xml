@@ -77,6 +77,7 @@
     <string name="feature_budgets_ui_error_certificate">Le certificat du serveur n\'est pas approuvé.</string>
     <string name="feature_budgets_ui_error_read_only">Votre rôle dans cet espace de travail ne permet pas de modifier les budgets.</string>
     <string name="feature_budgets_ui_error_server">Le serveur n\'a pas pu charger les budgets.</string>
+    <string name="feature_budgets_ui_error_unsupported">Votre serveur ne prend pas encore cela en charge. Il faut Securo 0.17 ou plus récent.</string>
     <string name="feature_budgets_ui_new_title">Nouveau budget</string>
     <string name="feature_budgets_ui_edit_title">Modifier le budget</string>
     <string name="feature_budgets_ui_cancel">Annuler</string>

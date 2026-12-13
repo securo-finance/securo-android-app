@@ -408,6 +408,9 @@ enum class TransactionsError {
 
     /** The server's answer (a download) was larger than the app accepts, or an upload larger than the server takes. */
     TOO_LARGE,
+
+    /** The server is an older Securo without this (a loan payment's split: Securo 0.17). */
+    UNSUPPORTED,
 }
 
 sealed interface TransactionsResult<out T> {

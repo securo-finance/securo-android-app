@@ -7,6 +7,8 @@ import com.usesecuro.feature.accounts.repositoryapi.LoanBalanceInput
 import com.usesecuro.feature.accounts.repositoryapi.LoanBalanceAdjustment
 import com.usesecuro.feature.accounts.repositoryapi.LoanSchedule
 import com.usesecuro.core.network.READ_ONLY_ROLE_DETAIL
+import com.usesecuro.core.network.MissingRouteException
+import com.usesecuro.core.network.newerRoute
 import com.usesecuro.core.network.sanitizedServerText
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers.IO
@@ -75,7 +77,7 @@ class AccountsRemoteDataSource @Inject constructor(
         call { api -> api.bills(id).map { it.toModel() } }
 
     suspend fun loanSchedule(id: String): AccountsResult<LoanSchedule> =
-        call { api -> api.loanSchedule(id).toModel() }
+        call { api -> newerRoute { api.loanSchedule(id).toModel() } }
 
     /** Amounts are in the loan's [currency]. */
     suspend fun adjustLoanBalance(
@@ -89,7 +91,7 @@ class AccountsRemoteDataSource @Inject constructor(
             description = input.description,
             categoryId = input.categoryId,
         )
-        val answer = api.adjustLoanBalance(id, body)
+        val answer = newerRoute { api.adjustLoanBalance(id, body) }
         val code = CurrencyCode(currency)
         LoanBalanceAdjustment(
             adjustment = Money(answer.adjustment.setScale(Money.SCALE, RoundingMode.HALF_EVEN), code),
@@ -112,6 +114,8 @@ class AccountsRemoteDataSource @Inject constructor(
                 AccountsResult.Success(block(api))
             } catch (exception: HttpException) {
                 exception.toFailure()
+            } catch (_: MissingRouteException) {
+                AccountsResult.Failure(AccountsError.UNSUPPORTED)
             } catch (_: SerializationException) {
                 AccountsResult.Failure(AccountsError.SERVER_ERROR)
             } catch (exception: IOException) {

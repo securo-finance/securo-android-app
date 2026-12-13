@@ -118,6 +118,7 @@
     <string name="feature_accounts_ui_error_not_found">यह खाता अब आपके सर्वर पर मौजूद नहीं है।</string>
     <string name="feature_accounts_ui_error_rejected">आपके सर्वर ने यह बदलाव स्वीकार नहीं किया।</string>
     <string name="feature_accounts_ui_error_server">आपके सर्वर ने एक त्रुटि लौटाई। बाद में फिर से कोशिश करें।</string>
+    <string name="feature_accounts_ui_error_unsupported">आपका सर्वर अभी इसे सपोर्ट नहीं करता। इसके लिए Securo 0.17 या नया चाहिए।</string>
     <string name="feature_accounts_ui_import_statement">स्टेटमेंट इम्पोर्ट करें</string>
     <string name="feature_accounts_ui_loan_balance_action">ऋणदाता के विवरण से अपडेट करें</string>
     <string name="feature_accounts_ui_loan_balance_title">ऋणदाता के अनुसार शेष</string>

@@ -33,6 +33,7 @@ internal fun AccountsError.errorMessageRes(): Int = when (this) {
     AccountsError.NOT_FOUND -> R.string.feature_accounts_ui_error_not_found
     AccountsError.REJECTED -> R.string.feature_accounts_ui_error_rejected
     AccountsError.SERVER_ERROR -> R.string.feature_accounts_ui_error_server
+    AccountsError.UNSUPPORTED -> R.string.feature_accounts_ui_error_unsupported
 }
 
 /** Sample data for `@Preview`s only. */

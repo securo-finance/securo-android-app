@@ -137,7 +137,7 @@ internal fun AssetImportHistoryScreen(
                 ) {
                     val logs = uiState.logs
                     when {
-                        logs == null && uiState.error != null -> item(key = AssetImportHistoryScreenItem.ERROR.key) {
+                        logs == null && uiState.error != null -> emptyStateItem(key = AssetImportHistoryScreenItem.ERROR.key) {
                             ErrorState(
                                 message = stringResource(uiState.error.messageRes),
                                 onRetry = onRetry,

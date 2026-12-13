@@ -59,6 +59,8 @@
     <string name="feature_settings_ui_clear_cache_done">Кэш очищен. Идёт повторная синхронизация.</string>
     <string name="feature_settings_ui_section_about">О приложении</string>
     <string name="feature_settings_ui_version">Версия</string>
+    <string name="feature_settings_ui_supported_server">Поддерживаемый сервер Securo</string>
+    <string name="feature_settings_ui_supported_server_range">от %1$s до %2$s</string>
     <string name="feature_settings_ui_licenses">Лицензии открытого ПО</string>
     <string name="feature_settings_ui_privacy_point_server">Securo обменивается данными только с сервером, к которому вы его подключили. Ваши финансовые данные хранятся там, на оборудовании под вашим контролем.</string>
     <string name="feature_settings_ui_privacy_point_tracking">В приложении нет аналитики, рекламы, сервисов отчётов о сбоях и рекламного идентификатора. Никакие сведения о вас или о том, как вы пользуетесь приложением, никуда больше не отправляются.</string>

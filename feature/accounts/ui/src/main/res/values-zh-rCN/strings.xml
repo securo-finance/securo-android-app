@@ -116,6 +116,7 @@
     <string name="feature_accounts_ui_error_not_found">此账户在你的服务器上已不存在。</string>
     <string name="feature_accounts_ui_error_rejected">你的服务器未接受此更改。</string>
     <string name="feature_accounts_ui_error_server">你的服务器返回了错误，请稍后重试。</string>
+    <string name="feature_accounts_ui_error_unsupported">你的服务器尚不支持此功能，需要 Securo 0.17 或更高版本。</string>
     <string name="feature_accounts_ui_import_statement">导入对账单</string>
     <string name="feature_accounts_ui_loan_balance_action">根据贷款机构对账单更新</string>
     <string name="feature_accounts_ui_loan_balance_title">贷款机构余额</string>

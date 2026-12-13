@@ -231,6 +231,7 @@
     <string name="feature_assets_ui_gain_in_parentheses">(%1$s)</string>
     <string name="feature_assets_ui_error_too_large">De server stuurde een bestand dat groter is dan de app accepteert.</string>
     <string name="feature_assets_ui_error_rate_limited">De marktgegevensdienst is nu druk. Wacht een minuut en probeer het opnieuw.</string>
+    <string name="feature_assets_ui_error_unsupported">Je server ondersteunt dit nog niet. Daarvoor is een nieuwere versie van Securo nodig.</string>
     <string name="feature_assets_ui_refresh_all">Alle prijzen vernieuwen</string>
     <string name="feature_assets_ui_prices_refreshed">Bijgewerkte prijzen: %1$d</string>
     <string name="feature_assets_ui_prices_refreshed_limited">Bijgewerkte prijzen: %1$d (%2$d beperkt)</string>
@@ -246,7 +247,7 @@
     <string name="feature_assets_ui_performance_search_hint">Vergelijk uw portefeuille met indices, ETF’s, fondsen, aandelen of crypto, zoals de S&amp;P 500, de Ibovespa of Bitcoin.</string>
     <string name="feature_assets_ui_performance_no_results">Geen overeenkomende benchmarks gevonden.</string>
     <string name="feature_assets_ui_performance_no_data">Er is onvoldoende portefeuillehistorie voor deze periode.</string>
-    <string name="feature_assets_ui_performance_load_error">Rendementsgegevens konden niet worden geladen.</string>
+    <string name="feature_assets_ui_performance_unsupported">Je server meet het rendement nog niet. Daarvoor is Securo 0.23 of nieuwer nodig.</string>
     <string name="feature_assets_ui_performance_source_error">Fout bij de gegevensbron. Probeer het opnieuw.</string>
     <string name="feature_assets_ui_performance_source_no_data">De gegevensbron heeft geen historische gegevens voor deze periode teruggegeven.</string>
     <string name="feature_assets_ui_performance_source_no_fx">Er is nog geen wisselkoers opgeslagen om deze index om te rekenen naar de valuta van je portefeuille.</string>
