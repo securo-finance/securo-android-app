@@ -18,7 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
@@ -64,6 +67,11 @@ private const val LOGO_INSET_RATIO = 0.14f
  * provider gave, on a white disc so a dark or transparent logo reads in both themes. Without a
  * logo, while it loads or when it fails, the kind's icon on a tile of its color: the name is
  * already beside it, so the mark says what kind of account it is.
+ *
+ * [imageLoader] replaces Coil's shared loader for a logo that needs another way to reach it: a
+ * Securo plugin's logo is served by the user's own server, which only the app's TLS setup can
+ * reach (see the Accounts feature's `PluginLogos`). It's a parameter, not something set for the
+ * whole app, because only the screens that show such a logo need it.
  */
 @Composable
 fun AccountAvatar(
@@ -71,15 +79,17 @@ fun AccountAvatar(
     logoUrl: String?,
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium,
+    imageLoader: ImageLoader? = null,
 ) {
-    var failed by rememberSaveable(logoUrl) { mutableStateOf(false) }
+    val imageUrl = logoUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
+    var failed by rememberSaveable(imageUrl) { mutableStateOf(false) }
     // Only https: the address comes from the server, and the image loader would also open
     // file://, content:// or android.resource:// addresses on the phone.
-    if (logoUrl.isNullOrBlank() || !logoUrl.startsWith("https://", ignoreCase = true) || failed) {
+    if (imageUrl == null || failed) {
         AccountKindTile(kind, size, modifier)
         return
     }
-    var loaded by remember(logoUrl) { mutableStateOf(false) }
+    var loaded by remember(imageUrl) { mutableStateOf(false) }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         // The kind's tile stays until the logo arrives, so a slow network never shows an empty disc.
         if (!loaded) AccountKindTile(kind, size)
@@ -100,7 +110,8 @@ fun AccountAvatar(
             contentAlignment = Alignment.Center,
         ) {
             AsyncImage(
-                model = logoUrl,
+                model = imageUrl,
+                imageLoader = imageLoader ?: SingletonImageLoader.get(LocalContext.current),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 onSuccess = { loaded = true },

@@ -1,5 +1,10 @@
 package com.usesecuro.feature.accounts.ui.component
 
+import dagger.hilt.android.EntryPointAccessors
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.ReadOnlyComposable
 import com.usesecuro.core.designsystem.theme.dims
@@ -44,6 +49,11 @@ internal val AccountType.labelRes: Int
 /**
  * The account's bank logo, or its type's icon on a tile of its color (the shared [SharedAccountAvatar]).
  * The size of every list's avatar (categories, transactions) unless [size] says otherwise.
+ *
+ * A logo from a Securo plugin is only a path on the server: it's completed with the server's
+ * address and loaded through [PluginLogos], which can reach the server. Any other logo is a full
+ * https address and loads as before. The singleton is looked up only for a plugin logo, so previews
+ * and screenshot tests (no Hilt there) never need it.
  */
 @Composable
 internal fun AccountAvatar(
@@ -51,7 +61,24 @@ internal fun AccountAvatar(
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium
 ) {
-    SharedAccountAvatar(account.type.kind, account.institutionLogoUrl, modifier, size)
+    val logoUrl = account.institutionLogoUrl
+    if (logoUrl != null && isPluginLogo(logoUrl)) {
+        PluginLogoAvatar(account.type.kind, logoUrl, size, modifier)
+    } else {
+        SharedAccountAvatar(account.type.kind, logoUrl, modifier, size)
+    }
+}
+
+@Composable
+private fun PluginLogoAvatar(kind: AccountKind, logoPath: String, size: Dp, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val logos = remember(context) {
+        EntryPointAccessors.fromApplication(context.applicationContext, PluginLogosEntryPoint::class.java).pluginLogos()
+    }
+    val server by logos.server.collectAsStateWithLifecycle(initialValue = null)
+    // Until the server's address is read, the kind's tile shows, as while any logo loads.
+    val logoUrl = remember(logoPath, server) { server?.let { resolvePluginLogo(logoPath, it.baseUrl) } }
+    SharedAccountAvatar(kind, logoUrl, modifier, size, imageLoader = logoUrl?.let { logos.imageLoader })
 }
 
 /**

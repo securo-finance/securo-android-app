@@ -26,6 +26,9 @@ dependencies {
     implementation(projects.feature.connections.navigation)
     implementation(projects.feature.connections.repositoryApi)
     // A bank-connected account shows its bank's logo, like the web. Bank providers send SVG.
+    // Plugin logos come from the user's server: its address and the app's TLS client (PluginLogos).
+    implementation(projects.core.datastore)
+    implementation(projects.core.network)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.coil.svg)
