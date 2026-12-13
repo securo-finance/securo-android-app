@@ -8,8 +8,17 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        mavenCentral()
+        // Google's copy of Maven Central, tried first. Maven Central rate-limits GitHub's shared
+        // runners ("429 Too Many Requests"), and one refusal disables the repository for the whole
+        // build. Same files (dependency verification checks each one's checksum); Maven Central
+        // stays as the fallback.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            name = "MavenCentralMirror"
+        }
+        // The Plugin Portal before Maven Central: the plugins it alone has (foojay, aboutlibraries…)
+        // then never send Maven Central a lookup that a 429 could fail. Maven Central comes last.
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 plugins {
@@ -29,6 +38,10 @@ dependencyResolutionManagement {
                 includeGroupByRegex("com\\.google.*")
                 includeGroupByRegex("androidx.*")
             }
+        }
+        // The mirror first, as in pluginManagement above.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            name = "MavenCentralMirror"
         }
         mavenCentral()
     }
