@@ -13,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,7 +25,6 @@ import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
-import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.ui.category.TintedAvatar
 import com.usesecuro.core.ui.category.categoryIcon
 import androidx.compose.foundation.layout.Row
@@ -64,16 +62,16 @@ enum class AccountKind(
 /** How much of a logo disc's width is left clear on each side, so a square logo isn't cut by the circle. */
 private const val LOGO_INSET_RATIO = 0.14f
 
-/** Public plugin logos use the configured server's TLS connection. */
-data class PluginLogoSource(val server: ServerConfig, val imageLoader: ImageLoader)
-
-val LocalPluginLogoSource = staticCompositionLocalOf<PluginLogoSource?> { null }
-
 /**
  * An account's mark, like the web's `AccountIcon`: a bank-connected account shows the logo its
  * provider gave, on a white disc so a dark or transparent logo reads in both themes. Without a
  * logo, while it loads or when it fails, the kind's icon on a tile of its color: the name is
  * already beside it, so the mark says what kind of account it is.
+ *
+ * [imageLoader] replaces Coil's shared loader for a logo that needs another way to reach it: a
+ * Securo plugin's logo is served by the user's own server, which only the app's TLS setup can
+ * reach (see the Accounts feature's `PluginLogos`). It's a parameter, not something set for the
+ * whole app, because only the screens that show such a logo need it.
  */
 @Composable
 fun AccountAvatar(
@@ -81,12 +79,9 @@ fun AccountAvatar(
     logoUrl: String?,
     modifier: Modifier = Modifier,
     size: Dp = MaterialTheme.dims.avatar.medium,
+    imageLoader: ImageLoader? = null,
 ) {
-    val pluginLogoSource = LocalPluginLogoSource.current
-    val pluginLogoUrl = remember(logoUrl, pluginLogoSource?.server) {
-        if (logoUrl == null || pluginLogoSource == null) null else resolvePluginLogo(logoUrl, pluginLogoSource.server)
-    }
-    val imageUrl = pluginLogoUrl ?: logoUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
+    val imageUrl = logoUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
     var failed by rememberSaveable(imageUrl) { mutableStateOf(false) }
     // Only https: the address comes from the server, and the image loader would also open
     // file://, content:// or android.resource:// addresses on the phone.
@@ -116,11 +111,7 @@ fun AccountAvatar(
         ) {
             AsyncImage(
                 model = imageUrl,
-                imageLoader = if (pluginLogoUrl != null) {
-                    checkNotNull(pluginLogoSource).imageLoader
-                } else {
-                    SingletonImageLoader.get(LocalContext.current)
-                },
+                imageLoader = imageLoader ?: SingletonImageLoader.get(LocalContext.current),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 onSuccess = { loaded = true },
