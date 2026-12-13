@@ -1,0 +1,20 @@
+# How GitHub groups a release's generated notes (release.yml's `gh release create --generate-notes`).
+# It groups by pull request label, which pr-labels.yml sets from each title's prefix:
+# feat → enhancement, fix → bug, docs → documentation, chore/ci/build/test/refactor → maintenance.
+changelog:
+  exclude:
+    # Changes users don't see stay out of the notes; the "Full Changelog" link still lists them.
+    labels:
+      - documentation
+      - maintenance
+  categories:
+    - title: Features
+      labels:
+        - enhancement
+    - title: Fixes
+      labels:
+        - bug
+    # Anything whose title has no known prefix.
+    - title: Other changes
+      labels:
+        - "*"

@@ -93,6 +93,10 @@ checksums (`gradle/verification-metadata.xml`):
 - **Actions are pinned to commit SHAs** (the version in a trailing comment). Update the SHA,
   never switch to a moving tag.
 - **`dependency-graph.yml`** sends `main`'s dependencies to GitHub for Dependabot alerts.
+- **`pr-labels.yml`** labels each pull request from its title's prefix (`feat` → `enhancement`, `fix` →
+  `bug`, `docs` → `documentation`, `chore`/`ci`/`build`/`test`/`refactor` → `maintenance`), so the
+  release notes come out grouped into Features, Fixes and Other changes (`.github/release.yml`;
+  documentation and maintenance are left out). Start titles with one of those prefixes.
 - **Screenshot tests** render in dark mode at the six sizes of `@ScreenshotPreviews` (`:core:ui`
   `preview/`), in UTC and US English on every machine (root `build.gradle.kts`), so times in
   the references match CI. The test files have no package and `@file:JvmName("Screenshots")`,

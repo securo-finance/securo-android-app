@@ -1,0 +1,76 @@
+# Labels each pull request from its title's prefix, so a release's notes come out grouped
+# (.github/release.yml): feat → enhancement, fix → bug, docs → documentation,
+# chore/ci/build/test/refactor → maintenance. Changing the title changes the label.
+#
+# pull_request_target, not pull_request: a fork's pull request (an outside contributor's) only
+# gets a read-only token under pull_request, which can't add labels. pull_request_target is safe
+# here because this job never checks out or runs the pull request's code: it only reads the title,
+# and reads it from an environment variable, never pasted into the script.
+name: PR labels
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+  # Run by hand once to label the pull requests opened before this workflow existed.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  label:
+    name: Label from title
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - name: Label pull requests
+        shell: bash
+        run: |
+          # The only label this repository didn't have; --force keeps it as is if it exists.
+          gh label create maintenance --color ededed \
+            --description "Build, CI, tests or refactoring: left out of release notes" --force
+
+          managed=(enhancement bug documentation maintenance)
+
+          # The prefix is a whole word followed by ":", "(", "/" or "!" ("feat:", "fix(ui):",
+          # "Feat/forgot password"), so "Circle…" isn't "ci" and "Testing…" isn't "test".
+          label_for() {
+            local title="${1,,}" kind=""
+            [[ "$title" =~ ^([a-z]+)[\(:/!] ]] && kind="${BASH_REMATCH[1]}"
+            case "$kind" in
+              feat|design|perf) echo enhancement ;;
+              fix) echo bug ;;
+              docs) echo documentation ;;
+              chore|ci|build|test|refactor|style) echo maintenance ;;
+              *) echo "" ;;
+            esac
+          }
+
+          apply() {
+            local number="$1" title="$2" want
+            want=$(label_for "$title")
+            for label in "${managed[@]}"; do
+              if [[ "$label" != "$want" ]]; then
+                gh pr edit "$number" --remove-label "$label" > /dev/null 2>&1 || true
+              fi
+            done
+            if [[ -n "$want" ]]; then
+              gh pr edit "$number" --add-label "$want" > /dev/null
+            fi
+            echo "#$number → ${want:-no label}: $title"
+          }
+
+          if [[ -n "$PR_NUMBER" ]]; then
+            apply "$PR_NUMBER" "$PR_TITLE"
+          else
+            # Run by hand: every pull request, open or closed.
+            gh pr list --state all --limit 1000 --json number,title --jq '.[] | "\(.number)\t\(.title)"' |
+              while IFS=$'\t' read -r number title; do apply "$number" "$title"; done
+          fi
