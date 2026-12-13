@@ -78,7 +78,7 @@ private fun PluginLogoAvatar(kind: AccountKind, logoPath: String, size: Dp, modi
     val server by logos.server.collectAsStateWithLifecycle(initialValue = null)
     // Until the server's address is read, the kind's tile shows, as while any logo loads.
     val logoUrl = remember(logoPath, server) { server?.let { resolvePluginLogo(logoPath, it.baseUrl) } }
-    SharedAccountAvatar(kind, logoUrl, modifier, size, imageLoader = logos.imageLoader.takeIf { logoUrl != null })
+    SharedAccountAvatar(kind, logoUrl, modifier, size, imageLoader = logoUrl?.let { logos.imageLoader })
 }
 
 /**
