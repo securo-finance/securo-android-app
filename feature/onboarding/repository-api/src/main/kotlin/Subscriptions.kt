@@ -72,6 +72,12 @@ sealed interface SubscribeResult {
  * only sign in.
  */
 interface SubscriptionStore {
+    /**
+     * The store's own page where the person renews or manages their subscription (a lapsed one
+     * suspends the account). The store keeps the payment, so renewing happens there, not in the app.
+     */
+    val manageUrl: String
+
     suspend fun offer(): OfferResult
 
     /** Opens the store's payment sheet for [plan] on [cycle], then opens the account for [email]. */

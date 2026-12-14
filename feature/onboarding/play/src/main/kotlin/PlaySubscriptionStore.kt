@@ -24,9 +24,13 @@ internal class PlaySubscriptionStore(
     private val seller: SellerApi,
     private val play: PlayStore,
     private val accountId: () -> String,
+    /** This app's package, which opens its own subscription on Play's page. */
+    packageName: String,
     private val locale: () -> Locale = Locale::getDefault,
     private val pause: suspend (Long) -> Unit = { delay(it) },
 ) : SubscriptionStore {
+
+    override val manageUrl: String = "https://play.google.com/store/account/subscriptions?package=$packageName"
 
     /** Play's base plan behind each plan and cycle shown, from the last offer read. */
     private var sold: Map<Pair<String, BillingCycle>, PlayBasePlan> = emptyMap()

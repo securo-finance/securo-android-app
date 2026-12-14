@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Agent</string>
     <string name="core_ui_agent_working">Agent, antwortet gerade</string>
     <string name="core_ui_agent_unread">Agent, %1$d neue Antworten</string>
+    <string name="core_ui_workspace_suspended">Dieser Arbeitsbereich ist gesperrt. Du kannst alles lesen und exportieren, aber nichts ändern.</string>
+    <string name="core_ui_workspace_suspended_renew">Dein Abo ist abgelaufen. Alles bleibt lesbar und exportierbar; verlängere es, um wieder etwas zu ändern.</string>
+    <string name="core_ui_renew_subscription">Verlängern</string>
 </resources>

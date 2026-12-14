@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Agente</string>
     <string name="core_ui_agent_working">Agente, respondendo agora</string>
     <string name="core_ui_agent_unread">Agente, %1$d respostas novas</string>
+    <string name="core_ui_workspace_suspended">Este espaço de trabalho está suspenso. Você pode ler e exportar tudo, mas nada pode ser alterado.</string>
+    <string name="core_ui_workspace_suspended_renew">Sua assinatura terminou. Tudo continua aqui para ler e exportar; renove para voltar a lançar e editar.</string>
+    <string name="core_ui_renew_subscription">Renovar</string>
 </resources>

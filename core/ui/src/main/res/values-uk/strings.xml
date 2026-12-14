@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Агент</string>
     <string name="core_ui_agent_working">Агент, зараз відповідає</string>
     <string name="core_ui_agent_unread">Агент, нових відповідей: %1$d</string>
+    <string name="core_ui_workspace_suspended">Цей робочий простір призупинено. Усе можна читати й експортувати, але нічого не можна змінити.</string>
+    <string name="core_ui_workspace_suspended_renew">Ваша підписка закінчилася. Усе можна й далі читати та експортувати; поновіть її, щоб знову вносити зміни.</string>
+    <string name="core_ui_renew_subscription">Поновити</string>
 </resources>

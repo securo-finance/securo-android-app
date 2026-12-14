@@ -212,4 +212,7 @@
     <string name="core_ui_agent">סוכן</string>
     <string name="core_ui_agent_working">סוכן, עונה עכשיו</string>
     <string name="core_ui_agent_unread">סוכן, %1$d תשובות חדשות</string>
+    <string name="core_ui_workspace_suspended">סביבת העבודה הזו מושעית. אפשר לקרוא ולייצא הכול, אבל אי אפשר לשנות דבר.</string>
+    <string name="core_ui_workspace_suspended_renew">המינוי שלך הסתיים. הכול נשאר לקריאה ולייצוא; חדשו אותו כדי לבצע שינויים שוב.</string>
+    <string name="core_ui_renew_subscription">חידוש</string>
 </resources>

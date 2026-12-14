@@ -26,6 +26,7 @@ class PlaySubscriptionStoreTest {
             seller = SellerApi(OkHttpClient(), site.url("/")),
             play = play,
             accountId = { ACCOUNT_ID },
+            packageName = "com.usesecuro.securoapp",
             locale = { brazil },
             pause = { paused += it },
         )
@@ -36,6 +37,11 @@ class PlaySubscriptionStoreTest {
 
     @After
     fun tearDown() = site.close()
+
+    @Test
+    fun `renewing opens this app's own subscription on Play`() {
+        assertEquals("https://play.google.com/store/account/subscriptions?package=com.usesecuro.securoapp", store.manageUrl)
+    }
 
     @Test
     fun `the offer shows Play's prices with the annual plan per month and its savings`() = runTest {

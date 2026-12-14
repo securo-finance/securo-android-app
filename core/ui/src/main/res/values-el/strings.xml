@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Βοηθός</string>
     <string name="core_ui_agent_working">Βοηθός, απαντά τώρα</string>
     <string name="core_ui_agent_unread">Βοηθός, %1$d νέες απαντήσεις</string>
+    <string name="core_ui_workspace_suspended">Αυτός ο χώρος εργασίας είναι σε αναστολή. Μπορείτε να διαβάσετε και να εξαγάγετε τα πάντα, αλλά τίποτα δεν μπορεί να αλλάξει.</string>
+    <string name="core_ui_workspace_suspended_renew">Η συνδρομή σας έληξε. Όλα παραμένουν για ανάγνωση και εξαγωγή· ανανεώστε τη για να κάνετε ξανά αλλαγές.</string>
+    <string name="core_ui_renew_subscription">Ανανέωση</string>
 </resources>

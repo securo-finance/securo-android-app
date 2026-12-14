@@ -212,4 +212,7 @@
     <string name="core_ui_agent">エージェント</string>
     <string name="core_ui_agent_working">エージェント、回答中</string>
     <string name="core_ui_agent_unread">エージェント、新しい回答 %1$d 件</string>
+    <string name="core_ui_workspace_suspended">このワークスペースは停止中です。すべての閲覧とエクスポートはできますが、変更はできません。</string>
+    <string name="core_ui_workspace_suspended_renew">サブスクリプションが終了しました。閲覧とエクスポートは引き続きできます。変更するには更新してください。</string>
+    <string name="core_ui_renew_subscription">更新</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.EventBusy
+import androidx.compose.material.icons.rounded.PauseCircle
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalLocale
@@ -22,6 +23,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -41,13 +43,17 @@ import kotlinx.datetime.toJavaLocalDate
  * (`enabled_modules`: "transactions", "budgets", "split_groups", ...); `null` until known, or when
  * the server doesn't send them, which shows every module. [closingOn] is the day a managed
  * instance's operator closes the user's account: until then no workspace can be written, and the
- * notices say so instead of sending the user to a workspace owner who can't help.
+ * notices say so instead of sending the user to a workspace owner who can't help. [suspended] is a
+ * workspace the server holds read-only (a subscription that lapsed, or an administrator); with
+ * [renewUrl], the store page where its owner renews (only builds sold in a store have one).
  */
 @Immutable
 data class WorkspaceAccess(
     val canWrite: Boolean = true,
     val modules: Set<String>? = null,
     val closingOn: LocalDate? = null,
+    val suspended: Boolean = false,
+    val renewUrl: String? = null,
 ) {
     fun shows(module: String): Boolean = modules?.contains(module) ?: true
 }
@@ -74,9 +80,14 @@ fun ReadOnlyNotice(modifier: Modifier = Modifier) {
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            val closingOn = LocalWorkspaceAccess.current.closingOn
+            val access = LocalWorkspaceAccess.current
+            val closingOn = access.closingOn
             Text(
-                if (closingOn != null) accountClosingText(closingOn) else stringResource(R.string.core_ui_read_only_workspace),
+                when {
+                    closingOn != null -> accountClosingText(closingOn)
+                    access.suspended -> stringResource(R.string.core_ui_workspace_suspended)
+                    else -> stringResource(R.string.core_ui_read_only_workspace)
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -119,6 +130,54 @@ fun AccountClosingBanner(
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
+    }
+}
+
+/**
+ * Across the top of the main sections while the workspace is suspended, like the web app's notice,
+ * so the missing add buttons read as the workspace's state and not as something broken. With
+ * [onRenew] (the owner, on a build sold in a store) it carries the one way back: renewing on the
+ * store's own page, which keeps the payment. Announced politely once when it appears.
+ */
+@Composable
+fun WorkspaceSuspendedBanner(
+    onRenew: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    /** At the very top: its tint runs up behind the status bar, like the offline banner's. */
+    clearStatusBar: Boolean = true,
+) {
+    val dims = MaterialTheme.dims
+    val warning = SecuroTheme.extendedColors.warning
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(warning.copy(alpha = INDICATOR_TINT_ALPHA))
+            .then(if (clearStatusBar) Modifier.statusBarsPadding() else Modifier)
+            .padding(start = dims.spacing.l, end = if (onRenew != null) dims.spacing.s else dims.spacing.l)
+            .padding(vertical = dims.spacing.s)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(dims.spacing.s),
+    ) {
+        Icon(
+            Icons.Rounded.PauseCircle,
+            contentDescription = null,
+            tint = warning,
+            modifier = Modifier.size(dims.icon.medium),
+        )
+        Text(
+            stringResource(
+                if (onRenew != null) R.string.core_ui_workspace_suspended_renew else R.string.core_ui_workspace_suspended,
+            ),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        if (onRenew != null) {
+            TextButton(onClick = onRenew) {
+                Text(stringResource(R.string.core_ui_renew_subscription))
+            }
+        }
     }
 }
 

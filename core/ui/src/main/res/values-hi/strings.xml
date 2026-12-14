@@ -212,4 +212,7 @@
     <string name="core_ui_agent">एजेंट</string>
     <string name="core_ui_agent_working">एजेंट, अभी जवाब दे रहा है</string>
     <string name="core_ui_agent_unread">एजेंट, %1$d नए जवाब</string>
+    <string name="core_ui_workspace_suspended">यह वर्कस्पेस निलंबित है। आप सब कुछ पढ़ और निर्यात कर सकते हैं, लेकिन कुछ भी बदला नहीं जा सकता।</string>
+    <string name="core_ui_workspace_suspended_renew">आपकी सदस्यता समाप्त हो गई है। सब कुछ पढ़ने और निर्यात के लिए उपलब्ध है; फिर से बदलाव करने के लिए इसे नवीनीकृत करें।</string>
+    <string name="core_ui_renew_subscription">नवीनीकृत करें</string>
 </resources>

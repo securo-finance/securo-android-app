@@ -121,6 +121,8 @@ dependencies {
     implementation(projects.feature.agents.navigation)
     // The active workspace's color on the profile avatar.
     implementation(projects.feature.workspaces.repositoryApi)
+    // The store a lapsed subscription is renewed in, for the suspended workspace's banner.
+    implementation(projects.feature.onboarding.repositoryApi)
 
     implementation(projects.appDatabase)
     implementation(projects.core.common)

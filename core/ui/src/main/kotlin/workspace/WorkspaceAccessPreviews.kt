@@ -29,3 +29,19 @@ private fun AccountClosingPreview() {
         }
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun WorkspaceSuspendedPreview() {
+    SecuroTheme {
+        Surface {
+            Column {
+                WorkspaceSuspendedBanner(onRenew = {}, clearStatusBar = false)
+                WorkspaceSuspendedBanner(onRenew = null, clearStatusBar = false)
+                CompositionLocalProvider(LocalWorkspaceAccess provides WorkspaceAccess(canWrite = false, suspended = true)) {
+                    ReadOnlyNotice()
+                }
+            }
+        }
+    }
+}

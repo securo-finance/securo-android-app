@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Agent</string>
     <string name="core_ui_agent_working">Agent, právě odpovídá</string>
     <string name="core_ui_agent_unread">Agent, nové odpovědi: %1$d</string>
+    <string name="core_ui_workspace_suspended">Tento pracovní prostor je pozastaven. Vše můžete číst a exportovat, ale nic nelze měnit.</string>
+    <string name="core_ui_workspace_suspended_renew">Vaše předplatné skončilo. Vše zůstává ke čtení a exportu; obnovte ho, abyste mohli znovu provádět změny.</string>
+    <string name="core_ui_renew_subscription">Obnovit</string>
 </resources>

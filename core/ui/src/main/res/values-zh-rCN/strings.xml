@@ -212,4 +212,7 @@
     <string name="core_ui_agent">智能助手</string>
     <string name="core_ui_agent_working">智能助手，正在回答</string>
     <string name="core_ui_agent_unread">智能助手，%1$d 条新回答</string>
+    <string name="core_ui_workspace_suspended">此工作区已被暂停。你可以查看和导出其中的所有内容，但无法进行任何更改。</string>
+    <string name="core_ui_workspace_suspended_renew">你的订阅已结束。所有内容仍可查看和导出；续订后即可再次更改。</string>
+    <string name="core_ui_renew_subscription">续订</string>
 </resources>

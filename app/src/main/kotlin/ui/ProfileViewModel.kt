@@ -12,7 +12,12 @@ import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
 import com.usesecuro.core.ui.workspace.WorkspaceAccess
 import com.usesecuro.feature.workspaces.repositoryapi.DEFAULT_WORKSPACE_COLOR
+import com.usesecuro.feature.workspaces.repositoryapi.Workspace
+import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceRole
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspacesRepository
+import com.usesecuro.feature.onboarding.repositoryapi.SubscriptionStore
+import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 import com.usesecuro.feature.workspaces.repositoryapi.avatarColor
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -43,7 +48,11 @@ class ProfileViewModel @Inject constructor(
     private val workspacesRepository: WorkspacesRepository,
     notificationsRepository: NotificationsRepository,
     private val agentsRepository: AgentsRepository,
+    subscriptionStore: Optional<SubscriptionStore>,
 ) : ViewModel() {
+
+    /** Where a lapsed subscription is renewed, on builds sold in a store; `null` on the others. */
+    private val renewUrl: String? = subscriptionStore.getOrNull()?.manageUrl
 
     /** The day the operator closes the account, as last read from the server; `null` for none. */
     private val closingOn = MutableStateFlow<LocalDate?>(null)
@@ -53,14 +62,7 @@ class ProfileViewModel @Inject constructor(
 
     /** What the active workspace lets the user do and which modules it shows (spec rules 12, 13). */
     val workspaceAccess: StateFlow<WorkspaceAccess> = combine(workspacesRepository.activeWorkspace, closingOn) { active, closing ->
-        val workspace = active?.workspace
-        // A viewer, a suspended workspace (Securo 0.24), or an account being closed, which
-        // writes in no workspace (like the web app's canWrite): everything reads, nothing changes.
-        WorkspaceAccess(
-            canWrite = (workspace?.canWrite ?: true) && closing == null,
-            modules = workspace?.enabledModules,
-            closingOn = closing,
-        )
+        workspaceAccessOf(active?.workspace, closing, renewUrl)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, WorkspaceAccess())
 
     /**
@@ -68,6 +70,11 @@ class ProfileViewModel @Inject constructor(
      * tab), so a closing the operator scheduled or undid while the session stayed open shows up.
      */
     fun refreshAccount() {
+        // Renewing happens on the store's page, outside the app; back here, the server says whether
+        // the workspace came back (the web app asks again every 30 seconds while its notice is up).
+        if (workspaceAccess.value.suspended && sessionManager.state.value == SessionState.SignedIn) {
+            viewModelScope.launch { workspacesRepository.refreshActive() }
+        }
         val last = lastAccountRead
         if (sessionManager.state.value != SessionState.SignedIn ||
             (last != null && last.elapsedNow() < ACCOUNT_REFRESH)
@@ -190,6 +197,22 @@ class ProfileViewModel @Inject constructor(
             }
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+}
+
+/**
+ * A viewer, a suspended workspace (Securo 0.24), or an account being closed, which writes in no
+ * workspace (like the web app's canWrite): everything reads, nothing changes. Only the owner of a
+ * suspended workspace is offered [renewUrl]: the subscription is theirs, a member can't renew it.
+ */
+internal fun workspaceAccessOf(workspace: Workspace?, closingOn: LocalDate?, renewUrl: String?): WorkspaceAccess {
+    val suspended = workspace?.isSuspended == true
+    return WorkspaceAccess(
+        canWrite = (workspace?.canWrite ?: true) && closingOn == null,
+        modules = workspace?.enabledModules,
+        closingOn = closingOn,
+        suspended = suspended,
+        renewUrl = renewUrl?.takeIf { suspended && closingOn == null && workspace.role == WorkspaceRole.OWNER },
+    )
 }
 
 /** The web app reads the account again on its tab at most this often. */

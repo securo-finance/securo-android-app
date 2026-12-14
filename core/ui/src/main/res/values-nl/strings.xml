@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Agent</string>
     <string name="core_ui_agent_working">Agent, antwoordt nu</string>
     <string name="core_ui_agent_unread">Agent, %1$d nieuwe antwoorden</string>
+    <string name="core_ui_workspace_suspended">Deze werkruimte is opgeschort. Je kunt alles lezen en exporteren, maar niets wijzigen.</string>
+    <string name="core_ui_workspace_suspended_renew">Je abonnement is afgelopen. Alles blijft leesbaar en exporteerbaar; verleng het om weer wijzigingen te maken.</string>
+    <string name="core_ui_renew_subscription">Verlengen</string>
 </resources>

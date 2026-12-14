@@ -28,6 +28,7 @@ internal object PlayBillingModule {
             seller = SellerApi(client, context.getString(R.string.feature_onboarding_play_billing_server).toHttpUrl()),
             play = GooglePlayStore(context),
             accountId = accountId::get,
+            packageName = context.packageName,
         )
     }
 }

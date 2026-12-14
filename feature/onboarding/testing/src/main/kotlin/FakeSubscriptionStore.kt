@@ -12,6 +12,8 @@ import kotlinx.coroutines.CompletableDeferred
 /** Test double for [SubscriptionStore]. Set the `next*` results before exercising the code. */
 class FakeSubscriptionStore : SubscriptionStore {
 
+    override val manageUrl: String = "https://store.example/subscriptions"
+
     var nextOffer: OfferResult = OfferResult.Ready(SampleOffer)
     var nextSubscribeResult: SubscribeResult? = null
 

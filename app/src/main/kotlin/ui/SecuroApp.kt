@@ -49,6 +49,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,6 +80,7 @@ import com.usesecuro.core.ui.profile.NotificationBellState
 import com.usesecuro.core.ui.profile.ProfileAvatarState
 import com.usesecuro.core.ui.workspace.AccountClosingBanner
 import com.usesecuro.core.ui.workspace.LocalWorkspaceAccess
+import com.usesecuro.core.ui.workspace.WorkspaceSuspendedBanner
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.usesecuro.core.ui.layout.LocalSectionReselections
 import com.usesecuro.core.ui.layout.SectionReselections
@@ -298,7 +300,10 @@ private fun MainSections(
     }
     // An account the operator is closing: said once across the top, like the web app's notice.
     val closingOn = access.closingOn
-    val topNotice = banner != null || closingOn != null
+    // A suspended workspace: the same place, with the way back for its owner (renewing on the store).
+    val suspended = access.suspended && closingOn == null
+    val topNotice = banner != null || closingOn != null || suspended
+    val uriHandler = LocalUriHandler.current
     LifecycleResumeEffect(Unit) {
         profile.refreshAccount()
         onPauseOrDispose {}
@@ -309,6 +314,12 @@ private fun MainSections(
             if (closingOn != null) {
                 // Below the offline banner, which already clears the status bar.
                 AccountClosingBanner(closingOn, clearStatusBar = banner == null)
+            }
+            if (suspended) {
+                WorkspaceSuspendedBanner(
+                    onRenew = access.renewUrl?.let { url -> { uriHandler.openUri(url) } },
+                    clearStatusBar = banner == null,
+                )
             }
             // Each section keeps its own stack; switching fades through to the other stack (sections
             // are siblings, so nothing slides). Each side keeps its own section's decorators.

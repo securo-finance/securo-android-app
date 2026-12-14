@@ -212,4 +212,7 @@
     <string name="core_ui_agent">Ügynök</string>
     <string name="core_ui_agent_working">Ügynök, éppen válaszol</string>
     <string name="core_ui_agent_unread">Ügynök, %1$d új válasz</string>
+    <string name="core_ui_workspace_suspended">Ez a munkaterület fel van függesztve. Mindent olvashat és exportálhat, de semmi sem módosítható.</string>
+    <string name="core_ui_workspace_suspended_renew">Az előfizetése lejárt. Minden olvasható és exportálható marad; újítsa meg, hogy ismét módosíthasson.</string>
+    <string name="core_ui_renew_subscription">Megújítás</string>
 </resources>
