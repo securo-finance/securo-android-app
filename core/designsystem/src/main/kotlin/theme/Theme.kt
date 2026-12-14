@@ -36,6 +36,10 @@ private val LightColorScheme = lightColorScheme(
     // while the Dashboard's (on `surface`) showed: one card color everywhere now.
     surfaceContainerLow = LightSurface,
     surfaceContainer = LightMuted,
+    // Notices, bubbles, snackbars and the refresh spinner: the brand's neutrals, not Material's
+    // baseline lavender, which also dropped muted text below 4.5:1.
+    surfaceContainerHigh = LightMuted,
+    surfaceContainerHighest = LightBorder,
     outline = LightBorder,
     outlineVariant = LightBorder,
     error = Rose500,
@@ -62,6 +66,8 @@ private val DarkColorScheme = darkColorScheme(
     surfaceContainerLowest = DarkSurface,
     surfaceContainerLow = DarkSurface,
     surfaceContainer = DarkMuted,
+    surfaceContainerHigh = DarkMuted,
+    surfaceContainerHighest = DarkBorder,
     outline = DarkBorder,
     outlineVariant = DarkBorder,
     error = Rose400,
