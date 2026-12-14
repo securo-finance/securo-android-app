@@ -225,10 +225,12 @@ private fun PlanCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // The radio's state is the card's own (selectable); the glyph only shows it.
+                // The empty ring takes the secondary text colour, not the border one: a border
+                // shade nearly vanishes on the card, and the ring is what says "this is a choice".
                 Icon(
                     imageVector = if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                     contentDescription = null,
-                    tint = if (selected) colors.primary else colors.outline,
+                    tint = if (selected) colors.primary else colors.onSurfaceVariant,
                 )
                 Text(
                     text = plan.name,
