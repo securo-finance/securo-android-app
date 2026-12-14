@@ -102,7 +102,8 @@ internal class PlaySubscriptionStore(
             answer = seller.subscribe(body)
         }
         return when (answer) {
-            is SubscribeAnswer.Opened -> SubscribeResult.Subscribed(email, answer.firstAccessToken)
+            is SubscribeAnswer.Opened ->
+                SubscribeResult.Subscribed(email, answer.firstAccessToken, passwordLinkLost = answer.linkHandedOutBefore)
             SubscribeAnswer.EmailTaken -> SubscribeResult.EmailTaken
             SubscribeAnswer.Unavailable, SubscribeAnswer.Failed -> SubscribeResult.Failed
         }

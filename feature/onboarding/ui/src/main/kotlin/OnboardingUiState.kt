@@ -62,11 +62,14 @@ internal sealed interface OnboardingUiState {
      * Paid (or the free days started) and the account is open. With a [firstAccessToken] the password
      * is chosen right here; without one, it is set from the link sent to [email].
      *
+     * @property passwordLinkLost no link and no e-mail (an earlier answer carried it and was lost): the
+     * person signs in and, without a password yet, asks for one with "forgot password".
      * @property passwordTooShort the password was refused for its length.
      */
     data class AccountReady(
         val email: String,
         val firstAccessToken: String? = null,
+        val passwordLinkLost: Boolean = false,
         val password: String = "",
         val passwordTooShort: Boolean = false,
         val isConnecting: Boolean = false,

@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">No se cobró nada. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="feature_onboarding_ui_ready_title">Tu cuenta está lista</string>
     <string name="feature_onboarding_ui_ready_body">Enviamos a %1$s un enlace para crear tu contraseña. Después, solo entra.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Inicia sesión con %1$s. ¿Aún no tienes contraseña? Toca «¿Has olvidado tu contraseña?» en la siguiente pantalla y te enviaremos un enlace por correo para crearla.</string>
     <string name="feature_onboarding_ui_ready_open_email">Abrir mi correo</string>
     <string name="feature_onboarding_ui_ready_sign_in">Ya creé la contraseña, entrar</string>
     <string name="feature_onboarding_ui_ready_password_title">Crea tu contraseña</string>

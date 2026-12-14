@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Δεν χρεώθηκε τίποτα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="feature_onboarding_ui_ready_title">Ο λογαριασμός σας είναι έτοιμος</string>
     <string name="feature_onboarding_ui_ready_body">Στείλαμε στο %1$s έναν σύνδεσμο για να δημιουργήσετε κωδικό. Μετά απλώς συνδεθείτε.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Συνδεθείτε με %1$s. Δεν έχετε ακόμη κωδικό; Πατήστε «Ξεχάσατε τον κωδικό πρόσβασης;» στην επόμενη οθόνη και θα σας στείλουμε με email σύνδεσμο για να τον δημιουργήσετε.</string>
     <string name="feature_onboarding_ui_ready_open_email">Άνοιγμα email</string>
     <string name="feature_onboarding_ui_ready_sign_in">Έφτιαξα κωδικό, σύνδεση</string>
     <string name="feature_onboarding_ui_ready_password_title">Δημιουργήστε κωδικό</string>

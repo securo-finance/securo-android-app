@@ -159,6 +159,16 @@ class PlaySubscriptionStoreTest {
     }
 
     @Test
+    fun `a retry after the link was already handed out says the password link was lost`() = runTest {
+        val plan = readyPlan("essencial")
+        site.enqueue(MockResponse(body = """{"active":true,"trial":true,"endsAt":null,"firstAccess":"sign_in"}"""))
+
+        val result = store.subscribe(plan, BillingCycle.MONTHLY, "ana@example.com")
+
+        assertEquals(SubscribeResult.Subscribed("ana@example.com", passwordLinkLost = true), result)
+    }
+
+    @Test
     fun `a link without a token leaves the password to the e-mail`() = runTest {
         val plan = readyPlan("essencial")
         site.enqueue(MockResponse(body = """{"firstAccess":{"link":"not a link"}}"""))

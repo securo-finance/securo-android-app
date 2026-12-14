@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl
@@ -46,7 +47,7 @@ internal class SellerApi(
         try {
             client.newCall(request).execute().use { response ->
                 when {
-                    response.isSuccessful -> SubscribeAnswer.Opened(firstAccessTokenOf(response.body.string()))
+                    response.isSuccessful -> openedOf(response.body.string())
                     response.code == HTTP_CONFLICT && errorOf(response.body.string()) == "email_taken" ->
                         SubscribeAnswer.EmailTaken
                     response.code >= HTTP_SERVER_ERROR -> SubscribeAnswer.Unavailable
@@ -63,11 +64,15 @@ internal class SellerApi(
      * instead of e-mailing it. The link is the server's `/reset-password?token=…` page; only the token
      * is kept, so the app sets the password itself.
      */
-    private fun firstAccessTokenOf(body: String): String? = runCatching {
-        val link = json.decodeFromString(OpenedDto.serializer(), body).firstAccess
-            ?.let { it as? JsonObject }?.get("link")?.jsonPrimitive?.contentOrNull
-        link?.toHttpUrlOrNull()?.queryParameter("token")?.takeIf { it.isNotBlank() }
-    }.getOrNull()
+    private fun openedOf(body: String): SubscribeAnswer.Opened {
+        val firstAccess = runCatching { json.decodeFromString(OpenedDto.serializer(), body).firstAccess }.getOrNull()
+        val token = runCatching {
+            (firstAccess as? JsonObject)?.get("link")?.jsonPrimitive?.contentOrNull
+                ?.toHttpUrlOrNull()?.queryParameter("token")?.takeIf { it.isNotBlank() }
+        }.getOrNull()
+        val signIn = token == null && (firstAccess as? JsonPrimitive)?.contentOrNull == FIRST_ACCESS_SIGN_IN
+        return SubscribeAnswer.Opened(token, linkHandedOutBefore = signIn)
+    }
 
     private fun errorOf(body: String): String? =
         runCatching { json.decodeFromString(ErrorDto.serializer(), body).error }.getOrNull()
@@ -76,6 +81,9 @@ internal class SellerApi(
         val JSON = "application/json".toMediaType()
         const val HTTP_CONFLICT = 409
         const val HTTP_SERVER_ERROR = 500
+
+        /** The link was handed out by an earlier call for the same purchase, and no e-mail went out. */
+        const val FIRST_ACCESS_SIGN_IN = "sign_in"
         val json = Json {
             ignoreUnknownKeys = true
             explicitNulls = false
@@ -84,9 +92,14 @@ internal class SellerApi(
 }
 
 internal sealed interface SubscribeAnswer {
-    /** [firstAccessToken]: set when the site handed back the first-access link instead of e-mailing it. */
-    data class Opened(val firstAccessToken: String? = null) : SubscribeAnswer {
-        override fun toString(): String = "Opened(firstAccessToken=${firstAccessToken?.let { "***" }})"
+    /**
+     * [firstAccessToken]: set when the site handed back the first-access link instead of e-mailing it.
+     * [linkHandedOutBefore]: the site handed the link to an earlier call for this purchase (whose answer
+     * was lost) and sent no e-mail, so the person may have no password yet.
+     */
+    data class Opened(val firstAccessToken: String? = null, val linkHandedOutBefore: Boolean = false) : SubscribeAnswer {
+        override fun toString(): String =
+            "Opened(firstAccessToken=${firstAccessToken?.let { "***" }}, linkHandedOutBefore=$linkHandedOutBefore)"
     }
     data object EmailTaken : SubscribeAnswer
 

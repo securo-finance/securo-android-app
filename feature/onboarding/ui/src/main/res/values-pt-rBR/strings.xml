@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Nada foi cobrado. Confira sua conexão e tente de novo.</string>
     <string name="feature_onboarding_ui_ready_title">Sua conta está pronta</string>
     <string name="feature_onboarding_ui_ready_body">Mandamos para %1$s um link para criar sua senha. Depois é só entrar.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Entre com %1$s. Ainda sem senha? Toque em “Esqueceu a senha?” na próxima tela e mandamos por e-mail um link para criar a sua.</string>
     <string name="feature_onboarding_ui_ready_open_email">Abrir meu e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Já criei a senha, entrar</string>
     <string name="feature_onboarding_ui_ready_password_title">Crie sua senha</string>

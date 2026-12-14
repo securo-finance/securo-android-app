@@ -208,6 +208,20 @@ class SubscribeFlowTest {
         assertEquals(OnboardingUiState.Completed, vm.uiState.value)
     }
 
+    @Test
+    fun aLostPasswordLinkLeadsToSignInInsteadOfTheEmail() {
+        val vm = viewModel().toEmail()
+        store.nextSubscribeResult = SubscribeResult.Subscribed("ana@example.com", passwordLinkLost = true)
+        vm.onAction(OnboardingAction.Pay)
+
+        val step = vm.uiState.value as AccountReady
+        assertTrue(step.passwordLinkLost)
+        assertEquals(false, step.choosesPassword)
+
+        vm.onAction(OnboardingAction.SignInToDefaultServer)
+        assertEquals(OnboardingUiState.Completed, vm.uiState.value)
+    }
+
     private fun boughtWithFirstAccessLink(): OnboardingViewModel = viewModel().toEmail().apply {
         store.nextSubscribeResult = SubscribeResult.Subscribed("ana@example.com", firstAccessToken = "abc.def")
         onAction(OnboardingAction.Pay)

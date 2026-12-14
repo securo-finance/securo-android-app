@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Nic nie zostało pobrane. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="feature_onboarding_ui_ready_title">Twoje konto jest gotowe</string>
     <string name="feature_onboarding_ui_ready_body">Wysłaliśmy na %1$s link do utworzenia hasła. Potem wystarczy się zalogować.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Zaloguj się adresem %1$s. Nie masz jeszcze hasła? Na następnym ekranie dotknij „Nie pamiętasz hasła?”, a wyślemy Ci e-mailem link do jego utworzenia.</string>
     <string name="feature_onboarding_ui_ready_open_email">Otwórz pocztę</string>
     <string name="feature_onboarding_ui_ready_sign_in">Hasło utworzone, zaloguj się</string>
     <string name="feature_onboarding_ui_ready_password_title">Utwórz hasło</string>

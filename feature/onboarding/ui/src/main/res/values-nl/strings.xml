@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Er is niets afgeschreven. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="feature_onboarding_ui_ready_title">Je account is klaar</string>
     <string name="feature_onboarding_ui_ready_body">We hebben een link naar %1$s gestuurd om je wachtwoord te maken. Daarna log je gewoon in.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Log in met %1$s. Nog geen wachtwoord? Tik op het volgende scherm op ‘Wachtwoord vergeten?’ en we mailen je een link om er een te maken.</string>
     <string name="feature_onboarding_ui_ready_open_email">Mijn e-mail openen</string>
     <string name="feature_onboarding_ui_ready_sign_in">Wachtwoord gemaakt, inloggen</string>
     <string name="feature_onboarding_ui_ready_password_title">Maak je wachtwoord</string>

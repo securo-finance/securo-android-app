@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">請求は発生していません。接続を確認して、もう一度お試しください。</string>
     <string name="feature_onboarding_ui_ready_title">アカウントの準備ができました</string>
     <string name="feature_onboarding_ui_ready_body">%1$s にパスワード作成用のリンクを送りました。作成したらログインしてください。</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">%1$s でサインインしてください。まだパスワードがない場合は、次の画面で「パスワードをお忘れですか？」をタップすると、作成用のリンクをメールでお送りします。</string>
     <string name="feature_onboarding_ui_ready_open_email">メールを開く</string>
     <string name="feature_onboarding_ui_ready_sign_in">パスワードを作成済み、ログイン</string>
     <string name="feature_onboarding_ui_ready_password_title">パスワードを作成</string>

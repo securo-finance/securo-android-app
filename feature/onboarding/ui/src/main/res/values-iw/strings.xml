@@ -112,6 +112,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">לא חויב דבר. בדקו את החיבור ונסו שוב.</string>
     <string name="feature_onboarding_ui_ready_title">החשבון שלך מוכן</string>
     <string name="feature_onboarding_ui_ready_body">שלחנו אל %1$s קישור ליצירת סיסמה. אחר כך פשוט מתחברים.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">היכנסו עם %1$s. עדיין אין לכם סיסמה? הקישו על „שכחתם את הסיסמה?” במסך הבא ונשלח לכם במייל קישור ליצירתה.</string>
     <string name="feature_onboarding_ui_ready_open_email">פתיחת האימייל</string>
     <string name="feature_onboarding_ui_ready_sign_in">יצרתי סיסמה, להתחברות</string>
     <string name="feature_onboarding_ui_ready_password_title">צרו סיסמה</string>

@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Es wurde nichts abgebucht. Prüfe deine Verbindung und versuche es noch einmal.</string>
     <string name="feature_onboarding_ui_ready_title">Dein Konto ist bereit</string>
     <string name="feature_onboarding_ui_ready_body">Wir haben an %1$s einen Link zum Erstellen deines Passworts geschickt. Danach einfach anmelden.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Melde dich mit %1$s an. Noch kein Passwort? Tippe auf dem nächsten Bildschirm auf „Passwort vergessen?“ und wir schicken dir einen Link per E-Mail, um eins zu erstellen.</string>
     <string name="feature_onboarding_ui_ready_open_email">E-Mail öffnen</string>
     <string name="feature_onboarding_ui_ready_sign_in">Passwort erstellt, anmelden</string>
     <string name="feature_onboarding_ui_ready_password_title">Passwort festlegen</string>

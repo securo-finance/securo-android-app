@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">कोई शुल्क नहीं लिया गया। कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="feature_onboarding_ui_ready_title">आपका खाता तैयार है</string>
     <string name="feature_onboarding_ui_ready_body">हमने %1$s पर पासवर्ड बनाने का लिंक भेजा है। फिर बस साइन इन करें।</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">%1$s से साइन इन करें। अभी तक पासवर्ड नहीं है? अगली स्क्रीन पर “पासवर्ड भूल गए?” पर टैप करें और हम पासवर्ड बनाने के लिए ईमेल से एक लिंक भेजेंगे।</string>
     <string name="feature_onboarding_ui_ready_open_email">मेरा ईमेल खोलें</string>
     <string name="feature_onboarding_ui_ready_sign_in">पासवर्ड बना लिया, साइन इन करें</string>
     <string name="feature_onboarding_ui_ready_password_title">अपना पासवर्ड बनाएँ</string>

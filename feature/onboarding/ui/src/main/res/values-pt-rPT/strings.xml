@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Não foi cobrado nada. Verifique a ligação e tente novamente.</string>
     <string name="feature_onboarding_ui_ready_title">A sua conta está pronta</string>
     <string name="feature_onboarding_ui_ready_body">Enviámos para %1$s uma ligação para criar a sua palavra-passe. Depois é só entrar.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Entre com %1$s. Ainda sem palavra-passe? Toque em “Esqueceu-se da palavra-passe?” no ecrã seguinte e enviamos por e-mail uma ligação para a criar.</string>
     <string name="feature_onboarding_ui_ready_open_email">Abrir o meu e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Já criei a palavra-passe, entrar</string>
     <string name="feature_onboarding_ui_ready_password_title">Crie a sua palavra-passe</string>

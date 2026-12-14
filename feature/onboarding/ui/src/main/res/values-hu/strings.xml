@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Nem történt terhelés. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="feature_onboarding_ui_ready_title">Elkészült a fiókod</string>
     <string name="feature_onboarding_ui_ready_body">Elküldtük a jelszó létrehozásához szükséges linket ide: %1$s. Utána csak jelentkezz be.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Jelentkezz be ezzel: %1$s. Még nincs jelszavad? A következő képernyőn koppints az „Elfelejtetted a jelszót?” gombra, és e-mailben küldünk egy linket a létrehozásához.</string>
     <string name="feature_onboarding_ui_ready_open_email">E-mail megnyitása</string>
     <string name="feature_onboarding_ui_ready_sign_in">Megvan a jelszó, belépek</string>
     <string name="feature_onboarding_ui_ready_password_title">Hozd létre a jelszavad</string>

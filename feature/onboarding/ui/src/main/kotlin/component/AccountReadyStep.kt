@@ -55,10 +55,10 @@ internal fun AccountReadyStep(
     onAction: (OnboardingAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (state.choosesPassword) {
-        FirstPasswordStep(state, onAction, modifier)
-    } else {
-        PasswordByEmailStep(state, onAction, modifier)
+    when {
+        state.choosesPassword -> FirstPasswordStep(state, onAction, modifier)
+        state.passwordLinkLost -> SignInFirstStep(state, onAction, modifier)
+        else -> PasswordByEmailStep(state, onAction, modifier)
     }
 }
 
@@ -178,6 +178,62 @@ private fun PasswordByEmailStep(
             enabled = !state.isConnecting,
         ) {
             Text(stringResource(R.string.feature_onboarding_ui_ready_sign_in))
+        }
+    }
+}
+
+/**
+ * The account is open but the link to choose a password was lost on the way and no e-mail went out.
+ * Promising an e-mail here would leave the person waiting for nothing: signing in is the one action,
+ * and the body names the sign-in screen's own "forgot password" button for those without a password.
+ */
+@Composable
+private fun SignInFirstStep(
+    state: OnboardingUiState.AccountReady,
+    onAction: (OnboardingAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val dims = MaterialTheme.dims
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(dims.spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(dims.avatar.huge)
+                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Lock,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+        StepHeader(
+            title = stringResource(R.string.feature_onboarding_ui_ready_title),
+            body = stringResource(R.string.feature_onboarding_ui_ready_link_lost_body, state.email),
+        )
+        Button(
+            onClick = { onAction(OnboardingAction.SignInToDefaultServer) },
+            enabled = !state.isConnecting,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.feature_onboarding_ui_welcome_sign_in))
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInFirstStepPreview() {
+    SecuroTheme {
+        Surface {
+            AccountReadyStep(
+                OnboardingUiState.AccountReady(email = "alex@example.com", passwordLinkLost = true),
+                onAction = {},
+            )
         }
     }
 }

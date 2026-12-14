@@ -7,6 +7,7 @@ import com.android.tools.screenshot.PreviewTest
 import com.usesecuro.core.ui.preview.ScreenshotPreviews
 import com.usesecuro.feature.onboarding.ui.OnboardingAccountReadySample
 import com.usesecuro.feature.onboarding.ui.OnboardingEmailSample
+import com.usesecuro.feature.onboarding.ui.OnboardingPasswordLinkLostSample
 import com.usesecuro.feature.onboarding.ui.OnboardingPlansSample
 import com.usesecuro.feature.onboarding.ui.OnboardingWelcomeSellingSample
 
@@ -40,4 +41,11 @@ fun OnboardingEmail() {
 @Composable
 fun OnboardingAccountReady() {
     OnboardingAccountReadySample()
+}
+
+@PreviewTest
+@ScreenshotPreviews
+@Composable
+fun OnboardingPasswordLinkLost() {
+    OnboardingPasswordLinkLostSample()
 }

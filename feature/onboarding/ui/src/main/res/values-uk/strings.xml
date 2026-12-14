@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Нічого не списано. Перевірте з’єднання і спробуйте ще раз.</string>
     <string name="feature_onboarding_ui_ready_title">Ваш обліковий запис готовий</string>
     <string name="feature_onboarding_ui_ready_body">Ми надіслали на %1$s посилання для створення пароля. Потім просто увійдіть.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Увійдіть з адресою %1$s. Ще немає пароля? Натисніть «Забули пароль?» на наступному екрані, і ми надішлемо на пошту посилання, щоб його створити.</string>
     <string name="feature_onboarding_ui_ready_open_email">Відкрити пошту</string>
     <string name="feature_onboarding_ui_ready_sign_in">Пароль створено, увійти</string>
     <string name="feature_onboarding_ui_ready_password_title">Створіть пароль</string>

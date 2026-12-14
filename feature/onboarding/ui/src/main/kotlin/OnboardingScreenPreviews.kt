@@ -155,6 +155,18 @@ internal fun OnboardingAccountReadySample() {
     }
 }
 
+/** Paid, but the link to set a password was lost on the way and no e-mail went out: sign in. */
+@Composable
+internal fun OnboardingPasswordLinkLostSample() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.AccountReady(email = "ana@example.com", passwordLinkLost = true),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
 private val PreviewPlans = OnboardingUiState.Plans(
     offer = PreviewOffer,
     selectedPlanId = PreviewOffer.plans.last().id,

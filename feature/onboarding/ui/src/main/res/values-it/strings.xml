@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Non è stato addebitato nulla. Controlla la connessione e riprova.</string>
     <string name="feature_onboarding_ui_ready_title">Il tuo account è pronto</string>
     <string name="feature_onboarding_ui_ready_body">Abbiamo inviato a %1$s un link per creare la password. Poi basta accedere.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Accedi con %1$s. Non hai ancora una password? Tocca «Password dimenticata?» nella schermata successiva e ti invieremo via email un link per crearla.</string>
     <string name="feature_onboarding_ui_ready_open_email">Apri la mia email</string>
     <string name="feature_onboarding_ui_ready_sign_in">Ho creato la password, accedi</string>
     <string name="feature_onboarding_ui_ready_password_title">Crea la tua password</string>

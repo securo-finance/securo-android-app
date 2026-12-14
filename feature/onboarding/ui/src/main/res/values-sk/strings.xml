@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Nič nebolo účtované. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="feature_onboarding_ui_ready_title">Váš účet je pripravený</string>
     <string name="feature_onboarding_ui_ready_body">Na %1$s sme poslali odkaz na vytvorenie hesla. Potom sa stačí prihlásiť.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Prihláste sa pomocou %1$s. Ešte nemáte heslo? Na ďalšej obrazovke ťuknite na „Zabudnuté heslo?“ a pošleme vám e-mailom odkaz na jeho vytvorenie.</string>
     <string name="feature_onboarding_ui_ready_open_email">Otvoriť e-mail</string>
     <string name="feature_onboarding_ui_ready_sign_in">Heslo mám, prihlásiť sa</string>
     <string name="feature_onboarding_ui_ready_password_title">Vytvorte si heslo</string>

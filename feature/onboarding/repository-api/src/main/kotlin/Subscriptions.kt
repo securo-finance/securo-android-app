@@ -53,10 +53,17 @@ sealed interface SubscribeResult {
      *
      * @property firstAccessToken the token that sets the account's first password, when the site hands
      * it back so the password is chosen in the app; `null` when the link went to [email] instead.
+     * @property passwordLinkLost no link here and none e-mailed: an earlier answer carried it and was
+     * lost on the way, so the password is set with "forgot password" when signing in.
      */
-    data class Subscribed(val email: String, val firstAccessToken: String? = null) : SubscribeResult {
+    data class Subscribed(
+        val email: String,
+        val firstAccessToken: String? = null,
+        val passwordLinkLost: Boolean = false,
+    ) : SubscribeResult {
         /** Never print the token: whoever holds it can take the account until it is used. */
-        override fun toString(): String = "Subscribed(email=$email, firstAccessToken=${firstAccessToken?.let { "***" }})"
+        override fun toString(): String =
+            "Subscribed(email=$email, firstAccessToken=${firstAccessToken?.let { "***" }}, passwordLinkLost=$passwordLinkLost)"
     }
 
     /** The e-mail already has an account. The purchase was not confirmed, so the store refunds it. */

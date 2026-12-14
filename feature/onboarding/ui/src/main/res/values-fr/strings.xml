@@ -109,6 +109,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Rien n’a été débité. Vérifiez votre connexion et réessayez.</string>
     <string name="feature_onboarding_ui_ready_title">Votre compte est prêt</string>
     <string name="feature_onboarding_ui_ready_body">Nous avons envoyé à %1$s un lien pour créer votre mot de passe. Il ne reste qu’à vous connecter.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Connectez-vous avec %1$s. Pas encore de mot de passe ? Touchez « Mot de passe oublié ? » sur l\'écran suivant et nous vous enverrons un lien par e-mail pour en créer un.</string>
     <string name="feature_onboarding_ui_ready_open_email">Ouvrir mes e-mails</string>
     <string name="feature_onboarding_ui_ready_sign_in">Mot de passe créé, me connecter</string>
     <string name="feature_onboarding_ui_ready_password_title">Créez votre mot de passe</string>

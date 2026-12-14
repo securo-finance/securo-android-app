@@ -118,6 +118,7 @@
     <string name="feature_onboarding_ui_payment_failed_body">Nothing was charged. Check your connection and try again.</string>
     <string name="feature_onboarding_ui_ready_title">Your account is ready</string>
     <string name="feature_onboarding_ui_ready_body">We sent a link to %1$s to create your password. Then just sign in.</string>
+    <string name="feature_onboarding_ui_ready_link_lost_body">Sign in with %1$s. No password yet? Tap “Forgot password?” on the next screen and we\'ll e-mail you a link to create one.</string>
     <string name="feature_onboarding_ui_ready_open_email">Open my email</string>
     <string name="feature_onboarding_ui_ready_sign_in">I\'ve set my password, sign in</string>
     <string name="feature_onboarding_ui_ready_password_title">Create your password</string>
