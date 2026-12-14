@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">अपने आप नवीनीकृत होता है। Google Play में सदस्यताएँ में जाकर कभी भी रद्द करें।</string>
     <string name="feature_onboarding_ui_plans_unavailable">प्लान लोड नहीं हो सके। अपना कनेक्शन जाँचें।</string>
     <string name="feature_onboarding_ui_email_title">आपका ईमेल क्या है?</string>
-    <string name="feature_onboarding_ui_email_body">इसी से आप साइन इन करेंगे, और पासवर्ड बनाने का लिंक हम यहीं भेजेंगे।</string>
+    <string name="feature_onboarding_ui_email_body">इसी से आप Securo में साइन इन करेंगे।</string>
     <string name="feature_onboarding_ui_email_label">ईमेल</string>
     <string name="feature_onboarding_ui_email_invalid">मान्य ईमेल दर्ज करें।</string>
     <string name="feature_onboarding_ui_email_continue">भुगतान पर जाएँ</string>

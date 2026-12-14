@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Si rinnova automaticamente. Disdici quando vuoi in Google Play, in Abbonamenti.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Impossibile caricare i piani. Controlla la connessione.</string>
     <string name="feature_onboarding_ui_email_title">Qual è la tua email?</string>
-    <string name="feature_onboarding_ui_email_body">La userai per accedere e lì ti mandiamo il link per creare la password.</string>
+    <string name="feature_onboarding_ui_email_body">La userai per accedere a Securo.</string>
     <string name="feature_onboarding_ui_email_label">Email</string>
     <string name="feature_onboarding_ui_email_invalid">Inserisci un’email valida.</string>
     <string name="feature_onboarding_ui_email_continue">Continua al pagamento</string>

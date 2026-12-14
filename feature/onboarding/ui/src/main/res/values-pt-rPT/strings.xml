@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Renova automaticamente. Cancele quando quiser no Google Play, em Subscrições.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Não foi possível carregar os planos. Verifique a ligação.</string>
     <string name="feature_onboarding_ui_email_title">Qual é o seu e-mail?</string>
-    <string name="feature_onboarding_ui_email_body">É com ele que entra no Securo. Enviamos para lá a ligação para criar a sua palavra-passe.</string>
+    <string name="feature_onboarding_ui_email_body">É com ele que vai entrar no Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>
     <string name="feature_onboarding_ui_email_invalid">Introduza um e-mail válido.</string>
     <string name="feature_onboarding_ui_email_continue">Continuar para o pagamento</string>

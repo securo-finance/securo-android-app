@@ -104,7 +104,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Renews automatically. Cancel anytime in Google Play, under Subscriptions.</string>
     <string name="feature_onboarding_ui_plans_unavailable">The plans couldn\'t be loaded. Check your connection.</string>
     <string name="feature_onboarding_ui_email_title">What\'s your email?</string>
-    <string name="feature_onboarding_ui_email_body">You\'ll sign in with it, and we\'ll send the link to create your password there.</string>
+    <string name="feature_onboarding_ui_email_body">You\'ll sign in to Securo with it.</string>
     <string name="feature_onboarding_ui_email_label">Email</string>
     <string name="feature_onboarding_ui_email_invalid">Enter a valid email.</string>
     <string name="feature_onboarding_ui_email_continue">Continue to payment</string>

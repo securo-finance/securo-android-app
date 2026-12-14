@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Ανανεώνεται αυτόματα. Ακυρώστε όποτε θέλετε στο Google Play, στις Συνδρομές.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Δεν ήταν δυνατή η φόρτωση των προγραμμάτων. Ελέγξτε τη σύνδεσή σας.</string>
     <string name="feature_onboarding_ui_email_title">Ποιο είναι το email σας;</string>
-    <string name="feature_onboarding_ui_email_body">Με αυτό θα συνδέεστε, και εκεί θα στείλουμε τον σύνδεσμο για να δημιουργήσετε κωδικό.</string>
+    <string name="feature_onboarding_ui_email_body">Με αυτό θα συνδέεστε στο Securo.</string>
     <string name="feature_onboarding_ui_email_label">Email</string>
     <string name="feature_onboarding_ui_email_invalid">Εισαγάγετε ένα έγκυρο email.</string>
     <string name="feature_onboarding_ui_email_continue">Συνέχεια στην πληρωμή</string>

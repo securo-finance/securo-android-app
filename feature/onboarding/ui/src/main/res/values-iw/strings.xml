@@ -98,7 +98,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">מתחדש אוטומטית. אפשר לבטל בכל עת ב־Google Play, תחת מינויים.</string>
     <string name="feature_onboarding_ui_plans_unavailable">לא ניתן לטעון את התוכניות. בדקו את החיבור.</string>
     <string name="feature_onboarding_ui_email_title">מה כתובת האימייל שלך?</string>
-    <string name="feature_onboarding_ui_email_body">בה תתחברו, ואליה נשלח את הקישור ליצירת הסיסמה.</string>
+    <string name="feature_onboarding_ui_email_body">בה תתחברו ל-Securo.</string>
     <string name="feature_onboarding_ui_email_label">אימייל</string>
     <string name="feature_onboarding_ui_email_invalid">הזינו כתובת אימייל תקינה.</string>
     <string name="feature_onboarding_ui_email_continue">המשך לתשלום</string>

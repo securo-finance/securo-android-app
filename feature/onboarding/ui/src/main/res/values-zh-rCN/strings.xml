@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">自动续订。可随时在 Google Play 的“订阅”中取消。</string>
     <string name="feature_onboarding_ui_plans_unavailable">无法加载方案，请检查网络连接。</string>
     <string name="feature_onboarding_ui_email_title">你的邮箱是？</string>
-    <string name="feature_onboarding_ui_email_body">你将用它登录，设置密码的链接也会发到这里。</string>
+    <string name="feature_onboarding_ui_email_body">你将用它登录 Securo。</string>
     <string name="feature_onboarding_ui_email_label">邮箱</string>
     <string name="feature_onboarding_ui_email_invalid">请输入有效的邮箱。</string>
     <string name="feature_onboarding_ui_email_continue">继续付款</string>

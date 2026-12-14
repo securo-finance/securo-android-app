@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Odnawia się automatycznie. Anuluj w każdej chwili w Google Play, w sekcji Subskrypcje.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Nie udało się wczytać planów. Sprawdź połączenie.</string>
     <string name="feature_onboarding_ui_email_title">Jaki jest Twój e-mail?</string>
-    <string name="feature_onboarding_ui_email_body">Będziesz się nim logować i tam wyślemy link do utworzenia hasła.</string>
+    <string name="feature_onboarding_ui_email_body">Będziesz się nim logować do Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>
     <string name="feature_onboarding_ui_email_invalid">Wpisz prawidłowy e-mail.</string>
     <string name="feature_onboarding_ui_email_continue">Przejdź do płatności</string>

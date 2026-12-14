@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Продлевается автоматически. Отменить можно в любой момент в Google Play, в разделе «Подписки».</string>
     <string name="feature_onboarding_ui_plans_unavailable">Не удалось загрузить тарифы. Проверьте подключение.</string>
     <string name="feature_onboarding_ui_email_title">Ваш адрес электронной почты?</string>
-    <string name="feature_onboarding_ui_email_body">С ним вы будете входить, и на него мы отправим ссылку для создания пароля.</string>
+    <string name="feature_onboarding_ui_email_body">С ним вы будете входить в Securo.</string>
     <string name="feature_onboarding_ui_email_label">Эл. почта</string>
     <string name="feature_onboarding_ui_email_invalid">Введите корректный адрес.</string>
     <string name="feature_onboarding_ui_email_continue">Перейти к оплате</string>

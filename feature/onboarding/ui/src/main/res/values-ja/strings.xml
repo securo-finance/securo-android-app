@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">自動更新されます。Google Play の「定期購入」からいつでも解約できます。</string>
     <string name="feature_onboarding_ui_plans_unavailable">プランを読み込めませんでした。接続を確認してください。</string>
     <string name="feature_onboarding_ui_email_title">メールアドレスを入力</string>
-    <string name="feature_onboarding_ui_email_body">ログインに使います。パスワード作成用のリンクもこちらに送ります。</string>
+    <string name="feature_onboarding_ui_email_body">Securo へのログインに使います。</string>
     <string name="feature_onboarding_ui_email_label">メールアドレス</string>
     <string name="feature_onboarding_ui_email_invalid">有効なメールアドレスを入力してください。</string>
     <string name="feature_onboarding_ui_email_continue">お支払いへ進む</string>

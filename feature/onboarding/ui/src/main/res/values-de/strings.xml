@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Verlängert sich automatisch. Jederzeit in Google Play unter Abos kündbar.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Die Tarife konnten nicht geladen werden. Prüfe deine Verbindung.</string>
     <string name="feature_onboarding_ui_email_title">Wie lautet deine E-Mail-Adresse?</string>
-    <string name="feature_onboarding_ui_email_body">Damit meldest du dich an, und dorthin schicken wir den Link zum Erstellen deines Passworts.</string>
+    <string name="feature_onboarding_ui_email_body">Damit meldest du dich bei Securo an.</string>
     <string name="feature_onboarding_ui_email_label">E-Mail</string>
     <string name="feature_onboarding_ui_email_invalid">Gib eine gültige E-Mail-Adresse ein.</string>
     <string name="feature_onboarding_ui_email_continue">Weiter zur Zahlung</string>

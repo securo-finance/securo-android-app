@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Wordt automatisch verlengd. Zeg op wanneer je wilt in Google Play, onder Abonnementen.</string>
     <string name="feature_onboarding_ui_plans_unavailable">De abonnementen konden niet worden geladen. Controleer je verbinding.</string>
     <string name="feature_onboarding_ui_email_title">Wat is je e-mailadres?</string>
-    <string name="feature_onboarding_ui_email_body">Hiermee log je in, en we sturen er de link naartoe om je wachtwoord te maken.</string>
+    <string name="feature_onboarding_ui_email_body">Hiermee log je in bij Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>
     <string name="feature_onboarding_ui_email_invalid">Vul een geldig e-mailadres in.</string>
     <string name="feature_onboarding_ui_email_continue">Doorgaan naar betalen</string>

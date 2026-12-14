@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Renouvellement automatique. Résiliez quand vous voulez dans Google Play, sous Abonnements.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Impossible de charger les formules. Vérifiez votre connexion.</string>
     <string name="feature_onboarding_ui_email_title">Quelle est votre adresse e-mail ?</string>
-    <string name="feature_onboarding_ui_email_body">Elle vous servira à vous connecter, et nous y enverrons le lien pour créer votre mot de passe.</string>
+    <string name="feature_onboarding_ui_email_body">Elle vous servira à vous connecter à Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>
     <string name="feature_onboarding_ui_email_invalid">Saisissez une adresse e-mail valide.</string>
     <string name="feature_onboarding_ui_email_continue">Continuer vers le paiement</string>

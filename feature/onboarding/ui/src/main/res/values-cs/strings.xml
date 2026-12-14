@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Obnovuje se automaticky. Zrušit lze kdykoli v Google Play v sekci Odběry.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Tarify se nepodařilo načíst. Zkontrolujte připojení.</string>
     <string name="feature_onboarding_ui_email_title">Jaký je váš e-mail?</string>
-    <string name="feature_onboarding_ui_email_body">Budete se jím přihlašovat a pošleme na něj odkaz pro vytvoření hesla.</string>
+    <string name="feature_onboarding_ui_email_body">Budete se jím přihlašovat do Securo.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>
     <string name="feature_onboarding_ui_email_invalid">Zadejte platný e-mail.</string>
     <string name="feature_onboarding_ui_email_continue">Pokračovat k platbě</string>

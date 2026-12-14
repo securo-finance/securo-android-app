@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Automatikusan megújul. Bármikor lemondhatod a Google Playben, az Előfizetések alatt.</string>
     <string name="feature_onboarding_ui_plans_unavailable">Nem sikerült betölteni a csomagokat. Ellenőrizd a kapcsolatot.</string>
     <string name="feature_onboarding_ui_email_title">Mi az e-mail-címed?</string>
-    <string name="feature_onboarding_ui_email_body">Ezzel jelentkezel be, és ide küldjük a jelszó létrehozásához szükséges linket.</string>
+    <string name="feature_onboarding_ui_email_body">Ezzel jelentkezel be a Securóba.</string>
     <string name="feature_onboarding_ui_email_label">E-mail</string>
     <string name="feature_onboarding_ui_email_invalid">Adj meg érvényes e-mail-címet.</string>
     <string name="feature_onboarding_ui_email_continue">Tovább a fizetéshez</string>

@@ -95,7 +95,7 @@
     <string name="feature_onboarding_ui_plans_fine_print">Поновлюється автоматично. Скасувати можна будь-коли в Google Play, у розділі «Підписки».</string>
     <string name="feature_onboarding_ui_plans_unavailable">Не вдалося завантажити тарифи. Перевірте з’єднання.</string>
     <string name="feature_onboarding_ui_email_title">Яка ваша електронна пошта?</string>
-    <string name="feature_onboarding_ui_email_body">Нею ви входитимете, і на неї ми надішлемо посилання для створення пароля.</string>
+    <string name="feature_onboarding_ui_email_body">Нею ви входитимете в Securo.</string>
     <string name="feature_onboarding_ui_email_label">Ел. пошта</string>
     <string name="feature_onboarding_ui_email_invalid">Введіть дійсну адресу.</string>
     <string name="feature_onboarding_ui_email_continue">Перейти до оплати</string>
