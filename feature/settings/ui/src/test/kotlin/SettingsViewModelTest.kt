@@ -20,6 +20,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import com.usesecuro.feature.onboarding.repositoryapi.CurrentSubscription
+import com.usesecuro.feature.onboarding.repositoryapi.StoreSubscription
+import com.usesecuro.feature.onboarding.testing.FakeSubscriptionStore
+import java.util.Optional
 import org.junit.Test
 
 class SettingsViewModelTest {
@@ -31,7 +35,31 @@ class SettingsViewModelTest {
     private val auth = FakeAuthRepository()
     private val files = FakeDocumentFiles()
     private val notifications = FakeNotificationsRepository()
-    private val viewModel by lazy { SettingsViewModel(settings, auth, files, notifications) }
+    private var store: FakeSubscriptionStore? = null
+    private val viewModel by lazy { SettingsViewModel(settings, auth, files, notifications, Optional.ofNullable(store)) }
+
+    @Test
+    fun showsTheSubscriptionTheStoreChargesForAndReadsItAgainOnReturn() = runTest {
+        val fake = FakeSubscriptionStore().also { store = it }
+        fake.nextCurrent = CurrentSubscription.Active(StoreSubscription("Securo Completo", renews = true, manageUrl = "https://store.example/completo"))
+        viewModel.onAction(SettingsAction.RefreshUser)
+        viewModel.uiState.test {
+            assertEquals(fake.nextCurrent, expectMostRecentItem().subscription)
+
+            // Cancelled on the store's page, then back in the app.
+            fake.nextCurrent = CurrentSubscription.Active(StoreSubscription("Securo Completo", renews = false, manageUrl = "https://store.example/completo"))
+            viewModel.onAction(SettingsAction.RefreshUser)
+            assertEquals(false, (expectMostRecentItem().subscription as CurrentSubscription.Active).subscription.renews)
+        }
+    }
+
+    @Test
+    fun aBuildWithoutAStoreShowsNoSubscription() = runTest {
+        viewModel.onAction(SettingsAction.RefreshUser)
+        viewModel.uiState.test {
+            assertEquals(null, expectMostRecentItem().subscription)
+        }
+    }
 
     @Test
     fun linksToNotificationSettingsOnlyWhenTheServerHasNotifications() = runTest {

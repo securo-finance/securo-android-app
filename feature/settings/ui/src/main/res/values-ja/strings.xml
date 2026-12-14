@@ -265,4 +265,8 @@
     <string name="feature_settings_ui_page_security_body">指紋、パスワード、2段階認証</string>
     <string name="feature_settings_ui_page_transactions_body">税金と手数料、添付ファイル</string>
     <string name="feature_settings_ui_page_data_body">オフラインコピー、バックアップ、エクスポート</string>
+    <string name="feature_settings_ui_subscription">サブスクリプション</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · 自動更新</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · 解約済み、支払い済み期間の終了まで有効</string>
+    <string name="feature_settings_ui_subscription_elsewhere">ウェブサイトまたは別の Google アカウントで登録済み: 登録した場所で管理してください</string>
 </resources>

@@ -267,4 +267,8 @@
     <string name="feature_settings_ui_page_security_body">Vingerafdruk, wachtwoord, verificatie in twee stappen</string>
     <string name="feature_settings_ui_page_transactions_body">Belastingen en kosten, bijlagen</string>
     <string name="feature_settings_ui_page_data_body">Offline kopie, back-ups, exporteren</string>
+    <string name="feature_settings_ui_subscription">Abonnement</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · wordt automatisch verlengd</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · opgezegd, loopt tot het einde van de betaalde periode</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Afgesloten op de website of met een ander Google-account: beheer het waar je het afsloot</string>
 </resources>

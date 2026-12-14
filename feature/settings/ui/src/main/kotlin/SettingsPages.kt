@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.foundation.layout.Column
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.currency.display
+import com.usesecuro.feature.onboarding.repositoryapi.CurrentSubscription
 import com.usesecuro.feature.workspaces.repositoryapi.Workspace
 import com.usesecuro.feature.workspaces.repositoryapi.WorkspaceKind
 
@@ -69,6 +70,8 @@ internal class SettingsRowActions(
     val onChangeServer: () -> Unit = {},
     val onSignOut: () -> Unit = {},
     val onDeleteAccount: () -> Unit = {},
+    /** Opens the store's own page for the subscription. */
+    val onManageSubscription: (String) -> Unit = {},
     val onOpenBackups: () -> Unit = {},
     val onExport: () -> Unit = {},
     val onAccountantExport: () -> Unit = {},
@@ -96,6 +99,8 @@ internal fun LazyListScope.accountSection(uiState: SettingsUiState, workspace: W
             onClick = actions.onPickCurrency,
         )
     }
+    // On the hosted Securo sold in a store: what the store charges and where to manage it.
+    uiState.subscription?.let { subscription -> subscriptionRow(subscription, uiState.serverHost, actions.onManageSubscription) }
     item { ActionRow(R.string.feature_settings_ui_change_server, onClick = actions.onChangeServer) }
     item { ActionRow(R.string.feature_settings_ui_sign_out, onClick = actions.onSignOut) }
     // Play's account deletion requirement. On the hosted Securo it is a request to the team; on a
@@ -113,6 +118,42 @@ internal fun LazyListScope.accountSection(uiState: SettingsUiState, workspace: W
             destructive = true,
             onClick = actions.onDeleteAccount,
         )
+    }
+}
+
+/**
+ * The subscription on the hosted Securo. The store keeps the payment, so the row tells what it
+ * charges for and opens the store's own page; nothing is bought or cancelled in the app. A
+ * subscription made on the website (or on another store account) is only named, with no link:
+ * it is managed where it was made.
+ */
+private fun LazyListScope.subscriptionRow(
+    subscription: CurrentSubscription,
+    serverHost: String?,
+    onManage: (String) -> Unit,
+) {
+    when (subscription) {
+        is CurrentSubscription.Active -> item {
+            if (!isHostedSecuro(serverHost)) return@item
+            val held = subscription.subscription
+            val plan = held.planName ?: stringResource(R.string.feature_settings_ui_subscription_plan_fallback)
+            ActionRow(
+                R.string.feature_settings_ui_subscription,
+                subtitle = stringResource(
+                    if (held.renews) R.string.feature_settings_ui_subscription_renews else R.string.feature_settings_ui_subscription_ends,
+                    plan,
+                ),
+                onClick = { onManage(held.manageUrl) },
+            )
+        }
+        CurrentSubscription.None -> item {
+            if (!isHostedSecuro(serverHost)) return@item
+            InfoRow(
+                stringResource(R.string.feature_settings_ui_subscription),
+                stringResource(R.string.feature_settings_ui_subscription_elsewhere),
+            )
+        }
+        CurrentSubscription.Unknown -> Unit
     }
 }
 

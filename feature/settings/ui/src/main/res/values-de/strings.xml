@@ -267,4 +267,8 @@
     <string name="feature_settings_ui_page_security_body">Fingerabdruck, Passwort, Zwei-Faktor</string>
     <string name="feature_settings_ui_page_transactions_body">Steuern &amp; Gebühren, Anhänge</string>
     <string name="feature_settings_ui_page_data_body">Offline-Kopie, Backups, Export</string>
+    <string name="feature_settings_ui_subscription">Abo</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · verlängert sich automatisch</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · gekündigt, läuft bis zum Ende des bezahlten Zeitraums</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Auf der Website oder mit einem anderen Google-Konto abgeschlossen: dort verwalten, wo du es abgeschlossen hast</string>
 </resources>

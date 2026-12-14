@@ -101,14 +101,27 @@ internal class GooglePlayStore(context: Context) : PlayStore {
         }
     }
 
-    override suspend fun unconfirmed(): List<String> {
-        if (!connect()) return emptyList()
+    override suspend fun unconfirmed(): List<String> = subscriptions().orEmpty()
+        .filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
+        .map { it.purchaseToken }
+
+    override suspend fun owned(): List<PlayOwned>? = subscriptions()
+        ?.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+        ?.map { purchase ->
+            PlayOwned(
+                productIds = purchase.productsList.map { it.productId },
+                autoRenewing = purchase.productsList.any { it.isAutoRenewing == true },
+                confirmed = purchase.isAcknowledged,
+            )
+        }
+
+    /** Play's current subscriptions (active, in grace or cancelled until the period ends). */
+    private suspend fun subscriptions(): List<Purchase>? {
+        if (!connect()) return null
         val params = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
         val result = client.queryPurchasesAsync(params)
-        if (result.billingResult.responseCode != BillingResponseCode.OK) return emptyList()
+        if (result.billingResult.responseCode != BillingResponseCode.OK) return null
         return result.purchasesList
-            .filter { it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isAcknowledged }
-            .map { it.purchaseToken }
     }
 
     private suspend fun connect(): Boolean {

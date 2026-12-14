@@ -269,4 +269,8 @@
     <string name="feature_settings_ui_page_security_body">Impressão digital, palavra-passe, verificação em dois passos</string>
     <string name="feature_settings_ui_page_transactions_body">Taxas e comissões, anexos</string>
     <string name="feature_settings_ui_page_data_body">Cópia offline, cópias de segurança, exportar</string>
+    <string name="feature_settings_ui_subscription">Subscrição</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · renova automaticamente</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · cancelada, válida até ao fim do período pago</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Feita no site ou noutra conta Google: gira-a onde subscreveu</string>
 </resources>

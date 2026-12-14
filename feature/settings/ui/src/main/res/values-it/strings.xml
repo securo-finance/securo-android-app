@@ -269,4 +269,8 @@
     <string name="feature_settings_ui_page_security_body">Impronta, password, verifica in due passaggi</string>
     <string name="feature_settings_ui_page_transactions_body">Tasse e commissioni, allegati</string>
     <string name="feature_settings_ui_page_data_body">Copia offline, backup, esporta</string>
+    <string name="feature_settings_ui_subscription">Abbonamento</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · si rinnova automaticamente</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · annullato, valido fino alla fine del periodo pagato</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Fatto sul sito o con un altro account Google: gestiscilo dove ti sei abbonato</string>
 </resources>

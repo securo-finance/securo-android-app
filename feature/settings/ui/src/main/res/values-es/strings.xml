@@ -269,4 +269,8 @@
     <string name="feature_settings_ui_page_security_body">Huella, contraseña, verificación en dos pasos</string>
     <string name="feature_settings_ui_page_transactions_body">Impuestos y comisiones, adjuntos</string>
     <string name="feature_settings_ui_page_data_body">Copia sin conexión, copias de seguridad, exportar</string>
+    <string name="feature_settings_ui_subscription">Suscripción</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · se renueva automáticamente</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · cancelada, sigue hasta el final del periodo pagado</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Hecha en el sitio web o con otra cuenta de Google: gestiónala donde te suscribiste</string>
 </resources>

@@ -284,4 +284,9 @@
     <string name="feature_settings_ui_page_security_body">Fingerprint, password, two-step verification</string>
     <string name="feature_settings_ui_page_transactions_body">Taxes &amp; Fees, attachments</string>
     <string name="feature_settings_ui_page_data_body">Offline copy, backups, export</string>
+    <string name="feature_settings_ui_subscription">Subscription</string>
+    <string name="feature_settings_ui_subscription_plan_fallback" translatable="false">Securo</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · renews automatically</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · cancelled, runs until the end of the paid period</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Made on the website or with another Google account: manage it where you subscribed</string>
 </resources>

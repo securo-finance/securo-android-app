@@ -277,4 +277,8 @@
     <string name="feature_settings_ui_page_security_body">טביעת אצבע, סיסמה, אימות דו־שלבי</string>
     <string name="feature_settings_ui_page_transactions_body">מסים ועמלות, קבצים מצורפים</string>
     <string name="feature_settings_ui_page_data_body">עותק לא מקוון, גיבויים, ייצוא</string>
+    <string name="feature_settings_ui_subscription">מינוי</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · מתחדש אוטומטית</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · בוטל, בתוקף עד סוף התקופה ששולמה</string>
+    <string name="feature_settings_ui_subscription_elsewhere">נעשה באתר או בחשבון Google אחר: נהלו אותו במקום שבו נרשמתם</string>
 </resources>

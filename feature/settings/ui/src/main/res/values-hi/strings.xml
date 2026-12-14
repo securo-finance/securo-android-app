@@ -267,4 +267,8 @@
     <string name="feature_settings_ui_page_security_body">फ़िंगरप्रिंट, पासवर्ड, दो-चरणीय सत्यापन</string>
     <string name="feature_settings_ui_page_transactions_body">कर और शुल्क, अटैचमेंट</string>
     <string name="feature_settings_ui_page_data_body">ऑफ़लाइन कॉपी, बैकअप, एक्सपोर्ट</string>
+    <string name="feature_settings_ui_subscription">सदस्यता</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · अपने-आप नवीनीकृत होती है</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · रद्द, भुगतान की गई अवधि के अंत तक चलेगी</string>
+    <string name="feature_settings_ui_subscription_elsewhere">वेबसाइट पर या किसी दूसरे Google खाते से ली गई: इसे वहीं प्रबंधित करें जहाँ से ली थी</string>
 </resources>

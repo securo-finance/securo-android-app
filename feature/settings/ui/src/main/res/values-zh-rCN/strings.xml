@@ -265,4 +265,8 @@
     <string name="feature_settings_ui_page_security_body">指纹、密码、两步验证</string>
     <string name="feature_settings_ui_page_transactions_body">税费、附件</string>
     <string name="feature_settings_ui_page_data_body">离线副本、备份、导出</string>
+    <string name="feature_settings_ui_subscription">订阅</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · 自动续订</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · 已取消，有效期至已付费周期结束</string>
+    <string name="feature_settings_ui_subscription_elsewhere">在网站上或通过其他 Google 帐号订阅:请在订阅的地方管理</string>
 </resources>

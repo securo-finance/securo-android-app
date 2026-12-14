@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.testing
 
 import com.usesecuro.feature.onboarding.repositoryapi.BillingCycle
+import com.usesecuro.feature.onboarding.repositoryapi.CurrentSubscription
 import com.usesecuro.feature.onboarding.repositoryapi.Offer
 import com.usesecuro.feature.onboarding.repositoryapi.OfferPlan
 import com.usesecuro.feature.onboarding.repositoryapi.OfferResult
@@ -16,6 +17,7 @@ class FakeSubscriptionStore : SubscriptionStore {
 
     var nextOffer: OfferResult = OfferResult.Ready(SampleOffer)
     var nextSubscribeResult: SubscribeResult? = null
+    var nextCurrent: CurrentSubscription = CurrentSubscription.None
 
     /** When set, the purchase waits for it, so a test can look at the "paying" state. */
     var subscribeGate: CompletableDeferred<Unit>? = null
@@ -24,6 +26,8 @@ class FakeSubscriptionStore : SubscriptionStore {
     val purchases = mutableListOf<Triple<String, BillingCycle, String>>()
 
     override suspend fun offer(): OfferResult = nextOffer
+
+    override suspend fun current(): CurrentSubscription = nextCurrent
 
     override suspend fun subscribe(plan: OfferPlan, cycle: BillingCycle, email: String): SubscribeResult {
         purchases += Triple(plan.id, cycle, email)

@@ -12,6 +12,8 @@ import com.usesecuro.feature.auth.repositoryapi.AuthRepository
 import com.usesecuro.feature.notifications.repositoryapi.NotificationsRepository
 import com.usesecuro.feature.auth.repositoryapi.FingerprintAvailability
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
+import com.usesecuro.feature.onboarding.repositoryapi.CurrentSubscription
+import com.usesecuro.feature.onboarding.repositoryapi.SubscriptionStore
 import com.usesecuro.feature.settings.repositoryapi.SettingsError
 import com.usesecuro.feature.settings.repositoryapi.SettingsRepository
 import com.usesecuro.feature.settings.repositoryapi.SettingsResult
@@ -21,6 +23,8 @@ import kotlinx.datetime.LocalDate
 import java.security.GeneralSecurityException
 import javax.crypto.Cipher
 import javax.inject.Inject
+import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -50,6 +54,8 @@ internal data class SettingsUiState(
     val currencies: List<SupportedCurrency> = emptyList(),
     /** The server has notifications (Securo 0.23 or newer): Preferences links to their settings. */
     val notificationsAvailable: Boolean = false,
+    /** What the store charges for, on builds sold in one; `null` on others or before it answered. */
+    val subscription: CurrentSubscription? = null,
 )
 
 internal sealed interface SettingsMessage {
@@ -118,7 +124,10 @@ internal class SettingsViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val documentFiles: DocumentFiles,
     notificationsRepository: NotificationsRepository,
+    subscriptionStore: Optional<SubscriptionStore>,
 ) : ViewModel() {
+
+    private val store: SubscriptionStore? = subscriptionStore.getOrNull()
 
     private val local = MutableStateFlow(Local())
 
@@ -141,6 +150,7 @@ internal class SettingsViewModel @Inject constructor(
             message = local.message,
             currencies = local.currencies,
             notificationsAvailable = notificationsAvailable,
+            subscription = local.subscription,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
@@ -229,7 +239,9 @@ internal class SettingsViewModel @Inject constructor(
             }
 
             SettingsAction.DisableFingerprint -> launch { authRepository.disableFingerprint() }
+            // Back from two-step verification, or from the store's page after a cancel or a change of plan.
             SettingsAction.RefreshUser -> launch {
+                store?.let { store -> local.update { it.copy(subscription = store.current()) } }
                 (settingsRepository.signedInUser() as? SettingsResult.Success)?.let { user ->
                     local.update {
                         it.copy(
@@ -382,5 +394,6 @@ internal class SettingsViewModel @Inject constructor(
         val isWorking: Boolean = false,
         val message: SettingsMessage? = null,
         val currencies: List<SupportedCurrency> = emptyList(),
+        val subscription: CurrentSubscription? = null,
     )
 }

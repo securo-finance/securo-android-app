@@ -271,4 +271,8 @@
     <string name="feature_settings_ui_page_security_body">Odtlačok prsta, heslo, dvojstupňové overenie</string>
     <string name="feature_settings_ui_page_transactions_body">Dane a poplatky, prílohy</string>
     <string name="feature_settings_ui_page_data_body">Offline kópia, zálohy, export</string>
+    <string name="feature_settings_ui_subscription">Predplatné</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · obnovuje sa automaticky</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · zrušené, platí do konca zaplateného obdobia</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Uzavreté na webe alebo s iným účtom Google: spravujte ho tam, kde ste ho uzavreli</string>
 </resources>

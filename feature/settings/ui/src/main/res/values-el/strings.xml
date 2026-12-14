@@ -267,4 +267,8 @@
     <string name="feature_settings_ui_page_security_body">Δακτυλικό αποτύπωμα, κωδικός, επαλήθευση δύο βημάτων</string>
     <string name="feature_settings_ui_page_transactions_body">Φόροι &amp; Τέλη, συνημμένα</string>
     <string name="feature_settings_ui_page_data_body">Αντίγραφο εκτός σύνδεσης, αντίγραφα ασφαλείας, εξαγωγή</string>
+    <string name="feature_settings_ui_subscription">Συνδρομή</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · ανανεώνεται αυτόματα</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · ακυρώθηκε, ισχύει ως το τέλος της πληρωμένης περιόδου</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Έγινε στον ιστότοπο ή με άλλο λογαριασμό Google: διαχειριστείτε την εκεί όπου εγγραφήκατε</string>
 </resources>

@@ -130,6 +130,8 @@ internal fun SettingsScreen(
     val dims = MaterialTheme.dims
     val access = LocalWorkspaceAccess.current
     val activity = LocalActivity.current as? FragmentActivity
+    // The store's subscription page opens in the store app (or the browser without it).
+    val pageOpener = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     var dialog by rememberSaveable { mutableStateOf<Dialog?>(null) }
@@ -252,6 +254,7 @@ internal fun SettingsScreen(
                     onChangeServer = { dialog = Dialog.CHANGE_SERVER },
                     onSignOut = { dialog = Dialog.SIGN_OUT },
                     onDeleteAccount = { dialog = Dialog.DELETE_ACCOUNT },
+                    onManageSubscription = { url -> runCatching { pageOpener.openUri(url) } },
                     onOpenBackups = { afterIdentityCheck(onOpenBackups) },
                     onExport = { afterIdentityCheck { dialog = Dialog.EXPORT } },
                     onAccountantExport = { afterIdentityCheck { accountantSheet = true } },

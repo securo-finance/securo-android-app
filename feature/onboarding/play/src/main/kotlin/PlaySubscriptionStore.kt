@@ -1,11 +1,13 @@
 package com.usesecuro.feature.onboarding.play
 
 import com.usesecuro.feature.onboarding.repositoryapi.BillingCycle
+import com.usesecuro.feature.onboarding.repositoryapi.CurrentSubscription
 import com.usesecuro.feature.onboarding.repositoryapi.Offer
 import com.usesecuro.feature.onboarding.repositoryapi.OfferPlan
 import com.usesecuro.feature.onboarding.repositoryapi.OfferResult
 import com.usesecuro.feature.onboarding.repositoryapi.PlanPrice
 import com.usesecuro.feature.onboarding.repositoryapi.SubscribeResult
+import com.usesecuro.feature.onboarding.repositoryapi.StoreSubscription
 import com.usesecuro.feature.onboarding.repositoryapi.SubscriptionStore
 import kotlinx.coroutines.delay
 import java.math.BigDecimal
@@ -25,7 +27,7 @@ internal class PlaySubscriptionStore(
     private val play: PlayStore,
     private val accountId: () -> String,
     /** This app's package, which opens its own subscription on Play's page. */
-    packageName: String,
+    private val packageName: String,
     private val locale: () -> Locale = Locale::getDefault,
     private val pause: suspend (Long) -> Unit = { delay(it) },
 ) : SubscriptionStore {
@@ -59,6 +61,22 @@ internal class PlaySubscriptionStore(
         // who already had a trial is charged at once, and the screen must not say otherwise.
         val trialOnEvery = trialOfferId != null && found.values.all { it.trialOfferId == trialOfferId }
         return OfferResult.Ready(Offer(trialDays = if (trialOnEvery) offer.trialDays else 0, plans = plans))
+    }
+
+    override suspend fun current(): CurrentSubscription {
+        val owned = play.owned() ?: return CurrentSubscription.Unknown
+        // One the site never confirmed opened no account: it isn't this account's subscription.
+        val held = owned.firstOrNull { it.confirmed } ?: return CurrentSubscription.None
+        val productId = held.productIds.firstOrNull() ?: return CurrentSubscription.None
+        val planName = seller.offer()?.plans?.firstOrNull { it.productId == productId }?.name
+        return CurrentSubscription.Active(
+            StoreSubscription(
+                planName = planName,
+                renews = held.autoRenewing,
+                // Play's page for this one subscription, not the list of every app's.
+                manageUrl = "https://play.google.com/store/account/subscriptions?sku=$productId&package=$packageName",
+            ),
+        )
     }
 
     override suspend fun subscribe(plan: OfferPlan, cycle: BillingCycle, email: String): SubscribeResult {

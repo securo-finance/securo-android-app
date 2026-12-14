@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.play
 
 import com.usesecuro.feature.onboarding.repositoryapi.BillingCycle
+import com.usesecuro.feature.onboarding.repositoryapi.CurrentSubscription
 import com.usesecuro.feature.onboarding.repositoryapi.OfferResult
 import com.usesecuro.feature.onboarding.repositoryapi.SubscribeResult
 import kotlinx.coroutines.test.runTest
@@ -9,6 +10,8 @@ import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -41,6 +44,41 @@ class PlaySubscriptionStoreTest {
     @Test
     fun `renewing opens this app's own subscription on Play`() {
         assertEquals("https://play.google.com/store/account/subscriptions?package=com.usesecuro.securoapp", store.manageUrl)
+    }
+
+    @Test
+    fun `the subscription held names the site's plan and opens its own page on Play`() = runTest {
+        site.enqueue(MockResponse(body = OFFER))
+        play.owned = listOf(PlayOwned(listOf("completo"), autoRenewing = false, confirmed = true))
+
+        val held = (store.current() as CurrentSubscription.Active).subscription
+
+        assertEquals("Securo Completo", held.planName)
+        assertFalse(held.renews)
+        assertEquals(
+            "https://play.google.com/store/account/subscriptions?sku=completo&package=com.usesecuro.securoapp",
+            held.manageUrl,
+        )
+    }
+
+    @Test
+    fun `the subscription still shows without its name when the site doesn't answer`() = runTest {
+        site.enqueue(MockResponse(code = 503))
+        play.owned = listOf(PlayOwned(listOf("essencial"), autoRenewing = true, confirmed = true))
+
+        val held = (store.current() as CurrentSubscription.Active).subscription
+
+        assertNull(held.planName)
+        assertTrue(held.renews)
+    }
+
+    @Test
+    fun `a purchase the site never confirmed is not the account's subscription`() = runTest {
+        play.owned = listOf(PlayOwned(listOf("essencial"), autoRenewing = true, confirmed = false))
+        assertEquals(CurrentSubscription.None, store.current())
+
+        play.owned = null
+        assertEquals(CurrentSubscription.Unknown, store.current())
     }
 
     @Test
@@ -255,6 +293,10 @@ class PlaySubscriptionStoreTest {
         }
 
         override suspend fun unconfirmed(): List<String> = unconfirmed
+
+        var owned: List<PlayOwned>? = emptyList()
+
+        override suspend fun owned(): List<PlayOwned>? = owned
     }
 
     private companion object {

@@ -68,6 +68,30 @@ sealed interface SubscribeResult {
 }
 
 /**
+ * A subscription the store holds for the person signed in to the store on this phone.
+ *
+ * @property planName the plan's name as the site sells it; `null` when the site couldn't be asked.
+ * @property renews `false` once the person cancelled it: it still runs until the end of the paid
+ * period, then the hosted account is suspended.
+ * @property manageUrl the store's page for this subscription: cancel, change plan, payment method.
+ */
+data class StoreSubscription(
+    val planName: String?,
+    val renews: Boolean,
+    val manageUrl: String,
+)
+
+sealed interface CurrentSubscription {
+    data class Active(val subscription: StoreSubscription) : CurrentSubscription
+
+    /** The store holds none for this phone's store account: paid on the site, or on another account. */
+    data object None : CurrentSubscription
+
+    /** The store couldn't be asked (no store app, offline). */
+    data object Unknown : CurrentSubscription
+}
+
+/**
  * Selling the hosted Securo through an app store. Only builds sold in a store have one; the others
  * only sign in.
  */
@@ -79,6 +103,9 @@ interface SubscriptionStore {
     val manageUrl: String
 
     suspend fun offer(): OfferResult
+
+    /** The subscription this store charges for, as the store tells it to this phone. */
+    suspend fun current(): CurrentSubscription
 
     /** Opens the store's payment sheet for [plan] on [cycle], then opens the account for [email]. */
     suspend fun subscribe(plan: OfferPlan, cycle: BillingCycle, email: String): SubscribeResult

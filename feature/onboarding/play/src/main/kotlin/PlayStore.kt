@@ -27,6 +27,17 @@ internal sealed interface PlayPurchase {
     data object Failed : PlayPurchase
 }
 
+/**
+ * A subscription Play holds for the Google account on this phone.
+ *
+ * @property confirmed the site acknowledged it, so an account was opened for it.
+ */
+internal data class PlayOwned(
+    val productIds: List<String>,
+    val autoRenewing: Boolean,
+    val confirmed: Boolean,
+)
+
 /** What the app asks of Google Play. Kept narrow so the selling logic is tested without Play. */
 internal interface PlayStore {
     /**
@@ -44,4 +55,7 @@ internal interface PlayStore {
      * days. Empty when Play can't be reached.
      */
     suspend fun unconfirmed(): List<String>
+
+    /** The subscriptions Play holds and charges for; `null` when Play can't be reached. */
+    suspend fun owned(): List<PlayOwned>?
 }

@@ -269,4 +269,8 @@
     <string name="feature_settings_ui_page_security_body">Empreinte, mot de passe, validation en deux étapes</string>
     <string name="feature_settings_ui_page_transactions_body">Taxes et frais, pièces jointes</string>
     <string name="feature_settings_ui_page_data_body">Copie hors ligne, sauvegardes, export</string>
+    <string name="feature_settings_ui_subscription">Abonnement</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · renouvelé automatiquement</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · résilié, actif jusqu’à la fin de la période payée</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Souscrit sur le site ou avec un autre compte Google : gérez-le là où vous l’avez souscrit</string>
 </resources>

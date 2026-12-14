@@ -271,4 +271,8 @@
     <string name="feature_settings_ui_page_security_body">Odcisk palca, hasło, weryfikacja dwuetapowa</string>
     <string name="feature_settings_ui_page_transactions_body">Podatki i opłaty, załączniki</string>
     <string name="feature_settings_ui_page_data_body">Kopia offline, kopie zapasowe, eksport</string>
+    <string name="feature_settings_ui_subscription">Subskrypcja</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · odnawia się automatycznie</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · anulowana, działa do końca opłaconego okresu</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Wykupiona na stronie lub na innym koncie Google: zarządzaj nią tam, gdzie ją wykupiono</string>
 </resources>

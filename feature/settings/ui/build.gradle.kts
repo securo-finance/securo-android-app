@@ -43,6 +43,8 @@ dependencies {
     implementation(projects.feature.rules.navigation)
     implementation(projects.feature.imports.navigation)
     implementation(projects.feature.connections.navigation)
+    // Preferences › Account shows the subscription a store charges for, on builds sold in one.
+    implementation(projects.feature.onboarding.repositoryApi)
     // The QR code for setting up two-step verification.
     implementation(libs.zxing.core)
 
@@ -50,4 +52,5 @@ dependencies {
     testImplementation(projects.feature.notifications.testing)
 
     testImplementation(projects.feature.auth.testing)
+    testImplementation(projects.feature.onboarding.testing)
 }

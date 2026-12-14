@@ -271,4 +271,8 @@
     <string name="feature_settings_ui_page_security_body">Отпечаток, пароль, двухэтапная проверка</string>
     <string name="feature_settings_ui_page_transactions_body">Налоги и комиссии, вложения</string>
     <string name="feature_settings_ui_page_data_body">Офлайн-копия, резервные копии, экспорт</string>
+    <string name="feature_settings_ui_subscription">Подписка</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · продлевается автоматически</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · отменена, действует до конца оплаченного периода</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Оформлена на сайте или в другом аккаунте Google: управляйте ею там, где оформляли</string>
 </resources>

@@ -271,4 +271,8 @@
     <string name="feature_settings_ui_page_security_body">Відбиток, пароль, двоетапна перевірка</string>
     <string name="feature_settings_ui_page_transactions_body">Податки та комісії, вкладення</string>
     <string name="feature_settings_ui_page_data_body">Офлайн-копія, резервні копії, експорт</string>
+    <string name="feature_settings_ui_subscription">Підписка</string>
+    <string name="feature_settings_ui_subscription_renews">%1$s · подовжується автоматично</string>
+    <string name="feature_settings_ui_subscription_ends">%1$s · скасована, діє до кінця оплаченого періоду</string>
+    <string name="feature_settings_ui_subscription_elsewhere">Оформлена на сайті або в іншому обліковому записі Google: керуйте нею там, де оформлювали</string>
 </resources>
