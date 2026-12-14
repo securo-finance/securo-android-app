@@ -74,19 +74,20 @@ internal fun SignInScreen(
         onAction(SignInAction.BackToCredentials)
     }
 
+    val serverHost = shownServerHost(uiState.serverHost, stringResource(R.string.feature_auth_ui_hosted_server))
     AuthLayout(modifier = modifier) {
         uiState.notice?.let { NoticeBanner(it) }
         when (val step = uiState.step) {
             is SignInStep.Credentials -> CredentialsStep(
                 step,
-                uiState.serverHost,
+                serverHost,
                 uiState.canRegister,
                 uiState.canRecoverPassword,
                 onAction
             )
 
-            is SignInStep.Register -> RegisterStep(step, uiState.serverHost, onAction)
-            is SignInStep.ForgotPassword -> ForgotPasswordStep(step, uiState.serverHost, onAction)
+            is SignInStep.Register -> RegisterStep(step, serverHost, onAction)
+            is SignInStep.ForgotPassword -> ForgotPasswordStep(step, serverHost, onAction)
             is SignInStep.TwoFactor -> TwoFactorStep(step, onAction)
             is SignInStep.OfferFingerprint -> OfferFingerprintStep(step, onAction)
             SignInStep.Finishing -> Box(
