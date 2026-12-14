@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -64,6 +65,7 @@ internal fun OnboardingScreen(
 ) {
     val dims = MaterialTheme.dims
     val hasBackButton = uiState is OnboardingUiState.Plans || uiState is OnboardingUiState.Email
+    val scrollState = rememberScrollState()
     Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier
@@ -83,7 +85,7 @@ internal fun OnboardingScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(
                         start = dims.spacing.xl,
                         end = dims.spacing.xl,
@@ -138,6 +140,11 @@ internal fun OnboardingScreen(
                 }
             }
             if (uiState is OnboardingUiState.Plans) {
+                // A hairline where the plans run on under the pinned button, so the cut reads as
+                // "more above the button", not as the end of the list.
+                if (scrollState.canScrollForward) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                }
                 PlansFooter(
                     state = uiState,
                     onAction = onAction,

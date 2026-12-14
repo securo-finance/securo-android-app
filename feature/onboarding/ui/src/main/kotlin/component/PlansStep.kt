@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -30,6 +32,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -193,7 +197,13 @@ private fun PlanCard(
     val dims = MaterialTheme.dims
     val colors = MaterialTheme.colorScheme
     val price = plan.price(cycle)
-    Box {
+    // On a short phone the recommended plan, the one the step opens on, sits below the fold:
+    // scroll it into view, so what the button buys is on screen before it is tapped.
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(selected) {
+        if (selected) requester.bringIntoView()
+    }
+    Box(modifier = Modifier.bringIntoViewRequester(requester)) {
     Surface(
         shape = MaterialTheme.shapes.large,
         color = if (selected) colors.primaryContainer else colors.surfaceContainer,
