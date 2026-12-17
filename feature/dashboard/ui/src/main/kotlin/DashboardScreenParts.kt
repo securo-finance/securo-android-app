@@ -264,6 +264,7 @@ private fun DashboardCardFor(
             monthInProgress = p.monthInProgress,
         )
 
+        DashBoardItemsKeys.BALANCE_FLOW -> p.balanceFlow?.let { BalanceFlowCard(it) }
         DashBoardItemsKeys.SHORTCUTS -> HomeShortcuts(shortcuts)
 
         // The count is of every month (Securo's), so the row opens that same list, not this
@@ -294,7 +295,9 @@ private fun DashboardCardFor(
 }
 
 /**
- * The Stats view's cards, in order: under the "Updated" line, the summary leads, then what needs
+ * The Stats view's cards, in order: under the "Updated" line, the summary leads, with how the
+ * balance moved against past months under it ([DashboardPresentation.balanceFlow]; left out before
+ * the month has a balance), then what needs
  * attention (Expense, Income and Transfer are in the FAB menu, not a row of cards) ([attention] and the month's
  * transactions without a category; left out when there are none), spending by category with the
  * month's latest transactions ([hasRecent]) right under it (what was spent, then on what), and
@@ -313,6 +316,7 @@ internal fun dashboardCards(
 ): List<DashBoardItemsKeys> = buildList {
     add(DashBoardItemsKeys.UPDATED)
     add(DashBoardItemsKeys.SUMMARY)
+    if (p.balanceFlow != null) add(DashBoardItemsKeys.BALANCE_FLOW)
     if (p.uncategorizedCount > 0 || !attention.isEmpty) add(DashBoardItemsKeys.ATTENTION)
     add(DashBoardItemsKeys.CATEGORIES)
     if (hasRecent) add(DashBoardItemsKeys.RECENT)
@@ -325,6 +329,7 @@ internal fun dashboardCards(
 enum class DashBoardItemsKeys(val key: String) {
     UPDATED("updated"),
     SUMMARY("summary"),
+    BALANCE_FLOW("balance-flow"),
     SHORTCUTS("shortcuts"),
     ATTENTION("attention"),
     CATEGORIES("categories"),
@@ -341,7 +346,7 @@ enum class DashBoardItemsKeys(val key: String) {
          * summary always show (they are what Home answers), and so does "Needs attention", which
          * shows only when something needs a person and must not be silenced by an old choice.
          */
-        val optional: List<DashBoardItemsKeys> = listOf(CATEGORIES, RECENT, BUDGETS, CARDS, TREND, UPCOMING)
+        val optional: List<DashBoardItemsKeys> = listOf(BALANCE_FLOW, CATEGORIES, RECENT, BUDGETS, CARDS, TREND, UPCOMING)
     }
 }
 
@@ -514,7 +519,10 @@ internal fun Label(text: Int) {
 }
 
 @Composable
-internal fun LegendItem(color: Color, label: Int) {
+internal fun LegendItem(color: Color, label: Int) = LegendItem(color, stringResource(label))
+
+@Composable
+internal fun LegendItem(color: Color, label: String) {
     val dims = MaterialTheme.dims
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -522,7 +530,7 @@ internal fun LegendItem(color: Color, label: Int) {
     ) {
         Dot(color)
         Text(
-            stringResource(label),
+            label,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

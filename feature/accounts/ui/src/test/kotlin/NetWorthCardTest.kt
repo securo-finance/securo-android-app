@@ -51,34 +51,30 @@ class NetWorthCardTest {
 
     @Test
     fun vsLastMonthComesFromTheBalanceHistory() {
-        // Today's account balance 1100 against last month's last day 1000 -> +10%.
+        // Today's change +100 on an opening (last month's close) of 1000 -> +10%.
         val withHistory = snapshot(september).copy(
             balanceHistory = BalanceHistory(
-                currentMonth = listOf(money("1000"), money("1100")),
-                previousMonth = listOf(money("900"), money("1000")),
+                currentChange = listOf(money("50"), money("100"), null),
+                openingBalance = money("1000"),
             )
         )
         assertEquals(0.10, netWorthOf(withHistory)!!.vsLastMonth!!, 1e-9)
 
-        // Server sent only this month: the baseline falls back to its first day (1000 -> 1050 = +5%).
-        val currentOnly = snapshot(september).copy(
-            balanceHistory = BalanceHistory(
-                currentMonth = listOf(money("1000"), money("1050")),
-                previousMonth = emptyList(),
-            )
+        // A negative opening balance: the change is still read against its size.
+        val inDebt = snapshot(september).copy(
+            balanceHistory = BalanceHistory(currentChange = listOf(money("50")), openingBalance = money("-500"))
         )
-        assertEquals(0.05, netWorthOf(currentOnly)!!.vsLastMonth!!, 1e-9)
+        assertEquals(0.10, netWorthOf(inDebt)!!.vsLastMonth!!, 1e-9)
 
-        // Only this month's first day is known: today against itself would always read "+0%".
-        val firstDayOnly = snapshot(september).copy(
-            balanceHistory = BalanceHistory(
-                currentMonth = listOf(money("1000"), null, null),
-                previousMonth = emptyList(),
-            )
+        // A copy saved before the opening balance was kept, or a zero one: nothing to compare against.
+        val noOpening = snapshot(september).copy(balanceHistory = BalanceHistory(currentChange = listOf(money("50"))))
+        assertNull(netWorthOf(noOpening)!!.vsLastMonth)
+        val zeroOpening = snapshot(september).copy(
+            balanceHistory = BalanceHistory(currentChange = listOf(money("50")), openingBalance = money("0"))
         )
-        assertNull(netWorthOf(firstDayOnly)!!.vsLastMonth)
+        assertNull(netWorthOf(zeroOpening)!!.vsLastMonth)
 
-        // Nothing to compare against: no change.
+        // No balance yet: no change.
         assertNull(netWorthOf(snapshot(september))!!.vsLastMonth)
     }
 
@@ -141,7 +137,7 @@ class NetWorthCardTest {
         summary = summary(netWorth),
         spendingByCategory = emptyList(),
         monthlyTrend = emptyList(),
-        balanceHistory = BalanceHistory(emptyList(), emptyList()),
+        balanceHistory = BalanceHistory(),
         upcoming = emptyList(),
         fetchedAtEpochMillis = 0L,
     )

@@ -18,6 +18,8 @@ import com.usesecuro.feature.transactions.repositoryapi.Transaction
 import com.usesecuro.feature.transactions.repositoryapi.TransactionSource
 import com.usesecuro.feature.transactions.repositoryapi.TransactionStatus
 import com.usesecuro.feature.transactions.repositoryapi.TransactionType
+import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
+import com.usesecuro.feature.dashboard.repositoryapi.BaselineDay
 import kotlinx.datetime.LocalDate
 import java.math.BigDecimal
 
@@ -26,6 +28,24 @@ private val PreviewCurrency = CurrencyCode("USD")
 private fun usd(amount: String) = Money(BigDecimal(amount), PreviewCurrency)
 
 private val PreviewMonth = LocalDate(2026, 9, 1)
+
+private val PreviewFlowCurrent = listOf(2600, 2540, 2410, 2380, 2210, 2150, 2090, 1960, 1930, 1870, 1720, 1690, 1610, 1540, 1500, 1390, 1350, 1310)
+private val PreviewFlowMedian = listOf(2550, 2480, 2410, 2340, 2270, 2200, 2130, 2060, 1990, 1920, 1850, 1780, 1710, 1640, 1570, 1500, 1430, 1360, 1290, 1220, 1150, 1080, 1010, 940, 870, 800, 730, 660, 590, 520)
+private val PreviewFlowLower = listOf(2290, 2225, 2160, 2095, 2030, 1965, 1900, 1835, 1770, 1705, 1640, 1575, 1510, 1445, 1380, 1315, 1250, 1185, 1120, 1055, 990, 925, 860, 795, 730, 665, 600, 535, 470, 405)
+private val PreviewFlowUpper = listOf(2730, 2664, 2598, 2532, 2466, 2400, 2334, 2268, 2202, 2136, 2070, 2004, 1938, 1872, 1806, 1740, 1674, 1608, 1542, 1476, 1410, 1344, 1278, 1212, 1146, 1080, 1014, 948, 882, 816)
+
+/** September's change so far (to the 18th) against the median and middle 50% of past months. */
+internal val PreviewBalanceFlow: BalanceFlow = BalanceHistory(
+    currentChange = List(PreviewFlowMedian.size) { day -> PreviewFlowCurrent.getOrNull(day)?.let { usd(it.toString()) } },
+    openingBalance = usd("34000.00"),
+    baseline = PreviewFlowMedian.indices.map { day ->
+        BaselineDay(
+            median = usd(PreviewFlowMedian[day].toString()),
+            lowerQuartile = usd(PreviewFlowLower[day].toString()),
+            upperQuartile = usd(PreviewFlowUpper[day].toString()),
+        )
+    },
+).toBalanceFlow()!!
 
 /** A realistic month for the Dashboard and its full-screen charts. */
 internal val PreviewDashboardPresentation = DashboardPresentation(
@@ -82,6 +102,7 @@ internal val PreviewDashboardPresentation = DashboardPresentation(
     uncategorizedCount = 3,
     uncategorizedAmount = usd("84.20"),
     fetchedAtEpochMillis = 1_790_000_000_000L,
+    balanceFlow = PreviewBalanceFlow,
     summary = SummaryFigures(
         totalBalance = usd("36250.75"),
         assetsValue = usd("12000.00"),

@@ -72,12 +72,34 @@ data class MonthTotals(
 )
 
 /**
- * Daily balance for this month and the previous one; index 0 is day 1. `null` for days after
- * today (this month has no balance there yet).
+ * How the balance moved over the month, compared with past months (the web's "Balance evolution").
+ * Every list has one entry per day of the month, index 0 being day 1, and every amount is the
+ * change since the month opened, not a balance.
  */
 data class BalanceHistory(
-    val currentMonth: List<Money?>,
-    val previousMonth: List<Money?>,
+    /** `null` for days after today (no balance there yet). */
+    val currentChange: List<Money?> = emptyList(),
+    /**
+     * The balance the month opened with (last month's close); the balance on a day is this plus
+     * [currentChange]. `null` in copies saved before the app kept it.
+     */
+    val openingBalance: Money? = null,
+    /** Past months' median and middle 50% per day; empty when compared with a single month. */
+    val baseline: List<BaselineDay> = emptyList(),
+    /** The one month compared with, when there is only one ([comparisonMonth]); `null` otherwise. */
+    val comparison: List<Money?>? = null,
+    /** First day of the single month compared with. */
+    val comparisonMonth: LocalDate? = null,
+)
+
+/**
+ * Past months' change since their opening on one day: [median] needs two months with data, the
+ * quartiles three (Securo's rule); `null` when there are fewer.
+ */
+data class BaselineDay(
+    val median: Money?,
+    val lowerQuartile: Money?,
+    val upperQuartile: Money?,
 )
 
 data class UpcomingTransaction(

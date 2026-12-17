@@ -6,7 +6,10 @@ import com.usesecuro.core.charts.cartesian.data.ColumnCartesianLayerModel
 import com.usesecuro.core.charts.cartesian.data.LineCartesianLayerModel
 import com.usesecuro.core.charts.cartesian.data.columnModel
 import com.usesecuro.core.charts.cartesian.data.lineModel
+import com.usesecuro.core.charts.cartesian.data.RangeCartesianLayerModel
 import com.usesecuro.core.charts.cartesian.data.niceScale
+import com.usesecuro.core.charts.cartesian.data.rangeModel
+import com.usesecuro.core.charts.cartesian.layer.bandSegments
 import com.usesecuro.core.charts.common.ValueTransition
 import com.usesecuro.core.charts.common.data.ExtraStore
 import com.usesecuro.core.charts.pie.PieChartModel
@@ -148,5 +151,37 @@ class ChartsTest {
 
         assertEquals("x", store[key])
         assertNull(ExtraStore.Empty.getOrNull(key))
+    }
+
+    // --- Bands ---
+
+    @Test
+    fun bandsFillOnlyWhereBothEdgesHaveAValue() {
+        val nan = Float.NaN
+        val lower = floatArrayOf(1f, 2f, nan, 4f, 5f, 6f, nan, 8f)
+        val upper = floatArrayOf(3f, 4f, 5f, 6f, nan, 9f, 9f, 9f)
+
+        // Index 2 lacks its lower edge and 4 its upper; 3, 5 and 7 stand alone: no width to fill.
+        assertEquals(listOf(0..1), bandSegments(lower, upper))
+        assertEquals(listOf(0..2), bandSegments(floatArrayOf(1f, 1f, 1f), floatArrayOf(2f, 2f, 2f)))
+        assertTrue(bandSegments(floatArrayOf(nan, nan), floatArrayOf(1f, 1f)).isEmpty())
+    }
+
+    @Test
+    fun bandModelsKeepBothEdgesAndCompareByContent() = runBlocking {
+        val model = RangeCartesianLayerModel.build { band(listOf(1, null, 3), listOf(4, 5, 6)) }
+        assertEquals(2, model.series.size)
+        assertTrue(model.series[0][1].isNaN())
+        assertEquals(3, model.xCount)
+        assertEquals(model, RangeCartesianLayerModel.build { band(listOf(1, null, 3), listOf(4, 5, 6)) })
+
+        val producer = CartesianChartModelProducer()
+        producer.runTransaction {
+            rangeModel { band(listOf(-1, 0), listOf(2, 3)) }
+            lineModel { series(0, 1) }
+        }
+        val built = producer.model.value!!
+        assertTrue(built.models[0] is RangeCartesianLayerModel)
+        assertTrue(built.models[1] is LineCartesianLayerModel)
     }
 }

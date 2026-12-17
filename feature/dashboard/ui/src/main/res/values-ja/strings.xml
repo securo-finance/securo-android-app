@@ -113,4 +113,16 @@
     <string name="feature_dashboard_ui_personalize">ダッシュボードをカスタマイズ</string>
     <string name="feature_dashboard_ui_personalize_note">表示するカードを選びます。概要と通知は常に表示されます。</string>
     <string name="feature_dashboard_ui_card_shortcuts">ショートカット</string>
+    <string name="feature_dashboard_ui_balance_flow">残高推移</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">期間の変化</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">今月</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">選択した月の中央値</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">中央50%の範囲</string>
+    <string name="feature_dashboard_ui_balance_flow_day">%1$d日</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">%1$d日目：累積変動は中央値（%3$s）を%2$s上回っています。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">%1$d日目：累積変動は中央値（%3$s）を%2$s下回っています。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">%1$d日目：累積変動は中央値（%2$s）と同じです。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">%1$d日目：累積変動は%3$s（%4$s）を%2$s上回っています。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">%1$d日目：累積変動は%3$s（%4$s）を%2$s下回っています。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">%1$d日目：累積変動は%2$s（%3$s）と同じです。</string>
 </resources>

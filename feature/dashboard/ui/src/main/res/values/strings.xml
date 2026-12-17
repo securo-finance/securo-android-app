@@ -127,4 +127,16 @@
     <string name="feature_dashboard_ui_personalize">Customize dashboard</string>
     <string name="feature_dashboard_ui_personalize_note">Choose the cards it shows. The summary and alerts always show.</string>
     <string name="feature_dashboard_ui_card_shortcuts">Shortcuts</string>
+    <string name="feature_dashboard_ui_balance_flow">Balance evolution</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">Period change</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">Current month</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">Selected-month median</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">Middle 50% range</string>
+    <string name="feature_dashboard_ui_balance_flow_day">Day %1$d</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">Day %1$d: cumulative change is %2$s above the median (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">Day %1$d: cumulative change is %2$s below the median (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">Day %1$d: cumulative change equals the median (%2$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">Day %1$d: cumulative change is %2$s above %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">Day %1$d: cumulative change is %2$s below %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">Day %1$d: cumulative change equals %2$s (%3$s).</string>
 </resources>

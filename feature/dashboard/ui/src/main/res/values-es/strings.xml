@@ -135,4 +135,16 @@
     <string name="feature_dashboard_ui_personalize">Personalizar panel</string>
     <string name="feature_dashboard_ui_personalize_note">Elige las tarjetas que muestra. El resumen y los avisos se muestran siempre.</string>
     <string name="feature_dashboard_ui_card_shortcuts">Accesos directos</string>
+    <string name="feature_dashboard_ui_balance_flow">Evolución del saldo</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">Variación del período</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">Mes actual</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">Mediana de los meses seleccionados</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">Rango central del 50 %</string>
+    <string name="feature_dashboard_ui_balance_flow_day">Día %1$d</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">Día %1$d: el cambio acumulado está %2$s por encima de la mediana (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">Día %1$d: el cambio acumulado está %2$s por debajo de la mediana (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">Día %1$d: el cambio acumulado es igual a la mediana (%2$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">Día %1$d: el cambio acumulado está %2$s por encima de %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">Día %1$d: el cambio acumulado está %2$s por debajo de %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">Día %1$d: el cambio acumulado es igual a %2$s (%3$s).</string>
 </resources>
