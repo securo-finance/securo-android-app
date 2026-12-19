@@ -48,6 +48,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">Δεν βρέθηκε διακομιστής σε αυτή τη διεύθυνση. Ελέγξτε την για λάθη.</string>
     <string name="feature_onboarding_ui_error_unreachable">Ο διακομιστής δεν απάντησε. Βεβαιωθείτε ότι λειτουργεί και είναι προσβάσιμος από αυτό το δίκτυο. Αν βρίσκεται πίσω από διακομιστή μεσολάβησης που ζητά πιστοποιητικό πελάτη, προσθέστε ένα κάτω από το πεδίο διεύθυνσης.</string>
     <string name="feature_onboarding_ui_error_timeout">Ο διακομιστής άργησε πολύ να απαντήσει. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="feature_onboarding_ui_error_local_network">Μια διεύθυνση τοπικού δικτύου χρειάζεται αυτή την άδεια. Μια δημόσια διεύθυνση https:// λειτουργεί χωρίς αυτήν.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Το Android δεν εμπιστεύεται αυτόν τον διακομιστή</string>
     <string name="feature_onboarding_ui_error_untrusted">Το πιστοποιητικό του διακομιστή δεν προέρχεται από αρχή που εμπιστεύεται το Android. Αν χρησιμοποιείτε αυτοϋπογεγραμμένο πιστοποιητικό ή δική σας αρχή πιστοποίησης (CA), εγκαταστήστε το πιστοποιητικό CA σε αυτήν τη συσκευή (Ρυθμίσεις › Ασφάλεια › Κρυπτογράφηση και διαπιστευτήρια › Εγκατάσταση πιστοποιητικού › Πιστοποιητικό CA) και δοκιμάστε ξανά.</string>
     <string name="feature_onboarding_ui_error_tls_title">Η ασφαλής σύνδεση απέτυχε</string>

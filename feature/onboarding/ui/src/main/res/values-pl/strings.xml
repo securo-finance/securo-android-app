@@ -48,6 +48,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">Pod tym adresem nie znaleziono serwera. Sprawdź, czy nie ma literówek.</string>
     <string name="feature_onboarding_ui_error_unreachable">Serwer nie odpowiedział. Upewnij się, że działa i jest osiągalny z tej sieci. Jeśli stoi za proxy, które wymaga certyfikatu klienta, dodaj go pod polem adresu.</string>
     <string name="feature_onboarding_ui_error_timeout">Serwer zbyt długo nie odpowiadał. Spróbuj ponownie za chwilę.</string>
+    <string name="feature_onboarding_ui_error_local_network">Adres w sieci lokalnej wymaga tego uprawnienia. Publiczny adres https:// działa bez niego.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android nie ufa temu serwerowi</string>
     <string name="feature_onboarding_ui_error_untrusted">Certyfikat serwera nie pochodzi od urzędu, któremu ufa Android. Jeśli używasz certyfikatu z podpisem własnym lub własnego CA, zainstaluj jego certyfikat CA na tym urządzeniu (Ustawienia › Bezpieczeństwo › Szyfrowanie i dane logowania › Zainstaluj certyfikat › Certyfikat CA), a potem spróbuj ponownie.</string>
     <string name="feature_onboarding_ui_error_tls_title">Nie udało się nawiązać bezpiecznego połączenia</string>

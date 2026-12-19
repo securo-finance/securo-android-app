@@ -48,6 +48,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">Er is geen server gevonden op dit adres. Controleer het op typefouten.</string>
     <string name="feature_onboarding_ui_error_unreachable">De server antwoordde niet. Controleer of hij draait en bereikbaar is vanaf dit netwerk. Staat hij achter een proxy die om een clientcertificaat vraagt, voeg er dan een toe onder het adresveld.</string>
     <string name="feature_onboarding_ui_error_timeout">De server deed er te lang over om te antwoorden. Probeer het zo opnieuw.</string>
+    <string name="feature_onboarding_ui_error_local_network">Een adres op het lokale netwerk heeft deze toestemming nodig. Een openbaar https://-adres werkt zonder.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android vertrouwt deze server niet</string>
     <string name="feature_onboarding_ui_error_untrusted">Het certificaat van de server komt niet van een instantie die Android vertrouwt. Gebruik je een zelfondertekend certificaat of je eigen CA, installeer dan het CA-certificaat op dit apparaat (Instellingen › Beveiliging › Versleuteling en inloggegevens › Certificaat installeren › CA-certificaat) en probeer het opnieuw.</string>
     <string name="feature_onboarding_ui_error_tls_title">Beveiligde verbinding mislukt</string>

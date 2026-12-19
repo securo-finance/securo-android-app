@@ -57,6 +57,8 @@ private fun OnboardingFailure.messages(): Pair<Int, Int> = when (this) {
             R.string.feature_onboarding_ui_error_unreachable_title to R.string.feature_onboarding_ui_error_unreachable
         ConnectionError.TIMEOUT ->
             R.string.feature_onboarding_ui_error_unreachable_title to R.string.feature_onboarding_ui_error_timeout
+        ConnectionError.LOCAL_NETWORK_PERMISSION ->
+            R.string.feature_onboarding_ui_error_unreachable_title to R.string.feature_onboarding_ui_error_local_network
         ConnectionError.UNTRUSTED_CERTIFICATE ->
             R.string.feature_onboarding_ui_error_untrusted_title to R.string.feature_onboarding_ui_error_untrusted
         ConnectionError.HOSTNAME_MISMATCH ->
