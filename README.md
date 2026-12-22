@@ -1,10 +1,11 @@
 # Securo for Android
 
-**Finance apps want your data. This one doesn't.**
+**Your money, on the server you choose.**
 
-A native Android client for [Securo](https://github.com/securo-finance/securo) — the
-open-source, self-hosted personal finance manager. Your money data stays on **your**
-server; this app is just a fast, private, offline-first window onto it.
+The native Android app for [Securo](https://github.com/securo-finance/securo), the open-source personal
+finance manager. Sign in to the hosted version at [usesecuro.com](https://www.usesecuro.com), or
+connect a server you run yourself. Either way, the app is a fast, private, offline-first window
+onto your money.
 
 Built with Kotlin and Jetpack Compose, following Material 3.
 
@@ -70,7 +71,7 @@ side rail on tablets. Preferences open from the profile avatar.
 - **Transactions** — search, filters, split and shared transactions, transfers, attachments (receipts and PDFs, with receipt reading), bulk actions and CSV export. Swipe a row to delete it, with Undo.
 - **Plan** — budgets with progress, daily pace and suggestions; recurring bills and income; savings goals; and invoices in business workspaces, as tabs in the order of a weekly review.
 - **Wealth** — accounts and their balances, bank connections, assets and portfolio (market-priced holdings, performance, CSV import), reports (net worth, income vs. expenses, cash flow, money map) and groups for shared expenses.
-- **Agent** — chat with your Securo server's AI agent about your money, with photos, PDFs, charts and actions it proposes for you to approve (Securo 0.25 or newer).
+- **Agent** — chat with Securo's AI agent about your money, with photos, PDFs, charts and actions it proposes for you to approve (Securo 0.25 or newer).
 - **Notifications** — the server's notifications on the phone: bank syncs, bills, budgets and groups.
 - **Quick entry** — launcher shortcuts (long-press the app icon) and a Quick Settings tile for a new expense; a calculator in amount fields.
 - **Organize** — categories, payees, auto-categorization rules and statement import (CSV/OFX/QFX/QIF/CAMT).
@@ -81,19 +82,21 @@ side rail on tablets. Preferences open from the profile avatar.
 
 ### Privacy & security
 
-- Talks only to **your** Securo server over **HTTPS** (TLS trust mirrors [Immich](https://immich.app): system + user CAs, optional client certificate, no pinning).
+- Your financial data goes only to the Securo server you sign in to, hosted or your own, over **HTTPS** (TLS trust mirrors [Immich](https://immich.app): system + user CAs, optional client certificate, no pinning).
 - **Encrypted at rest** — SQLCipher database keyed by the Android Keystore; tokens and preferences in Keystore-wrapped, Tink-encrypted storage.
 - **No cloud backup** of app data; `FLAG_SECURE` screen protection; tapjacking guard.
 - **Privacy mode** — hide amounts, hide the server domain, disable ticker logos.
 - **Biometric step-up** for sensitive actions, and optional fingerprint sign-in.
-- No analytics, no trackers, no third-party data sharing.
+- No analytics and no trackers in the app.
 
 ---
 
 ## Requirements
 
 - **Android 10 (API 29) or newer.**
-- A running **Securo server** you can reach over HTTPS. See the [Securo project](https://github.com/securo-finance/securo) for self-hosting.
+- One of these:
+  - an account on the **hosted Securo** ([usesecuro.com](https://www.usesecuro.com)): tap **Sign in to Securo** and use the same email and password as on the web;
+  - **your own Securo server**, reachable over HTTPS: tap **Use my own server** and enter its address. See the [Securo project](https://github.com/securo-finance/securo) for self-hosting.
 
 ## How to build
 
@@ -127,8 +130,9 @@ Licensed under the **GNU Affero General Public License v3.0** — see [`LICENSE`
 
 Copyright © 2026 Luis Enrique Ramirez.
 
-Securo and the Securo name are the upstream project's; this is an independent client
-that communicates with a Securo server over its public API.
+The app was created by Luis Enrique Ramirez and is developed in the open by the
+[Securo project](https://github.com/securo-finance/securo) and its contributors. It talks to a
+Securo server, hosted or your own, over its API.
 
 ## Verify a release
 

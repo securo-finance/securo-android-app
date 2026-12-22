@@ -1,8 +1,8 @@
 # AGENTS.md — working in this repository
 
 Guidance for contributors and AI coding agents working on the Securo Android
-client: a native Kotlin + Jetpack Compose app for self-hosted
-[Securo](https://github.com/securo-finance/securo) servers. Read the relevant
+client: a native Kotlin + Jetpack Compose app for [Securo](https://github.com/securo-finance/securo)
+servers, the hosted one (usesecuro.com) and self-hosted ones. Read the relevant
 section before changing a feature.
 
 ## Stack

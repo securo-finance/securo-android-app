@@ -1,8 +1,8 @@
 # Contributing
 
 Thanks for your interest in improving the Securo Android client. This is the
-mobile client for the self-hosted [Securo](https://github.com/securo-finance/securo)
-finance server; server-side changes belong in that repository.
+mobile client for the [Securo](https://github.com/securo-finance/securo) finance server,
+hosted or self-hosted; server-side changes belong in that repository.
 
 ## Reporting bugs and requesting features
 

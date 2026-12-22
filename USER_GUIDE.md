@@ -1,17 +1,25 @@
 # Securo for Android — User Guide
 
-A walkthrough of the app's main features and how to use them. This app is a
-client for a self-hosted [Securo](https://github.com/securo-finance/securo)
-server — it shows and edits the data on **your** server.
+A walkthrough of the app's main features and how to use them. The app
+shows and edits the data in your [Securo](https://github.com/securo-finance/securo) account,
+on the hosted version or on a server you run yourself.
 
 ---
 
 ## Getting started
 
-### Connect to your server
+### Choose where your Securo is
 
-On first launch you're asked for your **server address** (e.g.
-`https://finance.example.com`). The app connects only over **HTTPS**. If your
+The first screen offers both ways in:
+
+- **Hosted Securo** — tap **Sign in to Securo** (or **I already have an account**, in the Google Play
+  version) and use the same email and password as on [usesecuro.com](https://www.usesecuro.com).
+  There is nothing to set up.
+- **Your own server** — tap **Use my own server** and enter its address.
+
+### Connect to your own server
+
+Enter your **server address** (e.g. `https://finance.example.com`). The app connects only over **HTTPS**. If your
 server uses a certificate from a certificate authority installed on your phone,
 it's trusted automatically; you can also attach a **client certificate** (from
 the Android KeyChain or a PKCS12 file) if your server requires one.
@@ -127,8 +135,8 @@ What you have and where it is.
 
 ## Agent
 
-Chat with your Securo server's AI agent about your money (Securo 0.25 or newer, when the server
-has an agent set up). Open it from the **+** button (on tablets, from the rail).
+Chat with Securo's AI agent about your money (on your own server: Securo 0.25 or newer, with an
+agent set up). Open it from the **+** button (on tablets, from the rail).
 
 - Ask in your own words, or by **voice** when your server allows it.
 - Attach a **photo** or a **PDF** (a receipt, a statement).
