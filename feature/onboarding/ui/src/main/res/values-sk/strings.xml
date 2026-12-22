@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/mesiac</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s účtované raz ročne</string>
     <string name="feature_onboarding_ui_plan_essencial_people">Pre 1 osobu</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">Až 2 prepojené banky</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">Až 3 prepojené banky</string>
     <string name="feature_onboarding_ui_plan_assistant">AI asistent bez limitu správ</string>
     <string name="feature_onboarding_ui_plan_completo_people">Až 3 ľudia v rovnakom priestore</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">Až 5 prepojených bánk</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">Až 6 prepojených bánk</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Skupiny na delenie výdavkov</string>
     <string name="feature_onboarding_ui_plans_today">Dnes</string>
     <string name="feature_onboarding_ui_plans_today_body">Plný prístup, nič sa neúčtuje</string>
