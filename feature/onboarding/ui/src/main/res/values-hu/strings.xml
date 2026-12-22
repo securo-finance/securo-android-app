@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/hó</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s évente egyszer terhelve</string>
     <string name="feature_onboarding_ui_plan_essencial_people">1 főre</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">Legfeljebb 2 összekapcsolt bank</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">Legfeljebb 3 összekapcsolt bank</string>
     <string name="feature_onboarding_ui_plan_assistant">MI-asszisztens üzenetkorlát nélkül</string>
     <string name="feature_onboarding_ui_plan_completo_people">Legfeljebb 3 ember ugyanabban a térben</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">Legfeljebb 5 összekapcsolt bank</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">Legfeljebb 6 összekapcsolt bank</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Csoportok a közös kiadások megosztásához</string>
     <string name="feature_onboarding_ui_plans_today">Ma</string>
     <string name="feature_onboarding_ui_plans_today_body">Teljes hozzáférés, terhelés nélkül</string>

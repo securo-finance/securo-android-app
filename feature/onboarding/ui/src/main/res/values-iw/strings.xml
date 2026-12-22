@@ -84,10 +84,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s לחודש</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s בחיוב אחד בשנה</string>
     <string name="feature_onboarding_ui_plan_essencial_people">לאדם אחד</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">עד 2 בנקים מחוברים</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">עד 3 בנקים מחוברים</string>
     <string name="feature_onboarding_ui_plan_assistant">עוזר AI ללא הגבלת הודעות</string>
     <string name="feature_onboarding_ui_plan_completo_people">עד 3 אנשים באותו מרחב</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">עד 5 בנקים מחוברים</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">עד 6 בנקים מחוברים</string>
     <string name="feature_onboarding_ui_plan_completo_groups">קבוצות לחלוקת הוצאות</string>
     <string name="feature_onboarding_ui_plans_today">היום</string>
     <string name="feature_onboarding_ui_plans_today_body">גישה מלאה, ללא חיוב</string>

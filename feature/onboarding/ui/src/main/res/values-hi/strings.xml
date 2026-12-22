@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/माह</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s साल में एक बार</string>
     <string name="feature_onboarding_ui_plan_essencial_people">1 व्यक्ति के लिए</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">अधिकतम 2 जुड़े बैंक</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">अधिकतम 3 जुड़े बैंक</string>
     <string name="feature_onboarding_ui_plan_assistant">बिना संदेश सीमा वाला AI सहायक</string>
     <string name="feature_onboarding_ui_plan_completo_people">एक ही स्पेस में अधिकतम 3 लोग</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">अधिकतम 5 जुड़े बैंक</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">अधिकतम 6 जुड़े बैंक</string>
     <string name="feature_onboarding_ui_plan_completo_groups">साझा खर्च बाँटने के लिए समूह</string>
     <string name="feature_onboarding_ui_plans_today">आज</string>
     <string name="feature_onboarding_ui_plans_today_body">पूरी पहुँच, कोई शुल्क नहीं</string>

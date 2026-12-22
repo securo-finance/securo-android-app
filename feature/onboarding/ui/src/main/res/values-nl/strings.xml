@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/maand</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s eenmaal per jaar gefactureerd</string>
     <string name="feature_onboarding_ui_plan_essencial_people">Voor 1 persoon</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">Tot 2 gekoppelde banken</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">Tot 3 gekoppelde banken</string>
     <string name="feature_onboarding_ui_plan_assistant">AI-assistent zonder berichtenlimiet</string>
     <string name="feature_onboarding_ui_plan_completo_people">Tot 3 personen in dezelfde ruimte</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">Tot 5 gekoppelde banken</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">Tot 6 gekoppelde banken</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Groepen om uitgaven te delen</string>
     <string name="feature_onboarding_ui_plans_today">Vandaag</string>
     <string name="feature_onboarding_ui_plans_today_body">Volledige toegang, niets afgeschreven</string>

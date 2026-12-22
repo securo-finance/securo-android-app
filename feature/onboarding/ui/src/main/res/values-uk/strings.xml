@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/міс.</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s списується раз на рік</string>
     <string name="feature_onboarding_ui_plan_essencial_people">Для 1 особи</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">До 2 підключених банків</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">До 3 підключених банків</string>
     <string name="feature_onboarding_ui_plan_assistant">ШІ-асистент без ліміту повідомлень</string>
     <string name="feature_onboarding_ui_plan_completo_people">До 3 осіб в одному просторі</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">До 5 підключених банків</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">До 6 підключених банків</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Групи для спільних витрат</string>
     <string name="feature_onboarding_ui_plans_today">Сьогодні</string>
     <string name="feature_onboarding_ui_plans_today_body">Повний доступ, без списань</string>

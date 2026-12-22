@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/μήνα</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s χρεώνονται μία φορά τον χρόνο</string>
     <string name="feature_onboarding_ui_plan_essencial_people">Για 1 άτομο</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">Έως 2 συνδεδεμένες τράπεζες</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">Έως 3 συνδεδεμένες τράπεζες</string>
     <string name="feature_onboarding_ui_plan_assistant">Βοηθός AI χωρίς όριο μηνυμάτων</string>
     <string name="feature_onboarding_ui_plan_completo_people">Έως 3 άτομα στον ίδιο χώρο</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">Έως 5 συνδεδεμένες τράπεζες</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">Έως 6 συνδεδεμένες τράπεζες</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Ομάδες για μοίρασμα εξόδων</string>
     <string name="feature_onboarding_ui_plans_today">Σήμερα</string>
     <string name="feature_onboarding_ui_plans_today_body">Πλήρης πρόσβαση, χωρίς χρέωση</string>

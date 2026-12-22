@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/mois</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s facturés une fois par an</string>
     <string name="feature_onboarding_ui_plan_essencial_people">Pour 1 personne</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">Jusqu’à 2 banques connectées</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">Jusqu’à 3 banques connectées</string>
     <string name="feature_onboarding_ui_plan_assistant">Assistant IA sans limite de messages</string>
     <string name="feature_onboarding_ui_plan_completo_people">Jusqu’à 3 personnes dans le même espace</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">Jusqu’à 5 banques connectées</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">Jusqu’à 6 banques connectées</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Des groupes pour partager les dépenses</string>
     <string name="feature_onboarding_ui_plans_today">Aujourd’hui</string>
     <string name="feature_onboarding_ui_plans_today_body">Accès complet, rien de débité</string>

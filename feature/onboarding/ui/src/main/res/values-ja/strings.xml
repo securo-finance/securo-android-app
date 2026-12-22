@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/月</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">年1回 %1$s を請求</string>
     <string name="feature_onboarding_ui_plan_essencial_people">1人で利用</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">連携できる銀行は2つまで</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">連携できる銀行は3つまで</string>
     <string name="feature_onboarding_ui_plan_assistant">メッセージ無制限のAIアシスタント</string>
     <string name="feature_onboarding_ui_plan_completo_people">同じスペースを3人まで共有</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">連携できる銀行は5つまで</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">連携できる銀行は6つまで</string>
     <string name="feature_onboarding_ui_plan_completo_groups">共有の支出を分けるグループ</string>
     <string name="feature_onboarding_ui_plans_today">今日</string>
     <string name="feature_onboarding_ui_plans_today_body">すべての機能を無料で利用</string>

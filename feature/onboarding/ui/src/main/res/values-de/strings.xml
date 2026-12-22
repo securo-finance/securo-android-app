@@ -81,10 +81,10 @@
     <string name="feature_onboarding_ui_plans_per_month">%1$s/Monat</string>
     <string name="feature_onboarding_ui_plans_billed_yearly">%1$s einmal im Jahr abgerechnet</string>
     <string name="feature_onboarding_ui_plan_essencial_people">Für 1 Person</string>
-    <string name="feature_onboarding_ui_plan_essencial_banks">Bis zu 2 verbundene Banken</string>
+    <string name="feature_onboarding_ui_plan_essencial_banks">Bis zu 3 verbundene Banken</string>
     <string name="feature_onboarding_ui_plan_assistant">KI-Assistent ohne Nachrichtenlimit</string>
     <string name="feature_onboarding_ui_plan_completo_people">Bis zu 3 Personen im selben Bereich</string>
-    <string name="feature_onboarding_ui_plan_completo_banks">Bis zu 5 verbundene Banken</string>
+    <string name="feature_onboarding_ui_plan_completo_banks">Bis zu 6 verbundene Banken</string>
     <string name="feature_onboarding_ui_plan_completo_groups">Gruppen zum Teilen von Ausgaben</string>
     <string name="feature_onboarding_ui_plans_today">Heute</string>
     <string name="feature_onboarding_ui_plans_today_body">Voller Zugang, nichts abgebucht</string>
