@@ -161,9 +161,7 @@ private fun messageText(message: TwoFactorMessage): String = when (message) {
     is TwoFactorMessage.Failed -> message.detail?.takeIf { message.error == SettingsError.REJECTED }
         ?: stringResource(message.error.messageRes)
 
-    is TwoFactorMessage.TurnedOn -> stringResource(
-        if (message.fingerprintTurnedOff) R.string.feature_settings_ui_two_factor_turned_on_fingerprint else R.string.feature_settings_ui_two_factor_turned_on,
-    )
+    TwoFactorMessage.TurnedOn -> stringResource(R.string.feature_settings_ui_two_factor_turned_on)
 
     TwoFactorMessage.TurnedOff -> stringResource(R.string.feature_settings_ui_two_factor_turned_off)
 }

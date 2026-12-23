@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Ασφάλεια</string>
     <string name="feature_settings_ui_fingerprint">Χρήση δακτυλικού αποτυπώματος</string>
     <string name="feature_settings_ui_fingerprint_body">Όταν λήξει η συνεδρία σας, συνεχίστε με δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης αντί να πληκτρολογήσετε τον κωδικό σας.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Όταν λήξει η συνεδρία σας, συνεχίστε με δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης και τον 6ψήφιο κωδικό σας, χωρίς να πληκτρολογήσετε τον κωδικό πρόσβασης.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Ρυθμίστε δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης σε αυτήν τη συσκευή για να το χρησιμοποιήσετε.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Χρήση δακτυλικού αποτυπώματος</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Εισαγάγετε τον κωδικό σας μία φορά. Παραμένει κρυπτογραφημένος σε αυτήν τη συσκευή και ανοίγει μόνο μετά από δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης, για να σας συνδέσει ξανά όταν λήξει η συνεδρία σας.</string>
     <string name="feature_settings_ui_fingerprint_password">Κωδικός πρόσβασης</string>
     <string name="feature_settings_ui_fingerprint_continue">Συνέχεια</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Ο κωδικός δεν είναι σωστός.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Ο λογαριασμός σας χρησιμοποιεί επαλήθευση σε δύο βήματα, οπότε η επανασύνδεση χρειάζεται τον κωδικό σας: αυτή η επιλογή δεν είναι διαθέσιμη για αυτόν.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Ο λογαριασμός σας χρησιμοποιεί επαλήθευση σε δύο βήματα, οπότε θα εισάγετε κάθε φορά και τον 6ψήφιο κωδικό σας.</string>
     <string name="feature_settings_ui_change_password">Αλλαγή κωδικού πρόσβασης</string>
     <string name="feature_settings_ui_new_password">Νέος κωδικός πρόσβασης</string>
     <string name="feature_settings_ui_confirm_password">Επιβεβαίωση νέου κωδικού</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Ενεργή</string>
     <string name="feature_settings_ui_two_factor_off">Ανενεργή</string>
     <string name="feature_settings_ui_two_factor_intro">Κατά τη σύνδεση θα ζητείται επίσης ένας 6ψήφιος κωδικός από εφαρμογή ελέγχου ταυτότητας, όπως Google Authenticator, Aegis ή 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Η ενεργοποίηση απενεργοποιεί επίσης τη «Χρήση δακτυλικού αποτυπώματος»: η επανασύνδεση θα χρειάζεται κωδικό.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">Η «Χρήση δακτυλικού αποτυπώματος» παραμένει ενεργή: αντικαθιστά τον κωδικό πρόσβασης και θα πληκτρολογείτε μόνο τον 6ψήφιο κωδικό.</string>
     <string name="feature_settings_ui_two_factor_set_up">Ρύθμιση</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Προσθέστε το Securo στην εφαρμογή ελέγχου ταυτότητας</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Σαρώστε τον κωδικό με άλλη συσκευή, ανοίξτε τον σε εφαρμογή ελέγχου ταυτότητας σε αυτό το τηλέφωνο ή πληκτρολογήστε το κλειδί.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Κωδικός πρόσβασης</string>
     <string name="feature_settings_ui_two_factor_turn_off">Απενεργοποίηση επαλήθευσης σε δύο βήματα</string>
     <string name="feature_settings_ui_two_factor_turned_on">Η επαλήθευση σε δύο βήματα είναι ενεργή</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Η επαλήθευση σε δύο βήματα είναι ενεργή. Η «Χρήση δακτυλικού αποτυπώματος» απενεργοποιήθηκε.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Η επαλήθευση σε δύο βήματα είναι ανενεργή</string>
     <string name="feature_settings_ui_error_invalid_code">Ο κωδικός δεν είναι σωστός. Χρησιμοποιήστε τον πιο πρόσφατο και ελέγξτε ότι η ώρα του τηλεφώνου ορίζεται αυτόματα.</string>
     <string name="feature_settings_ui_error_invalid_password">Ο κωδικός δεν είναι σωστός.</string>

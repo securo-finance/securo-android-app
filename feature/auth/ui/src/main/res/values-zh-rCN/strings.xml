@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">返回登录</string>
     <string name="feature_auth_ui_fingerprint_title">使用指纹保持登录？</string>
     <string name="feature_auth_ui_fingerprint_body">会话会在一段时间后结束。届时无需重新输入密码，只需通过指纹、面容或屏幕锁定确认身份。你的密码会加密保存在此设备上，只有确认身份后才能解锁。</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">你的账号已启用两步验证，因此每次还需输入 6 位验证码。</string>
     <string name="feature_auth_ui_fingerprint_enable">使用指纹</string>
     <string name="feature_auth_ui_fingerprint_skip">暂不</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">使用指纹</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">确认是你本人，以保存密码用于重新登录</string>
     <string name="feature_auth_ui_expired_title">会话已过期</string>
     <string name="feature_auth_ui_expired_body">通过指纹、面容或屏幕锁定确认身份，即可从上次离开的地方继续。</string>
+    <string name="feature_auth_ui_expired_code_timeout">验证步骤已超过 5 分钟。请点按“继续”重试。</string>
     <string name="feature_auth_ui_expired_continue">继续</string>
     <string name="feature_auth_ui_expired_password">使用密码登录</string>
     <string name="feature_auth_ui_expired_prompt_title">继续使用 Securo</string>

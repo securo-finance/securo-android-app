@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Retour à la connexion</string>
     <string name="feature_auth_ui_fingerprint_title">Utiliser votre empreinte pour rester connecté ?</string>
     <string name="feature_auth_ui_fingerprint_body">Votre session expire au bout d\'un moment. Au lieu de retaper votre mot de passe, confirmez avec votre empreinte, votre visage ou le verrouillage de l\'écran. Votre mot de passe reste chiffré sur cet appareil et ne s\'ouvre qu\'avec cette confirmation.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Votre compte utilise la validation en deux étapes : vous saisirez donc aussi votre code à 6 chiffres à chaque fois.</string>
     <string name="feature_auth_ui_fingerprint_enable">Utiliser l\'empreinte</string>
     <string name="feature_auth_ui_fingerprint_skip">Pas maintenant</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Utiliser l\'empreinte</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Confirmez votre identité pour conserver votre mot de passe et vous reconnecter</string>
     <string name="feature_auth_ui_expired_title">Votre session a expiré</string>
     <string name="feature_auth_ui_expired_body">Confirmez votre identité avec votre empreinte, votre visage ou le verrouillage de l\'écran pour reprendre là où vous en étiez.</string>
+    <string name="feature_auth_ui_expired_code_timeout">L\'étape du code a expiré après 5 minutes. Touchez « Continuer » pour réessayer.</string>
     <string name="feature_auth_ui_expired_continue">Continuer</string>
     <string name="feature_auth_ui_expired_password">Se connecter avec le mot de passe</string>
     <string name="feature_auth_ui_expired_prompt_title">Continuer dans Securo</string>

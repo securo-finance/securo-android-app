@@ -32,13 +32,14 @@
     <string name="feature_settings_ui_section_security">אבטחה</string>
     <string name="feature_settings_ui_fingerprint">שימוש בטביעת אצבע</string>
     <string name="feature_settings_ui_fingerprint_body">כשההתחברות פגה, אפשר להמשיך עם טביעת אצבע, זיהוי פנים או נעילת מסך במקום להקליד סיסמה.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">כשההתחברות פגה, אפשר להמשיך עם טביעת אצבע, זיהוי פנים או נעילת מסך והקוד בן 6 הספרות, בלי להקליד סיסמה.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">כדי להשתמש באפשרות הזו, הגדירו במכשיר טביעת אצבע, זיהוי פנים או נעילת מסך.</string>
     <string name="feature_settings_ui_fingerprint_prompt">שימוש בטביעת אצבע</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">הזינו את הסיסמה פעם אחת. היא נשמרת מוצפנת במכשיר הזה ונפתחת רק אחרי טביעת אצבע, זיהוי פנים או נעילת מסך, כדי להחזיר אתכם לחשבון כשההתחברות פגה.</string>
     <string name="feature_settings_ui_fingerprint_password">סיסמה</string>
     <string name="feature_settings_ui_fingerprint_continue">המשך</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">הסיסמה שגויה.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">בחשבון שלכם מופעל אימות דו-שלבי, ולכן כניסה חוזרת דורשת קוד: האפשרות הזו לא זמינה עבורו.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">בחשבון שלכם מופעל אימות דו-שלבי, ולכן בכל פעם תזינו גם את הקוד בן 6 הספרות.</string>
     <string name="feature_settings_ui_change_password">שינוי סיסמה</string>
     <string name="feature_settings_ui_new_password">סיסמה חדשה</string>
     <string name="feature_settings_ui_confirm_password">אימות הסיסמה החדשה</string>
@@ -119,7 +120,7 @@
     <string name="feature_settings_ui_two_factor_on">פועל</string>
     <string name="feature_settings_ui_two_factor_off">כבוי</string>
     <string name="feature_settings_ui_two_factor_intro">בכניסה תתבקשו גם להזין קוד בן 6 ספרות מאפליקציית אימות, כמו Google Authenticator,‏ Aegis או 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">הפעלת האפשרות הזו מכבה גם את „שימוש בטביעת אצבע”: כניסה חוזרת תדרוש קוד.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">„שימוש בטביעת אצבע” נשאר פעיל: הוא מחליף את הסיסמה, ותקלידו רק את הקוד.</string>
     <string name="feature_settings_ui_two_factor_set_up">הגדרה</string>
     <string name="feature_settings_ui_two_factor_step_add">1. הוסיפו את Securo לאפליקציית האימות</string>
     <string name="feature_settings_ui_two_factor_step_add_body">סרקו את הקוד במכשיר אחר, פתחו אותו באפליקציית אימות בטלפון הזה, או הקלידו את המפתח.</string>
@@ -136,7 +137,6 @@
     <string name="feature_settings_ui_two_factor_password">סיסמה</string>
     <string name="feature_settings_ui_two_factor_turn_off">כיבוי אימות דו-שלבי</string>
     <string name="feature_settings_ui_two_factor_turned_on">האימות הדו-שלבי הופעל</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">האימות הדו-שלבי הופעל. „שימוש בטביעת אצבע” כובה.</string>
     <string name="feature_settings_ui_two_factor_turned_off">האימות הדו-שלבי כובה</string>
     <string name="feature_settings_ui_error_invalid_code">הקוד שגוי. השתמשו בקוד העדכני ביותר, וודאו שהשעה בטלפון מוגדרת אוטומטית.</string>
     <string name="feature_settings_ui_error_invalid_password">הסיסמה שגויה.</string>

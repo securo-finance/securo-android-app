@@ -366,7 +366,6 @@ internal fun messageText(message: SettingsMessage): String = when (message) {
     is SettingsMessage.Fingerprint -> stringResource(
         when (message.result) {
             FingerprintSetupResult.WRONG_PASSWORD -> R.string.feature_settings_ui_fingerprint_wrong_password
-            FingerprintSetupResult.TWO_FACTOR_ACCOUNT -> R.string.feature_settings_ui_fingerprint_two_factor
             FingerprintSetupResult.OFFLINE -> R.string.feature_settings_ui_error_offline
             FingerprintSetupResult.FAILED, FingerprintSetupResult.ENABLED -> R.string.feature_settings_ui_identity_failed
         },

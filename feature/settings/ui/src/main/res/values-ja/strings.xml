@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">セキュリティ</string>
     <string name="feature_settings_ui_fingerprint">指紋を使用</string>
     <string name="feature_settings_ui_fingerprint_body">セッションの有効期限が切れたとき、パスワードを入力する代わりに指紋、顔、または画面ロックで続行します。</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">セッションの有効期限が切れたとき、パスワードを入力せずに、指紋、顔、または画面ロックと 6 桁のコードで続行します。</string>
     <string name="feature_settings_ui_fingerprint_unavailable">使用するには、この端末で指紋、顔、または画面ロックを設定してください。</string>
     <string name="feature_settings_ui_fingerprint_prompt">指紋を使用</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">パスワードを一度入力してください。パスワードはこの端末で暗号化されて保存され、セッションの有効期限が切れたときに再ログインするため、指紋、顔、または画面ロックの後にのみ使われます。</string>
     <string name="feature_settings_ui_fingerprint_password">パスワード</string>
     <string name="feature_settings_ui_fingerprint_continue">続行</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">パスワードが正しくありません。</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">このアカウントは 2 段階認証を使用しているため、再ログインにはコードが必要です。このオプションは使用できません。</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">このアカウントは 2 段階認証を使用しているため、毎回 6 桁のコードの入力も必要です。</string>
     <string name="feature_settings_ui_change_password">パスワードを変更</string>
     <string name="feature_settings_ui_new_password">新しいパスワード</string>
     <string name="feature_settings_ui_confirm_password">新しいパスワードの確認</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">オン</string>
     <string name="feature_settings_ui_two_factor_off">オフ</string>
     <string name="feature_settings_ui_two_factor_intro">ログイン時に、Google Authenticator、Aegis、2FAS などの認証アプリの 6 桁のコードも求められます。</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">これをオンにすると「指紋を使用」もオフになります。再ログインにはコードが必要になります。</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">「指紋を使用」はオンのままです。指紋がパスワードの代わりになり、入力するのはコードだけです。</string>
     <string name="feature_settings_ui_two_factor_set_up">設定する</string>
     <string name="feature_settings_ui_two_factor_step_add">1. 認証アプリに Securo を追加</string>
     <string name="feature_settings_ui_two_factor_step_add_body">別の端末でコードをスキャンするか、このスマートフォンの認証アプリで開くか、キーを入力してください。</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">パスワード</string>
     <string name="feature_settings_ui_two_factor_turn_off">2 段階認証をオフにする</string>
     <string name="feature_settings_ui_two_factor_turned_on">2 段階認証がオンになりました</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">2 段階認証がオンになりました。「指紋を使用」はオフになりました。</string>
     <string name="feature_settings_ui_two_factor_turned_off">2 段階認証がオフになりました</string>
     <string name="feature_settings_ui_error_invalid_code">コードが正しくありません。最新のコードを使い、スマートフォンの時刻が自動設定になっていることを確認してください。</string>
     <string name="feature_settings_ui_error_invalid_password">パスワードが正しくありません。</string>

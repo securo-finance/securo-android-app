@@ -6,6 +6,7 @@ import com.usesecuro.core.network.auth.AuthInterceptor
 import com.usesecuro.core.network.auth.PinnedWorkspaceCalls
 import com.usesecuro.core.network.auth.SessionTokenProvider
 import kotlinx.serialization.json.Json
+import okhttp3.Dispatcher
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -32,6 +33,13 @@ class SecuroHttpClientFactory @Inject constructor(
         .addNetworkInterceptor(ResponseSizeLimit())
         .build()
 
+    /**
+     * The authenticated calls' own queue. While the session is expired they hold their places in it,
+     * waiting for the renewal (see [AuthInterceptor]), and OkHttp runs only a few calls per server:
+     * sharing it with the sign-in calls would leave the renewal queued behind the calls it unblocks.
+     */
+    private val authenticatedDispatcher = Dispatcher()
+
     init {
         // Pooled connections keep the client certificate they were opened with.
         tls.addClientCertificateChangeListener { tlsClient.connectionPool.evictAll() }
@@ -43,7 +51,10 @@ class SecuroHttpClientFactory @Inject constructor(
      */
     fun okHttpClient(authenticated: Boolean = false, serverHost: String? = null): OkHttpClient =
         if (authenticated) {
-            tlsClient.newBuilder().addInterceptor(AuthInterceptor(sessionTokenProvider, serverHost)).build()
+            tlsClient.newBuilder()
+                .dispatcher(authenticatedDispatcher)
+                .addInterceptor(AuthInterceptor(sessionTokenProvider, serverHost))
+                .build()
         } else {
             tlsClient
         }

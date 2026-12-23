@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Beveiliging</string>
     <string name="feature_settings_ui_fingerprint">Vingerafdruk gebruiken</string>
     <string name="feature_settings_ui_fingerprint_body">Ga verder met je vingerafdruk, gezicht of schermvergrendeling als je sessie verloopt, in plaats van je wachtwoord te typen.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Ga verder met je vingerafdruk, gezicht of schermvergrendeling en je 6-cijferige code als je sessie verloopt, zonder je wachtwoord te typen.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Stel een vingerafdruk, gezicht of schermvergrendeling in op dit apparaat om dit te gebruiken.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Vingerafdruk gebruiken</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Voer je wachtwoord één keer in. Het blijft versleuteld op dit apparaat en opent alleen na je vingerafdruk, gezicht of schermvergrendeling, om je weer in te loggen als je sessie verloopt.</string>
     <string name="feature_settings_ui_fingerprint_password">Wachtwoord</string>
     <string name="feature_settings_ui_fingerprint_continue">Doorgaan</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Dat wachtwoord klopt niet.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Je account gebruikt verificatie in twee stappen, dus opnieuw inloggen vraagt je code: deze optie is er niet voor beschikbaar.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Je account gebruikt verificatie in twee stappen, dus je voert ook elke keer je 6-cijferige code in.</string>
     <string name="feature_settings_ui_change_password">Wachtwoord wijzigen</string>
     <string name="feature_settings_ui_new_password">Nieuw wachtwoord</string>
     <string name="feature_settings_ui_confirm_password">Nieuw wachtwoord bevestigen</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Aan</string>
     <string name="feature_settings_ui_two_factor_off">Uit</string>
     <string name="feature_settings_ui_two_factor_intro">Bij het inloggen wordt ook gevraagd om een 6-cijferige code uit een authenticator-app, zoals Google Authenticator, Aegis of 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Als je dit inschakelt, wordt ook “Vingerafdruk gebruiken” uitgeschakeld: opnieuw inloggen vraagt dan een code.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">“Vingerafdruk gebruiken” blijft aan: dat vervangt je wachtwoord en je typt alleen de code.</string>
     <string name="feature_settings_ui_two_factor_set_up">Instellen</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Voeg Securo toe aan je authenticator</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Scan de code met een ander apparaat, open hem in een authenticator op deze telefoon of typ de sleutel.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Wachtwoord</string>
     <string name="feature_settings_ui_two_factor_turn_off">Verificatie in twee stappen uitschakelen</string>
     <string name="feature_settings_ui_two_factor_turned_on">Verificatie in twee stappen staat aan</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Verificatie in twee stappen staat aan. “Vingerafdruk gebruiken” is uitgeschakeld.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Verificatie in twee stappen staat uit</string>
     <string name="feature_settings_ui_error_invalid_code">Die code klopt niet. Gebruik de nieuwste en controleer of de tijd van je telefoon automatisch wordt ingesteld.</string>
     <string name="feature_settings_ui_error_invalid_password">Dat wachtwoord klopt niet.</string>

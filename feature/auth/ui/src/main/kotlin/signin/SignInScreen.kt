@@ -50,6 +50,7 @@ import com.usesecuro.feature.auth.ui.component.AuthHeader
 import com.usesecuro.feature.auth.ui.component.AuthLayout
 import com.usesecuro.feature.auth.ui.component.BiometricPromptEffect
 import com.usesecuro.feature.auth.ui.component.ErrorText
+import com.usesecuro.feature.auth.ui.component.TwoFactorCodeForm
 
 @Composable
 internal fun SignInRoute(
@@ -208,32 +209,13 @@ private fun ColumnScope.TwoFactorStep(
         title = stringResource(R.string.feature_auth_ui_2fa_title),
         body = stringResource(R.string.feature_auth_ui_2fa_body),
     )
-    val autoFocus = rememberAutoFocus()
-    SecuroTextField(
-        value = step.code,
-        onValueChange = { onAction(SignInAction.CodeChanged(it)) },
-        label = { Text(stringResource(R.string.feature_auth_ui_2fa_code)) },
-        singleLine = true,
-        enabled = !step.isSubmitting,
-        isError = step.error != null,
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.NumberPassword,
-            imeAction = ImeAction.Done
-        ),
-        keyboardActions = KeyboardActions(onDone = { onAction(SignInAction.SubmitCode) }),
-        textStyle = MaterialTheme.typography.headlineSmall,
-        modifier = Modifier.focusRequester(autoFocus)
-            .fillMaxWidth()
-            .semantics { contentType = ContentType.SmsOtpCode },
+    TwoFactorCodeForm(
+        code = step.code,
+        error = step.error,
+        isSubmitting = step.isSubmitting,
+        onCodeChange = { onAction(SignInAction.CodeChanged(it)) },
+        onSubmit = { onAction(SignInAction.SubmitCode) },
     )
-    step.error?.let { ErrorText(stringResource(it.messageRes())) }
-    Button(
-        onClick = { onAction(SignInAction.SubmitCode) },
-        enabled = !step.isSubmitting && step.code.length == 6,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        if (step.isSubmitting) ButtonProgress() else Text(stringResource(R.string.feature_auth_ui_2fa_verify))
-    }
     TextButton(
         onClick = { onAction(SignInAction.BackToCredentials) },
         modifier = Modifier.fillMaxWidth()
@@ -269,6 +251,13 @@ private fun ColumnScope.OfferFingerprintStep(
         title = stringResource(R.string.feature_auth_ui_fingerprint_title),
         body = stringResource(R.string.feature_auth_ui_fingerprint_body),
     )
+    if (step.needsCode) {
+        Text(
+            stringResource(R.string.feature_auth_ui_fingerprint_two_factor),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
     step.error?.let { ErrorText(stringResource(it.messageRes())) }
     Button(
         onClick = { onAction(SignInAction.EnableFingerprint) },

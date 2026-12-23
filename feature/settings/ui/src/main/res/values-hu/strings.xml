@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Biztonság</string>
     <string name="feature_settings_ui_fingerprint">Ujjlenyomat használata</string>
     <string name="feature_settings_ui_fingerprint_body">Ha lejár a munkameneted, folytasd ujjlenyomattal, arccal vagy képernyőzárral a jelszó beírása helyett.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Ha lejár a munkameneted, folytasd ujjlenyomattal, arccal vagy képernyőzárral és a 6 jegyű kódoddal, a jelszó beírása nélkül.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">A használatához állíts be ujjlenyomatot, arcfelismerést vagy képernyőzárat ezen az eszközön.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Ujjlenyomat használata</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Add meg egyszer a jelszavad. Titkosítva marad ezen az eszközön, és csak ujjlenyomattal, arccal vagy képernyőzárral nyílik meg, hogy visszajelentkeztessen, ha lejár a munkameneted.</string>
     <string name="feature_settings_ui_fingerprint_password">Jelszó</string>
     <string name="feature_settings_ui_fingerprint_continue">Tovább</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">A jelszó nem helyes.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">A fiókod kétlépcsős azonosítást használ, így a visszajelentkezéshez kód kell: ez az opció nem érhető el hozzá.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">A fiókod kétlépcsős azonosítást használ, ezért minden alkalommal a 6 jegyű kódodat is meg kell adnod.</string>
     <string name="feature_settings_ui_change_password">Jelszó módosítása</string>
     <string name="feature_settings_ui_new_password">Új jelszó</string>
     <string name="feature_settings_ui_confirm_password">Új jelszó megerősítése</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Be</string>
     <string name="feature_settings_ui_two_factor_off">Ki</string>
     <string name="feature_settings_ui_two_factor_intro">Bejelentkezéskor egy hitelesítő app 6 jegyű kódját is kéri, például a Google Authenticator, az Aegis vagy a 2FAS appét.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">A bekapcsolása az „Ujjlenyomat használata” opciót is kikapcsolja: a visszajelentkezéshez kód kell majd.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">Az „Ujjlenyomat használata” bekapcsolva marad: a jelszavadat helyettesíti, és csak a kódot kell beírnod.</string>
     <string name="feature_settings_ui_two_factor_set_up">Beállítás</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Add hozzá a Securót a hitelesítődhöz</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Olvasd be a kódot egy másik eszközzel, nyisd meg egy hitelesítőben ezen a telefonon, vagy írd be a kulcsot.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Jelszó</string>
     <string name="feature_settings_ui_two_factor_turn_off">Kétlépcsős azonosítás kikapcsolása</string>
     <string name="feature_settings_ui_two_factor_turned_on">A kétlépcsős azonosítás bekapcsolva</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">A kétlépcsős azonosítás bekapcsolva. Az „Ujjlenyomat használata” kikapcsolva.</string>
     <string name="feature_settings_ui_two_factor_turned_off">A kétlépcsős azonosítás kikapcsolva</string>
     <string name="feature_settings_ui_error_invalid_code">A kód nem jó. Használd a legújabbat, és ellenőrizd, hogy a telefonod ideje automatikusan van-e beállítva.</string>
     <string name="feature_settings_ui_error_invalid_password">A jelszó nem helyes.</string>

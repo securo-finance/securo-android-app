@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Voltar para entrar</string>
     <string name="feature_auth_ui_fingerprint_title">Usar sua digital para continuar conectado?</string>
     <string name="feature_auth_ui_fingerprint_body">Sua sessão termina depois de um tempo. Em vez de digitar a senha de novo, confirme com sua digital, rosto ou bloqueio de tela. Sua senha fica criptografada neste dispositivo e só é aberta com essa confirmação.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Sua conta usa verificação em duas etapas, então você também vai digitar o código de 6 dígitos a cada vez.</string>
     <string name="feature_auth_ui_fingerprint_enable">Usar digital</string>
     <string name="feature_auth_ui_fingerprint_skip">Agora não</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Usar digital</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Confirme que é você para guardar sua senha e entrar de novo</string>
     <string name="feature_auth_ui_expired_title">Sua sessão expirou</string>
     <string name="feature_auth_ui_expired_body">Confirme que é você com sua digital, rosto ou bloqueio de tela para continuar de onde parou.</string>
+    <string name="feature_auth_ui_expired_code_timeout">A etapa do código expirou após 5 minutos. Toque em “Continuar” para tentar de novo.</string>
     <string name="feature_auth_ui_expired_continue">Continuar</string>
     <string name="feature_auth_ui_expired_password">Entrar com senha</string>
     <string name="feature_auth_ui_expired_prompt_title">Continuar no Securo</string>

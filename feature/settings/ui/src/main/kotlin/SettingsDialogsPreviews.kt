@@ -19,3 +19,11 @@ private fun HostedDeleteAccountDialogPreview() {
         HostedDeleteAccountDialog(email = "ana@example.com", onRequest = {}, onDismiss = {})
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun FingerprintPasswordDialogPreview() {
+    SecuroTheme {
+        FingerprintPasswordDialog(needsCode = true, onConfirm = {}, onDismiss = {})
+    }
+}

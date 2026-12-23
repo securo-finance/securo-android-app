@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Sicherheit</string>
     <string name="feature_settings_ui_fingerprint">Fingerabdruck verwenden</string>
     <string name="feature_settings_ui_fingerprint_body">Wenn deine Sitzung abläuft, mit Fingerabdruck, Gesicht oder Displaysperre fortfahren, statt dein Passwort einzugeben.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Wenn deine Sitzung abläuft, mit Fingerabdruck, Gesicht oder Displaysperre und deinem 6-stelligen Code fortfahren, ohne dein Passwort einzugeben.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Richte auf diesem Gerät einen Fingerabdruck, eine Gesichtserkennung oder eine Displaysperre ein, um das zu nutzen.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Fingerabdruck verwenden</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Gib dein Passwort einmal ein. Es bleibt verschlüsselt auf diesem Gerät und wird nur nach Fingerabdruck, Gesicht oder Displaysperre geöffnet, um dich wieder anzumelden, wenn deine Sitzung abläuft.</string>
     <string name="feature_settings_ui_fingerprint_password">Passwort</string>
     <string name="feature_settings_ui_fingerprint_continue">Weiter</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Dieses Passwort ist nicht korrekt.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Dein Konto nutzt die Bestätigung in zwei Schritten, daher braucht die erneute Anmeldung deinen Code: Diese Option ist dafür nicht verfügbar.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Dein Konto nutzt die Bestätigung in zwei Schritten, daher gibst du jedes Mal auch deinen 6-stelligen Code ein.</string>
     <string name="feature_settings_ui_change_password">Passwort ändern</string>
     <string name="feature_settings_ui_new_password">Neues Passwort</string>
     <string name="feature_settings_ui_confirm_password">Neues Passwort bestätigen</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">An</string>
     <string name="feature_settings_ui_two_factor_off">Aus</string>
     <string name="feature_settings_ui_two_factor_intro">Bei der Anmeldung wird zusätzlich ein 6-stelliger Code aus einer Authenticator-App abgefragt, etwa Google Authenticator, Aegis oder 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Wenn du das einschaltest, wird „Fingerabdruck verwenden“ ausgeschaltet: Für die erneute Anmeldung ist dann ein Code nötig.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">„Fingerabdruck verwenden“ bleibt eingeschaltet: Es ersetzt dein Passwort, und du gibst nur noch den Code ein.</string>
     <string name="feature_settings_ui_two_factor_set_up">Einrichten</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Securo zu deinem Authenticator hinzufügen</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Scanne den Code mit einem anderen Gerät, öffne ihn in einem Authenticator auf diesem Telefon oder tippe den Schlüssel ein.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Passwort</string>
     <string name="feature_settings_ui_two_factor_turn_off">Bestätigung in zwei Schritten ausschalten</string>
     <string name="feature_settings_ui_two_factor_turned_on">Bestätigung in zwei Schritten ist an</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Bestätigung in zwei Schritten ist an. „Fingerabdruck verwenden“ wurde ausgeschaltet.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Bestätigung in zwei Schritten ist aus</string>
     <string name="feature_settings_ui_error_invalid_code">Dieser Code stimmt nicht. Verwende den neuesten und prüfe, ob die Uhrzeit deines Telefons automatisch eingestellt wird.</string>
     <string name="feature_settings_ui_error_invalid_password">Dieses Passwort ist nicht korrekt.</string>

@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Безпека</string>
     <string name="feature_settings_ui_fingerprint">Використовувати відбиток пальця</string>
     <string name="feature_settings_ui_fingerprint_body">Коли сеанс завершиться, продовжуйте з відбитком пальця, обличчям чи блокуванням екрана замість введення пароля.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Коли сеанс завершиться, продовжуйте з відбитком пальця, обличчям чи блокуванням екрана та 6-значним кодом, не вводячи пароль.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Щоб скористатися цим, налаштуйте на пристрої відбиток пальця, обличчя чи блокування екрана.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Використовувати відбиток пальця</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Введіть пароль один раз. Він зберігається зашифрованим на цьому пристрої й відкривається лише після відбитка пальця, обличчя чи блокування екрана, щоб знову впустити вас, коли сеанс завершиться.</string>
     <string name="feature_settings_ui_fingerprint_password">Пароль</string>
     <string name="feature_settings_ui_fingerprint_continue">Продовжити</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Неправильний пароль.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Ваш обліковий запис використовує двоетапну перевірку, тож для повторного входу потрібен код: ця опція для нього недоступна.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Ваш обліковий запис використовує двоетапну перевірку, тож щоразу потрібно буде вводити й 6-значний код.</string>
     <string name="feature_settings_ui_change_password">Змінити пароль</string>
     <string name="feature_settings_ui_new_password">Новий пароль</string>
     <string name="feature_settings_ui_confirm_password">Підтвердьте новий пароль</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Увімкнено</string>
     <string name="feature_settings_ui_two_factor_off">Вимкнено</string>
     <string name="feature_settings_ui_two_factor_intro">Під час входу також буде потрібен 6-значний код із застосунку-автентифікатора, як-от Google Authenticator, Aegis чи 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Увімкнення також вимикає «Використовувати відбиток пальця»: для повторного входу буде потрібен код.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">«Використовувати відбиток пальця» залишиться ввімкненим: він замінює пароль, тож вводити потрібно буде лише код.</string>
     <string name="feature_settings_ui_two_factor_set_up">Налаштувати</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Додайте Securo до автентифікатора</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Відскануйте код іншим пристроєм, відкрийте його в автентифікаторі на цьому телефоні або введіть ключ.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Пароль</string>
     <string name="feature_settings_ui_two_factor_turn_off">Вимкнути двоетапну перевірку</string>
     <string name="feature_settings_ui_two_factor_turned_on">Двоетапну перевірку ввімкнено</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Двоетапну перевірку ввімкнено. «Використовувати відбиток пальця» вимкнено.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Двоетапну перевірку вимкнено</string>
     <string name="feature_settings_ui_error_invalid_code">Код неправильний. Використайте найновіший і перевірте, що час на телефоні встановлюється автоматично.</string>
     <string name="feature_settings_ui_error_invalid_password">Неправильний пароль.</string>

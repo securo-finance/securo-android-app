@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Seguridad</string>
     <string name="feature_settings_ui_fingerprint">Usar huella</string>
     <string name="feature_settings_ui_fingerprint_body">Cuando tu sesión caduque, continúa con tu huella, tu cara o el bloqueo de pantalla en lugar de escribir tu contraseña.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Cuando tu sesión caduque, continúa con tu huella, tu cara o el bloqueo de pantalla y tu código de 6 dígitos, sin escribir tu contraseña.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Configura una huella, el reconocimiento facial o un bloqueo de pantalla en este dispositivo para usarlo.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Usar huella</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Introduce tu contraseña una vez. Se guarda cifrada en este dispositivo y solo se abre tras tu huella, tu cara o el bloqueo de pantalla, para volver a iniciar sesión cuando caduque tu sesión.</string>
     <string name="feature_settings_ui_fingerprint_password">Contraseña</string>
     <string name="feature_settings_ui_fingerprint_continue">Continuar</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Esa contraseña no es correcta.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Tu cuenta usa verificación en dos pasos, así que volver a iniciar sesión necesita tu código: esta opción no está disponible para ella.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Tu cuenta usa verificación en dos pasos, así que cada vez introducirás también tu código de 6 dígitos.</string>
     <string name="feature_settings_ui_change_password">Cambiar contraseña</string>
     <string name="feature_settings_ui_new_password">Nueva contraseña</string>
     <string name="feature_settings_ui_confirm_password">Confirmar nueva contraseña</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Activada</string>
     <string name="feature_settings_ui_two_factor_off">Desactivada</string>
     <string name="feature_settings_ui_two_factor_intro">Al iniciar sesión también se pedirá un código de 6 dígitos de una app de autenticación, como Google Authenticator, Aegis o 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Activarla también desactiva “Usar huella”: volver a iniciar sesión necesitará un código.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">“Usar huella” sigue activado: sustituye a tu contraseña y solo escribirás el código.</string>
     <string name="feature_settings_ui_two_factor_set_up">Configurar</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Añade Securo a tu app de autenticación</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Escanea el código con otro dispositivo, ábrelo en una app de autenticación de este teléfono o escribe la clave.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Contraseña</string>
     <string name="feature_settings_ui_two_factor_turn_off">Desactivar la verificación en dos pasos</string>
     <string name="feature_settings_ui_two_factor_turned_on">La verificación en dos pasos está activada</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">La verificación en dos pasos está activada. Se desactivó “Usar huella”.</string>
     <string name="feature_settings_ui_two_factor_turned_off">La verificación en dos pasos está desactivada</string>
     <string name="feature_settings_ui_error_invalid_code">Ese código no es correcto. Usa el más reciente y comprueba que la hora del teléfono se ajuste automáticamente.</string>
     <string name="feature_settings_ui_error_invalid_password">Esa contraseña no es correcta.</string>

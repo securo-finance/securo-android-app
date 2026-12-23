@@ -42,7 +42,7 @@ sealed interface RemoteSignIn {
     data class Rejected(val result: SignInResult) : RemoteSignIn
 }
 
-class AuthRemoteDataSource @Inject internal constructor(
+class AuthRemoteDataSource @Inject constructor(
     private val serverConfigDataSource: ServerConfigDataSource,
     private val clientFactory: SecuroHttpClientFactory,
     private val json: Json,

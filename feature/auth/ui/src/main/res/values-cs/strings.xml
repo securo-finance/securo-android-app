@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Zpět k přihlášení</string>
     <string name="feature_auth_ui_fingerprint_title">Zůstat přihlášeni pomocí otisku prstu?</string>
     <string name="feature_auth_ui_fingerprint_body">Vaše relace po čase vyprší. Místo opětovného zadání hesla to potvrďte otiskem prstu, obličejem nebo zámkem obrazovky. Heslo zůstane v tomto zařízení zašifrované a otevře se jen s tímto potvrzením.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Váš účet používá dvoufázové ověření, takže pokaždé zadáte i 6místný kód.</string>
     <string name="feature_auth_ui_fingerprint_enable">Použít otisk prstu</string>
     <string name="feature_auth_ui_fingerprint_skip">Teď ne</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Použít otisk prstu</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Potvrďte, že jste to vy, a heslo se uloží pro opětovné přihlášení</string>
     <string name="feature_auth_ui_expired_title">Vaše relace vypršela</string>
     <string name="feature_auth_ui_expired_body">Potvrďte, že jste to vy, otiskem prstu, obličejem nebo zámkem obrazovky a pokračujte tam, kde jste skončili.</string>
+    <string name="feature_auth_ui_expired_code_timeout">Krok s kódem vypršel po 5 minutách. Klepněte na „Pokračovat“ a zkuste to znovu.</string>
     <string name="feature_auth_ui_expired_continue">Pokračovat</string>
     <string name="feature_auth_ui_expired_password">Přihlásit se heslem</string>
     <string name="feature_auth_ui_expired_prompt_title">Pokračovat v Securo</string>

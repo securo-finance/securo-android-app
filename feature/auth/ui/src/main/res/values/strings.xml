@@ -49,6 +49,7 @@
     <!-- App lock offer -->
     <string name="feature_auth_ui_fingerprint_title">Use your fingerprint to stay signed in?</string>
     <string name="feature_auth_ui_fingerprint_body">Your session ends after a while. Instead of typing your password again, confirm with your fingerprint, face or screen lock. Your password stays encrypted on this device and only opens with that confirmation.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Your account uses two-step verification, so you\'ll also enter your 6-digit code each time.</string>
     <string name="feature_auth_ui_fingerprint_enable">Use fingerprint</string>
     <string name="feature_auth_ui_fingerprint_skip">Not now</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Use fingerprint</string>
@@ -57,6 +58,7 @@
     <!-- Unlock -->
     <string name="feature_auth_ui_expired_title">Your session expired</string>
     <string name="feature_auth_ui_expired_body">Confirm it\'s you with your fingerprint, face or screen lock to continue where you left off.</string>
+    <string name="feature_auth_ui_expired_code_timeout">The code step timed out after 5 minutes. Tap “Continue” to try again.</string>
     <string name="feature_auth_ui_expired_continue">Continue</string>
     <string name="feature_auth_ui_expired_password">Sign in with password</string>
     <string name="feature_auth_ui_expired_prompt_title">Continue in Securo</string>

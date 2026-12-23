@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">साइन इन पर वापस जाएँ</string>
     <string name="feature_auth_ui_fingerprint_title">साइन इन बने रहने के लिए फ़िंगरप्रिंट इस्तेमाल करें?</string>
     <string name="feature_auth_ui_fingerprint_body">आपका सेशन कुछ समय बाद खत्म हो जाता है। दोबारा पासवर्ड टाइप करने के बजाय अपने फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से पुष्टि करें। आपका पासवर्ड इस डिवाइस पर एन्क्रिप्टेड रहता है और सिर्फ़ उसी पुष्टि से खुलता है।</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">आपका अकाउंट दो-चरणीय सत्यापन इस्तेमाल करता है, इसलिए हर बार आपको 6 अंकों का कोड भी डालना होगा।</string>
     <string name="feature_auth_ui_fingerprint_enable">फ़िंगरप्रिंट इस्तेमाल करें</string>
     <string name="feature_auth_ui_fingerprint_skip">अभी नहीं</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">फ़िंगरप्रिंट इस्तेमाल करें</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">दोबारा साइन इन के लिए अपना पासवर्ड रखने हेतु पुष्टि करें कि यह आप ही हैं</string>
     <string name="feature_auth_ui_expired_title">आपका सेशन खत्म हो गया</string>
     <string name="feature_auth_ui_expired_body">जहाँ छोड़ा था वहीं से जारी रखने के लिए अपने फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से पुष्टि करें कि यह आप ही हैं।</string>
+    <string name="feature_auth_ui_expired_code_timeout">कोड डालने का समय 5 मिनट बाद खत्म हो गया। फिर से कोशिश करने के लिए “जारी रखें” पर टैप करें।</string>
     <string name="feature_auth_ui_expired_continue">जारी रखें</string>
     <string name="feature_auth_ui_expired_password">पासवर्ड से साइन इन करें</string>
     <string name="feature_auth_ui_expired_prompt_title">Securo में जारी रखें</string>

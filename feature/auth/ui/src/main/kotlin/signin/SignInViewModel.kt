@@ -13,6 +13,8 @@ import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
+import com.usesecuro.feature.auth.ui.component.TOTP_LENGTH
+import com.usesecuro.feature.auth.ui.component.toTotpCode
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Credentials
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Finishing
 import com.usesecuro.feature.auth.ui.signin.SignInStep.ForgotPassword
@@ -138,7 +140,7 @@ internal class SignInViewModel @Inject constructor(
             SignInAction.SkipFingerprint -> complete(fingerprintCipher = null, declinedOffer = true)
             is SignInAction.FingerprintAuthenticated -> complete(fingerprintCipher = action.cipher)
             is SignInAction.FingerprintNotAuthenticated -> updateStep<OfferFingerprint> {
-                OfferFingerprint(error = SignInError.FINGERPRINT_FAILED.takeIf { action.failed })
+                it.copy(pendingCipher = null, error = SignInError.FINGERPRINT_FAILED.takeIf { action.failed })
             }
 
             SignInAction.ForgetServer -> viewModelScope.launch { authRepository.forgetServer() }
@@ -230,7 +232,7 @@ internal class SignInViewModel @Inject constructor(
         }
 
     private fun onCodeChanged(code: String) {
-        val digits = code.filter(Char::isDigit).take(TOTP_LENGTH)
+        val digits = code.toTotpCode()
         updateStep<TwoFactor> { it.copy(code = digits, error = null) }
         if (digits.length == TOTP_LENGTH) submitCode()
     }
@@ -242,16 +244,16 @@ internal class SignInViewModel @Inject constructor(
         viewModelScope.launch {
             val result = authRepository.verifyTwoFactor(current.challenge, current.code)
             step.value = when (result) {
-                SignInResult.Authenticated -> afterAuthenticated()
+                SignInResult.Authenticated -> afterAuthenticated(needsCode = true)
                 SignInResult.ChallengeExpired -> Credentials(error = SignInError.CODE_EXPIRED)
                 else -> current.copy(code = "", isSubmitting = false, error = result.toError())
             }
         }
     }
 
-    private suspend fun afterAuthenticated(): SignInStep =
+    private suspend fun afterAuthenticated(needsCode: Boolean = false): SignInStep =
         if (authRepository.canOfferFingerprint()) {
-            OfferFingerprint()
+            OfferFingerprint(needsCode = needsCode)
         } else {
             store(fingerprintCipher = null)
         }
@@ -260,9 +262,9 @@ internal class SignInViewModel @Inject constructor(
         val current = step.value as? OfferFingerprint ?: return
         if (current.pendingCipher != null) return
         step.value = try {
-            OfferFingerprint(pendingCipher = authRepository.fingerprintCipher())
+            current.copy(pendingCipher = authRepository.fingerprintCipher(), error = null)
         } catch (_: GeneralSecurityException) {
-            OfferFingerprint(error = SignInError.FINGERPRINT_FAILED)
+            current.copy(error = SignInError.FINGERPRINT_FAILED)
         }
     }
 
@@ -284,10 +286,6 @@ internal class SignInViewModel @Inject constructor(
 
     private inline fun <reified T : SignInStep> updateStep(crossinline transform: (T) -> SignInStep) {
         step.update { current -> if (current is T) transform(current) else current }
-    }
-
-    private companion object {
-        const val TOTP_LENGTH = 6
     }
 }
 

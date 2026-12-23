@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Sécurité</string>
     <string name="feature_settings_ui_fingerprint">Utiliser l\'empreinte digitale</string>
     <string name="feature_settings_ui_fingerprint_body">Quand votre session expire, continuez avec votre empreinte, votre visage ou le verrouillage de l\'écran au lieu de saisir votre mot de passe.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Quand votre session expire, continuez avec votre empreinte, votre visage ou le verrouillage de l\'écran et votre code à 6 chiffres, sans saisir votre mot de passe.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Configurez une empreinte, un visage ou un verrouillage de l\'écran sur cet appareil pour l\'utiliser.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Utiliser l\'empreinte digitale</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Saisissez votre mot de passe une seule fois. Il reste chiffré sur cet appareil et ne s\'ouvre qu\'après votre empreinte, votre visage ou le verrouillage de l\'écran, pour vous reconnecter quand votre session expire.</string>
     <string name="feature_settings_ui_fingerprint_password">Mot de passe</string>
     <string name="feature_settings_ui_fingerprint_continue">Continuer</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Ce mot de passe est incorrect.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Votre compte utilise la validation en deux étapes, la reconnexion demande donc votre code : cette option n\'est pas disponible.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Votre compte utilise la validation en deux étapes : vous saisirez donc aussi votre code à 6 chiffres à chaque fois.</string>
     <string name="feature_settings_ui_change_password">Changer le mot de passe</string>
     <string name="feature_settings_ui_new_password">Nouveau mot de passe</string>
     <string name="feature_settings_ui_confirm_password">Confirmer le nouveau mot de passe</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Activée</string>
     <string name="feature_settings_ui_two_factor_off">Désactivée</string>
     <string name="feature_settings_ui_two_factor_intro">La connexion demandera aussi un code à 6 chiffres provenant d\'une application d\'authentification, comme Google Authenticator, Aegis ou 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">L\'activer désactive aussi « Utiliser l\'empreinte digitale » : la reconnexion demandera un code.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">« Utiliser l\'empreinte digitale » reste activé : l\'empreinte remplace votre mot de passe et vous ne saisirez que le code.</string>
     <string name="feature_settings_ui_two_factor_set_up">Configurer</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Ajoutez Securo à votre application d\'authentification</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Scannez le code avec un autre appareil, ouvrez-le dans une application d\'authentification sur ce téléphone, ou saisissez la clé.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Mot de passe</string>
     <string name="feature_settings_ui_two_factor_turn_off">Désactiver la validation en deux étapes</string>
     <string name="feature_settings_ui_two_factor_turned_on">La validation en deux étapes est activée</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">La validation en deux étapes est activée. « Utiliser l\'empreinte digitale » a été désactivé.</string>
     <string name="feature_settings_ui_two_factor_turned_off">La validation en deux étapes est désactivée</string>
     <string name="feature_settings_ui_error_invalid_code">Ce code est incorrect. Utilisez le plus récent et vérifiez que l\'heure de votre téléphone est réglée automatiquement.</string>
     <string name="feature_settings_ui_error_invalid_password">Ce mot de passe est incorrect.</string>

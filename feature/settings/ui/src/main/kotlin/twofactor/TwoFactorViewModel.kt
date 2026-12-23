@@ -21,7 +21,7 @@ internal data class TwoFactorUiState(
     /** The account's status couldn't load. */
     val loadError: SettingsError? = null,
     val enabled: Boolean = false,
-    /** "Use fingerprint" is on: turning verification on turns it off. */
+    /** "Use fingerprint" is on: it stays on, and signing back in will also ask for the code. */
     val fingerprintEnabled: Boolean = false,
     /** Being set up: the secret to add to the authenticator. */
     val setup: TwoFactorSetup? = null,
@@ -32,8 +32,7 @@ internal data class TwoFactorUiState(
 internal sealed interface TwoFactorMessage {
     data class Failed(val error: SettingsError, val detail: String?) : TwoFactorMessage
 
-    /** Turned on; [fingerprintTurnedOff] when "Use fingerprint" had to go. */
-    data class TurnedOn(val fingerprintTurnedOff: Boolean) : TwoFactorMessage
+    data object TurnedOn : TwoFactorMessage
 
     data object TurnedOff : TwoFactorMessage
 }
@@ -73,12 +72,7 @@ internal class TwoFactorViewModel @Inject constructor(
     fun enable(code: String) {
         if (_uiState.value.setup == null || code.length != CODE_LENGTH) return
         work({ settingsRepository.enableTwoFactor(code) }) {
-            // Renewing an expired session with the saved password would now stop at the code.
-            val fingerprint = _uiState.value.fingerprintEnabled
-            if (fingerprint) authRepository.disableFingerprint()
-            _uiState.update {
-                it.copy(enabled = true, setup = null, fingerprintEnabled = false, message = TwoFactorMessage.TurnedOn(fingerprint))
-            }
+            _uiState.update { it.copy(enabled = true, setup = null, message = TwoFactorMessage.TurnedOn) }
         }
     }
 

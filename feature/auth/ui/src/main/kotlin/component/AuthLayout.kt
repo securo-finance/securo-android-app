@@ -60,7 +60,6 @@ internal fun AuthHeader(title: String, body: String, modifier: Modifier = Modifi
             text = title,
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground,
-            maxLines = 1,
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { heading() },
