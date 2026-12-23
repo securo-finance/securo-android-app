@@ -79,6 +79,39 @@ class ColumnCartesianLayerModel internal constructor(override val series: List<F
     }
 }
 
+/**
+ * Bands between a lower and an upper series (a percentile range, a forecast's spread). Stored as
+ * pairs: series 0 is the first band's lower edge, series 1 its upper edge, and so on. A day missing
+ * either edge leaves a gap.
+ */
+class RangeCartesianLayerModel internal constructor(override val series: List<FloatArray>) : CartesianLayerModel {
+
+    class BuilderScope internal constructor() {
+        internal val collected = mutableListOf<FloatArray>()
+
+        /** One band; `null` values leave a gap. Both edges should have the same length. */
+        fun band(lower: Collection<Number?>, upper: Collection<Number?>) {
+            collected += lower.toFloatArray()
+            collected += upper.toFloatArray()
+        }
+
+        private fun Collection<Number?>.toFloatArray(): FloatArray =
+            FloatArray(size).also { array -> forEachIndexed { i, value -> array[i] = value?.toFloat() ?: Float.NaN } }
+    }
+
+    internal class Partial(private val series: List<FloatArray>) : CartesianLayerModel.Partial {
+        override fun complete() = RangeCartesianLayerModel(series)
+    }
+
+    override fun equals(other: Any?) = this === other || other is RangeCartesianLayerModel && series.contentEquals(other.series)
+
+    override fun hashCode() = series.contentHash()
+
+    companion object {
+        fun build(block: BuilderScope.() -> Unit) = RangeCartesianLayerModel(BuilderScope().apply(block).collected.toList())
+    }
+}
+
 /** Everything a [com.usesecuro.core.charts.cartesian.CartesianChart] draws. Layers take models by type, in order. */
 class CartesianChartModel(
     val models: List<CartesianLayerModel>,
@@ -135,6 +168,9 @@ fun CartesianChartModelProducer.Transaction.lineModel(block: LineCartesianLayerM
 
 fun CartesianChartModelProducer.Transaction.columnModel(block: ColumnCartesianLayerModel.BuilderScope.() -> Unit) =
     add(ColumnCartesianLayerModel.Partial(ColumnCartesianLayerModel.BuilderScope().apply(block).collected.toList()))
+
+fun CartesianChartModelProducer.Transaction.rangeModel(block: RangeCartesianLayerModel.BuilderScope.() -> Unit) =
+    add(RangeCartesianLayerModel.Partial(RangeCartesianLayerModel.BuilderScope().apply(block).collected.toList()))
 
 private fun List<FloatArray>.contentEquals(other: List<FloatArray>): Boolean =
     size == other.size && indices.all { this[it].contentEquals(other[it]) }

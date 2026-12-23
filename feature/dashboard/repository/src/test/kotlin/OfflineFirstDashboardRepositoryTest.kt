@@ -167,10 +167,11 @@ class OfflineFirstDashboardRepositoryTest {
         assertEquals(
             listOf(LocalDate(2026, 8, 1), LocalDate(2026, 9, 1)),
             snapshot.monthlyTrend.map { it.month })
-        // Days out of order and a gap (day 2) become an indexed list.
+        // Days out of order and a gap (day 2) become an indexed list of change since the opening.
         assertEquals(
-            listOf(BigDecimal("100.00"), null, BigDecimal("120.00")),
-            snapshot.balanceHistory.currentMonth.map { it?.amount })
+            listOf(BigDecimal("10.00"), null, BigDecimal("30.00")),
+            snapshot.balanceHistory.currentChange.take(3).map { it?.amount })
+        assertEquals(BigDecimal("5.00"), snapshot.balanceHistory.baseline.first().median?.amount)
         // Soonest first; the converted amount is preferred.
         assertEquals(listOf("Salary", "Netflix"), snapshot.upcoming.map { it.description })
         assertEquals(BigDecimal("55.00"), snapshot.upcoming[1].amount.amount)
@@ -255,7 +256,9 @@ class OfflineFirstDashboardRepositoryTest {
                 [{"month":"2026-08","income":1800,"expenses":900},{"month":"2026-09","income":2000,"expenses":800}]
             """.trimIndent(),
             "/api/dashboard/balance-history" to """
-                {"current":[{"day":3,"balance":120},{"day":1,"balance":100}],"previous":[{"day":1,"balance":90}]}
+                {"current":[{"day":3,"balance":120},{"day":1,"balance":100}],"opening_balance":90,
+                 "baseline":[{"day":1,"median":5,"lower_quartile":-2,"upper_quartile":8}],
+                 "comparison":null,"comparison_months":["2026-06","2026-07","2026-08"],"netted":true}
             """.trimIndent(),
             "/api/dashboard/projected-transactions" to """
                 [{"description":"Netflix","amount":10,"amount_primary":55,"currency":"USD","type":"debit","date":"2026-09-28"},

@@ -134,4 +134,16 @@
     <string name="feature_dashboard_ui_personalize">התאמה אישית של לוח הבקרה</string>
     <string name="feature_dashboard_ui_personalize_note">בחרו אילו כרטיסים יוצגו. הסיכום וההתראות מוצגים תמיד.</string>
     <string name="feature_dashboard_ui_card_shortcuts">קיצורי דרך</string>
+    <string name="feature_dashboard_ui_balance_flow">התפתחות היתרה</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">שינוי בתקופה</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">החודש הנוכחי</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">חציון החודשים שנבחרו</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">טווח 50% האמצעי</string>
+    <string name="feature_dashboard_ui_balance_flow_day">יום %1$d</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">יום %1$d: השינוי המצטבר גבוה ב-%2$s מהחציון (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">יום %1$d: השינוי המצטבר נמוך ב-%2$s מהחציון (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">יום %1$d: השינוי המצטבר שווה לחציון (%2$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">יום %1$d: השינוי המצטבר גבוה ב-%2$s מ%3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">יום %1$d: השינוי המצטבר נמוך ב-%2$s מ%3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">יום %1$d: השינוי המצטבר שווה ל%2$s (%3$s).</string>
 </resources>
