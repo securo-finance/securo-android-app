@@ -124,7 +124,7 @@ internal fun ChangePasswordDialog(onConfirm: (CharArray) -> Unit, onDismiss: () 
 
 /** The account password, checked with the server, kept for signing back in with the fingerprint. */
 @Composable
-internal fun FingerprintPasswordDialog(onConfirm: (CharArray) -> Unit, onDismiss: () -> Unit) {
+internal fun FingerprintPasswordDialog(needsCode: Boolean, onConfirm: (CharArray) -> Unit, onDismiss: () -> Unit) {
     val dims = MaterialTheme.dims
     var password by remember { mutableStateOf("") }
     SecuroAlertDialog(
@@ -141,6 +141,12 @@ internal fun FingerprintPasswordDialog(onConfirm: (CharArray) -> Unit, onDismiss
                     stringResource(R.string.feature_settings_ui_fingerprint_dialog_body),
                     style = MaterialTheme.typography.bodyMedium
                 )
+                if (needsCode) {
+                    Text(
+                        stringResource(R.string.feature_settings_ui_fingerprint_two_factor),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
                 PasswordField(
                     focusRequester = rememberAutoFocus(),
                     value = password,

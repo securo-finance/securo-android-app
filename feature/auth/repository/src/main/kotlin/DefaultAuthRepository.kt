@@ -63,10 +63,6 @@ internal class DefaultAuthRepository @Inject constructor(
     @Volatile
     private var pendingPassword: CharArray? = null
 
-    /** The last sign-in needed a second step: a stored password alone couldn't renew it. */
-    @Volatile
-    private var neededSecondStep = false
-
     override val sessionState: Flow<SessionState> = sessionManager.state
 
     override val serverHost: Flow<String?> = serverConfigDataSource.serverConfig.map { config ->
@@ -77,17 +73,13 @@ internal class DefaultAuthRepository @Inject constructor(
         dropPending()
         pendingEmail = email.trim()
         pendingPassword = password.toCharArray()
-        neededSecondStep = false
         return remoteDataSource.signIn(email, password).toResult()
     }
 
     override suspend fun verifyTwoFactor(
         challenge: TwoFactorChallenge,
         code: String
-    ): SignInResult {
-        neededSecondStep = true
-        return remoteDataSource.verifyTwoFactor(challenge, code).toResult()
-    }
+    ): SignInResult = remoteDataSource.verifyTwoFactor(challenge, code).toResult()
 
     override suspend fun registrationAvailability(): RegistrationAvailability =
         remoteDataSource.registrationAvailability()
@@ -113,8 +105,7 @@ internal class DefaultAuthRepository @Inject constructor(
     override fun deviceHasSecureLock(): Boolean = biometricAvailabilityChecker.isDeviceSecure()
 
     override suspend fun canOfferFingerprint(): Boolean =
-        !neededSecondStep &&
-                pendingPassword != null &&
+        pendingPassword != null &&
                 fingerprintAvailability() == FingerprintAvailability.AVAILABLE &&
                 preferencesDataSource.preferences.first().fingerprintOfferSkips < MAX_FINGERPRINT_OFFER_SKIPS
 
@@ -165,21 +156,17 @@ internal class DefaultAuthRepository @Inject constructor(
     ): FingerprintSetupResult {
         try {
             val result = when (val signIn = remoteDataSource.signIn(email, String(password))) {
-                is RemoteSignIn.Token -> {
-                    // Also a fresh session, since the password was checked anyway.
-                    if (sessionManager.signIn(
-                            signIn.value,
-                            FingerprintSignIn(email, password, authenticatedCipher)
-                        )
-                    ) {
-                        resetDeclinedOffers()
-                        FingerprintSetupResult.ENABLED
-                    } else {
-                        FingerprintSetupResult.FAILED
-                    }
-                }
+                // Also a fresh session, since the password was checked anyway.
+                is RemoteSignIn.Token -> turnedOn(
+                    sessionManager.signIn(signIn.value, FingerprintSignIn(email, password, authenticatedCipher))
+                )
 
-                is RemoteSignIn.Challenge -> FingerprintSetupResult.TWO_FACTOR_ACCOUNT
+                // Securo asks for the code only after accepting the password, so that is checked
+                // too. The current session stays; the code is asked for when it expires.
+                is RemoteSignIn.Challenge -> turnedOn(
+                    sessionManager.enableBiometricSignIn(email, password, authenticatedCipher)
+                )
+
                 is RemoteSignIn.Rejected -> when (signIn.result) {
                     SignInResult.InvalidCredentials -> FingerprintSetupResult.WRONG_PASSWORD
                     is SignInResult.Failure, is SignInResult.TooManyAttempts -> FingerprintSetupResult.OFFLINE
@@ -196,6 +183,12 @@ internal class DefaultAuthRepository @Inject constructor(
         }
     }
 
+    private suspend fun turnedOn(stored: Boolean): FingerprintSetupResult {
+        if (!stored) return FingerprintSetupResult.FAILED
+        resetDeclinedOffers()
+        return FingerprintSetupResult.ENABLED
+    }
+
     override suspend fun disableFingerprint() = sessionManager.disableBiometricSignIn()
 
     override suspend fun renewalCipher(): Cipher? = sessionManager.biometricUnsealCipher()
@@ -210,11 +203,12 @@ internal class DefaultAuthRepository @Inject constructor(
                     sessionManager.signIn(signIn.value)
                     SessionRenewal.Renewed
                 }
-                // A second step, or a password changed elsewhere: the stored details can't renew it.
-                is RemoteSignIn.Challenge -> signInAgain()
+
+                is RemoteSignIn.Challenge -> SessionRenewal.CodeRequired(signIn.challenge)
                 is RemoteSignIn.Rejected -> when (val result = signIn.result) {
                     is SignInResult.Failure -> SessionRenewal.Failed(result.error)
                     is SignInResult.TooManyAttempts -> SessionRenewal.Failed(AuthError.SERVER_ERROR)
+                    // Such as a password changed elsewhere: the stored details can't renew it.
                     else -> signInAgain()
                 }
             }
@@ -226,6 +220,22 @@ internal class DefaultAuthRepository @Inject constructor(
             credentials.wipe()
         }
     }
+
+    override suspend fun renewWithCode(challenge: TwoFactorChallenge, code: String): SignInResult =
+        when (val verified = remoteDataSource.verifyTwoFactor(challenge, code)) {
+            is RemoteSignIn.Token -> try {
+                // Finished even if the caller goes away: the new session closes the screen that runs this.
+                withContext(NonCancellable) { sessionManager.signIn(verified.value) }
+                SignInResult.Authenticated
+            } catch (_: GeneralSecurityException) {
+                SignInResult.Failure(AuthError.SECURE_STORAGE)
+            } catch (_: IOException) {
+                SignInResult.Failure(AuthError.SECURE_STORAGE)
+            }
+
+            is RemoteSignIn.Challenge -> SignInResult.TwoFactorRequired(verified.challenge)
+            is RemoteSignIn.Rejected -> verified.result
+        }
 
     /** Securo's JWTs are stateless and `/api/auth/logout` is a no-op, so this is local only. */
     override suspend fun signOut() {

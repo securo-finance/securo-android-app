@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Volver a iniciar sesión</string>
     <string name="feature_auth_ui_fingerprint_title">¿Usar tu huella para mantener la sesión?</string>
     <string name="feature_auth_ui_fingerprint_body">Tu sesión caduca al cabo de un tiempo. En lugar de volver a escribir tu contraseña, confirma con tu huella, tu cara o el bloqueo de pantalla. Tu contraseña se guarda cifrada en este dispositivo y solo se abre con esa confirmación.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Tu cuenta usa verificación en dos pasos, así que cada vez introducirás también tu código de 6 dígitos.</string>
     <string name="feature_auth_ui_fingerprint_enable">Usar huella</string>
     <string name="feature_auth_ui_fingerprint_skip">Ahora no</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Usar huella</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Confirma que eres tú para guardar tu contraseña y volver a iniciar sesión</string>
     <string name="feature_auth_ui_expired_title">Tu sesión ha caducado</string>
     <string name="feature_auth_ui_expired_body">Confirma que eres tú con tu huella, tu cara o el bloqueo de pantalla para seguir donde lo dejaste.</string>
+    <string name="feature_auth_ui_expired_code_timeout">El paso del código caducó tras 5 minutos. Toca “Continuar” para volver a intentarlo.</string>
     <string name="feature_auth_ui_expired_continue">Continuar</string>
     <string name="feature_auth_ui_expired_password">Iniciar sesión con contraseña</string>
     <string name="feature_auth_ui_expired_prompt_title">Continuar en Securo</string>

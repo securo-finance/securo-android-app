@@ -349,6 +349,7 @@ internal fun SettingsScreen(
         )
 
         Dialog.FINGERPRINT_PASSWORD -> FingerprintPasswordDialog(
+            needsCode = uiState.user?.isTwoFactorEnabled == true,
             onConfirm = { password ->
                 dialog = null
                 onAction(SettingsAction.EnableFingerprint(password))

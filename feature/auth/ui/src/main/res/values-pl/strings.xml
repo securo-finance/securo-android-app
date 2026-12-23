@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Wróć do logowania</string>
     <string name="feature_auth_ui_fingerprint_title">Używać odcisku palca, aby pozostać zalogowanym?</string>
     <string name="feature_auth_ui_fingerprint_body">Sesja wygasa po pewnym czasie. Zamiast ponownie wpisywać hasło, potwierdź odciskiem palca, twarzą lub blokadą ekranu. Hasło pozostaje zaszyfrowane na tym urządzeniu i otwiera się tylko po takim potwierdzeniu.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Twoje konto używa weryfikacji dwuetapowej, więc za każdym razem wpiszesz też 6-cyfrowy kod.</string>
     <string name="feature_auth_ui_fingerprint_enable">Używaj odcisku palca</string>
     <string name="feature_auth_ui_fingerprint_skip">Nie teraz</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Używaj odcisku palca</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Potwierdź, że to Ty, aby zachować hasło do ponownego logowania</string>
     <string name="feature_auth_ui_expired_title">Sesja wygasła</string>
     <string name="feature_auth_ui_expired_body">Potwierdź, że to Ty, odciskiem palca, twarzą lub blokadą ekranu, aby kontynuować tam, gdzie skończyłeś.</string>
+    <string name="feature_auth_ui_expired_code_timeout">Czas na wpisanie kodu minął po 5 minutach. Dotknij „Kontynuuj”, aby spróbować ponownie.</string>
     <string name="feature_auth_ui_expired_continue">Kontynuuj</string>
     <string name="feature_auth_ui_expired_password">Zaloguj się hasłem</string>
     <string name="feature_auth_ui_expired_prompt_title">Kontynuuj w Securo</string>

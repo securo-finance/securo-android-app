@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Назад до входу</string>
     <string name="feature_auth_ui_fingerprint_title">Використовувати відбиток пальця, щоб залишатися в системі?</string>
     <string name="feature_auth_ui_fingerprint_body">Ваш сеанс завершується через деякий час. Замість повторного введення пароля підтвердіть відбитком пальця, обличчям або блокуванням екрана. Пароль зберігається зашифрованим на цьому пристрої й відкривається лише після такого підтвердження.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Ваш обліковий запис використовує двоетапну перевірку, тож щоразу потрібно буде вводити й 6-значний код.</string>
     <string name="feature_auth_ui_fingerprint_enable">Використовувати відбиток</string>
     <string name="feature_auth_ui_fingerprint_skip">Не зараз</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Використовувати відбиток</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Підтвердьте, що це ви, щоб зберегти пароль для повторного входу</string>
     <string name="feature_auth_ui_expired_title">Ваш сеанс завершився</string>
     <string name="feature_auth_ui_expired_body">Підтвердьте, що це ви, відбитком пальця, обличчям або блокуванням екрана, щоб продовжити з того місця, де зупинилися.</string>
+    <string name="feature_auth_ui_expired_code_timeout">Час на введення коду минув (5 хвилин). Торкніться «Продовжити», щоб спробувати ще раз.</string>
     <string name="feature_auth_ui_expired_continue">Продовжити</string>
     <string name="feature_auth_ui_expired_password">Увійти з паролем</string>
     <string name="feature_auth_ui_expired_prompt_title">Продовжити в Securo</string>

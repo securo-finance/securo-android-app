@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Zurück zur Anmeldung</string>
     <string name="feature_auth_ui_fingerprint_title">Mit Fingerabdruck angemeldet bleiben?</string>
     <string name="feature_auth_ui_fingerprint_body">Deine Sitzung endet nach einiger Zeit. Statt dein Passwort erneut einzugeben, bestätigst du mit Fingerabdruck, Gesicht oder Displaysperre. Dein Passwort bleibt verschlüsselt auf diesem Gerät und öffnet sich nur mit dieser Bestätigung.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Dein Konto nutzt die Bestätigung in zwei Schritten, daher gibst du jedes Mal auch deinen 6-stelligen Code ein.</string>
     <string name="feature_auth_ui_fingerprint_enable">Fingerabdruck verwenden</string>
     <string name="feature_auth_ui_fingerprint_skip">Nicht jetzt</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Fingerabdruck verwenden</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Bestätige, dass du es bist, um dein Passwort für die erneute Anmeldung zu speichern</string>
     <string name="feature_auth_ui_expired_title">Deine Sitzung ist abgelaufen</string>
     <string name="feature_auth_ui_expired_body">Bestätige mit Fingerabdruck, Gesicht oder Displaysperre, dass du es bist, um dort weiterzumachen, wo du aufgehört hast.</string>
+    <string name="feature_auth_ui_expired_code_timeout">Der Code-Schritt ist nach 5 Minuten abgelaufen. Tippe auf „Weiter“, um es erneut zu versuchen.</string>
     <string name="feature_auth_ui_expired_continue">Weiter</string>
     <string name="feature_auth_ui_expired_password">Mit Passwort anmelden</string>
     <string name="feature_auth_ui_expired_prompt_title">Weiter in Securo</string>

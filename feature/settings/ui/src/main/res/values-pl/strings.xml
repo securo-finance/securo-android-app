@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Bezpieczeństwo</string>
     <string name="feature_settings_ui_fingerprint">Używaj odcisku palca</string>
     <string name="feature_settings_ui_fingerprint_body">Gdy sesja wygaśnie, kontynuuj odciskiem palca, twarzą lub blokadą ekranu zamiast wpisywać hasło.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Gdy sesja wygaśnie, kontynuuj odciskiem palca, twarzą lub blokadą ekranu i 6-cyfrowym kodem, bez wpisywania hasła.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Aby z tego korzystać, skonfiguruj odcisk palca, rozpoznawanie twarzy lub blokadę ekranu na tym urządzeniu.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Używaj odcisku palca</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Wpisz hasło jeden raz. Pozostanie zaszyfrowane na tym urządzeniu i zostanie odblokowane tylko odciskiem palca, twarzą lub blokadą ekranu, aby zalogować Cię ponownie, gdy sesja wygaśnie.</string>
     <string name="feature_settings_ui_fingerprint_password">Hasło</string>
     <string name="feature_settings_ui_fingerprint_continue">Dalej</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">To hasło jest nieprawidłowe.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Twoje konto używa weryfikacji dwuetapowej, więc ponowne logowanie wymaga kodu: ta opcja nie jest dla niego dostępna.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Twoje konto używa weryfikacji dwuetapowej, więc za każdym razem wpiszesz też 6-cyfrowy kod.</string>
     <string name="feature_settings_ui_change_password">Zmień hasło</string>
     <string name="feature_settings_ui_new_password">Nowe hasło</string>
     <string name="feature_settings_ui_confirm_password">Potwierdź nowe hasło</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Włączona</string>
     <string name="feature_settings_ui_two_factor_off">Wyłączona</string>
     <string name="feature_settings_ui_two_factor_intro">Logowanie będzie też wymagać 6-cyfrowego kodu z aplikacji uwierzytelniającej, np. Google Authenticator, Aegis lub 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Włączenie tej opcji wyłącza też „Używaj odcisku palca”: ponowne logowanie będzie wymagać kodu.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">„Używaj odcisku palca” pozostanie włączone: zastępuje hasło, a Ty wpiszesz tylko kod.</string>
     <string name="feature_settings_ui_two_factor_set_up">Skonfiguruj</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Dodaj Securo do aplikacji uwierzytelniającej</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Zeskanuj kod innym urządzeniem, otwórz go w aplikacji uwierzytelniającej na tym telefonie lub wpisz klucz.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Hasło</string>
     <string name="feature_settings_ui_two_factor_turn_off">Wyłącz weryfikację dwuetapową</string>
     <string name="feature_settings_ui_two_factor_turned_on">Weryfikacja dwuetapowa jest włączona</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Weryfikacja dwuetapowa jest włączona. Wyłączono „Używaj odcisku palca”.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Weryfikacja dwuetapowa jest wyłączona</string>
     <string name="feature_settings_ui_error_invalid_code">Ten kod jest nieprawidłowy. Użyj najnowszego i sprawdź, czy czas w telefonie jest ustawiany automatycznie.</string>
     <string name="feature_settings_ui_error_invalid_password">To hasło jest nieprawidłowe.</string>

@@ -148,9 +148,15 @@ class FakeAuthRepository : AuthRepository {
             SessionRenewal.SignInRequired -> sessionStateFlow.value =
                 SessionState.SignedOut(SignOutReason.EXPIRED)
 
-            is SessionRenewal.Failed -> Unit
+            is SessionRenewal.CodeRequired, is SessionRenewal.Failed -> Unit
         }
         return nextRenewal
+    }
+
+    override suspend fun renewWithCode(challenge: TwoFactorChallenge, code: String): SignInResult {
+        verifiedCodes += code
+        if (nextVerifyResult == SignInResult.Authenticated) sessionStateFlow.value = SessionState.SignedIn
+        return nextVerifyResult
     }
 
     override suspend fun signOut() {

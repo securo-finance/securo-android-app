@@ -58,9 +58,6 @@ enum class FingerprintSetupResult {
     ENABLED,
     WRONG_PASSWORD,
 
-    /** The account uses two-step verification: a stored password alone can't sign it back in. */
-    TWO_FACTOR_ACCOUNT,
-
     /** The server couldn't be reached to check the password. */
     OFFLINE,
 
@@ -73,8 +70,11 @@ sealed interface SessionRenewal {
     /** A new session started; the app carries on where it was. */
     data object Renewed : SessionRenewal
 
-    /** The stored details no longer work (password changed, two-step verification): sign in again. */
+    /** The stored details no longer work (such as a changed password): sign in again. */
     data object SignInRequired : SessionRenewal
+
+    /** The stored password was accepted; the account's two-step verification code is still needed. */
+    data class CodeRequired(val challenge: TwoFactorChallenge) : SessionRenewal
 
     /** The server couldn't be reached; the session stays expired and the user can try again. */
     data class Failed(val error: AuthError) : SessionRenewal

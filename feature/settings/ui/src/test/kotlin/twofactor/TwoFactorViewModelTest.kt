@@ -35,15 +35,15 @@ class TwoFactorViewModelTest {
     }
 
     @Test
-    fun turningItOnTurnsFingerprintOff() = runTest {
+    fun turningItOnKeepsFingerprintOn() = runTest {
         auth.fingerprintEnabledFlow.value = true
         val viewModel = TwoFactorViewModel(settings, auth)
         viewModel.startSetup()
 
         viewModel.enable("123456")
 
-        assertFalse(auth.fingerprintEnabledFlow.value)
-        assertEquals(TwoFactorMessage.TurnedOn(fingerprintTurnedOff = true), viewModel.uiState.value.message)
+        assertTrue(auth.fingerprintEnabledFlow.value)
+        assertEquals(TwoFactorMessage.TurnedOn, viewModel.uiState.value.message)
     }
 
     @Test

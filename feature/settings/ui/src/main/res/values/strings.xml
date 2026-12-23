@@ -36,13 +36,14 @@
     <string name="feature_settings_ui_section_security">Security</string>
     <string name="feature_settings_ui_fingerprint">Use fingerprint</string>
     <string name="feature_settings_ui_fingerprint_body">When your session expires, continue with your fingerprint, face or screen lock instead of typing your password.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">When your session expires, continue with your fingerprint, face or screen lock and your 6-digit code, without typing your password.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Set up a fingerprint, face or screen lock on this device to use it.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Use fingerprint</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Enter your password once. It stays encrypted on this device and only opens after your fingerprint, face or screen lock, to sign you back in when your session expires.</string>
     <string name="feature_settings_ui_fingerprint_password">Password</string>
     <string name="feature_settings_ui_fingerprint_continue">Continue</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">That password is not correct.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Your account uses two-step verification, so signing back in needs your code: this option isn\'t available for it.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Your account uses two-step verification, so you\'ll also enter your 6-digit code each time.</string>
     <string name="feature_settings_ui_change_password">Change password</string>
     <string name="feature_settings_ui_new_password">New password</string>
     <string name="feature_settings_ui_confirm_password">Confirm new password</string>
@@ -127,7 +128,7 @@
     <string name="feature_settings_ui_two_factor_on">On</string>
     <string name="feature_settings_ui_two_factor_off">Off</string>
     <string name="feature_settings_ui_two_factor_intro">Signing in will also ask for a 6-digit code from an authenticator app, such as Google Authenticator, Aegis or 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Turning this on also turns off “Use fingerprint”: signing back in will need a code.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">“Use fingerprint” stays on: it replaces your password, and you\'ll only type the code.</string>
     <string name="feature_settings_ui_two_factor_set_up">Set up</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Add Securo to your authenticator</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Scan the code with another device, open it in an authenticator on this phone, or type the key.</string>
@@ -144,7 +145,6 @@
     <string name="feature_settings_ui_two_factor_password">Password</string>
     <string name="feature_settings_ui_two_factor_turn_off">Turn off two-step verification</string>
     <string name="feature_settings_ui_two_factor_turned_on">Two-step verification is on</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Two-step verification is on. “Use fingerprint” was turned off.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Two-step verification is off</string>
     <string name="feature_settings_ui_error_invalid_code">That code isn\'t right. Use the newest one, and check that your phone\'s time is set automatically.</string>
     <string name="feature_settings_ui_error_invalid_password">That password is not correct.</string>

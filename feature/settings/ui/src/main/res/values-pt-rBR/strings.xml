@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Segurança</string>
     <string name="feature_settings_ui_fingerprint">Usar impressão digital</string>
     <string name="feature_settings_ui_fingerprint_body">Quando sua sessão expirar, continue com a impressão digital, o rosto ou o bloqueio de tela em vez de digitar a senha.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Quando sua sessão expirar, continue com a impressão digital, o rosto ou o bloqueio de tela e o código de 6 dígitos, sem digitar a senha.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Configure uma impressão digital, rosto ou bloqueio de tela neste dispositivo para usar isso.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Usar impressão digital</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Digite sua senha uma vez. Ela fica criptografada neste dispositivo e só é aberta após a impressão digital, o rosto ou o bloqueio de tela, para você entrar de novo quando a sessão expirar.</string>
     <string name="feature_settings_ui_fingerprint_password">Senha</string>
     <string name="feature_settings_ui_fingerprint_continue">Continuar</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Essa senha não está correta.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Sua conta usa verificação em duas etapas, então entrar de novo exige o código: esta opção não está disponível para ela.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Sua conta usa verificação em duas etapas, então você também vai digitar o código de 6 dígitos a cada vez.</string>
     <string name="feature_settings_ui_change_password">Alterar senha</string>
     <string name="feature_settings_ui_new_password">Nova senha</string>
     <string name="feature_settings_ui_confirm_password">Confirmar nova senha</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Ativada</string>
     <string name="feature_settings_ui_two_factor_off">Desativada</string>
     <string name="feature_settings_ui_two_factor_intro">Ao entrar, também será pedido um código de 6 dígitos de um app autenticador, como Google Authenticator, Aegis ou 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Ativar isto também desativa “Usar impressão digital”: entrar de novo vai exigir um código.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">“Usar impressão digital” continua ativado: a digital substitui a senha e você só digita o código.</string>
     <string name="feature_settings_ui_two_factor_set_up">Configurar</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Adicione o Securo ao seu autenticador</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Escaneie o código com outro dispositivo, abra-o em um autenticador neste celular ou digite a chave.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Senha</string>
     <string name="feature_settings_ui_two_factor_turn_off">Desativar verificação em duas etapas</string>
     <string name="feature_settings_ui_two_factor_turned_on">A verificação em duas etapas está ativada</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">A verificação em duas etapas está ativada. “Usar impressão digital” foi desativado.</string>
     <string name="feature_settings_ui_two_factor_turned_off">A verificação em duas etapas está desativada</string>
     <string name="feature_settings_ui_error_invalid_code">Esse código não está certo. Use o mais recente e verifique se o horário do celular está definido automaticamente.</string>
     <string name="feature_settings_ui_error_invalid_password">Essa senha não está correta.</string>

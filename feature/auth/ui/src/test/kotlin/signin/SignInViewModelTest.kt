@@ -79,7 +79,8 @@ class SignInViewModelTest {
             viewModel.onAction(SignInAction.CodeChanged("12 34-56"))
 
             assertEquals(listOf("123456"), repository.verifiedCodes)
-            assertTrue(expectMostRecentItem().step is SignInStep.OfferFingerprint)
+            // Offered here too, saying that the code will still be asked for.
+            assertEquals(SignInStep.OfferFingerprint(needsCode = true), expectMostRecentItem().step)
         }
     }
 
@@ -162,7 +163,7 @@ class SignInViewModelTest {
 
     @Test
     fun noOfferWhenItCannotRenewTheSession() = runTest {
-        // No biometrics or screen lock, or an account with two-step verification.
+        // No biometrics or screen lock.
         repository.canOffer = false
         viewModel.uiState.test {
             signIn()

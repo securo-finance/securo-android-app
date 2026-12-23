@@ -78,6 +78,8 @@ internal sealed interface SignInStep {
     data class OfferFingerprint(
         val pendingCipher: Cipher? = null,
         val error: SignInError? = null,
+        /** The account uses two-step verification, so signing back in also asks for its code. */
+        val needsCode: Boolean = false,
     ) : SignInStep
 
     /** The session is being stored; the app moves on once it is signed in. */

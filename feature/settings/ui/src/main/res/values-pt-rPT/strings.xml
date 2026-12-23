@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Segurança</string>
     <string name="feature_settings_ui_fingerprint">Usar impressão digital</string>
     <string name="feature_settings_ui_fingerprint_body">Quando a sessão expirar, continue com a impressão digital, o rosto ou o bloqueio de ecrã em vez de escrever a palavra-passe.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Quando a sessão expirar, continue com a impressão digital, o rosto ou o bloqueio de ecrã e o código de 6 dígitos, sem escrever a palavra-passe.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Configure uma impressão digital, o rosto ou um bloqueio de ecrã neste dispositivo para usar esta opção.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Usar impressão digital</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Introduza a palavra-passe uma vez. Fica encriptada neste dispositivo e só é aberta após a impressão digital, o rosto ou o bloqueio de ecrã, para voltar a iniciar sessão quando a sessão expirar.</string>
     <string name="feature_settings_ui_fingerprint_password">Palavra-passe</string>
     <string name="feature_settings_ui_fingerprint_continue">Continuar</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Essa palavra-passe não está correta.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">A sua conta usa verificação em dois passos, por isso voltar a iniciar sessão requer o código: esta opção não está disponível para ela.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">A sua conta usa verificação em dois passos, por isso vai também introduzir o código de 6 dígitos de cada vez.</string>
     <string name="feature_settings_ui_change_password">Alterar palavra-passe</string>
     <string name="feature_settings_ui_new_password">Nova palavra-passe</string>
     <string name="feature_settings_ui_confirm_password">Confirmar nova palavra-passe</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Ativada</string>
     <string name="feature_settings_ui_two_factor_off">Desativada</string>
     <string name="feature_settings_ui_two_factor_intro">O início de sessão vai também pedir um código de 6 dígitos de uma app de autenticação, como o Google Authenticator, o Aegis ou o 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Ativar isto também desativa “Usar impressão digital”: voltar a iniciar sessão vai precisar de um código.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">“Usar impressão digital” continua ativado: substitui a palavra-passe e só terá de escrever o código.</string>
     <string name="feature_settings_ui_two_factor_set_up">Configurar</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Adicione o Securo à sua app de autenticação</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Leia o código com outro dispositivo, abra-o numa app de autenticação neste telemóvel ou escreva a chave.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Palavra-passe</string>
     <string name="feature_settings_ui_two_factor_turn_off">Desativar verificação em dois passos</string>
     <string name="feature_settings_ui_two_factor_turned_on">A verificação em dois passos está ativada</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">A verificação em dois passos está ativada. “Usar impressão digital” foi desativado.</string>
     <string name="feature_settings_ui_two_factor_turned_off">A verificação em dois passos está desativada</string>
     <string name="feature_settings_ui_error_invalid_code">Esse código não está correto. Use o mais recente e confirme que a hora do telemóvel está definida automaticamente.</string>
     <string name="feature_settings_ui_error_invalid_password">Essa palavra-passe não está correta.</string>

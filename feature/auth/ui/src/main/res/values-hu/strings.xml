@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Vissza a bejelentkezéshez</string>
     <string name="feature_auth_ui_fingerprint_title">Bejelentkezve maradsz az ujjlenyomatoddal?</string>
     <string name="feature_auth_ui_fingerprint_body">A munkameneted egy idő után lejár. Ahelyett, hogy újra beírnád a jelszavad, erősítsd meg ujjlenyomattal, arccal vagy képernyőzárral. A jelszavad titkosítva marad ezen az eszközön, és csak ezzel a megerősítéssel nyílik meg.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">A fiókod kétlépcsős azonosítást használ, ezért minden alkalommal a 6 jegyű kódodat is meg kell adnod.</string>
     <string name="feature_auth_ui_fingerprint_enable">Ujjlenyomat használata</string>
     <string name="feature_auth_ui_fingerprint_skip">Most nem</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Ujjlenyomat használata</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Erősítsd meg, hogy te vagy, hogy a jelszavad megmaradjon az újbóli bejelentkezéshez</string>
     <string name="feature_auth_ui_expired_title">A munkameneted lejárt</string>
     <string name="feature_auth_ui_expired_body">Erősítsd meg ujjlenyomattal, arccal vagy képernyőzárral, hogy te vagy, és folytasd, ahol abbahagytad.</string>
+    <string name="feature_auth_ui_expired_code_timeout">A kód megadására szánt 5 perc lejárt. Koppints a „Folytatás” gombra az újrapróbálkozáshoz.</string>
     <string name="feature_auth_ui_expired_continue">Folytatás</string>
     <string name="feature_auth_ui_expired_password">Bejelentkezés jelszóval</string>
     <string name="feature_auth_ui_expired_prompt_title">Folytatás a Securóban</string>

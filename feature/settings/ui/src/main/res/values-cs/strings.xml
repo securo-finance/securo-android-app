@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Zabezpečení</string>
     <string name="feature_settings_ui_fingerprint">Použít otisk prstu</string>
     <string name="feature_settings_ui_fingerprint_body">Když vyprší relace, pokračujte otiskem prstu, obličejem nebo zámkem obrazovky místo zadávání hesla.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Když vyprší relace, pokračujte otiskem prstu, obličejem nebo zámkem obrazovky a 6místným kódem, bez zadávání hesla.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Chcete-li to použít, nastavte v tomto zařízení otisk prstu, obličej nebo zámek obrazovky.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Použít otisk prstu</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Zadejte jednou své heslo. Zůstane zašifrované v tomto zařízení a otevře se jen po ověření otiskem prstu, obličejem nebo zámkem obrazovky, aby vás znovu přihlásilo, když vyprší relace.</string>
     <string name="feature_settings_ui_fingerprint_password">Heslo</string>
     <string name="feature_settings_ui_fingerprint_continue">Pokračovat</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Heslo není správné.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">Váš účet používá dvoufázové ověření, takže opětovné přihlášení vyžaduje kód: tato možnost pro něj není dostupná.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">Váš účet používá dvoufázové ověření, takže pokaždé zadáte i 6místný kód.</string>
     <string name="feature_settings_ui_change_password">Změnit heslo</string>
     <string name="feature_settings_ui_new_password">Nové heslo</string>
     <string name="feature_settings_ui_confirm_password">Potvrďte nové heslo</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Zapnuto</string>
     <string name="feature_settings_ui_two_factor_off">Vypnuto</string>
     <string name="feature_settings_ui_two_factor_intro">Přihlášení bude vyžadovat také 6místný kód z ověřovací aplikace, například Google Authenticator, Aegis nebo 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Zapnutím se zároveň vypne „Použít otisk prstu“: opětovné přihlášení bude vyžadovat kód.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">„Použít otisk prstu“ zůstane zapnuté: nahrazuje heslo a budete zadávat jen kód.</string>
     <string name="feature_settings_ui_two_factor_set_up">Nastavit</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Přidejte Securo do ověřovací aplikace</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Naskenujte kód jiným zařízením, otevřete ho v ověřovací aplikaci v tomto telefonu nebo zadejte klíč.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Heslo</string>
     <string name="feature_settings_ui_two_factor_turn_off">Vypnout dvoufázové ověření</string>
     <string name="feature_settings_ui_two_factor_turned_on">Dvoufázové ověření je zapnuté</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Dvoufázové ověření je zapnuté. „Použít otisk prstu“ bylo vypnuto.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Dvoufázové ověření je vypnuté</string>
     <string name="feature_settings_ui_error_invalid_code">Kód není správný. Použijte nejnovější a zkontrolujte, že má telefon nastavený automatický čas.</string>
     <string name="feature_settings_ui_error_invalid_password">Heslo není správné.</string>

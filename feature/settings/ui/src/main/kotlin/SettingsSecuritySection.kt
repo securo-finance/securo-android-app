@@ -17,10 +17,10 @@ internal fun LazyListScope.securitySection(
     item {
         SwitchRow(
             title = R.string.feature_settings_ui_fingerprint,
-            subtitle = if (uiState.fingerprintAvailable || uiState.fingerprintEnabled) {
-                R.string.feature_settings_ui_fingerprint_body
-            } else {
-                R.string.feature_settings_ui_fingerprint_unavailable
+            subtitle = when {
+                !uiState.fingerprintAvailable && !uiState.fingerprintEnabled -> R.string.feature_settings_ui_fingerprint_unavailable
+                uiState.user?.isTwoFactorEnabled == true -> R.string.feature_settings_ui_fingerprint_body_two_factor
+                else -> R.string.feature_settings_ui_fingerprint_body
             },
             checked = uiState.fingerprintEnabled,
             enabled = (uiState.fingerprintAvailable || uiState.fingerprintEnabled) && !uiState.isWorking,

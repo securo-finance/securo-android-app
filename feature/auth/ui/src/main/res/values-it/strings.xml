@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Torna all\'accesso</string>
     <string name="feature_auth_ui_fingerprint_title">Usare l\'impronta per restare connesso?</string>
     <string name="feature_auth_ui_fingerprint_body">La sessione scade dopo un po\'. Invece di digitare di nuovo la password, conferma con impronta, volto o blocco schermo. La password resta crittografata su questo dispositivo e si apre solo con quella conferma.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Il tuo account usa la verifica in due passaggi, quindi ogni volta inserirai anche il codice a 6 cifre.</string>
     <string name="feature_auth_ui_fingerprint_enable">Usa l\'impronta</string>
     <string name="feature_auth_ui_fingerprint_skip">Non ora</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Usa l\'impronta</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Conferma la tua identità per conservare la password e riaccedere</string>
     <string name="feature_auth_ui_expired_title">La sessione è scaduta</string>
     <string name="feature_auth_ui_expired_body">Conferma la tua identità con impronta, volto o blocco schermo per continuare da dove eri rimasto.</string>
+    <string name="feature_auth_ui_expired_code_timeout">Il passaggio del codice è scaduto dopo 5 minuti. Tocca “Continua” per riprovare.</string>
     <string name="feature_auth_ui_expired_continue">Continua</string>
     <string name="feature_auth_ui_expired_password">Accedi con la password</string>
     <string name="feature_auth_ui_expired_prompt_title">Continua in Securo</string>

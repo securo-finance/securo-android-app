@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Voltar ao início de sessão</string>
     <string name="feature_auth_ui_fingerprint_title">Usar a impressão digital para manter a sessão iniciada?</string>
     <string name="feature_auth_ui_fingerprint_body">A sua sessão termina passado algum tempo. Em vez de escrever de novo a palavra-passe, confirme com a impressão digital, o rosto ou o bloqueio de ecrã. A palavra-passe fica encriptada neste dispositivo e só é aberta com essa confirmação.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">A sua conta usa verificação em dois passos, por isso vai também introduzir o código de 6 dígitos de cada vez.</string>
     <string name="feature_auth_ui_fingerprint_enable">Usar impressão digital</string>
     <string name="feature_auth_ui_fingerprint_skip">Agora não</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Usar impressão digital</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Confirme que é você para guardar a palavra-passe e voltar a iniciar sessão</string>
     <string name="feature_auth_ui_expired_title">A sua sessão expirou</string>
     <string name="feature_auth_ui_expired_body">Confirme que é você com a impressão digital, o rosto ou o bloqueio de ecrã para continuar onde parou.</string>
+    <string name="feature_auth_ui_expired_code_timeout">O passo do código expirou ao fim de 5 minutos. Toque em “Continuar” para tentar novamente.</string>
     <string name="feature_auth_ui_expired_continue">Continuar</string>
     <string name="feature_auth_ui_expired_password">Iniciar sessão com palavra-passe</string>
     <string name="feature_auth_ui_expired_prompt_title">Continuar no Securo</string>

@@ -14,7 +14,8 @@ import javax.crypto.Cipher
  *
  * Securo's tokens expire and can't be refreshed. With "Use fingerprint" on, an expired session
  * ([SessionState.Expired]) is renewed with [renewalCipher] → BiometricPrompt → [renewSession], which
- * signs in again with the stored details.
+ * signs in again with the stored details. An account with two-step verification then needs only the
+ * code: [SessionRenewal.CodeRequired] → [renewWithCode].
  */
 interface AuthRepository {
     val sessionState: Flow<SessionState>
@@ -47,8 +48,8 @@ interface AuthRepository {
     fun deviceHasSecureLock(): Boolean
 
     /**
-     * "Use fingerprint" can be offered after the last sign-in: it had no second step, the phone has
-     * a fingerprint, and "Not now" wasn't picked [MAX_FINGERPRINT_OFFER_SKIPS] times.
+     * "Use fingerprint" can be offered after the last sign-in: the phone has a fingerprint,
+     * and "Not now" wasn't picked [MAX_FINGERPRINT_OFFER_SKIPS] times.
      */
     suspend fun canOfferFingerprint(): Boolean
 
@@ -70,7 +71,8 @@ interface AuthRepository {
 
     /**
      * Turns "Use fingerprint" on from Settings: checks [password] with the server, then stores it
-     * with [authenticatedCipher] (from [fingerprintCipher]). The array is cleared after use.
+     * with [authenticatedCipher] (from [fingerprintCipher]). An account with two-step verification
+     * needs no code here, only when the session is renewed. The array is cleared after use.
      */
     suspend fun enableFingerprint(
         email: String,
@@ -86,6 +88,12 @@ interface AuthRepository {
 
     /** Signs back in with the stored details, readable with [authenticatedCipher]. */
     suspend fun renewSession(authenticatedCipher: Cipher): SessionRenewal
+
+    /**
+     * Finishes a [SessionRenewal.CodeRequired] with the authenticator's [code]; on
+     * [SignInResult.Authenticated] the new session has started. "Use fingerprint" stays on.
+     */
+    suspend fun renewWithCode(challenge: TwoFactorChallenge, code: String): SignInResult
 
     suspend fun signOut()
 

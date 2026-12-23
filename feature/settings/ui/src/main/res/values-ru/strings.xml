@@ -28,13 +28,14 @@
     <string name="feature_settings_ui_section_security">Безопасность</string>
     <string name="feature_settings_ui_fingerprint">Вход по отпечатку</string>
     <string name="feature_settings_ui_fingerprint_body">Когда сеанс истечёт, продолжайте с помощью отпечатка, лица или блокировки экрана вместо ввода пароля.</string>
+    <string name="feature_settings_ui_fingerprint_body_two_factor">Когда сеанс истечёт, продолжайте с помощью отпечатка, лица или блокировки экрана и 6-значного кода, не вводя пароль.</string>
     <string name="feature_settings_ui_fingerprint_unavailable">Чтобы использовать эту функцию, настройте на устройстве отпечаток, распознавание лица или блокировку экрана.</string>
     <string name="feature_settings_ui_fingerprint_prompt">Вход по отпечатку</string>
     <string name="feature_settings_ui_fingerprint_dialog_body">Введите пароль один раз. Он хранится в зашифрованном виде на этом устройстве и открывается только после отпечатка, лица или блокировки экрана, чтобы снова войти, когда сеанс истечёт.</string>
     <string name="feature_settings_ui_fingerprint_password">Пароль</string>
     <string name="feature_settings_ui_fingerprint_continue">Продолжить</string>
     <string name="feature_settings_ui_fingerprint_wrong_password">Неверный пароль.</string>
-    <string name="feature_settings_ui_fingerprint_two_factor">В вашей учётной записи включена двухэтапная проверка, поэтому для повторного входа нужен код: эта функция для неё недоступна.</string>
+    <string name="feature_settings_ui_fingerprint_two_factor">В вашей учётной записи включена двухэтапная проверка, поэтому каждый раз нужно будет вводить и 6-значный код.</string>
     <string name="feature_settings_ui_change_password">Изменить пароль</string>
     <string name="feature_settings_ui_new_password">Новый пароль</string>
     <string name="feature_settings_ui_confirm_password">Подтвердите новый пароль</string>
@@ -111,7 +112,7 @@
     <string name="feature_settings_ui_two_factor_on">Вкл.</string>
     <string name="feature_settings_ui_two_factor_off">Выкл.</string>
     <string name="feature_settings_ui_two_factor_intro">При входе также будет запрашиваться 6-значный код из приложения-аутентификатора, например Google Authenticator, Aegis или 2FAS.</string>
-    <string name="feature_settings_ui_two_factor_fingerprint_note">Включение также отключит «Вход по отпечатку»: для повторного входа понадобится код.</string>
+    <string name="feature_settings_ui_two_factor_fingerprint_note">«Вход по отпечатку» останется включённым: он заменяет пароль, и вводить нужно будет только код.</string>
     <string name="feature_settings_ui_two_factor_set_up">Настроить</string>
     <string name="feature_settings_ui_two_factor_step_add">1. Добавьте Securo в аутентификатор</string>
     <string name="feature_settings_ui_two_factor_step_add_body">Отсканируйте код другим устройством, откройте его в аутентификаторе на этом телефоне или введите ключ.</string>
@@ -128,7 +129,6 @@
     <string name="feature_settings_ui_two_factor_password">Пароль</string>
     <string name="feature_settings_ui_two_factor_turn_off">Отключить двухэтапную проверку</string>
     <string name="feature_settings_ui_two_factor_turned_on">Двухэтапная проверка включена</string>
-    <string name="feature_settings_ui_two_factor_turned_on_fingerprint">Двухэтапная проверка включена. «Вход по отпечатку» отключён.</string>
     <string name="feature_settings_ui_two_factor_turned_off">Двухэтапная проверка отключена</string>
     <string name="feature_settings_ui_error_invalid_code">Неверный код. Используйте самый новый и проверьте, что время на телефоне устанавливается автоматически.</string>
     <string name="feature_settings_ui_error_invalid_password">Неверный пароль.</string>

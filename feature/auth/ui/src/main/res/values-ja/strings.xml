@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">ログインに戻る</string>
     <string name="feature_auth_ui_fingerprint_title">指紋でログインを維持しますか？</string>
     <string name="feature_auth_ui_fingerprint_body">セッションは一定時間で終了します。パスワードを再入力する代わりに、指紋、顔、または画面ロックで確認できます。パスワードはこの端末に暗号化して保存され、その確認でのみ開かれます。</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">このアカウントは 2 段階認証を使用しているため、毎回 6 桁のコードの入力も必要です。</string>
     <string name="feature_auth_ui_fingerprint_enable">指紋を使う</string>
     <string name="feature_auth_ui_fingerprint_skip">後で</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">指紋を使う</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">再ログイン用にパスワードを保存するため、本人確認をしてください</string>
     <string name="feature_auth_ui_expired_title">セッションの有効期限が切れました</string>
     <string name="feature_auth_ui_expired_body">指紋、顔、または画面ロックで本人確認をすると、続きから再開できます。</string>
+    <string name="feature_auth_ui_expired_code_timeout">コードの入力が 5 分で時間切れになりました。「続ける」をタップしてもう一度お試しください。</string>
     <string name="feature_auth_ui_expired_continue">続ける</string>
     <string name="feature_auth_ui_expired_password">パスワードでログイン</string>
     <string name="feature_auth_ui_expired_prompt_title">Securo を続ける</string>

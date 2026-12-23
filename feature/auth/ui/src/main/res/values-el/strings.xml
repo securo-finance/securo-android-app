@@ -42,12 +42,14 @@
     <string name="feature_auth_ui_2fa_back">Πίσω στη σύνδεση</string>
     <string name="feature_auth_ui_fingerprint_title">Χρήση δακτυλικού αποτυπώματος για να μένετε συνδεδεμένοι;</string>
     <string name="feature_auth_ui_fingerprint_body">Η συνεδρία σας λήγει μετά από λίγο. Αντί να πληκτρολογείτε ξανά τον κωδικό πρόσβασης, επιβεβαιώστε με δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης. Ο κωδικός σας μένει κρυπτογραφημένος σε αυτή τη συσκευή και ανοίγει μόνο με αυτή την επιβεβαίωση.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">Ο λογαριασμός σας χρησιμοποιεί επαλήθευση σε δύο βήματα, οπότε θα εισάγετε κάθε φορά και τον 6ψήφιο κωδικό σας.</string>
     <string name="feature_auth_ui_fingerprint_enable">Χρήση δακτυλικού αποτυπώματος</string>
     <string name="feature_auth_ui_fingerprint_skip">Όχι τώρα</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">Χρήση δακτυλικού αποτυπώματος</string>
     <string name="feature_auth_ui_fingerprint_prompt_subtitle">Επιβεβαιώστε ότι είστε εσείς για να κρατηθεί ο κωδικός σας για επανασύνδεση</string>
     <string name="feature_auth_ui_expired_title">Η συνεδρία σας έληξε</string>
     <string name="feature_auth_ui_expired_body">Επιβεβαιώστε ότι είστε εσείς με δακτυλικό αποτύπωμα, πρόσωπο ή κλείδωμα οθόνης για να συνεχίσετε από εκεί που σταματήσατε.</string>
+    <string name="feature_auth_ui_expired_code_timeout">Το βήμα του κωδικού έληξε μετά από 5 λεπτά. Πατήστε «Συνέχεια» για να δοκιμάσετε ξανά.</string>
     <string name="feature_auth_ui_expired_continue">Συνέχεια</string>
     <string name="feature_auth_ui_expired_password">Σύνδεση με κωδικό πρόσβασης</string>
     <string name="feature_auth_ui_expired_prompt_title">Συνέχεια στο Securo</string>

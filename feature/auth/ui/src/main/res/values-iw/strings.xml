@@ -45,6 +45,7 @@
 
     <string name="feature_auth_ui_fingerprint_title">להישאר מחוברים בעזרת טביעת אצבע?</string>
     <string name="feature_auth_ui_fingerprint_body">החיבור מסתיים אחרי זמן מה. במקום להקליד שוב את הסיסמה, אפשר לאשר בטביעת אצבע, בזיהוי פנים או בנעילת המסך. הסיסמה נשמרת מוצפנת במכשיר הזה ונפתחת רק באישור הזה.</string>
+    <string name="feature_auth_ui_fingerprint_two_factor">בחשבון שלכם מופעל אימות דו-שלבי, ולכן בכל פעם תזינו גם את הקוד בן 6 הספרות.</string>
     <string name="feature_auth_ui_fingerprint_enable">שימוש בטביעת אצבע</string>
     <string name="feature_auth_ui_fingerprint_skip">לא עכשיו</string>
     <string name="feature_auth_ui_fingerprint_prompt_title">שימוש בטביעת אצבע</string>
@@ -52,6 +53,7 @@
 
     <string name="feature_auth_ui_expired_title">תוקף החיבור פג</string>
     <string name="feature_auth_ui_expired_body">אשרו שזה אתם בטביעת אצבע, בזיהוי פנים או בנעילת המסך כדי להמשיך מאיפה שהפסקתם.</string>
+    <string name="feature_auth_ui_expired_code_timeout">שלב הקוד הסתיים אחרי 5 דקות. הקישו על „המשך” כדי לנסות שוב.</string>
     <string name="feature_auth_ui_expired_continue">המשך</string>
     <string name="feature_auth_ui_expired_password">כניסה עם סיסמה</string>
     <string name="feature_auth_ui_expired_prompt_title">המשך ב-Securo</string>
