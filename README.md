@@ -8,6 +8,12 @@ server; this app is just a fast, private, offline-first window onto it.
 
 Built with Kotlin and Jetpack Compose, following Material 3.
 
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.usesecuro.securoapp"><img src="docs/badges/google-play.png" height="48" alt="Get it on Google Play" /></a>
+  &nbsp;
+  <img src="docs/badges/app-store-coming-soon.svg" height="48" alt="Coming soon on the App Store" />
+</p>
+
 ---
 
 ## Screenshots
