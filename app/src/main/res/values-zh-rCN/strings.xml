@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">偏好设置</string>
     <string name="app_offline_banner">你已离线，正在显示已保存的数据。</string>
     <string name="app_server_unreachable_banner">无法连接到你的服务器，正在显示已保存的数据。</string>
+    <string name="app_proxy_blocked_banner">代理正在阻止连接。点按以更新标头。</string>
     <string name="app_hub_coming_soon">即将推出</string>
     <string name="app_hub_group_business">商业</string>
     <string name="app_hub_reports">报表</string>

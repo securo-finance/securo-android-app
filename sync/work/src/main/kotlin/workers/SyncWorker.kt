@@ -6,6 +6,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers.IO
+import com.usesecuro.core.network.ProxyBlock
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CoroutineDispatcher
@@ -21,7 +22,10 @@ internal class SyncWorker @AssistedInject constructor(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result = withContext(ioDispatcher) {
-        if (pass.run(downloadOthers = inputData.getBoolean(KEY_DOWNLOAD_OTHERS, false))) Result.success() else Result.retry()
+        val synced = pass.run(downloadOthers = inputData.getBoolean(KEY_DOWNLOAD_OTHERS, false))
+        // Blocked by a proxy, retrying is useless until the user updates the headers, and the sync
+        // requested then would wait behind this one's growing retry delay (hours after a day).
+        if (synced || ProxyBlock.blocked.value != null) Result.success() else Result.retry()
     }
 
     companion object {

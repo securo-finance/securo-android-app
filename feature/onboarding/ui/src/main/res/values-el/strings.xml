@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Κάτι απάντησε σε αυτή τη διεύθυνση, αλλά δεν μιλά το API του Securo. Ελέγξτε τη διεύθυνση, μαζί με κάθε διαδρομή όπως /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Ρυθμίστε αυτόν τον διακομιστή στο web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Αυτός ο διακομιστής επιτρέπει μόνο ενιαία σύνδεση (SSO), οπότε ο πρώτος λογαριασμός δεν μπορεί να δημιουργηθεί εδώ. Ολοκληρώστε τη ρύθμιση σε πρόγραμμα περιήγησης και συνδεθείτε ξανά.</string>
+    <string name="feature_onboarding_ui_headers_show">Προσθήκη προσαρμοσμένων κεφαλίδων</string>
+    <string name="feature_onboarding_ui_headers_title">Προσαρμοσμένες κεφαλίδες (προαιρετικό)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Στέλνονται με κάθε αίτημα στον διακομιστή σας και πουθενά αλλού. Χρησιμοποιήστε τις αν τις χρειάζεται κάτι μπροστά από αυτόν, όπως το Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Όνομα</string>
+    <string name="feature_onboarding_ui_header_value">Τιμή</string>
+    <string name="feature_onboarding_ui_header_add">Προσθήκη κεφαλίδας</string>
+    <string name="feature_onboarding_ui_header_remove">Κατάργηση κεφαλίδας</string>
+    <string name="feature_onboarding_ui_error_header_name">Χρησιμοποιήστε μόνο λατινικά γράμματα, αριθμούς και σύμβολα όπως - και _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Αυτή την κεφαλίδα την ορίζει το ίδιο το Securo.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Αυτή η κεφαλίδα υπάρχει ήδη στη λίστα.</string>
+    <string name="feature_onboarding_ui_error_header_value">Εισαγάγετε τιμή με λατινικούς χαρακτήρες, χωρίς αλλαγές γραμμής.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Ένας διακομιστής μεσολάβησης απέκλεισε τη σύνδεση</string>
+    <string name="feature_onboarding_ui_error_proxy">Ο διακομιστής μεσολάβησης μπροστά από τον διακομιστή σας απάντησε αντί για το Securo. Ελέγξτε τις προσαρμοσμένες κεφαλίδες κάτω από το πεδίο διεύθυνσης και συνδεθείτε ξανά.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Ο διακομιστής μεσολάβησης μπροστά από τον διακομιστή σας απάντησε αντί για το Securo. Αν έληξε ένα διακριτικό πρόσβασης, εισαγάγετε το νέο παρακάτω. Οι αλλαγές που δεν έχουν συγχρονιστεί παραμένουν σε αυτήν τη συσκευή.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Αφήστε το κενό για να διατηρηθεί η αποθηκευμένη τιμή.</string>
+    <string name="feature_onboarding_ui_continue_offline">Συνέχεια εκτός σύνδεσης</string>
 </resources>

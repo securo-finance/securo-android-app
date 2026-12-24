@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">За цією адресою щось відповідає, але не через API Securo. Перевірте адресу, зокрема шлях на кшталт /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Налаштуйте цей сервер у вебі</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Цей сервер дозволяє лише єдиний вхід (SSO), тому перший обліковий запис не можна створити тут. Завершіть налаштування в браузері й підключіться знову.</string>
+    <string name="feature_onboarding_ui_headers_show">Додати власні заголовки</string>
+    <string name="feature_onboarding_ui_headers_title">Власні заголовки (необов\'язково)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Надсилаються з кожним запитом на ваш сервер і більше нікуди. Використовуйте їх, якщо вони потрібні чомусь перед сервером, наприклад Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Назва</string>
+    <string name="feature_onboarding_ui_header_value">Значення</string>
+    <string name="feature_onboarding_ui_header_add">Додати заголовок</string>
+    <string name="feature_onboarding_ui_header_remove">Видалити заголовок</string>
+    <string name="feature_onboarding_ui_error_header_name">Використовуйте лише латинські літери, цифри та символи на кшталт - і _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Цей заголовок Securo задає сам.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Цей заголовок уже є в списку.</string>
+    <string name="feature_onboarding_ui_error_header_value">Введіть значення латиницею, без розривів рядка.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Проксі заблокував підключення</string>
+    <string name="feature_onboarding_ui_error_proxy">Замість Securo відповів проксі перед вашим сервером. Перевірте власні заголовки під полем адреси й підключіться знову.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Замість Securo відповів проксі перед вашим сервером. Якщо термін дії токена доступу минув, введіть новий нижче. Несинхронізовані зміни залишилися на цьому пристрої.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Залиште порожнім, щоб зберегти поточне значення.</string>
+    <string name="feature_onboarding_ui_continue_offline">Продовжити офлайн</string>
 </resources>

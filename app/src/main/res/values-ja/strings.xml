@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">設定</string>
     <string name="app_offline_banner">オフラインです。保存済みのデータを表示しています。</string>
     <string name="app_server_unreachable_banner">サーバーに接続できません。保存済みのデータを表示しています。</string>
+    <string name="app_proxy_blocked_banner">プロキシが接続をブロックしています。タップしてヘッダーを更新してください。</string>
     <string name="app_hub_coming_soon">近日公開</string>
     <string name="app_hub_group_business">ビジネス</string>
     <string name="app_hub_reports">レポート</string>

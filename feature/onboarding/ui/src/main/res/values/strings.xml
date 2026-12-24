@@ -70,4 +70,22 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Something answered at this address, but it doesn\'t speak Securo\'s API. Check the address, including any path such as /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Set up this server on the web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">This server only allows single sign-on, so the first account can\'t be created here. Finish setup in a browser, then connect again.</string>
+
+    <!-- Custom headers, for an authenticating proxy such as Cloudflare Access -->
+    <string name="feature_onboarding_ui_headers_show">Add custom headers</string>
+    <string name="feature_onboarding_ui_headers_title">Custom headers (optional)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Sent with every request to your server, and nowhere else. Use them if something in front of it needs them, such as Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Name</string>
+    <string name="feature_onboarding_ui_header_value">Value</string>
+    <string name="feature_onboarding_ui_header_add">Add header</string>
+    <string name="feature_onboarding_ui_header_remove">Remove header</string>
+    <string name="feature_onboarding_ui_error_header_name">Use only letters, numbers and symbols such as - and _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Securo sets this header itself.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">This header is already in the list.</string>
+    <string name="feature_onboarding_ui_error_header_value">Enter a value without accents or line breaks.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">A proxy blocked the connection</string>
+    <string name="feature_onboarding_ui_error_proxy">The proxy in front of your server answered instead of Securo. Check the custom headers below the address field, then connect again.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">The proxy in front of your server answered instead of Securo. If an access token expired, enter the new one below. Changes that haven\'t synced yet are still on this device.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Leave empty to keep the saved value.</string>
+    <string name="feature_onboarding_ui_continue_offline">Continue offline</string>
 </resources>

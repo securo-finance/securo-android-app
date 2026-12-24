@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Valami válaszolt ezen a címen, de nem a Securo API-ját használja. Ellenőrizd a címet, az esetleges útvonallal együtt (például /securo).</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Állítsd be ezt a szervert a weben</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Ez a szerver csak egyszeri bejelentkezést (SSO) enged, ezért az első fiók itt nem hozható létre. Fejezd be a beállítást böngészőben, majd csatlakozz újra.</string>
+    <string name="feature_onboarding_ui_headers_show">Egyéni fejlécek hozzáadása</string>
+    <string name="feature_onboarding_ui_headers_title">Egyéni fejlécek (nem kötelező)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">A szerverednek küldött minden kéréssel elküldjük őket, máshová nem. Akkor használd, ha a szerver előtt valaminek szüksége van rájuk, például a Cloudflare Accessnek.</string>
+    <string name="feature_onboarding_ui_header_name">Név</string>
+    <string name="feature_onboarding_ui_header_value">Érték</string>
+    <string name="feature_onboarding_ui_header_add">Fejléc hozzáadása</string>
+    <string name="feature_onboarding_ui_header_remove">Fejléc eltávolítása</string>
+    <string name="feature_onboarding_ui_error_header_name">Csak ékezet nélküli betűket, számokat és olyan jeleket használj, mint a - és a _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Ezt a fejlécet a Securo állítja be.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Ez a fejléc már szerepel a listában.</string>
+    <string name="feature_onboarding_ui_error_header_value">Adj meg egy értéket ékezetek és sortörések nélkül.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Egy proxy blokkolta a kapcsolatot</string>
+    <string name="feature_onboarding_ui_error_proxy">A Securo helyett a szerver előtti proxy válaszolt. Ellenőrizd az egyéni fejléceket a címmező alatt, majd csatlakozz újra.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">A Securo helyett a szerver előtti proxy válaszolt. Ha lejárt egy hozzáférési token, add meg lent az újat. A még nem szinkronizált módosítások megvannak ezen az eszközön.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Hagyd üresen a mentett érték megtartásához.</string>
+    <string name="feature_onboarding_ui_continue_offline">Folytatás offline</string>
 </resources>

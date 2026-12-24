@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">Настройки</string>
     <string name="app_offline_banner">Нет подключения. Показаны сохранённые данные.</string>
     <string name="app_server_unreachable_banner">Не удаётся связаться с сервером. Показаны сохранённые данные.</string>
+    <string name="app_proxy_blocked_banner">Прокси блокирует подключение. Нажмите, чтобы обновить заголовки.</string>
     <string name="app_hub_coming_soon">Скоро</string>
     <string name="app_hub_group_business">Бизнес</string>
     <string name="app_hub_reports">Отчёты</string>

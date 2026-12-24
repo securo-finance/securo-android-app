@@ -4,13 +4,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.datastore.ServerConfigDataSource
 import com.usesecuro.core.datastore.UserPreferencesDataSource
+import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.model.SessionState
+import com.usesecuro.core.network.BlockedServer
+import com.usesecuro.core.network.ProxyBlock
+import com.usesecuro.core.network.ProxyProbe
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.syncapi.SyncRequester
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -19,12 +26,14 @@ import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
     serverConfigDataSource: ServerConfigDataSource,
-    sessionManager: SessionManager,
-    syncRequester: SyncRequester,
+    private val sessionManager: SessionManager,
+    private val syncRequester: SyncRequester,
+    private val proxyProbe: ProxyProbe,
     private val userPreferencesDataSource: UserPreferencesDataSource,
 ) : ViewModel() {
     /** Theme, privacy mode and screenshot policy from Settings. */
@@ -51,7 +60,42 @@ class MainActivityViewModel @Inject constructor(
             initialValue = MainActivityUiState.Loading,
         )
 
+    /** A proxy keeps the app from the saved server: setup covers the app, to update the headers. */
+    val blockedByProxy: StateFlow<Boolean> =
+        combine(serverConfigDataSource.serverConfig, ProxyBlock.blocked, ::needsNewHeaders)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** The app isn't on screen. Kept here, so a rotation doesn't count as leaving. */
+    private val away = MutableStateFlow(true)
+
+    fun onStart() {
+        if (!away.value) return
+        away.value = false
+        // "Continue offline" lasts until the app is reopened; this sync finds out if it's still blocked.
+        if (ProxyBlock.askAgain()) syncIfSignedIn()
+    }
+
+    fun onStop(changingConfigurations: Boolean) {
+        away.value = !changingConfigurations
+    }
+
+    private fun syncIfSignedIn() {
+        if (sessionManager.state.value == SessionState.SignedIn) syncRequester.requestSync()
+    }
+
     init {
+        // The proxy may let the app through again without new headers (its rules were fixed). While the
+        // app is on screen, it checks now and then, so setup or its banner goes away by itself.
+        viewModelScope.launch {
+            combine(serverConfigDataSource.serverConfig, ProxyBlock.blocked, away) { saved, blocked, away ->
+                saved.takeIf { !away && blocked?.config == saved }
+            }.distinctUntilChanged().collectLatest { blocked ->
+                if (blocked == null) return@collectLatest
+                do delay(PROXY_CHECK_INTERVAL) while (!proxyProbe.reachesSecuro(blocked))
+                ProxyBlock.clear()
+                syncIfSignedIn()
+            }
+        }
         // Spec section 6, sync triggers: on start once signed in, then every 6 hours.
         viewModelScope.launch {
             sessionManager.state
@@ -65,6 +109,13 @@ class MainActivityViewModel @Inject constructor(
         }
     }
 }
+
+/** How often the app checks whether a proxy still blocks it. */
+private val PROXY_CHECK_INTERVAL = 10.seconds
+
+/** Only a block of the [saved] server counts: a late answer to replaced headers names the old ones. */
+internal fun needsNewHeaders(saved: ServerConfig?, blocked: BlockedServer?): Boolean =
+    blocked != null && !blocked.putOff && blocked.config == saved
 
 /** Which top-level flow the app shows. Each one gets a fresh navigation back stack. */
 sealed interface MainActivityUiState {

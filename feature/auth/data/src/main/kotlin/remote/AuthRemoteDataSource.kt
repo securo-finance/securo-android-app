@@ -281,5 +281,7 @@ class AuthRemoteDataSource @Inject internal constructor(
 internal fun IOException.toAuthError(): AuthError = when (toNetworkFailure()) {
     NetworkFailure.UNTRUSTED_CERTIFICATE, NetworkFailure.HOSTNAME_MISMATCH -> AuthError.UNTRUSTED_CERTIFICATE
     NetworkFailure.TIMEOUT -> AuthError.TIMEOUT
-    NetworkFailure.UNKNOWN_HOST, NetworkFailure.UNREACHABLE, NetworkFailure.TLS_HANDSHAKE, NetworkFailure.TOO_LARGE -> AuthError.UNREACHABLE
+    NetworkFailure.UNKNOWN_HOST, NetworkFailure.UNREACHABLE, NetworkFailure.TLS_HANDSHAKE, NetworkFailure.TOO_LARGE,
+    NetworkFailure.PROXY_BLOCKED,
+    -> AuthError.UNREACHABLE
 }

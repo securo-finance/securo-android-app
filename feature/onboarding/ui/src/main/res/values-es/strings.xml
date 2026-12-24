@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Algo respondió en esta dirección, pero no habla la API de Securo. Revisa la dirección, incluida cualquier ruta como /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Configura este servidor en la web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Este servidor solo permite el inicio de sesión único, así que la primera cuenta no se puede crear aquí. Termina la configuración en un navegador y vuelve a conectar.</string>
+    <string name="feature_onboarding_ui_headers_show">Añadir cabeceras personalizadas</string>
+    <string name="feature_onboarding_ui_headers_title">Cabeceras personalizadas (opcional)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Se envían con cada solicitud a tu servidor y a ningún otro sitio. Úsalas si algo delante de él las necesita, como Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Nombre</string>
+    <string name="feature_onboarding_ui_header_value">Valor</string>
+    <string name="feature_onboarding_ui_header_add">Añadir cabecera</string>
+    <string name="feature_onboarding_ui_header_remove">Quitar cabecera</string>
+    <string name="feature_onboarding_ui_error_header_name">Usa solo letras sin tilde, números y símbolos como - y _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Securo ya define esta cabecera.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Esta cabecera ya está en la lista.</string>
+    <string name="feature_onboarding_ui_error_header_value">Introduce un valor sin tildes ni saltos de línea.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Un proxy bloqueó la conexión</string>
+    <string name="feature_onboarding_ui_error_proxy">El proxy delante de tu servidor respondió en lugar de Securo. Revisa las cabeceras personalizadas debajo del campo de la dirección y vuelve a conectar.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">El proxy delante de tu servidor respondió en lugar de Securo. Si caducó un token de acceso, introduce el nuevo abajo. Los cambios sin sincronizar siguen en este dispositivo.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Déjalo vacío para conservar el valor guardado.</string>
+    <string name="feature_onboarding_ui_continue_offline">Continuar sin conexión</string>
 </resources>

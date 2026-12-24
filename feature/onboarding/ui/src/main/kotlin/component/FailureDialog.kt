@@ -65,6 +65,8 @@ private fun OnboardingFailure.messages(): Pair<Int, Int> = when (this) {
             R.string.feature_onboarding_ui_error_tls_title to R.string.feature_onboarding_ui_error_tls
         ConnectionError.CLIENT_CERTIFICATE_REQUIRED ->
             R.string.feature_onboarding_ui_error_client_cert_title to R.string.feature_onboarding_ui_error_client_cert
+        ConnectionError.PROXY_BLOCKED ->
+            R.string.feature_onboarding_ui_error_proxy_title to R.string.feature_onboarding_ui_error_proxy
         ConnectionError.SERVER_ERROR ->
             R.string.feature_onboarding_ui_error_server_title to R.string.feature_onboarding_ui_error_server
     }

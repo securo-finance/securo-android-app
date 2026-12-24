@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Coś odpowiedziało pod tym adresem, ale nie obsługuje API Securo. Sprawdź adres, w tym ewentualną ścieżkę, np. /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Skonfiguruj ten serwer w przeglądarce</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Ten serwer pozwala tylko na logowanie jednokrotne (SSO), więc pierwszego konta nie można utworzyć tutaj. Dokończ konfigurację w przeglądarce, a potem połącz się ponownie.</string>
+    <string name="feature_onboarding_ui_headers_show">Dodaj własne nagłówki</string>
+    <string name="feature_onboarding_ui_headers_title">Własne nagłówki (opcjonalnie)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Wysyłane z każdym żądaniem do Twojego serwera i nigdzie indziej. Użyj ich, jeśli wymaga ich coś przed serwerem, np. Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Nazwa</string>
+    <string name="feature_onboarding_ui_header_value">Wartość</string>
+    <string name="feature_onboarding_ui_header_add">Dodaj nagłówek</string>
+    <string name="feature_onboarding_ui_header_remove">Usuń nagłówek</string>
+    <string name="feature_onboarding_ui_error_header_name">Użyj tylko liter bez polskich znaków, cyfr i symboli takich jak - i _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Securo samo ustawia ten nagłówek.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Ten nagłówek jest już na liście.</string>
+    <string name="feature_onboarding_ui_error_header_value">Wpisz wartość bez polskich znaków i podziałów wiersza.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Proxy zablokowało połączenie</string>
+    <string name="feature_onboarding_ui_error_proxy">Zamiast Securo odpowiedziało proxy przed Twoim serwerem. Sprawdź własne nagłówki pod polem adresu i połącz się ponownie.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Zamiast Securo odpowiedziało proxy przed Twoim serwerem. Jeśli token dostępu wygasł, wpisz nowy poniżej. Niezsynchronizowane zmiany są nadal na tym urządzeniu.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Zostaw puste, aby zachować zapisaną wartość.</string>
+    <string name="feature_onboarding_ui_continue_offline">Kontynuuj offline</string>
 </resources>

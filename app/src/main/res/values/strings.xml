@@ -4,6 +4,7 @@
     <string name="app_nav_preferences" tools:ignore="UnusedResources">Preferences</string>
     <string name="app_offline_banner">You\'re offline. Showing saved data.</string>
     <string name="app_server_unreachable_banner">Can\'t reach your server. Showing saved data.</string>
+    <string name="app_proxy_blocked_banner">A proxy is blocking the connection. Tap to update the headers.</string>
 
 
     <string name="app_hub_coming_soon">Coming soon</string>

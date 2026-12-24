@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">Preferenze</string>
     <string name="app_offline_banner">Sei offline. Mostro i dati salvati.</string>
     <string name="app_server_unreachable_banner">Impossibile raggiungere il tuo server. Mostro i dati salvati.</string>
+    <string name="app_proxy_blocked_banner">Un proxy blocca la connessione. Tocca per aggiornare le intestazioni.</string>
     <string name="app_hub_coming_soon">Prossimamente</string>
     <string name="app_hub_group_business">Attività</string>
     <string name="app_hub_reports">Report</string>

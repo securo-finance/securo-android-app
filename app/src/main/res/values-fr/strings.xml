@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">Préférences</string>
     <string name="app_offline_banner">Vous êtes hors ligne. Données enregistrées affichées.</string>
     <string name="app_server_unreachable_banner">Impossible de joindre votre serveur. Données enregistrées affichées.</string>
+    <string name="app_proxy_blocked_banner">Un proxy bloque la connexion. Touchez pour mettre à jour les en-têtes.</string>
     <string name="app_hub_coming_soon">Bientôt disponible</string>
     <string name="app_hub_group_business">Entreprise</string>
     <string name="app_hub_reports">Rapports</string>

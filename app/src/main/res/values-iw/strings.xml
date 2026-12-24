@@ -4,6 +4,7 @@
     <string name="app_nav_preferences" tools:ignore="UnusedResources">העדפות</string>
     <string name="app_offline_banner">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
     <string name="app_server_unreachable_banner">אין חיבור לשרת. מוצגים נתונים שמורים.</string>
+    <string name="app_proxy_blocked_banner">פרוקסי חוסם את החיבור. הקישו כדי לעדכן את הכותרות.</string>
 
 
     <string name="app_hub_coming_soon">בקרוב</string>

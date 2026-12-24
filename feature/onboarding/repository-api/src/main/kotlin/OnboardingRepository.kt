@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.repositoryapi
 
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.core.model.CustomHeader
 import com.usesecuro.core.model.ServerConfig
 import kotlinx.coroutines.flow.Flow
 
@@ -18,13 +19,21 @@ interface OnboardingRepository {
     /** The client certificate sent to servers behind a mutual-TLS proxy, if any. */
     val clientCertificate: Flow<ClientCertificate?>
 
-    /** Checks that [url] is a reachable, trusted Securo server. */
-    suspend fun checkServer(url: ServerUrl): ServerCheckResult
+    /** Checks that [url] is a reachable, trusted Securo server, sending it [headers]. */
+    suspend fun checkServer(url: ServerUrl, headers: List<CustomHeader> = emptyList()): ServerCheckResult
 
     /** Creates the server's first account (first-run setup). */
-    suspend fun createAdmin(url: ServerUrl, request: AdminAccountRequest): CreateAdminResult
+    suspend fun createAdmin(
+        url: ServerUrl,
+        request: AdminAccountRequest,
+        headers: List<CustomHeader> = emptyList(),
+    ): CreateAdminResult
 
-    suspend fun completeOnboarding(url: ServerUrl)
+    /** Saves the server with the [headers] every later request to it carries; a signed-in user's data syncs. */
+    suspend fun completeOnboarding(url: ServerUrl, headers: List<CustomHeader> = emptyList())
+
+    /** Leaves a server blocked by a proxy for later: the app works from its cache until it's reopened. */
+    fun continueOffline()
 
     /** Uses a certificate the user picked from Android's credential storage. */
     suspend fun useSystemClientCertificate(alias: String): ClientCertificateResult

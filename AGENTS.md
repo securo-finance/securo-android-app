@@ -168,6 +168,14 @@ Feature-first, multi-module:
 - **Database** — SQLCipher with a 32-byte random key wrapped by a Keystore key.
 - **Tokens** — Keystore-wrapped vault; `confirmIdentity()` is the step-up check.
 - **Preferences** — Tink-encrypted DataStore.
+- **Custom headers** — for an authenticating proxy (e.g. Cloudflare Access), part of `ServerConfig` and
+  stored encrypted. Values are secrets: masked, kept out of `toString()` and UI state once saved. They go
+  only to the configured server's origin, checked on every redirect. Build every client for the server
+  with `SecuroHttpClientFactory`: it adds the headers and turns a proxy's page into
+  `ProxyBlockedException`, an `IOException`, so pending changes are kept. While `ProxyBlock` names the
+  saved server, `MainActivity` draws setup over the app to update the headers;
+  after "Continue offline", a banner (`SecuroApp`) or reopening the app brings it back. On screen, the app checks
+  every 10 seconds whether the proxy lets it through again (`ProxyProbe`) and carries on by itself.
 - **Screen protection** — `FLAG_SECURE` (user-toggleable), tapjacking guard,
   `allowBackup=false`.
 - **Bounded** — responses size-capped, downloads bounded, server text sanitized,

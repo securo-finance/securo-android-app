@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Na této adrese něco odpovědělo, ale nepoužívá API Securo. Zkontrolujte adresu včetně případné cesty, například /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Nastavte tento server na webu</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Tento server povoluje jen jednotné přihlášení (SSO), takže první účet tu nelze vytvořit. Dokončete nastavení v prohlížeči a pak se připojte znovu.</string>
+    <string name="feature_onboarding_ui_headers_show">Přidat vlastní hlavičky</string>
+    <string name="feature_onboarding_ui_headers_title">Vlastní hlavičky (volitelné)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Odesílají se s každým požadavkem na váš server a nikam jinam. Použijte je, pokud je vyžaduje něco před serverem, například Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Název</string>
+    <string name="feature_onboarding_ui_header_value">Hodnota</string>
+    <string name="feature_onboarding_ui_header_add">Přidat hlavičku</string>
+    <string name="feature_onboarding_ui_header_remove">Odebrat hlavičku</string>
+    <string name="feature_onboarding_ui_error_header_name">Použijte jen písmena bez diakritiky, číslice a symboly jako - a _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Tuto hlavičku nastavuje Securo samo.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Tato hlavička už v seznamu je.</string>
+    <string name="feature_onboarding_ui_error_header_value">Zadejte hodnotu bez diakritiky a zalomení řádků.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Proxy zablokovala připojení</string>
+    <string name="feature_onboarding_ui_error_proxy">Místo Secura odpověděla proxy před vaším serverem. Zkontrolujte vlastní hlavičky pod polem s adresou a připojte se znovu.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Místo Secura odpověděla proxy před vaším serverem. Pokud vypršela platnost přístupového tokenu, zadejte níže nový. Dosud nesynchronizované změny zůstávají v tomto zařízení.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Chcete-li ponechat uloženou hodnotu, nechte pole prázdné.</string>
+    <string name="feature_onboarding_ui_continue_offline">Pokračovat offline</string>
 </resources>

@@ -3,7 +3,10 @@ package com.usesecuro.feature.onboarding.data.remote
 import com.usesecuro.core.network.sanitizedServerText
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers.IO
+import com.usesecuro.core.model.CustomHeader
+import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.network.NetworkFailure
+import com.usesecuro.core.network.ProxyBlockedException
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.toNetworkFailure
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
@@ -35,8 +38,8 @@ class OnboardingRemoteDataSource @Inject internal constructor(
     private val json: Json,
     @Dispatcher(IO) private val ioDispatcher: CoroutineDispatcher,
 ) {
-    suspend fun checkServer(url: ServerUrl): ServerCheckResult = withContext(ioDispatcher) {
-        val api = api(url)
+    suspend fun checkServer(url: ServerUrl, headers: List<CustomHeader>): ServerCheckResult = withContext(ioDispatcher) {
+        val api = api(url, headers)
         try {
             if (api.health().status != HEALTHY_STATUS) return@withContext ServerCheckResult.NotSecuro
             val info = api.info()
@@ -59,17 +62,20 @@ class OnboardingRemoteDataSource @Inject internal constructor(
                 exception.code() == StatusCodes.NOT_FOUND.code -> ServerCheckResult.NotSecuro
                 else -> ServerCheckResult.Failure(ConnectionError.SERVER_ERROR)
             }
+        } catch (exception: ProxyBlockedException) {
+            // Any website answers with a page: more likely a wrong address than a proxy.
+            if (exception.mayBeAnotherSite) ServerCheckResult.NotSecuro else ServerCheckResult.Failure(ConnectionError.PROXY_BLOCKED)
         } catch (exception: IOException) {
             ServerCheckResult.Failure(exception.toConnectionError())
         }
     }
 
-    suspend fun createAdmin(url: ServerUrl, request: AdminAccountRequest): CreateAdminResult =
+    suspend fun createAdmin(url: ServerUrl, request: AdminAccountRequest, headers: List<CustomHeader>): CreateAdminResult =
         withContext(ioDispatcher) {
             try {
                 // The returned token is discarded: tokens are only ever stored by the auth
                 // feature's vault, so the user signs in once the account exists.
-                api(url).createAdmin(
+                api(url, headers).createAdmin(
                     CreateAdminDto(
                         email = request.email,
                         password = request.password,
@@ -92,8 +98,8 @@ class OnboardingRemoteDataSource @Inject internal constructor(
             }
         }
 
-    private fun api(url: ServerUrl): SecuroPublicApi =
-        clientFactory.retrofit(url.value).create(SecuroPublicApi::class.java)
+    private fun api(url: ServerUrl, headers: List<CustomHeader>): SecuroPublicApi =
+        clientFactory.retrofit(ServerConfig(url.value, headers), trial = true).create(SecuroPublicApi::class.java)
 
     /**
      * nginx answers a missing client certificate with `400 No required SSL certificate was sent`
@@ -123,6 +129,7 @@ internal fun IOException.toConnectionError(): ConnectionError = when (toNetworkF
     NetworkFailure.UNTRUSTED_CERTIFICATE -> ConnectionError.UNTRUSTED_CERTIFICATE
     NetworkFailure.HOSTNAME_MISMATCH -> ConnectionError.HOSTNAME_MISMATCH
     NetworkFailure.TLS_HANDSHAKE -> ConnectionError.TLS_HANDSHAKE
+    NetworkFailure.PROXY_BLOCKED -> ConnectionError.PROXY_BLOCKED
 }
 
 enum class StatusCodes(val code: Int) {

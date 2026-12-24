@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Na tejto adrese niečo odpovedalo, ale nepoužíva API Securo. Skontrolujte adresu vrátane prípadnej cesty, napríklad /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Nastavte tento server na webe</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Tento server povoľuje len jednotné prihlásenie, takže prvé konto tu nemožno vytvoriť. Dokončite nastavenie v prehliadači a potom sa pripojte znova.</string>
+    <string name="feature_onboarding_ui_headers_show">Pridať vlastné hlavičky</string>
+    <string name="feature_onboarding_ui_headers_title">Vlastné hlavičky (voliteľné)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Odosielajú sa s každou požiadavkou na váš server a nikam inam. Použite ich, ak ich vyžaduje niečo pred serverom, napríklad Cloudflare Access.</string>
+    <string name="feature_onboarding_ui_header_name">Názov</string>
+    <string name="feature_onboarding_ui_header_value">Hodnota</string>
+    <string name="feature_onboarding_ui_header_add">Pridať hlavičku</string>
+    <string name="feature_onboarding_ui_header_remove">Odstrániť hlavičku</string>
+    <string name="feature_onboarding_ui_error_header_name">Použite len písmená bez diakritiky, číslice a symboly ako - a _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Túto hlavičku nastavuje Securo samo.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Táto hlavička už v zozname je.</string>
+    <string name="feature_onboarding_ui_error_header_value">Zadajte hodnotu bez diakritiky a zalomení riadkov.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Proxy zablokovala pripojenie</string>
+    <string name="feature_onboarding_ui_error_proxy">Namiesto Secura odpovedala proxy pred vaším serverom. Skontrolujte vlastné hlavičky pod poľom s adresou a pripojte sa znova.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Namiesto Secura odpovedala proxy pred vaším serverom. Ak vypršala platnosť prístupového tokenu, zadajte nižšie nový. Zatiaľ nesynchronizované zmeny zostávajú v tomto zariadení.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Ak chcete ponechať uloženú hodnotu, nechajte pole prázdne.</string>
+    <string name="feature_onboarding_ui_continue_offline">Pokračovať offline</string>
 </resources>

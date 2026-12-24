@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">此地址有响应，但不支持 Securo 的 API。请检查地址，包括 /securo 之类的路径。</string>
     <string name="feature_onboarding_ui_error_sso_only_title">请在网页端设置此服务器</string>
     <string name="feature_onboarding_ui_error_sso_only_body">此服务器仅允许单点登录（SSO），因此无法在这里创建第一个账号。请在浏览器中完成设置，然后重新连接。</string>
+    <string name="feature_onboarding_ui_headers_show">添加自定义标头</string>
+    <string name="feature_onboarding_ui_headers_title">自定义标头（可选）</string>
+    <string name="feature_onboarding_ui_headers_subtitle">随发往你服务器的每个请求一起发送，不会发送到其他任何地方。如果服务器前的服务（例如 Cloudflare Access）需要，请使用它们。</string>
+    <string name="feature_onboarding_ui_header_name">名称</string>
+    <string name="feature_onboarding_ui_header_value">值</string>
+    <string name="feature_onboarding_ui_header_add">添加标头</string>
+    <string name="feature_onboarding_ui_header_remove">移除标头</string>
+    <string name="feature_onboarding_ui_error_header_name">只能使用英文字母、数字以及 - 和 _ 等符号。</string>
+    <string name="feature_onboarding_ui_error_header_reserved">此标头由 Securo 自行设置。</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">此标头已在列表中。</string>
+    <string name="feature_onboarding_ui_error_header_value">请输入仅含英文字母、数字和符号且不换行的值。</string>
+    <string name="feature_onboarding_ui_error_proxy_title">代理阻止了连接</string>
+    <string name="feature_onboarding_ui_error_proxy">你服务器前的代理代替 Securo 作出了响应。请检查地址栏下方的自定义标头，然后重新连接。</string>
+    <string name="feature_onboarding_ui_fix_headers_body">你服务器前的代理代替 Securo 作出了响应。如果访问令牌已过期，请在下方输入新的令牌。尚未同步的更改仍保存在此设备上。</string>
+    <string name="feature_onboarding_ui_header_value_saved">留空则保留已保存的值。</string>
+    <string name="feature_onboarding_ui_continue_offline">继续离线使用</string>
 </resources>

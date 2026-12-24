@@ -11,6 +11,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.WindowManager
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -36,6 +38,7 @@ import com.usesecuro.securoapp.ui.ProfileViewModel
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -112,6 +115,16 @@ class MainActivity : FragmentActivity() {
         sectionRequests.pending?.let { outState.putString(STATE_PENDING_SECTION, it) }
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.onStart()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        viewModel.onStop(isChangingConfigurations)
+    }
+
     override fun onResume() {
         super.onResume()
         // Belt and braces: whatever happened while away (a system prompt, a recreated window),
@@ -146,6 +159,7 @@ class MainActivity : FragmentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener(SplashExit::play)
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val blockedByProxy by viewModel.blockedByProxy.collectAsStateWithLifecycle()
             val preferences by viewModel.preferences.collectAsStateWithLifecycle()
             val prefs = preferences ?: UserPreferences()
             // The first frame already knows the theme and whether amounts are hidden.
@@ -190,6 +204,7 @@ class MainActivity : FragmentActivity() {
                     ) {
                         SecuroRoot(
                             uiState,
+                            blockedByProxy,
                             networkMonitor,
                             entryInstallers,
                             sectionRequests,
@@ -203,9 +218,11 @@ class MainActivity : FragmentActivity() {
     }
 }
 
+/** The app's current flow, with server setup over it while a proxy blocks the app ([blockedByProxy]). */
 @Composable
 private fun SecuroRoot(
     uiState: MainActivityUiState,
+    blockedByProxy: Boolean,
     networkMonitor: NetworkMonitor,
     entryInstallers: Set<EntryProviderInstaller>,
     sectionRequests: SectionRequests,
@@ -217,6 +234,38 @@ private fun SecuroRoot(
     val access by profile.workspaceAccess.collectAsStateWithLifecycle()
     val shortcutAccess = access.takeIf { uiState is MainActivityUiState.Main }
     LaunchedEffect(shortcutAccess) { publishShortcuts(shortcutAccess) }
+    val covered = blockedByProxy && (uiState is MainActivityUiState.Main || uiState == MainActivityUiState.SignIn)
+    Box(Modifier.fillMaxSize()) {
+        // Always this one call, so what is underneath keeps its state (an open form) when covered.
+        CurrentFlow(uiState, covered, networkMonitor, entryInstallers, sectionRequests, onReady)
+        if (covered) {
+            SideEffect(onReady)
+            ProxyBlockedCover(networkMonitor, entryInstallers)
+        }
+    }
+}
+
+/** Server setup, drawn over the app: the user updates the headers and carries on underneath. */
+@Composable
+private fun ProxyBlockedCover(networkMonitor: NetworkMonitor, entryInstallers: Set<EntryProviderInstaller>) {
+    val activity = LocalActivity.current
+    val focusManager = LocalFocusManager.current
+    // Neither Back nor the keyboard may reach the screens underneath.
+    BackHandler { activity?.moveTaskToBack(true) }
+    LaunchedEffect(Unit) { focusManager.clearFocus() }
+    Flow(OnboardingKey, networkMonitor, entryInstallers)
+}
+
+@Composable
+private fun CurrentFlow(
+    uiState: MainActivityUiState,
+    covered: Boolean,
+    networkMonitor: NetworkMonitor,
+    entryInstallers: Set<EntryProviderInstaller>,
+    sectionRequests: SectionRequests,
+    onReady: () -> Unit,
+    profile: ProfileViewModel = hiltViewModel(),
+) {
     when (uiState) {
         MainActivityUiState.Loading -> Box(
             Modifier
@@ -260,7 +309,8 @@ private fun SecuroRoot(
                     } else if (uiState.shownOnce) {
                         Flow(DashboardKey, networkMonitor, entryInstallers, sectionRequests)
                     }
-                    if (uiState.expired) SessionExpiredRoute()
+                    // Not under setup: it would ask for the fingerprint, to renew against a proxy that blocks it.
+                    if (uiState.expired && !covered) SessionExpiredRoute()
                 }
             }
         }
