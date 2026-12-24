@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Not now</string>
     <string name="core_ui_permission_open_settings">Open settings</string>
     <string name="core_ui_permission_settings_hint">You turned this off. You can turn it back on in the app\'s settings.</string>
+    <string name="core_ui_local_network_title">Let Securo reach your server?</string>
+    <string name="core_ui_local_network_rationale">Your server is on your local network, and Android only lets apps connect to it with your permission. Android calls this access “nearby devices”.</string>
+    <string name="core_ui_local_network_needed">Securo needs your permission to reach your server on this network.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Clear selection</string>
     <string name="core_ui_retry">Retry</string>

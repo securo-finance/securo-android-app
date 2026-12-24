@@ -46,6 +46,19 @@ private fun OnboardingEnterServerInvalidPreview() {
 }
 
 @PreviewLightDark
+@LargeTextPreview
+@Composable
+private fun OnboardingNeedsLocalNetworkPreview() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.EnterServer(input = "securo.home.example", localNetworkRequests = 1),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
 @Composable
 private fun OnboardingConnectingPreview() {
     SecuroTheme {

@@ -2,6 +2,7 @@ package com.usesecuro.feature.onboarding.ui
 
 import app.cash.turbine.test
 import com.usesecuro.core.common.time.DayClock
+import com.usesecuro.core.connectivity.LocalNetworkAccess
 import com.usesecuro.core.model.ClientCertificate
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
@@ -34,6 +35,10 @@ class OnboardingViewModelTest {
 
     private val repository = FakeOnboardingRepository()
     private val auth = FakeAuthRepository()
+
+    /** Whether Android blocks the address, as on Android 17 without the permission. */
+    private var blocksLocalNetwork = false
+    private val localNetwork = LocalNetworkAccess { blocksLocalNetwork }
     private val files = FakeDocumentFiles().apply {
         put("content://alex.p12", "alex.p12", byteArrayOf(1, 2, 3))
         put("content://huge.p12", "huge.p12", ByteArray(256 * 1024 + 1))
@@ -43,7 +48,7 @@ class OnboardingViewModelTest {
     @Before
     fun setUp() {
         Locale.setDefault(Locale.US)
-        viewModel = OnboardingViewModel(repository, files, DefaultServer(null), Optional.empty(), TODAY, auth)
+        viewModel = OnboardingViewModel(repository, files, DefaultServer(null), Optional.empty(), TODAY, auth, localNetwork)
     }
 
     private val state get() = viewModel.uiState.value
@@ -54,7 +59,43 @@ class OnboardingViewModelTest {
     }
 
     private fun withDefaultServer(value: String = "https://homolog.usesecuro.com") =
-        OnboardingViewModel(repository, files, DefaultServer.from(value), Optional.empty(), TODAY, auth)
+        OnboardingViewModel(repository, files, DefaultServer.from(value), Optional.empty(), TODAY, auth, localNetwork)
+
+    @Test
+    fun localServerAsksForThePermissionInsteadOfTimingOut() {
+        blocksLocalNetwork = true
+        // What the person would get after the wait if the app connected anyway.
+        repository.nextServerCheckResult = ServerCheckResult.Failure(ConnectionError.TIMEOUT)
+
+        connectTo("securo.home.example")
+
+        assertEquals(OnboardingUiState.EnterServer(input = "securo.home.example", localNetworkRequests = 1), state)
+        // Refused, and Connect again: it is explained again.
+        viewModel.onAction(OnboardingAction.Connect)
+        assertEquals(2, (state as OnboardingUiState.EnterServer).localNetworkRequests)
+    }
+
+    @Test
+    fun connectingAgainWithThePermissionGoesOn() = runTest {
+        blocksLocalNetwork = true
+        connectTo("192.168.1.10")
+
+        blocksLocalNetwork = false
+        viewModel.onAction(OnboardingAction.Connect)
+
+        assertEquals(OnboardingUiState.Completed, state)
+        assertEquals("https://192.168.1.10/", repository.serverConfig.first()!!.baseUrl)
+    }
+
+    @Test
+    fun anotherAddressClearsThePermissionNotice() {
+        blocksLocalNetwork = true
+        connectTo("192.168.1.10")
+
+        viewModel.onAction(OnboardingAction.ServerInputChanged("securo.example.com"))
+
+        assertEquals(OnboardingUiState.EnterServer(input = "securo.example.com"), state)
+    }
 
     @Test
     fun buildWithoutDefaultServerOpensOnAddressStep() {

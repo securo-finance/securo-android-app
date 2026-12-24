@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Teraz nie</string>
     <string name="core_ui_permission_open_settings">Otvoriť nastavenia</string>
     <string name="core_ui_permission_settings_hint">Toto ste vypli. Znova to môžete zapnúť v nastaveniach aplikácie.</string>
+    <string name="core_ui_local_network_title">Povoliť Securo prístup k vášmu serveru?</string>
+    <string name="core_ui_local_network_rationale">Váš server je v lokálnej sieti a Android k nemu aplikácie pustí len s vaším súhlasom. Android tento prístup označuje ako „zariadenia v okolí“.</string>
+    <string name="core_ui_local_network_needed">Securo potrebuje váš súhlas, aby sa v tejto sieti spojilo s vaším serverom.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Zrušiť výber</string>
     <string name="core_ui_retry">Skúsiť znova</string>

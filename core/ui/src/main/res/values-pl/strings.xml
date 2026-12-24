@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Nie teraz</string>
     <string name="core_ui_permission_open_settings">Otwórz ustawienia</string>
     <string name="core_ui_permission_settings_hint">To zostało wyłączone. Możesz to ponownie włączyć w ustawieniach aplikacji.</string>
+    <string name="core_ui_local_network_title">Pozwolić Securo łączyć się z Twoim serwerem?</string>
+    <string name="core_ui_local_network_rationale">Twój serwer jest w sieci lokalnej, a Android pozwala aplikacjom łączyć się z nim tylko za Twoją zgodą. Android nazywa ten dostęp „urządzenia w pobliżu”.</string>
+    <string name="core_ui_local_network_needed">Securo potrzebuje Twojej zgody, aby połączyć się z serwerem w tej sieci.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Wyczyść zaznaczenie</string>
     <string name="core_ui_retry">Spróbuj ponownie</string>

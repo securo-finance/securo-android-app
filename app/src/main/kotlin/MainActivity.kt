@@ -17,7 +17,11 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -55,6 +59,8 @@ import com.usesecuro.feature.dashboard.navigation.DashboardKey
 import com.usesecuro.feature.onboarding.navigation.OnboardingKey
 import com.usesecuro.securoapp.ui.SecuroApp
 import com.usesecuro.securoapp.ui.SectionRequests
+import com.usesecuro.securoapp.ui.TopBannerBar
+import com.usesecuro.securoapp.ui.rememberLocalNetworkNotice
 import dagger.hilt.android.AndroidEntryPoint
 import com.usesecuro.core.navigation.EntryProviderInstaller
 import com.usesecuro.securoapp.navigation.NavigationEntryPoint
@@ -260,10 +266,22 @@ private fun SecuroRoot(
                     } else if (uiState.shownOnce) {
                         Flow(DashboardKey, networkMonitor, entryInstallers, sectionRequests)
                     }
-                    if (uiState.expired) SessionExpiredRoute()
+                    if (uiState.expired) ExpiredSession()
                 }
             }
         }
+    }
+}
+
+/** The expired session's screen, under the notice when Android keeps the app from the server it renews on. */
+@Composable
+private fun ExpiredSession() {
+    val notice = rememberLocalNetworkNotice()
+    Column(Modifier.fillMaxSize()) {
+        if (notice != null) TopBannerBar(notice)
+        SessionExpiredRoute(
+            modifier = if (notice != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier,
+        )
     }
 }
 

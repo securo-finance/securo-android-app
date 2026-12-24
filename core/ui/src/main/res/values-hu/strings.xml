@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Most nem</string>
     <string name="core_ui_permission_open_settings">Beállítások megnyitása</string>
     <string name="core_ui_permission_settings_hint">Ezt kikapcsoltad. Az app beállításaiban újra bekapcsolhatod.</string>
+    <string name="core_ui_local_network_title">Elérheti a Securo a szerveredet?</string>
+    <string name="core_ui_local_network_rationale">A szervered a helyi hálózatodon van, és az Android csak az engedélyeddel hagyja, hogy az appok csatlakozzanak hozzá. Az Android ezt „közeli eszközök” hozzáférésnek nevezi.</string>
+    <string name="core_ui_local_network_needed">A Securónak az engedélyedre van szüksége, hogy ezen a hálózaton elérje a szerveredet.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Kijelölés törlése</string>
     <string name="core_ui_retry">Újra</string>

@@ -18,6 +18,8 @@ android {
 }
 
 dependencies {
+    // Asking for the local network before connecting to a server on it.
+    implementation(projects.core.connectivity)
     // Reading the picked client certificate file.
     implementation(projects.core.files)
     // Signing in right after the first password is set, so it isn't typed twice.

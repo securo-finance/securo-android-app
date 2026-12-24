@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.account.AccountRules
 import com.usesecuro.core.common.time.DayClock
 import com.usesecuro.core.common.unit.BYTES_PER_KB
+import com.usesecuro.core.connectivity.LocalNetworkAccess
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.files.FileResult
 import com.usesecuro.feature.auth.repositoryapi.AuthRepository
@@ -46,6 +47,7 @@ internal class OnboardingViewModel @Inject constructor(
     subscriptionStore: Optional<SubscriptionStore>,
     dayClock: DayClock,
     private val authRepository: AuthRepository,
+    private val localNetworkAccess: LocalNetworkAccess,
 ) : ViewModel() {
 
     private val hasDefaultServer = defaultServer.url != null
@@ -87,7 +89,7 @@ internal class OnboardingViewModel @Inject constructor(
     fun onAction(action: OnboardingAction) {
         when (action) {
             is OnboardingAction.ServerInputChanged -> updateStep<EnterServer> {
-                if (it.isConnecting) it else it.copy(input = action.input, error = null)
+                if (it.isConnecting) it else it.copy(input = action.input, error = null, localNetworkRequests = 0)
             }
             OnboardingAction.Connect -> connect()
             is OnboardingAction.AdminFormChanged -> updateStep<FirstRunSetup> {
@@ -143,14 +145,22 @@ internal class OnboardingViewModel @Inject constructor(
         if (step.isConnecting) return
         val url = when (val parsed = ServerUrl.parse(step.input)) {
             is ServerUrlParseResult.Invalid -> {
-                _uiState.value = step.copy(error = parsed.error)
+                _uiState.value = step.copy(error = parsed.error, localNetworkRequests = 0)
                 return
             }
             is ServerUrlParseResult.Valid -> parsed.url
         }
 
-        _uiState.value = step.copy(isConnecting = true)
-        check(url) { failure -> step.copy(failure = failure) }
+        val ready = step.copy(localNetworkRequests = 0)
+        _uiState.value = ready.copy(isConnecting = true)
+        viewModelScope.launch {
+            // Android would drop the connection without a word: ask first instead of timing out.
+            if (localNetworkAccess.isBlocked(url.value)) {
+                _uiState.value = ready.copy(localNetworkRequests = step.localNetworkRequests + 1)
+            } else {
+                check(url) { failure -> ready.copy(failure = failure) }
+            }
+        }
     }
 
     /** One tap to the hosted Securo: the same check as an address typed in, without the typing. */

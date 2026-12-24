@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">अभी नहीं</string>
     <string name="core_ui_permission_open_settings">सेटिंग्स खोलें</string>
     <string name="core_ui_permission_settings_hint">आपने इसे बंद किया था। आप इसे ऐप की सेटिंग्स में फिर से चालू कर सकते हैं।</string>
+    <string name="core_ui_local_network_title">Securo को अपने सर्वर से जुड़ने दें?</string>
+    <string name="core_ui_local_network_rationale">आपका सर्वर आपके लोकल नेटवर्क पर है और Android आपकी अनुमति के बिना ऐप्लिकेशन को उससे जुड़ने नहीं देता। Android इस ऐक्सेस को “आस-पास के डिवाइस” कहता है।</string>
+    <string name="core_ui_local_network_needed">इस नेटवर्क पर आपके सर्वर तक पहुँचने के लिए Securo को आपकी अनुमति चाहिए।</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">चयन हटाएँ</string>
     <string name="core_ui_retry">फिर से कोशिश करें</string>

@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Niet nu</string>
     <string name="core_ui_permission_open_settings">Instellingen openen</string>
     <string name="core_ui_permission_settings_hint">Je hebt dit uitgeschakeld. Je kunt het weer inschakelen in de instellingen van de app.</string>
+    <string name="core_ui_local_network_title">Mag Securo je server bereiken?</string>
+    <string name="core_ui_local_network_rationale">Je server staat op je lokale netwerk en Android laat apps er alleen met jouw toestemming verbinding mee maken. Android noemt deze toegang ‘apparaten in de buurt’.</string>
+    <string name="core_ui_local_network_needed">Securo heeft je toestemming nodig om je server op dit netwerk te bereiken.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Selectie wissen</string>
     <string name="core_ui_retry">Opnieuw proberen</string>

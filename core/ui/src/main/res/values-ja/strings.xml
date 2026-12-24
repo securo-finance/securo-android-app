@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">後で</string>
     <string name="core_ui_permission_open_settings">設定を開く</string>
     <string name="core_ui_permission_settings_hint">この機能はオフになっています。アプリの設定でオンに戻せます。</string>
+    <string name="core_ui_local_network_title">Securo にサーバーへの接続を許可しますか？</string>
+    <string name="core_ui_local_network_rationale">サーバーはローカル ネットワーク上にあり、Android ではアプリが接続するのに許可が必要です。Android ではこのアクセスを「付近のデバイス」と呼びます。</string>
+    <string name="core_ui_local_network_needed">このネットワーク上のサーバーに接続するには、許可が必要です。</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">選択を解除</string>
     <string name="core_ui_retry">再試行</string>

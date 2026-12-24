@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Agora não</string>
     <string name="core_ui_permission_open_settings">Abrir configurações</string>
     <string name="core_ui_permission_settings_hint">Você desativou isso. Pode ativar de novo nas configurações do app.</string>
+    <string name="core_ui_local_network_title">Permitir que o Securo acesse seu servidor?</string>
+    <string name="core_ui_local_network_rationale">Seu servidor está na sua rede local, e o Android só deixa os apps se conectarem a ele com a sua permissão. O Android chama esse acesso de “dispositivos por perto”.</string>
+    <string name="core_ui_local_network_needed">O Securo precisa da sua permissão para acessar seu servidor nesta rede.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Limpar seleção</string>
     <string name="core_ui_retry">Tentar novamente</string>

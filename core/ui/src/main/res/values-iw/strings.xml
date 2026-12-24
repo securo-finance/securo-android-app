@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">לא עכשיו</string>
     <string name="core_ui_permission_open_settings">פתיחת ההגדרות</string>
     <string name="core_ui_permission_settings_hint">ההרשאה הזו כבויה. אפשר להפעיל אותה מחדש בהגדרות האפליקציה.</string>
+    <string name="core_ui_local_network_title">לאפשר ל-Securo להתחבר לשרת שלכם?</string>
+    <string name="core_ui_local_network_rationale">השרת שלכם נמצא ברשת המקומית, ו-Android מאפשר לאפליקציות להתחבר אליו רק באישורכם. ב-Android הגישה הזו נקראת \"מכשירים בקרבת מקום\".</string>
+    <string name="core_ui_local_network_needed">‏Securo צריכה את אישורכם כדי להתחבר לשרת שלכם ברשת הזו.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">ניקוי הבחירה</string>
     <string name="core_ui_retry">ניסיון חוזר</string>
