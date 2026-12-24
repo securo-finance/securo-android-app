@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Не зараз</string>
     <string name="core_ui_permission_open_settings">Відкрити налаштування</string>
     <string name="core_ui_permission_settings_hint">Ви це вимкнули. Увімкнути знову можна в налаштуваннях застосунку.</string>
+    <string name="core_ui_local_network_title">Дозволити Securo підключатися до вашого сервера?</string>
+    <string name="core_ui_local_network_rationale">Ваш сервер розташований у локальній мережі, а Android дозволяє застосункам підключатися до нього лише з вашого дозволу. В Android цей доступ називається «пристрої поблизу».</string>
+    <string name="core_ui_local_network_needed">Securo потрібен ваш дозвіл, щоб підключитися до сервера в цій мережі.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Скасувати вибір</string>
     <string name="core_ui_retry">Повторити</string>

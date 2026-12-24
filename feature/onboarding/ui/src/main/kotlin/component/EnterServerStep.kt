@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.ui.component
 
 import com.usesecuro.core.designsystem.R as DesignR
+import com.usesecuro.core.ui.R as CoreUiR
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.Image
@@ -17,9 +18,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +34,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.ui.form.rememberAutoFocus
+import com.usesecuro.core.ui.permission.LocalNetworkPermissionDialogs
+import com.usesecuro.core.ui.permission.rememberLocalNetworkPermission
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
 import com.usesecuro.feature.onboarding.ui.ClientCertificateUiState
 import com.usesecuro.feature.onboarding.ui.OnboardingAction
@@ -48,6 +53,7 @@ internal fun EnterServerStep(
     var showCertImportOptions by remember { mutableStateOf(false) }
 
     if (state !is OnboardingUiState.EnterServer) return
+    LocalNetworkRequest(requests = state.localNetworkRequests, onAllowed = { onAction(OnboardingAction.Connect) })
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -70,12 +76,15 @@ internal fun EnterServerStep(
             onValueChange = { onAction(OnboardingAction.ServerInputChanged(it)) },
             label = { Text(stringResource(R.string.feature_onboarding_ui_server_label)) },
             placeholder = { Text(stringResource(R.string.feature_onboarding_ui_server_placeholder)) },
-            isError = state.error != null,
+            isError = state.error != null || state.needsLocalNetwork,
             enabled = !state.isConnecting,
             supportingText = {
                 Text(
-                    state.error?.let { stringResource(it.messageRes()) }
-                        ?: stringResource(R.string.feature_onboarding_ui_server_hint),
+                    when {
+                        state.error != null -> stringResource(state.error.messageRes())
+                        state.needsLocalNetwork -> stringResource(CoreUiR.string.core_ui_local_network_needed)
+                        else -> stringResource(R.string.feature_onboarding_ui_server_hint)
+                    },
                 )
             },
             singleLine = true,
@@ -106,6 +115,22 @@ internal fun EnterServerStep(
             ClientCertificateSection(state = clientCertificate, onAction = onAction)
         }
     }
+}
+
+/** Explains and asks for the local network once Connect needs it, and goes on when it's allowed. */
+@Composable
+private fun LocalNetworkRequest(requests: Int, onAllowed: () -> Unit) {
+    val permission = rememberLocalNetworkPermission()
+    val currentOnAllowed by rememberUpdatedState(onAllowed)
+    // Allowed in the system prompt, or in Settings and back.
+    LaunchedEffect(requests, permission.isGranted) {
+        when {
+            requests == 0 -> Unit
+            permission.isGranted -> currentOnAllowed()
+            else -> permission.explainAndRequest()
+        }
+    }
+    LocalNetworkPermissionDialogs(permission)
 }
 
 private fun ServerUrlError.messageRes(): Int = when (this) {

@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Όχι τώρα</string>
     <string name="core_ui_permission_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="core_ui_permission_settings_hint">Το απενεργοποιήσατε. Μπορείτε να το ενεργοποιήσετε ξανά στις ρυθμίσεις της εφαρμογής.</string>
+    <string name="core_ui_local_network_title">Να συνδέεται το Securo με τον διακομιστή σας;</string>
+    <string name="core_ui_local_network_rationale">Ο διακομιστής σας βρίσκεται στο τοπικό σας δίκτυο και το Android επιτρέπει στις εφαρμογές να συνδεθούν μόνο με την άδειά σας. Το Android ονομάζει αυτήν την πρόσβαση «συσκευές σε κοντινή απόσταση».</string>
+    <string name="core_ui_local_network_needed">Το Securo χρειάζεται την άδειά σας για να συνδεθεί με τον διακομιστή σας σε αυτό το δίκτυο.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Εκκαθάριση επιλογής</string>
     <string name="core_ui_retry">Επανάληψη</string>

@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">暂不</string>
     <string name="core_ui_permission_open_settings">打开设置</string>
     <string name="core_ui_permission_settings_hint">你已关闭此权限。可以在应用设置中重新开启。</string>
+    <string name="core_ui_local_network_title">允许 Securo 连接你的服务器吗？</string>
+    <string name="core_ui_local_network_rationale">你的服务器位于本地网络中，Android 只有在你允许后才会让应用连接它。Android 将此权限称为“附近的设备”。</string>
+    <string name="core_ui_local_network_needed">Securo 需要你的许可才能在此网络中连接你的服务器。</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">清除选择</string>
     <string name="core_ui_retry">重试</string>

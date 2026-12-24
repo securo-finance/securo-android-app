@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Nicht jetzt</string>
     <string name="core_ui_permission_open_settings">Einstellungen öffnen</string>
     <string name="core_ui_permission_settings_hint">Du hast das deaktiviert. Du kannst es in den Einstellungen der App wieder aktivieren.</string>
+    <string name="core_ui_local_network_title">Darf Securo deinen Server erreichen?</string>
+    <string name="core_ui_local_network_rationale">Dein Server ist in deinem lokalen Netzwerk, und Android lässt Apps nur mit deiner Erlaubnis darauf zugreifen. Android nennt diesen Zugriff „Geräte in der Nähe“.</string>
+    <string name="core_ui_local_network_needed">Securo braucht deine Erlaubnis, um deinen Server in diesem Netzwerk zu erreichen.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Auswahl aufheben</string>
     <string name="core_ui_retry">Erneut versuchen</string>

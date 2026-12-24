@@ -73,6 +73,14 @@ class PermissionState internal constructor(
         }
     }
 
+    /**
+     * Like [request], but [PermissionDialogs] always explains first: for a permission whose system
+     * prompt doesn't say by itself what the app needs it for.
+     */
+    fun explainAndRequest() {
+        if (!isGranted) showDialog = true
+    }
+
     internal fun askAgain() {
         showDialog = false
         launch(afterExplaining = true)

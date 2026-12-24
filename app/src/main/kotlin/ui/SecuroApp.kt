@@ -1,6 +1,5 @@
 package com.usesecuro.securoapp.ui
 
-import androidx.annotation.StringRes
 import com.usesecuro.securoapp.navigation.NavigationEntryPoint
 import com.usesecuro.securoapp.navigation.openRequested
 import dagger.hilt.android.EntryPointAccessors
@@ -38,12 +37,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -121,10 +117,13 @@ fun SecuroApp(
 ) {
     val isOnline by networkMonitor.isOnline.collectAsStateWithLifecycle(initialValue = true)
     val serverUnreachable by ServerReachability.isUnreachable.collectAsStateWithLifecycle()
-    // No internet says so first; with internet, a server that doesn't answer has its own banner.
+    val localNetwork = rememberLocalNetworkNotice()
+    // No internet says so first; with internet, a server Android keeps the app from reaching says
+    // how to allow it, and one that doesn't answer has its own banner.
     val banner = when {
-        !isOnline -> R.string.app_offline_banner
-        serverUnreachable -> R.string.app_server_unreachable_banner
+        !isOnline -> TopBanner(R.string.app_offline_banner)
+        localNetwork != null -> localNetwork
+        serverUnreachable -> TopBanner(R.string.app_server_unreachable_banner)
         else -> null
     }
     if (TopLevelDestination.isMainStart(startKey)) {
@@ -138,7 +137,7 @@ fun SecuroApp(
         SingleFlow(
             startKey = startKey,
             // Onboarding and sign-in say themselves when the server doesn't answer.
-            banner = R.string.app_offline_banner.takeIf { !isOnline },
+            banner = banner.takeIf { !isOnline || localNetwork != null },
             entryInstallers = entryInstallers,
             modifier = modifier
         )
@@ -154,7 +153,7 @@ fun SecuroApp(
  */
 @Composable
 private fun MainSections(
-    @StringRes banner: Int?,
+    banner: TopBanner?,
     entryInstallers: Set<EntryProviderInstaller>,
     requests: SectionRequests,
     modifier: Modifier = Modifier,
@@ -318,7 +317,7 @@ private fun MainSections(
     }
     val screens: @Composable (Modifier) -> Unit = { screensModifier ->
         Column(screensModifier) {
-            if (banner != null) OfflineBanner(banner)
+            if (banner != null) TopBannerBar(banner)
             if (closingOn != null) {
                 // Below the offline banner, which already clears the status bar.
                 AccountClosingBanner(closingOn, clearStatusBar = banner == null)
@@ -446,7 +445,7 @@ private fun MainSections(
 @Composable
 private fun SingleFlow(
     startKey: NavKey,
-    @StringRes banner: Int?,
+    banner: TopBanner?,
     entryInstallers: Set<EntryProviderInstaller>,
     modifier: Modifier = Modifier
 ) {
@@ -456,7 +455,7 @@ private fun SingleFlow(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        if (banner != null) OfflineBanner(banner)
+        if (banner != null) TopBannerBar(banner)
         AppNavDisplay(
             stack,
             entryInstallers,
@@ -663,18 +662,3 @@ private const val GROW_HOLD_MILLIS = 500
 /** Section roots and the modules opened from hubs: kept alive while their section is off screen. */
 private val RetainedKeys: Set<NavKey> =
     TopLevelDestination.entries.flatMap { listOf(it.key) + it.sectionKeys }.toSet()
-
-@Composable
-private fun OfflineBanner(@StringRes text: Int, modifier: Modifier = Modifier) {
-    val dims = MaterialTheme.dims
-    Text(
-        text = stringResource(text),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onErrorContainer,
-        modifier = modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.errorContainer)
-            .statusBarsPadding()
-            .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
-    )
-}

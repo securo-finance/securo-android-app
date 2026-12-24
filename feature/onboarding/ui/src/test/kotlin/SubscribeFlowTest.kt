@@ -44,6 +44,7 @@ class SubscribeFlowTest {
         if (withStore) Optional.of(store) else Optional.empty(),
         DayClock { today },
         auth,
+        { false },
     )
 
     private fun OnboardingViewModel.toEmail(email: String = "ana@example.com"): OnboardingViewModel = apply {

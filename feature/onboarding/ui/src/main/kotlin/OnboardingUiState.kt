@@ -95,9 +95,16 @@ internal sealed interface OnboardingUiState {
         val error: ServerUrlError? = null,
         val isConnecting: Boolean = false,
         val failure: OnboardingFailure? = null,
+        /**
+         * How many times this address asked for the permission Android wants before reaching a server
+         * on the local network. Counted, so each Connect without it explains again.
+         */
+        val localNetworkRequests: Int = 0,
         /** Back returns to [Welcome] (builds with a default server). */
         val canGoBack: Boolean = false,
-    ) : OnboardingUiState
+    ) : OnboardingUiState {
+        val needsLocalNetwork: Boolean get() = localNetworkRequests > 0
+    }
 
     /** The server has no accounts yet: create the first (admin) one. */
     data class FirstRunSetup(

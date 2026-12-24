@@ -168,6 +168,9 @@
     <string name="core_ui_permission_not_now">Non ora</string>
     <string name="core_ui_permission_open_settings">Apri impostazioni</string>
     <string name="core_ui_permission_settings_hint">Hai disattivato questa opzione. Puoi riattivarla nelle impostazioni dell\'app.</string>
+    <string name="core_ui_local_network_title">Consentire a Securo di raggiungere il tuo server?</string>
+    <string name="core_ui_local_network_rationale">Il tuo server è sulla tua rete locale e Android permette alle app di collegarsi solo con la tua autorizzazione. Android chiama questo accesso “dispositivi nelle vicinanze”.</string>
+    <string name="core_ui_local_network_needed">Securo ha bisogno della tua autorizzazione per raggiungere il tuo server su questa rete.</string>
     <string name="core_ui_currency_name_symbol">%1$s · %2$s</string>
     <string name="core_ui_clear_selection">Annulla selezione</string>
     <string name="core_ui_retry">Riprova</string>
