@@ -1,7 +1,12 @@
 package com.usesecuro.securoapp
 
+import com.usesecuro.core.model.CustomHeader
+import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.model.SessionState
+import com.usesecuro.core.network.BlockedServer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MainActivityUiStateTest {
@@ -31,5 +36,19 @@ class MainActivityUiStateTest {
     @Test
     fun noServerMeansOnboarding() {
         assertEquals(MainActivityUiState.Onboarding, fold(SessionState.SignedIn, hasServer = false))
+    }
+
+    @Test
+    fun aProxyBlockingTheSavedServerAsksForNewHeaders() {
+        val old = ServerConfig("https://securo.lan/", listOf(CustomHeader("X-Key", "old")))
+        val new = old.copy(customHeaders = listOf(CustomHeader("X-Key", "new")))
+
+        assertTrue(needsNewHeaders(old, BlockedServer(old)))
+        assertFalse(needsNewHeaders(old, blocked = null))
+        // The user continues offline.
+        assertFalse(needsNewHeaders(old, BlockedServer(old, putOff = true)))
+        // An answer to the old headers that arrives after they were replaced.
+        assertFalse(needsNewHeaders(new, BlockedServer(old)))
+        assertFalse(needsNewHeaders(saved = null, BlockedServer(old)))
     }
 }

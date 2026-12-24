@@ -4,8 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.datastore.ServerConfigDataSource
 import com.usesecuro.core.datastore.UserPreferencesDataSource
+import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.model.UserPreferences
 import com.usesecuro.core.model.SessionState
+import com.usesecuro.core.network.BlockedServer
+import com.usesecuro.core.network.ProxyBlock
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.syncapi.SyncRequester
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,8 +26,8 @@ import javax.inject.Inject
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
     serverConfigDataSource: ServerConfigDataSource,
-    sessionManager: SessionManager,
-    syncRequester: SyncRequester,
+    private val sessionManager: SessionManager,
+    private val syncRequester: SyncRequester,
     private val userPreferencesDataSource: UserPreferencesDataSource,
 ) : ViewModel() {
     /** Theme, privacy mode and screenshot policy from Settings. */
@@ -51,6 +54,25 @@ class MainActivityViewModel @Inject constructor(
             initialValue = MainActivityUiState.Loading,
         )
 
+    /** A proxy keeps the app from the saved server: setup covers the app, to update the headers. */
+    val blockedByProxy: StateFlow<Boolean> =
+        combine(serverConfigDataSource.serverConfig, ProxyBlock.blocked, ::needsNewHeaders)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** The app isn't on screen. Kept here, so a rotation doesn't count as leaving. */
+    private var away = true
+
+    fun onStart() {
+        if (!away) return
+        away = false
+        // "Continue offline" lasts until the app is reopened; this sync finds out if it's still blocked.
+        if (ProxyBlock.askAgain() && sessionManager.state.value == SessionState.SignedIn) syncRequester.requestSync()
+    }
+
+    fun onStop(changingConfigurations: Boolean) {
+        away = !changingConfigurations
+    }
+
     init {
         // Spec section 6, sync triggers: on start once signed in, then every 6 hours.
         viewModelScope.launch {
@@ -65,6 +87,10 @@ class MainActivityViewModel @Inject constructor(
         }
     }
 }
+
+/** Only a block of the [saved] server counts: a late answer to replaced headers names the old ones. */
+internal fun needsNewHeaders(saved: ServerConfig?, blocked: BlockedServer?): Boolean =
+    blocked != null && !blocked.putOff && blocked.config == saved
 
 /** Which top-level flow the app shows. Each one gets a fresh navigation back stack. */
 sealed interface MainActivityUiState {

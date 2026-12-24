@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Algo respondeu neste endereço, mas não fala a API do Securo. Verifique o endereço, incluindo qualquer caminho como /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Configure este servidor na web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Este servidor só permite início de sessão único, por isso a primeira conta não pode ser criada aqui. Conclua a configuração num navegador e volte a ligar.</string>
+    <string name="feature_onboarding_ui_headers_show">Adicionar cabeçalhos personalizados</string>
+    <string name="feature_onboarding_ui_headers_title">Cabeçalhos personalizados (opcional)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Só são necessários se o servidor estiver atrás de um proxy que peça início de sessão, como o Cloudflare Access. São enviados apenas para o seu servidor.</string>
+    <string name="feature_onboarding_ui_header_name">Nome</string>
+    <string name="feature_onboarding_ui_header_value">Valor</string>
+    <string name="feature_onboarding_ui_header_add">Adicionar cabeçalho</string>
+    <string name="feature_onboarding_ui_header_remove">Remover cabeçalho</string>
+    <string name="feature_onboarding_ui_error_header_name">Utilize apenas letras sem acentos, números e símbolos como - e _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">O próprio Securo define este cabeçalho.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Este cabeçalho já está na lista.</string>
+    <string name="feature_onboarding_ui_error_header_value">Introduza um valor sem acentos nem quebras de linha.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Um proxy bloqueou a ligação</string>
+    <string name="feature_onboarding_ui_error_proxy">O proxy à frente do seu servidor respondeu em vez do Securo. Verifique os cabeçalhos personalizados abaixo do campo do endereço e volte a ligar.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">O proxy à frente do seu servidor respondeu em vez do Securo. Se um token de acesso expirou, introduza o novo abaixo. As alterações ainda não sincronizadas continuam neste dispositivo.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Deixe em branco para manter o valor guardado.</string>
+    <string name="feature_onboarding_ui_continue_offline">Continuar offline</string>
 </resources>

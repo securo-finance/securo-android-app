@@ -9,6 +9,8 @@ dependencies {
     implementation(libs.androidx.work.ktx)
     implementation(projects.core.common)
     implementation(projects.core.connectivity)
+    // A pass blocked by a proxy isn't retried (ProxyBlock).
+    implementation(projects.core.network)
     // SyncActivity pins its work to the active workspace.
     implementation(projects.core.session)
 

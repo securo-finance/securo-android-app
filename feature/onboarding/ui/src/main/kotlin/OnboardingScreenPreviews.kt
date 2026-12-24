@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.core.model.CustomHeaderError
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
@@ -39,6 +40,46 @@ private fun OnboardingEnterServerInvalidPreview() {
                     source = ClientCertificate.Source.SYSTEM
                 ),
             ),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@LargeTextPreview
+@Composable
+private fun OnboardingCustomHeadersPreview() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.EnterServer(
+                input = "securo.example.com",
+                headers = listOf(
+                    HeaderField(1, "CF-Access-Client-Id", "0f1e2d.access"),
+                    HeaderField(2, "Authorization", "secret"),
+                ),
+                headerErrors = mapOf(2 to CustomHeaderError.RESERVED_NAME),
+            ),
+            clientCertificate = ClientCertificateUiState(),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@LargeTextPreview
+@Composable
+private fun OnboardingFixHeadersPreview() {
+    SecuroTheme {
+        OnboardingScreen(
+            uiState = OnboardingUiState.EnterServer(
+                input = "https://securo.example.com/",
+                headers = listOf(
+                    HeaderField(1, "CF-Access-Client-Id", hasSavedValue = true),
+                    HeaderField(2, "CF-Access-Client-Secret", "new secret", hasSavedValue = true),
+                ),
+                fixing = true,
+            ),
+            clientCertificate = ClientCertificateUiState(),
             onAction = {},
         )
     }

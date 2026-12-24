@@ -33,4 +33,5 @@ dependencies {
     implementation(projects.core.security)
 
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.okhttp.tls)
 }

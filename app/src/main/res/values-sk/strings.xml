@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">Nastavenia</string>
     <string name="app_offline_banner">Ste offline. Zobrazujú sa uložené údaje.</string>
     <string name="app_server_unreachable_banner">Server je nedostupný. Zobrazujú sa uložené údaje.</string>
+    <string name="app_proxy_blocked_banner">Proxy blokuje pripojenie. Ťuknutím upravíte hlavičky.</string>
     <string name="app_hub_coming_soon">Už čoskoro</string>
     <string name="app_hub_group_business">Firma</string>
     <string name="app_hub_reports">Prehľady</string>

@@ -1,5 +1,10 @@
 package com.usesecuro.securoapp.ui
 
+import com.usesecuro.feature.onboarding.navigation.OnboardingKey
+import com.usesecuro.core.network.ProxyBlock
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.foundation.clickable
 import androidx.annotation.StringRes
 import com.usesecuro.securoapp.navigation.NavigationEntryPoint
 import com.usesecuro.securoapp.navigation.openRequested
@@ -111,10 +116,14 @@ fun SecuroApp(
 ) {
     val isOnline by networkMonitor.isOnline.collectAsStateWithLifecycle(initialValue = true)
     val serverUnreachable by ServerReachability.isUnreachable.collectAsStateWithLifecycle()
+    val proxyBlock by ProxyBlock.blocked.collectAsStateWithLifecycle()
+    // The user chose "Continue offline" on the setup screen: the banner is the way back to it.
+    val proxyBanner = AppBanner(R.string.app_proxy_blocked_banner, onClick = ProxyBlock::resume).takeIf { proxyBlock?.putOff == true }
     // No internet says so first; with internet, a server that doesn't answer has its own banner.
     val banner = when {
-        !isOnline -> R.string.app_offline_banner
-        serverUnreachable -> R.string.app_server_unreachable_banner
+        !isOnline -> AppBanner(R.string.app_offline_banner)
+        proxyBanner != null -> proxyBanner
+        serverUnreachable -> AppBanner(R.string.app_server_unreachable_banner)
         else -> null
     }
     if (TopLevelDestination.isMainStart(startKey)) {
@@ -128,7 +137,11 @@ fun SecuroApp(
         SingleFlow(
             startKey = startKey,
             // Onboarding and sign-in say themselves when the server doesn't answer.
-            banner = R.string.app_offline_banner.takeIf { !isOnline },
+            banner = when {
+                !isOnline -> AppBanner(R.string.app_offline_banner)
+                startKey != OnboardingKey -> proxyBanner
+                else -> null
+            },
             entryInstallers = entryInstallers,
             modifier = modifier
         )
@@ -144,7 +157,7 @@ fun SecuroApp(
  */
 @Composable
 private fun MainSections(
-    @StringRes banner: Int?,
+    banner: AppBanner?,
     entryInstallers: Set<EntryProviderInstaller>,
     requests: SectionRequests,
     modifier: Modifier = Modifier,
@@ -413,7 +426,7 @@ private fun MainSections(
 @Composable
 private fun SingleFlow(
     startKey: NavKey,
-    @StringRes banner: Int?,
+    banner: AppBanner?,
     entryInstallers: Set<EntryProviderInstaller>,
     modifier: Modifier = Modifier
 ) {
@@ -567,17 +580,23 @@ private const val GROW_HOLD_MILLIS = 500
 private val RetainedKeys: Set<NavKey> =
     TopLevelDestination.entries.flatMap { listOf(it.key) + it.sectionKeys }.toSet()
 
+/** What the strip across the top says, and what tapping it does, if anything. */
+private data class AppBanner(@StringRes val text: Int, val onClick: (() -> Unit)? = null)
+
 @Composable
-private fun OfflineBanner(@StringRes text: Int, modifier: Modifier = Modifier) {
+private fun OfflineBanner(banner: AppBanner, modifier: Modifier = Modifier) {
     val dims = MaterialTheme.dims
     Text(
-        text = stringResource(text),
+        text = stringResource(banner.text),
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onErrorContainer,
         modifier = modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.errorContainer)
+            .then(if (banner.onClick != null) Modifier.clickable(role = Role.Button, onClick = banner.onClick) else Modifier)
             .statusBarsPadding()
+            // Tall enough to tap.
+            .then(if (banner.onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
             .padding(horizontal = dims.spacing.l, vertical = dims.spacing.s),
     )
 }

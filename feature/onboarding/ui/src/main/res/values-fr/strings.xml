@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Quelque chose répond à cette adresse, mais pas avec l\'API de Securo. Vérifiez l\'adresse, y compris un éventuel chemin comme /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Configurez ce serveur sur le Web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Ce serveur n\'autorise que l\'authentification unique, le premier compte ne peut donc pas être créé ici. Terminez la configuration dans un navigateur, puis reconnectez-vous.</string>
+    <string name="feature_onboarding_ui_headers_show">Ajouter des en-têtes personnalisés</string>
+    <string name="feature_onboarding_ui_headers_title">En-têtes personnalisés (facultatif)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Nécessaires uniquement si votre serveur est derrière un proxy qui demande une connexion, comme Cloudflare Access. Ils ne sont envoyés qu\'à votre serveur.</string>
+    <string name="feature_onboarding_ui_header_name">Nom</string>
+    <string name="feature_onboarding_ui_header_value">Valeur</string>
+    <string name="feature_onboarding_ui_header_add">Ajouter un en-tête</string>
+    <string name="feature_onboarding_ui_header_remove">Retirer l\'en-tête</string>
+    <string name="feature_onboarding_ui_error_header_name">Utilisez uniquement des lettres sans accent, des chiffres et des symboles comme - et _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Securo définit lui-même cet en-tête.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Cet en-tête est déjà dans la liste.</string>
+    <string name="feature_onboarding_ui_error_header_value">Saisissez une valeur sans accents ni sauts de ligne.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Un proxy a bloqué la connexion</string>
+    <string name="feature_onboarding_ui_error_proxy">Le proxy devant votre serveur a répondu à la place de Securo. Vérifiez les en-têtes personnalisés sous le champ d\'adresse, puis reconnectez-vous.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Le proxy devant votre serveur a répondu à la place de Securo. Si un jeton d\'accès a expiré, saisissez le nouveau ci-dessous. Les modifications non synchronisées sont toujours sur cet appareil.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Laissez vide pour conserver la valeur enregistrée.</string>
+    <string name="feature_onboarding_ui_continue_offline">Continuer hors ligne</string>
 </resources>

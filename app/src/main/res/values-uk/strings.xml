@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">Налаштування</string>
     <string name="app_offline_banner">Ви офлайн. Показано збережені дані.</string>
     <string name="app_server_unreachable_banner">Не вдається зв’язатися з сервером. Показано збережені дані.</string>
+    <string name="app_proxy_blocked_banner">Проксі блокує підключення. Торкніться, щоб оновити заголовки.</string>
     <string name="app_hub_coming_soon">Незабаром</string>
     <string name="app_hub_group_business">Бізнес</string>
     <string name="app_hub_reports">Звіти</string>

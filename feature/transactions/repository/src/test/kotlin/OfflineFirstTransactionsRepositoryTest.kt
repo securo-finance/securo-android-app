@@ -1404,6 +1404,24 @@ class OfflineFirstTransactionsRepositoryTest {
         assertNull(dao.get(id))
     }
 
+    /** Following the redirect ends in a 200, which must not count as Securo deleting the row. */
+    @Test
+    fun aDeleteSentToAProxysLoginPageStaysPending() = runTest {
+        securo.add(Row("t1", "wallet", "10.00", "2026-09-04"))
+        repository.refresh(september)
+
+        securo.behindLogin = true
+        repository.delete("t1")
+        repository.refresh(september)
+        assertEquals(SyncState.PENDING_DELETE, dao.get("t1")!!.syncState)
+        assertEquals(1, securo.rows.size)
+
+        securo.behindLogin = false
+        repository.refresh(september)
+        assertTrue(securo.rows.isEmpty())
+        assertNull(dao.get("t1"))
+    }
+
     @Test
     fun unlinkingFromARecurringBillShowsAtOnceAndIsSentOnce() = runTest {
         securo.add(Row("r1", "bank", "30.00", "2026-09-03", source = "sync", recurringId = "bill"))
@@ -1975,6 +1993,10 @@ class OfflineFirstTransactionsRepositoryTest {
         @Volatile
         var down = false
 
+        /** A proxy redirects every request to its login page. */
+        @Volatile
+        var behindLogin = false
+
         @Volatile
         var rejectCreates = false
 
@@ -1989,6 +2011,8 @@ class OfflineFirstTransactionsRepositoryTest {
         /** The transaction each upload went to. */
         val uploadedTo = CopyOnWriteArrayList<String>()
 
+        private val loginPath = "/login"
+
         @Volatile
         var pageSize = 500
         private var nextId = 1
@@ -2002,6 +2026,8 @@ class OfflineFirstTransactionsRepositoryTest {
             requests += "${request.method} ${url.encodedPath}?${url.encodedQuery}"
             if (down) return MockResponse(code = 503)
             val path = url.encodedPath
+            if (path == loginPath) return MockResponse.Builder().addHeader("Content-Type", "text/html").body("<html>Sign in</html>").build()
+            if (behindLogin) return MockResponse.Builder().code(302).addHeader("Location", loginPath).build()
             val attachment =
                 """{"id":"att-1","transaction_id":"t1","filename":"receipt.pdf","content_type":"application/pdf","size":8,"created_at":"2026-10-01T12:00:00Z"}"""
             when {

@@ -64,4 +64,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">משהו ענה בכתובת הזו, אבל הוא לא מדבר ב-API של Securo. בדקו את הכתובת, כולל נתיב כמו /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">הגדרת השרת דרך הדפדפן</string>
     <string name="feature_onboarding_ui_error_sso_only_body">השרת הזה מאפשר רק כניסה יחידה (SSO), ולכן אי אפשר ליצור כאן את המשתמש הראשון. סיימו את ההגדרה בדפדפן, ואז התחברו שוב.</string>
+    <string name="feature_onboarding_ui_headers_show">הוספת כותרות מותאמות אישית</string>
+    <string name="feature_onboarding_ui_headers_title">כותרות מותאמות אישית (אופציונלי)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">נדרשות רק אם השרת נמצא מאחורי פרוקסי שמבקש התחברות, כמו Cloudflare Access. הן נשלחות רק לשרת שלכם.</string>
+    <string name="feature_onboarding_ui_header_name">שם</string>
+    <string name="feature_onboarding_ui_header_value">ערך</string>
+    <string name="feature_onboarding_ui_header_add">הוספת כותרת</string>
+    <string name="feature_onboarding_ui_header_remove">הסרת הכותרת</string>
+    <string name="feature_onboarding_ui_error_header_name">השתמשו רק באותיות באנגלית, בספרות ובסימנים כמו - ו-_.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Securo מגדיר את הכותרת הזו בעצמו.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">הכותרת הזו כבר ברשימה.</string>
+    <string name="feature_onboarding_ui_error_header_value">הזינו ערך באותיות באנגלית, בספרות ובסימנים, בלי מעברי שורה.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">פרוקסי חסם את החיבור</string>
+    <string name="feature_onboarding_ui_error_proxy">הפרוקסי שלפני השרת ענה במקום Securo. בדקו את הכותרות המותאמות אישית מתחת לשדה הכתובת, ואז התחברו שוב.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">הפרוקסי שלפני השרת ענה במקום Securo. אם פג תוקפו של אסימון גישה, הזינו את החדש למטה. שינויים שעדיין לא סונכרנו נשמרים במכשיר הזה.</string>
+    <string name="feature_onboarding_ui_header_value_saved">השאירו ריק כדי לשמור על הערך הקיים.</string>
+    <string name="feature_onboarding_ui_continue_offline">המשך במצב לא מקוון</string>
 </resources>

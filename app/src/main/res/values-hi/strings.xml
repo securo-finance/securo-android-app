@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">प्राथमिकताएँ</string>
     <string name="app_offline_banner">आप ऑफ़लाइन हैं। सहेजा गया डेटा दिखाया जा रहा है।</string>
     <string name="app_server_unreachable_banner">आपके सर्वर तक नहीं पहुँच पा रहे। सहेजा गया डेटा दिखा रहे हैं।</string>
+    <string name="app_proxy_blocked_banner">प्रॉक्सी कनेक्शन रोक रहा है। हेडर अपडेट करने के लिए टैप करें।</string>
     <string name="app_hub_coming_soon">जल्द आ रहा है</string>
     <string name="app_hub_group_business">व्यवसाय</string>
     <string name="app_hub_reports">रिपोर्ट</string>

@@ -4,6 +4,7 @@
     <string name="app_nav_preferences">Beállítások</string>
     <string name="app_offline_banner">Nincs kapcsolat. A mentett adatokat látod.</string>
     <string name="app_server_unreachable_banner">A szerver nem érhető el. A mentett adatokat látod.</string>
+    <string name="app_proxy_blocked_banner">Egy proxy blokkolja a kapcsolatot. Koppints a fejlécek frissítéséhez.</string>
     <string name="app_hub_coming_soon">Hamarosan</string>
     <string name="app_hub_group_business">Üzlet</string>
     <string name="app_hub_reports">Jelentések</string>

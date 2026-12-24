@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">Er antwoordde iets op dit adres, maar het spreekt de API van Securo niet. Controleer het adres, inclusief een eventueel pad zoals /securo.</string>
     <string name="feature_onboarding_ui_error_sso_only_title">Stel deze server in via het web</string>
     <string name="feature_onboarding_ui_error_sso_only_body">Deze server staat alleen eenmalige aanmelding toe, dus het eerste account kan hier niet worden gemaakt. Rond de installatie af in een browser en maak daarna opnieuw verbinding.</string>
+    <string name="feature_onboarding_ui_headers_show">Aangepaste headers toevoegen</string>
+    <string name="feature_onboarding_ui_headers_title">Aangepaste headers (optioneel)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Alleen nodig als je server achter een proxy staat die om aanmelding vraagt, zoals Cloudflare Access. Ze worden alleen naar jouw server gestuurd.</string>
+    <string name="feature_onboarding_ui_header_name">Naam</string>
+    <string name="feature_onboarding_ui_header_value">Waarde</string>
+    <string name="feature_onboarding_ui_header_add">Header toevoegen</string>
+    <string name="feature_onboarding_ui_header_remove">Header verwijderen</string>
+    <string name="feature_onboarding_ui_error_header_name">Gebruik alleen letters zonder accenten, cijfers en tekens zoals - en _.</string>
+    <string name="feature_onboarding_ui_error_header_reserved">Securo stelt deze header zelf in.</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">Deze header staat al in de lijst.</string>
+    <string name="feature_onboarding_ui_error_header_value">Voer een waarde in zonder accenten of regeleinden.</string>
+    <string name="feature_onboarding_ui_error_proxy_title">Een proxy blokkeerde de verbinding</string>
+    <string name="feature_onboarding_ui_error_proxy">De proxy voor je server antwoordde in plaats van Securo. Controleer de aangepaste headers onder het adresveld en maak opnieuw verbinding.</string>
+    <string name="feature_onboarding_ui_fix_headers_body">De proxy voor je server antwoordde in plaats van Securo. Als een toegangstoken is verlopen, vul je hieronder het nieuwe in. Wijzigingen die nog niet zijn gesynchroniseerd, staan nog op dit apparaat.</string>
+    <string name="feature_onboarding_ui_header_value_saved">Laat leeg om de opgeslagen waarde te houden.</string>
+    <string name="feature_onboarding_ui_continue_offline">Offline doorgaan</string>
 </resources>

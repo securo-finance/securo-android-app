@@ -61,4 +61,20 @@
     <string name="feature_onboarding_ui_error_not_securo_body">このアドレスで何かが応答しましたが、Securo の API ではありません。/securo などのパスも含めてアドレスを確認してください。</string>
     <string name="feature_onboarding_ui_error_sso_only_title">このサーバーはウェブでセットアップしてください</string>
     <string name="feature_onboarding_ui_error_sso_only_body">このサーバーはシングルサインオンのみを許可しているため、ここでは最初のアカウントを作成できません。ブラウザでセットアップを完了してから、もう一度接続してください。</string>
+    <string name="feature_onboarding_ui_headers_show">カスタムヘッダーを追加</string>
+    <string name="feature_onboarding_ui_headers_title">カスタムヘッダー (任意)</string>
+    <string name="feature_onboarding_ui_headers_subtitle">サーバーが Cloudflare Access など、ログインを要求するプロキシの背後にある場合にのみ必要です。お使いのサーバーにのみ送信されます。</string>
+    <string name="feature_onboarding_ui_header_name">名前</string>
+    <string name="feature_onboarding_ui_header_value">値</string>
+    <string name="feature_onboarding_ui_header_add">ヘッダーを追加</string>
+    <string name="feature_onboarding_ui_header_remove">ヘッダーを削除</string>
+    <string name="feature_onboarding_ui_error_header_name">半角の英字、数字、- や _ などの記号のみ使用できます。</string>
+    <string name="feature_onboarding_ui_error_header_reserved">このヘッダーは Securo が自動で設定します。</string>
+    <string name="feature_onboarding_ui_error_header_duplicate">このヘッダーはすでに一覧にあります。</string>
+    <string name="feature_onboarding_ui_error_header_value">半角の英数字と記号で、改行を入れずに入力してください。</string>
+    <string name="feature_onboarding_ui_error_proxy_title">プロキシが接続をブロックしました</string>
+    <string name="feature_onboarding_ui_error_proxy">Securo ではなく、サーバーの前にあるプロキシが応答しました。アドレス欄の下のカスタムヘッダーを確認してから、もう一度接続してください。</string>
+    <string name="feature_onboarding_ui_fix_headers_body">Securo ではなく、サーバーの前にあるプロキシが応答しました。アクセストークンの有効期限が切れた場合は、下に新しいトークンを入力してください。未同期の変更はこのデバイスに残っています。</string>
+    <string name="feature_onboarding_ui_header_value_saved">空のままにすると、保存済みの値を使います。</string>
+    <string name="feature_onboarding_ui_continue_offline">オフラインで続ける</string>
 </resources>
