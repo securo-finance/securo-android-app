@@ -33,7 +33,7 @@ object ProxyBlock {
     /** Compare it with the saved server: a late answer to replaced headers names the old ones. */
     val blocked: StateFlow<BlockedServer?> = _blocked.asStateFlow()
 
-    /** The server was set up again: forget the block. */
+    /** The server was set up again, or the proxy lets the app through: forget the block. */
     fun clear() {
         _blocked.value = null
     }

@@ -4,6 +4,8 @@ import com.usesecuro.core.model.CustomHeader
 import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.network.auth.SessionTokenProvider
 import kotlinx.serialization.json.Json
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
@@ -178,6 +180,25 @@ class ProxyTest {
             assertEquals(code, send())
         }
         assertNull(ProxyBlock.blocked.value)
+    }
+
+    @Test
+    fun theProbeTellsSecurosAnswerFromTheProxys() = runTest {
+        val probe = ProxyProbe(factory, UnconfinedTestDispatcher(testScheduler))
+
+        server.enqueue(page(403))
+        assertFalse(probe.reachesSecuro(config))
+        server.enqueue(redirect(elsewhere.url("/login").toString()))
+        elsewhere.enqueue(json(200))
+        assertFalse(probe.reachesSecuro(config))
+        server.enqueue(json(502))
+        assertFalse(probe.reachesSecuro(config))
+        // Asked without the session, Securo says "not signed in": that's its own answer.
+        server.enqueue(json(401))
+        assertTrue(probe.reachesSecuro(config))
+
+        assertNull(ProxyBlock.blocked.value)
+        assertTrue(session.rejected.isEmpty())
     }
 
     @Test

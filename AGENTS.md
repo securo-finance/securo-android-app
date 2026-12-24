@@ -174,7 +174,8 @@ Feature-first, multi-module:
   with `SecuroHttpClientFactory`: it adds the headers and turns a proxy's page into
   `ProxyBlockedException`, an `IOException`, so pending changes are kept. While `ProxyBlock` names the
   saved server, `MainActivity` draws setup over the app to update the headers;
-  after "Continue offline", a banner (`SecuroApp`) or reopening the app brings it back.
+  after "Continue offline", a banner (`SecuroApp`) or reopening the app brings it back. On screen, the app checks
+  every 10 seconds whether the proxy lets it through again (`ProxyProbe`) and carries on by itself.
 - **Screen protection** — `FLAG_SECURE` (user-toggleable), tapjacking guard,
   `allowBackup=false`.
 - **Bounded** — responses size-capped, downloads bounded, server text sanitized,
