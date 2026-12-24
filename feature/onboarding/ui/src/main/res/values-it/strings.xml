@@ -55,6 +55,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">Nessun server trovato a questo indirizzo. Controlla che non ci siano errori di battitura.</string>
     <string name="feature_onboarding_ui_error_unreachable">Il server non ha risposto. Assicurati che sia attivo e raggiungibile da questa rete. Se è dietro un proxy che chiede un certificato client, aggiungine uno sotto il campo dell\'indirizzo.</string>
     <string name="feature_onboarding_ui_error_timeout">Il server ha impiegato troppo a rispondere. Riprova tra poco.</string>
+    <string name="feature_onboarding_ui_error_local_network">Un indirizzo della rete locale richiede questa autorizzazione. Un indirizzo https:// pubblico funziona senza.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android non considera attendibile questo server</string>
     <string name="feature_onboarding_ui_error_untrusted">Il certificato del server non proviene da un\'autorità attendibile per Android. Se usi un certificato autofirmato o una tua CA, installa il suo certificato CA su questo dispositivo (Impostazioni › Sicurezza › Crittografia e credenziali › Installa un certificato › Certificato CA), poi riprova.</string>
     <string name="feature_onboarding_ui_error_tls_title">Connessione sicura non riuscita</string>

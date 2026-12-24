@@ -168,6 +168,9 @@ internal sealed interface OnboardingFailure {
 internal sealed interface OnboardingAction {
     data class ServerInputChanged(val input: String) : OnboardingAction
     data object Connect : OnboardingAction
+
+    /** Android 17 refused local-network access for the address the user is connecting to. */
+    data object LocalNetworkPermissionDenied : OnboardingAction
     data class AdminFormChanged(val form: AdminForm) : OnboardingAction
     data object CreateAdmin : OnboardingAction
     data object Retry : OnboardingAction

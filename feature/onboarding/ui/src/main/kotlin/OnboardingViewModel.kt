@@ -12,6 +12,7 @@ import com.usesecuro.feature.auth.repositoryapi.AuthRepository
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
+import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.CreateAdminResult
 import com.usesecuro.feature.onboarding.repositoryapi.FirstPasswordResult
 import com.usesecuro.feature.onboarding.repositoryapi.OnboardingRepository
@@ -92,6 +93,12 @@ internal class OnboardingViewModel @Inject constructor(
                 if (it.isConnecting) it else it.copy(input = action.input, error = null, localNetworkRequests = 0)
             }
             OnboardingAction.Connect -> connect()
+            OnboardingAction.LocalNetworkPermissionDenied -> updateStep<EnterServer> {
+                it.copy(
+                    isConnecting = false,
+                    failure = OnboardingFailure.Connection(ConnectionError.LOCAL_NETWORK_PERMISSION),
+                )
+            }
             is OnboardingAction.AdminFormChanged -> updateStep<FirstRunSetup> {
                 it.copy(form = action.form, errors = emptySet(), serverMessage = null)
             }

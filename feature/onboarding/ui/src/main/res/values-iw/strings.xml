@@ -58,6 +58,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">לא נמצא שרת בכתובת הזו. בדקו שאין בה שגיאות הקלדה.</string>
     <string name="feature_onboarding_ui_error_unreachable">השרת לא ענה. ודאו שהוא פועל ושאפשר להגיע אליו מהרשת הזו. אם הוא נמצא מאחורי פרוקסי שמבקש אישור לקוח, הוסיפו אישור מתחת לשדה הכתובת.</string>
     <string name="feature_onboarding_ui_error_timeout">השרת לא ענה בזמן. נסו שוב בעוד רגע.</string>
+    <string name="feature_onboarding_ui_error_local_network">כתובת ברשת המקומית צריכה את ההרשאה הזו. כתובת https:// ציבורית עובדת בלעדיה.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android לא סומך על השרת הזה</string>
     <string name="feature_onboarding_ui_error_untrusted">האישור של השרת לא הונפק על ידי רשות ש-Android סומך עליה. אם אתם משתמשים באישור בחתימה עצמית או ב-CA משלכם, התקינו את אישור ה-CA במכשיר הזה (הגדרות › אבטחה › הצפנה ופרטי כניסה › התקנת אישור › אישור CA), ונסו שוב.</string>
     <string name="feature_onboarding_ui_error_tls_title">החיבור המאובטח נכשל</string>

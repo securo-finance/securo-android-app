@@ -55,6 +55,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">इस पते पर कोई सर्वर नहीं मिला। टाइपिंग की गलतियाँ जाँचें।</string>
     <string name="feature_onboarding_ui_error_unreachable">सर्वर ने जवाब नहीं दिया। पक्का करें कि वह चल रहा है और इस नेटवर्क से पहुँचा जा सकता है। अगर वह ऐसे प्रॉक्सी के पीछे है जो क्लाइंट सर्टिफ़िकेट माँगता है, तो पते वाले फ़ील्ड के नीचे एक सर्टिफ़िकेट जोड़ें।</string>
     <string name="feature_onboarding_ui_error_timeout">सर्वर ने जवाब देने में बहुत देर लगाई। थोड़ी देर में फिर से कोशिश करें।</string>
+    <string name="feature_onboarding_ui_error_local_network">लोकल नेटवर्क के पते के लिए यह अनुमति चाहिए। सार्वजनिक https:// पता इसके बिना काम करता है।</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android इस सर्वर पर भरोसा नहीं करता</string>
     <string name="feature_onboarding_ui_error_untrusted">सर्वर का सर्टिफ़िकेट किसी ऐसी अथॉरिटी का नहीं है जिस पर Android भरोसा करता हो। अगर आप सेल्फ़-साइन्ड सर्टिफ़िकेट या अपना CA इस्तेमाल करते हैं, तो उसका CA सर्टिफ़िकेट इस डिवाइस पर इंस्टॉल करें (Settings › Security › Encryption &amp; credentials › Install a certificate › CA certificate), फिर से कोशिश करें।</string>
     <string name="feature_onboarding_ui_error_tls_title">सुरक्षित कनेक्शन नहीं बन सका</string>
