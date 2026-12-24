@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Tento server povoluje jen jednotné přihlášení (SSO), takže první účet tu nelze vytvořit. Dokončete nastavení v prohlížeči a pak se připojte znovu.</string>
     <string name="feature_onboarding_ui_headers_show">Přidat vlastní hlavičky</string>
     <string name="feature_onboarding_ui_headers_title">Vlastní hlavičky (volitelné)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Potřebujete je jen tehdy, je-li váš server za proxy, která vyžaduje přihlášení, například Cloudflare Access. Odesílají se jen vašemu serveru.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Odesílají se s každým požadavkem na váš server a nikam jinam. Použijte je, pokud je vyžaduje něco před serverem, například Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Název</string>
     <string name="feature_onboarding_ui_header_value">Hodnota</string>
     <string name="feature_onboarding_ui_header_add">Přidat hlavičku</string>

@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">このサーバーはシングルサインオンのみを許可しているため、ここでは最初のアカウントを作成できません。ブラウザでセットアップを完了してから、もう一度接続してください。</string>
     <string name="feature_onboarding_ui_headers_show">カスタムヘッダーを追加</string>
     <string name="feature_onboarding_ui_headers_title">カスタムヘッダー (任意)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">サーバーが Cloudflare Access など、ログインを要求するプロキシの背後にある場合にのみ必要です。お使いのサーバーにのみ送信されます。</string>
+    <string name="feature_onboarding_ui_headers_subtitle">お使いのサーバーへのすべてのリクエストに付けて送信され、ほかには送信されません。Cloudflare Access など、サーバーの前にあるサービスで必要な場合に使用してください。</string>
     <string name="feature_onboarding_ui_header_name">名前</string>
     <string name="feature_onboarding_ui_header_value">値</string>
     <string name="feature_onboarding_ui_header_add">ヘッダーを追加</string>

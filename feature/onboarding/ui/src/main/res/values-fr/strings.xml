@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Ce serveur n\'autorise que l\'authentification unique, le premier compte ne peut donc pas être créé ici. Terminez la configuration dans un navigateur, puis reconnectez-vous.</string>
     <string name="feature_onboarding_ui_headers_show">Ajouter des en-têtes personnalisés</string>
     <string name="feature_onboarding_ui_headers_title">En-têtes personnalisés (facultatif)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Nécessaires uniquement si votre serveur est derrière un proxy qui demande une connexion, comme Cloudflare Access. Ils ne sont envoyés qu\'à votre serveur.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Envoyés avec chaque requête à votre serveur, et nulle part ailleurs. Utilisez-les si un service placé devant lui en a besoin, comme Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Nom</string>
     <string name="feature_onboarding_ui_header_value">Valeur</string>
     <string name="feature_onboarding_ui_header_add">Ajouter un en-tête</string>

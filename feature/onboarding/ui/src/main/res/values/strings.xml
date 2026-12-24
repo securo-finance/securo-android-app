@@ -74,7 +74,7 @@
     <!-- Custom headers, for an authenticating proxy such as Cloudflare Access -->
     <string name="feature_onboarding_ui_headers_show">Add custom headers</string>
     <string name="feature_onboarding_ui_headers_title">Custom headers (optional)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Only needed if your server is behind a proxy that asks for a sign-in, such as Cloudflare Access. They\'re sent only to your server.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Sent with every request to your server, and nowhere else. Use them if something in front of it needs them, such as Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Name</string>
     <string name="feature_onboarding_ui_header_value">Value</string>
     <string name="feature_onboarding_ui_header_add">Add header</string>

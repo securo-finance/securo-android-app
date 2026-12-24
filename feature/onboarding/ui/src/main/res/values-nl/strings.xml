@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Deze server staat alleen eenmalige aanmelding toe, dus het eerste account kan hier niet worden gemaakt. Rond de installatie af in een browser en maak daarna opnieuw verbinding.</string>
     <string name="feature_onboarding_ui_headers_show">Aangepaste headers toevoegen</string>
     <string name="feature_onboarding_ui_headers_title">Aangepaste headers (optioneel)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Alleen nodig als je server achter een proxy staat die om aanmelding vraagt, zoals Cloudflare Access. Ze worden alleen naar jouw server gestuurd.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Worden met elk verzoek naar je server meegestuurd, en nergens anders heen. Gebruik ze als iets vóór je server ze nodig heeft, zoals Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Naam</string>
     <string name="feature_onboarding_ui_header_value">Waarde</string>
     <string name="feature_onboarding_ui_header_add">Header toevoegen</string>

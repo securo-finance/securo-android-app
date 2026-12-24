@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Dieser Server erlaubt nur Single Sign-on, daher kann das erste Konto hier nicht erstellt werden. Schließe die Einrichtung im Browser ab und verbinde dich dann erneut.</string>
     <string name="feature_onboarding_ui_headers_show">Eigene Header hinzufügen</string>
     <string name="feature_onboarding_ui_headers_title">Eigene Header (optional)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Nur nötig, wenn dein Server hinter einem Proxy liegt, der eine Anmeldung verlangt, z. B. Cloudflare Access. Sie werden nur an deinen Server gesendet.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Werden mit jeder Anfrage an deinen Server gesendet und nirgendwo sonst hin. Verwende sie, wenn etwas vor dem Server sie benötigt, z. B. Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Name</string>
     <string name="feature_onboarding_ui_header_value">Wert</string>
     <string name="feature_onboarding_ui_header_add">Header hinzufügen</string>

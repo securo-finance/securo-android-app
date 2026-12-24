@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">此服务器仅允许单点登录（SSO），因此无法在这里创建第一个账号。请在浏览器中完成设置，然后重新连接。</string>
     <string name="feature_onboarding_ui_headers_show">添加自定义标头</string>
     <string name="feature_onboarding_ui_headers_title">自定义标头（可选）</string>
-    <string name="feature_onboarding_ui_headers_subtitle">仅当你的服务器位于要求登录的代理（例如 Cloudflare Access）之后时才需要。它们只会发送到你的服务器。</string>
+    <string name="feature_onboarding_ui_headers_subtitle">随发往你服务器的每个请求一起发送，不会发送到其他任何地方。如果服务器前的服务（例如 Cloudflare Access）需要，请使用它们。</string>
     <string name="feature_onboarding_ui_header_name">名称</string>
     <string name="feature_onboarding_ui_header_value">值</string>
     <string name="feature_onboarding_ui_header_add">添加标头</string>

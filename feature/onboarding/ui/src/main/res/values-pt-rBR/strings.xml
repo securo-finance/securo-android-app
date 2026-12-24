@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Este servidor só permite login único (SSO), então a primeira conta não pode ser criada aqui. Conclua a configuração em um navegador e conecte de novo.</string>
     <string name="feature_onboarding_ui_headers_show">Adicionar cabeçalhos personalizados</string>
     <string name="feature_onboarding_ui_headers_title">Cabeçalhos personalizados (opcional)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Só são necessários se o seu servidor estiver atrás de um proxy que pede login, como o Cloudflare Access. São enviados apenas ao seu servidor.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Enviados em cada solicitação ao seu servidor e a nenhum outro lugar. Use-os se algo na frente dele precisar, como o Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Nome</string>
     <string name="feature_onboarding_ui_header_value">Valor</string>
     <string name="feature_onboarding_ui_header_add">Adicionar cabeçalho</string>

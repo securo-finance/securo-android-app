@@ -36,7 +36,7 @@ import com.usesecuro.feature.onboarding.ui.OnboardingAction
 import com.usesecuro.feature.onboarding.ui.R
 
 /**
- * Optional headers for servers behind an authenticating proxy, such as Cloudflare Access's service
+ * Optional headers for whatever sits in front of the server, such as Cloudflare Access's service
  * token. The values are secrets, so they are masked like passwords.
  */
 @Composable

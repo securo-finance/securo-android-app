@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Цей сервер дозволяє лише єдиний вхід (SSO), тому перший обліковий запис не можна створити тут. Завершіть налаштування в браузері й підключіться знову.</string>
     <string name="feature_onboarding_ui_headers_show">Додати власні заголовки</string>
     <string name="feature_onboarding_ui_headers_title">Власні заголовки (необов\'язково)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Потрібні, лише якщо ваш сервер стоїть за проксі, що вимагає входу, наприклад Cloudflare Access. Вони надсилаються лише на ваш сервер.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Надсилаються з кожним запитом на ваш сервер і більше нікуди. Використовуйте їх, якщо вони потрібні чомусь перед сервером, наприклад Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Назва</string>
     <string name="feature_onboarding_ui_header_value">Значення</string>
     <string name="feature_onboarding_ui_header_add">Додати заголовок</string>

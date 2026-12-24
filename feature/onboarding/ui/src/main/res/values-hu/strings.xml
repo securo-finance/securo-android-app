@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Ez a szerver csak egyszeri bejelentkezést (SSO) enged, ezért az első fiók itt nem hozható létre. Fejezd be a beállítást böngészőben, majd csatlakozz újra.</string>
     <string name="feature_onboarding_ui_headers_show">Egyéni fejlécek hozzáadása</string>
     <string name="feature_onboarding_ui_headers_title">Egyéni fejlécek (nem kötelező)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Csak akkor kellenek, ha a szerver olyan proxy mögött van, amely bejelentkezést kér, például Cloudflare Access. Csak a te szerverednek küldjük el őket.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">A szerverednek küldött minden kéréssel elküldjük őket, máshová nem. Akkor használd, ha a szerver előtt valaminek szüksége van rájuk, például a Cloudflare Accessnek.</string>
     <string name="feature_onboarding_ui_header_name">Név</string>
     <string name="feature_onboarding_ui_header_value">Érték</string>
     <string name="feature_onboarding_ui_header_add">Fejléc hozzáadása</string>

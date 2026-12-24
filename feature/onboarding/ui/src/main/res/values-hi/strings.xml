@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">यह सर्वर केवल सिंगल साइन-ऑन की अनुमति देता है, इसलिए पहला अकाउंट यहाँ नहीं बनाया जा सकता। ब्राउज़र में सेटअप पूरा करें, फिर से कनेक्ट करें।</string>
     <string name="feature_onboarding_ui_headers_show">कस्टम हेडर जोड़ें</string>
     <string name="feature_onboarding_ui_headers_title">कस्टम हेडर (वैकल्पिक)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">केवल तभी ज़रूरी हैं जब आपका सर्वर साइन इन माँगने वाले प्रॉक्सी के पीछे हो, जैसे Cloudflare Access। ये सिर्फ़ आपके सर्वर को भेजे जाते हैं।</string>
+    <string name="feature_onboarding_ui_headers_subtitle">आपके सर्वर को हर अनुरोध के साथ भेजे जाते हैं, और कहीं नहीं। अगर सर्वर के आगे लगी किसी सेवा को इनकी ज़रूरत हो, जैसे Cloudflare Access, तो इनका इस्तेमाल करें।</string>
     <string name="feature_onboarding_ui_header_name">नाम</string>
     <string name="feature_onboarding_ui_header_value">मान</string>
     <string name="feature_onboarding_ui_header_add">हेडर जोड़ें</string>

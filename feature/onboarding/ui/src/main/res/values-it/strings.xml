@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Questo server consente solo l\'accesso singolo (SSO), quindi il primo account non può essere creato qui. Completa la configurazione in un browser, poi connettiti di nuovo.</string>
     <string name="feature_onboarding_ui_headers_show">Aggiungi intestazioni personalizzate</string>
     <string name="feature_onboarding_ui_headers_title">Intestazioni personalizzate (facoltativo)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Servono solo se il tuo server è dietro un proxy che chiede l\'accesso, come Cloudflare Access. Vengono inviate solo al tuo server.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Inviate con ogni richiesta al tuo server e da nessun\'altra parte. Usale se servono a qualcosa davanti al server, come Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Nome</string>
     <string name="feature_onboarding_ui_header_value">Valore</string>
     <string name="feature_onboarding_ui_header_add">Aggiungi intestazione</string>

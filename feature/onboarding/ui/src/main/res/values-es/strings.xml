@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Este servidor solo permite el inicio de sesión único, así que la primera cuenta no se puede crear aquí. Termina la configuración en un navegador y vuelve a conectar.</string>
     <string name="feature_onboarding_ui_headers_show">Añadir cabeceras personalizadas</string>
     <string name="feature_onboarding_ui_headers_title">Cabeceras personalizadas (opcional)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Solo hacen falta si tu servidor está detrás de un proxy que pide iniciar sesión, como Cloudflare Access. Se envían solo a tu servidor.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Se envían con cada solicitud a tu servidor y a ningún otro sitio. Úsalas si algo delante de él las necesita, como Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Nombre</string>
     <string name="feature_onboarding_ui_header_value">Valor</string>
     <string name="feature_onboarding_ui_header_add">Añadir cabecera</string>

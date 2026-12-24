@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Ten serwer pozwala tylko na logowanie jednokrotne (SSO), więc pierwszego konta nie można utworzyć tutaj. Dokończ konfigurację w przeglądarce, a potem połącz się ponownie.</string>
     <string name="feature_onboarding_ui_headers_show">Dodaj własne nagłówki</string>
     <string name="feature_onboarding_ui_headers_title">Własne nagłówki (opcjonalnie)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Potrzebne tylko wtedy, gdy serwer stoi za proxy, które wymaga logowania, np. Cloudflare Access. Są wysyłane tylko do Twojego serwera.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Wysyłane z każdym żądaniem do Twojego serwera i nigdzie indziej. Użyj ich, jeśli wymaga ich coś przed serwerem, np. Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Nazwa</string>
     <string name="feature_onboarding_ui_header_value">Wartość</string>
     <string name="feature_onboarding_ui_header_add">Dodaj nagłówek</string>

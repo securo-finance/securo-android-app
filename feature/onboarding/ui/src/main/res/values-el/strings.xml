@@ -63,7 +63,7 @@
     <string name="feature_onboarding_ui_error_sso_only_body">Αυτός ο διακομιστής επιτρέπει μόνο ενιαία σύνδεση (SSO), οπότε ο πρώτος λογαριασμός δεν μπορεί να δημιουργηθεί εδώ. Ολοκληρώστε τη ρύθμιση σε πρόγραμμα περιήγησης και συνδεθείτε ξανά.</string>
     <string name="feature_onboarding_ui_headers_show">Προσθήκη προσαρμοσμένων κεφαλίδων</string>
     <string name="feature_onboarding_ui_headers_title">Προσαρμοσμένες κεφαλίδες (προαιρετικό)</string>
-    <string name="feature_onboarding_ui_headers_subtitle">Χρειάζονται μόνο αν ο διακομιστής σας βρίσκεται πίσω από διακομιστή μεσολάβησης που ζητά σύνδεση, όπως το Cloudflare Access. Στέλνονται μόνο στον διακομιστή σας.</string>
+    <string name="feature_onboarding_ui_headers_subtitle">Στέλνονται με κάθε αίτημα στον διακομιστή σας και πουθενά αλλού. Χρησιμοποιήστε τις αν τις χρειάζεται κάτι μπροστά από αυτόν, όπως το Cloudflare Access.</string>
     <string name="feature_onboarding_ui_header_name">Όνομα</string>
     <string name="feature_onboarding_ui_header_value">Τιμή</string>
     <string name="feature_onboarding_ui_header_add">Προσθήκη κεφαλίδας</string>
