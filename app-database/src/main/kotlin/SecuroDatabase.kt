@@ -74,7 +74,7 @@ import com.usesecuro.feature.transactions.data.local.TransactionMonthEntity
         SplitGroupEntity::class,
         RuleEntity::class,
     ],
-    version = 7,
+    version = 8,
     // Raised once per production release, never for a change during development: debug builds
     // are reinstalled after a schema change. There are no migrations; an update with a higher
     // version rebuilds the cache and the next sync downloads everything again (see DatabaseModule).
