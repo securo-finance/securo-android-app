@@ -22,6 +22,9 @@ enum class ConnectionError {
 
     /** A reverse proxy in front of the server asks for a client certificate (mutual TLS). */
     CLIENT_CERTIFICATE_REQUIRED,
+
+    /** A proxy answered with its own page: it wants a sign-in the app can't do, or other headers. */
+    PROXY_BLOCKED,
     SERVER_ERROR,
 }
 

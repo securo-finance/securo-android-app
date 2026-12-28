@@ -2,6 +2,8 @@ package com.usesecuro.feature.onboarding.ui
 
 import app.cash.turbine.test
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.core.model.CustomHeader
+import com.usesecuro.core.model.CustomHeaderError
 import com.usesecuro.core.testing.util.MainDispatcherRule
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
@@ -75,6 +77,65 @@ class OnboardingViewModelTest {
 
         assertEquals(OnboardingUiState.Completed, state)
         assertEquals("https://securo.lan/", repository.serverConfig.first()!!.baseUrl)
+    }
+
+    private fun addHeader(name: String, value: String) {
+        viewModel.onAction(OnboardingAction.HeaderAdded)
+        val added = (state as OnboardingUiState.EnterServer).headers.last()
+        viewModel.onAction(OnboardingAction.HeaderChanged(added.copy(name = name, value = value)))
+    }
+
+    @Test
+    fun headersAreCheckedWithTheServerAndSavedTrimmed() = runTest {
+        addHeader(" X-Key ", "s3cret\n")
+        viewModel.onAction(OnboardingAction.HeaderAdded) // Left empty: ignored.
+        connectTo("securo.lan")
+
+        val sent = listOf(CustomHeader("X-Key", "s3cret"))
+        assertEquals(OnboardingUiState.Completed, state)
+        assertEquals(listOf(sent), repository.checkedHeaders)
+        assertEquals(sent, repository.serverConfig.first()!!.customHeaders)
+    }
+
+    @Test
+    fun aHeaderTheAppSetsStopsTheConnectionUntilItChanges() {
+        addHeader("X-Key", "a")
+        addHeader("Authorization", "b")
+        connectTo("securo.lan")
+
+        val step = state as OnboardingUiState.EnterServer
+        val refused = step.headers.last()
+        assertEquals(mapOf(refused.id to CustomHeaderError.RESERVED_NAME), step.headerErrors)
+        assertTrue(repository.checkedHeaders.isEmpty())
+
+        viewModel.onAction(OnboardingAction.HeaderRemoved(refused.id))
+        assertEquals(listOf("X-Key"), (state as OnboardingUiState.EnterServer).headers.map { it.name })
+        assertTrue((state as OnboardingUiState.EnterServer).headerErrors.isEmpty())
+    }
+
+    @Test
+    fun aBlockingProxyKeepsTheHeadersForEditing() {
+        repository.nextServerCheckResult = ServerCheckResult.Failure(ConnectionError.PROXY_BLOCKED)
+        addHeader("X-Key", "old")
+        connectTo("securo.lan")
+
+        val step = state as OnboardingUiState.EnterServer
+        assertEquals(OnboardingFailure.Connection(ConnectionError.PROXY_BLOCKED), step.failure)
+        assertEquals("old", step.headers.single().value)
+        assertFalse("old" in step.toString())
+    }
+
+    @Test
+    fun creatingTheFirstAccountKeepsTheHeaders() = runTest {
+        repository.nextServerCheckResult = ServerCheckResult.Compatible(FakeOnboardingRepository.FreshServer)
+        addHeader("X-Key", "s3cret")
+        connectTo("securo.lan")
+        val form = AdminForm("Alex", "alex@example.com", "correct horse", "correct horse", "USD")
+        viewModel.onAction(OnboardingAction.AdminFormChanged(form))
+        viewModel.onAction(OnboardingAction.CreateAdmin)
+
+        assertEquals(OnboardingUiState.Completed, state)
+        assertEquals(listOf(CustomHeader("X-Key", "s3cret")), repository.serverConfig.first()!!.customHeaders)
     }
 
     @Test

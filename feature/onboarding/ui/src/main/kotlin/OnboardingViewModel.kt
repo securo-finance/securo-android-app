@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usesecuro.core.common.account.AccountRules
 import com.usesecuro.core.common.unit.BYTES_PER_KB
+import com.usesecuro.core.model.CustomHeader
+import com.usesecuro.core.model.headerErrors
 import com.usesecuro.core.files.DocumentFiles
 import com.usesecuro.core.files.FileResult
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
@@ -72,6 +74,13 @@ internal class OnboardingViewModel @Inject constructor(
             }
             OnboardingAction.CreateAdmin -> createAdmin()
             OnboardingAction.Retry -> updateStep<EnterServer> { it.copy(failure = null) }
+            OnboardingAction.HeaderAdded -> editHeaders { headers ->
+                headers + HeaderField(id = (headers.maxOfOrNull(HeaderField::id) ?: 0) + 1)
+            }
+            is OnboardingAction.HeaderChanged -> editHeaders { headers ->
+                headers.map { if (it.id == action.header.id) action.header else it }
+            }
+            is OnboardingAction.HeaderRemoved -> editHeaders { headers -> headers.filterNot { it.id == action.id } }
             is OnboardingAction.SystemCertificateChosen -> useSystemCertificate(action.alias)
             is OnboardingAction.CertificateFilePicked -> readCertificateFile(action.uri)
             is OnboardingAction.CertificatePasswordEntered -> importCertificate(action.password)
@@ -87,9 +96,16 @@ internal class OnboardingViewModel @Inject constructor(
         }
     }
 
+    /** A header's error goes away once any of them changes: a duplicate is fixed in either row. */
+    private fun editHeaders(edit: (List<HeaderField>) -> List<HeaderField>) = updateStep<EnterServer> {
+        if (it.isConnecting) it else it.copy(headers = edit(it.headers), headerErrors = emptyMap())
+    }
+
     private fun connect() {
-        val step = _uiState.value as? EnterServer ?: return
-        if (step.isConnecting) return
+        val current = _uiState.value as? EnterServer ?: return
+        if (current.isConnecting) return
+        val step = current.copy(headers = current.headers.filterNot(HeaderField::isBlank).map(HeaderField::trimmed))
+        val headers = step.headers.map(HeaderField::toHeader)
         val url = when (val parsed = ServerUrl.parse(step.input)) {
             is ServerUrlParseResult.Invalid -> {
                 _uiState.value = step.copy(error = parsed.error)
@@ -98,14 +114,20 @@ internal class OnboardingViewModel @Inject constructor(
             is ServerUrlParseResult.Valid -> parsed.url
         }
 
+        val headerErrors = headers.headerErrors().mapKeys { (index, _) -> step.headers[index].id }
+        if (headerErrors.isNotEmpty()) {
+            _uiState.value = step.copy(headerErrors = headerErrors)
+            return
+        }
+
         _uiState.value = step.copy(isConnecting = true)
         viewModelScope.launch {
-            _uiState.value = when (val result = onboardingRepository.checkServer(url)) {
+            _uiState.value = when (val result = onboardingRepository.checkServer(url, headers)) {
                 is ServerCheckResult.Compatible ->
                     if (result.details.hasUsers) {
-                        complete(url)
+                        complete(url, headers)
                     } else {
-                        FirstRunSetup(url = url, form = AdminForm(currency = AccountRules.defaultCurrency()))
+                        FirstRunSetup(url = url, form = AdminForm(currency = AccountRules.defaultCurrency()), headers = step.headers)
                     }
                 ServerCheckResult.NotSecuro -> step.copy(failure = OnboardingFailure.NotSecuro)
                 is ServerCheckResult.Failure -> step.copy(failure = OnboardingFailure.Connection(result.error))
@@ -123,6 +145,7 @@ internal class OnboardingViewModel @Inject constructor(
         }
 
         _uiState.value = step.copy(isSubmitting = true, serverMessage = null)
+        val headers = step.headers.map(HeaderField::toHeader)
         viewModelScope.launch {
             val request = AdminAccountRequest(
                 email = step.form.email.trim(),
@@ -131,13 +154,13 @@ internal class OnboardingViewModel @Inject constructor(
                 currency = step.form.currency.trim().uppercase(Locale.ROOT),
                 language = AccountRules.securoLanguage(),
             )
-            _uiState.value = when (val result = onboardingRepository.createAdmin(step.url, request)) {
+            _uiState.value = when (val result = onboardingRepository.createAdmin(step.url, request, headers)) {
                 // AlreadyCompleted: another client created the first account meanwhile; the
                 // server is set up either way, so continue to sign-in.
-                CreateAdminResult.Success, CreateAdminResult.AlreadyCompleted -> complete(step.url)
-                CreateAdminResult.LocalAuthDisabled -> EnterServer(step.url.value, failure = OnboardingFailure.LocalAuthDisabled)
+                CreateAdminResult.Success, CreateAdminResult.AlreadyCompleted -> complete(step.url, headers)
+                CreateAdminResult.LocalAuthDisabled -> step.backToServer(OnboardingFailure.LocalAuthDisabled)
                 is CreateAdminResult.Rejected -> step.copy(isSubmitting = false, serverMessage = result.message.orEmpty())
-                is CreateAdminResult.Failure -> EnterServer(step.url.value, failure = OnboardingFailure.Connection(result.error))
+                is CreateAdminResult.Failure -> step.backToServer(OnboardingFailure.Connection(result.error))
             }
         }
     }
@@ -161,8 +184,11 @@ internal class OnboardingViewModel @Inject constructor(
         }
     }
 
-    private suspend fun complete(url: ServerUrl): OnboardingUiState {
-        onboardingRepository.completeOnboarding(url)
+    private fun FirstRunSetup.backToServer(failure: OnboardingFailure) =
+        EnterServer(url.value, failure = failure, headers = headers)
+
+    private suspend fun complete(url: ServerUrl, headers: List<CustomHeader>): OnboardingUiState {
+        onboardingRepository.completeOnboarding(url, headers)
         return Completed
     }
 
@@ -174,6 +200,8 @@ internal class OnboardingViewModel @Inject constructor(
         pendingCertificateFile?.fill(0)
     }
 }
+
+private fun HeaderField.toHeader() = CustomHeader(name, value)
 
 private fun ClientCertificateResult.toMessage(): ClientCertificateMessage = when (this) {
     is ClientCertificateResult.Success -> ClientCertificateMessage.IMPORTED

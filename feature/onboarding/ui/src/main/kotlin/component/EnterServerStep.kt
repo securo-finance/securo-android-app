@@ -96,6 +96,8 @@ internal fun EnterServerStep(
             Text(stringResource(R.string.feature_onboarding_ui_connect))
         }
 
+        CustomHeaders(state, onAction)
+
         AnimatedVisibility(!showCertImportOptions) {
             TextButton(onClick = { showCertImportOptions = true }) {
                 Text(stringResource(R.string.feature_onboarding_ui_import_cert_text_btn))
@@ -105,6 +107,23 @@ internal fun EnterServerStep(
         AnimatedVisibility(showCertImportOptions) {
             ClientCertificateSection(state = clientCertificate, onAction = onAction)
         }
+    }
+}
+
+/** The headers, or the button that adds the first one. */
+@Composable
+private fun CustomHeaders(state: OnboardingUiState.EnterServer, onAction: (OnboardingAction) -> Unit) {
+    if (state.headers.isEmpty()) {
+        TextButton(enabled = !state.isConnecting, onClick = { onAction(OnboardingAction.HeaderAdded) }) {
+            Text(stringResource(R.string.feature_onboarding_ui_headers_show))
+        }
+    } else {
+        CustomHeadersSection(
+            headers = state.headers,
+            errors = state.headerErrors,
+            enabled = !state.isConnecting,
+            onAction = onAction,
+        )
     }
 }
 

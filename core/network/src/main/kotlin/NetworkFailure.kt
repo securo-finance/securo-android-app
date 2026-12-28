@@ -27,6 +27,9 @@ enum class NetworkFailure {
 
     /** The answer was larger than the app accepts ([ResponseTooLargeException]): not a connection problem. */
     TOO_LARGE,
+
+    /** A proxy in front of the server answered instead of it ([ProxyBlockedException]). */
+    PROXY_BLOCKED,
 }
 
 fun IOException.toNetworkFailure(): NetworkFailure {
@@ -35,6 +38,7 @@ fun IOException.toNetworkFailure(): NetworkFailure {
     val chain = failureChain().toList()
     return when {
         chain.any { it is ResponseTooLargeException } -> NetworkFailure.TOO_LARGE
+        chain.any { it is ProxyBlockedException } -> NetworkFailure.PROXY_BLOCKED
         this is UnknownHostException -> NetworkFailure.UNKNOWN_HOST
         chain.any { it is SSLPeerUnverifiedException } -> NetworkFailure.HOSTNAME_MISMATCH
         chain.any { it is CertificateException } -> NetworkFailure.UNTRUSTED_CERTIFICATE

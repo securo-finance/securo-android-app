@@ -2,6 +2,7 @@ package com.usesecuro.feature.onboarding.repository
 
 import com.usesecuro.core.datastore.ServerConfigDataSource
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.core.model.CustomHeader
 import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.core.security.clientcert.ClientCertificateImportResult
 import com.usesecuro.core.security.clientcert.ClientCertificateManager
@@ -26,13 +27,17 @@ internal class DefaultOnboardingRepository @Inject constructor(
 
     override val clientCertificate: Flow<ClientCertificate?> = clientCertificateManager.certificate
 
-    override suspend fun checkServer(url: ServerUrl): ServerCheckResult = remoteDataSource.checkServer(url)
+    override suspend fun checkServer(url: ServerUrl, headers: List<CustomHeader>): ServerCheckResult =
+        remoteDataSource.checkServer(url, headers)
 
-    override suspend fun createAdmin(url: ServerUrl, request: AdminAccountRequest): CreateAdminResult =
-        remoteDataSource.createAdmin(url, request)
+    override suspend fun createAdmin(
+        url: ServerUrl,
+        request: AdminAccountRequest,
+        headers: List<CustomHeader>,
+    ): CreateAdminResult = remoteDataSource.createAdmin(url, request, headers)
 
-    override suspend fun completeOnboarding(url: ServerUrl) {
-        serverConfigDataSource.setServerConfig(ServerConfig(baseUrl = url.value))
+    override suspend fun completeOnboarding(url: ServerUrl, headers: List<CustomHeader>) {
+        serverConfigDataSource.setServerConfig(ServerConfig(baseUrl = url.value, customHeaders = headers))
     }
 
     override suspend fun useSystemClientCertificate(alias: String): ClientCertificateResult =

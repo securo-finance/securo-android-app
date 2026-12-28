@@ -1,5 +1,6 @@
 package com.usesecuro.feature.onboarding.data.remote
 
+import com.usesecuro.core.model.CustomHeader
 import com.usesecuro.core.network.SecuroHttpClientFactory
 import com.usesecuro.core.network.SecuroTls
 import com.usesecuro.core.network.auth.SessionTokenProvider
@@ -77,7 +78,7 @@ class OnboardingRemoteDataSourceTest {
         serveCertificate()
         enqueueSecuro(hasUsers = false)
 
-        val result = dataSource().checkServer(url)
+        val result = dataSource().checkServer(url, emptyList())
 
         assertEquals(
             ServerCheckResult.Compatible(
@@ -92,7 +93,7 @@ class OnboardingRemoteDataSourceTest {
     fun untrustedCertificateIsRefusedBeforeAnyRequest() = runTest {
         serveCertificate(issuer = HeldCertificate.Builder().certificateAuthority(0).build())
 
-        assertEquals(ServerCheckResult.Failure(ConnectionError.UNTRUSTED_CERTIFICATE), dataSource().checkServer(url))
+        assertEquals(ServerCheckResult.Failure(ConnectionError.UNTRUSTED_CERTIFICATE), dataSource().checkServer(url, emptyList()))
         assertEquals(0, server.requestCount)
     }
 
@@ -100,7 +101,7 @@ class OnboardingRemoteDataSourceTest {
     fun certificateForAnotherNameIsRefusedBeforeAnyRequest() = runTest {
         serveCertificate(hostname = "other.example")
 
-        assertEquals(ServerCheckResult.Failure(ConnectionError.HOSTNAME_MISMATCH), dataSource().checkServer(url))
+        assertEquals(ServerCheckResult.Failure(ConnectionError.HOSTNAME_MISMATCH), dataSource().checkServer(url, emptyList()))
         assertEquals(0, server.requestCount)
     }
 
@@ -123,7 +124,7 @@ class OnboardingRemoteDataSourceTest {
         enqueueSecuro(hasUsers = true)
         val keyManager = HandshakeCertificates.Builder().heldCertificate(clientCertificate).build().keyManager
 
-        assertEquals(ServerCheckResult.Compatible(ExistingServer), dataSource(keyManager).checkServer(url))
+        assertEquals(ServerCheckResult.Compatible(ExistingServer), dataSource(keyManager).checkServer(url, emptyList()))
         assertEquals("CN=alex-phone", server.takeRequest().handshake?.peerPrincipal?.name)
     }
 
@@ -136,7 +137,7 @@ class OnboardingRemoteDataSourceTest {
         serveCertificate()
         server.requireClientAuth()
 
-        val error = (dataSource().checkServer(url) as ServerCheckResult.Failure).error
+        val error = (dataSource().checkServer(url, emptyList()) as ServerCheckResult.Failure).error
         assertTrue(error in setOf(ConnectionError.TLS_HANDSHAKE, ConnectionError.UNREACHABLE))
         assertEquals(0, server.requestCount)
     }
@@ -150,7 +151,7 @@ class OnboardingRemoteDataSourceTest {
 
         assertEquals(
             ServerCheckResult.Failure(ConnectionError.CLIENT_CERTIFICATE_REQUIRED),
-            dataSource().checkServer(url),
+            dataSource().checkServer(url, emptyList()),
         )
     }
 
@@ -159,15 +160,57 @@ class OnboardingRemoteDataSourceTest {
         serveCertificate()
         server.enqueue(MockResponse(code = 404, body = "Not Found"))
 
-        assertEquals(ServerCheckResult.NotSecuro, dataSource().checkServer(url))
+        assertEquals(ServerCheckResult.NotSecuro, dataSource().checkServer(url, emptyList()))
     }
+
+    @Test
+    fun theCheckSendsHeadersThatAreNotSavedYet() = runTest {
+        serveCertificate()
+        enqueueSecuro(hasUsers = true)
+
+        val result = dataSource().checkServer(url, listOf(CustomHeader("X-Key", "s3cret")))
+
+        assertEquals(ServerCheckResult.Compatible(ExistingServer), result)
+        repeat(3) { assertEquals("s3cret", server.takeRequest().headers["X-Key"]) }
+    }
+
+    @Test
+    fun aProxyRefusingAccessIsReported() = runTest {
+        serveCertificate()
+        server.enqueue(page(code = 403))
+
+        assertEquals(ServerCheckResult.Failure(ConnectionError.PROXY_BLOCKED), dataSource().checkServer(url, emptyList()))
+    }
+
+    @Test
+    fun aRedirectToALoginPageElsewhereIsReported() = runTest {
+        serveCertificate()
+        MockWebServer().use { login ->
+            login.start()
+            login.enqueue(page())
+            server.enqueue(MockResponse.Builder().code(302).addHeader("Location", login.url("/login").toString()).build())
+
+            assertEquals(ServerCheckResult.Failure(ConnectionError.PROXY_BLOCKED), dataSource().checkServer(url, emptyList()))
+        }
+    }
+
+    @Test
+    fun anotherWebsiteIsNotSecuro() = runTest {
+        serveCertificate()
+        server.enqueue(page())
+
+        assertEquals(ServerCheckResult.NotSecuro, dataSource().checkServer(url, emptyList()))
+    }
+
+    private fun page(code: Int = 200) =
+        MockResponse.Builder().code(code).addHeader("Content-Type", "text/html").body("<html>Welcome</html>").build()
 
     @Test
     fun ssoOnlyServerIsReportedWhenCreatingAdmin() = runTest {
         serveCertificate()
         server.enqueue(MockResponse(code = 403, body = """{"detail":"LOCAL_AUTH_DISABLED"}"""))
 
-        assertEquals(CreateAdminResult.LocalAuthDisabled, dataSource().createAdmin(url, adminRequest))
+        assertEquals(CreateAdminResult.LocalAuthDisabled, dataSource().createAdmin(url, adminRequest, emptyList()))
     }
 
     @Test
@@ -175,7 +218,7 @@ class OnboardingRemoteDataSourceTest {
         serveCertificate()
         server.enqueue(MockResponse(code = 403, body = """{"detail":"Setup already completed"}"""))
 
-        assertEquals(CreateAdminResult.AlreadyCompleted, dataSource().createAdmin(url, adminRequest))
+        assertEquals(CreateAdminResult.AlreadyCompleted, dataSource().createAdmin(url, adminRequest, emptyList()))
     }
 
     private object NoSession : SessionTokenProvider {

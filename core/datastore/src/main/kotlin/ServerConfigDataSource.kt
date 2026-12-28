@@ -1,6 +1,7 @@
 package com.usesecuro.core.datastore
 
 import androidx.datastore.core.DataStore
+import com.usesecuro.core.model.CustomHeader
 import com.usesecuro.core.model.ServerConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -15,7 +16,15 @@ internal data class ServerConfigPreferences(
     @Serializable
     data class StoredServer(
         val baseUrl: String,
+        /** Absent from files written before custom headers existed. */
+        val customHeaders: List<StoredHeader> = emptyList(),
     )
+
+    /** The value is a secret: [toString] never prints it. */
+    @Serializable
+    data class StoredHeader(val name: String, val value: String) {
+        override fun toString(): String = "StoredHeader(name=$name, value=██)"
+    }
 }
 
 /** The configured Securo server. */
@@ -35,14 +44,20 @@ internal class EncryptedServerConfigDataSource @Inject constructor(
 ) : ServerConfigDataSource {
     override val serverConfig: Flow<ServerConfig?> = dataStore.data.map { preferences ->
         preferences.server?.let {
-            ServerConfig(baseUrl = it.baseUrl)
+            ServerConfig(
+                baseUrl = it.baseUrl,
+                customHeaders = it.customHeaders.map { header -> CustomHeader(header.name, header.value) },
+            )
         }
     }
 
     override suspend fun setServerConfig(config: ServerConfig) {
         dataStore.updateData {
             ServerConfigPreferences(
-                server = ServerConfigPreferences.StoredServer(baseUrl = config.baseUrl),
+                server = ServerConfigPreferences.StoredServer(
+                    baseUrl = config.baseUrl,
+                    customHeaders = config.customHeaders.map { ServerConfigPreferences.StoredHeader(it.name, it.value) },
+                ),
             )
         }
     }

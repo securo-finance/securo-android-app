@@ -40,8 +40,8 @@ object ServerReachability {
 
 /**
  * Notes whether each request reached the server. Any HTTP answer counts, errors included; only a
- * request that couldn't connect, find the host or hear back in time marks it unreachable (a
- * certificate problem has its own message, and a cancelled request says nothing).
+ * request that couldn't connect, find the host or hear back in time, or that a proxy answered
+ * instead, marks it unreachable (a certificate problem has its own message, and a cancelled request says nothing).
  */
 internal class ServerReachabilityDetector : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -49,7 +49,9 @@ internal class ServerReachabilityDetector : Interceptor {
             chain.proceed(chain.request())
         } catch (exception: IOException) {
             val noAnswer = when (exception.toNetworkFailure()) {
-                NetworkFailure.UNKNOWN_HOST, NetworkFailure.UNREACHABLE, NetworkFailure.TIMEOUT -> true
+                NetworkFailure.UNKNOWN_HOST, NetworkFailure.UNREACHABLE, NetworkFailure.TIMEOUT,
+                NetworkFailure.PROXY_BLOCKED,
+                -> true
                 else -> false
             }
             if (noAnswer && !chain.call().isCanceled()) ServerReachability.reportUnreachable()

@@ -125,7 +125,7 @@ class AgentsRemoteDataSource @Inject constructor(
         val config = serverConfigDataSource.serverConfig.first()
         val baseUrl = config?.baseUrl?.toHttpUrlOrNull() ?: return@withContext Transcription.Failed(AgentsError.OFFLINE)
         val url = baseUrl.resolve("api/agents/transcriptions") ?: return@withContext Transcription.Failed(AgentsError.SERVER_ERROR)
-        val client = clientFactory.okHttpClient(authenticated = true, serverHost = baseUrl.host)
+        val client = clientFactory.okHttpClient(config, authenticated = true)
             .newBuilder()
             .readTimeout(TRANSCRIBE_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .build()
@@ -189,7 +189,7 @@ class AgentsRemoteDataSource @Inject constructor(
             return@flow
         }
         // An answer can pause for a while between events (a slow tool), so reads wait longer.
-        val client = clientFactory.okHttpClient(authenticated = true, serverHost = baseUrl.host)
+        val client = clientFactory.okHttpClient(config, authenticated = true)
             .newBuilder()
             .readTimeout(STREAM_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .build()
@@ -239,7 +239,7 @@ class AgentsRemoteDataSource @Inject constructor(
         }
         val config = serverConfigDataSource.serverConfig.first()
         val baseUrl = config?.baseUrl?.toHttpUrlOrNull() ?: return@withContext ProposalOutcome.Failed(AgentsError.OFFLINE)
-        val client = clientFactory.okHttpClient(authenticated = true, serverHost = baseUrl.host)
+        val client = clientFactory.okHttpClient(config, authenticated = true)
         var lastBody = ""
         for (call in calls) {
             val url = baseUrl.resolve(call.path) ?: return@withContext ProposalOutcome.Failed(AgentsError.SERVER_ERROR)

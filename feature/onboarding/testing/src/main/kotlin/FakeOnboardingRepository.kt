@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.testing
 
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.core.model.CustomHeader
 import com.usesecuro.core.model.ServerConfig
 import com.usesecuro.feature.onboarding.repositoryapi.AdminAccountRequest
 import com.usesecuro.feature.onboarding.repositoryapi.ClientCertificateResult
@@ -30,24 +31,32 @@ class FakeOnboardingRepository : OnboardingRepository {
     var serverCheckGate: CompletableDeferred<Unit>? = null
     var nextImportResult: ClientCertificateResult = ClientCertificateResult.Success(ImportedCertificate)
 
+    /** Headers received by [checkServer], oldest call first. */
+    val checkedHeaders = mutableListOf<List<CustomHeader>>()
+
     /** Requests received by [createAdmin], oldest first. */
     val createdAdmins = mutableListOf<AdminAccountRequest>()
 
     /** Passwords received by [importClientCertificate], as they were when the call returned. */
     val importPasswords = mutableListOf<String>()
 
-    override suspend fun checkServer(url: ServerUrl): ServerCheckResult {
+    override suspend fun checkServer(url: ServerUrl, headers: List<CustomHeader>): ServerCheckResult {
+        checkedHeaders += headers
         serverCheckGate?.await()
         return nextServerCheckResult
     }
 
-    override suspend fun createAdmin(url: ServerUrl, request: AdminAccountRequest): CreateAdminResult {
+    override suspend fun createAdmin(
+        url: ServerUrl,
+        request: AdminAccountRequest,
+        headers: List<CustomHeader>,
+    ): CreateAdminResult {
         createdAdmins += request
         return nextCreateAdminResult
     }
 
-    override suspend fun completeOnboarding(url: ServerUrl) {
-        serverConfigFlow.value = ServerConfig(url.value)
+    override suspend fun completeOnboarding(url: ServerUrl, headers: List<CustomHeader>) {
+        serverConfigFlow.value = ServerConfig(url.value, headers)
     }
 
     override suspend fun useSystemClientCertificate(alias: String): ClientCertificateResult {

@@ -88,6 +88,7 @@ side rail on tablets. Preferences open from the profile avatar.
 ### Privacy & security
 
 - Talks only to **your** Securo server over **HTTPS** (TLS trust mirrors [Immich](https://immich.app): system + user CAs, optional client certificate, no pinning).
+- **Works behind an authenticating proxy** such as Cloudflare Access — add custom HTTP headers when connecting; they're stored encrypted and sent only to your server.
 - **Encrypted at rest** — SQLCipher database keyed by the Android Keystore; tokens and preferences in Keystore-wrapped, Tink-encrypted storage.
 - **No cloud backup** of app data; `FLAG_SECURE` screen protection; tapjacking guard.
 - **Privacy mode** — hide amounts, hide the server domain, disable ticker logos.

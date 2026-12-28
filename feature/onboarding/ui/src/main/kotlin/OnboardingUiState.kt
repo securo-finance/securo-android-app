@@ -1,6 +1,7 @@
 package com.usesecuro.feature.onboarding.ui
 
 import com.usesecuro.core.model.ClientCertificate
+import com.usesecuro.core.model.CustomHeaderError
 import com.usesecuro.feature.onboarding.repositoryapi.ConnectionError
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrl
 import com.usesecuro.feature.onboarding.repositoryapi.ServerUrlError
@@ -12,18 +13,23 @@ internal sealed interface OnboardingUiState {
      * @property isConnecting the server is being checked; the form stays on screen, disabled,
      * under the loading dialog.
      * @property failure why the server can't be used, shown as a dialog over the form.
+     * @property headers the optional custom headers being typed; none hides their section.
+     * @property headerErrors what is wrong with each header, by its [HeaderField.id].
      */
     data class EnterServer(
         val input: String = "",
         val error: ServerUrlError? = null,
         val isConnecting: Boolean = false,
         val failure: OnboardingFailure? = null,
+        val headers: List<HeaderField> = emptyList(),
+        val headerErrors: Map<Int, CustomHeaderError> = emptyMap(),
     ) : OnboardingUiState
 
     /** The server has no accounts yet: create the first (admin) one. */
     data class FirstRunSetup(
         val url: ServerUrl,
         val form: AdminForm,
+        val headers: List<HeaderField> = emptyList(),
         val errors: Set<AdminFormError> = emptySet(),
         val isSubmitting: Boolean = false,
         /** Message returned by the server when it rejected the form. */
@@ -31,6 +37,20 @@ internal sealed interface OnboardingUiState {
     ) : OnboardingUiState
 
     data object Completed : OnboardingUiState
+}
+
+/** One custom header as typed. The value is a secret: [toString] never prints it. */
+internal data class HeaderField(
+    val id: Int,
+    val name: String = "",
+    val value: String = "",
+) {
+    val isBlank: Boolean get() = name.isBlank() && value.isBlank()
+
+    /** Without the spaces a paste brings along. */
+    fun trimmed(): HeaderField = copy(name = name.trim(), value = value.trim())
+
+    override fun toString(): String = "HeaderField(id=$id, name=$name, value=██)"
 }
 
 /** The optional client certificate, shown on the server step as in the Immich app. */
@@ -79,6 +99,10 @@ internal sealed interface OnboardingAction {
     data class AdminFormChanged(val form: AdminForm) : OnboardingAction
     data object CreateAdmin : OnboardingAction
     data object Retry : OnboardingAction
+
+    data object HeaderAdded : OnboardingAction
+    data class HeaderChanged(val header: HeaderField) : OnboardingAction
+    data class HeaderRemoved(val id: Int) : OnboardingAction
 
     // Client certificate
     data class SystemCertificateChosen(val alias: String) : OnboardingAction
