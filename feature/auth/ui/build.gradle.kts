@@ -15,5 +15,6 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.browser)
     implementation(projects.core.security)
 }

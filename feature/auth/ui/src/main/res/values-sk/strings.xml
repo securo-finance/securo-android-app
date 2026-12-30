@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Kód nefungoval. Skontrolujte overovaciu aplikáciu a skúste to znova.</string>
     <string name="feature_auth_ui_error_code_expired">Krok s kódom vypršal po 5 minútach. Prihláste sa znova.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Váš účet používa druhý faktor, ktorý táto aplikácia zatiaľ nepodporuje. Prihláste sa na webe.</string>
-    <string name="feature_auth_ui_error_sso_only">Tento server povoľuje len jednotné prihlásenie (SSO), ktoré aplikácia zatiaľ nepodporuje.</string>
+    <string name="feature_auth_ui_error_sso_only">Tento server povoľuje len jednotné prihlásenie (SSO) a zatiaľ nie je pripravený na aplikáciu. Požiadajte jeho správcu, aby aktualizoval Securo a povolil prihlásenie z aplikácie.</string>
+    <string name="feature_auth_ui_sso_continue">Pokračovať cez %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Tento server tento účet nepustil dnu. Požiadajte jeho správcu o prístup.</string>
+    <string name="feature_auth_ui_error_sso_failed">Prihlásenie sa nedokončilo. Začnite znova.</string>
+    <string name="feature_auth_ui_error_no_browser">Toto prihlásenie sa otvára v prehliadači a v tomto zariadení žiadny nie je. Nainštalujte ho a skúste to znova.</string>
     <string name="feature_auth_ui_error_rate_limited">Príliš veľa pokusov. Počkajte minútu a skúste to znova.</string>
     <string name="feature_auth_ui_error_no_server">Nie je nastavený žiadny server. Najprv sa pripojte k serveru.</string>
     <string name="feature_auth_ui_error_unreachable">Server je nedostupný. Skontrolujte pripojenie a či server beží.</string>

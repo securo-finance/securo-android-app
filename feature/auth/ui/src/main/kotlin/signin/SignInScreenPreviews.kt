@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.SignOutReason
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 
 private const val PREVIEW_HOST = "securo.example.com"
@@ -146,6 +147,50 @@ private fun SignInForgotPasswordSentPreview() {
                 step = SignInStep.ForgotPassword(email = "alex@example.com", sentTo = "alex@example.com"),
                 serverHost = PREVIEW_HOST,
                 canRecoverPassword = true,
+            ),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInProviderAndPasswordPreview() {
+    SecuroTheme {
+        SignInScreen(
+            uiState = SignInUiState(
+                serverHost = PREVIEW_HOST,
+                canRegister = true,
+                canRecoverPassword = true,
+                options = SignInOptions(singleSignOnProvider = "Authentik"),
+            ),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInProviderOnlyPreview() {
+    SecuroTheme {
+        SignInScreen(
+            uiState = SignInUiState(
+                serverHost = PREVIEW_HOST,
+                options = SignInOptions(password = false, singleSignOnProvider = "Authentik"),
+            ),
+            onAction = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun SignInProviderNotAvailablePreview() {
+    SecuroTheme {
+        SignInScreen(
+            uiState = SignInUiState(
+                serverHost = PREVIEW_HOST,
+                options = SignInOptions(password = false),
             ),
             onAction = {},
         )

@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Ten kod nie zadziałał. Sprawdź aplikację uwierzytelniającą i spróbuj ponownie.</string>
     <string name="feature_auth_ui_error_code_expired">Czas na wpisanie kodu minął po 5 minutach. Zaloguj się ponownie.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Twoje konto używa drugiego składnika, którego aplikacja jeszcze nie obsługuje. Zaloguj się w wersji webowej.</string>
-    <string name="feature_auth_ui_error_sso_only">Ten serwer pozwala tylko na logowanie jednokrotne (SSO), którego aplikacja jeszcze nie obsługuje.</string>
+    <string name="feature_auth_ui_error_sso_only">Ten serwer pozwala tylko na logowanie jednokrotne (SSO) i nie jest jeszcze gotowy na aplikację. Poproś administratora o zaktualizowanie Securo i zezwolenie na logowanie z aplikacji.</string>
+    <string name="feature_auth_ui_sso_continue">Kontynuuj przez %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Ten serwer nie wpuścił tego konta. Poproś administratora o dostęp.</string>
+    <string name="feature_auth_ui_error_sso_failed">Logowanie nie zostało ukończone. Zacznij od nowa.</string>
+    <string name="feature_auth_ui_error_no_browser">To logowanie otwiera się w przeglądarce, a na tym urządzeniu żadnej nie ma. Zainstaluj ją i spróbuj ponownie.</string>
     <string name="feature_auth_ui_error_rate_limited">Za dużo prób. Odczekaj minutę i spróbuj ponownie.</string>
     <string name="feature_auth_ui_error_no_server">Nie skonfigurowano serwera. Najpierw połącz się z serwerem.</string>
     <string name="feature_auth_ui_error_unreachable">Brak połączenia z serwerem. Sprawdź połączenie i czy serwer działa.</string>

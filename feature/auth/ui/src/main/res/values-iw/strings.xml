@@ -65,7 +65,11 @@
     <string name="feature_auth_ui_error_code">הקוד לא תקין. בדקו את אפליקציית האימות ונסו שוב.</string>
     <string name="feature_auth_ui_error_code_expired">שלב הקוד הסתיים אחרי 5 דקות. היכנסו שוב.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">החשבון שלכם משתמש בגורם אימות נוסף שהאפליקציה עדיין לא תומכת בו. היכנסו דרך האתר.</string>
-    <string name="feature_auth_ui_error_sso_only">השרת הזה מאפשר רק כניסה יחידה (SSO), שהאפליקציה עדיין לא תומכת בה.</string>
+    <string name="feature_auth_ui_error_sso_only">השרת הזה מאפשר רק כניסה יחידה (SSO) ועדיין לא מוכן לאפליקציה. בקשו ממנהל השרת לעדכן את Securo ולאפשר כניסה מהאפליקציה.</string>
+    <string name="feature_auth_ui_sso_continue">המשך עם %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">השרת הזה לא אישר את החשבון הזה. בקשו גישה ממנהל השרת.</string>
+    <string name="feature_auth_ui_error_sso_failed">הכניסה לא הושלמה. התחילו מחדש.</string>
+    <string name="feature_auth_ui_error_no_browser">הכניסה הזו נפתחת בדפדפן, ובמכשיר הזה אין דפדפן. התקינו אחד ונסו שוב.</string>
     <string name="feature_auth_ui_error_rate_limited">יותר מדי ניסיונות. המתינו דקה ונסו שוב.</string>
     <string name="feature_auth_ui_error_no_server">לא הוגדר שרת. התחברו קודם לשרת שלכם.</string>
     <string name="feature_auth_ui_error_unreachable">אין חיבור לשרת. בדקו את החיבור ושהשרת פועל.</string>

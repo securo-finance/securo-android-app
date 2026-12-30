@@ -27,6 +27,22 @@ interface AuthRepository {
 
     suspend fun verifyTwoFactor(challenge: TwoFactorChallenge, code: String): SignInResult
 
+    /** The ways in the server offers, or `null` when it can't be asked. */
+    suspend fun signInOptions(): SignInOptions?
+
+    /**
+     * Starts a single sign-on and returns the address to open in the browser, or `null` without a
+     * server. The browser comes back to the app with what [finishSingleSignOn] takes.
+     */
+    suspend fun startSingleSignOn(): String?
+
+    /**
+     * Finishes the single sign-on this app started; on [SignInResult.Authenticated], call
+     * [completeSignIn]. `null` when there is nothing to tell: the person gave up, or the app
+     * didn't start it (any app or page can open the app's return address).
+     */
+    suspend fun finishSingleSignOn(result: SingleSignOnReturn): SignInResult?
+
     suspend fun registrationAvailability(): RegistrationAvailability
 
     suspend fun register(request: RegistrationRequest): RegistrationResult

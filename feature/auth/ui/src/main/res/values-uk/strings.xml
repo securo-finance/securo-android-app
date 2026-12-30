@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Код не підійшов. Перевірте застосунок-автентифікатор і спробуйте знову.</string>
     <string name="feature_auth_ui_error_code_expired">Час на введення коду минув (5 хвилин). Увійдіть знову.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Ваш обліковий запис використовує другий фактор, який застосунок поки не підтримує. Увійдіть у веб-версії.</string>
-    <string name="feature_auth_ui_error_sso_only">Цей сервер дозволяє лише єдиний вхід (SSO), який застосунок поки не підтримує.</string>
+    <string name="feature_auth_ui_error_sso_only">Цей сервер дозволяє лише єдиний вхід (SSO) і ще не готовий до роботи із застосунком. Попросіть адміністратора оновити Securo й дозволити вхід із застосунку.</string>
+    <string name="feature_auth_ui_sso_continue">Продовжити через %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Цей сервер не впустив цей обліковий запис. Попросіть доступ в адміністратора.</string>
+    <string name="feature_auth_ui_error_sso_failed">Вхід не завершено. Почніть знову.</string>
+    <string name="feature_auth_ui_error_no_browser">Цей вхід відкривається у браузері, а на пристрої його немає. Установіть браузер і спробуйте знову.</string>
     <string name="feature_auth_ui_error_rate_limited">Забагато спроб. Зачекайте хвилину й спробуйте знову.</string>
     <string name="feature_auth_ui_error_no_server">Сервер не налаштовано. Спочатку підключіться до сервера.</string>
     <string name="feature_auth_ui_error_unreachable">Не вдається зв’язатися з сервером. Перевірте з’єднання і чи працює сервер.</string>

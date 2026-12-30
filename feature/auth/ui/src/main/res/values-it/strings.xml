@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Il codice non ha funzionato. Controlla l\'app di autenticazione e riprova.</string>
     <string name="feature_auth_ui_error_code_expired">Il passaggio del codice è scaduto dopo 5 minuti. Accedi di nuovo.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Il tuo account usa un secondo fattore che l\'app non supporta ancora. Accedi dal web.</string>
-    <string name="feature_auth_ui_error_sso_only">Questo server consente solo il single sign-on, che l\'app non supporta ancora.</string>
+    <string name="feature_auth_ui_error_sso_only">Questo server consente solo il single sign-on e non è ancora pronto per l\'app. Chiedi al suo amministratore di aggiornare Securo e consentire l\'accesso dall\'app.</string>
+    <string name="feature_auth_ui_sso_continue">Continua con %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Questo server non ha accettato questo account. Chiedi l\'accesso al suo amministratore.</string>
+    <string name="feature_auth_ui_error_sso_failed">L\'accesso non è stato completato. Ricomincia.</string>
+    <string name="feature_auth_ui_error_no_browser">Questo accesso si apre in un browser e questo dispositivo non ne ha. Installane uno e riprova.</string>
     <string name="feature_auth_ui_error_rate_limited">Troppi tentativi. Attendi un minuto e riprova.</string>
     <string name="feature_auth_ui_error_no_server">Nessun server configurato. Prima connettiti al tuo server.</string>
     <string name="feature_auth_ui_error_unreachable">Impossibile raggiungere il tuo server. Controlla la connessione e che il server sia attivo.</string>

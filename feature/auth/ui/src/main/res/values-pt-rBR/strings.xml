@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Esse código não funcionou. Verifique seu app autenticador e tente novamente.</string>
     <string name="feature_auth_ui_error_code_expired">A etapa do código expirou após 5 minutos. Entre novamente.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Sua conta usa um segundo fator que o app ainda não suporta. Entre pela web.</string>
-    <string name="feature_auth_ui_error_sso_only">Este servidor só permite login único (SSO), que o app ainda não suporta.</string>
+    <string name="feature_auth_ui_error_sso_only">Este servidor só permite login único (SSO) e ainda não está pronto para o app. Peça ao administrador que atualize o Securo e libere a entrada pelo app.</string>
+    <string name="feature_auth_ui_sso_continue">Continuar com %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Este servidor não permitiu a entrada desta conta. Peça acesso ao administrador.</string>
+    <string name="feature_auth_ui_error_sso_failed">O login não foi concluído. Comece de novo.</string>
+    <string name="feature_auth_ui_error_no_browser">Este login abre no navegador, e este aparelho não tem nenhum. Instale um e tente de novo.</string>
     <string name="feature_auth_ui_error_rate_limited">Muitas tentativas. Aguarde um minuto e tente novamente.</string>
     <string name="feature_auth_ui_error_no_server">Nenhum servidor configurado. Conecte-se ao seu servidor primeiro.</string>
     <string name="feature_auth_ui_error_unreachable">Não foi possível acessar seu servidor. Verifique sua conexão e se o servidor está em execução.</string>

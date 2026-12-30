@@ -12,7 +12,9 @@ import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SessionRenewal
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
+import com.usesecuro.feature.auth.repositoryapi.SingleSignOnReturn
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import javax.crypto.Cipher
 import javax.crypto.NullCipher
@@ -75,6 +77,27 @@ class FakeAuthRepository : AuthRepository {
     ): SignInResult {
         verifiedCodes += code
         return nextVerifyResult
+    }
+
+    /** `null`: the server can't be asked. */
+    var options: SignInOptions? = SignInOptions()
+
+    /** When set, [signInOptions] waits for it, like a slow server. */
+    var optionsGate: CompletableDeferred<Unit>? = null
+    var singleSignOnUrl: String? = "https://securo.lan/api/auth/oidc/login"
+    var nextSingleSignOnResult: SignInResult? = SignInResult.Authenticated
+    val singleSignOnReturns = mutableListOf<SingleSignOnReturn>()
+
+    override suspend fun signInOptions(): SignInOptions? {
+        optionsGate?.await()
+        return options
+    }
+
+    override suspend fun startSingleSignOn(): String? = singleSignOnUrl
+
+    override suspend fun finishSingleSignOn(result: SingleSignOnReturn): SignInResult? {
+        singleSignOnReturns += result
+        return nextSingleSignOnResult
     }
 
     override suspend fun registrationAvailability(): RegistrationAvailability = registration

@@ -4,6 +4,8 @@ import kotlinx.coroutines.flow.first
 import com.usesecuro.feature.auth.repositoryapi.MAX_FINGERPRINT_OFFER_SKIPS
 import com.usesecuro.core.datastore.UserPreferencesDataSource
 import com.usesecuro.core.datastore.ServerConfigDataSource
+import com.usesecuro.core.datastore.SingleSignOnAttempt
+import com.usesecuro.core.datastore.SingleSignOnDataSource
 import com.usesecuro.core.model.SessionState
 import com.usesecuro.core.model.SignOutReason
 import com.usesecuro.core.model.SupportedCurrency
@@ -22,7 +24,9 @@ import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SessionRenewal
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
+import com.usesecuro.feature.auth.repositoryapi.SingleSignOnReturn
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import com.usesecuro.core.common.network.di.ApplicationScope
 import kotlinx.coroutines.CoroutineScope
@@ -47,6 +51,7 @@ internal class DefaultAuthRepository @Inject constructor(
     private val remoteDataSource: AuthRemoteDataSource,
     private val sessionManager: SessionManager,
     private val serverConfigDataSource: ServerConfigDataSource,
+    private val singleSignOnDataSource: SingleSignOnDataSource,
     private val biometricAvailabilityChecker: BiometricAvailabilityChecker,
     private val preferencesDataSource: UserPreferencesDataSource,
     @ApplicationScope appScope: CoroutineScope,
@@ -80,6 +85,31 @@ internal class DefaultAuthRepository @Inject constructor(
         challenge: TwoFactorChallenge,
         code: String
     ): SignInResult = remoteDataSource.verifyTwoFactor(challenge, code).toResult()
+
+    override suspend fun signInOptions(): SignInOptions? = remoteDataSource.signInOptions()
+
+    override suspend fun startSingleSignOn(): String? {
+        val serverUrl = serverConfigDataSource.serverConfig.first()?.baseUrl ?: return null
+        val codeVerifier = Pkce.codeVerifier()
+        singleSignOnDataSource.start(SingleSignOnAttempt(serverUrl, codeVerifier))
+        return remoteDataSource.singleSignOnUrl(serverUrl, Pkce.codeChallenge(codeVerifier))
+    }
+
+    override suspend fun finishSingleSignOn(result: SingleSignOnReturn): SignInResult? {
+        val attempt = singleSignOnDataSource.take() ?: return null
+        // The code belongs to the server that sent it: another one never sees it.
+        if (attempt.serverUrl != serverConfigDataSource.serverConfig.first()?.baseUrl) return null
+        return when (result) {
+            is SingleSignOnReturn.Code -> {
+                dropPending()
+                remoteDataSource.redeemSingleSignOn(result.value, attempt.codeVerifier).toResult()
+            }
+
+            SingleSignOnReturn.Canceled -> null
+            SingleSignOnReturn.Refused -> SignInResult.SingleSignOnRefused
+            SingleSignOnReturn.Failed -> SignInResult.SingleSignOnFailed
+        }
+    }
 
     override suspend fun registrationAvailability(): RegistrationAvailability =
         remoteDataSource.registrationAvailability()
@@ -130,6 +160,8 @@ internal class DefaultAuthRepository @Inject constructor(
             // sign-in screen, whose scope runs this.
             withContext(NonCancellable) {
                 if (declinedOffer) countDeclinedOffer()
+                // One left open in the browser no longer has anything to finish.
+                singleSignOnDataSource.take()
                 if (sessionManager.signIn(token, fingerprint)) resetDeclinedOffers()
             }
             true
@@ -250,6 +282,7 @@ internal class DefaultAuthRepository @Inject constructor(
 
     override suspend fun forgetServer() {
         signOut()
+        singleSignOnDataSource.take()
         serverConfigDataSource.clear()
     }
 

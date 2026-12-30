@@ -3,6 +3,7 @@ package com.usesecuro.feature.auth.ui.signin
 import com.usesecuro.core.common.account.AccountRules
 import com.usesecuro.core.model.SignOutReason
 import com.usesecuro.core.model.SupportedCurrency
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import javax.crypto.Cipher
 
@@ -15,6 +16,10 @@ internal data class SignInUiState(
     val canRegister: Boolean = false,
     /** The server can email a password-recovery link (Securo 0.23 or newer). */
     val canRecoverPassword: Boolean = false,
+    /** The ways in the server offers; `null` for a moment, while it is asked. */
+    val options: SignInOptions? = SignInOptions(),
+    /** The single sign-on page to open in the browser, once. */
+    val singleSignOnUrl: String? = null,
 )
 
 internal sealed interface SignInStep {
@@ -109,6 +114,9 @@ internal enum class SignInError {
     CODE_EXPIRED,
     UNSUPPORTED_SECOND_FACTOR,
     SSO_ONLY,
+    SSO_REFUSED,
+    SSO_FAILED,
+    NO_BROWSER,
     TOO_MANY_ATTEMPTS,
     NO_SERVER,
     UNREACHABLE,
@@ -144,4 +152,9 @@ internal sealed interface SignInAction {
     data class FingerprintAuthenticated(val cipher: Cipher) : SignInAction
     data class FingerprintNotAuthenticated(val failed: Boolean) : SignInAction
     data object ForgetServer : SignInAction
+    data object StartSingleSignOn : SignInAction
+    data class SingleSignOnOpened(val opened: Boolean) : SignInAction
+
+    /** The screen came to the front. */
+    data object Resumed : SignInAction
 }

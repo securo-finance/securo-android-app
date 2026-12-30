@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Die code werkte niet. Controleer je authenticator-app en probeer het opnieuw.</string>
     <string name="feature_auth_ui_error_code_expired">De codestap is na 5 minuten verlopen. Log opnieuw in.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Je account gebruikt een tweede factor die deze app nog niet ondersteunt. Log in via het web.</string>
-    <string name="feature_auth_ui_error_sso_only">Deze server staat alleen single sign-on toe, wat de app nog niet ondersteunt.</string>
+    <string name="feature_auth_ui_error_sso_only">Deze server staat alleen single sign-on toe en is nog niet klaar voor de app. Vraag de beheerder om Securo bij te werken en inloggen vanuit de app toe te staan.</string>
+    <string name="feature_auth_ui_sso_continue">Doorgaan met %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Deze server heeft dit account niet toegelaten. Vraag de beheerder om toegang.</string>
+    <string name="feature_auth_ui_error_sso_failed">Het inloggen is niet voltooid. Begin opnieuw.</string>
+    <string name="feature_auth_ui_error_no_browser">Dit inloggen opent in een browser en dit apparaat heeft er geen. Installeer er een en probeer het opnieuw.</string>
     <string name="feature_auth_ui_error_rate_limited">Te veel pogingen. Wacht een minuut en probeer het opnieuw.</string>
     <string name="feature_auth_ui_error_no_server">Er is geen server ingesteld. Maak eerst verbinding met je server.</string>
     <string name="feature_auth_ui_error_unreachable">Kan je server niet bereiken. Controleer je verbinding en of de server draait.</string>
