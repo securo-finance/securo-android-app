@@ -1,5 +1,6 @@
 package com.usesecuro.feature.auth.data.remote
 
+import com.usesecuro.core.network.asServerMessage
 import com.usesecuro.core.network.sanitizedServerText
 import com.usesecuro.core.common.network.Dispatcher
 import com.usesecuro.core.common.network.SecuroDispatchers.IO
@@ -16,6 +17,7 @@ import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import kotlinx.coroutines.CoroutineDispatcher
@@ -27,9 +29,13 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
+
+/** This app's address, where the browser returns after a single sign-on (`SingleSignOnReturnActivity`). */
+internal const val SINGLE_SIGN_ON_RETURN = "com.usesecuro.securoapp://oidc"
 
 /** Outcome of a sign-in call. Only [Token] carries a secret, and it goes straight to the vault. */
 sealed interface RemoteSignIn {
@@ -53,6 +59,39 @@ class AuthRemoteDataSource @Inject constructor(
 
     suspend fun verifyTwoFactor(challenge: TwoFactorChallenge, code: String): RemoteSignIn =
         call { api -> api.verifyTwoFactor(TwoFactorVerifyDto(challenge.token, code)).toRemoteSignIn() }
+
+    /** `null` when the server can't be asked. */
+    suspend fun signInOptions(): SignInOptions? = withContext(ioDispatcher) {
+        val config = serverConfigDataSource.serverConfig.first() ?: return@withContext null
+        try {
+            clientFactory.retrofit(config).create(SecuroAuthApi::class.java).authConfig().toSignInOptions()
+        } catch (exception: HttpException) {
+            // Older servers without this route only have passwords.
+            SignInOptions().takeIf { exception.code() == HttpStatus.NOT_FOUND }
+        } catch (_: SerializationException) {
+            null
+        } catch (_: IOException) {
+            null
+        }
+    }
+
+    /** The page on [serverUrl] that sends the browser to the provider, and later back to the app. */
+    fun singleSignOnUrl(serverUrl: String, codeChallenge: String): String = serverUrl.toHttpUrl().newBuilder()
+        .addPathSegments("api/auth/oidc/login")
+        .addQueryParameter("app_redirect_uri", SINGLE_SIGN_ON_RETURN)
+        .addQueryParameter("app_code_challenge", codeChallenge)
+        .build()
+        .toString()
+
+    suspend fun redeemSingleSignOn(code: String, codeVerifier: String): RemoteSignIn = call { api ->
+        try {
+            api.redeemSingleSignOn(SingleSignOnCodeDto(code, codeVerifier)).toRemoteSignIn()
+        } catch (exception: HttpException) {
+            // An expired or spent code; the other answers mean the same as in a password sign-in.
+            if (exception.code() != StatusCodes.BAD_REQUEST.code && exception.code() != StatusCodes.INVALID_ENTITY.code) throw exception
+            RemoteSignIn.Rejected(SignInResult.SingleSignOnFailed)
+        }
+    }
 
     /** Mirrors the web login page: offered only when registration and local accounts are both on. */
     suspend fun registrationAvailability(): RegistrationAvailability = withContext(ioDispatcher) {
@@ -173,6 +212,12 @@ class AuthRemoteDataSource @Inject constructor(
             }
         }
 
+    private fun AuthConfigDto.toSignInOptions() = SignInOptions(
+        password = localAuthEnabled,
+        singleSignOnProvider = providerName.asServerMessage().ifBlank { UNNAMED_PROVIDER }
+            .takeIf { enabled && SINGLE_SIGN_ON_RETURN in appRedirectUris },
+    )
+
     private fun LoginResponseDto.toRemoteSignIn(): RemoteSignIn = when {
         accessToken != null -> RemoteSignIn.Token(accessToken)
         requiresTwoFactor && tempToken != null ->
@@ -256,6 +301,9 @@ class AuthRemoteDataSource @Inject constructor(
 
     private companion object {
         const val TOTP = "totp"
+
+        /** Securo's own default for `OIDC_PROVIDER_NAME`. */
+        const val UNNAMED_PROVIDER = "OIDC"
         const val REGISTER_USER_EXIST = "REGISTER_USER_ALREADY_EXISTS"
         const val REGISTER_INVALID_PASS = "REGISTER_INVALID_PASSWORD"
         const val LOGIN_BAD_CREDS = "LOGIN_BAD_CREDENTIALS"

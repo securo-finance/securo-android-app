@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Dieser Code hat nicht funktioniert. Prüfe deine Authenticator-App und versuche es erneut.</string>
     <string name="feature_auth_ui_error_code_expired">Der Code-Schritt ist nach 5 Minuten abgelaufen. Melde dich erneut an.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Dein Konto nutzt einen zweiten Faktor, den diese App noch nicht unterstützt. Melde dich im Web an.</string>
-    <string name="feature_auth_ui_error_sso_only">Dieser Server erlaubt nur Single Sign-on, das die App noch nicht unterstützt.</string>
+    <string name="feature_auth_ui_error_sso_only">Dieser Server erlaubt nur Single Sign-on und ist noch nicht für die App eingerichtet. Bitte den Administrator, Securo zu aktualisieren und die Anmeldung über die App zu erlauben.</string>
+    <string name="feature_auth_ui_sso_continue">Weiter mit %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Dieser Server hat dieses Konto nicht zugelassen. Bitte den Administrator um Zugang.</string>
+    <string name="feature_auth_ui_error_sso_failed">Die Anmeldung wurde nicht abgeschlossen. Beginne von vorn.</string>
+    <string name="feature_auth_ui_error_no_browser">Diese Anmeldung öffnet sich im Browser, und auf diesem Gerät gibt es keinen. Installiere einen und versuche es erneut.</string>
     <string name="feature_auth_ui_error_rate_limited">Zu viele Versuche. Warte eine Minute und versuche es erneut.</string>
     <string name="feature_auth_ui_error_no_server">Kein Server eingerichtet. Verbinde dich zuerst mit deinem Server.</string>
     <string name="feature_auth_ui_error_unreachable">Dein Server ist nicht erreichbar. Prüfe deine Verbindung und ob der Server läuft.</string>

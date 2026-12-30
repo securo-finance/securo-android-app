@@ -27,9 +27,13 @@ internal interface SecuroAuthApi {
     @GET("api/admin/registration-status")
     suspend fun registrationStatus(): RegistrationStatusDto
 
-    /** Whether local (email + password) accounts are allowed at all. */
+    /** The ways in the server offers (`backend/app/api/oidc_auth.py`, public). */
     @GET("api/auth/oidc/config")
     suspend fun authConfig(): AuthConfigDto
+
+    /** Trades a single sign-on's one-time code for the session. Any attempt spends the code. */
+    @POST("api/auth/oidc/app-token")
+    suspend fun redeemSingleSignOn(@Body body: SingleSignOnCodeDto): LoginResponseDto
 
     /** Currencies this server accepts (`backend/app/api/currencies.py`, public). */
     @GET("api/currencies")
@@ -89,7 +93,19 @@ internal data class RegistrationStatusDto(
 @Serializable
 internal data class AuthConfigDto(
     @SerialName("local_auth_enabled") val localAuthEnabled: Boolean = true,
+    val enabled: Boolean = false,
+    @SerialName("provider_name") val providerName: String = "",
+    /** Where an app may ask the browser to return; missing on servers that only do this on the web. */
+    @SerialName("app_redirect_uris") val appRedirectUris: List<String> = emptyList(),
 )
+
+@Serializable
+internal data class SingleSignOnCodeDto(
+    val code: String,
+    @SerialName("code_verifier") val codeVerifier: String,
+) {
+    override fun toString(): String = "SingleSignOnCodeDto(██)"
+}
 
 @Serializable
 internal data class RegisterDto(

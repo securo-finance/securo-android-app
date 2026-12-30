@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Ce code n\'a pas fonctionné. Vérifiez votre application d\'authentification et réessayez.</string>
     <string name="feature_auth_ui_error_code_expired">L\'étape du code a expiré après 5 minutes. Reconnectez-vous.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Votre compte utilise un second facteur que l\'application ne prend pas encore en charge. Connectez-vous sur le web.</string>
-    <string name="feature_auth_ui_error_sso_only">Ce serveur n\'autorise que l\'authentification unique, que l\'application ne prend pas encore en charge.</string>
+    <string name="feature_auth_ui_error_sso_only">Ce serveur n\'autorise que l\'authentification unique et n\'est pas encore prêt pour l\'application. Demandez à son administrateur de mettre à jour Securo et d\'autoriser la connexion depuis l\'application.</string>
+    <string name="feature_auth_ui_sso_continue">Continuer avec %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Ce serveur n\'a pas accepté ce compte. Demandez l\'accès à son administrateur.</string>
+    <string name="feature_auth_ui_error_sso_failed">La connexion n\'a pas abouti. Recommencez.</string>
+    <string name="feature_auth_ui_error_no_browser">Cette connexion s\'ouvre dans un navigateur et cet appareil n\'en a pas. Installez-en un et réessayez.</string>
     <string name="feature_auth_ui_error_rate_limited">Trop de tentatives. Patientez une minute et réessayez.</string>
     <string name="feature_auth_ui_error_no_server">Aucun serveur n\'est configuré. Connectez-vous d\'abord à votre serveur.</string>
     <string name="feature_auth_ui_error_unreachable">Impossible de joindre votre serveur. Vérifiez votre connexion et que le serveur fonctionne.</string>

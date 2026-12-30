@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Ez a kód nem működött. Nézd meg a hitelesítő alkalmazást, és próbáld újra.</string>
     <string name="feature_auth_ui_error_code_expired">A kód megadására szánt 5 perc lejárt. Jelentkezz be újra.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">A fiókod olyan második lépést használ, amelyet az alkalmazás még nem támogat. Jelentkezz be a weben.</string>
-    <string name="feature_auth_ui_error_sso_only">Ez a szerver csak egyszeri bejelentkezést (SSO) enged, amelyet az alkalmazás még nem támogat.</string>
+    <string name="feature_auth_ui_error_sso_only">Ez a szerver csak egyszeri bejelentkezést (SSO) enged, és még nincs felkészítve az alkalmazásra. Kérd meg a rendszergazdáját, hogy frissítse a Securót, és engedélyezze a bejelentkezést az alkalmazásból.</string>
+    <string name="feature_auth_ui_sso_continue">Folytatás ezzel: %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Ez a szerver nem engedte be ezt a fiókot. Kérj hozzáférést a rendszergazdájától.</string>
+    <string name="feature_auth_ui_error_sso_failed">A bejelentkezés nem fejeződött be. Kezdd újra.</string>
+    <string name="feature_auth_ui_error_no_browser">Ez a bejelentkezés böngészőben nyílik meg, és ezen az eszközön nincs. Telepíts egyet, és próbáld újra.</string>
     <string name="feature_auth_ui_error_rate_limited">Túl sok próbálkozás. Várj egy percet, és próbáld újra.</string>
     <string name="feature_auth_ui_error_no_server">Nincs beállítva szerver. Előbb csatlakozz a szerveredhez.</string>
     <string name="feature_auth_ui_error_unreachable">A szerver nem érhető el. Ellenőrizd a kapcsolatot, és hogy a szerver fut-e.</string>

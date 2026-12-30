@@ -12,6 +12,7 @@ import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import com.usesecuro.feature.auth.testing.FakeAuthRepository
+import com.usesecuro.feature.auth.ui.sso.SingleSignOnReturns
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -28,7 +29,7 @@ class SignInViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = FakeAuthRepository()
-    private val viewModel by lazy { SignInViewModel(repository) }
+    private val viewModel by lazy { SignInViewModel(repository, SingleSignOnReturns()) }
 
     private fun signIn(email: String = "alex@example.com", password: String = "secret") {
         viewModel.onAction(SignInAction.EmailChanged(email))

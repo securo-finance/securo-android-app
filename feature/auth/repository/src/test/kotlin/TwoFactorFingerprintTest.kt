@@ -15,6 +15,7 @@ import com.usesecuro.core.security.vault.TokenVault
 import com.usesecuro.core.session.SessionDataOwner
 import com.usesecuro.core.session.SessionManager
 import com.usesecuro.core.testing.datastore.FakeServerConfigDataSource
+import com.usesecuro.core.testing.datastore.FakeSingleSignOnDataSource
 import com.usesecuro.core.testing.security.InMemoryVaultKeyProvider
 import com.usesecuro.feature.auth.data.remote.AuthRemoteDataSource
 import com.usesecuro.feature.auth.repositoryapi.FingerprintSetupResult
@@ -101,6 +102,7 @@ class TwoFactorFingerprintTest {
             ),
             sessionManager = session,
             serverConfigDataSource = serverConfig,
+            singleSignOnDataSource = FakeSingleSignOnDataSource(),
             biometricAvailabilityChecker = BiometricAvailabilityChecker(ContextWrapper(null)),
             preferencesDataSource = InMemoryPreferences(),
             appScope = scope,

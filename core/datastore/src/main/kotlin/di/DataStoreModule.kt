@@ -17,6 +17,9 @@ import com.usesecuro.core.common.network.di.ApplicationScope
 import com.usesecuro.core.datastore.EncryptedJsonSerializer
 import com.usesecuro.core.datastore.EncryptedServerConfigDataSource
 import com.usesecuro.core.datastore.ServerConfigDataSource
+import com.usesecuro.core.datastore.EncryptedSingleSignOnDataSource
+import com.usesecuro.core.datastore.SingleSignOnDataSource
+import com.usesecuro.core.datastore.StoredSingleSignOn
 import com.usesecuro.core.datastore.StoredUserPreferences
 import com.usesecuro.core.datastore.EncryptedUserPreferencesDataSource
 import com.usesecuro.core.datastore.UserPreferencesDataSource
@@ -48,6 +51,9 @@ internal interface DataStoreBindsModule {
 
     @Binds
     fun bindsWorkspacesCacheDataSource(dataSource: EncryptedWorkspacesCacheDataSource): WorkspacesCacheDataSource
+
+    @Binds
+    fun bindsSingleSignOnDataSource(dataSource: EncryptedSingleSignOnDataSource): SingleSignOnDataSource
 }
 
 @Module
@@ -57,6 +63,25 @@ internal object DataStoreModule {
     private const val SERVER_CONFIG_FILE = "server_config.enc"
     private const val USER_PREFERENCES_FILE = "user_preferences.enc"
     private const val WORKSPACES_FILE = "workspaces.enc"
+    private const val SINGLE_SIGN_ON_FILE = "single_sign_on.enc"
+
+    @Provides
+    @Singleton
+    fun providesSingleSignOnDataStore(
+        @ApplicationContext context: Context,
+        @Dispatcher(IO) ioDispatcher: CoroutineDispatcher,
+        @ApplicationScope scope: CoroutineScope,
+    ): DataStore<StoredSingleSignOn> = DataStoreFactory.create(
+        serializer = EncryptedJsonSerializer(
+            aead = dataStoreAead(context)::value,
+            serializer = StoredSingleSignOn.serializer(),
+            associatedData = SINGLE_SIGN_ON_FILE.encodeToByteArray(),
+            defaultValue = StoredSingleSignOn(),
+        ),
+        scope = CoroutineScope(scope.coroutineContext + ioDispatcher),
+    ) {
+        File(context.noBackupFilesDir, "datastore/$SINGLE_SIGN_ON_FILE")
+    }
 
     @Provides
     @Singleton

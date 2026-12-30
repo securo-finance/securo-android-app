@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Код не подошёл. Проверьте приложение-аутентификатор и повторите попытку.</string>
     <string name="feature_auth_ui_error_code_expired">Время ввода кода истекло через 5 минут. Войдите снова.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Ваш аккаунт использует второй фактор, который приложение пока не поддерживает. Войдите через веб-версию.</string>
-    <string name="feature_auth_ui_error_sso_only">Этот сервер разрешает только единый вход (SSO), который приложение пока не поддерживает.</string>
+    <string name="feature_auth_ui_error_sso_only">Этот сервер разрешает только единый вход (SSO) и пока не готов к работе с приложением. Попросите администратора обновить Securo и разрешить вход из приложения.</string>
+    <string name="feature_auth_ui_sso_continue">Продолжить через %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Этот сервер не пустил этот аккаунт. Попросите доступ у администратора.</string>
+    <string name="feature_auth_ui_error_sso_failed">Вход не завершён. Начните заново.</string>
+    <string name="feature_auth_ui_error_no_browser">Этот вход открывается в браузере, а на устройстве его нет. Установите браузер и повторите попытку.</string>
     <string name="feature_auth_ui_error_rate_limited">Слишком много попыток. Подождите минуту и повторите попытку.</string>
     <string name="feature_auth_ui_error_no_server">Сервер не настроен. Сначала подключитесь к серверу.</string>
     <string name="feature_auth_ui_error_unreachable">Не удаётся связаться с сервером. Проверьте подключение и что сервер запущен.</string>

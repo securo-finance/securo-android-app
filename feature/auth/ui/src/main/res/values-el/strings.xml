@@ -59,7 +59,11 @@
     <string name="feature_auth_ui_error_code">Ο κωδικός δεν λειτούργησε. Ελέγξτε την εφαρμογή ελέγχου ταυτότητας και δοκιμάστε ξανά.</string>
     <string name="feature_auth_ui_error_code_expired">Το βήμα του κωδικού έληξε μετά από 5 λεπτά. Συνδεθείτε ξανά.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Ο λογαριασμός σας χρησιμοποιεί δεύτερο παράγοντα που η εφαρμογή δεν υποστηρίζει ακόμη. Συνδεθείτε από τον ιστότοπο.</string>
-    <string name="feature_auth_ui_error_sso_only">Αυτός ο διακομιστής επιτρέπει μόνο ενιαία σύνδεση (SSO), την οποία η εφαρμογή δεν υποστηρίζει ακόμη.</string>
+    <string name="feature_auth_ui_error_sso_only">Αυτός ο διακομιστής επιτρέπει μόνο ενιαία σύνδεση (SSO) και δεν είναι ακόμη έτοιμος για την εφαρμογή. Ζητήστε από τον διαχειριστή του να ενημερώσει το Securo και να επιτρέψει τη σύνδεση από την εφαρμογή.</string>
+    <string name="feature_auth_ui_sso_continue">Συνέχεια με %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">Αυτός ο διακομιστής δεν επέτρεψε την είσοδο σε αυτόν τον λογαριασμό. Ζητήστε πρόσβαση από τον διαχειριστή του.</string>
+    <string name="feature_auth_ui_error_sso_failed">Η σύνδεση δεν ολοκληρώθηκε. Ξεκινήστε ξανά.</string>
+    <string name="feature_auth_ui_error_no_browser">Αυτή η σύνδεση ανοίγει σε πρόγραμμα περιήγησης και αυτή η συσκευή δεν έχει. Εγκαταστήστε ένα και δοκιμάστε ξανά.</string>
     <string name="feature_auth_ui_error_rate_limited">Πάρα πολλές προσπάθειες. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.</string>
     <string name="feature_auth_ui_error_no_server">Δεν έχει ρυθμιστεί διακομιστής. Συνδεθείτε πρώτα στον διακομιστή σας.</string>
     <string name="feature_auth_ui_error_unreachable">Δεν είναι δυνατή η σύνδεση με τον διακομιστή σας. Ελέγξτε τη σύνδεσή σας και ότι ο διακομιστής λειτουργεί.</string>

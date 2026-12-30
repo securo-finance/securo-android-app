@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.model.SignOutReason
@@ -44,6 +45,7 @@ import com.usesecuro.core.security.biometric.BiometricPromptText
 import com.usesecuro.core.security.biometric.BiometricResult
 import com.usesecuro.core.ui.form.PasswordVisibilityButton
 import com.usesecuro.core.ui.form.rememberAutoFocus
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import com.usesecuro.feature.auth.ui.R
 import com.usesecuro.feature.auth.ui.component.AuthHeader
@@ -58,6 +60,11 @@ internal fun SignInRoute(
     viewModel: SignInViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        viewModel.onAction(SignInAction.Resumed)
+        onPauseOrDispose { }
+    }
+    OpenSingleSignOnEffect(uiState.singleSignOnUrl, viewModel::onAction)
     SignInScreen(uiState = uiState, onAction = viewModel::onAction, modifier = modifier)
 }
 
@@ -82,6 +89,7 @@ internal fun SignInScreen(
             is SignInStep.Credentials -> CredentialsStep(
                 step,
                 serverHost,
+                uiState.options,
                 uiState.canRegister,
                 uiState.canRecoverPassword,
                 onAction
@@ -104,17 +112,42 @@ internal fun SignInScreen(
 private fun ColumnScope.CredentialsStep(
     step: SignInStep.Credentials,
     serverHost: String?,
+    options: SignInOptions?,
     canRegister: Boolean,
     canRecoverPassword: Boolean,
     onAction: (SignInAction) -> Unit,
 ) {
-    val enabled = !step.isSubmitting
     AuthHeader(
         title = stringResource(R.string.feature_auth_ui_signin_title),
         body = serverHost?.let { stringResource(R.string.feature_auth_ui_signin_body, it) }
             ?: stringResource(R.string.feature_auth_ui_signin_body_no_host),
     )
-    val emailFocus = rememberAutoFocus(enabled = step.email.isBlank())
+    when {
+        // Only the title until the server says whether it takes passwords.
+        options == null -> Unit
+        options.password -> PasswordForm(step, options.singleSignOnProvider, canRegister, canRecoverPassword, onAction)
+        else -> ProviderOnly(options.singleSignOnProvider, step.error, onAction)
+    }
+    TextButton(
+        onClick = { onAction(SignInAction.ForgetServer) },
+        enabled = !step.isSubmitting,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(stringResource(R.string.feature_auth_ui_change_server))
+    }
+}
+
+@Composable
+private fun ColumnScope.PasswordForm(
+    step: SignInStep.Credentials,
+    provider: String?,
+    canRegister: Boolean,
+    canRecoverPassword: Boolean,
+    onAction: (SignInAction) -> Unit,
+) {
+    val enabled = !step.isSubmitting
+    // With two ways in, the keyboard would cover the second one before the person chose.
+    val emailFocus = rememberAutoFocus(enabled = step.email.isBlank() && provider == null)
     // The format error waits until the field is left once, then follows the typing.
     var emailLeft by rememberSaveable { mutableStateOf(false) }
     val showEmailError = emailLeft && step.email.isNotBlank() && !step.hasValidEmail
@@ -181,6 +214,7 @@ private fun ColumnScope.CredentialsStep(
             Text(stringResource(R.string.feature_auth_ui_forgot_open))
         }
     }
+    provider?.let { ProviderButton(it, enabled, onAction) }
     // Shown only when the server allows it, like the Securo web login page.
     AnimatedVisibility(canRegister, enter = fadeIn(), exit = fadeOut()) {
         OutlinedButton(
@@ -190,13 +224,6 @@ private fun ColumnScope.CredentialsStep(
         ) {
             Text(stringResource(R.string.feature_auth_ui_register_open))
         }
-    }
-    TextButton(
-        onClick = { onAction(SignInAction.ForgetServer) },
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text(stringResource(R.string.feature_auth_ui_change_server))
     }
 }
 
@@ -313,6 +340,9 @@ internal fun SignInError.messageRes(): Int = when (this) {
     SignInError.CODE_EXPIRED -> R.string.feature_auth_ui_error_code_expired
     SignInError.UNSUPPORTED_SECOND_FACTOR -> R.string.feature_auth_ui_error_unsupported_2fa
     SignInError.SSO_ONLY -> R.string.feature_auth_ui_error_sso_only
+    SignInError.SSO_REFUSED -> R.string.feature_auth_ui_error_sso_refused
+    SignInError.SSO_FAILED -> R.string.feature_auth_ui_error_sso_failed
+    SignInError.NO_BROWSER -> R.string.feature_auth_ui_error_no_browser
     SignInError.TOO_MANY_ATTEMPTS -> R.string.feature_auth_ui_error_rate_limited
     SignInError.NO_SERVER -> R.string.feature_auth_ui_error_no_server
     SignInError.UNREACHABLE -> R.string.feature_auth_ui_error_unreachable

@@ -72,7 +72,11 @@
     <string name="feature_auth_ui_error_code">That code didn\'t work. Check your authenticator app and try again.</string>
     <string name="feature_auth_ui_error_code_expired">The code step timed out after 5 minutes. Sign in again.</string>
     <string name="feature_auth_ui_error_unsupported_2fa">Your account uses a second factor this app doesn\'t support yet. Sign in on the web.</string>
-    <string name="feature_auth_ui_error_sso_only">This server only allows single sign-on, which the app doesn\'t support yet.</string>
+    <string name="feature_auth_ui_error_sso_only">This server only allows single sign-on, and it isn\'t ready for the app yet. Ask its administrator to update Securo and allow sign-in from the app.</string>
+    <string name="feature_auth_ui_sso_continue">Continue with %1$s</string>
+    <string name="feature_auth_ui_error_sso_refused">This server didn\'t let this account in. Ask its administrator to give you access.</string>
+    <string name="feature_auth_ui_error_sso_failed">The sign-in wasn\'t completed. Start again.</string>
+    <string name="feature_auth_ui_error_no_browser">This sign-in opens in a browser, and this device has none. Install one and try again.</string>
     <string name="feature_auth_ui_error_rate_limited">Too many attempts. Wait a minute and try again.</string>
     <string name="feature_auth_ui_error_no_server">No server is set up. Connect to your server first.</string>
     <string name="feature_auth_ui_error_unreachable">Can\'t reach your server. Check your connection and that the server is running.</string>

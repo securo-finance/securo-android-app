@@ -10,6 +10,7 @@ import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
 import com.usesecuro.feature.auth.repositoryapi.TwoFactorChallenge
 import kotlinx.coroutines.Dispatchers
@@ -326,6 +327,81 @@ class AuthRemoteDataSourceTest {
         assertEquals(PasswordRecoveryResult.TooManyAttempts(3600), dataSource.requestPasswordReset("a@b.co"))
         assertEquals(PasswordRecoveryResult.Failure(AuthError.SERVER_ERROR), dataSource.requestPasswordReset("a@b.co"))
     }
+
+    @Test
+    fun theProviderIsOfferedWhenTheServerReturnsToThisApp() = runTest {
+        server.enqueue(oidcConfig(""""app_redirect_uris":["org.example.other://sso","com.usesecuro.securoapp://oidc"]"""))
+        server.enqueue(oidcConfig(""""app_redirect_uris":["com.usesecuro.securoapp://oidc"]""", localAuth = false))
+
+        assertEquals(SignInOptions(password = true, singleSignOnProvider = "Authentik"), dataSource.signInOptions())
+        assertEquals(SignInOptions(password = false, singleSignOnProvider = "Authentik"), dataSource.signInOptions())
+        assertEquals("/api/auth/oidc/config", server.takeRequest().url.encodedPath)
+    }
+
+    @Test
+    fun theProviderIsNotOfferedWhenTheServerCantReturnToThisApp() = runTest {
+        // Its administrator allows other apps only, or none.
+        server.enqueue(oidcConfig(""""app_redirect_uris":["org.example.other://sso"]"""))
+        server.enqueue(oidcConfig(""""app_redirect_uris":[]"""))
+        // Servers from before apps could use single sign-on.
+        server.enqueue(MockResponse(body = """{"enabled":true,"provider_name":"Authentik","local_auth_enabled":false}"""))
+        // Single sign-on is off.
+        server.enqueue(MockResponse(body = """{"enabled":false,"app_redirect_uris":["com.usesecuro.securoapp://oidc"]}"""))
+        server.enqueue(MockResponse(code = 404))
+
+        assertEquals(SignInOptions(), dataSource.signInOptions())
+        assertEquals(SignInOptions(), dataSource.signInOptions())
+        assertEquals(SignInOptions(password = false), dataSource.signInOptions())
+        assertEquals(SignInOptions(), dataSource.signInOptions())
+        assertEquals(SignInOptions(), dataSource.signInOptions())
+    }
+
+    @Test
+    fun theWaysInAreUnknownWhenTheServerCantBeAsked() = runTest {
+        server.enqueue(MockResponse(code = 500))
+        server.enqueue(MockResponse(body = "<html>proxy</html>"))
+
+        assertNull(dataSource.signInOptions())
+        assertNull(dataSource.signInOptions())
+    }
+
+    @Test
+    fun theSingleSignOnPageKeepsTheServersPath() {
+        assertEquals(
+            "https://home.example.com/securo/api/auth/oidc/login" +
+                "?app_redirect_uri=com.usesecuro.securoapp%3A%2F%2Foidc&app_code_challenge=abc-_123",
+            dataSource.singleSignOnUrl("https://home.example.com/securo/", "abc-_123"),
+        )
+    }
+
+    @Test
+    fun exchangesTheSingleSignOnCode() = runTest {
+        server.enqueue(MockResponse(body = """{"access_token":"jwt","token_type":"bearer"}"""))
+
+        val result = dataSource.redeemSingleSignOn("one-time", "verifier")
+
+        assertEquals("jwt", (result as RemoteSignIn.Token).value)
+        val request = server.takeRequest()
+        assertEquals("POST", request.method)
+        assertEquals("/api/auth/oidc/app-token", request.url.encodedPath)
+        assertEquals("""{"code":"one-time","code_verifier":"verifier"}""", request.body?.utf8())
+        assertNull(request.headers["Authorization"])
+    }
+
+    @Test
+    fun mapsSingleSignOnCodeErrors() = runTest {
+        server.enqueue(MockResponse(code = 400, body = """{"detail":"Invalid or expired code"}"""))
+        server.enqueue(MockResponse(code = 422, body = """{"detail":[{"loc":["body","code"],"msg":"invalid"}]}"""))
+        server.enqueue(MockResponse(code = 429, headers = headersOf("Retry-After", "60")))
+
+        assertEquals(RemoteSignIn.Rejected(SignInResult.SingleSignOnFailed), dataSource.redeemSingleSignOn("c", "v"))
+        assertEquals(RemoteSignIn.Rejected(SignInResult.SingleSignOnFailed), dataSource.redeemSingleSignOn("c", "v"))
+        assertEquals(RemoteSignIn.Rejected(SignInResult.TooManyAttempts(60)), dataSource.redeemSingleSignOn("c", "v"))
+    }
+
+    private fun oidcConfig(redirects: String, localAuth: Boolean = true) = MockResponse(
+        body = """{"enabled":true,"provider_name":"Authentik","local_auth_enabled":$localAuth,$redirects}""",
+    )
 
     /** A session exists; public sign-in calls must still not send its token. */
     private object SignedInElsewhere : SessionTokenProvider {

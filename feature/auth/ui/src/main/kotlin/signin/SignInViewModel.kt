@@ -12,7 +12,9 @@ import com.usesecuro.feature.auth.repositoryapi.PasswordRecoveryResult
 import com.usesecuro.feature.auth.repositoryapi.RegistrationAvailability
 import com.usesecuro.feature.auth.repositoryapi.RegistrationRequest
 import com.usesecuro.feature.auth.repositoryapi.RegistrationResult
+import com.usesecuro.feature.auth.repositoryapi.SignInOptions
 import com.usesecuro.feature.auth.repositoryapi.SignInResult
+import com.usesecuro.feature.auth.repositoryapi.SingleSignOnReturn
 import com.usesecuro.feature.auth.ui.component.TOTP_LENGTH
 import com.usesecuro.feature.auth.ui.component.toTotpCode
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Credentials
@@ -21,11 +23,13 @@ import com.usesecuro.feature.auth.ui.signin.SignInStep.ForgotPassword
 import com.usesecuro.feature.auth.ui.signin.SignInStep.OfferFingerprint
 import com.usesecuro.feature.auth.ui.signin.SignInStep.Register
 import com.usesecuro.feature.auth.ui.signin.SignInStep.TwoFactor
+import com.usesecuro.feature.auth.ui.sso.SingleSignOnReturns
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -37,6 +41,7 @@ import javax.inject.Inject
 @HiltViewModel
 internal class SignInViewModel @Inject constructor(
     private val authRepository: AuthRepository,
+    private val singleSignOnReturns: SingleSignOnReturns,
 ) : ViewModel() {
 
     private val step = MutableStateFlow<SignInStep>(Credentials())
@@ -48,6 +53,10 @@ internal class SignInViewModel @Inject constructor(
 
     private val canRecoverPassword = MutableStateFlow(false)
 
+    private val optionsLoader = SignInOptionsLoader(authRepository, viewModelScope)
+
+    private val singleSignOnUrl = MutableStateFlow<String?>(null)
+
     private var currencies: List<SupportedCurrency> = SupportedCurrency.Defaults
 
     val uiState: StateFlow<SignInUiState> = combine(
@@ -55,18 +64,26 @@ internal class SignInViewModel @Inject constructor(
         authRepository.serverHost,
         authRepository.sessionState,
         showNotice,
-        combine(canRegister, canRecoverPassword, ::Pair),
-    ) { step, host, session, showNotice, (canRegister, canRecoverPassword) ->
+        combine(canRegister, canRecoverPassword, optionsLoader.options, singleSignOnUrl, ::ServerOffer),
+    ) { step, host, session, showNotice, offer ->
         SignInUiState(
             step = step,
             serverHost = host,
             notice = (session as? SessionState.SignedOut)?.reason?.takeIf { showNotice && it != SignOutReason.USER },
-            canRegister = canRegister,
-            canRecoverPassword = canRecoverPassword,
+            canRegister = offer.canRegister,
+            canRecoverPassword = offer.canRecoverPassword,
+            options = offer.options,
+            singleSignOnUrl = offer.singleSignOnUrl,
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SignInUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SignInUiState(options = null))
 
     init {
+        viewModelScope.launch {
+            singleSignOnReturns.pending.filterNotNull().collect { result ->
+                singleSignOnReturns.consume(result)
+                finishSingleSignOn(result)
+            }
+        }
         viewModelScope.launch { canRecoverPassword.value = authRepository.passwordRecoveryAvailable() }
         viewModelScope.launch {
             canRegister.value =
@@ -144,6 +161,38 @@ internal class SignInViewModel @Inject constructor(
             }
 
             SignInAction.ForgetServer -> viewModelScope.launch { authRepository.forgetServer() }
+            SignInAction.StartSingleSignOn -> startSingleSignOn()
+            is SignInAction.SingleSignOnOpened -> {
+                singleSignOnUrl.value = null
+                if (!action.opened) updateStep<Credentials> { it.copy(error = SignInError.NO_BROWSER) }
+            }
+
+            SignInAction.Resumed -> optionsLoader.loadIfUnknown()
+        }
+    }
+
+    /** The button stays usable meanwhile: coming back from the browser with Back tells the app nothing. */
+    private fun startSingleSignOn() {
+        val current = step.value as? Credentials ?: return
+        if (current.isSubmitting) return
+        showNotice.value = false
+        step.value = current.copy(error = null)
+        viewModelScope.launch {
+            val url = authRepository.startSingleSignOn()
+            singleSignOnUrl.value = url
+            if (url == null) updateStep<Credentials> { it.copy(error = SignInError.NO_SERVER) }
+        }
+    }
+
+    private suspend fun finishSingleSignOn(result: SingleSignOnReturn) {
+        val current = step.value as? Credentials ?: return
+        if (current.isSubmitting) return
+        step.value = Finishing
+        step.value = when (val signIn = authRepository.finishSingleSignOn(result)) {
+            null -> current
+            SignInResult.Authenticated -> afterAuthenticated()
+            is SignInResult.TwoFactorRequired -> TwoFactor(signIn.challenge)
+            else -> current.copy(error = signIn.toError())
         }
     }
 
@@ -160,6 +209,8 @@ internal class SignInViewModel @Inject constructor(
                 // Keep the email, drop the password.
                 else -> Credentials(email = current.email, error = result.toError())
             }
+            // The administrator turned passwords off: show the way in there is now.
+            if (result == SignInResult.LocalAuthDisabled) optionsLoader.load()
         }
     }
 
@@ -289,6 +340,14 @@ internal class SignInViewModel @Inject constructor(
     }
 }
 
+/** What the server offers beside signing in, as the answers arrive. */
+private data class ServerOffer(
+    val canRegister: Boolean,
+    val canRecoverPassword: Boolean,
+    val options: SignInOptions?,
+    val singleSignOnUrl: String?,
+)
+
 /** Same rules as the Securo web register page (see [AccountRules]). */
 internal fun RegistrationForm.validate(currencies: List<SupportedCurrency>): Set<RegistrationFormError> =
     buildSet {
@@ -324,6 +383,8 @@ internal fun SignInResult.toError(): SignInError? = when (this) {
     SignInResult.ChallengeExpired -> SignInError.CODE_EXPIRED
     SignInResult.UnsupportedSecondFactor -> SignInError.UNSUPPORTED_SECOND_FACTOR
     SignInResult.LocalAuthDisabled -> SignInError.SSO_ONLY
+    SignInResult.SingleSignOnRefused -> SignInError.SSO_REFUSED
+    SignInResult.SingleSignOnFailed -> SignInError.SSO_FAILED
     is SignInResult.TooManyAttempts -> SignInError.TOO_MANY_ATTEMPTS
     is SignInResult.Failure -> when (error) {
         AuthError.NO_SERVER -> SignInError.NO_SERVER

@@ -24,13 +24,43 @@ sealed interface SignInResult {
     /** The server only offers a second factor this app does not support yet (passkeys come in v1.1). */
     data object UnsupportedSecondFactor : SignInResult
 
-    /** The server only allows single sign-on (OIDC comes in v1.1). */
+    /** The server only allows single sign-on. */
     data object LocalAuthDisabled : SignInResult
+
+    /** The server's administrator has to let this account in, such as a closed registration. */
+    data object SingleSignOnRefused : SignInResult
+
+    /** The single sign-on broke off or took too long; it has to start over. */
+    data object SingleSignOnFailed : SignInResult
 
     /** Securo allows 5 attempts per minute per address. */
     data class TooManyAttempts(val retryAfterSeconds: Int?) : SignInResult
 
     data class Failure(val error: AuthError) : SignInResult
+}
+
+/** The ways in a server offers, as its web login page shows them. */
+data class SignInOptions(
+    /** Email and password; off where the administrator only allows single sign-on. */
+    val password: Boolean = true,
+    /** What the server calls its single sign-on ("Google", "Authentik"); `null` where this app can't use one. */
+    val singleSignOnProvider: String? = null,
+)
+
+/** What the browser brought back from a single sign-on. */
+sealed interface SingleSignOnReturn {
+    /** A one-time code, worth a session only together with what this app kept when it started. */
+    class Code(val value: String) : SingleSignOnReturn {
+        override fun toString(): String = "Code(██)"
+    }
+
+    /** The person gave up on the provider's page. */
+    data object Canceled : SingleSignOnReturn
+
+    /** The provider let the person in, and Securo refused the account. */
+    data object Refused : SingleSignOnReturn
+
+    data object Failed : SingleSignOnReturn
 }
 
 enum class AuthError {
