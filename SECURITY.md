@@ -29,8 +29,8 @@ Please include:
 
 ## The app's security model
 
-This is a client for a self-hosted [Securo](https://github.com/securo-finance/securo)
-server. It is designed so that a lost or stolen phone, a hostile network, or a
+This is a client for a [Securo](https://github.com/securo-finance/securo) server, the hosted one or
+one you run yourself. It is designed so that a lost or stolen phone, a hostile network, or a
 compromised server exposes as little as possible.
 
 - **Transport** — HTTPS only. TLS trust mirrors Immich: the platform trust store
