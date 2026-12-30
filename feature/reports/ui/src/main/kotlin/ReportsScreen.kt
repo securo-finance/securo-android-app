@@ -41,7 +41,6 @@ import com.usesecuro.core.designsystem.component.ShimmerCards
 import com.usesecuro.feature.reports.repositoryapi.ReportInterval
 import com.usesecuro.feature.reports.repositoryapi.PluginReportInfo
 import com.usesecuro.feature.reports.ui.plugin.PluginReportsList
-import com.usesecuro.feature.reports.ui.plugin.PluginReportsViewModel
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
@@ -55,12 +54,10 @@ internal fun ReportsRoute(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     onOpenStatement: () -> Unit = {},
-    onOpenPluginReport: (PluginReportInfo) -> Unit = {},
     viewModel: ReportsViewModel = hiltViewModel(),
-    pluginReports: PluginReportsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val plugins by pluginReports.reports.collectAsStateWithLifecycle()
+    // The app doesn't support plugins yet: it doesn't ask for their reports, so they get no tab.
     ReportsScreen(
         uiState = uiState,
         onSelectTab = viewModel::selectTab,
@@ -78,8 +75,6 @@ internal fun ReportsRoute(
         onRetry = { viewModel.refresh() },
         onDismissError = viewModel::dismissError,
         onBack = onBack,
-        pluginReports = plugins,
-        onOpenPluginReport = onOpenPluginReport,
         modifier = modifier,
     )
 }
