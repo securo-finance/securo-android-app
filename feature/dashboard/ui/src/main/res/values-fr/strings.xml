@@ -135,4 +135,16 @@
     <string name="feature_dashboard_ui_personalize">Personnaliser le tableau de bord</string>
     <string name="feature_dashboard_ui_personalize_note">Choisissez les cartes affichées. Le résumé et les alertes restent toujours visibles.</string>
     <string name="feature_dashboard_ui_card_shortcuts">Raccourcis</string>
+    <string name="feature_dashboard_ui_balance_flow">Évolution du solde</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">Variation de la période</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">Mois en cours</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">Médiane des mois sélectionnés</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">50 % central</string>
+    <string name="feature_dashboard_ui_balance_flow_day">Jour %1$d</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">Jour %1$d : la variation cumulée est de %2$s au-dessus de la médiane (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">Jour %1$d : la variation cumulée est de %2$s en dessous de la médiane (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">Jour %1$d : la variation cumulée égale la médiane (%2$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">Jour %1$d : la variation cumulée est de %2$s au-dessus de %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">Jour %1$d : la variation cumulée est de %2$s en dessous de %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">Jour %1$d : la variation cumulée égale %2$s (%3$s).</string>
 </resources>

@@ -112,4 +112,16 @@
     <string name="feature_dashboard_ui_personalize">自定义仪表盘</string>
     <string name="feature_dashboard_ui_personalize_note">选择要显示的卡片。摘要和提醒始终显示。</string>
     <string name="feature_dashboard_ui_card_shortcuts">快捷操作</string>
+    <string name="feature_dashboard_ui_balance_flow">余额走势</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">本期变动</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">本月</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">所选月份中位数</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">中间 50% 区间</string>
+    <string name="feature_dashboard_ui_balance_flow_day">第 %1$d 天</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">第 %1$d 天：累计变动比中位数（%3$s）高 %2$s。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">第 %1$d 天：累计变动比中位数（%3$s）低 %2$s。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">第 %1$d 天：累计变动与中位数（%2$s）持平。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">第 %1$d 天：累计变动比 %3$s（%4$s）高 %2$s。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">第 %1$d 天：累计变动比 %3$s（%4$s）低 %2$s。</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">第 %1$d 天：累计变动与 %2$s（%3$s）持平。</string>
 </resources>

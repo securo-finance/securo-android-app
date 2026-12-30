@@ -6,16 +6,18 @@ import com.usesecuro.core.network.TRANSACTION_TYPE_CREDIT
 import com.usesecuro.core.model.CurrencyCode
 import com.usesecuro.core.model.Money
 import com.usesecuro.feature.dashboard.data.remote.CategorySpendingDto
-import com.usesecuro.feature.dashboard.data.remote.DailyBalanceDto
+import com.usesecuro.feature.dashboard.data.remote.BalanceHistoryDto
 import com.usesecuro.feature.dashboard.data.remote.DashboardBundleDto
 import com.usesecuro.feature.dashboard.data.remote.SummaryDto
 import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
+import com.usesecuro.feature.dashboard.repositoryapi.BaselineDay
 import com.usesecuro.feature.dashboard.repositoryapi.CategorySpending
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSummary
 import com.usesecuro.feature.dashboard.repositoryapi.MonthTotals
 import com.usesecuro.feature.dashboard.repositoryapi.UpcomingTransaction
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toJavaLocalDate
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -54,10 +56,7 @@ fun DashboardBundleDto.toSnapshot(fetchedAtEpochMillis: Long): DashboardSnapshot
                 it.expenses.abs().money()
             )
         },
-        balanceHistory = BalanceHistory(
-            currentMonth = balanceHistory.current.toDaily { it?.money() },
-            previousMonth = balanceHistory.previous.toDaily { it?.money() },
-        ),
+        balanceHistory = balanceHistory.toBalanceHistory(LocalDate.parse(month)) { it.money() },
         upcoming = upcoming
             .map {
                 UpcomingTransaction(
@@ -102,12 +101,52 @@ private fun List<CategorySpendingDto>.toCategorySpending(money: (BigDecimal) -> 
     }
 }
 
-/** Orders by day so index 0 is day 1, whatever order the server used. */
-private fun List<DailyBalanceDto>.toDaily(map: (BigDecimal?) -> Money?): List<Money?> {
-    val byDay = associateBy { it.day }
-    val days = maxOfOrNull { it.day } ?: return emptyList()
-    return (1..days).map { day -> map(byDay[day]?.balance) }
+/**
+ * The web's "Balance evolution" series for [month], one entry per day: the balance as change since
+ * the month opened, and the past months it's compared with. With a single comparison month, that
+ * month's change carries over the days it doesn't have (a 30-day month against a 31-day one), and
+ * a day still in the future stays empty, as the web draws it.
+ */
+internal fun BalanceHistoryDto.toBalanceHistory(month: LocalDate, money: (BigDecimal) -> Money): BalanceHistory {
+    val days = month.daysInMonth()
+    val opening = openingBalance
+    val current = this.current.associateBy { it.day }
+    val baseline = this.baseline.associateBy { it.day }
+    val comparisonByDay = comparison?.associateBy { it.day }
+    val comparisonOpening = comparisonOpeningBalance
+    val comparisonChange = if (comparisonByDay != null && comparisonOpening != null) {
+        var last: Money? = null
+        (1..days).map { day ->
+            val point = comparisonByDay[day]
+            if (point != null) last = point.balance?.let { money(it - comparisonOpening) }
+            last
+        }
+    } else {
+        null
+    }
+    return BalanceHistory(
+        // Without the opening balance (a copy saved by an older version) there is no change to show:
+        // the card waits for the next refresh rather than showing the balance as a change.
+        currentChange = (1..days).map { day -> opening?.let { start -> current[day]?.balance?.let { money(it - start) } } },
+        openingBalance = opening?.let(money),
+        baseline = if (this.baseline.isEmpty()) {
+            emptyList()
+        } else {
+            (1..days).map { day ->
+                val point = baseline[day]
+                BaselineDay(
+                    median = point?.median?.let(money),
+                    lowerQuartile = point?.lowerQuartile?.let(money),
+                    upperQuartile = point?.upperQuartile?.let(money),
+                )
+            }
+        },
+        comparison = comparisonChange,
+        comparisonMonth = comparisonMonth?.takeIf { comparisonChange != null }?.let { LocalDate.parse("$it-01") },
+    )
 }
+
+private fun LocalDate.daysInMonth(): Int = toJavaLocalDate().lengthOfMonth()
 
 /**
  * Securo's `total_balance`, one amount per currency in that currency: the primary currency first,

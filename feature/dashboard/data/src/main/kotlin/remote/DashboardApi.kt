@@ -102,10 +102,37 @@ data class MonthlyTrendDto(
     @Serializable(with = BigDecimalSerializer::class) val expenses: BigDecimal,
 )
 
+/**
+ * Securo's `BalanceHistory` (0.17+). [current] is the balance; [baseline] is already change since
+ * the month opened. With exactly one comparison month the server sends [comparison] (a balance)
+ * and [comparisonOpeningBalance] instead of a [baseline].
+ */
 @Serializable
 data class BalanceHistoryDto(
     val current: List<DailyBalanceDto> = emptyList(),
-    val previous: List<DailyBalanceDto> = emptyList(),
+    /** `null` in copies saved by app versions before this field was kept. */
+    @SerialName("opening_balance") @Serializable(with = BigDecimalSerializer::class)
+    val openingBalance: BigDecimal? = null,
+    val baseline: List<DailyBaselineDto> = emptyList(),
+    val comparison: List<DailyBalanceDto>? = null,
+    @SerialName("comparison_opening_balance") @Serializable(with = BigDecimalSerializer::class)
+    val comparisonOpeningBalance: BigDecimal? = null,
+    /** `YYYY-MM`, only with a single comparison month. */
+    @SerialName("comparison_month") val comparisonMonth: String? = null,
+    /** `YYYY-MM` of every month compared to. */
+    @SerialName("comparison_months") val comparisonMonths: List<String> = emptyList(),
+    val netted: Boolean = false,
+)
+
+/** Median and quartiles of past months' change since their opening, on one day. */
+@Serializable
+data class DailyBaselineDto(
+    val day: Int,
+    @Serializable(with = BigDecimalSerializer::class) val median: BigDecimal? = null,
+    @SerialName("lower_quartile") @Serializable(with = BigDecimalSerializer::class)
+    val lowerQuartile: BigDecimal? = null,
+    @SerialName("upper_quartile") @Serializable(with = BigDecimalSerializer::class)
+    val upperQuartile: BigDecimal? = null,
 )
 
 @Serializable

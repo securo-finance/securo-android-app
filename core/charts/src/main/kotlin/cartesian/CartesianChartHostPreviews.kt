@@ -21,17 +21,25 @@ import com.usesecuro.core.charts.cartesian.data.CartesianChartModel
 import com.usesecuro.core.charts.cartesian.data.CartesianChartModelProducer
 import com.usesecuro.core.charts.cartesian.data.ColumnCartesianLayerModel
 import com.usesecuro.core.charts.cartesian.data.LineCartesianLayerModel
+import com.usesecuro.core.charts.cartesian.data.RangeCartesianLayerModel
+import com.usesecuro.core.charts.cartesian.layer.LineCartesianLayer
+import com.usesecuro.core.charts.cartesian.layer.rememberRangeAreaCartesianLayer
+import com.usesecuro.core.charts.common.Fill
 import com.usesecuro.core.charts.cartesian.data.columnModel
 import com.usesecuro.core.charts.cartesian.layer.rememberColumnCartesianLayer
 import com.usesecuro.core.charts.cartesian.layer.rememberLineCartesianLayer
 import com.usesecuro.core.charts.cartesian.marker.rememberDefaultCartesianMarker
 import com.usesecuro.core.designsystem.component.ShimmerBlock
+import com.usesecuro.core.designsystem.theme.CHART_BAND_ALPHA
 import com.usesecuro.core.designsystem.theme.SecuroTheme
 import com.usesecuro.core.designsystem.theme.dims
 
 private val SampleIncome = listOf(3200, 3400, 3100, 3600, 3300, 3800)
 private val SampleExpenses = listOf(2400, 2900, 2600, 3100, 2700, 2500)
 private val SampleBalance = listOf(1200, 1500, 1350, 1900, 2100, 2600)
+private val SampleBandLower = listOf(-200, 300, 500, 900, 1300, 1700)
+private val SampleBandUpper = listOf(400, 900, 1400, 2000, 2400, 2900)
+private val SampleMedian = listOf(100, 600, 950, 1450, 1850, 2300)
 
 @PreviewLightDark
 @Composable
@@ -149,6 +157,42 @@ private fun CartesianChartHostRtlPreview() {
                     animationSpec = null,
                 )
             }
+        }
+    }
+}
+
+/** A band (the middle 50% of past months) behind its median and the current line. */
+@PreviewLightDark
+@Composable
+private fun CartesianChartHostBandPreview() {
+    SecuroTheme {
+        Surface {
+            val dims = MaterialTheme.dims
+            val interpolator = remember { LineCartesianLayer.Interpolator.cubic() }
+            val band = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = CHART_BAND_ALPHA)
+            val chart = rememberCartesianChart(
+                rememberRangeAreaCartesianLayer(remember(band) { Fill(band) }, interpolator),
+                rememberLineCartesianLayer(),
+                startAxis = VerticalAxis.rememberStart(),
+                bottomAxis = HorizontalAxis.rememberBottom(),
+            )
+            val model = remember {
+                CartesianChartModel(
+                    RangeCartesianLayerModel.build { band(SampleBandLower, SampleBandUpper) },
+                    LineCartesianLayerModel.build {
+                        series(SampleBalance)
+                        series(SampleMedian)
+                    },
+                )
+            }
+            CartesianChartHost(
+                chart = chart,
+                model = model,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dims.spacing.l)
+                    .height(dims.chart.heightMedium),
+            )
         }
     }
 }

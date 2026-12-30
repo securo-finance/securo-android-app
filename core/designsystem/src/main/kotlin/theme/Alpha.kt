@@ -20,3 +20,9 @@ const val SECTION_TILE_TINT_ALPHA = 0.12f
 
 /** An icon's size relative to the round avatar it sits in. */
 const val AVATAR_ICON_RATIO = 0.55f
+
+/**
+ * A chart's range band (the middle 50% of past months behind their median): visible behind the
+ * lines drawn over it without competing with them. The web's `fillOpacity` for the same band.
+ */
+const val CHART_BAND_ALPHA = 0.22f

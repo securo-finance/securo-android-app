@@ -17,6 +17,7 @@ import com.usesecuro.feature.accounts.testing.FakeAccountsRepository
 import com.usesecuro.feature.budgets.repositoryapi.BudgetSummary
 import com.usesecuro.feature.budgets.testing.FakeBudgetsRepository
 import com.usesecuro.feature.dashboard.repositoryapi.BalanceHistory
+import com.usesecuro.feature.dashboard.repositoryapi.BaselineDay
 import com.usesecuro.feature.dashboard.repositoryapi.CategorySpending
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardError
 import com.usesecuro.feature.dashboard.repositoryapi.DashboardSnapshot
@@ -205,6 +206,7 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
+                DashBoardItemsKeys.BALANCE_FLOW,
                 DashBoardItemsKeys.ATTENTION,
                 DashBoardItemsKeys.CATEGORIES,
                 DashBoardItemsKeys.BUDGETS,
@@ -217,9 +219,10 @@ class DashboardUiTest {
             listOf(
                 DashBoardItemsKeys.UPDATED,
                 DashBoardItemsKeys.SUMMARY,
+                DashBoardItemsKeys.BALANCE_FLOW,
                 DashBoardItemsKeys.CATEGORIES
             ),
-            plain.take(3),
+            plain.take(4),
         )
         assertFalse(DashBoardItemsKeys.BUDGETS in plain)
     }
@@ -445,6 +448,10 @@ class DashboardUiTest {
             MonthTotals(august, money("1600"), money("2000")),
             MonthTotals(september, money(income), money(expenses)),
         ),
+        balanceHistory: BalanceHistory = BalanceHistory(
+            currentChange = listOf(money("10"), money("20"), null),
+            openingBalance = money("90"),
+        ),
     ) = DashboardSnapshot(
         month = september,
         summary = DashboardSummary(
@@ -466,10 +473,7 @@ class DashboardUiTest {
         ),
         spendingByCategory = spending,
         monthlyTrend = trend,
-        balanceHistory = BalanceHistory(
-            currentMonth = listOf(money("100"), money("110"), null),
-            previousMonth = listOf(money("90"), money("95"), money("97")),
-        ),
+        balanceHistory = balanceHistory,
         upcoming = emptyList(),
         fetchedAtEpochMillis = 0,
     )
@@ -622,7 +626,8 @@ class DashboardUiTest {
         assertFalse(DashBoardItemsKeys.ATTENTION in nothing)
 
         val flags = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(overdueFlags = 1))
-        assertEquals(DashBoardItemsKeys.SUMMARY, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
+        // Right under the summary and how the month's balance is going.
+        assertEquals(DashBoardItemsKeys.BALANCE_FLOW, flags[flags.indexOf(DashBoardItemsKeys.ATTENTION) - 1])
 
         val broken = dashboardCards(snapshot().toPresentation(), budgets = null, attention = HomeAttention(brokenConnections = listOf("Nubank")))
         assertTrue(DashBoardItemsKeys.ATTENTION in broken)
@@ -740,5 +745,76 @@ class DashboardUiTest {
         val all = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true)
         val shown = dashboardCards(snapshot().toPresentation(), budgets = budgetSummary(), hasRecent = true, hidden = hidden)
         assertEquals(all - hidden, shown)
+    }
+
+    // --- Balance evolution ---
+
+    private fun baseline(median: String?, lower: String? = null, upper: String? = null) =
+        BaselineDay(median?.let(::money), lower?.let(::money), upper?.let(::money))
+
+    @Test
+    fun balanceEvolutionComparesTheLastDayWithTheMedian() {
+        val flow = BalanceHistory(
+            currentChange = listOf(money("100"), money("-40"), null),
+            openingBalance = money("1000"),
+            baseline = listOf(baseline("50", "0", "80"), baseline("10", "-20", "30"), baseline("5", "-30", "25")),
+        ).toBalanceFlow()!!
+
+        assertEquals(money("-40"), flow.periodChange)
+        assertTrue(flow.hasBand)
+        assertNull(flow.comparisonMonth)
+        // Day 2: −40 is 50 below the median of 10.
+        assertEquals(BalanceFlowFooter(2, money("10"), money("50"), BalanceFlowFooter.Direction.BELOW), flow.footer)
+    }
+
+    @Test
+    fun aDifferenceTooSmallForTheCurrencyIsEqualAndTwoMonthsHaveNoBand() {
+        // Yen have no decimals: 0.40 apart shows as the same amount, so it reads "equals".
+        fun yen(value: String) = Money(BigDecimal(value), CurrencyCode("JPY"))
+        val flow = BalanceHistory(
+            currentChange = listOf(yen("100.40")),
+            baseline = listOf(BaselineDay(yen("100.00"), null, null)),
+        ).toBalanceFlow()!!
+
+        assertEquals(BalanceFlowFooter.Direction.EQUAL, flow.footer!!.direction)
+        assertFalse(flow.hasBand)
+    }
+
+    @Test
+    fun aSingleComparisonMonthIsTheReference() {
+        val flow = BalanceHistory(
+            currentChange = listOf(money("30"), money("60")),
+            comparison = listOf(money("20"), money("80")),
+            comparisonMonth = august,
+        ).toBalanceFlow()!!
+
+        assertEquals(august, flow.comparisonMonth)
+        assertEquals(listOf(money("20"), money("80")), flow.reference)
+        assertEquals(BalanceFlowFooter.Direction.BELOW, flow.footer!!.direction)
+        assertFalse(flow.hasBand)
+    }
+
+    @Test
+    fun noReferenceOnTheLastDayMeansNoSentence() {
+        val flow = BalanceHistory(currentChange = listOf(money("30"))).toBalanceFlow()!!
+
+        assertEquals(money("30"), flow.periodChange)
+        assertNull(flow.footer)
+    }
+
+    @Test
+    fun balanceEvolutionShowsOnlyOnceTheMonthHasABalance() {
+        val empty = snapshot(balanceHistory = BalanceHistory(currentChange = listOf(null, null))).toPresentation()
+
+        assertNull(empty.balanceFlow)
+        // What a copy saved before the opening balance was kept maps to (all days empty).
+        assertNull(snapshot(balanceHistory = BalanceHistory()).toPresentation().balanceFlow)
+        assertFalse(DashBoardItemsKeys.BALANCE_FLOW in dashboardCards(empty, budgets = null))
+        val cards = dashboardCards(snapshot().toPresentation(), budgets = null)
+        assertEquals(cards.indexOf(DashBoardItemsKeys.SUMMARY) + 1, cards.indexOf(DashBoardItemsKeys.BALANCE_FLOW))
+        // It can be turned off like the other cards.
+        assertTrue(DashBoardItemsKeys.BALANCE_FLOW in hiddenHomeCards(setOf("balance-flow")))
+        val hidden = dashboardCards(snapshot().toPresentation(), budgets = null, hidden = setOf(DashBoardItemsKeys.BALANCE_FLOW))
+        assertFalse(DashBoardItemsKeys.BALANCE_FLOW in hidden)
     }
 }

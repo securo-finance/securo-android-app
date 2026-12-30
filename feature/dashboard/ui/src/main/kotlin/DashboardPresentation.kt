@@ -41,6 +41,8 @@ internal data class DashboardPresentation(
     val uncategorizedCount: Int,
     val uncategorizedAmount: Money,
     val fetchedAtEpochMillis: Long,
+    /** The "Balance evolution" card; `null` while the month has no balance (the card is left out). */
+    val balanceFlow: BalanceFlow? = null,
     /** The summary card: money in accounts, assets, and what the month says about saving. */
     val summary: SummaryFigures = SummaryFigures(
         totalBalance = netWorth,
@@ -131,6 +133,7 @@ internal fun DashboardSnapshot.toPresentation(today: LocalDate? = null): Dashboa
         uncategorizedCount = summary.uncategorizedCount,
         uncategorizedAmount = summary.uncategorizedAmount,
         fetchedAtEpochMillis = fetchedAtEpochMillis,
+        balanceFlow = balanceHistory.toBalanceFlow(),
         summary = SummaryFigures(
             totalBalance = summary.totalBalance,
             assetsValue = summary.assetsValue,

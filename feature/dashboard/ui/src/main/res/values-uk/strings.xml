@@ -146,4 +146,16 @@
     <string name="feature_dashboard_ui_personalize">Налаштувати огляд</string>
     <string name="feature_dashboard_ui_personalize_note">Виберіть, які картки показувати. Підсумок і сповіщення видно завжди.</string>
     <string name="feature_dashboard_ui_card_shortcuts">Швидкі дії</string>
+    <string name="feature_dashboard_ui_balance_flow">Динаміка балансу</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">Зміна за період</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">Поточний місяць</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">Медіана вибраних місяців</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">Середні 50%</string>
+    <string name="feature_dashboard_ui_balance_flow_day">День %1$d</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">День %1$d: накопичена зміна на %2$s вище медіани (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">День %1$d: накопичена зміна на %2$s нижче медіани (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">День %1$d: накопичена зміна дорівнює медіані (%2$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">День %1$d: накопичена зміна на %2$s вище, ніж у %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">День %1$d: накопичена зміна на %2$s нижче, ніж у %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">День %1$d: накопичена зміна дорівнює зміні у %2$s (%3$s).</string>
 </resources>

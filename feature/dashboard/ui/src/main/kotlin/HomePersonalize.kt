@@ -115,6 +115,7 @@ private fun CardSwitchRow(label: String, shown: Boolean, onShownChange: (Boolean
 private val DashBoardItemsKeys.personalizeLabel: Int
     get() = when (this) {
         DashBoardItemsKeys.SHORTCUTS -> R.string.feature_dashboard_ui_card_shortcuts
+        DashBoardItemsKeys.BALANCE_FLOW -> R.string.feature_dashboard_ui_balance_flow
         DashBoardItemsKeys.CATEGORIES -> R.string.feature_dashboard_ui_spending_by_category
         DashBoardItemsKeys.RECENT -> R.string.feature_dashboard_ui_recent
         DashBoardItemsKeys.BUDGETS -> R.string.feature_dashboard_ui_budgets_title

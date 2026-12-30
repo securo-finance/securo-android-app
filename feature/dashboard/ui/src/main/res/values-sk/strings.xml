@@ -146,4 +146,16 @@
     <string name="feature_dashboard_ui_personalize">Prispôsobiť nástenku</string>
     <string name="feature_dashboard_ui_personalize_note">Vyberte karty, ktoré zobrazí. Prehľad a upozornenia sa zobrazujú vždy.</string>
     <string name="feature_dashboard_ui_card_shortcuts">Skratky</string>
+    <string name="feature_dashboard_ui_balance_flow">Vývoj zostatku</string>
+    <string name="feature_dashboard_ui_balance_flow_period_change">Zmena za obdobie</string>
+    <string name="feature_dashboard_ui_balance_flow_current_legend">Aktuálny mesiac</string>
+    <string name="feature_dashboard_ui_balance_flow_median_legend">Medián vybraných mesiacov</string>
+    <string name="feature_dashboard_ui_balance_flow_range_legend" formatted="false">Stredných 50 %</string>
+    <string name="feature_dashboard_ui_balance_flow_day">Deň %1$d</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_above">Deň %1$d: kumulatívna zmena je o %2$s nad mediánom (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_below">Deň %1$d: kumulatívna zmena je o %2$s pod mediánom (%3$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_median_equal">Deň %1$d: kumulatívna zmena sa rovná mediánu (%2$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_above">Deň %1$d: kumulatívna zmena je o %2$s vyššia než %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_below">Deň %1$d: kumulatívna zmena je o %2$s nižšia než %3$s (%4$s).</string>
+    <string name="feature_dashboard_ui_balance_flow_vs_month_equal">Deň %1$d: kumulatívna zmena sa rovná zmene v mesiaci %2$s (%3$s).</string>
 </resources>
