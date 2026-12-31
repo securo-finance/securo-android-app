@@ -48,11 +48,29 @@ internal fun OnboardingRoute(
         if (uiState is OnboardingUiState.Completed) currentOnComplete()
     }
 
+    // Android 17 blocks a local address before the server check. Changing server opens this
+    // screen again, so the next address is asked about here too.
+    val localNetwork = rememberLocalNetworkConnectController(
+        onProceed = { viewModel.onAction(OnboardingAction.Connect) },
+        onDenied = { viewModel.onAction(OnboardingAction.LocalNetworkPermissionDenied) },
+    )
     OnboardingScreen(
         uiState = uiState,
         clientCertificate = clientCertificate,
-        onAction = viewModel::onAction,
+        onAction = { action ->
+            val input = (uiState as? OnboardingUiState.EnterServer)?.input
+            if (action == OnboardingAction.Connect && input != null) {
+                localNetwork.onConnect(input)
+            } else {
+                viewModel.onAction(action)
+            }
+        },
         modifier = modifier,
+    )
+    LocalNetworkPermissionDialog(
+        visible = localNetwork.explain,
+        onConfirm = localNetwork.onConfirm,
+        onDismiss = localNetwork.onDismiss,
     )
 }
 

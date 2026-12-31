@@ -55,6 +55,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">За цією адресою сервер не знайдено. Перевірте, чи немає помилок.</string>
     <string name="feature_onboarding_ui_error_unreachable">Сервер не відповів. Переконайтеся, що він працює й доступний із цієї мережі. Якщо він стоїть за проксі, що вимагає сертифікат клієнта, додайте його під полем адреси.</string>
     <string name="feature_onboarding_ui_error_timeout">Сервер надто довго не відповідав. Спробуйте ще раз за мить.</string>
+    <string name="feature_onboarding_ui_error_local_network">Адреса в локальній мережі потребує цього дозволу. Публічна адреса https:// працює без нього.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android не довіряє цьому серверу</string>
     <string name="feature_onboarding_ui_error_untrusted">Сертифікат сервера видано центром, якому Android не довіряє. Якщо ви використовуєте самопідписаний сертифікат або власний CA, встановіть його сертифікат CA на цей пристрій (Налаштування › Безпека › Шифрування й облікові дані › Установити сертифікат › Сертифікат CA), потім спробуйте ще раз.</string>
     <string name="feature_onboarding_ui_error_tls_title">Не вдалося встановити захищене з\'єднання</string>

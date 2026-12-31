@@ -55,6 +55,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">Ezen a címen nem található szerver. Ellenőrizd, nincs-e elírás.</string>
     <string name="feature_onboarding_ui_error_unreachable">A szerver nem válaszolt. Győződj meg róla, hogy fut, és elérhető erről a hálózatról. Ha olyan proxy mögött van, amely kliens-tanúsítványt kér, adj meg egyet a címmező alatt.</string>
     <string name="feature_onboarding_ui_error_timeout">A szerver túl sokáig nem válaszolt. Próbáld újra egy kicsit később.</string>
+    <string name="feature_onboarding_ui_error_local_network">Egy helyi hálózati címhez kell ez az engedély. Egy nyilvános https:// cím enélkül is működik.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Az Android nem bízik ebben a szerverben</string>
     <string name="feature_onboarding_ui_error_untrusted">A szerver tanúsítványát nem az Android által megbízhatónak tartott hatóság adta ki. Ha önaláírt tanúsítványt vagy saját CA-t használsz, telepítsd a CA-tanúsítványát erre az eszközre (Beállítások › Biztonság › Titkosítás és hitelesítési adatok › Tanúsítvány telepítése › CA-tanúsítvány), majd próbáld újra.</string>
     <string name="feature_onboarding_ui_error_tls_title">Nem sikerült biztonságos kapcsolatot létesíteni</string>

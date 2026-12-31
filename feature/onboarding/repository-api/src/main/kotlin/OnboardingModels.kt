@@ -9,6 +9,12 @@ enum class ConnectionError {
     TIMEOUT,
 
     /**
+     * Android 17 dropped the packets: the address is on the local network and local-network
+     * access was not granted. The socket reports that as a timeout, so it is not [TIMEOUT].
+     */
+    LOCAL_NETWORK_PERMISSION,
+
+    /**
      * Android does not trust the server's certificate. For a self-signed server, the user installs
      * its CA certificate in the device settings, as with the Immich app.
      */

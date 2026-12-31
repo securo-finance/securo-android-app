@@ -55,6 +55,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">Na tejto adrese sa nenašiel žiadny server. Skontrolujte, či v nej nie sú preklepy.</string>
     <string name="feature_onboarding_ui_error_unreachable">Server neodpovedal. Uistite sa, že beží a je dostupný z tejto siete. Ak je za proxy, ktorá vyžaduje klientsky certifikát, pridajte ho pod pole s adresou.</string>
     <string name="feature_onboarding_ui_error_timeout">Server odpovedal príliš dlho. Skúste to znova o chvíľu.</string>
+    <string name="feature_onboarding_ui_error_local_network">Adresa v lokálnej sieti potrebuje toto povolenie. Verejná adresa https:// funguje aj bez neho.</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android tomuto serveru nedôveruje</string>
     <string name="feature_onboarding_ui_error_untrusted">Certifikát servera nepochádza od autority, ktorej Android dôveruje. Ak používate certifikát podpísaný sebou samým alebo vlastnú CA, nainštalujte jej certifikát CA do tohto zariadenia (Nastavenia › Zabezpečenie › Šifrovanie a poverenia › Inštalovať certifikát › Certifikát CA) a skúste to znova.</string>
     <string name="feature_onboarding_ui_error_tls_title">Zabezpečené pripojenie zlyhalo</string>

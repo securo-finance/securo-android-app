@@ -55,6 +55,7 @@
     <string name="feature_onboarding_ui_error_unknown_host">このアドレスにサーバーが見つかりませんでした。入力ミスがないか確認してください。</string>
     <string name="feature_onboarding_ui_error_unreachable">サーバーが応答しませんでした。サーバーが起動していて、このネットワークから接続できることを確認してください。クライアント証明書を要求するプロキシの背後にある場合は、アドレス欄の下で追加してください。</string>
     <string name="feature_onboarding_ui_error_timeout">サーバーの応答に時間がかかりすぎました。しばらくしてからもう一度お試しください。</string>
+    <string name="feature_onboarding_ui_error_local_network">ローカルネットワークのアドレスにはこの許可が必要です。公開された https:// のアドレスなら許可なしで使えます。</string>
     <string name="feature_onboarding_ui_error_untrusted_title">Android はこのサーバーを信頼していません</string>
     <string name="feature_onboarding_ui_error_untrusted">サーバーの証明書は Android が信頼する認証局のものではありません。自己署名証明書や独自の CA を使っている場合は、その CA 証明書をこの端末にインストールしてから (設定 › セキュリティ › 暗号化と認証情報 › 証明書のインストール › CA 証明書)、もう一度お試しください。</string>
     <string name="feature_onboarding_ui_error_tls_title">安全な接続に失敗しました</string>
